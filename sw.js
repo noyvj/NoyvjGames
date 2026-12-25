@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 220;
+const SW_VERSION = 221;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -513,6 +513,25 @@ const PRECACHE_URLS = [
   "games/herd/sources.json",
   "games/herd/story.json",
   "icons/favicon-herd.svg",
+  "games/champ-de-mots/champ_mine.py",
+  "games/champ-de-mots/champ_mine_badges.py",
+  "games/champ-de-mots/champ_mine_breaks.py",
+  "games/champ-de-mots/champ_mine_collect.py",
+  "games/champ-de-mots/champ_mine_crate.py",
+  "games/champ-de-mots/champ_mine_flow.py",
+  "games/champ-de-mots/champ_mine_friends.py",
+  "games/champ-de-mots/champ_mine_gates.py",
+  "games/champ-de-mots/champ_mine_goals.py",
+  "games/champ-de-mots/champ_mine_guide.py",
+  "games/champ-de-mots/champ_mine_looks.py",
+  "games/champ-de-mots/champ_mine_path.py",
+  "games/champ-de-mots/champ_mine_penfriend.py",
+  "games/champ-de-mots/champ_mine_phrases.py",
+  "games/champ-de-mots/champ_mine_routines.py",
+  "games/champ-de-mots/champ_mine_student.py",
+  "games/champ-de-mots/champ_mine_tree.py",
+  "games/champ-de-mots/champ_mine_verbs.py",
+  "games/champ-de-mots/mine.css",
   "games/continuum/caretakers.py",
   "games/continuum/continuum_caretakers.py",
   "games/continuum/continuum_lantern.py",

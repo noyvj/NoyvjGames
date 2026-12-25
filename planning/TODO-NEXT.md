@@ -1,6 +1,6 @@
 # Next TODO list (from the Round 4 ideas, started 2026-10-12)
 
-**Progress: 786/997 items checked off (78.8%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
+**Progress: 816/997 items checked off (81.8%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
 
 How it is built: one section per Round 4 section on the ideas sheet (`planning/IMPROVEMENT-IDEAS-ROUND-4.md`), in the sheet's order, ids `R4-<section code>-<number>`. Only ideas you answered "yes" to are items, with your note where you wrote one. A section that is not fully answered keeps its heading and ends with one item to add the rest once you have answered them. "No" answers are dropped (listed under the heading); "later" answers are parked in `planning/LATER.md`.
 
@@ -25,7 +25,6 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | PH. Herd: made for you | 4/6 | 67% | ███████░░░ |
 | PO. Continuum: made for you | 4/6 | 67% | ███████░░░ |
 | DP. Dream game puzzles | 0/66 | 0% | ░░░░░░░░░░ |
-| PN. Le Champ de Mots: made for you | 0/30 | 0% | ░░░░░░░░░░ |
 | PW. Whole site: made for you | 0/29 | 0% | ░░░░░░░░░░ |
 | XG. Whole site: general ideas | 0/17 | 0% | ░░░░░░░░░░ |
 | M. Five new game concepts | 0/5 | 0% | ░░░░░░░░░░ |
@@ -56,8 +55,8 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | OCP. Overclock: made for you | 0/1 | 0% | ░░░░░░░░░░ |
 | AU. Sound | 0/1 | 0% | ░░░░░░░░░░ |
 | Y8. Carried over: site search listing | 0/1 | 0% | ░░░░░░░░░░ |
-| **Done: 58 sections at 100%** (SO, PS, SOPC, SOMO, CAPC, CAMO, GR, PG, GRPC, GRMO, TI, TIPC, TIMO, AFPC, AFMO, HEPC, HEMO, THPC, THMO, LOPC, LOMO, DRPC, DRMO, TEPC, TEMO, COPC, COMO, CHPC, CHMO, SIPC, SIMO, PX, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, CLPC, CLMO, UNPC, UNMO, LLPC, LLMO, OCPC, OCMO, LGPC, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 651/651 | 100% | ██████████ |
-| **All sections** | **786/997** | **78.8%** | ████████░░ |
+| **Done: 59 sections at 100%** (SO, PS, SOPC, SOMO, CAPC, CAMO, GR, PG, GRPC, GRMO, TI, TIPC, TIMO, AFPC, AFMO, HEPC, HEMO, THPC, THMO, LOPC, LOMO, DRPC, DRMO, TEPC, TEMO, COPC, COMO, PN, CHPC, CHMO, SIPC, SIMO, PX, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, CLPC, CLMO, UNPC, UNMO, LLPC, LLMO, OCPC, OCMO, LGPC, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 681/681 | 100% | ██████████ |
+| **All sections** | **816/997** | **81.8%** | ████████░░ |
 
 <!-- PROGRESS-CHART:END -->
 
@@ -822,36 +821,36 @@ Dropped (you said no): PG-30.
 
 30 ideas on the sheet: 30 yes, 0 no, 0 later, 0 not answered yet.
 
-- [ ] R4-PN-1: (small) Three standing goals: the farm shows three goals at all times in any order, such as "week 6 plots to Blooming", "200 practice points" and "10 plots Automated". You get the goal layout you like. [local AI: yes]
-- [ ] R4-PN-2: (big) Greenhouse: each Automated plot becomes a small low-poly potted plant on a shelf in a dark greenhouse you can browse. You get a collection that shows how much you have learned. [Claude: art]
-- [ ] R4-PN-3: (big) Visiting student: a helper mode where you teach a small character by choosing which hint to give, and reviewing your own mastered plots is how you do it. You get a helper role that still counts as practice. [needs you]
-- [ ] R4-PN-4: (small) Moonlit style: another look for the farm with a dark sky, soft lamps and fireflies. You get a calm night setting that fits late-night study. [local AI: yes]
-- [ ] R4-PN-5: (small) Bedtime ten: a fixed ten-question wind-down in the same order every night that ends by itself and shows your steady growth. You get a routine you know by heart. [local AI: yes]
-- [ ] R4-PN-6: (small) Marathon plan: for long sessions, a four-stage checklist of warm-up, new words, weak words and a mini test, with a progress bar. You get shape for a three-hour stretch. [local AI: yes]
-- [ ] R4-PN-7: (big) Pen-friend in Paris: a pen-friend texts you in simple French and you reply by choosing sentences, with branching paths; each correct reply waters the plots for its words. You get a Lifeline-style story that counts as practice (your Lifeline taste). [Claude: backend]
-- [ ] R4-PN-8: (small) Silent watering-can robot: a small robot with expressive eyes reacts when plots grow or wilt. You get a quiet robot companion (your droid taste). [local AI: yes]
-- [ ] R4-PN-9: (big) Verb compiler: assemble ending rules for each person to generate a verb's forms, and tests turn green as you get them right, each passing test watering the verb plots. You get a coding-style puzzle for French (your coding taste). [Claude: design]
-- [ ] R4-PN-10: (big) Word flow boards: connect French words to their English meanings with paths that cannot cross, Flow Free style; each pair waters its plot. You get a favourite puzzle that counts as practice (your Flow Free taste). [Claude: design]
-- [ ] R4-PN-11: (big) Grammar rule board: slide word tiles such as changing le to les to change a rule and open a gate; each correct change waters grammar plots. You get a Baba Is You style puzzle in French (your rule-puzzle taste). [Claude: design]
-- [ ] R4-PN-12: (small) Jars of beaten words: each stubborn word you finally master goes into a jar on a shelf. You get a collection of your hardest wins (your collect-everything taste). [local AI: yes]
-- [ ] R4-PN-13: (big) Two-person translation: one friend sees the French, the other the English, and they talk it out in any app; each correct answer waters the plot for both. You get a co-op practice (your Keep Talking taste). [Claude: backend]
-- [ ] R4-PN-14: (small) Cheer cards: leave a friend a preset French cheer such as Bravo on their farm. You get a friend tie with no chat (your gifts-and-notes taste). [Claude: backend]
-- [ ] R4-PN-15: (small) Welcome-back rescue: after a break plots show as resting, and a ten-question rescue walk revives them together. You get a friendly return with nothing lost (your welcome-back and no-lost-progress taste). [Claude: backend]
-- [ ] R4-PN-16: (small) Memory fog: plots you have not watered recently sit under soft fog that lifts when you water them. You get a moody picture of how fresh your memory is (your fog taste). [local AI: yes]
-- [ ] R4-PN-17: (small) Hydroponic bay style: a visual style of a dark space-station garden with robots tending plants. You get a space look for the farm (your space and robots taste). [local AI: yes]
-- [ ] R4-PN-18: (small) The crow: an optional dry, dark crow who comments in French and English, never about mental health. You get humour in your tone (your dry-and-dark taste). [local AI: yes]
-- [ ] R4-PN-19: (big) French skill tree: a big tree of grammar and vocabulary skills where each node levels up as its plots grow, with no refunds. You get a big tree that counts as practice (your huge-skill-tree and Duolingo taste). [needs you]
-- [ ] R4-PN-20: (small) Smart-route badge: the farm notices when one answer waters several plots and logs the efficient routine you found. You get credit for a clever routine (your broken-build taste). [local AI: yes]
-- [ ] R4-PN-21: (small) Words-seen counter: a lifetime counter of words seen that climbs into the thousands. You get numbers that grow big (your big-number taste). [local AI: yes]
-- [ ] R4-PN-22: (small) Everyday rights pack: vocabulary for asking for help with health, housing and water, and for helping others. You get words for the things you care about (your human-rights taste). [local AI: yes]
-- [ ] R4-PN-23: (small) Path stones: each three-minute quest lays a stone on the road to your exam. You get short wins that build a path (your short-wins taste). [local AI: yes]
-- [ ] R4-PN-24: (small) Ask for a suggestion: a button that says "Would you like a suggestion?" and only then proposes the next activity. You get help only when you want it (your suggestion-only-if-asked taste). [local AI: yes]
-- [ ] R4-PN-25: (small) Handed rule cards: each grammar topic hands you a one-card rule as it unlocks. You get handed rules (your handed-recipes taste). [local AI: yes]
-- [ ] R4-PN-26: (big) Unpack the crate: label the items of a French household as you unpack them into a room, and each correct label waters its plot. You get a calm Unpacking-style game that counts (your Unpacking taste). [Claude: art]
-- [ ] R4-PN-27: (small) Calm farm: a mode with no goals, no golden plot and no combos shown, just plots. You get a quiet way to practise (your calm-mode taste). [local AI: yes]
-- [ ] R4-PN-28: (small) Course completion bar: one percentage bar for plots Automated, games tried and tests passed. You get a reachable 100 percent (your reachable-100% taste). [local AI: yes]
-- [ ] R4-PN-29: (small) Half-listening review: slow single-tap multiple choice with no combos, for class or when half asleep. You get review that needs little attention (your half-attention taste). [local AI: yes]
-- [ ] R4-PN-30: (small) Banter pack: playful phrases to use with friends, kept friendly. You get French for the banter you love (your Among Us banter taste). [Claude: backend]
+- [x] R4-PN-1: (small) Three standing goals: the farm shows three goals at all times in any order, such as "week 6 plots to Blooming", "200 practice points" and "10 plots Automated". You get the goal layout you like. [local AI: yes]
+- [x] R4-PN-2: (big) Greenhouse: each Automated plot becomes a small low-poly potted plant on a shelf in a dark greenhouse you can browse. You get a collection that shows how much you have learned. [Claude: art]
+- [x] R4-PN-3: (big) Visiting student: a helper mode where you teach a small character by choosing which hint to give, and reviewing your own mastered plots is how you do it. You get a helper role that still counts as practice. [needs you]
+- [x] R4-PN-4: (small) Moonlit style: another look for the farm with a dark sky, soft lamps and fireflies. You get a calm night setting that fits late-night study. [local AI: yes]
+- [x] R4-PN-5: (small) Bedtime ten: a fixed ten-question wind-down in the same order every night that ends by itself and shows your steady growth. You get a routine you know by heart. [local AI: yes]
+- [x] R4-PN-6: (small) Marathon plan: for long sessions, a four-stage checklist of warm-up, new words, weak words and a mini test, with a progress bar. You get shape for a three-hour stretch. [local AI: yes]
+- [x] R4-PN-7: (big) Pen-friend in Paris: a pen-friend texts you in simple French and you reply by choosing sentences, with branching paths; each correct reply waters the plots for its words. You get a Lifeline-style story that counts as practice (your Lifeline taste). [Claude: backend]
+- [x] R4-PN-8: (small) Silent watering-can robot: a small robot with expressive eyes reacts when plots grow or wilt. You get a quiet robot companion (your droid taste). [local AI: yes]
+- [x] R4-PN-9: (big) Verb compiler: assemble ending rules for each person to generate a verb's forms, and tests turn green as you get them right, each passing test watering the verb plots. You get a coding-style puzzle for French (your coding taste). [Claude: design]
+- [x] R4-PN-10: (big) Word flow boards: connect French words to their English meanings with paths that cannot cross, Flow Free style; each pair waters its plot. You get a favourite puzzle that counts as practice (your Flow Free taste). [Claude: design]
+- [x] R4-PN-11: (big) Grammar rule board: slide word tiles such as changing le to les to change a rule and open a gate; each correct change waters grammar plots. You get a Baba Is You style puzzle in French (your rule-puzzle taste). [Claude: design]
+- [x] R4-PN-12: (small) Jars of beaten words: each stubborn word you finally master goes into a jar on a shelf. You get a collection of your hardest wins (your collect-everything taste). [local AI: yes]
+- [x] R4-PN-13: (big) Two-person translation: one friend sees the French, the other the English, and they talk it out in any app; each correct answer waters the plot for both. You get a co-op practice (your Keep Talking taste). [Claude: backend]
+- [x] R4-PN-14: (small) Cheer cards: leave a friend a preset French cheer such as Bravo on their farm. You get a friend tie with no chat (your gifts-and-notes taste). [Claude: backend]
+- [x] R4-PN-15: (small) Welcome-back rescue: after a break plots show as resting, and a ten-question rescue walk revives them together. You get a friendly return with nothing lost (your welcome-back and no-lost-progress taste). [Claude: backend]
+- [x] R4-PN-16: (small) Memory fog: plots you have not watered recently sit under soft fog that lifts when you water them. You get a moody picture of how fresh your memory is (your fog taste). [local AI: yes]
+- [x] R4-PN-17: (small) Hydroponic bay style: a visual style of a dark space-station garden with robots tending plants. You get a space look for the farm (your space and robots taste). [local AI: yes]
+- [x] R4-PN-18: (small) The crow: an optional dry, dark crow who comments in French and English, never about mental health. You get humour in your tone (your dry-and-dark taste). [local AI: yes]
+- [x] R4-PN-19: (big) French skill tree: a big tree of grammar and vocabulary skills where each node levels up as its plots grow, with no refunds. You get a big tree that counts as practice (your huge-skill-tree and Duolingo taste). [needs you]
+- [x] R4-PN-20: (small) Smart-route badge: the farm notices when one answer waters several plots and logs the efficient routine you found. You get credit for a clever routine (your broken-build taste). [local AI: yes]
+- [x] R4-PN-21: (small) Words-seen counter: a lifetime counter of words seen that climbs into the thousands. You get numbers that grow big (your big-number taste). [local AI: yes]
+- [x] R4-PN-22: (small) Everyday rights pack: vocabulary for asking for help with health, housing and water, and for helping others. You get words for the things you care about (your human-rights taste). [local AI: yes]
+- [x] R4-PN-23: (small) Path stones: each three-minute quest lays a stone on the road to your exam. You get short wins that build a path (your short-wins taste). [local AI: yes]
+- [x] R4-PN-24: (small) Ask for a suggestion: a button that says "Would you like a suggestion?" and only then proposes the next activity. You get help only when you want it (your suggestion-only-if-asked taste). [local AI: yes]
+- [x] R4-PN-25: (small) Handed rule cards: each grammar topic hands you a one-card rule as it unlocks. You get handed rules (your handed-recipes taste). [local AI: yes]
+- [x] R4-PN-26: (big) Unpack the crate: label the items of a French household as you unpack them into a room, and each correct label waters its plot. You get a calm Unpacking-style game that counts (your Unpacking taste). [Claude: art]
+- [x] R4-PN-27: (small) Calm farm: a mode with no goals, no golden plot and no combos shown, just plots. You get a quiet way to practise (your calm-mode taste). [local AI: yes]
+- [x] R4-PN-28: (small) Course completion bar: one percentage bar for plots Automated, games tried and tests passed. You get a reachable 100 percent (your reachable-100% taste). [local AI: yes]
+- [x] R4-PN-29: (small) Half-listening review: slow single-tap multiple choice with no combos, for class or when half asleep. You get review that needs little attention (your half-attention taste). [local AI: yes]
+- [x] R4-PN-30: (small) Banter pack: playful phrases to use with friends, kept friendly. You get French for the banter you love (your Among Us banter taste). [Claude: backend]
 
 ## CHPC. Le Champ de Mots: PC view
 
