@@ -21,6 +21,7 @@ import canopy_runstate as runstate
 _PART_NAMES = (
     "canopy_runstate",
     "canopy_rules",
+    "canopy_landrules",
     "canopy_worldvars",
     "canopy_helpers",
     "canopy_valuation",

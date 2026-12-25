@@ -5,6 +5,7 @@
 const CANOPY_PY_MODULES = [
   "canopy_runstate.py",
   "canopy_rules.py",
+  "canopy_landrules.py",
   "canopy_worldvars.py",
   "canopy_helpers.py",
   "canopy_valuation.py",

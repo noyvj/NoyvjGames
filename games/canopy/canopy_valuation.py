@@ -1,6 +1,7 @@
 """Standing forest value, biodiversity, active plot counts, clear counts and the playstyle badge: the numbers many panels read."""
 
 import canopy_runstate as runstate
+from canopy_landrules import land_wildlife_factor
 from canopy_rules import (
     ACCRUING_STATES, BARE, BIODIVERSITY_ACCRUAL_PER_TICK, PRESERVED, RECOVERED, REPLANTING,
     SEASON_CYCLE_TICKS,
@@ -34,7 +35,7 @@ def biodiversity_rate_per_tick():
     standing (PRESERVED/RECOVERED) plot adds the same flat
     BIODIVERSITY_ACCRUAL_PER_TICK, so the rate is just that times the
     standing-plot count. Zero when nothing is standing."""
-    return sum(1 for plot in runstate.plots if plot.state in ACCRUING_STATES) * BIODIVERSITY_ACCRUAL_PER_TICK
+    return sum(land_wildlife_factor(plot) for plot in runstate.plots if plot.state in ACCRUING_STATES) * BIODIVERSITY_ACCRUAL_PER_TICK
 
 
 def state_breakdown():

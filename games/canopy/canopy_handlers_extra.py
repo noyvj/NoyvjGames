@@ -7,7 +7,8 @@ from canopy_handlers_core import on_clear, on_replant
 from canopy_handlers_panels import on_adopt_plot
 from canopy_hazards import fires
 from canopy_helpers import _log_event, _write_local_storage_item, ui_pref
-from canopy_land import LAND_MAPS, land_spec, line_cells, reset_land_run
+from canopy_land import reset_land_run
+from canopy_landrules import LAND_MAPS, land_spec, line_cells
 from canopy_plot import Plot
 from canopy_renderer import render, reset_session
 from canopy_survey import _survey_find, survey_queue

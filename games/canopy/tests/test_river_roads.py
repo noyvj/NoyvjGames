@@ -1,4 +1,4 @@
-"""R4-CA-1: the river maps, a level set of their own; ordinary forests keep the pinned numbers."""
+"""R4-CA-1 and CA-2: the river and road maps, level sets of their own; ordinary forests keep the pinned numbers."""
 
 import json
 
@@ -83,3 +83,48 @@ def test_reset_retries_the_map_and_changing_a_setting_leaves_it(game_env):
     m.start_land_map("split_creek")
     m.start_level("wren_hollow")
     assert m.land_map is None
+
+
+# --- R4-CA-2: access roads -----------------------------------------------------------------------------------------
+
+def test_a_road_map_splits_the_forest_and_the_roadside_loses_less_soil(game_env):
+    m = game_env.module
+    m.start_land_map("haul_road")
+    assert [p.index for p in m.plots if p.blocked] == [3, 9, 15, 21, 27, 33]
+    assert "plot-road plot-road--col" in game_env.elements["plot-3"].className
+    assert "plot-roadside" in game_env.elements["plot-2"].className and "plot-roadside" in game_env.elements["plot-4"].className
+    for index in (0, 2):
+        m.plots[index].clear()
+    assert abs(m.plots[0].productivity_multiplier() - 0.9) < 1e-9
+    assert abs(m.plots[2].productivity_multiplier() - 0.92) < 1e-9
+
+
+def test_wildlife_builds_up_slower_on_both_sides_of_the_road(game_env):
+    m = game_env.module
+    m.start_land_map("haul_road")
+    for index in (0, 2, 4):
+        m.plots[index].accrue_tick()
+    assert abs(m.plots[2].biodiversity - 0.8 * m.plots[0].biodiversity) < 1e-12
+    assert m.plots[4].biodiversity == m.plots[2].biodiversity
+    assert "roadside plots" in m.land_status_text()
+
+
+def test_a_road_map_asks_for_income_too_and_survives_a_save(game_env):
+    m = game_env.module
+    m.start_land_map("ridge_road")
+    assert [p.index for p in m.plots if p.blocked] == list(range(12, 18))
+    assert "plot-road--row" in game_env.elements["plot-12"].className
+    for plot in m.plots:
+        if not plot.blocked:
+            plot.value = 500.0
+    m.contract_board.clear()  # a ranger contract would pay income of its own
+    m.contract_refill_ticks = 6
+    game_env.tick(1)
+    assert m.land_run["done"] is None and "income 0 of 450" in m.land_status_text()
+    m.total_income = 450.0
+    game_env.tick(1)
+    assert m.land_run["done"] == 2
+    saved = json.loads(json.dumps(m.get_state()))
+    m.reset_session(grid_size="small")
+    m.load_state(saved)
+    assert m.land_map == "ridge_road" and m.land_run["done"] == 2 and m.plots[12].blocked

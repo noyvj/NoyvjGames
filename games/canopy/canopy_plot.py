@@ -9,7 +9,7 @@ from canopy_effects import (
     current_perfect_streak_multiplier, current_weather_multiplier, expedition_growth_multiplier,
     expedition_recovery_ticks_saved, vault_growth_multiplier, vault_recovery_ticks_saved,
 )
-from canopy_land import land_growth_multiplier
+from canopy_landrules import land_growth_multiplier, land_soil_factor, land_wildlife_factor
 from canopy_rules import (
     ACCRUING_STATES, BARE, BASE_ACCRUAL, BIODIVERSITY_ACCRUAL_PER_TICK, BIODIVERSITY_WILDLIFE_THRESHOLD,
     CLEAR_CUT_HEAL_TICKS, IN_SEASON_RECOVERY_FACTOR, in_planting_season, MATURITY_TICKS, MIN_PRODUCTIVITY_MULTIPLIER, PARTNER_RECOVERY_TICKS,
@@ -115,7 +115,8 @@ class Plot:
         # is flooding, not erosion) -- so it multiplies by 1.0 here.
         return max(
             MIN_PRODUCTIVITY_MULTIPLIER,
-            1 - current_degrade_per_clear() * region_degrade_multiplier * self.clear_count - clear_cut_dip_fraction(self),  # GB-21
+            1 - current_degrade_per_clear() * region_degrade_multiplier * land_soil_factor(self) * self.clear_count  # R4-CA-2
+            - clear_cut_dip_fraction(self),  # GB-21
         )
 
     def accrue_tick(self):
@@ -160,7 +161,7 @@ class Plot:
         if self.partner_share:  # B11: partner's cut comes off the top, permanently
             delta *= 1 - self.partner_share
         self.value += delta
-        biodiversity_gain = BIODIVERSITY_ACCRUAL_PER_TICK * spec["bio"]
+        biodiversity_gain = BIODIVERSITY_ACCRUAL_PER_TICK * spec["bio"] * land_wildlife_factor(self)  # R4-CA-2
         if self.specialization == SPECIALIZATION_BIODIVERSITY:
             biodiversity_gain *= SPECIALIST_BIODIVERSITY_MULTIPLIER
         self.biodiversity += biodiversity_gain

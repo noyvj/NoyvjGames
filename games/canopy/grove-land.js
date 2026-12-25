@@ -1,4 +1,4 @@
-/* R4-CA-1: the river and road maps, a level set of their own. Python holds the rules; this draws the list. */
+/* R4-CA-1 and CA-2: the river and road maps, level sets of their own. Python holds the rules; this draws the list. */
 (function () {
   "use strict";
   const grove = window.CanopyGrove;

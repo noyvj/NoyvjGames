@@ -132,4 +132,4 @@ Desktop page only. `pc.js` loads them in order: `desktop-keys.js` (rebinding; `b
 - Carbon, wildlife and region figures come from `data/*.json` with their sources; other sources are in `sources.json`. Forager recipes and nursery kinds are made up.
 
 ## River, roads, regrowth, rescue, fog, farmers (R4, 2026-12-26)
-- River maps (`canopy_land.py`): their rules apply only while `runstate.land_map` is set, never change `levels.json`, and line tiles are `plot.blocked`. Details in `NOTES.md` ("R4 owner-approved features").
+- River and road maps (rules `canopy_landrules.py`, play and save `canopy_land.py`): they apply only while `runstate.land_map` is set, never change `levels.json`, and line tiles are `plot.blocked`. Details in `NOTES.md` ("R4 owner-approved features").

@@ -1,88 +1,27 @@
-"""R4-CA-1: the river maps, a level set of their own. A river runs down one column: the plots beside it grow faster, and
-clearing one slows the plots straight downstream of it until it is replanted. These rules apply only while such a map is
-being played (runstate.land_map), so every ordinary forest and level grows exactly as before. Starting and leaving a map
-is in canopy_handlers_extra; the Activities panel (grove-land.js) lists them."""
+"""R4-CA-1 / R4-CA-2: playing a river or road map (their rules are in canopy_landrules): the run's clock and goal, the
+best times (browser storage), the list for the Activities panel and the save key. Starting and leaving a map is in
+canopy_handlers_extra; grove-land.js draws the list."""
 
 import json
 
 import canopy_runstate as runstate
 from canopy_helpers import _gb_toast, _log_event, _number_or
 from canopy_journal import grove_get, grove_set
+from canopy_landrules import LAND_MAPS, beside_line, dried_out, land_spec, line_cells
 from canopy_rules import BARE, GRID_SIZE_PRESETS
-
-RIVER_GROWTH_BONUS = 1.2  # plots beside the river grow 20% faster
-RIVER_DRY_FACTOR = 0.9  # ...and 10% slower while a plot upstream of them on the same bank is bare
 
 LAND_SETS = (
     ("river", "River maps",
      "A river runs down one column. Plots beside it grow about 20% faster. It flows downwards: clear a plot on a "
      "bank and the plots below it on that bank grow about 10% slower until it is replanted."),
+    ("road", "Road maps",
+     "An access road splits the forest. A plot beside it is cheaper to clear (its soil loses 20% less), but "
+     "wildlife builds up 20% slower on both sides. Their goals ask for harvested income as well."),
 )
-# line: ("col" or "row", number). Goals are per plot, so every map size is judged the same way.
-LAND_MAPS = {
-    "split_creek": {"set": "river", "title": "Split Creek", "grid": "normal", "line": ("col", 2), "standing": 100},
-    "willow_run": {"set": "river", "title": "Willow Run", "grid": "small", "line": ("col", 1), "standing": 140},
-    "otter_bend": {"set": "river", "title": "Otter Bend", "grid": "large", "line": ("col", 4), "standing": 110},
-}
+
 LAND_BEST_KEY = "land_best"  # browser storage (grove): {map id: fewest seconds}, never in a save
 
 land_run = {"ticks": 0, "done": None}
-
-
-def land_spec():
-    return LAND_MAPS.get(runstate.land_map)
-
-
-def land_kind():
-    spec = land_spec()
-    return spec["set"] if spec else None
-
-
-def line_cells(spec):
-    """The plot indices the river (or road) covers on this map's grid."""
-    rows, cols = GRID_SIZE_PRESETS[spec["grid"]]
-    axis, number = spec["line"]
-    return [r * cols + c for r in range(rows) for c in range(cols) if (c if axis == "col" else r) == number]
-
-
-def land_tile(index):
-    """"river" when this tile is the water itself, else None."""
-    spec = land_spec()
-    return spec["set"] if spec and index in line_cells(spec) else None
-
-
-def beside_line(index):
-    spec = land_spec()
-    if spec is None:
-        return False
-    row, col = divmod(index, runstate.GRID_COLS)
-    axis, number = spec["line"]
-    return abs((col if axis == "col" else row) - number) == 1
-
-
-def dried_out(index):
-    """True when a plot beside the river has a bare plot upstream (above it) on the same bank."""
-    if land_kind() != "river" or not beside_line(index):
-        return False
-    cols = runstate.GRID_COLS
-    return any(runstate.plots[above].state == BARE and not runstate.plots[above].blocked
-               for above in range(index % cols, index, cols))
-
-
-def land_growth_multiplier(plot):
-    """1.0 everywhere except beside a river on a river map."""
-    if plot.region != "main" or land_kind() != "river" or not beside_line(plot.index):
-        return 1.0
-    return RIVER_GROWTH_BONUS * (RIVER_DRY_FACTOR if dried_out(plot.index) else 1.0)
-
-
-def land_tile_note(index):
-    """The extra words for a plot's card and screen-reader label ("" off these maps)."""
-    if land_kind() == "river" and beside_line(index):
-        if dried_out(index):
-            return "beside the river, drying out: a plot upstream is bare, so it grows 10% slower until that one is replanted"
-        return "beside the river: grows 20% faster"
-    return ""
 
 
 def apply_land_blocks():
@@ -106,7 +45,11 @@ def land_goal_parts():
     plots = [p for p in runstate.plots if not p.blocked]
     have = sum(p.value for p in plots)
     need = spec["standing"] * len(plots)
-    return [(f"standing value {have:.0f} of {need}", have >= need)]
+    parts = [(f"standing value {have:.0f} of {need}", have >= need)]
+    if "income" in spec:
+        wanted = spec["income"] * len(plots)
+        parts.append((f"income {runstate.total_income:.0f} of {wanted}", runstate.total_income >= wanted))
+    return parts
 
 
 def land_best():
@@ -138,10 +81,14 @@ def land_status_text():
     spec = land_spec()
     if spec is None:
         return ""
-    head = f"\U0001F30A {spec['title']}"
+    icon = "\U0001F30A" if spec["set"] == "river" else "\U0001F6E3\ufe0f"
+    head = f"{icon} {spec['title']}"
     if land_run["done"] is not None:
         return f"{head} · ✓ complete in {land_run['done']} ticks. You can keep playing or leave the map."
     parts = [text for text, _met in land_goal_parts()]
+    if spec["set"] == "road":
+        side = [p for p in runstate.plots if not p.blocked and beside_line(p.index)]
+        parts.append(f"wildlife on {sum(1 for p in side if p.has_wildlife())} of {len(side)} roadside plots")
     dry = sum(1 for p in runstate.plots if not p.blocked and dried_out(p.index))
     if dry:
         parts.append(f"{dry} riverside plot{'s' if dry != 1 else ''} drying out")
@@ -154,7 +101,8 @@ def land_maps_json():
     sets = []
     for set_id, title, blurb in LAND_SETS:
         maps = [{
-            "id": map_id, "title": spec["title"], "goal": f"Reach {spec['standing']} standing value a plot",
+            "id": map_id, "title": spec["title"], "goal": f"Reach {spec['standing']} standing value a plot"
+            + (f" and bank {spec['income']} income a plot" if "income" in spec else ""),
             "size": "{} by {}".format(*GRID_SIZE_PRESETS[spec["grid"]]), "best": best.get(map_id),
             "active": runstate.land_map == map_id,
         } for map_id, spec in LAND_MAPS.items() if spec["set"] == set_id]

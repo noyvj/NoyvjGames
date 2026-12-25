@@ -44,7 +44,8 @@ from canopy_hazards import (
 from canopy_helpers import emit_event, _announce, _el, _log_event, _plot_tile_id, _plot_tooltip_detail, soil_band, ui_pref
 from canopy_infopanels import render_info_page, update_changelog_display
 from canopy_labui import render_lab_banner, set_lab_values
-from canopy_land import apply_land_blocks, land_spec, land_status_text, land_tile, land_tile_note, dried_out, beside_line, reset_land_run
+from canopy_land import apply_land_blocks, land_status_text, reset_land_run
+from canopy_landrules import beside_line, dried_out, land_spec, land_tile, land_tile_note
 from canopy_layout import _update_layout_best, apply_layout_to_plots, render_layout_badge
 from canopy_levels import (
     LEVEL_SPECS, _active_poacher_plot, _burn_level_start, _js_window, _level_mode, _level_proxies,
@@ -287,6 +288,10 @@ def render_grid():
                 tile.innerText = "\u25bc"
                 tile.title = "The river. It flows down this column"
                 tile.setAttribute("aria-label", "River, flowing downwards")
+            elif land_tile(plot.index) == "road":  # R4-CA-2: the dashed split line runs along the road
+                tile.className += f" plot-road plot-road--{land_spec()['line'][0]}"
+                tile.title = "The access road. It splits the forest here"
+                tile.setAttribute("aria-label", "Access road, splitting the forest")
             grid_el.appendChild(tile)
             continue
         tile.className = f"plot-tile plot-{plot.state}"
@@ -386,7 +391,7 @@ def render_grid():
         if age_on and plot.state != BARE:
             tooltip += " \u00b7 " + age_words(plot)
         if land_spec() is not None and beside_line(plot.index):  # R4-CA-1: an edge toward the water, and words
-            tile.className += " plot-riverside"
+            tile.className += " plot-riverside" if land_spec()["set"] == "river" else " plot-roadside"
             if dried_out(plot.index):
                 tile.className += " plot-dried"
                 dry_mark = _make_tile_mark("dry-mark", "dry")

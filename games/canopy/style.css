@@ -596,3 +596,10 @@ html[data-theme="light"] .expedition-status { border-left-color: #2e7d46; }
 .plot-tile.plot-riverside { box-shadow: inset 0 0 0 2px #7fd3ff; }
 .plot-tile.plot-dried { box-shadow: none; outline: 2px dashed #ffd27a; outline-offset: -3px; }
 .dry-mark { position: absolute; right: 1px; top: 0; font-size: 0.6rem; font-weight: 700; background: #3a2a0a; color: #ffe2a8; padding: 0 2px; border-radius: 3px; pointer-events: none; }
+
+/* R4-CA-2: the road map. The dashed line is the split; words and the line carry it, not colour alone. */
+.plot-tile.plot-road:disabled { opacity: 1; cursor: default; border: 0; border-radius: 0; background: #4a4640 !important; position: relative; }
+.plot-tile.plot-road::before { display: block; content: ""; position: absolute; }
+.plot-tile.plot-road--col::before { left: calc(50% - 1px); top: 0; bottom: 0; width: 0; border-left: 3px dashed #ffe9a8; }
+.plot-tile.plot-road--row::before { top: calc(50% - 1px); left: 0; right: 0; height: 0; border-top: 3px dashed #ffe9a8; }
+.plot-tile.plot-roadside { box-shadow: inset 0 0 0 2px #d9c9a0; }

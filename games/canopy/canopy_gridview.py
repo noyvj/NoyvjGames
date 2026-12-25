@@ -5,6 +5,7 @@ from js import document
 import canopy_runstate as runstate
 from canopy_clearcut import soil_dip_text
 from canopy_effects import clear_cut_dip_fraction, current_degrade_per_clear
+from canopy_landrules import land_soil_factor
 from canopy_helpers import plot_coordinate_label
 from canopy_plot import payback_line, payback_seasons
 from canopy_rules import (
@@ -50,7 +51,7 @@ def soil_hint_text(plot):
     permanently, and standing value grows in proportion to it."""
     pct = round(plot.productivity_multiplier() * 100)
     floor_pct = round(MIN_PRODUCTIVITY_MULTIPLIER * 100)
-    step_pct = round(current_degrade_per_clear() * 100)
+    step_pct = round(current_degrade_per_clear() * land_soil_factor(plot) * 100)  # R4-CA-2: less beside a road
     return (
         f"Soil quality: this plot's future value grows at {pct}% of the rate of a never-cleared plot. "
         f"Every clear permanently costs {step_pct} points (never below {floor_pct}%), and replanting "
