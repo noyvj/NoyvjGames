@@ -33,7 +33,7 @@ from canopy_forestlog import render_adopt_panel, render_specialist_panel
 from canopy_gbstate import _reset_gb_state
 from canopy_ghost import _bank_ghost, _reset_ghost_session
 from canopy_gridview import (
-    LEAF_BURST_COUNT, UI_PREF_SPRITES_OFF, _make_tile_mark, _plot_tooltip_text, _value_pop_size_class,
+    age_band, age_words, LEAF_BURST_COUNT, UI_PREF_SPRITES_OFF, _make_tile_mark, _plot_tooltip_text, _value_pop_size_class,
     plot_display_color, render_panel, sprite_kind,
 )
 from canopy_hazards import (
@@ -59,7 +59,7 @@ from canopy_regions import (
     _highland_tooltip_text, _wetland_tooltip_text, render_highland_panel, render_highland_stats, render_wetland_panel, render_wetland_stats, wetland_flood_loss_fraction, wetland_flood_warning_active, wetland_plot_flooded, wetland_wildlife_found, reset_biomes, biome_clear, biome_replant, biome_select, render_biome_sections,
 )
 from canopy_rules import (
-    ACCRUING_STATES, BARE, DEGRADE_PER_CLEAR_BY_DIFFICULTY, DIFFICULTY_NORMAL, GRID_SIZE_PRESETS, RECOVERED,
+    REPLANTING, SEASON_CYCLE_TICKS, ACCRUING_STATES, BARE, DEGRADE_PER_CLEAR_BY_DIFFICULTY, DIFFICULTY_NORMAL, GRID_SIZE_PRESETS, RECOVERED,
     SCENARIO_NONE, SPECIES, SPECIES_MANGROVE, STARTING_COMMUNITY_RELATIONS, STATE_ICON, STATE_LABEL,
     SYNERGY_PER_NEIGHBOUR, SYNERGY_REPLANT_FACTOR, UI_PREF_SYNERGY_MARKS_OFF, _is_mature_standing, carbon,
     expedition_meta, mature_neighbour_count, species_planted,
@@ -73,7 +73,7 @@ from canopy_tend import _heart_tree_aura, collect_golden_seedling, render_tend_p
 from canopy_valuation import standing_forest_value
 from canopy_vault import vault_crews_text, vault_summary_text
 from canopy_worldvars import (
-    CHALLENGE_NONE, CHALLENGE_NO_HIGHLAND, CHALLENGE_SPECS, HIGHLAND_COLS, HIGHLAND_ROWS,
+    UI_PREF_AGE_OVERLAY, CHALLENGE_NONE, CHALLENGE_NO_HIGHLAND, CHALLENGE_SPECS, HIGHLAND_COLS, HIGHLAND_ROWS,
     HIGHLAND_UNLOCK_STANDING_VALUE_THRESHOLD, MATURE_LETTER, PACE_NORMAL, REQUEST_PACE_FACTOR,
     RIVAL_BUYOUT_COST, STATE_LETTER, UI_PREF_PLOT_CONTRAST, UI_PREF_SOIL_OVERLAY, WETLAND_COLS,
     WETLAND_FLOOD_INTERVAL_TICKS, WETLAND_FLOOD_LOSS_YOUNG, WETLAND_ROWS,
@@ -259,6 +259,7 @@ def render_grid():
     storm_rows = _storm_warning_rows()
     contrast_on = ui_pref(UI_PREF_PLOT_CONTRAST) == "true"  # B-8
     soil_on = ui_pref(UI_PREF_SOIL_OVERLAY) == "true"  # B-10
+    age_on = ui_pref(UI_PREF_AGE_OVERLAY) == "true"  # R4-CA-10
     for plot in runstate.plots:
         tile = document.createElement("button")
         tile.id = _plot_tile_id(plot.index)
@@ -353,7 +354,14 @@ def render_grid():
             soil_mark = _make_tile_mark("soil-badge", str(soil_pct))
             soil_mark.setAttribute("aria-hidden", "true")
             tile.appendChild(soil_mark)
+        if age_on and plot.state != BARE:  # R4-CA-10: a tint by age with the age printed (seasons stood)
+            seasons = plot.ticks_intact // SEASON_CYCLE_TICKS
+            age_mark = _make_tile_mark(f"age-mark age-mark--{age_band(plot)}", "new" if plot.state == REPLANTING else f"{seasons}s")
+            age_mark.setAttribute("aria-hidden", "true")
+            tile.appendChild(age_mark)
         tooltip = _plot_tooltip_text(plot)
+        if age_on and plot.state != BARE:
+            tooltip += " \u00b7 " + age_words(plot)
         terrain = expedition_terrain.get(plot.index) if runstate.current_expedition is not None else None
         if terrain:  # GB-3: the map's soil, as a triangle mark and words (never colour alone)
             tile.className += f" plot-terrain plot-terrain--{terrain}"

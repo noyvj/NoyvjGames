@@ -99,6 +99,7 @@ function watchWildlifeLog(pyodide) {
 // Page-only features (both layouts), loaded once the game has drawn. Each file builds its own controls.
 const CANOPY_EXTRA_SCRIPTS = [
   "paint.js",
+  "view-tools.js",
 ];
 
 function loadExtraScripts() {

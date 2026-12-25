@@ -7,7 +7,7 @@ from canopy_clearcut import soil_dip_text
 from canopy_effects import clear_cut_dip_fraction, current_degrade_per_clear
 from canopy_helpers import plot_coordinate_label
 from canopy_rules import (
-    BARE, MIN_PRODUCTIVITY_MULTIPLIER, REPLANTING, SPECIALIZATION_LABEL, STATE_LABEL, VALID_ACTIONS,
+    BARE, MIN_PRODUCTIVITY_MULTIPLIER, REPLANTING, SEASON_CYCLE_TICKS, SPECIALIZATION_LABEL, STATE_LABEL, VALID_ACTIONS,
 )
 
 
@@ -104,6 +104,20 @@ LEAF_BURST_COUNT = 6
 # plot's growth stage, tinted by the season, with a slow sway that stops for reduced motion and performance mode. The
 # state icons, hatch patterns and letters stay, so nothing relies on the sprite or on colour.
 UI_PREF_SPRITES_OFF = "canopy-sprites-off"
+
+
+def age_band(plot):
+    """R4-CA-10: 0 fragile young growth (under a season), 1 young (under 3), 2 settled, 3 old (8 seasons or more)."""
+    seasons = plot.ticks_intact // SEASON_CYCLE_TICKS
+    return 0 if seasons < 1 else 1 if seasons < 3 else 2 if seasons < 8 else 3
+
+
+def age_words(plot):
+    if plot.state == REPLANTING:
+        return "age: just planted"
+    seasons = plot.ticks_intact // SEASON_CYCLE_TICKS
+    names = ("fragile young growth", "young trees", "settled trees", "old trees")
+    return f"age: {seasons} season{'s' if seasons != 1 else ''} ({names[age_band(plot)]})"
 
 
 def sprite_kind(plot):

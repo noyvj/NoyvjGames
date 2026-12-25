@@ -3,8 +3,21 @@
 import canopy_runstate as runstate
 from canopy_handlers_core import on_clear, on_replant
 from canopy_handlers_panels import on_adopt_plot
+from canopy_helpers import _write_local_storage_item, ui_pref
 from canopy_renderer import render
 from canopy_survey import _survey_find, survey_queue
+from canopy_worldvars import UI_PREF_AGE_OVERLAY
+
+
+def set_age_overlay(on):
+    """R4-CA-10: the tree-age view, remembered on this device."""
+    _write_local_storage_item(UI_PREF_AGE_OVERLAY, "true" if on else "false")
+    render()
+    return bool(on)
+
+
+def age_overlay_on():
+    return ui_pref(UI_PREF_AGE_OVERLAY) == "true"
 
 
 def paint_plot(kind, index):

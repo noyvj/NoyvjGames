@@ -240,6 +240,7 @@ REQUEST_PACE_LABEL = {PACE_RELAXED: "Relaxed requests", PACE_NORMAL: "Normal req
 # --- B-8 / B-10 / B-26: display options stored per browser (settings.js writes them) ---
 UI_PREF_PLOT_CONTRAST = "canopy-plot-contrast"
 UI_PREF_SOIL_OVERLAY = "canopy-soil-overlay"
+UI_PREF_AGE_OVERLAY = "canopy-age-overlay"  # R4-CA-10
 UI_PREF_COACH = "canopy-coach-hints"  # B-27, opt-in
 UI_PREF_NUMBER_FORMAT = "canopy-number-format"
 NUMBER_FORMAT_STANDARD = "standard"  # one decimal, as the game always showed numbers
