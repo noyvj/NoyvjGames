@@ -48,3 +48,13 @@ html[data-skin] .section, html[data-skin] button.secondary, html[data-skin] .cli
   border-color: var(--skin) !important; }
 html[data-skin] .meter-fill { background: var(--skin) !important; }
 html[data-skin] h1 { color: color-mix(in srgb, var(--skin) 55%, currentColor); }
+
+/* R4-PS-15: resource tints. Light on dark, darkened on a light screen. */
+.ft-tint-Earth { --tint: #ffb59a; --shade: #8f3a1c; } .ft-tint-Mars { --tint: #a9deff; --shade: #14577f; }
+.ft-tint-Moon { --tint: #ddd6c8; --shade: #5b5346; } .ft-tint-Venus { --tint: #ffe07a; --shade: #6f5200; }
+.ft-tint-AsteroidBelt { --tint: #e8eff7; --shade: #43515f; } .ft-tint-Pluto { --tint: #f2bcdc; --shade: #86305f; }
+.ft-tint-JupiterMoons { --tint: #cfc0ff; --shade: #4a3599; } .ft-tint-SaturnMoons { --tint: #a8f0c6; --shade: #12633a; }
+html[data-tints="on"] .ft-tint-text { color: var(--tint) !important; -webkit-text-fill-color: var(--tint); }
+html[data-tints="on"][data-theme="light"] .ft-tint-text { color: var(--shade) !important; -webkit-text-fill-color: var(--shade); }
+.ft-window .ft-tint-text { color: var(--tint) !important; -webkit-text-fill-color: var(--tint); }
+.ft-swatch { display: inline-block; width: 0.9rem; height: 0.9rem; margin-right: 0.4rem; border: 1px solid #fff; border-radius: 3px; background: var(--tint); }
