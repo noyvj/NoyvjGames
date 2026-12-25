@@ -98,3 +98,53 @@
     },
   });
 })();
+
+// R4-PS-26: transfer windows. Distances are read from Wikidata when you first open this (nothing about you is sent);
+// the stored figures are used if it cannot be reached.
+(function () {
+  "use strict";
+  const ft = window.SolFt;
+  const IDS = { Q313: "Venus", Q111: "Mars", Q596: "Ceres", Q319: "Jupiter", Q193: "Saturn", Q339: "Pluto" };
+  const UNITS = { Q1811: 1, Q828224: 1 / 149597870.7 };
+  let asked = false;
+
+  function fetchDistances() {
+    asked = true;
+    const query = "SELECT ?item ?v ?unit WHERE { VALUES ?item {" + Object.keys(IDS).map((q) => "wd:" + q).join(" ") +
+      "} ?item p:P2233/psv:P2233 [wikibase:quantityAmount ?v; wikibase:quantityUnit ?unit]. }";
+    fetch("https://query.wikidata.org/sparql?format=json&query=" + encodeURIComponent(query))
+      .then((response) => (response.ok ? response.json() : Promise.reject(new Error("bad answer"))))
+      .then((data) => {
+        const found = {};
+        data.results.bindings.forEach((row) => {
+          const name = IDS[row.item.value.split("/").pop()];
+          const factor = UNITS[row.unit.value.split("/").pop()];
+          if (name && factor) found[name] = Number(row.v.value) * factor;
+        });
+        ft.act("windows", "distances", Object.entries(found).map(([k, v]) => k + "=" + v).join(";"));
+      })
+      .catch(() => { /* the stored figures stand */ });
+  }
+
+  ft.register({
+    id: "windows", title: "Windows", group: "Trade", about: "Time a launch so the planets line up",
+    render(body, data, act) {
+      if (!asked) fetchDistances();
+      body.append(ft.para("Leave Earth on a day when the destination leads by the right angle. A booked window makes depot shipments keep 85%."),
+        ft.el("div", { class: "ft-row", role: "group", "aria-label": "Destination" }, data.destinations.map((d) =>
+          ft.button(d, () => act("to", d), { key: "to-" + d, pressed: data.to === d }))),
+        ft.para("Distance from the Sun: " + data.au + " AU (" + (data.live ? "read from Wikidata" : "stored figure") + "). Flight: " +
+          data.flight + " days. A window every " + data.cycle + " days or so."),
+        ft.para("Day " + data.day + ". " + data.to + " leads by " + data.lead + "°; it needs to lead by " + data.need + "° (within " + data.limit + "°)."),
+        ft.para(Math.abs(data.gap) <= data.limit ? "Window open." : "Off by " + Math.abs(data.gap) + "°.", Math.abs(data.gap) <= data.limit ? "ft-text ft-open" : "ft-text"),
+        ft.el("div", { class: "ft-row", role: "group", "aria-label": "Move the departure day" }, data.steps.map((s) =>
+          ft.button((s > 0 ? "+" : "") + s, () => act("step", s), { key: "step" + s }))),
+        ft.el("div", { class: "ft-row" }, [
+          ft.button("Fuel", () => act("fuel"), { key: "fuel", pressed: data.extra, title: "Extra fuel widens the window to 15 degrees, for " + data.fuel + " Iron" }),
+          ft.button("Book", () => act("book"), { key: "book" }),
+        ]),
+        ft.para("Booked shipments left: " + data.booked + ". Circles and day-0 positions are simplified for the game.", "ft-note"),
+        ft.el("a", { href: "https://www.wikidata.org/wiki/Property:P2233", target: "_blank", rel: "noopener", text: "Source: Wikidata" }));
+    },
+  });
+})();
