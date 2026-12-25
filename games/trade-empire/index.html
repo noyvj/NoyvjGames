@@ -118,6 +118,7 @@
       <button id="summary-toggle-button" class="secondary" type="button">📊 Summary</button>
       <button id="charter-toggle-button" class="secondary" type="button" aria-controls="charter-panel" aria-expanded="false">📜 Charter</button>
       <button id="captains-toggle-button" class="secondary" type="button" aria-controls="captains-panel" aria-expanded="false">🎖️ Captains</button>
+      <button id="album-toggle-button" class="secondary" type="button" aria-controls="album-panel" aria-expanded="false">💌 Colonies</button>
       <button id="lab-toggle-button" class="secondary" type="button" aria-controls="lab-panel" aria-expanded="false">🛠️ Fleet Lab</button>
       <button id="desk-toggle-button" class="secondary" type="button" aria-controls="desk-panel" aria-expanded="false">🏛️ Market Desk</button>
       <button id="chain-toggle-button" class="secondary" type="button" aria-controls="chain-panel" aria-expanded="false">🔗 Chain Builder</button>
@@ -253,6 +254,10 @@
       <ol id="charter-career-list" class="charter-career" aria-label="Completed charters, newest first"></ol>
     </div>
 
+    <div id="album-panel" class="section album-panel" hidden>
+      <p class="panel-label">Colony album</p>
+      <div id="album-body"></div>
+    </div>
     <div id="captains-panel" class="section captains-panel" hidden>
       <p class="panel-label">Fleet Captains
         <details class="info-toggle"><summary>i</summary><p>A ship that becomes a veteran hauler (five round trips on one route) earns a captain's seat for the rest of the charter. You choose which of the four captains to post there. Every captain has a perk and a trade-off, serves on one ship at a time, and can be moved to a different ship once per charter. Nothing is random.</p></details>

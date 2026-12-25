@@ -16,6 +16,7 @@ from trade_colony import (
 )
 from trade_crises import _crisis_clear
 from trade_founding import LEGACY_MAX_LEVEL
+from trade_keepsakes import load_album
 from trade_loadparts import (
     _load_blackout, _load_blueprints, _load_captains, _load_cartel, _load_charter, _load_exchange,
     _load_expedition, _load_ghost, _load_guild, _load_hub, _load_meridian, _load_records, _load_weather,
@@ -245,6 +246,7 @@ def _apply_state(data):
     _load_cartel(data.get("cartel"))
     _load_blackout(data.get("blackout"))
     _load_weather(data.get("weather"))
+    load_album(data.get("album"))
     price_memory.clear()
     memory_raw = data.get("price_memory")
     if isinstance(memory_raw, dict):

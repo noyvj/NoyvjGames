@@ -6,6 +6,7 @@
     ["summary-panel", "summary-toggle-button", "Summary"],
     ["charter-panel", "charter-toggle-button", "Charter"],
     ["captains-panel", "captains-toggle-button", "Fleet Captains"],
+    ["album-panel", "album-toggle-button", "Colony album"],
     ["lab-panel", "lab-toggle-button", "Fleet Lab"],
     ["desk-panel", "desk-toggle-button", "Market Desk"],
     ["chain-panel", "chain-toggle-button", "Chain Builder"],
@@ -19,7 +20,7 @@
       ["settings-toggle-button", "⚙️"]
     ],
     "menu": [
-      {"heading": "Empire", "ids": ["modes-open-button", "captains-toggle-button", "lab-toggle-button", "desk-toggle-button", "chain-toggle-button", "sandbox-toggle-button", "watch-toggle-button", "strategy-toggle-button"]},
+      {"heading": "Empire", "ids": ["modes-open-button", "captains-toggle-button", "album-toggle-button", "lab-toggle-button", "desk-toggle-button", "chain-toggle-button", "sandbox-toggle-button", "watch-toggle-button", "strategy-toggle-button"]},
       {"heading": "Help", "ids": ["tutorial-restart-button", "howto-toggle-button", "credits-link"]},
       {"heading": "Records", "ids": ["changelog-toggle-button", "te-save-files-button"]}
     ]

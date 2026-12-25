@@ -415,6 +415,12 @@
 .ship-captain { margin: 4px 0; font-size: 0.82rem; line-height: 1.4; }
 .captain-quote { font-style: italic; opacity: 0.85; }
 .captains-panel { text-align: left; }
+.album-panel { text-align: left; }
+.album-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.5rem; }
+.album-card { border: 1px solid rgba(160, 175, 230, 0.3); border-radius: 8px; padding: 0.4rem 0.6rem; min-width: 0; }
+.album-card p { margin: 0.2rem 0; }
+.album-wishes { margin: 0.2rem 0; padding-left: 0; list-style: none; }
+.album-goal { font-size: 0.85em; opacity: 0.85; }
 .captain-roster { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.75rem; margin-top: 0.5rem; }
 .captain-row { border: 1px solid rgba(140, 160, 255, 0.18); border-radius: 8px; padding: 0.5rem 0.6rem; }
 .captain-status { margin: 0 0 0.25rem; font-size: 0.85rem; line-height: 1.45; }

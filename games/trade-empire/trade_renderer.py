@@ -4,6 +4,7 @@ from js import document
 
 import trade_runstate as runstate
 from trade_achievements import _sync_earned_and_toast, update_achievements_display
+from trade_album_ui import render_album
 from trade_blackout import render_blackout
 from trade_blueprints import render_blueprint_options
 from trade_cartel import render_desk
@@ -98,6 +99,7 @@ def render():
     render_desk()
     render_chain()  # J-5
     render_modes()  # GN-17
+    render_album()  # R4-PE
     throughput_el = document.getElementById("throughput-display")
     if throughput_el is not None:
         throughput_el.innerText = throughput_text()

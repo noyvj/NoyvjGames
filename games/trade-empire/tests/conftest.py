@@ -107,7 +107,10 @@ ELEMENT_IDS = [
     "ledger-ribbon",
     "throughput-display",
     "captains-toggle-button",
+    "album-toggle-button",
+    "album-body",
     "captains-panel",
+    "album-panel",
     "captains-summary-display",
     # Blackout (J-29/J-30).
     "blackout-toggle-button",

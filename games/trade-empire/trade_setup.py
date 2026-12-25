@@ -10,6 +10,7 @@ from trade_achievements import (
 from trade_blackout import BLACKOUT_INTEL
 from trade_blueprints import BLUEPRINT_MAX_DESIGNS, BLUEPRINT_STAT_KEYS
 from trade_captains import CAPTAINS
+from trade_album_ui import on_toggle_album
 from trade_cartel import on_toggle_desk
 from trade_chain_rules import CHAIN_MAX_PRODUCTS, CHAIN_MAX_STAGES
 from trade_chain_ui import (
@@ -135,6 +136,7 @@ def setup():
     document.getElementById("weather-toggle-button").addEventListener("click", create_proxy(on_toggle_weather))
     document.getElementById("lab-toggle-button").addEventListener("click", create_proxy(on_toggle_lab))
     document.getElementById("desk-toggle-button").addEventListener("click", create_proxy(on_toggle_desk))
+    document.getElementById("album-toggle-button").addEventListener("click", create_proxy(on_toggle_album))
     document.getElementById("crisis-restart-button").addEventListener("click", create_proxy(on_crisis_restart))
     document.getElementById("crisis-leave-button").addEventListener("click", create_proxy(on_crisis_leave))
     for crisis_id in CRISES:
