@@ -468,3 +468,14 @@ def test_the_cross_section_follows_the_town_and_hides_layers(game_env):
     click(game_env, "cutaway:layer", "fish")
     assert "cut-layer--fish" not in body.innerHTML and "cut-layer--pipes" in body.innerHTML
     click(game_env, "cutaway:layer", "fish")
+
+
+def test_the_low_poly_coast_is_given_the_live_water_level(game_env):
+    m, state = game_env.module, game_env.state
+    state.sea_level = 32.0
+    m.render()
+    data = m.coast3d_data(state)
+    assert data["sea"] == 32.0 and len(data["rows"]) == 6 and data["rows"][0]["h"] > data["rows"][5]["h"]
+    assert "2 of 6 rows under water" in m.coast3d_words(state)
+    body = game_env.elements["hb-coast3d-body"].innerHTML
+    assert "data-coast3d=" in body and "Turn left" in body

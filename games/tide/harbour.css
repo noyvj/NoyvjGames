@@ -108,3 +108,6 @@ html[data-reduced-motion="true"] .lapse-lines li, html[data-reduced-motion="true
 .cut-pump { fill: #d9a21b; stroke: #3b2f1e; } .cut-fish { fill: #ffd27a; stroke: #7a4a00; }
 .cut-weed { fill: none; stroke: #2f8f4e; stroke-width: 6; stroke-linecap: round; } .cut-coral { fill: #e8788a; stroke: #8a2f44; }
 .cut-tank { fill: #cfe9e4; stroke: #1f5f55; } .cut-turbine { fill: none; stroke: #f2f2f2; stroke-width: 4; stroke-linecap: round; }
+
+/* R4-PI-29 low-poly coast: sideways drags turn it, vertical swipes still scroll the page. */
+.coast3d { width: 100%; height: auto; display: block; touch-action: pan-y; cursor: grab; border-radius: 0.4rem; background: #bfe3f5; }
