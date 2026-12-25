@@ -85,3 +85,4 @@ html.reduce-motion[data-level="gothic_hollow"] #plot-grid .plot-tile { animation
 .tale-text { font-size: 0.95rem; }
 .tale-choices { display: flex; flex-direction: column; gap: 0.3rem; }
 .tale-choices .grove-button { text-align: left; margin: 0; }
+.forest-3d { width: 100%; max-width: 640px; aspect-ratio: 16 / 11; touch-action: pan-y; cursor: grab; background: linear-gradient(#a9c9d8, #dfe8d0); border-radius: 10px; align-self: center; }

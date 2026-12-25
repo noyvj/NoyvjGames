@@ -127,6 +127,7 @@ const CANOPY_EXTRA_SCRIPTS = [
   "grove-valley.js",
   "grove-tales.js",
   "grove-voices.js",
+  "grove-3d.js",
 ];
 
 function loadExtraScripts() {

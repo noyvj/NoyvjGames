@@ -42,7 +42,7 @@
 
   function register(spec) {
     specs.set(spec.id, spec);
-    if (!panel.hidden && !openId) draw();
+    if (!panel.hidden && (!openId || openId === spec.id)) draw();
   }
 
   function drawList() {

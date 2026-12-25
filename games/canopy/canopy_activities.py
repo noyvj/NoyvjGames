@@ -432,3 +432,12 @@ def ramp_second():
 
 def ramp_json():
     return json.dumps({"offer": ramp_offer(), "stage": ramp_stage(), "last": RAMP_LAST_STAGE})
+
+
+# --- R4-PC-14: what the low-poly 3D view draws -----------------------------------------------------------------------
+def view3d_json():
+    cols = runstate.GRID_COLS
+    return json.dumps({"cols": cols, "rows": -(-len(runstate.plots) // cols), "selected": runstate.selected_index, "plots": [{
+        "index": p.index, "label": plot_coordinate_label(p.index), "state": p.state, "species": p.species or "standard",
+        "grown": round(min(1.0, p.ticks_intact / MATURITY_TICKS), 2), "wild": p.has_wildlife(),
+    } for p in runstate.plots if not p.blocked]})
