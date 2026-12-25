@@ -26,3 +26,17 @@ def test_robot_logs_fill_in_as_you_play_and_remember_the_mistake(game_env):
     saved = m.get_state()
     m.load_state(saved)
     assert m.get_state()["robot_log"] == ["Earth:arrive", "Earth:gen", "Earth:rec"]
+
+
+def test_forty_quips_none_about_self_harm_and_the_warden_arrives_slowly(game_env):
+    m = game_env.module
+    lines = m.GOVERNOR_QUIPS + m.LOG_QUIPS
+    assert len(lines) == 40 == len(set(lines))
+    assert not any(word in line.lower() for line in lines for word in ("suicide", "kill", "hurt", "die ", "self-harm"))
+    m.runstate.completed_tiers = 2
+    m.lifetime_generators_built = 31
+    m.check_voices()
+    log = [e for e in m.story_log if e.startswith(("warden:", "quip:"))]
+    assert log == ["warden:0", "quip:0"]
+    m.check_voices()
+    assert "warden:1" in m.story_log and "quip:1" in m.story_log and "warden:2" not in m.story_log

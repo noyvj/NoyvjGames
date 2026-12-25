@@ -34,3 +34,21 @@
     },
   });
 })();
+
+// R4-PS-16: the Governor's dry remarks, under its controls.
+(function () {
+  "use strict";
+  const ft = window.SolFt;
+  const ui = window.SolUI;
+
+  ui.ready.then(() => {
+    const line = ft.el("p", { class: "ft-note", id: "ft-quip" });
+    document.getElementById("governor").appendChild(line);
+    ui.addSetting("sol-quips", "Governor remarks", true, (on) => { line.hidden = !on; });
+    line.hidden = !ui.get("sol-quips", true);
+    ft.every(() => {
+      const text = ft.read("voices").governor;
+      if (text && line.textContent !== "“" + text + "”") line.textContent = "“" + text + "”";
+    });
+  });
+})();

@@ -164,7 +164,7 @@ def render_story_log():
     panel = document.getElementById("captains-log")
     list_el = document.getElementById("captains-log-list")
     lines = story_log_lines()
-    own = [line for line in (story_line(e) for e in story_log if not e.startswith("rumor:")) if line]
+    own = [line for line in (story_line(e) for e in story_log if not e.startswith(("rumor:", "quip:"))) if line]
     latest.hidden = not own  # the rival ticker stays in the log list, never in the headline line
     latest.innerText = f"Captain's log: {own[-1]}" if own else ""
     panel.hidden = not lines

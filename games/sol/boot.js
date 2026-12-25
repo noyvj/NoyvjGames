@@ -21,6 +21,7 @@ const SOL_PY_MODULES = [
   "sol_riddles.py",
   "sol_achievements.py",
   "sol_mastery.py",
+  "sol_voices.py",
   "sol_panels.py",
   "sol_statsview.py",
   "sol_planner.py",

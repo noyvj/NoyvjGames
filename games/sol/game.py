@@ -75,6 +75,7 @@ _PART_NAMES = (
     "sol_riddles",
     "sol_achievements",
     "sol_mastery",
+    "sol_voices",
     "sol_panels",
     "sol_statsview",
     "sol_planner",
