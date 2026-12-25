@@ -24,6 +24,11 @@ SEAWEED_COST, SEAWEED_UPTAKE, SEAWEED_UPKEEP, SEAWEED_MAX = 40, 0.6, 2, 6
 field("seaweed", 0, c_int(0, SEAWEED_MAX))
 
 
+# R4-TI-5: a hatchery. Larvae die at far lower acidity than adult fish and feel it at once (no lag): an early warning.
+HATCHERY_COST, HATCHERY_INCOME, HATCHERY_MAX, HATCHERY_SAFE, HATCHERY_DIE = 60, 12, 3, 8.0, 20.0
+field("hatchery", 0, c_int(0, HATCHERY_MAX))
+
+
 class SettlementCoastMixin:
     """A fourth part of SettlementState; `_coast_init()` is called at the end of the town `__init__`."""
 
@@ -82,6 +87,18 @@ class SettlementCoastMixin:
             self.funds -= paid
             parts["funds"].append((label, -paid))
 
+    # ---- R4-TI-5 hatchery ------------------------------------------------
+    def build_hatchery(self):
+        level = hget(self, "hatchery")
+        if not self.extras_ok() or level >= HATCHERY_MAX or not self.pay(HATCHERY_COST, "Hatchery"):
+            return False
+        hset(self, "hatchery", level + 1)
+        self._log_ticker(f"The hatchery is now level {level + 1}.")
+        return True
+
+    def hatchery_health(self):
+        return max(0.0, min(1.0, (HATCHERY_DIE - self.acidity) / (HATCHERY_DIE - HATCHERY_SAFE)))
+
     def _advance_coast(self, newly_flooded):
         """Runs once per resolved season after storms; returns breakdown parts to add."""
         parts = {"funds": [], "acidity": []}
@@ -90,6 +107,16 @@ class SettlementCoastMixin:
         if farms:
             parts["acidity"].append(("Seaweed farms pulling it down", -farms * SEAWEED_UPTAKE))
             self.upkeep(farms * SEAWEED_UPKEEP, "Seaweed upkeep", parts)
+        level = hget(self, "hatchery")
+        if level:
+            health = self.hatchery_health()
+            earned = level * HATCHERY_INCOME * health
+            if earned:
+                self.funds += earned
+                parts["funds"].append(("Hatchery", earned))
+            if health < 1.0:
+                self._log_ticker(f"Hatchery warning: the young are struggling at acidity {self.acidity:.1f} "
+                                 f"({health * 100:.0f}% survive). Adult fish will feel this water in {self._effective_fish_lag()} seasons.")
         return parts
 
     def _advance_stock(self):

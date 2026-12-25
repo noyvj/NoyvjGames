@@ -3,7 +3,7 @@ tide_model_coast.py."""
 
 from tide_keep import button, hget, note, section
 from tide_model_coast import (
-    QUOTA_LEVELS, SEAWEED_COST, SEAWEED_MAX, SEAWEED_UPKEEP, SEAWEED_UPTAKE, STOCK_FULL_CATCH,
+    HATCHERY_COST, HATCHERY_DIE, HATCHERY_INCOME, HATCHERY_MAX, HATCHERY_SAFE, QUOTA_LEVELS, SEAWEED_COST, SEAWEED_MAX, SEAWEED_UPKEEP, SEAWEED_UPTAKE, STOCK_FULL_CATCH,
 )
 
 
@@ -61,3 +61,26 @@ def seaweed_act(state, name, arg):
 
 
 section("seaweed", "works", "Seaweed farms", "Seaweed soaks up a little acidity nearby. A second way to fight acidification, besides spending on reduction.", seaweed_body, seaweed_act)
+
+
+# ---- R4-TI-5 hatchery ------------------------------------------------------
+def hatchery_body(state):
+    if locked(state):
+        return locked(state)
+    level = hget(state, "hatchery")
+    health = state.hatchery_health()
+    label = "Hatchery complete" if level >= HATCHERY_MAX else f"{'Open' if not level else 'Enlarge'} the hatchery ({HATCHERY_COST})"
+    warning = ""
+    if health < 1.0:
+        warning = note("Early warning: larvae are dying. The adult fish catch follows years later.", "reef-warning")
+    return (note(f"Level {level} of {HATCHERY_MAX}. Each level earns {HATCHERY_INCOME} funds a season while the young survive.")
+            + meter(health * 100, f"Larvae surviving at acidity {state.acidity:.1f}: {health * 100:.0f}%") + warning
+            + note(f"In this game larvae are safe below acidity {HATCHERY_SAFE:g} and all die at {HATCHERY_DIE:g}; adult fish cope far longer.")
+            + f'<div class="hb-row">{button("hatchery", "build", label, off=level >= HATCHERY_MAX or state.funds < HATCHERY_COST)}</div>')
+
+
+def hatchery_act(state, name, arg):
+    return f"Hatchery level {hget(state, 'hatchery')}." if state.build_hatchery() else "Cannot build the hatchery now."
+
+
+section("hatchery", "works", "Hatchery", "A shellfish and fish nursery. Its young die first when the water turns, so it warns you early.", hatchery_body, hatchery_act)

@@ -58,3 +58,15 @@ def test_seaweed_farms_cost_take_up_acid_and_save(game_env):
 
 def state_mix(env):
     return env.module.OUTPUT_MIX[env.state.output_mix]["acidity_multiplier"]
+
+
+def test_hatchery_dies_before_the_adult_fish_and_earns_while_healthy(game_env):
+    state = game_env.state
+    state.funds = 1000
+    assert state.build_hatchery()
+    state.advance_season()
+    assert ("Hatchery", 12.0) in state.last_breakdown["funds"]["parts"]
+    state.acidity = 14.0
+    assert state.hatchery_health() == 0.5 and state.fish_yield_multiplier() == 1.0
+    state.acidity = 25.0
+    assert state.hatchery_health() == 0.0
