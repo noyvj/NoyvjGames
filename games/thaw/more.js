@@ -170,5 +170,23 @@
     },
   });
 
+  // Orla's log: newest first, with one line about the run on screen.
+  P.addTab({
+    id: "orla", label: "Orla's log",
+    badge: function (s) { return " " + s.orla.entries.length + "/" + s.orla.of; },
+    draw: function (host, s) {
+      host.appendChild(el("p", "more-orla", "Orla: “" + s.orla.comment + "”"));
+      host.appendChild(el("p", "", "Entries open as your runs reach further rounds, and stay open."));
+      const list = el("ul", "more-list");
+      s.orla.entries.slice().reverse().forEach(function (entry) {
+        const row = el("li", "");
+        row.appendChild(el("strong", "", "Round " + entry.round));
+        row.appendChild(el("span", "more-orla", entry.text));
+        list.appendChild(row);
+      });
+      host.appendChild(list);
+    },
+  });
+
   window.ThawMore = P;
 })();

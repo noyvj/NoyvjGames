@@ -99,3 +99,18 @@ def test_a_short_team_comes_back_and_a_good_one_is_counted_once(game_env):
     for _ in range(2):
         assert json.loads(thaw_more.mission_send(0, json.dumps(good[0]), json.dumps(good[1])))["ok"]
     assert _state()["missions"]["done"] == 1
+
+
+def test_orlas_log_opens_with_rounds_and_comments_on_the_run(game_env):
+    import thaw_fieldrules as rules
+
+    first = _state()["orla"]
+    assert [e["round"] for e in first["entries"]] == [1] and "quiet start" in first["comment"].lower()
+    game_env.module.region.invest("preserve")
+    assert "north pit" in _state()["orla"]["comment"]
+    for _ in range(6):
+        game_env.module.region.advance_round()
+    later = _state()["orla"]
+    assert len(later["entries"]) == 7 and later["of"] == len(rules.LOG_ENTRIES)
+    melting = rules.orla_comment({"round": 9, "melting": True, "protect": 0, "output": 3, "saved": 0.0})
+    assert "not too late" in melting

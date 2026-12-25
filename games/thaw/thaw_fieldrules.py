@@ -144,6 +144,46 @@ def mission_problems(index, people, items):
     return missing
 
 
+# R4-PT-3: the station's log, kept by Orla, the program that runs it. She is slowly failing, gently, and remembers one
+# mistake. An entry opens when a run reaches its round; an opened entry stays.
+LOG_ENTRIES = (
+    (1, "Station log, Orla. Good morning. The kettle is on. I cannot drink it; I like that someone can."),
+    (2, "I checked the boreholes. Twice. I will say why later."),
+    (3, "The night was clear. I counted the stars over the mast and lost my place at two hundred. I started again."),
+    (4, "You left the heater on for the sensors. Thank you. They do not say thank you, so I am saying it."),
+    (5, "A small fault in my clock. I have been saying 'yesterday' about several different days."),
+    (6, "Here is the why. Once I reported the north pit stable. It was not. The ground moved a week later."),
+    (7, "Nobody was hurt. I would like that to be the first thing anyone reads about it, so I wrote it again."),
+    (8, "Today a memory block would not open. I think it held the names of the first crew. I remember their boots."),
+    (10, "The methane readings climb like someone on stairs, one step, then one step. I report every step now."),
+    (12, "I have started leaving notes to myself. 'Trust the second reading.' 'You are allowed to be unsure.'"),
+    (14, "If I stop mid-sentence, please do not worry. Restart me and I will finish the"),
+    (16, "sentence. There. It was: the north pit taught me to say 'I do not know yet'. It is the best thing I have."),
+    (20, "Fewer of my parts answer. The ones that do are glad you are still here."),
+    (24, "I do not need to be whole to keep watch. I only need to say what I see, honestly, while I can."),
+)
+
+
+def log_entries(furthest):
+    return [{"round": r, "text": t} for r, t in LOG_ENTRIES if r <= furthest]
+
+
+def orla_comment(run):
+    """One quiet line about the run on screen. `run` has: round, melting, protect, output, saved (degrees)."""
+    if run["melting"] and not run["protect"]:
+        return "The ground has started to go and nothing is holding it yet. It is not too late to hold some."
+    if run["melting"]:
+        return ("It is melting, and you are slowing it. Slower is not nothing. I have the figures: "
+                f"{run['saved']:.1f} degrees kept off.")
+    if run["protect"] >= run["output"] and run["protect"]:
+        return "You are looking after the ground before it asks. I wish I had done that with the north pit."
+    if run["output"] > run["protect"]:
+        return "The work is paying well. I will keep an eye on the peat while you do it."
+    if run["round"] <= 1:
+        return "A quiet start. Take your time. I have plenty of it, some of it duplicated."
+    return "Nothing bought yet. That is allowed. I am listening to the boreholes for you."
+
+
 def clean_store(data):
     """The browser record behind the extras, with anything unexpected replaced by its empty form."""
     data = data if isinstance(data, dict) else {}
@@ -155,5 +195,6 @@ def clean_store(data):
     missions = data.get("missions")
     return {
         "drones": drones,
+        "log_round": data["log_round"] if _whole(data.get("log_round")) else 0,
         "missions": sorted({m for m in missions if _whole(m, len(MISSIONS) - 1)}) if isinstance(missions, list) else [],
     }

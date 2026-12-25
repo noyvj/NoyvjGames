@@ -50,3 +50,4 @@ html[data-lite="true"] [class*="more-robot"] { animation: none; }
 .more-wiring-in { align-self: flex-start; padding-top: 12px; }
 .more-wiring-out { align-self: flex-end; padding-bottom: 12px; }
 .more-name { width: 100%; box-sizing: border-box; min-height: 44px; background: #10151e; color: #eef2f8; border: 1px solid #5a6a84; border-radius: 6px; padding: 4px; }
+.more-orla { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; line-height: 1.45; }

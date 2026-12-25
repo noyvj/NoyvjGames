@@ -3,11 +3,14 @@ localStorage["thaw-more-v1"] on this device: nothing here touches a region, a sa
 
 import json
 
+import thaw_runstate as runstate
 from thaw_bridge import _read_local_storage_item, _write_local_storage_item
 from thaw_fieldrules import (
-    BOARDS, DRONE_LEVELS, DRONE_MAX, KIT, MISSIONS, NAME_MAX, PICKS, SKILLS, TEAM, clean_store, lit_tiles,
-    mission_problems, tile_sides, wired, wiring_board,
+    BOARDS, DRONE_LEVELS, DRONE_MAX, KIT, LOG_ENTRIES, MISSIONS, NAME_MAX, PICKS, SKILLS, TEAM, clean_store,
+    lit_tiles, log_entries, mission_problems, orla_comment, tile_sides, wired, wiring_board,
 )
+from thaw_model import region
+from thaw_records import climate_archive
 
 STORE_KEY = "thaw-more-v1"
 
@@ -134,7 +137,26 @@ def mission_send(index, people_json, items_json):
     return _answer(True, f"{MISSIONS[index][0]}: done. The team is home, and grateful people send tea.")
 
 
+def _furthest():
+    """The furthest round reached by the run on screen or any run before it (the Director sandbox does not count)."""
+    seen = [entry.get("furthest_round", 1) for entry in climate_archive.values()]
+    return max(seen + ([region.round_number] if runstate.sandbox is None else []))
+
+
+def _orla(store):
+    reached = _furthest()
+    if reached > store["log_round"]:
+        store["log_round"] = reached
+        _save(store)
+    run = {
+        "round": region.round_number, "melting": region.is_melting(),
+        "protect": region.capacity["preserve"] + region.capacity["monitor"], "output": region.capacity["output"],
+        "saved": max(0.0, region.temperature_saved()),
+    }
+    return {"entries": log_entries(store["log_round"]), "of": len(LOG_ENTRIES), "comment": orla_comment(run)}
+
+
 def more_state():
     """Everything the More to do panel shows, as one JSON string."""
     store = _load()
-    return json.dumps({"fleet": _fleet(store), "missions": _missions(store)})
+    return json.dumps({"fleet": _fleet(store), "missions": _missions(store), "orla": _orla(store)})
