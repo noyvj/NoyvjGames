@@ -94,3 +94,163 @@ def mystery_next():
     state = _mystery_state()
     grove_set("mystery", {"case": state["case"] + 1, "checked": [], "wrong": [], "solved": False})
     return state["case"] + 1
+
+
+# --- R4-PC-18: grove panels ------------------------------------------------------------------------------------------
+# A tree line is drawn along the paths of a small stone grid, from the bottom-left corner to the top-right one.
+# Panel: (width, height, dot points it must pass, {cell: edges of that cell the line uses}, {cell: stone colour that
+# the line must keep apart}, one solution). Points are numbered row by row, (width+1) to a row.
+PANELS = (
+    (2, 2, (0, 8), {}, {}, (6, 3, 0, 1, 4, 7, 8, 5, 2)),
+    (2, 2, (5,), {2: 1, 1: 1}, {}, (6, 7, 8, 5, 2)),
+    (3, 3, (0, 6, 7, 15), {}, {}, (12, 13, 9, 8, 4, 0, 1, 5, 6, 10, 14, 15, 11, 7, 3)),
+    (3, 3, (0,), {5: 0, 1: 3, 6: 3}, {}, (12, 13, 9, 8, 4, 0, 1, 5, 6, 2, 3)),
+    (3, 3, (), {}, {3: "l", 6: "d", 8: "d", 1: "l", 0: "d"}, (12, 13, 14, 15, 11, 7, 6, 10, 9, 8, 4, 5, 1, 2, 3)),
+    (3, 3, (4, 14), {1: 0, 6: 1}, {}, (12, 8, 4, 5, 9, 10, 14, 15, 11, 7, 3)),
+    (3, 3, (), {6: 3, 5: 0}, {1: "l", 4: "d", 0: "l", 2: "d"}, (12, 13, 9, 8, 4, 5, 6, 2, 3)),
+    (4, 3, (13, 16), {8: 3, 7: 0, 2: 2, 1: 1}, {}, (15, 10, 11, 16, 17, 18, 13, 12, 7, 2, 3, 4)),
+    (4, 3, (9,), {}, {3: "d", 5: "l", 8: "l", 2: "l", 9: "d", 11: "l"}, (15, 16, 11, 12, 17, 18, 19, 14, 9, 8, 3, 4)),
+    (4, 4, (13, 17, 21), {7: 2, 6: 0, 10: 1, 11: 3}, {}, (20, 21, 16, 17, 22, 23, 24, 19, 18, 13, 14, 9, 4)),
+    (4, 4, (), {2: 3, 12: 1, 0: 3, 4: 1}, {10: "d", 14: "l", 1: "d", 8: "d", 15: "l"},
+     (20, 15, 10, 5, 0, 1, 6, 7, 2, 3, 8, 13, 18, 17, 22, 23, 24, 19, 14, 9, 4)),
+    (4, 4, (12, 14), {13: 3, 4: 1, 2: 0}, {9: "d", 11: "l", 5: "d", 0: "l"},
+     (20, 21, 22, 17, 16, 11, 6, 7, 12, 13, 18, 23, 24, 19, 14, 9, 4)),
+)
+PANEL_GIFTS = (
+    "Stone lantern", "Carved bench", "Moss rug", "Heron weathervane", "Acorn jar", "Fern frame",
+    "Wren clock", "Slate shelf", "Willow basket", "Fox cushion", "Map of the grove", "Window of leaves",
+)
+
+
+def panel_start(panel):
+    return panel[1] * (panel[0] + 1)
+
+
+def panel_end(panel):
+    return panel[0]
+
+
+def _points_adjacent(width, a, b):
+    ax, ay, bx, by = a % (width + 1), a // (width + 1), b % (width + 1), b // (width + 1)
+    return abs(ax - bx) + abs(ay - by) == 1
+
+
+def _line_edges(path):
+    return {frozenset(pair) for pair in zip(path, path[1:])}
+
+
+def panel_regions(width, height, path):
+    """The region number of each cell once the line has divided the stone."""
+    edges, row = _line_edges(path), width + 1
+    region, count = [None] * (width * height), 0
+    for first in range(width * height):
+        if region[first] is not None:
+            continue
+        region[first], stack = count, [first]
+        while stack:
+            cell = stack.pop()
+            x, y = cell % width, cell // width
+            corner = y * row + x
+            sides = ((x + 1, y, (corner + 1, corner + 1 + row)), (x - 1, y, (corner, corner + row)),
+                     (x, y + 1, (corner + row, corner + row + 1)), (x, y - 1, (corner, corner + 1)))
+            for nx, ny, edge in sides:
+                if 0 <= nx < width and 0 <= ny < height and region[ny * width + nx] is None and frozenset(edge) not in edges:
+                    region[ny * width + nx] = count
+                    stack.append(ny * width + nx)
+        count += 1
+    return region
+
+
+def panel_faults(panel, path):
+    """What is still wrong with a finished line, in words ([] means solved)."""
+    width, height, dots, counts, stones, _solution = panel
+    faults = []
+    if not path or path[0] != panel_start(panel) or path[-1] != panel_end(panel):
+        faults.append("The line has not reached the gate yet.")
+    missed = len([d for d in dots if d not in path])
+    if missed:
+        faults.append(f"{missed} seed{'s' if missed != 1 else ''} not passed.")
+    edges, row = _line_edges(path), width + 1
+    wrong = 0
+    for cell, want in counts.items():
+        a = (cell // width) * row + cell % width
+        sides = ((a, a + 1), (a, a + row), (a + 1, a + 1 + row), (a + row, a + row + 1))
+        wrong += sum(frozenset(side) in edges for side in sides) != want
+    if wrong:
+        faults.append(f"{wrong} number{'s' if wrong != 1 else ''} not matched.")
+    if stones:
+        region, seen = panel_regions(width, height, path), {}
+        if any(seen.setdefault(region[cell], colour) != colour for cell, colour in stones.items()):
+            faults.append("Light and dark stones still share a patch.")
+    return faults
+
+
+def panels_solved():
+    return [n for n in grove_get("panels_solved", []) if type(n) is int and 0 <= n < len(PANELS)]
+
+
+def _panel_state():
+    state = grove_get("panel", {})
+    index = state.get("index") if type(state.get("index")) is int and 0 <= state.get("index") < len(PANELS) else 0
+    panel = PANELS[index]
+    path = state.get("path")
+    ok = isinstance(path, list) and path and path[0] == panel_start(panel) and len(set(map(str, path))) == len(path)
+    ok = ok and all(type(p) is int and 0 <= p < (panel[0] + 1) * (panel[1] + 1) for p in path)
+    ok = ok and all(_points_adjacent(panel[0], a, b) for a, b in zip(path, path[1:]))
+    return index, list(path) if ok else [panel_start(panel)]
+
+
+def panel_json():
+    index, path = _panel_state()
+    width, height, dots, counts, stones, _solution = PANELS[index]
+    done = path[-1] == panel_end(PANELS[index])
+    solved = panels_solved()
+    return json.dumps({
+        "index": index, "count": len(PANELS), "width": width, "height": height, "dots": list(dots),
+        "counts": counts, "stones": stones, "path": path, "start": panel_start(PANELS[index]),
+        "end": panel_end(PANELS[index]), "faults": panel_faults(PANELS[index], path) if done else [],
+        "solved": index in solved, "solved_total": len(solved), "gift": PANEL_GIFTS[index],
+    })
+
+
+def panel_step(point):
+    """Extends the line to a neighbouring point, or takes the last step back. Reaching the gate checks the line."""
+    index, path = _panel_state()
+    panel = PANELS[index]
+    if type(point) is not int:
+        return False
+    if len(path) > 1 and point == path[-2]:
+        path.pop()
+    elif (path[-1] != panel_end(panel) and 0 <= point < (panel[0] + 1) * (panel[1] + 1) and point not in path
+          and _points_adjacent(panel[0], path[-1], point)):
+        path.append(point)
+    else:
+        return False
+    grove_set("panel", {"index": index, "path": path})
+    if path[-1] == panel_end(panel) and not panel_faults(panel, path):
+        grove_add("panels_solved", index)
+    return True
+
+
+def panel_move(direction):
+    """Arrow keys: a step "up", "down", "left" or "right" from the head of the line."""
+    index, path = _panel_state()
+    width = PANELS[index][0]
+    x, y = path[-1] % (width + 1), path[-1] // (width + 1)
+    dx, dy = {"up": (0, -1), "down": (0, 1), "left": (-1, 0), "right": (1, 0)}.get(direction, (0, 0))
+    nx, ny = x + dx, y + dy
+    if (dx, dy) == (0, 0) or not (0 <= nx <= width and 0 <= ny <= PANELS[index][1]):
+        return False
+    return panel_step(ny * (width + 1) + nx)
+
+
+def panel_restart():
+    index, _path = _panel_state()
+    grove_set("panel", {"index": index, "path": [panel_start(PANELS[index])]})
+
+
+def panel_open(index):
+    if type(index) is not int or not 0 <= index < len(PANELS):
+        return False
+    grove_set("panel", {"index": index, "path": [panel_start(PANELS[index])]})
+    return True

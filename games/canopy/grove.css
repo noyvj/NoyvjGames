@@ -12,3 +12,13 @@
 .grove-list-plain { margin: 0.2rem 0; padding-left: 1.2rem; }
 [data-quiet="true"] #action-panel::before { content: "Quiet Grove: no requests, no hazards, no clearing."; display: block; font-weight: 700; font-size: 0.85rem; margin-bottom: 0.4rem; }
 .routine-strip { font-size: 0.82rem; margin: 0.4rem 0 0; }
+.panel-stone { touch-action: manipulation; align-self: center; }
+.panel-bg { fill: #3b4038; }
+.panel-grid { stroke: #7c8473; stroke-width: 8; stroke-linecap: round; }
+.panel-line { fill: none; stroke: #b9f27c; stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
+.panel-seed { fill: #ffd166; stroke: #222; stroke-width: 2; }
+.panel-number { fill: #fff; font-size: 26px; font-weight: 700; text-anchor: middle; }
+.panel-light { fill: #f4f4ec; stroke: #222; stroke-width: 2; }
+.panel-dark { fill: #14160f; stroke: #f4f4ec; stroke-width: 2; }
+.panel-mark { font-size: 20px; text-anchor: middle; fill: #fff; }
+.panel-hit { fill: transparent; cursor: pointer; }
