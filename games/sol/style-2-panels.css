@@ -935,3 +935,7 @@ html[data-reduced-motion="true"] .floater { display: none; }
 html[data-sol-difficulty="hard"] #build-plan-suggest-button,
 html[data-sol-difficulty="hard"] [data-action="hint"] { display: none; }
 #sol-opening-tip { font-size: 0.85rem; margin: 0.3rem 0 0; opacity: 0.85; }
+
+/* R4-SO-4: research forks carry a double side line (a shape, not a colour). */
+.research-fork { border-left: 3px double currentColor; padding-left: 0.5rem; }
+.research-fork-list[hidden] { display: none; }

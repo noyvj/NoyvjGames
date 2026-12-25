@@ -9,7 +9,7 @@ import sol_runstate as runstate
 from sol_ft import factor, on_world_reset
 from sol_charter import stamp_bonus
 from sol_econ import (
-    _forget_close_call_history, _recompute_research, _update_travel_progress, _yield_multiplier,
+    _forget_close_call_history, _recompute_research, fork_swap_cost, _update_travel_progress, _yield_multiplier,
     current_trade_destination, other_real_planets, purchase_plan, research_node_cost,
     research_node_status, sky_city_mars_cost, trade_route_cost, update_ecology_display,
     update_generator_display, update_resource_display, update_sky_city_display, update_terraform_display,
@@ -37,6 +37,15 @@ def research_node_action(node_id):
     if node is None or research_node_status(node) != "available":
         return False
     earth = planet_state["Earth"]
+    if node.get("fork_other") in researched_nodes:  # R4-SO-4: swap a fork to this side for a small fee
+        fee = fork_swap_cost(node)
+        if earth["resource_count"] < fee:
+            return False
+        earth["resource_count"] -= fee
+        researched_nodes.discard(node["fork_other"])
+        researched_nodes.add(node_id)
+        _player_action("research", "Earth")
+        return True
     cost = research_node_cost(node)
     if earth["resource_count"] < cost:
         return False

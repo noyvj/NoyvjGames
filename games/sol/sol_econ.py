@@ -8,7 +8,7 @@ import sol_runstate as runstate
 from sol_ft import factor, prefs
 from sol_rules import (
     CLOSE_CALL_FLOOR, CLOSE_CALL_RECOVERY, LOW_ECOLOGY_PENALTY_MULTIPLIER, LOW_ECOLOGY_THRESHOLD, PLANETS,
-    PLANET_DISPLAY_NAMES, RESEARCH_FUND_COST, RESEARCH_NODES, RESEARCH_NODE_BY_ID, RESEARCH_TIERS,
+    PLANET_DISPLAY_NAMES, FORK_NODES, RESEARCH_FORKS, RESEARCH_FORK_SWAP_SHARE, RESEARCH_FUND_COST, RESEARCH_NODES, RESEARCH_NODE_BY_ID, RESEARCH_TIERS,
     TERRAFORM_BASE_RATE_PER_SEC, TERRAFORM_ECOLOGY_THRESHOLD, TRADE_ROUTE_RESTORE_PER_SEC, TRAVEL_BUTTON_ID,
     _cost_growth, _ecology_low_seen, _ecology_zero_seen, _sandbox_active, planet_state, prestige_has,
     prestige_multiplier, researched_nodes,
@@ -46,6 +46,13 @@ def research_node_cost(node):
     if prestige_has("deep_research"):
         return math.ceil(node["cost"] / 1.5)
     return node["cost"]
+
+
+def fork_swap_cost(node):
+    """R4-SO-4: the fee to swap a fork to this side (free in the sandbox)."""
+    if _sandbox_active():
+        return 0
+    return math.ceil(node["cost"] * RESEARCH_FORK_SWAP_SHARE)
 
 
 def research_node_status(node):
@@ -88,6 +95,10 @@ def _clean_researched_nodes(candidates):
             if any(req not in wanted for req in node["requires"]) or (prior_final and prior_final not in wanted):
                 wanted.discard(node_id)
                 changed = True
+    for node_id in [n for n in wanted if RESEARCH_NODE_BY_ID[n].get("fork_other") in wanted]:
+        fork = next(f for f in RESEARCH_FORKS if f["id"] == RESEARCH_NODE_BY_ID[node_id]["fork"])
+        if node_id != fork["sides"][0][0]:
+            wanted.discard(node_id)  # R4-SO-4: a tampered save with both sides keeps side A only
     return wanted
 
 
@@ -457,6 +468,8 @@ _research_node_buttons = []
 def update_research_node_flags():
     """PC-17: refresh only the `disabled` flag of each available research
     node's button from the current Iron, never the rows themselves."""
+    if runstate.total_ticks % 10 == 0:
+        update_research_fork_list()  # fork prices are checked once a second
     if not _research_node_buttons:
         return
     earth_iron = planet_state["Earth"]["resource_count"]
@@ -466,8 +479,45 @@ def update_research_node_flags():
             button.disabled = want
 
 
+def update_research_fork_list():
+    """R4-SO-4: every fork whose branch is researched, with Choose / Swap buttons (shown after its level too)."""
+    container = document.getElementById("research-fork-list")
+    container.innerHTML = ""
+    earth_iron = planet_state["Earth"]["resource_count"]
+    shown = 0
+    for node in FORK_NODES:
+        if node["requires"][0] not in researched_nodes:
+            continue
+        shown += 1
+        owned = node["id"] in researched_nodes
+        swap = node["fork_other"] in researched_nodes
+        row = document.createElement("div")
+        row.className = "research-node research-fork " + ("research-node--researched" if owned else "research-node--available")
+        title = document.createElement("p")
+        title.className = "research-node-name"
+        title.innerText = node["name"] + (" (chosen)" if owned else "")
+        row.appendChild(title)
+        detail = document.createElement("p")
+        detail.className = "research-node-detail"
+        other = RESEARCH_NODE_BY_ID[node["fork_other"]]["name"]
+        detail.innerText = _research_effect_text(node) + ("" if owned else f" (instead of {other})")
+        row.appendChild(detail)
+        if not owned:
+            cost = fork_swap_cost(node) if swap else research_node_cost(node)
+            button = document.createElement("button")
+            button.type = "button"
+            button.className = "secondary research-node-button"
+            button.innerText = f"{'Swap' if swap else 'Choose'} ({cost} Iron)"
+            button.setAttribute("data-node", node["id"])
+            button.disabled = earth_iron < cost
+            row.appendChild(button)
+        container.appendChild(row)
+    container.hidden = shown == 0
+
+
 def update_research_node_list():
     """U10: the current level's nodes, one row each, in tree order."""
+    update_research_fork_list()  # R4-SO-4
     container = document.getElementById("research-node-list")
     container.innerHTML = ""
     del _research_node_buttons[:]

@@ -374,6 +374,7 @@ def setup():
     )
 
     document.getElementById("research-node-list").addEventListener("click", create_proxy(on_research_node_click))
+    document.getElementById("research-fork-list").addEventListener("click", create_proxy(on_research_node_click))
 
     document.getElementById("priority-growth-button").addEventListener(
         "click", create_proxy(on_priority_growth)
