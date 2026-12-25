@@ -128,6 +128,7 @@ PRACTICE_MODES = {
     "penfriend": "Pen-friend in Paris",
     "compiler": "Verb compiler",
     "flow": "Word flow boards",
+    "gates": "Grammar rule board",
     # FS-17 to FS-22: the six exam formats (formats.py), one ledger entry each
     "clock": "Clock reading",
     "truefalse": "True or false reading",
