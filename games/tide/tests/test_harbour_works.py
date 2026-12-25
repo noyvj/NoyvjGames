@@ -42,3 +42,19 @@ def test_quota_is_saved_only_when_changed_and_old_saves_load(game_env):
 def test_quota_is_locked_in_a_daily_run(game_env):
     game_env.state.daily = {"date": "2026-01-01"}
     assert game_env.state.set_quota(5) is False
+
+
+def test_seaweed_farms_cost_take_up_acid_and_save(game_env):
+    state = game_env.state
+    assert click(game_env, "seaweed:plant")[1].startswith("Planted") and state.funds == 260
+    state.capacity["output"] = 5
+    state.advance_season()
+    assert abs(state.acidity - (5 * 2.0 * state_mix(game_env) - 0.6)) < 1e-9
+    assert ("Seaweed upkeep", -2) in state.last_breakdown["funds"]["parts"]
+    assert game_env.module.get_state()["harbour"]["seaweed"] == 1
+    state.funds = 10000
+    assert [state.build_seaweed() for _ in range(6)] == [True] * 5 + [False]
+
+
+def state_mix(env):
+    return env.module.OUTPUT_MIX[env.state.output_mix]["acidity_multiplier"]

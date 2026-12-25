@@ -2,7 +2,9 @@
 tide_model_coast.py."""
 
 from tide_keep import button, hget, note, section
-from tide_model_coast import QUOTA_LEVELS, STOCK_FULL_CATCH
+from tide_model_coast import (
+    QUOTA_LEVELS, SEAWEED_COST, SEAWEED_MAX, SEAWEED_UPKEEP, SEAWEED_UPTAKE, STOCK_FULL_CATCH,
+)
 
 
 def meter(value, label):
@@ -39,3 +41,23 @@ def quota_act(state, name, arg):
 
 
 section("quota", "works", "Fishing quota", "How much the boats take each season, against the fish stock. Balanced is the standard game.", quota_body, quota_act)
+
+
+# ---- R4-TI-4 seaweed farms -------------------------------------------------
+def seaweed_body(state):
+    if locked(state):
+        return locked(state)
+    farms = hget(state, "seaweed")
+    full = farms >= SEAWEED_MAX
+    label = f"All {SEAWEED_MAX} planted" if full else f"Plant a farm ({SEAWEED_COST})"
+    return (note(f"{farms} of {SEAWEED_MAX} farms. Together they take up {farms * SEAWEED_UPTAKE:g} acidity and cost {farms * SEAWEED_UPKEEP} funds a season.")
+            + f'<div class="hb-row">{button("seaweed", "plant", label, off=full or state.funds < SEAWEED_COST)}</div>')
+
+
+def seaweed_act(state, name, arg):
+    if state.build_seaweed():
+        return f"Planted a seaweed farm. {hget(state, 'seaweed')} standing. Funds now {state.funds:.0f}."
+    return "Cannot plant a seaweed farm now."
+
+
+section("seaweed", "works", "Seaweed farms", "Seaweed soaks up a little acidity nearby. A second way to fight acidification, besides spending on reduction.", seaweed_body, seaweed_act)

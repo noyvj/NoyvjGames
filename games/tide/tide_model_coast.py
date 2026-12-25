@@ -17,7 +17,11 @@ STOCK_FLOOR_FACTOR = 0.2
 field("quota", 3, c_int(1, 5, 3))
 field("stock", 100.0, c_float(0.0, 100.0, 100.0))
 
-_EMPTY_STEP = {"funds": [], "acidity": []}
+
+# R4-TI-4: seaweed farms take up some acid locally and cost upkeep (kelp and seaweed beds can locally raise pH,
+# NOAA Ocean Acidification Program research on kelp; the numbers here are the game's own).
+SEAWEED_COST, SEAWEED_UPTAKE, SEAWEED_UPKEEP, SEAWEED_MAX = 40, 0.6, 2, 6
+field("seaweed", 0, c_int(0, SEAWEED_MAX))
 
 
 class SettlementCoastMixin:
@@ -47,7 +51,7 @@ class SettlementCoastMixin:
         return 1.0
 
     def coast_acidity_uptake(self):
-        return 0.0
+        return hget(self, "seaweed") * SEAWEED_UPTAKE
 
     def coast_damage_factor(self):
         return 1.0
@@ -55,10 +59,37 @@ class SettlementCoastMixin:
     def coast_surge_factor(self):
         return 1.0
 
+    # ---- R4-TI-4 seaweed farms ------------------------------------------
+    def build_seaweed(self):
+        farms = hget(self, "seaweed")
+        if not self.extras_ok() or farms >= SEAWEED_MAX or not self.pay(SEAWEED_COST, "Seaweed"):
+            return False
+        hset(self, "seaweed", farms + 1)
+        self._log_ticker(f"Seaweed farm {farms + 1} of {SEAWEED_MAX} planted: it takes up {SEAWEED_UPTAKE} acidity a season and costs {SEAWEED_UPKEEP} funds a season.")
+        self._chronicle_event("Seaweed farms were planted along the shore.")
+        return True
+
+    def pay(self, cost, label):
+        """Spends funds on a harbour work; False when there is not enough."""
+        if self.funds < cost:
+            return False
+        self.funds -= cost
+        return True
+
+    def upkeep(self, cost, label, parts):
+        paid = min(self.funds, cost)
+        if paid > 0:
+            self.funds -= paid
+            parts["funds"].append((label, -paid))
+
     def _advance_coast(self, newly_flooded):
         """Runs once per resolved season after storms; returns breakdown parts to add."""
         parts = {"funds": [], "acidity": []}
         self._advance_stock()
+        farms = hget(self, "seaweed")
+        if farms:
+            parts["acidity"].append(("Seaweed farms pulling it down", -farms * SEAWEED_UPTAKE))
+            self.upkeep(farms * SEAWEED_UPKEEP, "Seaweed upkeep", parts)
         return parts
 
     def _advance_stock(self):
