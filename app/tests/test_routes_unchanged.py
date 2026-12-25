@@ -150,6 +150,10 @@ EXPECTED_ROUTES = [
     ("POST", "/users/me/grove/{grove_id}/act"),
     ("POST", "/users/me/grove/{grove_id}/help"),
     ("DELETE", "/users/me/grove/{grove_id}"),
+    ("GET", "/users/me/bottles"),
+    ("POST", "/users/me/bottles"),
+    ("DELETE", "/users/me/bottles/{code}"),
+    ("GET", "/bottles/{code}"),
 ]
 
 

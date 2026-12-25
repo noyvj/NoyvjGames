@@ -81,6 +81,10 @@ GROVE_WRITE_LIMITER = FailureLimiter(max_failures=120, window_seconds=3600)
 GROVE_JOIN_LIMITER = FailureLimiter(max_failures=20, window_seconds=3600)
 GROVE_JOIN_MISS_LIMITER = FailureLimiter(max_failures=30, window_seconds=15 * 60)
 
+# R4-PI-21: bottle messages. Sending and taking back per ACCOUNT, opening per address (codes cannot be guessed quickly).
+BOTTLE_WRITE_LIMITER = FailureLimiter(max_failures=30, window_seconds=3600)
+BOTTLE_LOOKUP_LIMITER = FailureLimiter(max_failures=120, window_seconds=3600)
+
 
 WRITE_LIMITERS = (
     SIGNUP_LIMITER, RATING_LIMITER, SAVE_CREATE_LIMITER, ANSWER_REPORT_LIMITER, PAGEVIEW_LIMITER, SNAPSHOT_LIMITER,
@@ -92,6 +96,7 @@ WRITE_LIMITERS = (
     SOCIAL_WRITE_LIMITER,
     COOP_WRITE_LIMITER, COOP_JOIN_LIMITER, COOP_JOIN_MISS_LIMITER,
     GROVE_WRITE_LIMITER, GROVE_JOIN_LIMITER, GROVE_JOIN_MISS_LIMITER,
+    BOTTLE_WRITE_LIMITER, BOTTLE_LOOKUP_LIMITER,
 )
 
 

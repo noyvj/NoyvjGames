@@ -732,3 +732,18 @@ class GroveMember(Base):
     day = Column(String, nullable=True)
     acts_used = Column(Integer, nullable=False, default=0)
     helps_used = Column(Integer, nullable=False, default=0)
+
+
+class Bottle(Base):
+    """R4-PI-21: one bottle message (bottles.py): two words from fixed lists under an invite code. `number` counts the
+    sender's bottles so the oldest can be dropped. A new table, so create_all builds it."""
+
+    __tablename__ = "bottles"
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    user_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    code = Column(String, nullable=False, unique=True, index=True)
+    shell = Column(String, nullable=False)
+    note = Column(String, nullable=False)
+    number = Column(Integer, nullable=False, default=1)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())

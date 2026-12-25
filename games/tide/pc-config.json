@@ -147,6 +147,15 @@
       "label": "⚓ Harbour works and puzzles"
     },
     {
+      "id": "pc-bottle-panel",
+      "title": "Bottle messages",
+      "members": [
+        "#bottle-panel"
+      ],
+      "group": "Game",
+      "label": "\ud83c\udf7e Bottle messages"
+    },
+    {
       "id": "pc-status-panel",
       "title": "Status, graphs and history",
       "members": [

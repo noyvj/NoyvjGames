@@ -27,6 +27,7 @@ from models import (
     LeaderboardEntry, PageView, Rating, Save, SaveSnapshot, ScoreEntry, ScoreProfile, UpdatePins, User, UserProfile,
 )
 import activity
+import bottles
 import challenges
 import community
 import coop
@@ -125,6 +126,7 @@ def build_export(db: Session, user: User, now: Optional[datetime] = None) -> dic
         "community_bar": community.export_block(db, user.id),   # QI-49
         "coop_forests": coop.export_block(db, user.id),   # Z-16
         "shared_groves": grove.export_block(db, user.id),   # R4-PC-13
+        "bottles": bottles.export_block(db, user.id),   # R4-PI-21
         "challenges": _challenges_block(db, user),
         "shared_runs": friend_runs.mine(db, user.id),   # FY-55
         "farm_visits": farm_visits.export_block(db, user.id),   # L-12
@@ -229,6 +231,7 @@ def delete_account(db: Session, user: User) -> dict:
     community.delete_for(db, uid)   # QI-49
     removed["coop_forests"] = coop.delete_for(db, uid)   # Z-16
     removed["shared_groves"] = grove.delete_for(db, uid)   # R4-PC-13
+    removed["bottles"] = bottles.delete_for(db, uid)   # R4-PI-21
     for model in (ActivitySetting, FriendSettings, FriendActivity, UpdatePins):
         db.query(model).filter(model.user_id == uid).delete(synchronize_session=False)
     removed["profile"] = db.query(UserProfile).filter(UserProfile.user_id == uid).delete(synchronize_session=False)

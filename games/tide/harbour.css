@@ -132,3 +132,18 @@ html[data-reduced-motion="true"] .lapse-lines li, html[data-reduced-motion="true
 .chart-cell--sand { border: 1px dashed currentColor; border-radius: 0.3rem; }
 .chart-cell--land { border: 3px double currentColor; border-radius: 0.3rem; font-weight: 700; }
 #tide-harbour .chart-board button.chart-cell[aria-pressed="true"] { outline: 3px solid currentColor; outline-offset: -3px; font-weight: 700; }
+
+/* R4-PI-21: bottle messages. Shells are line drawings; each is also named in words. */
+.bottle-panel { width: 100%; min-width: 0; }
+.bottle-shell { width: 2rem; height: 2rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.bottle-contents { display: inline-flex; align-items: center; gap: 0.4rem; min-width: 0; }
+.bottle-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.bottle-row input { max-width: 100%; }
+.bottle-choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 0.3rem; border: 1px solid currentColor; border-radius: 6px; margin: 0.4rem 0; min-width: 0; }
+.bottle-choices label { display: flex; align-items: center; gap: 0.35rem; min-height: 44px; }
+.bottle-list { list-style: none; padding: 0; }
+.bottle-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0.35rem 0; }
+.bottle-code { font-family: monospace; overflow-wrap: anywhere; }
+.bottle-dialog { max-width: min(22rem, 92vw); border: 2px solid currentColor; border-radius: 12px; padding: 1rem; background: #0f1b2a; color: #eaf4ff; }
+.bottle-dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
+.bottle-dialog button { margin: 0.3rem 0.3rem 0 0; min-height: 44px; }
