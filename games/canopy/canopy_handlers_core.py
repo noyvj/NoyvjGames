@@ -9,11 +9,11 @@ from canopy_forecast import _hotkey_refusal, render_announcer
 from canopy_hazards import relieve_blight
 from canopy_helpers import _announce, _buzz, _log_event, _plot_ref, _write_local_storage_item, plot_coordinate_label
 from canopy_plotsheet import close_plot_sheet
-from canopy_records import PERSONAL_BEST_STORAGE_KEY, personal_best
+from canopy_records import PERSONAL_BEST_STORAGE_KEY, personal_best, reveal_next_find
 from canopy_regions import note_wetland_wildlife, wetland_plot_coordinate_label, wetland_plot_flooded
 from canopy_renderer import render, reset_session
 from canopy_rules import (
-    BARE, CLEAR_CUT_HEAL_TICKS, DIFFICULTY_NORMAL, REPLANTING, SCENARIO_NONE, SEASON_CYCLE_TICKS, SPECIES,
+    ACCRUING_STATES, BARE, CLEAR_CUT_HEAL_TICKS, DIFFICULTY_NORMAL, REPLANTING, SCENARIO_NONE, SEASON_CYCLE_TICKS, SPECIES,
     SPECIES_MANGROVE, SPECIES_STANDARD, species_planted,
 )
 from canopy_survey import _leave_survey_mode, _survey_find, survey_can_queue, survey_queue
@@ -111,6 +111,9 @@ def _start_tend(index):
     runstate.plots[index].tend_ticks_left = TEND_DURATION_TICKS
     relieve_blight(index)  # GB-7
     runstate.tends_done += 1  # GB-9: counts toward a Ranger contract
+    plot = runstate.plots[index]
+    if plot.state in ACCRUING_STATES and plot.maturity_fraction() >= 1.0:  # R4-PC-8: a grown plot turns something up
+        reveal_next_find(index)
     runstate._tend_message = ""
     _log_event("tend", f"Tended {_plot_ref(index)}", index)
 

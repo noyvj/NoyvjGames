@@ -756,3 +756,4 @@ html[data-season="winter"] .ambient-bg { filter: hue-rotate(35deg) saturate(0.55
 
 /* R4-CA-4: the Boreal and Tropical regions (built by render_biome_sections in canopy_regions.py) */
 .biome-cause, .biome-wildlife { font-size: 0.9rem; line-height: 1.4; }
+#finds-shelf { columns: 2; font-size: 0.85rem; margin: 0.3rem 0 0; }

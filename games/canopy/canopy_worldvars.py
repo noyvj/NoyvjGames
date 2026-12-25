@@ -359,3 +359,14 @@ BIOMES = {
         ),
     },
 }
+
+# R4-PC-8: forest floor finds, revealed by tending fully grown plots. The shelf lives in localStorage, never in a save.
+FINDS_STORAGE_KEY = "canopy_finds_v1"
+FOREST_FLOOR_FINDS = (
+    "Fly agaric", "Chanterelle", "Puffball", "Shaggy mane", "Turkey tail",
+    "Bracket fungus", "Morel", "Stinkhorn", "Earthstar", "Honey fungus",
+    "Jay feather", "Owl feather", "Woodpecker feather", "Pigeon feather", "Hawk feather",
+    "Wren feather", "Crow feather", "Heron feather", "Kestrel feather", "Magpie feather",
+    "Rusty axe head", "Broken saw blade", "Old iron wedge", "Hand-forged nail", "Worn whetstone",
+    "Horseshoe", "Wooden mallet head", "Lantern hinge", "Split-handle adze", "Bent billhook",
+)

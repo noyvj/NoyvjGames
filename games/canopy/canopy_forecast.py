@@ -3,6 +3,7 @@
 from js import document
 
 import canopy_runstate as runstate
+from canopy_records import finds_found
 from canopy_effects import current_perfect_streak_multiplier
 from canopy_helpers import _el, _plot_ref, _shared_announce
 from canopy_rules import (
@@ -14,7 +15,7 @@ from canopy_weather import (
     weather_ticks_left,
 )
 from canopy_worldvars import (
-    PERFECT_SEASON_MIN_RELATIONS, PERFECT_STREAK_BONUS_PER_SEASON, PERFECT_STREAK_MAX_BONUS_SEASONS,
+    FOREST_FLOOR_FINDS, PERFECT_SEASON_MIN_RELATIONS, PERFECT_STREAK_BONUS_PER_SEASON, PERFECT_STREAK_MAX_BONUS_SEASONS,
     WEATHER_DURATION_TICKS, WEATHER_ICON, WEATHER_LABEL, _announce_queue,
 )
 
@@ -152,3 +153,14 @@ def render_season_forecast():
     element = _el("season-forecast")
     if element is not None:
         element.innerText = season_forecast_text()
+    render_finds()  # R4-PC-8
+
+
+def render_finds():
+    count_el, shelf_el = _el("finds-count"), _el("finds-shelf")
+    if count_el is None or shelf_el is None:
+        return
+    found = finds_found()
+    tail = " Tend a fully grown plot to find the next one." if found < len(FOREST_FLOOR_FINDS) else " The shelf is complete."
+    count_el.innerText = f"{found} of {len(FOREST_FLOOR_FINDS)} finds on the shelf." + tail
+    shelf_el.innerHTML = "".join(f"<li>{name}</li>" for name in FOREST_FLOOR_FINDS[:found])

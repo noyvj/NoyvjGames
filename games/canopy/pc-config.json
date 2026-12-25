@@ -84,7 +84,7 @@
     "topbar": [".hub-back-link", "h1", ".game-toolbar"],
     "stagebar": ["#difficulty-slot", "#time-controls", "#season-indicator", "#season-forecast", "#perf-indicator", "#lab-banner", "#fire-status", "#rival-status", "#layout-banner", "#away-chip", "#challenge-status", "#expedition-status", "#level-box"],
     "stage": ["#plot-grid", "#plot-tooltip", "#legend-panel"],
-    "side": ["#action-panel", "#stakeholder-panel"],
+    "side": ["#action-panel", "#stakeholder-panel", "#finds-panel"],
     "hidden": ["#income-display", "#standing-value-display", "#biodiversity-display", "#community-relations-display", "#mobile-info-dock-toggle"]
   },
   "readouts": [
