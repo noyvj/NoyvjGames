@@ -3,3 +3,14 @@
 .checklist-total { font-weight: 700; margin: 0.3rem 0; }
 .checklist-group summary { cursor: pointer; padding: 0.35rem 0; font-weight: 700; }
 .note-list .source-meta { display: block; }
+.goals-strip { position: sticky; top: 0; z-index: 40; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 0.3rem 0.5rem; margin: 0.6rem 0; }
+.goals-strip h2 { margin: 0; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.goals-strip ol { display: flex; flex-wrap: wrap; gap: 0.25rem; margin: 0.2rem 0 0; padding: 0; list-style: none; }
+.goals-strip li { flex: 1 1 8rem; min-width: 0; }
+.goals-strip .goal-btn { width: 100%; height: 100%; font-size: 0.78rem; padding: 0.15rem 0.4rem; overflow-wrap: anywhere; }
+html { scroll-padding-top: 7rem; }
+@media (max-width: 480px) {
+  .goals-strip ol { flex-wrap: nowrap; }
+  .goals-strip li { flex: 1 1 0; }
+  .goals-strip .goal-btn { font-size: 0.72rem; line-height: 1.2; }
+}

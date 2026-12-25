@@ -53,9 +53,7 @@
         li.appendChild(el("strong", null, m.what));
         li.appendChild(el("span", "source-meta", m.how));
         li.appendChild(button("Go to " + MODE_NAMES[m.mode], "go-" + g.id + "-" + i, function () {
-          A.switchMode(m.mode);
-          $("mode-" + m.mode + "-button").focus();
-          $("mode-tabs").scrollIntoView({ block: "start" });
+          goTo(m.mode);
         }));
         ul.appendChild(li);
       });
@@ -65,6 +63,25 @@
   });
   var openGroups = {};
 
+  // the strip stays at the top of the window while the board scrolls under it
+  A.hooks.push(function () {
+    var list = A.view && A.view.goals, strip = $("goals-strip");
+    strip.hidden = !list;
+    if (!list) return;
+    var box = clear($("goals-list"));
+    list.forEach(function (g) {
+      var li = el("li");
+      li.appendChild(button(g.text, "goal-" + g.id, function () { goTo(g.mode); }, "goal-btn"));
+      box.appendChild(li);
+    });
+  });
+
+  function goTo(mode) {
+    A.switchMode(mode);
+    $("mode-" + mode + "-button").focus({ preventScroll: true });
+    $("mode-tabs").scrollIntoView({ block: "start" });
+  }
+
   // what the other parts use (see the File map in CLAUDE.md)
-  A.panel = panel; A.button = button;
+  A.panel = panel; A.button = button; A.goTo = goTo;
 })();

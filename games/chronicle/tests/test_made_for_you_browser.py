@@ -25,3 +25,16 @@ def test_progress_line_and_checklist(base, width, height):
         assert no_sideways_scroll(page)
         assert page.page_errors == []
         browser.close()
+
+
+@pytest.mark.parametrize("width,height", SIZES)
+def test_goals_strip_shows_three_and_a_tap_goes_there(base, width, height):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_game(p, base, width, height)
+        assert page.locator("#goals-list button").count() == 3
+        page.locator("#goals-list button").first.click()
+        page.mouse.wheel(0, 1500)
+        assert page.locator("#goals-strip").bounding_box()["y"] >= -1        # still in view after scrolling
+        assert page.locator("#goals-strip").bounding_box()["height"] < 130
+        assert no_sideways_scroll(page) and page.page_errors == []
+        browser.close()

@@ -40,10 +40,51 @@ def understood():
     return {"total": found + solved, "found": found, "practice": solved}
 
 
+def _step(ident, have, total, size, one, many, verb, mode):
+    """The next small milestone of one kind: reach the next multiple of size (or the total)."""
+    target = min(total, (have // size + 1) * size)
+    left = target - have
+    if left <= 0:
+        return None
+    return {"id": ident, "text": "%s %d more %s" % (verb, left, one if left == 1 else many), "mode": mode}
+
+
+def goals(cset):
+    """Three things to do next, in any order; only things that are open right now."""
+    prog = _prog(cset.id)
+    learned = prog["learned"]
+    events, context = cset.event_ids("event"), cset.event_ids("context")
+    out = [_step("moments", len(learned & set(events)), len(events), 3, "moment", "moments", "Find", "timeline")]
+    for ch in cset.web_chapters:
+        rels = [r for r in cset.web_relation_ids() if cset.relation_by_id[r]["from"] in ch["events"]
+                and cset.relation_by_id[r]["to"] in ch["events"]]
+        if set(rels) - prog["threads"] and set(ch["events"]) <= learned:
+            out.append({"id": "web", "text": "Clear the cause web chapter \u201c%s\u201d" % ch["title"], "mode": "web"})
+            break
+    open_claims = [c for ch in cset.myth_chapters for c in ch["claims"] if cset.claims[c]["subject"] in learned]
+    out.append(_step("claims", len(prog["sorted"] & set(open_claims)), len(open_claims), 5, "statement", "statements", "Sort", "myth"))
+    out.append(_step("people", len(HELP.people_found(cset.id)), len(cset.people), 3, "person", "people", "Find", "timeline"))
+    passages = ["%s/%s" % (a["id"], x["id"]) for a in cset.accounts if a["event"] in learned for x in a["passages"]]
+    out.append(_step("sources", len(prog["judged"] & set(passages)), len(passages), 2, "source", "sources", "Weigh", "account"))
+    choices = [d["id"] for d in cset.decisions if d["event"] in learned]
+    out.append(_step("choices", len(set(choices) & set(prog["decided"])), len(choices), 1, "decision point", "decision points",
+                     "Make a choice at", "decision"))
+    out.append(_step("places", len(HELP.places_found(cset.id)), len(cset.places), 3, "place", "places", "Find", "timeline"))
+    out.append(_step("elsewhere", len(learned & set(context)), len(context), 2, "moment from elsewhere",
+                     "moments from elsewhere", "Find", "timeline"))
+    out = [g for g in out if g][:3]
+    # with the set nearly finished there are still three things to do
+    for ident, text, mode in (("review", "Answer a review question", "review"), ("day", "Let a day pass in Review", "review"),
+                              ("again", "Replay a timeline puzzle", "timeline")):
+        if len(out) < 3:
+            out.append({"id": ident, "text": text, "mode": mode})
+    return out
+
+
 def view(cset):
     counts = {k: count(k) for k in KINDS if count(k)}
     words = ["%d %s%s" % (n, KIND_WORDS[k], "" if n == 1 else "s") for k, n in counts.items()]
-    return {"understood": dict(understood(), counts=counts, words=", ".join(words))}
+    return {"goals": goals(cset), "understood": dict(understood(), counts=counts, words=", ".join(words))}
 
 
 def saved():

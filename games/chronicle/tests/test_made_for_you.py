@@ -69,3 +69,20 @@ def test_the_checklist_shrinks_as_things_are_found(p, g, sample):
     S["sets"][sample.id]["learned"] |= set(sample.events)
     events = checklist(p)["groups"][:4]
     assert all(x["missing"] == [] for x in events)
+
+
+# ---- CLP-1: three goals ----------------------------------------------------------------------------------------------
+
+def test_there_are_always_three_goals_and_they_follow_what_is_open(p, g, sample):
+    goals = p.call("boot")["view"]["goals"]
+    assert [x["id"] for x in goals] == ["moments", "people", "places"] and goals[0]["text"] == "Find 3 more moments"
+    S["sets"][sample.id]["learned"] |= set(sample.events)
+    goals = p.call("boot")["view"]["goals"]
+    assert [x["id"] for x in goals] == ["web", "claims", "sources"]
+    prog = S["sets"][sample.id]
+    prog["threads"] |= set(sample.web_relation_ids())
+    prog["sorted"] |= set(sample.myth_claim_ids())
+    prog["judged"] |= set(sample.passage_keys())
+    prog["decided"].update({d["id"]: {"picked": d["chosen"]} for d in sample.decisions})
+    goals = p.call("boot")["view"]["goals"]
+    assert [x["id"] for x in goals] == ["review", "day", "again"]
