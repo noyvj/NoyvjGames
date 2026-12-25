@@ -1,6 +1,7 @@
 """Harbour views drawn as SVG from the live settlement: Lighthouse Night (R4-PI-1) and the cross-section (R4-PI-15)."""
 
 from tide_harbour import DECORATORS
+from tide_rules import COASTLINE_COLS, COASTLINE_ROWS
 from tide_keep import button, c_bool, field, hget, hset, note, section
 
 field("night", False, c_bool)
@@ -59,6 +60,41 @@ def night_act(state, name, arg):
 section("night", "views", "Lighthouse Night", "The harbour after dark, with the lighthouse turning. The water shows what the acid is doing.", night_body, night_act)
 
 
+# ---- R4-PI-6 sea fog ----------------------------------------------------------
+BUOYS_PER_ROW = 3
+field("fog", False, c_bool)
+
+
+def fogged_rows(state):
+    """Seaward rows still hidden: one row clears for every BUOYS_PER_ROW buoys; a protected lighthouse clears all."""
+    if not hget(state, "fog") or state.heritage.get("lighthouse") == "protected":
+        return []
+    lifted = len(state.harbour.get("buoys", [])) // BUOYS_PER_ROW
+    return list(range(2 + lifted, COASTLINE_ROWS))
+
+
+def fog_body(state):
+    on = hget(state, "fog")
+    hidden = fogged_rows(state)
+    if not on:
+        status = "Fog is off."
+    elif hidden:
+        status = (f"Rows {hidden[0] + 1} to {hidden[-1] + 1} are hidden. A row clears for every {BUOYS_PER_ROW} buoys, "
+                  "and a protected lighthouse clears the lot.")
+    else:
+        status = "The fog has lifted."
+    return (note(status) + note("Fog only hides the picture. The sea rises the same either way.")
+            + f'<div class="hb-row">{button("fog", "toggle", "Sea fog: on" if on else "Sea fog: off", pressed=on)}</div>')
+
+
+def fog_act(state, name, arg):
+    hset(state, "fog", not hget(state, "fog"))
+    return "Sea fog on." if hget(state, "fog") else "Sea fog off."
+
+
+section("fog", "views", "Sea fog", "Foggy water hides the distant rows until buoys or the lighthouse reveal them.", fog_body, fog_act)
+
+
 def decorate_coast(state):
     """Marks the coastline scene for the night look (and, later, fog and the chart look)."""
     from js import document  # noqa: PLC0415
@@ -67,6 +103,12 @@ def decorate_coast(state):
         return
     marks = "coastline-grid--night" if hget(state, "night") else ""
     grid.className = " ".join(part for part in (grid.className, marks) if part)
+    for row in fogged_rows(state):
+        for col in range(COASTLINE_COLS):
+            tile = document.getElementById(f"coastline-tile-{row}-{col}")
+            if tile is not None:
+                tile.className += " coastline-fog"
+                tile.title = f"Row {row + 1}: hidden by sea fog."
 
 
 DECORATORS.append(decorate_coast)

@@ -241,3 +241,14 @@ def test_three_standing_goals_unlock_upgrades_in_any_order(game_env):
     state.check_goals()
     assert state.has_upgrade("reef") and state.has_upgrade("seawall")
     assert state.coast_acidity_uptake() == 0.3 and state.coast_surge_factor() == 0.9
+
+
+def test_sea_fog_clears_row_by_row_with_buoys(game_env):
+    m, state = game_env.module, game_env.state
+    click(game_env, "fog:toggle")
+    assert m.fogged_rows(state) == [2, 3, 4, 5]
+    assert "coastline-fog" in game_env.elements["coastline-tile-5-0"].className
+    state.harbour["buoys"] = [0, 1, 2]
+    assert m.fogged_rows(state) == [3, 4, 5]
+    state.heritage["lighthouse"] = "protected"
+    assert m.fogged_rows(state) == []

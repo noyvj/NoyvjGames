@@ -36,3 +36,6 @@ html[data-reduced-motion="true"] .night-beam { animation: none; }
 .jar { min-width: 0; overflow-wrap: anywhere; border-radius: 0.3rem 0.3rem 0.9rem 0.9rem; }
 .jar--empty { display: block; border: 1px dashed currentColor; padding: 0.35rem; font-size: 0.75rem; opacity: 0.75; }
 .jar-card { border: 1px solid currentColor; border-radius: 0.4rem; padding: 0.4rem; margin-top: 0.4rem; }
+
+/* R4-PI-6 sea fog: flat grey with stripes, never colour alone. */
+.coastline-tile.coastline-fog { background: repeating-linear-gradient(45deg, #7c8796 0 4px, #9aa4b3 4px 8px) !important; color: transparent !important; }
