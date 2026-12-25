@@ -75,6 +75,7 @@ const CHAMP_PY_MODULES = [
   "champ_mine_gates.py",
   "champ_mine_friends.py",
   "champ_mine_breaks.py",
+  "champ_mine_badges.py",
   "champ_renderer.py",
   "champ_desk.py",
   "champ_setup.py",
