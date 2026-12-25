@@ -2,7 +2,7 @@
 
 import grid_runstate as runstate
 from grid_city import (
-    COMPENSATION, NEWS_DEMAND, NEWS_EVERY, NEWS_NOTICE_ROUNDS, SUPPORT_REVENUE_BONUS, SUPPORT_REWARD_AT, VOICES,
+    BILL_STRAIN_PERCENT, HOUSEHOLDS, bill_parts, household_bill, COMPENSATION, NEWS_DEMAND, NEWS_EVERY, NEWS_NOTICE_ROUNDS, SUPPORT_REVENUE_BONUS, SUPPORT_REWARD_AT, VOICES,
     answer_consultation, consult_waiting, news_active, news_upcoming, toggle_news,
 )
 from grid_deck import btn, notice, panel, para
@@ -86,3 +86,22 @@ def _answer(arg, value):
 
 panel("consult-panel", "deck-city", "Community consultation", consult_body,
       actions={"consult-toggle": _toggle_consult, "consult-answer": _answer})
+
+
+def bill_body():
+    state = runstate.state
+    bill = household_bill(state)
+    out = para("Made-up money for this game, not real prices. It follows your fuel mix, what you built, any shortfall "
+               "and last round's damage.")
+    out += para(f"Average electricity bill: ${bill} a month.", "status-line")
+    out += "<ul>" + "".join(f"<li>{what}: ${amount}</li>" for what, amount in bill_parts(state)) + "</ul>"
+    for who, income in HOUSEHOLDS:
+        share = bill * 100 / income
+        word = "a strain: other things get cut first" if share > BILL_STRAIN_PERCENT else "manageable"
+        out += para(f"{who} (${income} a month): {share:.1f}% of income, {word}.")
+        out += f'<meter min="0" max="15" high="{BILL_STRAIN_PERCENT}" value="{share:.1f}" aria-label="{who} bill share"></meter>'
+    return out
+
+
+panel("bill-panel", "deck-city", "Household bills", bill_body,
+      summary=lambda: f"Household bills: ${household_bill(runstate.state)} a month")

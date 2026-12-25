@@ -137,3 +137,32 @@ def community_tariff(state, capacity, demand):
     if state.consult_on and state.community_support >= SUPPORT_REWARD_AT:
         return SUPPORT_REVENUE_BONUS
     return 1.0
+
+
+# ---- R4-GR-9 household bill meter: made-up game money, worked out from the grid as it stands (nothing saved) ------
+BILL_NETWORK = 35
+BILL_FUEL = 45  # an all-fossil grid's fuel cost
+BILL_SHORTFALL = 60  # buying power in for unmet demand
+BILL_BUILDING = 2  # per (standing plant value / demand): paying off what was built
+HOUSEHOLDS = (("A middle-income household", 3000), ("A lower-income household", 1200))
+BILL_STRAIN_PERCENT = 6  # this game's own line for "a strain"
+
+
+def bill_parts(state):
+    """[(what, dollars a month)] for one invented household."""
+    demand = max(1.0, state.demand)
+    unmet = max(0.0, demand - state.total_capacity()) / demand
+    value = sum(state.plant_counts[t] * state.plant_cost(t) for t in PLANT_TYPES)
+    recap = state.last_round_recap or {}
+    harm = recap.get("disruption_loss", 0.0) + recap.get("repair_cost", 0.0)
+    return [
+        ("Wires and service", BILL_NETWORK),
+        ("Fuel for coal and gas", round(BILL_FUEL * state.fossil_share())),
+        ("Paying off plants", round(BILL_BUILDING * value / demand)),
+        ("Buying power in when short", round(BILL_SHORTFALL * unmet)),
+        ("Last round's damage", round(min(30.0, harm * 20 / demand))),
+    ]
+
+
+def household_bill(state):
+    return sum(amount for _what, amount in bill_parts(state))
