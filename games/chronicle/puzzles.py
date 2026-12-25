@@ -1,5 +1,6 @@
 """Chronicle -- two more exercises on learned moments.
 
+Case file: one found moment is sealed; open clues drawn from its sourced facts and name it.
 Shortest chain: join two moments through steps the set supports: a cause link the player has confirmed, a person in
 both, or the same place. Only a cause link says one led to another; the page says which kind each step is.
 Every solve counts in the practice ledger. Boards live only in memory."""
@@ -8,6 +9,7 @@ import progress
 from actions import _Bad
 from core import S, SETS, _cur_set, _prog
 from play import _board, _code, _learned, _open, _rng, _turn
+from setdata import event_key, year_of
 
 ACTIONS = {}
 READERS = {}
@@ -120,11 +122,96 @@ def _chain_view(cset):
     return out
 
 
+# ---- case file: which found moment is in the sealed file? -------------------------------------------------------------
+
+CASE_MIN = 6
+CASE_SUSPECTS = 8
+
+
+def case_clues(cset, hidden, suspects):
+    """(heading, clue) pairs about the hidden moment, each a plain fact from the set's sourced data."""
+    e = cset.events[hidden]
+    year = year_of(e)
+    out = [("The century", "It happened in the %d00s." % (year // 100)),
+           ("The decade", "It happened in the %d0s." % (year // 10))]
+    if e.get("people"):
+        out.append(("A person", "%s is part of it." % cset.people[e["people"][0]]["name"]))
+    else:
+        out.append(("A person", "No person in this set's cast is part of it."))
+    out.append(("The place", "It happened at %s." % cset.places[e["place"]]["name"] if e.get("place")
+                else "The set records no place for it."))
+    others = [s for s in suspects if s != hidden]
+    earlier = [s for s in others if event_key(cset.events[s]) < event_key(e)]
+    middle = others[len(others) // 2]
+    out.append(("Before or after", "It happened %s %s." % ("after" if middle in earlier else "before", _name(cset, middle))))
+    publishers = sorted({s["institution"] for s in cset.resolved_sources(cset.date_claim(hidden))})
+    out.append(("Who records it", "Its date is published by %s." % "; ".join(publishers)))
+    return out
+
+
+def _act_case_start(_req):
+    cset = _cur_set()
+    pool = _learned(cset) if cset else []
+    if len(pool) < CASE_MIN:
+        raise _Bad("Find at least six moments first: they are the suspects.")
+    rng = _rng("case", cset, _turn("case"))
+    suspects = rng.sample(pool, min(CASE_SUSPECTS, len(pool)))
+    S["boards"]["case"] = {"set": cset.id, "suspects": suspects, "hidden": suspects[rng.below(len(suspects))],
+                           "open": [], "ruled": [], "status": "playing", "message": ""}
+    return True
+
+
+def _act_case_open(req):
+    board, cset = _open("case")
+    n = req.get("clue")
+    if type(n) is not int or not 0 <= n < len(case_clues(cset, board["hidden"], board["suspects"])):
+        raise _Bad("No such clue.")
+    if n in board["open"]:
+        return False
+    board["open"].append(n)
+    return True
+
+
+def _act_case_name(req):
+    board, cset = _open("case")
+    event_id = req.get("event")
+    if event_id not in board["suspects"] or event_id in board["ruled"]:
+        raise _Bad("Name one of the remaining moments.")
+    if event_id != board["hidden"]:
+        board["ruled"].append(event_id)
+        board["message"] = "Not %s. It is ruled out, and you can carry on." % _name(cset, event_id)
+        return True
+    opened = len(board["open"])
+    stars = 3 if opened <= 2 and not board["ruled"] else (2 if opened <= 4 and len(board["ruled"]) <= 1 else 1)
+    board.update(status="solved", stars=stars, message="Case closed with %d %s opened." %
+                 (opened, "clue" if opened == 1 else "clues"))
+    progress.record("case", "%s:%s" % (cset.id, board["hidden"]))
+    return True
+
+
+def _case_view(cset):
+    board = _board("case", cset)
+    out = {"can_start": len(_learned(cset)) >= CASE_MIN, "count": progress.count("case"), "suspects": None}
+    if board is None:
+        return out
+    clues = case_clues(cset, board["hidden"], board["suspects"])
+    out.update(clues=[{"n": n, "heading": head, "text": text if n in board["open"] or board["status"] == "solved" else None}
+                      for n, (head, text) in enumerate(clues)],
+               suspects=[{"id": e, "title": cset.events[e]["title"], "ruled": e in board["ruled"]} for e in board["suspects"]],
+               status=board["status"], message=board["message"], stars=board.get("stars"))
+    if board["status"] == "solved":
+        claim = cset.date_claim(board["hidden"])
+        out["answer"] = {"title": cset.events[board["hidden"]]["title"], "text": claim["text"],
+                         "sources": cset.resolved_sources(claim)}
+    return out
+
+
+ACTIONS.update({"case_start": _act_case_start, "case_open": _act_case_open, "case_name": _act_case_name})
 ACTIONS.update({"chain_start": _act_chain_start, "chain_step": _act_chain_step, "chain_back": _act_chain_back})
 
 
 def view(cset):
-    return {"chain": _chain_view(cset)}
+    return {"chain": _chain_view(cset), "case": _case_view(cset)}
 
 
 def saved():

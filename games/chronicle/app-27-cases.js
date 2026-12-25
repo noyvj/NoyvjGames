@@ -1,4 +1,4 @@
-/* Chronicle, extra part 27: the shortest chain between two moments. Browser glue only. */
+/* Chronicle, extra part 27: the shortest chain between two moments, and the case file. Browser glue only. */
 (function () {
   "use strict";
 
@@ -6,6 +6,36 @@
   var $ = A.$, el = A.el, clear = A.clear, panel = A.panel, button = A.button, exercise = A.exercise;
 
   var MEDALS = { gold: "\u2605\u2605\u2605 Gold: the shortest way", silver: "\u2605\u2605 Silver: one step longer", bronze: "\u2605 Bronze: you got there" };
+
+  panel("case-toggle-button", "case-panel", function () {
+    var c = A.view["case"], box = clear($("case-body"));
+    box.appendChild(el("p", "note", "Cases closed: " + c.count + "."));
+    if (c.suspects) {
+      var clues = el("div", "case-clues");
+      c.clues.forEach(function (clue) {
+        if (clue.text) clues.appendChild(el("p", "case-clue", clue.heading + ": " + clue.text));
+        else clues.appendChild(button("Open clue: " + clue.heading, "case-clue-" + clue.n, function () { exercise.ask({ action: "case_open", clue: clue.n }, box); }));
+      });
+      box.appendChild(clues);
+      box.appendChild(el("p", "note", "Which moment is it?"));
+      var row = el("div", "class-options");
+      c.suspects.forEach(function (s) {
+        var b = button(s.ruled ? "\u2715 Ruled out: " + s.title : s.title, "case-" + s.id, function () {
+          exercise.ask({ action: "case_name", event: s.id }, box);
+        }, "opt-btn");
+        b.disabled = s.ruled || c.status === "solved";
+        row.appendChild(b);
+      });
+      box.appendChild(row);
+      if (c.message) box.appendChild(el("p", "message-line", c.message));
+      if (c.answer) {
+        box.appendChild(el("p", "checklist-total", "\u2605".repeat(c.stars) + " " + c.stars + (c.stars === 1 ? " star" : " stars") + ": " + c.answer.title));
+        box.appendChild(el("p", null, c.answer.text));
+        box.appendChild(exercise.sources(c.answer.sources));
+      }
+    }
+    exercise.starter(box, c, "case_start", c.suspects ? "Another case" : "Open a case", "Find six moments in the timeline first: they are the suspects.");
+  });
 
   panel("chain-toggle-button", "chain-panel", function () {
     var c = A.view.chain, box = clear($("chain-body"));

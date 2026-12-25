@@ -274,3 +274,25 @@ def test_a_chain_uses_only_confirmed_cause_links_and_gives_a_medal(p, g, sample)
         r = p.call("chain_step", event=e)["view"]["chain"]
     assert r["status"] == "solved" and r["medal"] == "gold" and r["count"] == 1
     assert puzzles.medal(3, 2) == "silver" and puzzles.medal(5, 2) == "bronze"
+
+
+# ---- CLP-16: the case file -------------------------------------------------------------------------------------------
+
+def test_case_clues_are_true_of_the_hidden_moment_and_closing_counts(p, g, sample):
+    assert p.call("case_start")["ok"] is False
+    S["sets"][sample.id]["learned"] |= set(sample.events)
+    for _turn in range(10):
+        v = p.call("case_start")["view"]["case"]
+        assert len(v["suspects"]) == 8 and all(c["text"] is None for c in v["clues"])
+        hidden = S["boards"]["case"]["hidden"]
+        year = year_of(sample.events[hidden])
+        clues = p.call("case_open", clue=0)["view"]["case"]["clues"]
+        assert str(year // 100) in clues[0]["text"] and clues[1]["text"] is None
+        for _head, text in puzzles.case_clues(sample, hidden, S["boards"]["case"]["suspects"]):
+            assert sample.events[hidden]["title"] not in text
+        wrong = next(s["id"] for s in v["suspects"] if s["id"] != hidden)
+        assert p.call("case_name", event=wrong)["view"]["case"]["status"] == "playing"
+        assert p.call("case_name", event=wrong)["ok"] is False
+        r = p.call("case_name", event=hidden)["view"]["case"]
+        assert r["status"] == "solved" and r["stars"] == 2 and r["answer"]["sources"]
+    assert 1 <= r["count"] <= 10

@@ -222,3 +222,21 @@ def test_shortest_chain(base, width, height):
         assert page.locator("#chain-body .message-line").inner_text()
         assert no_sideways_scroll(page) and page.page_errors == []
         browser.close()
+
+
+@pytest.mark.parametrize("width,height", SIZES)
+def test_case_file(base, width, height):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_game(p, base, width, height)
+        seeded(page, SEED)
+        page.click("#case-toggle-button")
+        page.click("#case-body button >> text=Open a case")
+        page.click("#case-body button >> text=Open clue: The century")
+        assert "It happened in the" in page.inner_text("#case-body")
+        for i in range(8):
+            if "star" in page.inner_text("#case-body").split("Which moment is it?")[1]:
+                break
+            page.locator("#case-body .opt-btn").nth(i).click()
+        assert "Cases closed: 1." in page.inner_text("#case-body")
+        assert no_sideways_scroll(page) and page.page_errors == []
+        browser.close()
