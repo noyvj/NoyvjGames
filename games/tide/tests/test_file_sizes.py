@@ -3,6 +3,7 @@ it) can edit them. These tests keep it that way: no editable file passes about 1
 and the Python module list the page loads matches the tide_*.py files on disk. See "File map" in CLAUDE.md."""
 
 import ast
+import json
 import re
 from pathlib import Path
 
@@ -56,14 +57,39 @@ def _game_part_names():
     raise AssertionError("game.py has no _PART_NAMES")
 
 
+def _pack_modules():
+    """LZ-4: the tide_*.py files that are lazy packs (modules.json), not written at boot."""
+    packs = json.loads((GAME_DIR / "modules.json").read_text(encoding="utf-8"))["packs"]
+    return [p["url"] for p in packs if p["kind"] == "python"]
+
+
 def test_the_page_module_list_matches_the_python_files_on_disk():
     on_disk = sorted(path.name for path in GAME_DIR.glob("tide_*.py"))
-    assert sorted(_boot_modules()) == on_disk
-    assert len(set(_boot_modules())) == len(_boot_modules())
+    everything = _boot_modules() + _pack_modules()
+    assert sorted(everything) == on_disk
+    assert len(set(everything)) == len(everything)
 
 
 def test_game_py_and_the_page_list_the_modules_in_the_same_order():
-    assert _boot_modules() == _game_part_names()
+    packs = _pack_modules()
+    assert _boot_modules() == [name for name in _game_part_names() if name not in packs]
+    game = (GAME_DIR / "game.py").read_text(encoding="utf-8")
+    declared = ast.literal_eval(re.search(r"^_PACK_PART_NAMES = (\(.*?\))$", game, re.M).group(1))
+    assert sorted(f"{name}.py" for name in declared) == sorted(packs)
+
+
+def test_no_module_imports_a_lazy_pack_and_no_pack_registers_a_saved_field():
+    # A pack that registered a field would make load_state drop that value while the pack is not loaded.
+    packs = {name[:-3] for name in _pack_modules()}
+    for path in GAME_DIR.glob("tide_*.py"):
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        for node in ast.walk(tree):
+            if isinstance(node, ast.ImportFrom):
+                assert node.module not in packs, f"{path.name} imports a lazy pack"
+            elif isinstance(node, ast.Import):
+                assert not packs.intersection(alias.name for alias in node.names), f"{path.name} imports a lazy pack"
+            elif path.stem in packs and isinstance(node, ast.Call):
+                assert getattr(node.func, "id", "") != "field", f"{path.name} registers a saved field"
 
 
 def test_each_module_imports_only_from_modules_listed_before_it():

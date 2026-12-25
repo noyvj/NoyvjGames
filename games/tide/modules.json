@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "game": "tide",
+  "packs": [
+    {"id": "puzzle-bench", "label": "Puzzle shed: wave bench", "kind": "python", "url": "tide_bench.py", "bytes": 3595, "modes": "Harbour, Puzzle shed"},
+    {"id": "puzzle-acid", "label": "Puzzle shed: acid board and drains", "kind": "python", "url": "tide_puzzles.py", "bytes": 8954, "modes": "Harbour, Puzzle shed"},
+    {"id": "puzzle-beach", "label": "Puzzle shed: salvage and saboteur", "kind": "python", "url": "tide_beach.py", "bytes": 5484, "modes": "Harbour, Puzzle shed"},
+    {"id": "puzzle-lens", "label": "Puzzle shed: lighthouse lens", "kind": "python", "url": "tide_lens.py", "bytes": 4622, "modes": "Harbour, Puzzle shed"},
+    {"id": "puzzle-flags", "label": "Puzzle shed: signal flags", "kind": "python", "url": "tide_flags.py", "bytes": 5507, "modes": "Harbour, Puzzle shed"},
+    {"id": "puzzle-gears", "label": "Puzzle shed: turbine gears", "kind": "python", "url": "tide_gears.py", "bytes": 6476, "modes": "Harbour, Puzzle shed"},
+    {"id": "view-section", "label": "Harbour views: cross-section", "kind": "python", "url": "tide_section.py", "bytes": 5434, "modes": "Harbour, Harbour views"},
+    {"id": "view-coast3d", "label": "Harbour views: low-poly coast", "kind": "python", "url": "tide_coast3d.py", "bytes": 2141, "modes": "Harbour, Harbour views"},
+    {"id": "shelf-specimens", "label": "Shelves: specimen jar labels", "kind": "json", "url": "data/specimens.json", "bytes": 44193, "modes": "Harbour, Shelves"},
+    {"id": "phone-layout", "label": "Phone layout", "kind": "script", "url": "phone.js", "bytes": 32121, "modes": "Screens 640 px wide and under"}
+  ]
+}

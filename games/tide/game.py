@@ -116,15 +116,43 @@ _PART_NAMES = (
     "tide_watch",
     "tide_views",
 )
-_PARTS = [importlib.import_module(_name) for _name in _PART_NAMES]
+# LZ-4: these are lazy packs (modules.json). The page does not write them at boot; adopt_part() adds one once its
+# pack has loaded. Nothing in the other parts may import them, and they register no saved field.
+_PACK_PART_NAMES = ("tide_bench", "tide_puzzles", "tide_beach", "tide_lens", "tide_flags", "tide_gears", "tide_section", "tide_coast3d")
+_PARTS = [importlib.import_module(_name) for _name in _PART_NAMES if _name not in _PACK_PART_NAMES]
 _LIVE = frozenset(runstate.LIVE_NAMES)
 
-# Every name the old single-file game.py had is still reachable as game.<name> (tests and the page use them).
+
+def _expose(part):
+    """Every name the old single-file game.py had is still reachable as game.<name> (tests and the page use them)."""
+    for name, value in vars(part).items():
+        if not name.startswith("__") and name not in _LIVE:
+            globals()[name] = value
+
+
+def adopt_part(name):
+    """LZ-4: join a pack's module to the game. Safe to call twice; False when it is not a pack or not written yet."""
+    if name not in _PACK_PART_NAMES:
+        return False
+    if any(part.__name__ == name for part in _PARTS):
+        return True
+    importlib.invalidate_caches()
+    try:
+        part = importlib.import_module(name)
+    except ModuleNotFoundError as error:
+        if error.name != name:
+            raise
+        return False
+    _PARTS.append(part)
+    _expose(part)
+    return True
+
+
 for _part in _PARTS:
-    for _name, _value in vars(_part).items():
-        if not _name.startswith("__") and _name not in _LIVE:
-            globals()[_name] = _value
-del _part, _name, _value
+    _expose(_part)
+for _name in _PACK_PART_NAMES:  # already on disk (the tests, a local run): join them now
+    adopt_part(_name)
+del _part, _name
 
 
 class _GameModule(types.ModuleType):
