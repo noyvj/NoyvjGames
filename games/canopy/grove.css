@@ -76,3 +76,9 @@ html.reduce-motion[data-night="true"] #plot-grid::after, html.reduce-motion[data
 @keyframes lantern { from { filter: brightness(0.9); } to { filter: brightness(1.15); } }
 @media (prefers-reduced-motion: reduce) { [data-level="gothic_hollow"] #plot-grid .plot-tile { animation: none !important; } }
 html.reduce-motion[data-level="gothic_hollow"] #plot-grid .plot-tile { animation: none !important; }
+.valley-patch { cursor: pointer; }
+.valley-board .grove-button { aspect-ratio: 1; font-size: 1.2rem; }
+.valley-board .valley-rock { background: #6d6a66; }
+.valley-board .valley-bramble { background: #5a3a3a; }
+.valley-board .valley-soil, .valley-board .valley-sapling { background: #6b4a2c; color: #fff; }
+.valley-board .valley-young, .valley-board .valley-grown { background: #2f6b3a; }

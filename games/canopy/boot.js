@@ -45,6 +45,7 @@ const CANOPY_PY_MODULES = [
   "canopy_activities.py",
   "canopy_puzzles.py",
   "canopy_places.py",
+  "canopy_runs.py",
   "canopy_session.py",
   "canopy_comfort.py",
   "canopy_sessionview.py",
@@ -122,6 +123,7 @@ const CANOPY_EXTRA_SCRIPTS = [
   "grove-notebook.js",
   "grove-friend.js",
   "grove-night.js",
+  "grove-valley.js",
 ];
 
 function loadExtraScripts() {
