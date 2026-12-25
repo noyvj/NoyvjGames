@@ -31,7 +31,6 @@ REQUESTS = [
      "The Kuiper Lantern is lit. Nobody needed it, and everybody is glad."),
 ]
 REQUEST_BY_ID = {r[0]: r for r in REQUESTS}
-NEEDS_WORLD = {"tharsis": "Mars", "kuiper": "Pluto"}  # asked for only once this world is open too
 
 field("relief_done", list, clean_ids(REQUEST_BY_ID))
 
@@ -43,10 +42,9 @@ line_sources["relief"] = lambda key: REQUEST_BY_ID[key][8] if key in REQUEST_BY_
 
 
 def waiting():
-    """Requests that can be answered or are still to come."""
+    """Unanswered requests whose sending world and thanked world are both open."""
     opened = open_worlds()
-    return [r for r in REQUESTS
-            if r[0] not in state["relief_done"] and r[2] in opened and NEEDS_WORLD.get(r[0], r[2]) in opened]
+    return [r for r in REQUESTS if r[0] not in state["relief_done"] and r[2] in opened and r[5] in opened]
 
 
 def _send(request_id):
