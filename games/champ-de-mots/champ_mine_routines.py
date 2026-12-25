@@ -98,3 +98,102 @@ def _render_bedtime(body):
 register_tool("bedtime", "Bedtime ten", "🛏️", "Today", _render_bedtime,
               note="The same ten, in the same order, every night. It ends by itself. A right answer waters its plot.",
               save=_save_bedtime, load=_load_bedtime)
+
+
+# --- R4-PN-6: Marathon plan -------------------------------------------------
+
+STAGE_SIZE = 6
+MARATHON_STAGES = (
+    ("warm", "Warm-up", "words you know best"),
+    ("new", "New words", "words you have not planted"),
+    ("weak", "Weak words", "the ones that give you trouble"),
+    ("test", "Mini test", "a mix of everything so far"),
+)
+marathon = {"day": "", "done": [], "stage": None}
+marathon_run = Run("marathon", "marathon")
+
+
+def hardness(plot):
+    return (not plot.in_weeds, -plot.fail_run, not (plot.last_reviewed is not None and plot.correct_streak == 0),
+            plot.ease_factor, plot.sequence, plot.plot_id)
+
+
+def marathon_plots(stage, rng):
+    words = word_plots()
+    planted = [p for p in words if p.last_reviewed is not None]
+    unplanted = [p for p in words if p.last_reviewed is None]
+    if stage == "new":
+        return unplanted[:STAGE_SIZE] or words[-STAGE_SIZE:]
+    pool = planted if len(planted) >= STAGE_SIZE else words[:40]
+    if stage == "warm":
+        return sorted(pool, key=lambda p: (-p.ease_factor, -p.interval_days, p.sequence, p.plot_id))[:STAGE_SIZE]
+    if stage == "weak":
+        return sorted(pool, key=hardness)[:STAGE_SIZE]
+    return rng.sample(pool, min(10, len(pool)))
+
+
+def marathon_done():
+    """The stages finished today."""
+    return marathon["done"] if marathon["day"] == today_key() else []
+
+
+def _stage_done(run):
+    stage, today = marathon["stage"], today_key()
+    done = marathon_done() + ([stage] if stage not in marathon_done() else [])
+    marathon.update({"day": today, "done": done})
+
+
+def start_stage(stage):
+    if stage not in [s[0] for s in MARATHON_STAGES]:
+        return False
+    rng = random.Random()
+    marathon["stage"] = stage
+    return marathon_run.start(questions_for(marathon_plots(stage, rng), rng, typed=stage != "new"), _stage_done)
+
+
+def _save_marathon():
+    return {"day": marathon["day"], "done": list(marathon["done"])} if marathon["done"] else None
+
+
+def _load_marathon(raw):
+    raw = raw if isinstance(raw, dict) else {}
+    done, day = raw.get("done"), raw.get("day")
+    keys = [s[0] for s in MARATHON_STAGES]
+    marathon["done"] = [k for k in keys if isinstance(done, list) and k in done]
+    marathon["day"] = day[:20] if isinstance(day, str) else ""
+    marathon["stage"] = None
+    marathon_run.clear()
+
+
+def _render_marathon(body):
+    done = marathon_done()
+    count = len(done)
+    bar = ui_text("div", "", "mine-bar")
+    bar.setAttribute("role", "progressbar")
+    bar.setAttribute("aria-label", "Stages done today")
+    bar.setAttribute("aria-valuemin", "0")
+    bar.setAttribute("aria-valuemax", str(len(MARATHON_STAGES)))
+    bar.setAttribute("aria-valuenow", str(count))
+    fill = ui_text("span", "")
+    fill.style.width = f"{100 * count // len(MARATHON_STAGES)}%"
+    bar.appendChild(fill)
+    body.appendChild(ui_text("p", f"{count} of {len(MARATHON_STAGES)} stages done today.", "status-line"))
+    body.appendChild(bar)
+    for key, name, about in MARATHON_STAGES:
+        mark = "✓" if key in done else "○"
+        body.appendChild(ui_button(f"{mark} {name}: {about}", lambda k=key: start_stage(k), f"marathon-{key}-button"))
+    if marathon["stage"] == "new" and marathon_run.active:
+        for _question, plot_id in marathon_run.items:
+            plot = state.plots_by_id[plot_id]
+            body.appendChild(ui_text("p", f"{plot_french(plot)}: {plot.items[0].get('en', '')}", "dashboard-practice-row"))
+    marathon_run.render(body)
+    if marathon_run.done:
+        body.appendChild(ui_text("p", f"Stage finished: {marathon_run.right} of {len(marathon_run.items)} right.",
+                                 "status-line"))
+    if count == len(MARATHON_STAGES):
+        body.appendChild(ui_text("p", "All four stages done today. Stretch your legs.", "status-line"))
+
+
+register_tool("marathon", "Marathon plan", "🏃", "Today", _render_marathon,
+              note="For a long session: four stages in any order, at your own pace. A right answer waters its plot.",
+              save=_save_marathon, load=_load_marathon)

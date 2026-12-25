@@ -30,3 +30,19 @@ def test_a_broken_bedtime_save_loads_as_empty(game_env):
     for junk in (None, 5, {"bedtime": []}, {"bedtime": {"ids": ["nope"], "nights": [1, [2]]}}):
         module.load_state({"version": 1, "current_day": 0, "plots": {}, "mine": junk})
         assert module.bedtime == {"ids": [], "nights": []}
+
+
+def test_marathon_stages_tick_off_count_and_save(game_env):
+    module = game_env.module
+    module.show_tool("marathon")
+    for stage in ("warm", "new", "weak", "test"):
+        assert module.start_stage(stage)
+        module.render()
+        _finish(module.marathon_run)
+    assert module.marathon_done() == ["warm", "new", "weak", "test"]
+    assert module.practice_ledger["marathon"]["total"] == 28
+    saved = module.get_state()
+    module.load_state({"version": 1, "current_day": 0, "plots": {}})
+    assert module.marathon_done() == []
+    module.load_state(saved)
+    assert module.marathon_done() == ["warm", "new", "weak", "test"]
