@@ -1,6 +1,7 @@
 """R4-PL: the state the More to do panel (more.js) reads and the actions it can take. What it keeps of its own lives in
 localStorage["loop-more-v1"] on this device; the chain's numbers are only read."""
 
+import copy
 import json
 
 import loop_runstate as runstate
@@ -11,7 +12,7 @@ from loop_crewrules import (
 )
 from loop_handlers import restart_chain
 from loop_renderer import render
-from loop_rules import CIRCULARITY_INVESTMENTS, EXTRACTION_COST_PER_UNIT
+from loop_rules import BUY_KINDS, CIRCULARITY_INVESTMENTS, EXTRACTION_COST_PER_UNIT
 
 STORE_KEY = "loop-more-v1"
 
@@ -129,6 +130,59 @@ def _strategies(store):
     }
 
 
+# R4-PL-4: the stop left by the visit before this one, read once before this visit writes its own.
+_last_visit = []
+_PARTNER_NAMES = {"trade": "Local Trade Link", "regional": "Regional Partner", "overseas": "Overseas Consortium"}
+MARKS = (25, 50, 75, 100)
+
+
+def _previous_stop():
+    if not _last_visit:
+        _last_visit.append(_load()["stop"])
+    return _last_visit[0]
+
+
+def _progressed(chain):
+    return chain.cycle_number > 1 or chain.lifetime_investment_spend > 0
+
+
+def _share(chain):
+    return int(chain.circular_fraction_this_cycle() * 100)
+
+
+def next_step(chain):
+    """The one cheapest move toward the next quarter of a closed loop."""
+    if chain.is_loop_closed():
+        return "Your loop is closed: advance a cycle to add to your closed-loop streak."
+    kinds = [k for k in BUY_KINDS if chain.allows(k) and k != chain.blocked_partner()]
+    if not kinds:
+        return "Advance a cycle when you are ready."
+    kind = min(kinds, key=chain.unit_cost)
+    cost = chain.unit_cost(kind)
+    name = CIRCULARITY_INVESTMENTS[kind]["label"] if kind in CIRCULARITY_INVESTMENTS else _PARTNER_NAMES[kind]
+    mark = next(m for m in MARKS if m > _share(chain))
+    if chain.funds < cost:
+        return f"Easy first move: advance a cycle. Then {name} ({cost:.0f} funds) is your cheapest step toward {mark}%."
+    trial = copy.deepcopy(chain)
+    trial.invest_many(kind, 1)
+    return (f"Cheapest step toward {mark}% circular: one {name} for {cost:.0f} funds "
+            f"(you go from {_share(chain)}% to {_share(trial)}%).")
+
+
+def pickup_note():
+    """R4-PL-4: the welcome back line; empty on a first visit."""
+    previous = _previous_stop()
+    if previous is None:
+        return json.dumps({"text": "", "cycle": 0})
+    with runstate.real_chain():
+        chain = runstate.chain
+        if not _progressed(chain):
+            return json.dumps({"cycle": 0, "text": f"Welcome back. Last time you stopped at cycle {previous['cycle']}, "
+                                                   f"{previous['share']}% circular. Load your save to carry on."})
+        text = f"Welcome back. You stopped at cycle {chain.cycle_number}, {_share(chain)}% circular. {next_step(chain)}"
+        return json.dumps({"text": text, "cycle": chain.cycle_number})
+
+
 def _station(chain):
     return {"on": chain.station, "fresh": chain.cycle_number == 1 and chain.lifetime_investment_spend == 0}
 
@@ -153,9 +207,12 @@ def station_set(on):
 
 def more_state():
     """Everything the More to do panel shows, as one JSON string."""
+    _previous_stop()
     store = _load()
     before = json.dumps(store, sort_keys=True)
     with runstate.real_chain():
+        if _progressed(runstate.chain):
+            store["stop"] = {"cycle": runstate.chain.cycle_number, "share": _share(runstate.chain)}
         _credit_crew(store, runstate.chain)
         _note_strategies(store, runstate.chain)
         data = {"crew": _crew(store, runstate.chain), "station": _station(runstate.chain), "strategies": _strategies(store)}

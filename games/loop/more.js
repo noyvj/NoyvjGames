@@ -114,5 +114,26 @@
     },
   });
 
+  // Pick-up note: shown to a returning player until dismissed or until they advance a cycle.
+  const note = el("div", "more-pickup");
+  const words = el("span", "");
+  words.setAttribute("role", "status");
+  let gone = false, firstCycle = 0;
+  const dismiss = P.button("secondary", "Got it", function () { gone = true; note.hidden = true; });
+  dismiss.setAttribute("aria-label", "Dismiss the welcome back note");
+  note.append(words, dismiss);
+  note.hidden = true;
+  P.strip.appendChild(note);
+  P.onState(function () {
+    if (gone) return;
+    const raw = P.call("pickup_note");
+    if (!raw) return;
+    const pickup = JSON.parse(raw);
+    if (pickup.cycle && !firstCycle) firstCycle = pickup.cycle;
+    if (firstCycle && pickup.cycle > firstCycle) { gone = true; note.hidden = true; return; }
+    if (words.textContent !== pickup.text) words.textContent = pickup.text;
+    note.hidden = !pickup.text;
+  });
+
   window.LoopMore = P;
 })();

@@ -103,3 +103,20 @@ def test_classify_recognises_trade_and_balance(game_env):
         {"repair": 3, "reuse": 3, "recycle": 4}, {"repair": 9, "reuse": 12, "recycle": 20}, 41, (1, 1, 1), 14, 1, "reuse",
     )
     assert set(found) == {"trade_heavy", "balanced", "full_table", "slow_burn", "persuader", "specialist"}
+
+
+def test_the_pick_up_note_is_for_returning_players(game_env, storage):
+    import loop_more
+
+    loop_more._last_visit.clear()
+    assert json.loads(loop_more.pickup_note())["text"] == ""
+    loop_more._last_visit.clear()
+    storage.data["loop-more-v1"] = json.dumps({"stop": {"cycle": 7, "share": 30}})
+    assert "cycle 7, 30% circular. Load your save" in json.loads(loop_more.pickup_note())["text"]
+    game_env.chain.invest_circularity("repair")
+    text = json.loads(loop_more.pickup_note())["text"]
+    assert "Cheapest step toward 25% circular: one Repair Networks for 20 funds (you go from 6% to 12%)" in text
+    _state()
+    assert json.loads(storage.data["loop-more-v1"])["stop"] == {"cycle": 1, "share": 6}
+    game_env.chain.funds = 0
+    assert "advance a cycle" in loop_more.next_step(game_env.chain)

@@ -78,6 +78,13 @@ def classify(units, supply, imports, partners, closed_cycle, culture, focus):
     return found
 
 
+def clean_stop(raw):
+    """R4-PL-4: where the player stopped last time, or None."""
+    if isinstance(raw, dict) and _whole(raw.get("cycle")) and _whole(raw.get("share"), 100):
+        return {"cycle": raw["cycle"], "share": raw["share"]}
+    return None
+
+
 def clean_store(data):
     """The browser record behind the extras, with anything unexpected replaced by its empty form."""
     data = data if isinstance(data, dict) else {}
@@ -95,4 +102,5 @@ def clean_store(data):
         "counted": [
             x for x in (data.get("counted") if isinstance(data.get("counted"), list) else []) if isinstance(x, str)
         ][-COUNTED_KEEP:],
+        "stop": clean_stop(data.get("stop")),
     }
