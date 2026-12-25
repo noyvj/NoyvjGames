@@ -36,7 +36,9 @@ def _plan_int(raw):
 def _scratch_copy(r):
     scratch = RegionState()
     _apply_region_state(scratch, _region_state_dict(r))
-    scratch.carbon_density, scratch.income_factor = r.carbon_density, r.income_factor  # GG-6: derived, never saved
+    # Derived from the run's settings and never saved, so the dict above does not carry them.
+    scratch.carbon_density, scratch.income_factor = r.carbon_density, r.income_factor
+    scratch.loadout_dampening, scratch.station_dampening = r.loadout_dampening, r.station_dampening
     return scratch
 
 
@@ -219,7 +221,7 @@ def replay_state_at(r, round_number):
     if not 1 <= round_number <= len(history):
         return None
     temp = history[round_number - 1]
-    before = history[round_number - 2] if round_number >= 2 else 0.0
+    before = history[round_number - 2] if round_number >= 2 else r.start_temperature
     status = "melting" if temp >= MELT_THRESHOLD else "stable"
     return temp, status, temp - before
 

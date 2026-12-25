@@ -196,7 +196,7 @@ def science_log_html():
         read_label = "Mark as unread" if read else "Mark as read"
         items.append(
             f'<li class="{_entry_classes(entry)}">'
-            f"Round {entry['round']} \u2014 Region {entry['region']}: {_escape(entry['text'])} "
+            f"Round {entry['round']} \u2014 Region {_escape(entry['region'])}: {_escape(entry['text'])} "
             f'<button type="button" class="log-pin-button" data-pin-index="{index}" '
             f'aria-pressed="{"true" if pinned else "false"}" aria-label="{label}" title="{label}">'
             f"</button>"

@@ -34,3 +34,12 @@ def test_a_list_or_dict_where_a_name_belongs_is_refused_not_raised(game_env, bad
         assert name in text
     game_env.advance_round()
     assert game.region.round_number == 2
+
+
+def test_a_region_name_from_a_save_is_shown_as_text_not_markup(game_env):
+    game = game_env.module
+    state = _base(game)
+    state["science_log"] = [{"region": "<b>", "round": 2, "text": "x"}]
+    assert game.load_state(state)
+    html = game.science_log_html()
+    assert "<b>" not in html and "&lt;b&gt;" in html

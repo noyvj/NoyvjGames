@@ -7,7 +7,7 @@ from pyodide.ffi import create_proxy
 
 import thaw_runstate as runstate
 from thaw_bridge import _read_local_storage_item, _write_local_storage_item
-from thaw_model import RegionState, deg, invest_cost, previews_hidden, region, region_b, region_c, region_d
+from thaw_model import RegionState, deg, invest_block_reason, invest_cost, previews_hidden, region, region_b, region_c, region_d
 from thaw_rules import (
     CATEGORIES, CATEGORY_ICON, CATEGORY_LABEL, FORECAST_TOLERANCE, PLANNER_MAX_UNITS,
 )
@@ -95,7 +95,7 @@ def _run_preset(r, weights):
     spent = dict.fromkeys(categories, 0.0)
     invested_any = False
     while True:
-        affordable = [c for c in categories if r.funds >= invest_cost(c)]
+        affordable = [c for c in categories if r.funds >= invest_cost(c) and not invest_block_reason(r, c)]
         if not affordable:
             break
         target = min(affordable, key=lambda c: spent[c] / weights[c])
@@ -106,21 +106,26 @@ def _run_preset(r, weights):
     return invested_any
 
 
-def preset_preview_text(r, preset_name):
-    """G14: what clicking a preset would buy right now, computed on a
-    scratch RegionState so nothing is committed. Used in the button's
-    hover tooltip alongside the static explanation."""
-    weights = _preset_weights(preset_name)
-    if not weights:
-        return ""
+def _trial_run(r, weights):
+    """Runs a preset on a scratch copy of what buying depends on: ({category: units bought}, funds spent)."""
     scratch = RegionState()
-    scratch.funds = r.funds
-    if not _run_preset(scratch, weights):
-        return "Right now: not enough funds for anything."
-    parts = [
-        f"{scratch.capacity[c]}x {CATEGORY_LABEL[c]}" for c in CATEGORIES if scratch.capacity[c]
-    ]
-    return "Right now this would buy: " + ", ".join(parts) + "."
+    scratch.funds, scratch.round_number, scratch.capacity = r.funds, r.round_number, dict(r.capacity)
+    _run_preset(scratch, weights)
+    bought = {c: scratch.capacity[c] - r.capacity[c] for c in CATEGORIES if scratch.capacity[c] > r.capacity[c]}
+    return bought, r.funds - scratch.funds
+
+
+def _preview_line(r, weights):
+    bought, _spent = _trial_run(r, weights)
+    if not bought:
+        return "Right now: nothing can be bought."
+    return "Right now this would buy: " + ", ".join(f"{n}x {CATEGORY_LABEL[c]}" for c, n in bought.items()) + "."
+
+
+def preset_preview_text(r, preset_name):
+    """G14: what clicking a preset would buy right now (nothing is committed)."""
+    weights = _preset_weights(preset_name)
+    return _preview_line(r, weights) if weights else ""
 
 
 # ===========================================================================
@@ -171,14 +176,7 @@ def custom_preset_tooltip_text():
 
 def custom_preset_preview_text(r):
     weights = custom_preset_weights()
-    if not weights:
-        return ""
-    scratch = RegionState()
-    scratch.funds = r.funds
-    if not _run_preset(scratch, weights):
-        return "Right now: not enough funds for anything."
-    parts = [f"{scratch.capacity[c]}x {CATEGORY_LABEL[c]}" for c in CATEGORIES if scratch.capacity[c]]
-    return "Right now this would buy: " + ", ".join(parts) + "."
+    return _preview_line(r, weights) if weights else ""
 
 
 def apply_custom_preset(r):
@@ -255,13 +253,8 @@ def confirm_threshold_text():
 
 
 def _preset_spend(r, weights):
-    """Funds a preset would spend right now, found on a scratch region so nothing is bought."""
-    if not weights:
-        return 0.0
-    scratch = RegionState()
-    scratch.funds = r.funds
-    _run_preset(scratch, weights)
-    return r.funds - scratch.funds
+    """Funds a preset would spend right now (nothing is bought)."""
+    return _trial_run(r, weights)[1] if weights else 0.0
 
 
 def _guard_spend(amount, message_template, action_id, on_confirm):
