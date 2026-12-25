@@ -75,6 +75,7 @@
     <button id="tree-toggle-button" type="button" aria-expanded="false" aria-controls="tree-panel">Historian's Tree</button>
     <button id="mosaic-toggle-button" type="button" aria-expanded="false" aria-controls="mosaic-panel">World mosaic</button>
     <button id="archivist-toggle-button" type="button" aria-expanded="false" aria-controls="archivist-panel">Archivist</button>
+    <button id="seat-toggle-button" type="button" aria-expanded="false" aria-controls="seat-panel">Diplomat's seat</button>
     <button id="drill-toggle-button" type="button" aria-expanded="false" aria-controls="drill-panel">Glitch hunt</button>
     <button id="gallery-toggle-button" type="button" aria-expanded="false" aria-controls="gallery-panel">Slow Gallery</button>
     <button id="sleep-toggle-button" type="button" aria-pressed="false">Bed mode</button>
@@ -204,6 +205,12 @@
     <h2 id="archivist-heading">The archivist</h2>
     <p class="note">A lamp keeps the shelves. Help it put torn records back together. Nothing is timed and a wrong scrap just slides back.</p>
     <div id="archivist-body" aria-live="polite"></div>
+  </section>
+
+  <section id="seat-panel" class="panel" hidden aria-labelledby="seat-heading">
+    <h2 id="seat-heading">The diplomat's seat: Tordesillas, 1494</h2>
+    <p class="note">Read each delegation's starting point before you see what was signed.</p>
+    <div id="seat-body" aria-live="polite"></div>
   </section>
 
   <section id="howto-panel" class="panel" hidden></section>
@@ -558,6 +565,7 @@
 <script src="app-30-tree.js"></script>
 <script src="app-31-mosaic.js"></script>
 <script src="app-32-archivist.js"></script>
+<script src="app-33-stories.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/last-played.js" data-game-id="chronicle"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="chronicle"></script>
@@ -586,6 +594,7 @@
       { toggle: "tree-toggle-button", panel: "tree-panel" },
       { toggle: "mosaic-toggle-button", panel: "mosaic-panel" },
       { toggle: "archivist-toggle-button", panel: "archivist-panel" },
+      { toggle: "seat-toggle-button", panel: "seat-panel" },
       { toggle: "logic-toggle-button", panel: "logic-panel" },
       { toggle: "gallery-toggle-button", panel: "gallery-panel" },
       { toggle: "info-page-toggle-button", panel: "info-page-panel" },

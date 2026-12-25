@@ -337,3 +337,19 @@ def test_archivist(base, width, height):
         assert "Sources (" in page.inner_text("#archivist-body")
         assert no_sideways_scroll(page) and page.page_errors == []
         browser.close()
+
+
+@pytest.mark.parametrize("width,height", SIZES)
+def test_diplomats_seat(base, width, height):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_game(p, base, width, height)
+        page.click("#seat-toggle-button")
+        page.click("#seat-body button >> text=Take a seat")
+        page.click("#seat-body button >> text=Carry on")
+        page.click("#seat-body button >> text=Carry on")
+        page.click("#seat-body button >> text=Move the line farther west")
+        page.click("#seat-body button >> text=Carry on")
+        text = page.inner_text("#seat-body")
+        assert "370 leagues" in text and "Sources (" in text and "Move the line farther west." in text
+        assert no_sideways_scroll(page) and page.page_errors == []
+        browser.close()

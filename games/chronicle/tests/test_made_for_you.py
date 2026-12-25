@@ -8,6 +8,7 @@ import play
 import progress
 import puzzles
 import scraps
+import seat
 import tree
 from core import S
 from puzzle import Rng
@@ -463,3 +464,29 @@ def test_a_shelf_opens_only_for_a_found_moment_and_is_mended_once(p, g, sample):
     v = p.call("scraps_open", shelf="s1")["view"]["scraps"]
     assert v["shelves"][0]["state"] == "restored" and v["open"]["placed"] == 5 and v["restored"] == 1
     assert S["boards"]["scraps"]["event"] == "e-louisiana"
+
+
+# ---- CLP-22 and CLP-12: sourced stories ------------------------------------------------------------------------------
+
+def check_sourced(module):
+    for ident, (text, sources) in module.CLAIMS.items():
+        assert len(sources) >= 3 and len(set(sources)) == len(sources), ident
+        held = [module.SOURCES[s] for s in sources]
+        assert len({s["institution"] for s in held}) >= 2 and "\u2014" not in text
+    for s in module.SOURCES.values():
+        assert s["title"] and s["institution"] and s["url"].startswith("https://") and re.fullmatch(r"2026-\d\d-\d\d", s["read"])
+
+
+def test_the_treaty_is_sourced_and_shown_only_after_both_seats(p, g):
+    check_sourced(seat)
+    assert p.call("seat_next")["ok"] is False
+    v = p.call("seat_start")["view"]["seat"]["step"]
+    assert v["heading"] == "Castile's seat" and "370" not in json.dumps(v)
+    v = p.call("seat_next")["view"]["seat"]["step"]
+    assert v["heading"] == "Portugal's seat" and "370" not in json.dumps(v)
+    p.call("seat_next")
+    assert p.call("seat_next")["ok"] is False                     # say what you would push for first
+    p.call("seat_choose", choice=2)
+    r = p.call("seat_next")["view"]
+    assert r["seat"]["step"]["last"] and "370 leagues" in json.dumps(r["seat"]) and r["seat"]["done"]
+    assert r["understood"]["counts"]["seat"] == 1 and r["solves"] == 1

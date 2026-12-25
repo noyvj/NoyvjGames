@@ -62,6 +62,7 @@ import dig
 import play
 import progress
 import scraps
+import seat
 import puzzles
 import shelf
 import study
@@ -86,7 +87,7 @@ from actions import (_Bad, _act_account_answer, _act_account_check, _act_account
 
 
 # the later features: each module has ACTIONS, READERS, view(cset), saved() and merge(data)
-EXTRAS = (progress, shelf, classrun, play, puzzles, dig, tree, scraps)
+EXTRAS = (progress, shelf, classrun, play, puzzles, dig, tree, scraps, seat)
 _READERS = {name: fn for mod in EXTRAS for name, fn in mod.READERS.items()}
 
 READ_ONLY = {"boot", "archive", "info", "report", "entry", "year", "lanes", "card", "index"} | set(_READERS)
