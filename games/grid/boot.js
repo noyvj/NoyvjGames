@@ -209,6 +209,7 @@ async function startEngine(loading) {
   window.ACHIEVEMENTS_JSON = achievementsJson;
   window.CHANGELOG_JSON = changelogJson;
   window.REFERENCE_PLANTS_JSON = await fetch('data/reference_plants.json').then((response) => (response.ok ? response.text() : undefined));
+  window.COMPONENTS_JSON = await fetch('data/components.json').then((response) => (response.ok ? response.text() : undefined));
   window.SOLAR_CURVE_JSON = await fetch('data/solar_learning_curve.json').then((response) => (response.ok ? response.text() : undefined));
   window.CAPACITY_FACTORS_JSON = await fetch('data/capacity_factors.json').then((response) => (response.ok ? response.text() : undefined));
   await weeklyReady;
