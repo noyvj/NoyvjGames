@@ -98,9 +98,77 @@ def clean_extras(data):
     ]
     if convoys:
         extras["convoys"] = convoys[-CONVOY_KEPT:]
+    clinic = data.get("clinic")
+    if isinstance(clinic, list):
+        clinic = [k for k in clinic if isinstance(k, str) and len(k) <= 16][-CLINIC_KEPT:]
+        if clinic:
+            extras["clinic"] = clinic
     given = data.get("given")
     if isinstance(given, dict):
         given = {town: amount for town, amount in given.items() if town in TOWNS and _whole(amount) and amount}
         if given:
             extras["given"] = given
     return extras
+
+
+# R4-PA-2: the field clinic after a heatwave. An invented supply puzzle: every neighbour has two ways to be looked after
+# and the shelf holds only enough for some of the combinations. Not medical advice.
+CLINIC_EVENTS = ("heatwave", "heat_mortality")
+CLINIC_RECOVERY = 0.30
+CLINIC_KEPT = 300
+SUPPLIES = {"water": "water", "shade": "shade spot", "cool": "cool pack", "bed": "cot"}
+CASES = (
+    ("Mira", "worn out after a long walk", (("water", "shade"), ("bed",))),
+    ("Old Tam", "dizzy in the queue", (("bed", "water"), ("cool", "shade"))),
+    ("Ines", "hot and headachy", (("cool",), ("water", "water"))),
+    ("Bo", "cramping after hauling sandbags", (("water", "bed"), ("water", "cool"))),
+    ("Sef", "flushed from the glasshouse", (("shade", "cool"), ("water", "shade", "shade"))),
+    ("Nadia", "tired from a night with no power", (("bed", "shade"), ("water", "cool"))),
+    ("Pim", "thirsty and cross", (("water",), ("shade", "shade"))),
+)
+CLINIC_CASES = 4
+
+
+def _mix(seed):
+    return (seed * 2654435761 + 12345) % 4294967296
+
+
+def _shelf_count(cases, picks):
+    used = {key: 0 for key in SUPPLIES}
+    for (_name, _sign, options), pick in zip(cases, picks):
+        for item in options[pick]:
+            used[item] += 1
+    return used
+
+
+def working_plans(cases, shelf):
+    """Every choice of one option per case that fits on the shelf."""
+    plans = []
+    for number in range(2 ** len(cases)):
+        picks = [(number >> i) & 1 for i in range(len(cases))]
+        if all(n <= shelf[k] for k, n in _shelf_count(cases, picks).items()):
+            plans.append(picks)
+    return plans
+
+
+def clinic_puzzle(run_number, event_index):
+    """The same run and event always give the same puzzle: at least one plan works, and taking every first option never
+    does."""
+    seed = _mix(run_number * 101 + event_index + 7)
+    while True:
+        seed = _mix(seed)
+        order = sorted(range(len(CASES)), key=lambda i: _mix(seed + i * 977))
+        cases = [CASES[i] for i in order[:CLINIC_CASES]]
+        hidden = [(seed >> (8 + i)) & 1 for i in range(CLINIC_CASES)]
+        shelf = _shelf_count(cases, hidden)
+        plans = working_plans(cases, shelf)
+        if 0 < len(plans) <= 3 and [0] * CLINIC_CASES not in plans:
+            return cases, shelf
+
+
+def judge_clinic(cases, shelf, picks):
+    """"" when the plan works, otherwise what is short."""
+    if len(picks) != len(cases) or any(p not in (0, 1) for p in picks):
+        return "Choose one way to help each neighbour."
+    short = [f"{n - shelf[k]} more {SUPPLIES[k]}" for k, n in _shelf_count(cases, picks).items() if n > shelf[k]]
+    return "That plan needs " + " and ".join(short) + ". Change a choice and try again." if short else ""

@@ -79,3 +79,36 @@ def test_convoy_records_are_cleaned_on_load(game_env):
         "given": {"ridgeway": 10, "nowhere": 4}, "junk": 1})
     assert kept == {"convoys": [{"town": "ridgeway", "sent": 10, "run": 2, "arrived": None}], "given": {"ridgeway": 10}}
     assert aftermath_extrasdata.clean_extras("nonsense") == {}
+
+
+def test_every_clinic_puzzle_has_a_plan_and_the_first_choices_never_work(game_env):
+    import aftermath_extrasdata as data
+
+    for run_number in range(1, 60):
+        for index in range(7):
+            cases, shelf = data.clinic_puzzle(run_number, index)
+            plans = data.working_plans(cases, shelf)
+            assert 1 <= len(plans) <= 3 and [0] * 4 not in plans
+            assert data.judge_clinic(cases, shelf, plans[0]) == ""
+            assert data.judge_clinic(cases, shelf, [0, 0, 0, 0]).startswith("That plan needs")
+    assert data.clinic_puzzle(3, 1) == data.clinic_puzzle(3, 1)
+
+
+def test_the_clinic_opens_after_a_heatwave_and_recovery_is_paid_once(game_env):
+    import aftermath_extras
+    import aftermath_extrasdata as data
+
+    game_env.resolve_event()  # flood: no clinic
+    assert not _extras(game_env)["clinic"]["open"]
+    game_env.resolve_event()  # heatwave
+    clinic = _extras(game_env)["clinic"]
+    assert clinic["open"] and clinic["recovers"] > 0
+    cases, shelf = data.clinic_puzzle(game_env.run.run_number, 1)
+    before = game_env.run.resources
+    wrong = json.loads(aftermath_extras.solve_clinic("[0,0,0,0]"))
+    assert not wrong["ok"] and game_env.run.resources == before
+    right = json.loads(aftermath_extras.solve_clinic(json.dumps(data.working_plans(cases, shelf)[0])))
+    assert right["ok"] and game_env.run.resources == before + clinic["recovers"]
+    assert game_env.run.event_log[1]["clinic"] == clinic["recovers"]
+    after = _extras(game_env)["clinic"]
+    assert not after["open"] and after["helped"] == 4

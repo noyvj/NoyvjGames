@@ -108,6 +108,9 @@
     });
     const more = button("secondary af-more-open", "More to do", function () { open(); });
     strip.appendChild(more);
+    if (state.clinic && state.clinic.open) {
+      strip.appendChild(button("secondary af-more-open", "Field clinic is open", function () { open("clinic"); }));
+    }
   }
 
   function draw() {
@@ -294,6 +297,52 @@
       });
       host.appendChild(row);
       if (c.block) host.appendChild(el("p", "", c.block));
+    },
+  });
+
+  // Field clinic: one choice per neighbour, and the shelf has to cover them all.
+  let clinicKey = null;
+  let picks = [];
+  api.addTab({
+    id: "clinic",
+    label: "Clinic",
+    badge: function (data) { return data.clinic.open ? " (open)" : ""; },
+    draw: function (host, data) {
+      const c = data.clinic;
+      host.appendChild(el("p", "", "Neighbours helped so far: " + c.helped + "."));
+      if (!c.open) {
+        host.appendChild(el("p", "", "The field clinic opens after a heatwave or a heat-health emergency."));
+        return;
+      }
+      if (clinicKey !== c.key) { clinicKey = c.key; picks = c.cases.map(function () { return -1; }); }
+      const used = {};
+      c.cases.forEach(function (one, i) {
+        if (picks[i] >= 0) one.options[picks[i]].forEach(function (item) { used[item] = (used[item] || 0) + 1; });
+      });
+      host.appendChild(el("p", "", "On the shelf: " + c.shelf.map(function (s) {
+        return s.name + " " + (used[s.id] || 0) + "/" + s.count;
+      }).join(", ") + " (used/held)." + (c.recovers ? " A good plan recovers " + c.recovers + " resources." : "")));
+      const list = el("ul", "af-list");
+      c.cases.forEach(function (one, i) {
+        const row = el("li", "");
+        row.appendChild(el("strong", "", one.name + ": " + one.sign));
+        const choices = el("div", "af-row");
+        one.options.forEach(function (items, option) {
+          const words = items.map(function (item) { return c.names[item]; }).join(" + ");
+          const node = button("secondary af-tab", words, function () { picks[i] = option; api.say(""); draw(); });
+          node.setAttribute("aria-pressed", String(picks[i] === option));
+          node.setAttribute("aria-selected", String(picks[i] === option));
+          node.setAttribute("data-key", "case-" + i + "-" + option);
+          choices.appendChild(node);
+        });
+        row.appendChild(choices);
+        list.appendChild(row);
+      });
+      host.appendChild(list);
+      const go = button("", "Try this plan", function () { api.act("solve_clinic", JSON.stringify(picks)); });
+      go.disabled = picks.indexOf(-1) >= 0;
+      go.setAttribute("data-key", "clinic-go");
+      host.appendChild(go);
     },
   });
 

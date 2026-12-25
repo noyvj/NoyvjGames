@@ -4,7 +4,10 @@ import json
 
 import aftermath_runstate as runstate
 from aftermath_bonuses import convoy_due, convoy_given
-from aftermath_extrasdata import CONVOY_AMOUNTS, TOWNS, cabinet_rows, convoy_return, goal_rows, night_view
+from aftermath_extrasdata import (
+    CLINIC_EVENTS, CLINIC_KEPT, CLINIC_RECOVERY, CONVOY_AMOUNTS, SUPPLIES, TOWNS, cabinet_rows, clinic_puzzle,
+    convoy_return, goal_rows, judge_clinic, night_view,
+)
 from aftermath_persist import save_meta
 from aftermath_renderer import render
 from aftermath_rules import EVENT_LABEL, SKILLS
@@ -87,6 +90,54 @@ def send_convoy(town, amount):
     return _result(True, f"{amount} resources left for {TOWNS[town]}. They will send {convoy_return(amount)} back in a later run.")
 
 
+def _clinic_case():
+    """(event index, log entry) of the heat event a clinic can follow right now, else (None, None)."""
+    run = runstate.run
+    index = run.event_index - 1
+    if runstate.watch_active or run.normalised or index < 0 or index >= len(run.event_log):
+        return None, None
+    entry = run.event_log[index]
+    if entry.get("type") not in CLINIC_EVENTS or "clinic" in entry:
+        return None, None
+    return index, entry
+
+
+def _clinic():
+    index, entry = _clinic_case()
+    done = runstate.meta.get("extras", {}).get("clinic", [])
+    block = {"open": index is not None, "solved": len(done), "helped": len(done) * 4}
+    if index is None:
+        return block
+    cases, shelf = clinic_puzzle(runstate.run.run_number, index)
+    block["key"] = f"{runstate.run.run_number}:{index}"
+    block["names"] = SUPPLIES
+    block["shelf"] = [{"id": k, "name": v, "count": shelf[k]} for k, v in SUPPLIES.items() if shelf[k]]
+    block["cases"] = [{"name": n, "sign": s, "options": [list(o) for o in options]} for n, s, options in cases]
+    block["recovers"] = 0 if runstate.run.is_complete() else max(5, round(entry["damage"] * CLINIC_RECOVERY))
+    return block
+
+
+def solve_clinic(picks_json):
+    index, entry = _clinic_case()
+    if index is None:
+        return _result(False, "The clinic is closed until the next heatwave.")
+    cases, shelf = clinic_puzzle(runstate.run.run_number, index)
+    problem = judge_clinic(cases, shelf, json.loads(picks_json))
+    if problem:
+        return json.dumps({"ok": False, "text": problem})  # nothing changes: just try again
+    gained = 0 if runstate.run.is_complete() else max(5, round(entry["damage"] * CLINIC_RECOVERY))
+    entry["clinic"] = gained
+    runstate.run.resources += gained
+    done = runstate.meta.setdefault("extras", {}).setdefault("clinic", [])
+    key = f"{runstate.run.run_number}:{index}"
+    if key not in done:
+        done.append(key)
+        del done[:-CLINIC_KEPT]
+        save_meta()
+    return _result(True, "Everyone is looked after." + (f" The town recovers {gained} resources." if gained else
+                                                        " The run is over, so this one counts toward your helped total."))
+
+
 def extras_state():
     """Everything the More to do panel shows, as one JSON string."""
-    return json.dumps({"goals": _goals(), "cabinet": _cabinet(), "night": _night(), "convoys": _convoys()})
+    return json.dumps({"goals": _goals(), "cabinet": _cabinet(), "night": _night(), "convoys": _convoys(), "clinic": _clinic()})
