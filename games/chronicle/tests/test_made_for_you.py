@@ -197,3 +197,26 @@ def test_footnotes_joke_about_paperwork_and_never_about_suffering():
     block = text.split("var FOOTNOTES = [")[1].split("];")[0]
     assert block.count('",') >= 10
     assert not re.search(r"\b(war|dead|death|died|kill\w*|shot|slave\w*|massacre|battle|president|lincoln|washington)\b", block, re.I)
+
+
+# ---- CLP-17: the glitch hunt -----------------------------------------------------------------------------------------
+
+def test_the_glitch_hunt_changes_exactly_one_year_and_counts_a_catch(p, g, sample):
+    assert p.call("drill_start")["ok"] is False
+    S["sets"][sample.id]["learned"] |= set(sample.events)
+    seen = set()
+    for turn in range(12):
+        d = p.call("drill_start")["view"]["drill"]
+        assert len(d["lines"]) == 4 and "answer" not in d
+        true = [sample.date_claim(e)["text"] for e in S["boards"]["drill"]["lines"]]
+        wrong = [i for i, line in enumerate(d["lines"]) if line["text"] != true[i]]
+        assert len(wrong) == 1
+        assert all(len(line["sources"]) >= 3 for line in d["lines"])
+        other = next(i for i in range(4) if i != wrong[0])
+        d = p.call("drill_pick", line=other)["view"]["drill"]
+        assert d["lines"][other]["checked"] and d["status"] == "playing"
+        r = p.call("drill_pick", line=wrong[0])["view"]
+        assert r["drill"]["status"] == "solved" and r["drill"]["answer"]["n"] == wrong[0]
+        seen.add(tuple(S["boards"]["drill"]["lines"]))
+    assert len(seen) > 6 and r["drill"]["count"] == 12 and r["understood"]["practice"] == 12
+    assert S["sets"][sample.id]["learned"] == set(sample.events)

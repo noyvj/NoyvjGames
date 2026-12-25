@@ -49,3 +49,4 @@ html[data-sleep="true"] #tray { display: flex; flex-direction: column; align-ite
 html[data-sleep="true"] #tray .card, html[data-sleep="true"] #slots .slot, html[data-sleep="true"] .action-bar button,
 html[data-sleep="true"] .opt-btn, html[data-sleep="true"] .bin-btn { min-height: 3.6rem; font-size: 1.1rem; }
 html[data-sleep="true"] #tray .card { width: 100%; max-width: none; }
+.exercise-label { font-weight: 800; border: 2px dashed var(--accent-ink); border-radius: 8px; padding: 0.35rem 0.6rem; }

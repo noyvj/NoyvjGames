@@ -66,6 +66,7 @@
     <button id="checklist-toggle-button" type="button" aria-expanded="false" aria-controls="checklist-panel">Checklist</button>
     <button id="shelf-toggle-button" type="button" aria-expanded="false" aria-controls="shelf-panel">Puzzle shelf</button>
     <button id="class-toggle-button" type="button" aria-expanded="false" aria-controls="class-panel">Class review</button>
+    <button id="drill-toggle-button" type="button" aria-expanded="false" aria-controls="drill-panel">Glitch hunt</button>
     <button id="gallery-toggle-button" type="button" aria-expanded="false" aria-controls="gallery-panel">Slow Gallery</button>
     <button id="sleep-toggle-button" type="button" aria-pressed="false">Bed mode</button>
   </div>
@@ -124,6 +125,13 @@
       <button id="gallery-play-button" type="button" aria-pressed="false">Drift</button>
       <button id="gallery-next-button" type="button">Next</button>
     </div>
+  </section>
+
+  <section id="drill-panel" class="panel" hidden aria-labelledby="drill-heading">
+    <h2 id="drill-heading">Glitch hunt</h2>
+    <p class="exercise-label">Exercise: one year in this passage has been changed on purpose, so one sentence is false.</p>
+    <p class="note">Find it, using the sources if you like. Nothing is timed and you can try every sentence.</p>
+    <div id="drill-body" aria-live="polite"></div>
   </section>
 
   <section id="howto-panel" class="panel" hidden></section>
@@ -491,6 +499,7 @@
       { toggle: "checklist-toggle-button", panel: "checklist-panel" },
       { toggle: "shelf-toggle-button", panel: "shelf-panel" },
       { toggle: "class-toggle-button", panel: "class-panel" },
+      { toggle: "drill-toggle-button", panel: "drill-panel" },
       { toggle: "gallery-toggle-button", panel: "gallery-panel" },
       { toggle: "info-page-toggle-button", panel: "info-page-panel" },
     ],

@@ -175,3 +175,19 @@ def test_bed_mode_places_and_returns_with_one_tap(base, width, height):
         assert page.evaluate("document.querySelector('#tray .card').draggable") is False
         assert no_sideways_scroll(page) and page.page_errors == []
         browser.close()
+
+
+@pytest.mark.parametrize("width,height", SIZES)
+def test_glitch_hunt(base, width, height):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_game(p, base, width, height)
+        seeded(page, SEED)
+        page.click("#drill-toggle-button")
+        page.click("#drill-body button >> text=Start a passage")
+        for n in range(4):
+            if "Caught it" in page.inner_text("#drill-body"):
+                break
+            page.click("#drill-body .note-list > li >> nth=%d >> button >> nth=0" % n)
+        assert "Caught it" in page.inner_text("#drill-body") and "Glitches caught: 1." in page.inner_text("#drill-body")
+        assert no_sideways_scroll(page) and page.page_errors == []
+        browser.close()
