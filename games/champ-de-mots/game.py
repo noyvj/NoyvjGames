@@ -146,6 +146,7 @@ _PART_NAMES = (
     "champ_mine_goals",
     "champ_mine_collect",
     "champ_mine_looks",
+    "champ_mine_routines",
     "champ_renderer",
     "champ_desk",
     "champ_setup",
