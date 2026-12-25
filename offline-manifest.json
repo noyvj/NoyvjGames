@@ -22,7 +22,7 @@
     },
     {
      "path": "games/sol/changelog.json",
-     "bytes": 17243,
+     "bytes": 17564,
      "precached": true
     },
     {
@@ -82,7 +82,7 @@
     },
     {
      "path": "games/sol/ft-openings.js",
-     "bytes": 3671,
+     "bytes": 3793,
      "precached": true
     },
     {
@@ -287,7 +287,7 @@
     },
     {
      "path": "games/sol/sol_actions.py",
-     "bytes": 14627,
+     "bytes": 14654,
      "precached": true
     },
     {
@@ -322,7 +322,7 @@
     },
     {
      "path": "games/sol/sol_codex.py",
-     "bytes": 9842,
+     "bytes": 10164,
      "precached": true
     },
     {
@@ -347,7 +347,7 @@
     },
     {
      "path": "games/sol/sol_ft.py",
-     "bytes": 6039,
+     "bytes": 6144,
      "precached": true
     },
     {
@@ -377,7 +377,7 @@
     },
     {
      "path": "games/sol/sol_openings.py",
-     "bytes": 2638,
+     "bytes": 3145,
      "precached": true
     },
     {
@@ -392,7 +392,7 @@
     },
     {
      "path": "games/sol/sol_penpal.py",
-     "bytes": 3170,
+     "bytes": 3187,
      "precached": true
     },
     {
@@ -557,7 +557,7 @@
     },
     {
      "path": "games/sol/sol_watch.py",
-     "bytes": 4126,
+     "bytes": 4188,
      "precached": true
     },
     {
@@ -915,7 +915,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15463466,
+   "bytes": 15464949,
    "bytes_complete": true
   },
   "canopy": {
@@ -1902,12 +1902,12 @@
     },
     {
      "path": "games/grid/boot.js",
-     "bytes": 10263,
+     "bytes": 10567,
      "precached": true
     },
     {
      "path": "games/grid/changelog.json",
-     "bytes": 27381,
+     "bytes": 27877,
      "precached": true
     },
     {
@@ -1926,6 +1926,11 @@
      "precached": true
     },
     {
+     "path": "games/grid/data/components.json",
+     "bytes": 13257,
+     "precached": true
+    },
+    {
      "path": "games/grid/data/moon_facts.json",
      "bytes": 2276,
      "precached": false
@@ -1934,6 +1939,11 @@
      "path": "games/grid/data/reference_plants.json",
      "bytes": 8069,
      "precached": true
+    },
+    {
+     "path": "games/grid/data/seasonal_factors.json",
+     "bytes": 1731,
+     "precached": false
     },
     {
      "path": "games/grid/data/solar_learning_curve.json",
@@ -1952,7 +1962,7 @@
     },
     {
      "path": "games/grid/game.py",
-     "bytes": 17241,
+     "bytes": 17409,
      "precached": true
     },
     {
@@ -2057,7 +2067,7 @@
     },
     {
      "path": "games/grid/grid_catalogue.py",
-     "bytes": 2946,
+     "bytes": 7189,
      "precached": true
     },
     {
@@ -2093,6 +2103,16 @@
     {
      "path": "games/grid/grid_compare.py",
      "bytes": 10745,
+     "precached": true
+    },
+    {
+     "path": "games/grid/grid_continent.py",
+     "bytes": 4086,
+     "precached": true
+    },
+    {
+     "path": "games/grid/grid_continent_ui.py",
+     "bytes": 3877,
      "precached": true
     },
     {
@@ -2168,6 +2188,16 @@
     {
      "path": "games/grid/grid_family_ui.py",
      "bytes": 2320,
+     "precached": true
+    },
+    {
+     "path": "games/grid/grid_fault.py",
+     "bytes": 4453,
+     "precached": true
+    },
+    {
+     "path": "games/grid/grid_fault_ui.py",
+     "bytes": 5383,
      "precached": true
     },
     {
@@ -2281,6 +2311,16 @@
      "precached": true
     },
     {
+     "path": "games/grid/grid_parts.py",
+     "bytes": 5362,
+     "precached": true
+    },
+    {
+     "path": "games/grid/grid_parts_ui.py",
+     "bytes": 3119,
+     "precached": true
+    },
+    {
      "path": "games/grid/grid_prefs.py",
      "bytes": 6901,
      "precached": true
@@ -2307,7 +2347,7 @@
     },
     {
      "path": "games/grid/grid_replay_ui.py",
-     "bytes": 9864,
+     "bytes": 10165,
      "precached": true
     },
     {
@@ -2378,6 +2418,16 @@
     {
      "path": "games/grid/grid_script_ui.py",
      "bytes": 3129,
+     "precached": true
+    },
+    {
+     "path": "games/grid/grid_seasons.py",
+     "bytes": 4101,
+     "precached": true
+    },
+    {
+     "path": "games/grid/grid_seasons_ui.py",
+     "bytes": 4064,
      "precached": true
     },
     {
@@ -2472,7 +2522,7 @@
     },
     {
      "path": "games/grid/grid_trend.py",
-     "bytes": 21162,
+     "bytes": 21283,
      "precached": true
     },
     {
@@ -2627,7 +2677,7 @@
     },
     {
      "path": "games/grid/sources.json",
-     "bytes": 2107,
+     "bytes": 4900,
      "precached": false
     },
     {
@@ -2696,6 +2746,11 @@
      "precached": false
     },
     {
+     "path": "games/grid/tools/fetch_components.py",
+     "bytes": 8238,
+     "precached": false
+    },
+    {
      "path": "games/grid/tools/fetch_moon_facts.py",
      "bytes": 4353,
      "precached": false
@@ -2703,6 +2758,11 @@
     {
      "path": "games/grid/tools/fetch_reference_plants.py",
      "bytes": 8571,
+     "precached": false
+    },
+    {
+     "path": "games/grid/tools/fetch_seasonal_factors.py",
+     "bytes": 4490,
      "precached": false
     },
     {
@@ -3015,7 +3075,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15628017,
+   "bytes": 15698604,
    "bytes_complete": true
   },
   "tide": {
@@ -6771,6 +6831,11 @@
      "precached": true
     },
     {
+     "path": "games/drift/arkship.js",
+     "bytes": 4205,
+     "precached": true
+    },
+    {
      "path": "games/drift/atlas-levels.json",
      "bytes": 1301,
      "precached": true
@@ -6787,7 +6852,7 @@
     },
     {
      "path": "games/drift/changelog.json",
-     "bytes": 25788,
+     "bytes": 26900,
      "precached": true
     },
     {
@@ -6837,7 +6902,7 @@
     },
     {
      "path": "games/drift/drift_assist.py",
-     "bytes": 11212,
+     "bytes": 11183,
      "precached": true
     },
     {
@@ -6847,7 +6912,7 @@
     },
     {
      "path": "games/drift/drift_civics.py",
-     "bytes": 15201,
+     "bytes": 26192,
      "precached": true
     },
     {
@@ -6857,12 +6922,12 @@
     },
     {
      "path": "games/drift/drift_community.py",
-     "bytes": 15446,
+     "bytes": 20781,
      "precached": true
     },
     {
      "path": "games/drift/drift_decisions.py",
-     "bytes": 10702,
+     "bytes": 10692,
      "precached": true
     },
     {
@@ -6882,7 +6947,7 @@
     },
     {
      "path": "games/drift/drift_extras.py",
-     "bytes": 9146,
+     "bytes": 11086,
      "precached": true
     },
     {
@@ -6897,7 +6962,7 @@
     },
     {
      "path": "games/drift/drift_handlers.py",
-     "bytes": 28715,
+     "bytes": 28718,
      "precached": true
     },
     {
@@ -6927,7 +6992,7 @@
     },
     {
      "path": "games/drift/drift_model_region.py",
-     "bytes": 51272,
+     "bytes": 52208,
      "precached": true
     },
     {
@@ -6942,7 +7007,7 @@
     },
     {
      "path": "games/drift/drift_plans.py",
-     "bytes": 11024,
+     "bytes": 11274,
      "precached": true
     },
     {
@@ -6957,7 +7022,7 @@
     },
     {
      "path": "games/drift/drift_renderer.py",
-     "bytes": 21870,
+     "bytes": 22179,
      "precached": true
     },
     {
@@ -6967,7 +7032,7 @@
     },
     {
      "path": "games/drift/drift_rules.py",
-     "bytes": 40558,
+     "bytes": 40600,
      "precached": true
     },
     {
@@ -7017,7 +7082,7 @@
     },
     {
      "path": "games/drift/drift_undo.py",
-     "bytes": 16827,
+     "bytes": 17101,
      "precached": true
     },
     {
@@ -7037,12 +7102,12 @@
     },
     {
      "path": "games/drift/game.py",
-     "bytes": 11597,
+     "bytes": 11610,
      "precached": true
     },
     {
      "path": "games/drift/index.html",
-     "bytes": 58480,
+     "bytes": 59122,
      "precached": true
     },
     {
@@ -7062,12 +7127,12 @@
     },
     {
      "path": "games/drift/pc.html",
-     "bytes": 62570,
+     "bytes": 63212,
      "precached": true
     },
     {
      "path": "games/drift/pc.js",
-     "bytes": 6671,
+     "bytes": 6783,
      "precached": true
     },
     {
@@ -7122,7 +7187,7 @@
     },
     {
      "path": "games/drift/style-3-panels.css",
-     "bytes": 26047,
+     "bytes": 29219,
      "precached": true
     },
     {
@@ -7132,17 +7197,17 @@
     },
     {
      "path": "games/drift/terms.js",
-     "bytes": 6251,
+     "bytes": 6907,
      "precached": true
     },
     {
      "path": "games/drift/townview.js",
-     "bytes": 26839,
+     "bytes": 27020,
      "precached": true
     },
     {
      "path": "games/drift/tutorial-steps.js",
-     "bytes": 4122,
+     "bytes": 4496,
      "precached": true
     },
     {
@@ -7430,7 +7495,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15280521,
+   "bytes": 15311671,
    "bytes_complete": true
   },
   "champ-de-mots": {
