@@ -3,7 +3,7 @@
 import json
 
 import aftermath_runstate as runstate
-from aftermath_extrasdata import cabinet_rows, goal_rows
+from aftermath_extrasdata import cabinet_rows, goal_rows, night_view
 from aftermath_rules import EVENT_LABEL, SKILLS
 from aftermath_skillmap import skill_rank
 
@@ -22,6 +22,12 @@ def _cabinet():
     return cabinet
 
 
+def _night():
+    view = night_view(runstate.run.damage_taken, runstate.run.event_index)
+    view["touches"] = [goal["id"] for goal in _goals() if goal["done"]]
+    return view
+
+
 def extras_state():
     """Everything the More to do panel shows, as one JSON string."""
-    return json.dumps({"goals": _goals(), "cabinet": _cabinet()})
+    return json.dumps({"goals": _goals(), "cabinet": _cabinet(), "night": _night()})

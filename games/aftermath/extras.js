@@ -205,6 +205,63 @@
     },
   });
 
+  // The Night After: 12 low-poly houses with four windows each. Lit windows are households that came through safe.
+  function shape(svg, tag, attributes) {
+    const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    Object.keys(attributes).forEach(function (key) { node.setAttribute(key, attributes[key]); });
+    svg.appendChild(node);
+    return node;
+  }
+  function nightScene(night) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 300 170");
+    svg.setAttribute("class", "af-night");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", night.text);
+    const has = function (id) { return night.touches.indexOf(id) >= 0; };
+    shape(svg, "rect", { width: 300, height: 170, fill: "#070b14" });
+    if (has("weather")) {
+      shape(svg, "polygon", { points: "0,20 60,6 130,26 210,4 300,22 300,34 210,18 130,40 60,20 0,36", fill: "#2f9c86", opacity: 0.55 });
+      shape(svg, "polygon", { points: "20,34 90,22 160,42 250,18 300,32 300,40 250,28 160,54 90,34 20,46", fill: "#6a58b8", opacity: 0.45 });
+    }
+    shape(svg, "polygon", { points: "246,14 254,18 256,27 250,33 241,30 239,21", fill: "#d8dde8" });
+    shape(svg, "polygon", { points: "0,110 70,84 140,108 220,80 300,104 300,170 0,170", fill: "#111a2a" });
+    // Windows light in a fixed scattered order, so the same result always looks the same.
+    for (let house = 0; house < 12; house += 1) {
+      const col = house % 6, row = Math.floor(house / 6);
+      const x = 12 + col * 47 + row * 8, y = 82 + row * 46;
+      shape(svg, "polygon", { points: (x - 2) + "," + y + " " + (x + 17) + "," + (y - 14) + " " + (x + 36) + "," + y, fill: "#2a3550" });
+      shape(svg, "rect", { x: x, y: y, width: 34, height: 28, fill: "#1b2438" });
+      for (let w = 0; w < 4; w += 1) {
+        const order = ((house * 4 + w) * 29) % night.households;
+        shape(svg, "rect", { x: x + 4 + (w % 2) * 16, y: y + 4 + Math.floor(w / 2) * 12, width: 10, height: 8,
+          fill: order < night.lit ? "#ffd77a" : "#0b101b", "class": order < night.lit ? "af-lit" : "af-dark" });
+      }
+    }
+    if (has("community")) {
+      shape(svg, "path", { d: "M0 128 Q75 146 150 128 T300 128", fill: "none", stroke: "#5a6a84", "stroke-width": 1 });
+      for (let i = 0; i < 11; i += 1) {
+        const lx = 14 + i * 27, ly = 131 + (i % 2) * 6 - (i % 3);
+        shape(svg, "polygon", { points: lx + "," + ly + " " + (lx + 5) + "," + (ly + 5) + " " + lx + "," + (ly + 11) + " " + (lx - 5) + "," + (ly + 5), fill: "#ff9a5a" });
+      }
+    }
+    if (has("building")) {
+      shape(svg, "polygon", { points: "262,168 262,148 278,136 294,148 294,168", fill: "#1f5a52", stroke: "#9fe0c8", "stroke-width": 1.5 });
+      shape(svg, "polygon", { points: "278,136 278,168 262,168 262,148", fill: "#2c7a6c" });
+    }
+    return svg;
+  }
+
+  api.addTab({
+    id: "night",
+    label: "Night After",
+    draw: function (host, data) {
+      host.appendChild(nightScene(data.night));
+      host.appendChild(el("p", "", data.night.text));
+      if (!data.night.touches.length) host.appendChild(el("p", "", "Finish a goal to add an aurora, a lantern parade or a greenhouse to this view."));
+    },
+  });
+
   V.onUpdate(function () { refresh(); });
   refresh();
 })();

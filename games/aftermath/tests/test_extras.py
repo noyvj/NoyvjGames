@@ -34,3 +34,14 @@ def test_the_cabinet_fills_from_events_this_settlement_has_faced(game_env):
     after = _extras(game_env)["cabinet"]
     owned = {item["id"] for item in after["items"] if item["owned"]}
     assert owned == {"storm", "flood"} and after["percent"] == round(200 / after["of"])
+
+
+def test_the_night_view_darkens_windows_for_damage_but_never_all_of_them(game_env):
+    import aftermath_extrasdata
+
+    calm = _extras(game_env)["night"]
+    assert calm["lit"] == calm["households"] == 48 and calm["touches"] == []
+    assert aftermath_extrasdata.night_view(80, 2)["lit"] == 38
+    assert aftermath_extrasdata.night_view(10_000, 7)["lit"] == 12
+    game_env.resolve_event()
+    assert _extras(game_env)["night"]["lit"] == 43

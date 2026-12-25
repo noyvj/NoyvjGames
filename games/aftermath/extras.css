@@ -25,3 +25,4 @@
   background: #1d2430; border: 1px solid #5a6a84; border-bottom: 5px solid #7a5a3a; border-radius: 8px; font-size: 0.8rem; }
 .af-shelf li.af-slot--empty { border-style: dashed; border-bottom-style: solid; color: #b8c2d4; }
 .af-art { width: 56px; height: 56px; }
+.af-night { display: block; width: 100%; height: auto; border-radius: 10px; }

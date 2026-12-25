@@ -51,3 +51,20 @@ def cabinet_rows(faced):
     rows = [{"id": key, "owned": key in faced, "name": name, "story": story} for key, (name, story) in KEEPSAKES.items()]
     owned = sum(1 for row in rows if row["owned"])
     return {"items": rows, "owned": owned, "of": len(rows), "percent": round(100 * owned / len(rows))}
+
+
+# R4-PA-4: the Night After view. 48 households; every lit window is one that came through safe. Each 8 points of damage
+# this run leaves one window dark for repairs (never more than 36, and nobody is ever lost).
+HOUSEHOLDS = 48
+DAMAGE_PER_DARK_WINDOW = 8
+MAX_DARK_WINDOWS = 36
+
+
+def night_view(damage_taken, events_faced):
+    dark = min(MAX_DARK_WINDOWS, round(max(0.0, damage_taken) / DAMAGE_PER_DARK_WINDOW))
+    lit = HOUSEHOLDS - dark
+    if not events_faced:
+        text = f"Nothing has hit yet. All {HOUSEHOLDS} households have their lights on."
+    else:
+        text = f"{lit} of {HOUSEHOLDS} households came through with the lights on. {dark} are dark while repairs are done; everyone is safe."
+    return {"households": HOUSEHOLDS, "lit": lit, "text": text}
