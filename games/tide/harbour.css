@@ -119,3 +119,8 @@ html[data-reduced-motion="true"] .lapse-lines li, html[data-reduced-motion="true
 .rescue-dot { fill: #f2d14b; stroke: #1b2233; }
 .rescue-dot--home { fill: #9fd8ef; }
 .rescue-number { fill: #101522; font-weight: 700; }
+
+/* R4-PI-10 harbour mysteries */
+.mystery-log { margin: 0.25rem 0; padding-left: 1.2rem; }
+.mystery-log li { margin: 0.2rem 0; }
+#tide-harbour .hb-row button { white-space: normal; max-width: 100%; }
