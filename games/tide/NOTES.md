@@ -664,3 +664,9 @@ TI-1 to 15 and PI-1, 3 to 9, 11 to 15, 17 to 20, 23, 26 to 30 built, one commit 
 `tide_weekly.py` over `shared/weekly.py` and `shared/weekly.js`: the hub picks one game and modifier per UTC week from `shared/weekly-schedule.json`. `tide_first_tide_par`: the First Tide Harbor Trial finished at par (119) or better. Taking it on presses Play for an untouched run (`tide_trials.press_play`); a run under way is left alone.
 
 A `weekly_lib.Adapter` shows the corner card only in this game's week, checks only once the player has taken it on (`noyvj-weekly-v1`, per device) and never writes into a save, so old saves load unchanged. Wording rule: never "missed", "failed" or a streak; a goal not met this time says nothing is wasted.
+
+## R4-PI-2, 10, 22, 24, 25 (2026-12-26, owner answers La29 to La33)
+- Five panels, each its own module, none changes a town number, so they run in every mode and need no balance work. Progress is in keepsakes (`boats`, `mysteries`, `wrecks`, `salvage`, `charts`, `boatyard`), which already travel in a save. Two new non-default harbour fields: `rescue` (this season's gate picks) and `wreck` (season the survey was spent, squares surveyed); old saves lack both and load unchanged.
+- Rescue: calls are fixed by the season number; a shallow boat takes the gate away from the wind, a deep keel takes the South gate. A wrong gate leaves the boat waiting until next season (no carry-over state); "Restore and try again" clears this season's picks.
+- Mysteries: the six right causes were checked against Wikipedia on 2026-12-26 (Dinoflagellate, Milky seas effect, Dead water, Tide, Seiche, Fata Morgana). Wrong answers are argued from the log only.
+- Wrecks are invented (no real ships); an empty square gives the grid distance to the nearest unfound wreck. Charts: bearing tolerance 15 degrees, a neighbouring square counts; `tests/test_chart_reading.py` proves one answer per chart and that the sounding is needed.
