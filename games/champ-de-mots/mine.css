@@ -41,3 +41,6 @@
 .mine-chat { display: flex; flex-direction: column; gap: 0.35rem; margin: 0.4rem 0; text-align: left; }
 .mine-chat p.mine-bubble { align-self: flex-start; max-width: 85%; margin: 0; padding: 0.45rem 0.7rem; border-radius: 0.9rem 0.9rem 0.9rem 0.2rem; background: rgba(120, 140, 200, 0.22); }
 .mine-chat p.mine-bubble--me { align-self: flex-end; border-radius: 0.9rem 0.9rem 0.2rem 0.9rem; background: rgba(90, 160, 100, 0.28); }
+
+.mine-companion { display: flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; max-width: 20rem; text-align: left; }
+.mine-companion p { margin: 0; }

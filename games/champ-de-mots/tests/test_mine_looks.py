@@ -13,3 +13,15 @@ def test_moonlit_is_a_device_preference_that_marks_the_farm(game_env, monkeypatc
     module.set_farm_look("nonsense")
     assert module.farm_look() == "moonlit"
     assert "mine" not in module.get_state()
+
+
+def test_robot_eyes_follow_growth_and_wilting(game_env):
+    module, state = game_env.module, game_env.state
+    assert module.robot_mood() == "calm"
+    plot = state.plots[0]
+    module.water_plot(plot)
+    module.render()
+    assert module.robot_mood() == "grow"
+    assert game_env.elements["mine-robot"].getAttribute("data-mood") == "grow"
+    state.advance_day(10)
+    assert module.robot_mood() == "wilt"
