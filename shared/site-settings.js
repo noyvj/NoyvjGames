@@ -115,6 +115,7 @@
     "terminal-logs": { scale: "terminal-logs-text-scale", motion: "terminal-logs-reduced-motion" },
     "loadout-lab": { scale: "loadout-lab-text-scale", motion: "loadout-lab-reduced-motion" },
     "glitch-hunter": { scale: "glitch-hunter-text-scale", motion: "glitch-hunter-reduced-motion" },
+    "space-museum": { scale: "space-museum-text-scale", motion: "space-museum-reduced-motion" },
     "stranded": { scale: "stranded-text-scale", motion: "stranded-reduced-motion" },
     "station-medic": { scale: "station-medic-text-scale", motion: "station-medic-reduced-motion" },
     "hull-repair": { scale: "hull-repair-text-scale", motion: "hull-repair-reduced-motion" },

@@ -119,6 +119,7 @@
     "shared-station": [["#room-title"]],
     "terminal-logs": [["#index-summary"]],
     "undersleep": [["#week-status"]],
+    "space-museum": [["#room-title"]],
   };
   // Headings that only name the panel, not anything in it.
   const PLAIN_HEADINGS = ["Decoder bench"];

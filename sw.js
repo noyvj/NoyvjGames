@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 204;
+const SW_VERSION = 206;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -2859,6 +2859,39 @@ const PRECACHE_URLS = [
   "games/glitch-hunter/pc.html",
   "games/glitch-hunter/pc.css",
   "games/glitch-hunter/pc.js",
+  "games/space-museum/index.html",
+  "games/space-museum/style.css",
+  "games/space-museum/game.py",
+  "games/space-museum/app.js",
+  "games/space-museum/settings.js",
+  "games/space-museum/changelog.json",
+  "games/space-museum/achievements.json",
+  "games/space-museum/achievements.py",
+  "games/space-museum/briefs.py",
+  "games/space-museum/catalogue.py",
+  "games/space-museum/hints.py",
+  "games/space-museum/info.py",
+  "games/space-museum/layout.py",
+  "games/space-museum/progress.py",
+  "games/space-museum/reader.py",
+  "games/space-museum/render.py",
+  "games/space-museum/rooms.py",
+  "games/space-museum/rooms_1.py",
+  "games/space-museum/rooms_2.py",
+  "games/space-museum/rooms_3.py",
+  "games/space-museum/solver.py",
+  "games/space-museum/state.py",
+  "games/space-museum/view.py",
+  "games/space-museum/app-1-core.js",
+  "games/space-museum/app-2-room.js",
+  "games/space-museum/app-3-tray.js",
+  "games/space-museum/app-4-kit.js",
+  "games/space-museum/app-5-reader.js",
+  "games/space-museum/catalogue.json",
+  "games/space-museum/sources.json",
+  "games/space-museum/pc.html",
+  "games/space-museum/pc.css",
+  "games/space-museum/pc.js",
   "games/signal/pc.html",
   "games/signal/pc.css",
   "games/signal/pc.js",
@@ -2999,6 +3032,8 @@ const PRECACHE_URLS = [
   "icons/favicon-evidence-hunt.svg",
   "icons/favicon-fog-rescue.svg",
   "icons/favicon-food-bank.svg",
+  "game-manifest.json",
+  "icons/favicon-space-museum.svg",
   "icons/favicon-loadout-lab.svg",
   "icons/favicon-glitch-hunter.svg",
   "icons/favicon-grid.svg",

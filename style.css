@@ -3060,3 +3060,16 @@ html[data-hub-reduced-motion="true"] .game-row-track, html[data-lite="true"] .ga
   font: 700 44px/1 system-ui, sans-serif;
   color: #c9a7ff;
 }
+
+/* Space Museum: registered by scripts/register_game.py; colours from games/space-museum/register.json. */
+.title-card-thumb--space-museum {
+  --thumb-glow: #c9c2ff;
+  background: radial-gradient(circle at 50% 45%, #c9c2ff33 0 30%, transparent 31%), linear-gradient(160deg, #191a33 0%, #0a0b14 100%);
+}
+.title-card-thumb--space-museum::before {
+  content: "S";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #c9c2ff;
+}

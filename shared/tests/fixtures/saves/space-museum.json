@@ -1,0 +1,32 @@
+{
+ "achievements_earned": [
+  "first_plinth",
+  "new_arrivals"
+ ],
+ "layout": {
+  "r01": {
+   "2": "m.s02"
+  },
+  "r10": {
+   "1": "m.s01",
+   "2": "s.tide.underway",
+   "3": "m.s07",
+   "5": "m.s13"
+  }
+ },
+ "marks": {
+  "games": 1,
+  "placed": true,
+  "site": true,
+  "themes": 3
+ },
+ "room": "r10",
+ "rungs": {
+  "r01.b": 1,
+  "r11.b": 1
+ },
+ "schema": 1,
+ "seen": {
+  "s.tide.underway": "2026-12-24"
+ }
+}

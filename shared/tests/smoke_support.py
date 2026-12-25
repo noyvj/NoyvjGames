@@ -834,6 +834,11 @@ def engine_game(slug):
             import game as module                    # noqa: PLC0415 -- resolved through that path
             module.handle(json.dumps({"action": "reset"}))
             yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, glitch_hunter_request
+        elif slug == "space-museum":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, space_museum_request
         else:
             raise KeyError(slug)
 
@@ -1008,9 +1013,14 @@ def glitch_hunter_request(rng, last):
     return dict(rng.choice([{'action': 'newgame'}, {'action': 'open'}, {'action': 'log'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'difficulty', 'level': 'hard'}, {'action': 'difficulty', 'level': 'normal'}, {'action': 'room', 'id': 'r01'}, {'action': 'room', 'id': 'r02'}, {'action': 'room', 'id': 'r09'}, {'action': 'room', 'id': 'r12'}, {'action': 'room', 'id': 'r32'}, {'action': 'room', 'id': 'r36'}, {'action': 'move', 'dir': 'U'}, {'action': 'move', 'dir': 'D'}, {'action': 'move', 'dir': 'L'}, {'action': 'move', 'dir': 'R'}, {'action': 'move', 'dir': 'G'}, {'action': 'reset'}, {'action': 'poke', 'on': True}, {'action': 'poke', 'on': False}, {'action': 'signoff'}, {'action': 'hint'}, {'action': 'play'}, {'action': 'replay', 'room': 'r01', 'event': 'key_spare'}]))
 
 
+def space_museum_request(rng, last):
+    """Space Museum: one of the requests listed in games/space-museum/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'room', 'id': 'r02'}, {'action': 'room', 'id': 'r07'}, {'action': 'room', 'id': 'r99'}, {'action': 'step', 'by': 1}, {'action': 'step', 'by': -1}, {'action': 'place', 'object': 'm.s01', 'slot': '1'}, {'action': 'place', 'object': 'm.s02', 'slot': '2'}, {'action': 'place', 'object': 'm.s07', 'slot': '3'}, {'action': 'place', 'object': 'm.s10', 'slot': '4'}, {'action': 'place', 'object': 'm.s13', 'slot': '5'}, {'action': 'place', 'object': 'm.s16', 'slot': '6'}, {'action': 'place', 'object': 'm.f01', 'slot': '1'}, {'action': 'place', 'object': 's.tide.underway', 'slot': '2'}, {'action': 'remove', 'object': 'm.s01'}, {'action': 'remove', 'object': 'm.s07'}, {'action': 'seen'}, {'action': 'sign', 'first': 'Quiet', 'second': 'Corner'}, {'action': 'card', 'slot': '5', 'word': 'Kept'}, {'action': 'look', 'value': 2}, {'action': 'look', 'value': 0}, {'action': 'hint'}, {'action': 'use'}, {'action': 'again'}, {'action': 'extend', 'game': 'tide', 'name': 'Tide', 'achievements': [{'id': 'underway', 'label': 'Underway', 'description': 'Begin.'}]}, {'action': 'read', 'local': {'tide': '{"achievements_earned": ["underway"]}'}, 'today': '2026-12-24'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'difficulty', 'level': 'hard'}, {'action': 'difficulty', 'level': 'normal'}]))
+
+
 # Which games the harness drives how --------------------------------------------------------------
 
 FAKE_DOM_GAMES = ["aftermath", "canopy", "champ-de-mots", "continuum", "drift", "grid", "herd", "loop",
                   "sol", "thaw", "tide", "trade-empire"]
-ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine", "zero-g-shift", "slingshot", "radio-decode", "robot-repair-shop", "ai-mistakes", "binary-bakery", "circuit-playground", "last-line", "material-match", "orbit-maths", "overclock", "pattern-match", "query-the-archive", "repair-the-ships-code", "fog-rescue", "water-works", "derelict-garden", "memory-archivist", "anomaly-catalogue", "food-bank", "housing-board", "shared-station", "saboteur-puzzle", "keep-talking", "undersleep", "terminal-logs", "loadout-lab", "glitch-hunter"]
+ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine", "zero-g-shift", "slingshot", "radio-decode", "robot-repair-shop", "ai-mistakes", "binary-bakery", "circuit-playground", "last-line", "material-match", "orbit-maths", "overclock", "pattern-match", "query-the-archive", "repair-the-ships-code", "fog-rescue", "water-works", "derelict-garden", "memory-archivist", "anomaly-catalogue", "food-bank", "housing-board", "shared-station", "saboteur-puzzle", "keep-talking", "undersleep", "terminal-logs", "loadout-lab", "glitch-hunter", "space-museum"]
 ALL_GAMES = sorted(FAKE_DOM_GAMES + ENGINE_GAMES)

@@ -1,12 +1,12 @@
 {
   "games": {
     "aftermath": {
-      "commit_count": 184,
+      "commit_count": 185,
       "last_updated": "2026-12-25",
       "recent_commits": [
+        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
         "More to do dialogs: Escape no longer opens the Desktop menu; Loop button higher up and a fuller station look",
-        "Herd and Aftermath: More to do dialog stays above the save widget; changelog and docs",
-        "Aftermath R4-PA-5: a 40-event marathon with save anywhere"
+        "Herd and Aftermath: More to do dialog stays above the save widget; changelog and docs"
       ]
     },
     "ai-mistakes": {
@@ -37,21 +37,21 @@
       ]
     },
     "canopy": {
-      "commit_count": 220,
+      "commit_count": 221,
       "last_updated": "2026-12-25",
       "recent_commits": [
+        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
         "Canopy: fix the start-simple offer vanishing after a tick, night and gothic tree shading, button wrapping",
-        "Canopy: note the Activities panel and new save keys in CLAUDE.md",
-        "Canopy R4-PC-14: a low-poly 3D view you can turn"
+        "Canopy: note the Activities panel and new save keys in CLAUDE.md"
       ]
     },
     "champ-de-mots": {
-      "commit_count": 212,
+      "commit_count": 213,
       "last_updated": "2026-12-25",
       "recent_commits": [
+        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
         "R4: notes and What's New for the Desktop tools, phone tools and four minigames",
-        "R4-CHMO-3: Done key and keyboard lift, follow-up so a tap after typing is not covered by the tab bar",
-        "R4-CHMG-32: Semester Map, a town per week lit by the minigames played there"
+        "R4-CHMO-3: Done key and keyboard lift, follow-up so a tap after typing is not covered by the tab bar"
       ]
     },
     "chronicle": {
@@ -82,21 +82,21 @@
       ]
     },
     "continuum": {
-      "commit_count": 156,
+      "commit_count": 157,
       "last_updated": "2026-12-25",
       "recent_commits": [
+        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
         "R4-PO-3: keep the light theme's boost block as before and set the night look after it",
-        "Continuum lantern keeper: keep every key inside the walk so shortcuts cannot restart the clock",
-        "Continuum: note the R4-PO ideas and log them"
+        "Continuum lantern keeper: keep every key inside the walk so shortcuts cannot restart the clock"
       ]
     },
     "dead-reckoning": {
-      "commit_count": 88,
+      "commit_count": 89,
       "last_updated": "2026-12-25",
       "recent_commits": [
+        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
         "Tick Dead Reckoning and Robot Script layout items; precache their files; fix a precache test that read the wrong list",
-        "Dead Reckoning: save charts for offline use, with a list of what is saved (R4-DEMO-10)",
-        "Dead Reckoning: full-screen chart and floating leg editor in landscape (R4-DEMO-9)"
+        "Dead Reckoning: save charts for offline use, with a list of what is saved (R4-DEMO-10)"
       ]
     },
     "deep-descent": {
@@ -116,12 +116,12 @@
       ]
     },
     "drift": {
-      "commit_count": 186,
+      "commit_count": 187,
       "last_updated": "2026-12-25",
       "recent_commits": [
+        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
         "Drift: note the next-list ideas in CLAUDE.md",
-        "R4-PD-6: Drift sister region from a friend's finished-run code",
-        "R4-PD-3: Drift Night watch screen for the Autopilot"
+        "R4-PD-6: Drift sister region from a friend's finished-run code"
       ]
     },
     "evidence-hunt": {
@@ -152,39 +152,39 @@
       ]
     },
     "glitch-hunter": {
-      "commit_count": 6,
-      "last_updated": "2026-12-24",
+      "commit_count": 7,
+      "last_updated": "2026-12-25",
       "recent_commits": [
+        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
         "Milestone 7: Glitch Hunter Desktop boot, registration data and docs",
-        "Milestone 6: Glitch Hunter achievements manifest and reachability test",
-        "Milestone 5: Glitch Hunter standard kit checks (shell, browser, narrow screen)"
+        "Milestone 6: Glitch Hunter achievements manifest and reachability test"
       ]
     },
     "grid": {
-      "commit_count": 259,
+      "commit_count": 260,
       "last_updated": "2026-12-25",
       "recent_commits": [
+        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
         "Grid: give the new modules' public names no clashes across the game namespace",
-        "Grid: changelog entry and file-map note for the R4 idea panels",
-        "Grid R4-PG-29: haunted substation cases explained with three instruments"
+        "Grid: changelog entry and file-map note for the R4 idea panels"
       ]
     },
     "heist-committee": {
-      "commit_count": 50,
+      "commit_count": 51,
       "last_updated": "2026-12-25",
       "recent_commits": [
+        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
         "Heist Committee: swipe a past job on a phone to watch it again (R4-HCMO-10)",
-        "Heist Committee: playback resumes at the exact beat you left, and pauses when hidden (R4-HCMO-5)",
-        "Heist Committee: phone playback as full-screen story cards, tap for the next beat (R4-HCMO-4)"
+        "Heist Committee: playback resumes at the exact beat you left, and pauses when hidden (R4-HCMO-5)"
       ]
     },
     "herd": {
-      "commit_count": 180,
+      "commit_count": 181,
       "last_updated": "2026-12-25",
       "recent_commits": [
+        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
         "More to do dialogs: Escape no longer opens the Desktop menu; Loop button higher up and a fuller station look",
-        "Herd and Aftermath: More to do dialog stays above the save widget; changelog and docs",
-        "Herd R4-PH-4: low-poly barn robots to collect and watch working"
+        "Herd and Aftermath: More to do dialog stays above the save widget; changelog and docs"
       ]
     },
     "housing-board": {
@@ -197,75 +197,75 @@
       ]
     },
     "hull-repair": {
-      "commit_count": 82,
+      "commit_count": 83,
       "last_updated": "2026-12-25",
       "recent_commits": [
+        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
         "Hull Repair: What's New entry for the PC and phone extras",
-        "Hull Repair: check the phone home card shows rooms restored and the deck (R4-HRMO-7)",
-        "Hull Repair: dragging back from a line's end trims it, with a tick per cell (R4-HRMO-6)"
+        "Hull Repair: check the phone home card shows rooms restored and the deck (R4-HRMO-7)"
       ]
     },
     "keep-talking": {
-      "commit_count": 7,
-      "last_updated": "2026-12-24",
+      "commit_count": 8,
+      "last_updated": "2026-12-25",
       "recent_commits": [
+        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
         "Register Terminal Logs; tick QI-30-R; fix inspiration entries in three sources files",
-        "Register Tern Locker and Undersleep; tick L-27 and QI-31-R; note F-12; owner question PY1",
-        "Milestone 7: Desktop boot, register.json and docs"
+        "Register Tern Locker and Undersleep; tick L-27 and QI-31-R; note F-12; owner question PY1"
       ]
     },
     "last-line": {
-      "commit_count": 42,
+      "commit_count": 43,
       "last_updated": "2026-12-25",
       "recent_commits": [
+        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
         "Last Line: browser tests for the Desktop and phone views, What's New and notes",
-        "Last Line layout fixes: phone toolbar scrolls from its start, minimap clear of the sheet, Desktop page no longer scrolls past the screen",
-        "Last Line R4-LLMO-10: a large Send wave bar at the bottom edge"
+        "Last Line layout fixes: phone toolbar scrolls from its start, minimap clear of the sheet, Desktop page no longer scrolls past the screen"
       ]
     },
     "lexis": {
-      "commit_count": 98,
+      "commit_count": 99,
       "last_updated": "2026-12-25",
       "recent_commits": [
+        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
         "R4-PX-30: show which Lexis contact setting is in play",
-        "Lexis: keep the owner's Gentle, Medium, Hard world labels",
-        "Lexis: planet 1 is labelled Starter (Gentle is a contact setting), sign-tile words fit on phones"
+        "Lexis: keep the owner's Gentle, Medium, Hard world labels"
       ]
     },
     "lighthouse": {
-      "commit_count": 68,
+      "commit_count": 69,
       "last_updated": "2026-12-25",
       "recent_commits": [
+        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
         "Lighthouse: What's New entry for the big-screen extras",
-        "Lighthouse: cinema framing at 16:9 or 21:9 with optional film grain (R4-LHPC-9)",
-        "Lighthouse: a camera key that cycles the sea, the gallery and the lantern room (R4-LHPC-7)"
+        "Lighthouse: cinema framing at 16:9 or 21:9 with optional film grain (R4-LHPC-9)"
       ]
     },
     "loadout-lab": {
-      "commit_count": 8,
-      "last_updated": "2026-12-24",
+      "commit_count": 9,
+      "last_updated": "2026-12-25",
       "recent_commits": [
+        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
         "Milestone 7: Loadout Lab Desktop boot and wrap-up",
-        "Milestone 6: Loadout Lab achievements",
-        "Milestone 5: Loadout Lab standard kit"
+        "Milestone 6: Loadout Lab achievements"
       ]
     },
     "logic-gates": {
-      "commit_count": 84,
+      "commit_count": 85,
       "last_updated": "2026-12-25",
       "recent_commits": [
+        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
         "Logic Gates: document the Desktop extras and add the What's New line",
-        "R4-LGPC-9: drop or choose a circuit text file to load it into the sandbox",
-        "R4-LGPC-8: timing diagram window for sequence levels"
+        "R4-LGPC-9: drop or choose a circuit text file to load it into the sandbox"
       ]
     },
     "loop": {
-      "commit_count": 159,
+      "commit_count": 160,
       "last_updated": "2026-12-25",
       "recent_commits": [
+        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
         "Loop: raise the changelog entry cap in its test (71 entries now)",
-        "More to do dialogs: Escape no longer opens the Desktop menu; Loop button higher up and a fuller station look",
-        "Loop: changelog and docs for More to do"
+        "More to do dialogs: Escape no longer opens the Desktop menu; Loop button higher up and a fuller station look"
       ]
     },
     "material-match": {
@@ -312,12 +312,12 @@
       ]
     },
     "overclock": {
-      "commit_count": 37,
+      "commit_count": 38,
       "last_updated": "2026-12-25",
       "recent_commits": [
+        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
         "Overclock: notes and What's New for the Desktop and phone items; fit short Desktop windows",
-        "R4-OCMO-10: dim cockpit theme with larger modules (phone)",
-        "R4-OCMO-9: fast fights switch: no animation, one line of results (phone)"
+        "R4-OCMO-10: dim cockpit theme with larger modules (phone)"
       ]
     },
     "pattern-match": {
@@ -339,12 +339,12 @@
       ]
     },
     "pocket-bazaar": {
-      "commit_count": 66,
+      "commit_count": 67,
       "last_updated": "2026-12-25",
       "recent_commits": [
+        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
         "Pocket Bazaar: night market theme for phones (R4-PBMO-10)",
-        "Pocket Bazaar: double-tap to pick up and hand over on phones (R4-PBMO-8)",
-        "Pocket Bazaar: file-style saved stalls on the Desktop page (R4-PBPC-10)"
+        "Pocket Bazaar: double-tap to pick up and hand over on phones (R4-PBMO-8)"
       ]
     },
     "query-the-archive": {
@@ -393,12 +393,12 @@
       ]
     },
     "robot-script": {
-      "commit_count": 66,
+      "commit_count": 67,
       "last_updated": "2026-12-25",
       "recent_commits": [
+        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
         "Robot Script: a Controls tab in Settings rebinds the keys on the Desktop page (R4-RSPC-10)",
-        "Robot Script: compare two lists side by side with a diff of their steps on the Desktop page (R4-RSPC-9)",
-        "Robot Script: snippets drawer to save a routine and drag it into any room (R4-RSPC-6)"
+        "Robot Script: compare two lists side by side with a diff of their steps on the Desktop page (R4-RSPC-9)"
       ]
     },
     "rule-finder": {
@@ -429,12 +429,12 @@
       ]
     },
     "signal": {
-      "commit_count": 79,
+      "commit_count": 80,
       "last_updated": "2026-12-25",
       "recent_commits": [
+        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
         "R4-PU-5: Signal two listeners split one board's pings by invite link",
-        "R4-PU-4: Signal distress calls sector map",
-        "R4-PU-3: Signal three standing goals panel"
+        "R4-PU-4: Signal distress calls sector map"
       ]
     },
     "slingshot": {
@@ -447,28 +447,30 @@
       ]
     },
     "sol": {
-      "commit_count": 174,
+      "commit_count": 175,
       "last_updated": "2026-12-25",
       "recent_commits": [
+        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
         "R4 SOL: changelog entry and CLAUDE.md notes for the round-4 features",
-        "R4 SOL: record and spend nothing while a Scarcity Run or other copy is on screen",
-        "R4-PS-14: every SOL button gets a one-word label; open panels are marked with aria-expanded"
+        "R4 SOL: record and spend nothing while a Scarcity Run or other copy is on screen"
       ]
     },
     "space-museum": {
-      "commit_count": 1,
-      "last_updated": "2026-10-13",
+      "commit_count": 9,
+      "last_updated": "2026-12-25",
       "recent_commits": [
-        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+        "Milestone 7: Space Museum Desktop boot, docs and refresh against current main (QI-24-7)",
+        "Milestone 7 (in progress): Space Museum Desktop page, register.json, favicon and checks (QI-24-7)",
+        "Milestone 6: Space Museum 14 achievements, manifest and reachability test (QI-24-6)"
       ]
     },
     "station-medic": {
-      "commit_count": 86,
+      "commit_count": 87,
       "last_updated": "2026-12-25",
       "recent_commits": [
+        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
         "Station Medic phone ward: hidden dialogs do not count as open",
-        "Station Medic: a history list on Desktop that rewinds to any step and runs later ones again (R4-SMPC-6)",
-        "Station Medic: drag a scan or treatment from the cabinet onto a bed on Desktop (R4-SMPC-1)"
+        "Station Medic: a history list on Desktop that rewinds to any step and runs later ones again (R4-SMPC-6)"
       ]
     },
     "stranded": {
@@ -499,12 +501,12 @@
       ]
     },
     "thaw": {
-      "commit_count": 177,
+      "commit_count": 178,
       "last_updated": "2026-12-25",
       "recent_commits": [
+        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
         "More to do dialogs: Escape no longer opens the Desktop menu; Loop button higher up and a fuller station look",
-        "Loop R4-PL-1: robot crew for the three stations, in a new More to do panel",
-        "Thaw: readable study page link; changelog and docs for More to do"
+        "Loop R4-PL-1: robot crew for the three stations, in a new More to do panel"
       ]
     },
     "the-quiet-program": {
@@ -522,30 +524,30 @@
       ]
     },
     "tide": {
-      "commit_count": 190,
+      "commit_count": 191,
       "last_updated": "2026-12-25",
       "recent_commits": [
+        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
         "R4-TI/PI wrap-up: panels stay open on redraw, goal upgrades are fitted by hand, docs, changelog, Desktop page",
-        "R4-PI-29: a low-poly 3D coast you can turn, with the water drawn at the live sea level",
-        "R4-PI-15: a layered harbour cross-section of seabed, pilings, pipes and fish"
+        "R4-PI-29: a low-poly 3D coast you can turn, with the water drawn at the live sea level"
       ]
     },
     "trade-empire": {
-      "commit_count": 148,
+      "commit_count": 149,
       "last_updated": "2026-12-25",
       "recent_commits": [
+        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
         "Trade Empire: move the keepsake and view buttons below the ledger so the phone's first screen keeps the empire card",
-        "Trade Empire: note the keepsakes and views in CLAUDE.md",
-        "R4-PE-6: Trade Empire low-poly galaxy view"
+        "Trade Empire: note the keepsakes and views in CLAUDE.md"
       ]
     },
     "undersleep": {
-      "commit_count": 42,
+      "commit_count": 43,
       "last_updated": "2026-12-25",
       "recent_commits": [
+        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
         "R4-UNMO-1: the tutorial's ring step fits both layouts",
-        "Docs and What's New for the Desktop and phone items",
-        "R4-UNMO-10: the room thumbnail takes its own line, clear of the save button"
+        "Docs and What's New for the Desktop and phone items"
       ]
     },
     "water-works": {
@@ -568,5 +570,5 @@
     }
   },
   "generated_at": "2026-12-25",
-  "total_commits": 3957
+  "total_commits": 3968
 }

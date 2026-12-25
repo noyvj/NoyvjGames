@@ -295,6 +295,12 @@
    "pyodide_ms": 1416,
    "total_kb": 5854.0
   },
+  "space-museum": {
+   "first_interactive_ms": 5117,
+   "own_kb": 734.8,
+   "pyodide_ms": 5111,
+   "total_kb": 6175.3
+  },
   "station-medic": {
    "first_interactive_ms": 1187,
    "own_kb": 330.9,
