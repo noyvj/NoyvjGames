@@ -133,6 +133,7 @@ _PART_NAMES = (
     "grid_handlers_panels",
     "grid_handlers_play",
     "grid_extras_handlers",
+    "grid_terminal",
     "grid_watch",
 )
 _PARTS = [importlib.import_module(_name) for _name in _PART_NAMES]

@@ -17,3 +17,5 @@ body:has(#game.calm-view) :is(#nuclear-row, #hydro-row, #challenge-panel, #town-
   #newplants-panel, #market-panel, #autopilot-panel, #campaign-panel, #custom-panel, #replay-panel, #compare-panel,
   #neighbours-panel, #dispatch-panel, #plan-table, #fleet-overview, #deck-city, #deck-plants, #deck-play) { display: none !important; }
 .deck-timeline { font-family: monospace; letter-spacing: 0.12em; font-size: 0.95rem; white-space: nowrap; overflow-x: auto; }
+.deck-terminal { background: #05070a; color: #9fe6a0; font-family: monospace; font-size: 0.85rem; border-radius: 8px; padding: 0.5rem 0.7rem; max-height: 14rem; overflow-y: auto; }
+#terminal-panel input { font-family: monospace; background: #05070a; color: #9fe6a0; }

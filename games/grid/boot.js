@@ -83,6 +83,7 @@ const GRID_PY_MODULES = [
   "grid_handlers_panels.py",
   "grid_handlers_play.py",
   "grid_extras_handlers.py",
+  "grid_terminal.py",
   "grid_watch.py",
 ];
 
