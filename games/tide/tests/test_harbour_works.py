@@ -393,3 +393,19 @@ def test_gifts_build_friendship_to_a_perk(game_env):
     assert state.has_perk("bram") and state.invest_cost("adaptation") == 27
     m.render()
     assert "Perk active" in game_env.elements["hb-residents-body"].innerHTML
+
+
+def test_every_lens_level_has_exactly_one_answer(game_env):
+    import itertools
+    m = game_env.module
+    for level in range(len(m.LENS_LEVELS)):
+        pieces = m.lens_pieces(level)
+        answers = [bits for bits in itertools.product("/\\", repeat=len(pieces)) if m.lens_solved(level, dict(zip(pieces, bits)))]
+        assert len(answers) == 1, level
+        assert not m.lens_solved(level, m.lens_start(level))
+    pieces = m.lens_pieces(0)
+    answer = next(bits for bits in itertools.product("/\\", repeat=2) if m.lens_solved(0, dict(zip(pieces, bits))))
+    for piece, tilt in zip(pieces, answer):
+        if m.lens_start(0)[piece] != tilt:
+            click(game_env, "lens:turn", str(piece))
+    assert "0" in m.keep_ids("lens")

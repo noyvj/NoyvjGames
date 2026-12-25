@@ -78,3 +78,8 @@ html[data-reduced-motion="true"] .lapse-lines li, html[data-reduced-motion="true
 .coastline-grid--chart .coastline-land { background: #e6d3a3 !important; }
 .coastline-grid--chart .coastline-flooded { background: repeating-linear-gradient(-20deg, #cfdfe0 0 5px, #5b7c8a 5px 6px) !important; }
 .coastline-grid--chart::after { content: ""; position: absolute; right: 2px; bottom: 2px; width: 3.5rem; height: 3.5rem; pointer-events: none; opacity: 0.85; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%233b2f1e'%3E%3Cpath d='M50 4 58 42 50 50 42 42Z M96 50 58 58 50 50 58 42Z M50 96 42 58 50 50 58 58Z M4 50 42 42 50 50 42 58Z'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='%233b2f1e'/%3E%3C/svg%3E") center/contain no-repeat; }
+
+/* R4-PI-26 lighthouse lens */
+.lens-board { display: grid; grid-template-columns: repeat(5, minmax(0, 3rem)); gap: 2px; }
+.lens-board .lens-cell { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border: 1px solid currentColor; min-width: 0; padding: 0; font-size: 1.1rem; }
+.lens-board .lens-cell--lit { background: #fff1a8 !important; color: #1b1b1b !important; }
