@@ -134,3 +134,36 @@ def test_equal_groups_are_not_ranked(game_env):
     m = game_env.module
     assert "about the same" in m.worst_group_line([("A", 50, ""), ("B", 50.2, "")])
     assert "A and B" in m.worst_group_line([("A", 40, ""), ("B", 40, ""), ("C", 90, "")])
+
+
+# ---- DR-7: festivals ----
+
+
+def test_a_festival_is_offered_every_sixth_round_when_on(game_env):
+    m, region = game_env.module, game_env.region
+    card = m.document.getElementById("decision-card")
+    assert m.handle_action("toggle:festivals") and m.runstate.assisted_run
+    for _ in range(4):
+        game_env.advance_round()
+    assert not m.festival_due(region)
+    game_env.advance_round()
+    assert region.round_number == 6 and m.festival_due(region)
+    m.render()
+    assert "festival:craft" in card.innerHTML
+    funds = region.funds
+    assert m.handle_action("festival:craft") and region.funds == funds - 10 + 25
+    assert m.handle_action("festival:food") == ""
+    saved = m.get_state()
+    assert m.load_state(saved) and region.civics["festival"] == {"round": 6, "choice": "craft"}
+
+
+def test_each_theme_helps_something_different(game_env):
+    m, region = game_env.module, game_env.region
+    region.civics["festivals"] = True
+    region.round_number, region.total_arrivals = 6, 40.0
+    coverage = region.coverage_bonus()
+    assert m.hold_festival(region, "sport") and region.coverage_bonus() == coverage + 8
+    region.round_number = 12
+    assert m.hold_festival(region, "food") and region.integrated_population == 6.0
+    assert region.coverage_bonus() == coverage
+    assert not m.hold_festival(region, "parade")

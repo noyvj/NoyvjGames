@@ -19,6 +19,10 @@ ARRIVAL_SHAPES = {
 }
 
 
+def _round_number(value):
+    return isinstance(value, int) and not isinstance(value, bool) and value >= 1
+
+
 def shape_multiplier(shape, round_number):
     """What the arrival shape does to one round's arrivals (1 for the steady pattern)."""
     if shape == "surge":
@@ -77,9 +81,50 @@ def end_partner(region, partner_id):
     return True
 
 
+# DR-7: an optional cohesion festival every FESTIVAL_EVERY rounds: one theme, or none.
+FESTIVAL_EVERY = 6
+FESTIVAL_COST = 10.0
+FESTIVAL_PEOPLE = 6.0
+FESTIVAL_COVERAGE = 8.0
+FESTIVAL_FUNDS = 25.0
+FESTIVALS = {
+    "food": {"label": "Food", "helps": f"newcomers: up to {FESTIVAL_PEOPLE:.0f} waiting people settle in (social cohesion)"},
+    "sport": {"label": "Sport", "helps": f"residents: +{FESTIVAL_COVERAGE:.0f} effective capacity this round and next (service quality)"},
+    "craft": {"label": "Craft", "helps": f"local businesses: the craft market brings in {FESTIVAL_FUNDS:.0f} funds (economic health)"},
+}
+
+
+def festival_due(region):
+    """True when Festivals is on, this is a festival round and no theme has been picked for it."""
+    chosen = region.civics["festival"]
+    return (region.civics["festivals"] and region.round_number % FESTIVAL_EVERY == 0
+            and (chosen is None or chosen["round"] != region.round_number))
+
+
+def hold_festival(region, theme):
+    if theme not in FESTIVALS or not festival_due(region) or region.funds < FESTIVAL_COST:
+        return False
+    region.funds -= FESTIVAL_COST
+    region.civics["festival"] = {"round": region.round_number, "choice": theme}
+    if theme == "food":
+        region.integrated_population += min(region.pending_population(), FESTIVAL_PEOPLE)
+    elif theme == "craft":
+        region.funds += FESTIVAL_FUNDS
+    region.round_buys += 1
+    region._log_decision("festival", theme)
+    return True
+
+
+def _festival_coverage(region):
+    held = region.civics["festival"]
+    if held is None or held["choice"] != "sport" or not 0 <= region.round_number - held["round"] < 2:
+        return 0.0
+    return FESTIVAL_COVERAGE
+
+
 # The effects the engine adds in (RegionState calls these).
 def civics_coverage(region):
-    return partner_effect(region, "coverage")
+    return partner_effect(region, "coverage") + _festival_coverage(region)
 
 
 def civics_throughput(region):
@@ -96,12 +141,12 @@ def civics_income(region, completed_round):
 
 def uses_optional_civics(region):
     """True when the region uses something that tags the run (personal and tier bests stay clean)."""
-    return bool(region.civics["partners"])
+    return bool(region.civics["partners"] or region.civics["festivals"])
 
 
 def new_civics():
     """Everything a region records for these features; only the parts that differ from this are saved."""
-    return {"shape": "steady", "partners": []}
+    return {"shape": "steady", "partners": [], "festivals": False, "festival": None}
 
 
 def is_shaped(region):
@@ -132,3 +177,7 @@ def load_civics(region, data):
         region.civics["shape"] = raw["shape"]
     if isinstance(raw.get("partners"), list):
         region.civics["partners"] = [p for p in PARTNERS if p in raw["partners"]]
+    region.civics["festivals"] = raw.get("festivals") is True
+    held = raw.get("festival")
+    if isinstance(held, dict) and held.get("choice") in FESTIVALS and _round_number(held.get("round")):
+        region.civics["festival"] = {"round": held["round"], "choice": held["choice"]}

@@ -6,10 +6,11 @@ from js import document
 from drift_model_region import region
 from drift_archive import archive_action
 from drift_advisors import advisor_action, advisors_state_fields, load_advisors, render_advisors
+from drift_civics import FESTIVAL_COST, FESTIVAL_EVERY
 from drift_community import partner_action, shape_action
 from drift_decisions import (
     cast_vote_action, emergency_action, emergency_state_fields, emergency_status_text, load_emergency, load_votes,
-    render_decision_card, votes_state_fields, votes_status_text,
+    render_decision_card, votes_state_fields, votes_status_text, festival_action,
 )
 from drift_rules import LUCKY_FUNDS, LUCKY_SPACING, LUCKY_TEXT, _small_int
 from drift_assist import tag_loaded_systems, tag_opt_in_run
@@ -68,6 +69,23 @@ def _toggle_lucky():
     )
 
 
+def _toggle_festivals():
+    region.civics["festivals"] = not region.civics["festivals"]
+    if region.civics["festivals"]:
+        tag_opt_in_run()
+        return f"Festivals are on: every {FESTIVAL_EVERY} rounds you can hold one with a theme of your choice."
+    return "Festivals are off."
+
+
+def festivals_status_text():
+    if region.civics["festivals"]:
+        return f"On: a festival is offered every {FESTIVAL_EVERY} rounds, above Advance Round."
+    return (
+        f"Off. Every {FESTIVAL_EVERY} rounds, pick one festival theme (food, sport or craft) for {FESTIVAL_COST:.0f} funds, "
+        "or none; each helps a different part of the community."
+    )
+
+
 def lucky_status_text():
     if region.lucky_enabled:
         return "On: a small windfall arrives on rounds set by a fixed schedule."
@@ -91,6 +109,7 @@ SYSTEMS = {
     "emergency": ("Emergency Response", lambda: region.emergency_enabled, emergency_status_text, _toggle_emergency),
     "grants": ("Grant Applications", lambda: region.grants_enabled, grants_status_text, _toggle_grants),
     "lucky": ("Lucky Break", lambda: region.lucky_enabled, lucky_status_text, _toggle_lucky),
+    "festivals": ("Festivals", lambda: region.civics["festivals"], festivals_status_text, _toggle_festivals),
 }
 
 
@@ -129,6 +148,8 @@ def action_from_event(event):
 def handle_action(action):
     """Runs one rendered button's action. Returns the message to announce, or "" when nothing happened."""
     kind, _, arg = str(action).partition(":")
+    if kind == "festival":
+        return festival_action(arg)
     if kind == "partner":
         return partner_action(arg)
     if kind == "shape":

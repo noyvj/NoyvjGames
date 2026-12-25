@@ -5,7 +5,7 @@ import copy
 from js import document
 
 import drift_runstate as runstate
-from drift_civics import end_partner, sign_partner
+from drift_civics import end_partner, hold_festival, sign_partner
 from drift_collection import _collect_after_round
 from drift_ledger import latest_recap
 from drift_model_region import RegionState, region
@@ -230,6 +230,8 @@ def _apply_decision(sim, verb, arg):
     if verb == "partner":
         action, _, partner_id = (arg or "").partition(":")
         return {"sign": sign_partner, "end": end_partner}.get(action, lambda *_: False)(sim, partner_id)
+    if verb == "festival":
+        return hold_festival(sim, arg)
     if verb == "council":
         sim.council_picks.append(arg)
         sim._log_decision("council", arg)
@@ -248,6 +250,7 @@ def replay_region(source, log=None):
     sim.seasons_enabled = source.seasons_enabled
     sim.lucky_enabled = source.lucky_enabled  # GI-16
     sim.civics["shape"] = source.civics["shape"]  # DR-6
+    sim.civics["festivals"] = source.civics["festivals"]  # DR-7
     sim.apply_legacy(source.legacy_perks, source.hard_mode)
     if source.crisis_start_enabled:
         sim.set_crisis_start(True)
