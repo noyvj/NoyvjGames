@@ -68,7 +68,7 @@
       link.target = "_blank";
       link.rel = "noopener noreferrer";
       li.appendChild(link);
-      li.appendChild(el("span", "source-meta", s.institution + ", read " + s.accessed));
+      li.appendChild(el("span", "source-meta", s.institution + ", read " + s.read));
       ul.appendChild(li);
     });
     d.appendChild(ul);

@@ -78,6 +78,8 @@ def test_same_year_panel(base, width, height):
         page.click("#year-chips button >> text=1789")
         body = page.inner_text("#year-body")
         assert "2 moments" in body and "Sources (" in body
+        page.click("#year-body summary >> nth=0")
+        assert "read 2026-" in page.inner_text("#year-body")
         page.fill("#year-input", "1500")
         page.press("#year-input", "Enter")
         assert "Nothing you have found" in page.inner_text("#year-body")
