@@ -61,6 +61,7 @@ const GRID_PY_MODULES = [
   "grid_arbitrage.py",
   "grid_schematic.py",
   "grid_realgrid.py",
+  "grid_curve.py",
   "grid_slots.py",
   "grid_gridley.py",
   "grid_callouts.py",
@@ -173,6 +174,7 @@ async function startEngine(loading) {
   ]);
   window.ACHIEVEMENTS_JSON = achievementsJson;
   window.CHANGELOG_JSON = changelogJson;
+  window.SOLAR_CURVE_JSON = await fetch('data/solar_learning_curve.json').then((response) => (response.ok ? response.text() : undefined));
   window.CAPACITY_FACTORS_JSON = await fetch('data/capacity_factors.json').then((response) => (response.ok ? response.text() : undefined));
   await weeklyReady;
   loading.done(); // game.py sets its own button states as it starts
@@ -180,6 +182,15 @@ async function startEngine(loading) {
   // ("No module named 'seed'"); forget it before the game imports its modules.
   pyodide.runPython("import importlib; importlib.invalidate_caches()");
   await pyodide.runPythonAsync(code);
+  // R4-GR-13: the real solar price curve, read live from Our World in Data; the dated snapshot stays if the read fails.
+  fetch("https://ourworldindata.org/grapher/solar-pv-prices-vs-cumulative-capacity.csv")
+    .then((response) => (response.ok ? response.text() : Promise.reject()))
+    .then((csv) => {
+      window.SOLAR_CURVE_LIVE_CSV = csv;
+      window.SOLAR_CURVE_LIVE_DATE = new Date().toISOString().slice(0, 10);
+      pyodide.globals.get("render")();
+    })
+    .catch(() => {});
 
   if (window.GameTutorial) {
     GameTutorial.init(window.GRID_PC_TUTORIAL_STEPS || GRID_TUTORIAL_STEPS, { gameId: "grid" });
