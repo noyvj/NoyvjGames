@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "game": "drift",
+  "packs": [
+    {"id": "district", "label": "District Planner", "kind": "python", "url": "drift_district.py", "bytes": 9732, "modes": "District Planner side puzzle"}
+  ]
+}

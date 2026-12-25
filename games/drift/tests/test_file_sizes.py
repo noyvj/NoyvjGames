@@ -3,6 +3,7 @@ it) can edit them. These tests keep it that way: no editable file passes about 1
 and the Python module list the page loads matches the drift_*.py files on disk. See "File map" in CLAUDE.md."""
 
 import ast
+import json
 import re
 from pathlib import Path
 
@@ -56,9 +57,15 @@ def _game_part_names():
     raise AssertionError("game.py has no _PART_NAMES")
 
 
+def _pack_modules():
+    """Python files the page only fetches on demand (modules.json), so boot.js must not list them."""
+    packs = json.loads((GAME_DIR / "modules.json").read_text(encoding="utf-8"))["packs"]
+    return [pack["url"] for pack in packs if pack["kind"] == "python"]
+
+
 def test_the_page_module_list_matches_the_python_files_on_disk():
     on_disk = sorted(path.name for path in GAME_DIR.glob("drift_*.py"))
-    assert sorted(_boot_modules()) == on_disk
+    assert sorted(_boot_modules() + _pack_modules()) == on_disk
     assert len(set(_boot_modules())) == len(_boot_modules())
 
 
@@ -68,7 +75,8 @@ def test_game_py_and_the_page_list_the_modules_in_the_same_order():
 
 def test_each_module_imports_only_from_modules_listed_before_it():
     order = [name[:-3] for name in _boot_modules()]
-    for position, module in enumerate(order):
+    packs = [name[:-3] for name in _pack_modules()]  # a pack may import any boot module
+    for position, module in enumerate(order + packs):
         tree = ast.parse((GAME_DIR / f"{module}.py").read_text(encoding="utf-8"))
         for node in ast.walk(tree):
             if isinstance(node, ast.ImportFrom) and node.module and node.module.startswith("drift_"):

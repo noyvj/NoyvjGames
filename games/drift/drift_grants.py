@@ -77,7 +77,7 @@ def load_grants(raw):
     if _small_int(raw.get("next_round"), 1):
         grants["next_round"] = raw["next_round"]
     active = raw.get("active")
-    if isinstance(active, dict) and active.get("id") in GRANT_BY_ID and _small_int(active.get("start"), 1):
+    if isinstance(active, dict) and isinstance(active.get("id"), str) and active["id"] in GRANT_BY_ID and _small_int(active.get("start"), 1):
         deadline = active.get("deadline")
         base = active.get("base")
         need = GRANT_BY_ID[active["id"]]["need"]
@@ -89,7 +89,7 @@ def load_grants(raw):
                                 "base": {t: float(base[t]) for t in need}}
     last = raw.get("last")
     if (
-        isinstance(last, dict) and last.get("id") in GRANT_BY_ID and last.get("result") in ("paid", "lapsed")
+        isinstance(last, dict) and isinstance(last.get("id"), str) and last["id"] in GRANT_BY_ID and last.get("result") in ("paid", "lapsed")
         and _small_int(last.get("round"), 1)
     ):
         grants["last"] = {"id": last["id"], "result": last["result"], "round": last["round"]}

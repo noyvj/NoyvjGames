@@ -6,6 +6,7 @@ import copy
 import re
 
 import seed as seed_lib  # shared/seed.py, written next to this file by boot.js
+from drift_rules import _small_int
 
 # DR-6: how arrivals are spread over the first rounds. Chosen before round 1; no luck.
 ARRIVAL_SHAPES = {
@@ -23,10 +24,6 @@ ARRIVAL_SHAPES = {
         "blurb": "Twice as many people in rounds 3 to 6 and again in rounds 13 to 16, with calmer rounds between.",
     },
 }
-
-
-def _round_number(value):
-    return isinstance(value, int) and not isinstance(value, bool) and value >= 1
 
 
 def shape_multiplier(shape, round_number):
@@ -328,10 +325,10 @@ def uses_homes_choice(region):
 
 def _load_homes(region, raw):
     region.civics["homes_mode"] = raw.get("homes_mode") is True
-    if _round_number(raw.get("modules")):
+    if _small_int(raw.get("modules"), 1):
         region.civics["modules"] = min(_HOMES_MAX, raw["modules"])
     for entry in raw.get("building") if isinstance(raw.get("building"), list) else []:
-        if (isinstance(entry, list) and len(entry) == 2 and _round_number(entry[0]) and entry[1] == PERMANENT_UNITS
+        if (isinstance(entry, list) and len(entry) == 2 and _small_int(entry[0], 1) and entry[1] == PERMANENT_UNITS
                 and len(region.civics["building"]) < 500):
             region.civics["building"].append([entry[0], PERMANENT_UNITS])
     for key in ("home_units", "home_spend"):
@@ -568,26 +565,26 @@ def load_civics(region, data):
         region.civics["partners"] = [p for p in PARTNERS if p in raw["partners"]]
     region.civics["festivals"] = raw.get("festivals") is True
     held = raw.get("festival")
-    if isinstance(held, dict) and held.get("choice") in FESTIVALS and _round_number(held.get("round")):
+    if isinstance(held, dict) and isinstance(held.get("choice"), str) and held["choice"] in FESTIVALS and _small_int(held.get("round"), 1):
         region.civics["festival"] = {"round": held["round"], "choice": held["choice"]}
     region.civics["volunteers"] = raw.get("volunteers") is True
-    if _round_number(raw.get("hours")):
+    if _small_int(raw.get("hours"), 1):
         region.civics["hours"] = min(VOLUNTEER_MAX_HOURS, raw["hours"])
     for key in ("cafe_until", "helpers_until"):
-        if _round_number(raw.get(key)):
+        if _small_int(raw.get(key), 1):
             region.civics[key] = raw[key]
     if isinstance(raw.get("goals_done"), list):
         region.civics["goals_done"] = [goal[0] for goal in GOALS if goal[0] in raw["goals_done"]]
     held = raw.get("sister")
-    if isinstance(held, dict) and read_sister_code(held.get("code")) and _round_number(held.get("since")):
+    if isinstance(held, dict) and read_sister_code(held.get("code")) and _small_int(held.get("since"), 1):
         region.civics["sister"] = {"code": read_sister_code(held["code"])["code"], "since": held["since"]}
     _load_homes(region, raw)
     region.civics["mix_on"] = raw.get("mix_on") is True
-    if _round_number(raw.get("mix_met")):
+    if _small_int(raw.get("mix_met"), 1):
         region.civics["mix_met"] = min(_HOMES_MAX, raw["mix_met"])
     seen = set()
     for entry in raw.get("charter") if isinstance(raw.get("charter"), list) else []:
         clause = entry.get("id") if isinstance(entry, dict) else None
-        if isinstance(clause, str) and clause in CHARTER_BY_ID and clause not in seen and _round_number(entry.get("round")):
+        if isinstance(clause, str) and clause in CHARTER_BY_ID and clause not in seen and _small_int(entry.get("round"), 1):
             seen.add(clause)
             region.civics["charter"].append({"id": clause, "round": entry["round"]})
