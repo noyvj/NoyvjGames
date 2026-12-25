@@ -20,7 +20,9 @@ from canopy_rules import (
     DEGRADE_PER_CLEAR_BY_DIFFICULTY, DIFFICULTY_NORMAL, DIFFICULTY_RIVAL, GRID_SIZE_PRESETS, SCENARIO_NONE,
     SPECIES, SPECIES_STANDARD, carbon, species_planted,
 )
-from canopy_savestate import _apply_plot_dict, _clean_stakeholder_request
+from canopy_savestate import (
+    _apply_plot_dict, _clean_stakeholder_request, _load_biome_state,
+)
 from canopy_stakeholders import FACES, FACE_TRUST_GAIN, FACE_TRUST_MAX, REQUEST_KIND_LABELS, stakeholder_faces
 from canopy_worldvars import (
     FOREST_LOG_MAX_ENTRIES, REQUEST_HISTORY_MAX, RIVAL_CLAIM_TICKS, RIVAL_FIRST_BID_TICKS,
@@ -240,6 +242,9 @@ def load_state(data):
         for plot, plot_data in zip(runstate.wetland_plots, saved_plots if isinstance(saved_plots, list) else []):
             if isinstance(plot_data, dict):
                 _apply_plot_dict(plot, plot_data)
+
+    runstate.quiet_grove = data.get("quiet_grove") is True  # R4-PC-3
+    _load_biome_state(data)  # R4-CA-4: the boreal and tropical regions (validated)
 
     # achievements_earned itself is never read back (write-only, §1) — but
     # the toast-diffing baseline must be reset here, before render() below

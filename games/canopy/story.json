@@ -165,6 +165,56 @@
       "id": "two_maps",
       "title": "Second map",
       "text": "The second valley looked nothing like the first, and the same habits still worked. You had learned which ground to trust, which to coax, and which to leave alone. Somebody pinned both maps side by side in the village hall."
+    },
+    {
+      "id": "explorer_hands",
+      "title": "Both ends of the saw",
+      "text": "You have taken a tree down, put one back and nursed another along. After that the hollow looks less like a ledger and more like a place where your own hands have been."
+    },
+    {
+      "id": "explorer_answers",
+      "title": "Yes and no",
+      "text": "You gave the village what it asked for once, and once you did not. Both evenings were awkward. Neither answer ended the friendship, which surprised you more than it surprised them."
+    },
+    {
+      "id": "explorer_bond",
+      "title": "One you keep",
+      "text": "There is a tree you call yours now, and a plot you have set aside for one purpose. Children point them out to visitors as if they had always been there."
+    },
+    {
+      "id": "explorer_seasons",
+      "title": "The wheel turns",
+      "text": "Blossom, heat, leaf fall and frost have each had their turn. The hollow does not hurry for any of them, and you have started to stop hurrying too."
+    },
+    {
+      "id": "explorer_year_round",
+      "title": "No closed season",
+      "text": "You have worked the ground in warm mud and on hard frost. The old woman at the ford says that is the only way anyone learns which trees mind the cold."
+    },
+    {
+      "id": "explorer_faces",
+      "title": "All its faces",
+      "text": "Standing wood, bare earth, thin saplings and second growth: you have seen each and know how one becomes the next. It is slower than any of them looks on its own."
+    },
+    {
+      "id": "explorer_seeds",
+      "title": "A seed of each",
+      "text": "Every kind of seed you were given is in the ground somewhere. The nursery shelf is labelled in your own handwriting, with two spellings crossed out."
+    },
+    {
+      "id": "explorer_neighbours",
+      "title": "Full house",
+      "text": "Owl, fox, deer, frog, butterfly and woodpecker have all turned up without being asked. You have stopped thinking of the hollow as empty when you leave it."
+    },
+    {
+      "id": "explorer_curious",
+      "title": "Every drawer",
+      "text": "You have opened the stone panels, the trap boxes, the old book and the cabin door. There seems to be another drawer behind each one, which suits you fine."
+    },
+    {
+      "id": "explorer_complete",
+      "title": "The keeper who looked",
+      "text": "Nothing in the hollow is something you have only heard about. When the council asks what is out there, you answer from memory, and they write it down."
     }
   ]
 }

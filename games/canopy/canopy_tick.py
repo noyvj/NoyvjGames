@@ -13,9 +13,9 @@ from canopy_gbstate import _gb_after_tick
 from canopy_ghost import _record_ghost_tick
 from canopy_hazards import _blight_tick, _fire_tick, _note_recovery, _rival_tick
 from canopy_handlers_core import process_tend_queue
-from canopy_helpers import _announce, _log_event, _plot_ref
+from canopy_helpers import emit_event, _announce, _log_event, _plot_ref
 from canopy_regions import (
-    _advance_wetland_tick, _maybe_unlock_highland, _maybe_unlock_wetland, note_wetland_wildlife,
+    _advance_wetland_tick, _maybe_unlock_highland, _maybe_unlock_wetland, note_wetland_wildlife, advance_biomes,
 )
 from canopy_renderer import render
 from canopy_rules import (
@@ -114,6 +114,8 @@ def tick(event=None):
     if runstate.wetland_unlocked:
         _advance_wetland_tick()
     note_wetland_wildlife()  # GB-24
+    advance_biomes()  # R4-CA-4
+    emit_event("tick")  # R4-PC-15
     process_tend_queue()  # R4-CAMO-2
     render()
 

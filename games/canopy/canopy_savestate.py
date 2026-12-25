@@ -3,13 +3,16 @@
 import copy
 
 import canopy_runstate as runstate
+from canopy_plot import FRIENDSHIP_MAX
 from canopy_achievements import achievement_ids_earned
 from canopy_desktop import desk_seed_state_fields
 from canopy_effects import vault_owned
 from canopy_ghost import best_trace_for_save
 from canopy_helpers import _index_or_none, _number_or
 from canopy_levels import crew_stats, poacher_run, spirit_run, storm_run, vault_meta
-from canopy_regions import wetland_wildlife_found
+from canopy_regions import (
+    wetland_wildlife_found, _apply_biome_map, biome_state, reset_biomes,
+)
 from canopy_rules import (
     BARE, CLEAR_CUT_HEAL_TICKS, PRESERVED, RECOVERED, RECOVERY_TICKS, REPLANTING, SCENARIO_NONE,
     SPECIALIZATION_LABEL, SPECIES, SPECIES_STANDARD, STAKEHOLDER_INCENTIVE_REASON_TEXT,
@@ -20,8 +23,7 @@ from canopy_stakeholders import stakeholder_faces
 from canopy_tend import _tended_plot
 from canopy_valuation import standing_forest_value
 from canopy_worldvars import (
-    CHALLENGE_NONE, PACE_NORMAL, PERFECT_SEASON_MIN_RELATIONS, contract_board, contract_stamps, plot_notes,
-    request_history, rival_claims, rival_enabled, rival_locked, rival_state, season_frames,
+    CHALLENGE_NONE, PACE_NORMAL, PERFECT_SEASON_MIN_RELATIONS, contract_board, contract_stamps, plot_notes, request_history, rival_claims, rival_enabled, rival_locked, rival_state, season_frames, BIOME_KEYS, BIOMES,
 )
 
 
@@ -171,6 +173,10 @@ def _plot_to_dict(plot):
         "requests_survived": plot.requests_survived,
         "specialization": plot.specialization,
         **({"species": plot.species} if plot.species else {}),  # GB-6: only when a species was chosen
+        **({"scars": list(plot.scars)} if plot.scars else {}),  # R4-CA-11: ring notches
+        **({"boost_ticks": plot.boost_ticks} if plot.boost_ticks > 0 else {}),  # R4-PC-21
+        **({"friendship": plot.friendship} if plot.friendship > 0 else {}),  # R4-PC-27
+        **({"gift_season": plot.gift_season} if plot.gift_season >= 0 else {}),
         **({"soil_dip_ticks": plot.soil_dip_ticks} if plot.soil_dip_ticks > 0 else {}),  # GB-21: only while healing
         **({"partner_share": plot.partner_share} if plot.partner_share else {}),  # B11: the partner's cut is permanent, so it must survive a save
     }
@@ -203,6 +209,11 @@ def _apply_plot_dict(plot, plot_data):
     saved_species = plot_data.get("species")  # GB-6
     plot.species = saved_species if isinstance(saved_species, str) and saved_species in SPECIES and saved_species != SPECIES_STANDARD else None
     plot.replant_ticks_total = max(RECOVERY_TICKS, plot.replant_ticks_remaining)
+    plot.boost_ticks = int(_number_or(plot_data.get("boost_ticks"), 0, 0, 10 ** 4))  # R4-PC-21
+    plot.friendship = int(_number_or(plot_data.get("friendship"), 0, 0, FRIENDSHIP_MAX))  # R4-PC-27
+    plot.gift_season = int(_number_or(plot_data.get("gift_season"), -1, -1, 10 ** 9))
+    saved_scars = plot_data.get("scars")  # R4-CA-11
+    plot.scars = [s for s in saved_scars if type(s) is int and 0 <= s < 10 ** 6][-64:] if isinstance(saved_scars, list) else []
     # GB-21: a save is authoritative, so a missing or malformed key means no dip (a bool or NaN never counts).
     plot.soil_dip_ticks = int(_number_or(plot_data.get("soil_dip_ticks"), 0, 0, CLEAR_CUT_HEAL_TICKS))
     # QA-1: partner_share used to be missing from the save, so saving and loading quietly ended a reforestation
@@ -226,6 +237,46 @@ def _wetland_state_fields():
         "wetland_floods_survived": runstate.wetland_floods_survived,
         "wetland_flood_value_lost": runstate.wetland_flood_value_lost,
     }
+
+
+def _biome_state_fields():
+    """R4-CA-4: one key per OPEN boreal or tropical region ("boreal_region", "tropical_region"); a save that never
+    reached one has no key, so old saves and fresh ones stay exactly as they were."""
+    fields = {}
+    for key in BIOME_KEYS:
+        biome = biome_state[key]
+        if biome["unlocked"]:
+            fields[f"{key}_region"] = {
+                "plots": [_plot_to_dict(plot) for plot in biome["plots"]],
+                "selected": biome["selected"],
+                "income": biome["income"],
+                "wildlife": [name for name, _code in BIOMES[key]["wildlife"] if name in biome["wildlife"]],
+            }
+    return fields
+
+
+def _load_biome_state(data):
+    """R4-CA-4: the inverse of _biome_state_fields(). A missing or malformed key means a fresh, locked region;
+    every field of a present one is validated."""
+    reset_biomes()
+    for key in BIOME_KEYS:
+        saved = data.get(f"{key}_region")
+        if not isinstance(saved, dict):
+            continue
+        biome = biome_state[key]
+        biome["unlocked"] = True
+        plots = saved.get("plots")
+        if isinstance(plots, list):
+            for plot, plot_data in zip(biome["plots"], plots):
+                _apply_plot_dict(plot, plot_data)
+        else:
+            _apply_biome_map(key)
+        biome["selected"] = _index_or_none(saved.get("selected"), len(biome["plots"]))
+        biome["income"] = _number_or(saved.get("income"), 0.0, 0.0, 1e15)
+        names = {name for name, _code in BIOMES[key]["wildlife"]}
+        wildlife = saved.get("wildlife")
+        if isinstance(wildlife, list):
+            biome["wildlife"].update(n for n in wildlife if isinstance(n, str) and n in names)
 
 
 def _clean_stakeholder_request(raw, size):
@@ -305,6 +356,8 @@ def get_state():
         # freshly recomputed here, never read back in load_state() below.
         "achievements_earned": achievement_ids_earned(),
         **_wetland_state_fields(),
+        **_biome_state_fields(),  # R4-CA-4
+        **({"quiet_grove": True} if runstate.quiet_grove else {}),  # R4-PC-3
         **desk_seed_state_fields(),  # R4-CAPC-8: only when a seedling is stored
         **_gb_state_fields(),
         **_best_trace_fields(),

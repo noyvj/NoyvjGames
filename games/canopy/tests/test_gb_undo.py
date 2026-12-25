@@ -66,14 +66,29 @@ def test_chip_lasts_three_to_four_seconds_then_goes(game_env):
     assert m.undo_last_clear() is False
 
 
-def test_replanting_the_plot_invalidates_the_undo(game_env):
+def test_after_a_replant_the_chip_takes_back_the_replant_not_the_clear(game_env):
     m = game_env.module
     game_env.tick(2)
     game_env.select(5)
     game_env.clear()
     game_env.replant()
+    assert "Undo replant" in _chip(game_env).innerText
+    assert m.undo_last_clear() is True
+    assert m.plots[5].state == m.BARE and m.total_replants == 0
     assert m.undo_last_clear() is False
-    assert m.plots[5].state == m.REPLANTING
+
+
+def test_a_declined_request_can_be_taken_back(game_env):
+    m = game_env.module
+    game_env.tick(2)
+    m.pending_stakeholder_request = {"plot_index": 0, "reason": "housing", "kind": "clear"}
+    relations, log_len = m.community_relations, len(m.forest_log)
+    assert m.decline_stakeholder_request() is True
+    assert "Undo decline" in _chip(game_env).innerText and m.community_relations < relations
+    assert m.undo_last_clear() is True
+    assert m.pending_stakeholder_request["plot_index"] == 0 and m.community_relations == relations
+    assert m.stakeholder_declines_count == 0 and m.plots[0].requests_survived == 0
+    assert len(m.forest_log) == log_len + 1 and not m.request_history
 
 
 def test_a_new_clear_replaces_the_previous_undo(game_env):

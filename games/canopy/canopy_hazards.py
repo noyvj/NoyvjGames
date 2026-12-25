@@ -35,7 +35,7 @@ def species_patches(plot_list=None, cols=None):
     """Connected (up, down, left, right) groups of standing plots sharing one chosen species, as lists of indexes."""
     plot_list = runstate.plots if plot_list is None else plot_list
     cols = runstate.GRID_COLS if cols is None else cols
-    by_index = {p.index: p for p in plot_list if p.state in ACCRUING_STATES and p.species}
+    by_index = {p.index: p for p in plot_list if p.state in ACCRUING_STATES and p.species and p.species != "meadow"}  # R4-CA-5: blight is a tree disease
     seen, patches = set(), []
     for start in sorted(by_index):
         if start in seen:
@@ -72,7 +72,7 @@ def relieve_blight(index):
 
 def _blight_tick():
     """Advances every big single-species patch by one tick of pressure and applies the blight when due."""
-    if not blight_enabled():
+    if runstate.quiet_grove or not blight_enabled():
         blight_pressure.clear()
         return
     # A patch qualifies when it is big enough, or when the blight already took hold in it and two or more plots remain.
@@ -166,6 +166,8 @@ def _burn_out(index):
 
 def _fire_tick():
     """Advances warnings, fires and protection by one tick (a no-op unless the difficulty is Wildfire season)."""
+    if runstate.quiet_grove:  # R4-PC-3: nothing burns, bids or sickens in the Quiet Grove
+        return
     if not wildfire_enabled():
         if fires or runstate.fire_warning or fire_damp:
             fires.clear()
@@ -276,6 +278,8 @@ def can_buy_out(index):
 
 
 def _rival_tick():
+    if runstate.quiet_grove:
+        return
     if not rival_enabled():
         if rival_claims or runstate.rival_notice or rival_locked:
             _reset_rival()

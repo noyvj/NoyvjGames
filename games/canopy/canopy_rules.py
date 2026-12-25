@@ -265,6 +265,7 @@ PARTNER_SHARE_RATIO = 0.35
 # Pine recovers fast but tops out low, oak is slow but rich in value and wildlife, an orchard pays steadily but
 # attracts no wildlife. A forest mixing species grows a little faster (see mixed_forest_multiplier).
 SPECIES_STANDARD = "standard"
+SPECIES_MEADOW = "meadow"  # R4-CA-5: a meadow strip, a quick habitat with little timber value
 SPECIES_MANGROVE = "mangrove"  # GB-24: planted only in the Wetland Forest, only while a plot is flooded
 SPECIES = {
     "standard": {"label": "Standard seedling", "mark": "", "recovery": 1.0, "value": 1.0, "bio": 1.0, "steady_after": None,
@@ -273,6 +274,8 @@ SPECIES = {
              "note": "recovers in half the time, lower ceiling (-25% value)"},
     "oak": {"label": "Hardwood oak", "mark": "\u25cf", "recovery": 2.0, "value": 1.35, "bio": 1.5, "steady_after": None,
             "note": "twice the wait, +35% value and +50% biodiversity"},
+    "meadow": {"label": "Meadow strip", "mark": "\u273f", "recovery": 0.4, "value": 0.2, "bio": 1.5, "steady_after": 30,
+               "note": "a quick habitat: ready in under half the time, more wildlife, very little timber value"},
     "mangrove": {"label": "Mangrove", "mark": "\u2237", "recovery": 0.6, "value": 1.1, "bio": 1.4, "steady_after": None,
                  "note": "wetland only, planted while the plot is under water: recovers fast and floods cannot harm it"},
     "orchard": {"label": "Orchard", "mark": "\u25c6", "recovery": 1.0, "value": 1.0, "bio": 0.0, "steady_after": 30,
@@ -282,13 +285,34 @@ MIXED_FOREST_BONUS_PER_EXTRA_SPECIES = 0.05
 species_planted = set()  # which species this forest has planted (for the Almanac); saved only when non-empty
 
 
+# R4-CA-12: each planting has its season (a game rule); planted then, on the main forest, it establishes faster.
+PLANTING_SEASON = {"standard": "autumn", "pine": "winter", "oak": "autumn", "orchard": "winter", "meadow": "spring"}
+IN_SEASON_RECOVERY_FACTOR = 0.75
+
+
+def in_planting_season(species):
+    return PLANTING_SEASON.get(species or SPECIES_STANDARD) == current_season()
+
+
+def planting_hint_text(species):
+    """Says whether now is the best moment for the chosen planting, and if not how long until it is."""
+    species = species if species in PLANTING_SEASON else SPECIES_STANDARD
+    wanted, label = PLANTING_SEASON[species], SPECIES[species]["label"].lower()
+    faster = round((1 - IN_SEASON_RECOVERY_FACTOR) * 100)
+    if current_season() == wanted:
+        return f"Good moment to plant a {label}: {faster}% quicker to establish until {SEASON_LABEL[wanted]} ends."
+    gap = (SEASONS.index(wanted) - SEASONS.index(current_season())) % len(SEASONS)
+    wait = ticks_until_next_season() + (gap - 1) * SEASON_CYCLE_TICKS
+    return f"Best moment for a {label}: {SEASON_LABEL[wanted]}, in {wait} ticks ({faster}% quicker to establish)."
+
+
 def species_recovery_ticks(species, base):
     return max(1, int(round(base * SPECIES.get(species, SPECIES[SPECIES_STANDARD])["recovery"])))
 
 
 def mixed_forest_multiplier(plot_list=None):
     """+5% growth for each distinct chosen species standing beyond the first (so +10% with all three)."""
-    standing = {p.species for p in (runstate.plots if plot_list is None else plot_list) if p.state in ACCRUING_STATES and p.species}
+    standing = {p.species for p in (runstate.plots if plot_list is None else plot_list) if p.state in ACCRUING_STATES and p.species and p.species != SPECIES_MEADOW}  # a meadow is not a tree
     return 1.0 + MIXED_FOREST_BONUS_PER_EXTRA_SPECIES * max(0, len(standing) - 1)
 
 

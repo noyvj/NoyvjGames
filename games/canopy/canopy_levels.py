@@ -88,6 +88,8 @@ LEVEL_SPECS = {
         "title": "The Spirit's Walk", "mode": LEVEL_MODE_SPIRIT, "bare_fraction": 0.25, "goal": {"spirit": True},
         "requires_count": 10, "unlock_text": "Complete any 10 levels first",
     },
+    # R4-PC-10: the same rules as the standard forest, in a twisted dark wood (grove.css draws it by data-level)
+    "gothic_hollow": {"title": "Gothic Hollow", "goal": {"standing_per_plot": 110}, "requires": ["wren_hollow"]},
 }
 LEVEL_ORDER = list(LEVEL_SPECS)
 LEVEL_RESULT_TEXT_MAX = 60

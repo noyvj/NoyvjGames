@@ -43,6 +43,7 @@ ELEMENT_IDS = [
     "replant-button",
     "income-display",
     "standing-value-display",
+    "carbon-readout",
     "biodiversity-display",
     "comparison-message",
     "state-breakdown-display",
@@ -51,6 +52,7 @@ ELEMENT_IDS = [
     "legacy-bonus-display",
     "stakeholder-panel",
     "stakeholder-message",
+    "stakeholder-projection",
     "stakeholder-grant-button",
     "stakeholder-decline-button",
     "info-page-toggle-button",
@@ -92,9 +94,14 @@ ELEMENT_IDS = [
     "report-card-relations",
     "forest-history-list",
     "wildlife-log-list",
+    "wildlife-log-details",
+    "wildlife-facts-list",
+    "wildlife-facts-source",
     "highland-lock-banner",
     "highland-unlock-progress",
     "soil-hint",
+    "tree-rings",
+    "clear-payback",
     "stakeholder-badge",
     "highland-section",
     "highland-plot-grid",
@@ -114,9 +121,11 @@ ELEMENT_IDS = [
     "wetland-clear-button",
     "wetland-replant-button",
     "wetland-mangrove-button",
+    "biome-regions",
     # GB batch 1: season indicator, tier title, Tend, undo, names, Almanac
     "season-indicator",
     "season-text",
+    "planting-hint",
     "weather-text",
     "perfect-streak-text",
     "forest-visual",
@@ -262,6 +271,7 @@ ELEMENT_IDS = [
     "expedition-result",
     "expedition-bests",
 ]
+ELEMENT_IDS += ["finds-panel", "finds-count", "finds-shelf", "grove-panel", "grove-toggle-button"]
 
 # Buttons that carry the `disabled` attribute in index.html's initial markup
 # (they read "Loading..." until Pyodide finishes and setup() enables/disables

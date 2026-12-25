@@ -8,6 +8,7 @@
     ["contracts-panel", "contracts-toggle-button", "Ranger contracts"],
     ["vault-panel", "vault-toggle-button", "Seed Vault"],
     ["expedition-panel", "expedition-toggle-button", "Expedition"],
+    ["grove-panel", "grove-toggle-button", "Activities"],
     ["session-summary-panel", "session-summary-toggle-button", "Session Summary"],
     ["settings-panel", "settings-toggle-button", "Settings"],
     ["info-page-panel", "info-page-toggle-button", "The Real Story"]
@@ -19,6 +20,7 @@
       ["contracts-toggle-button", "📜"],
       ["vault-toggle-button", "🌰"],
       ["expedition-toggle-button", "🧭"],
+      ["grove-toggle-button", "🌿"],
       ["session-summary-toggle-button", "📊"],
       ["settings-toggle-button", "⚙️"]
     ],
@@ -45,15 +47,15 @@
     },
     {
       "id": "pc-regions-panel",
-      "title": "Highland Grove and Wetland Forest",
-      "members": ["#highland-lock-banner", "#highland-unlock-progress", "#highland-section", "#wetland-lock-banner", "#wetland-unlock-progress", "#wetland-section"],
+      "title": "Other regions",
+      "members": ["#highland-lock-banner", "#highland-unlock-progress", "#highland-section", "#wetland-lock-banner", "#wetland-unlock-progress", "#wetland-section", "#biome-regions"],
       "group": "Game",
-      "label": "⛰️ Highland and Wetland regions"
+      "label": "⛰️ Other forest regions"
     },
     {
       "id": "pc-about-panel",
       "title": "About this forest",
-      "members": [".tagline", ".context-blurb", "#real-world-note", "#forest-visual"],
+      "members": [".tagline", ".context-blurb", "#real-world-note", "#carbon-readout", "#forest-visual"],
       "group": "Help",
       "label": "🌍 In the real world and story"
     },
@@ -70,6 +72,13 @@
       "members": ["#forest-rank-panel"],
       "group": "Records",
       "label": "🏅 Forest Rank and badge frame"
+    },
+    {
+      "id": "pc-finds-panel",
+      "title": "Forest floor finds",
+      "members": ["#finds-panel"],
+      "group": "Records",
+      "label": "🍄 Forest floor finds"
     },
     {
       "id": "pc-stats-panel",

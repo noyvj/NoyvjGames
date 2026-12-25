@@ -7,9 +7,10 @@ from pyodide.ffi import create_proxy
 
 import canopy_runstate as runstate
 from canopy_helpers import (
-    PERSONAL_BEST_BADGE_MS, _read_local_storage_item, _write_local_storage_item, fmt_num,
+    PERSONAL_BEST_BADGE_MS, _read_local_storage_item, _write_local_storage_item, fmt_num, _gb_toast, _log_event,
 )
 from canopy_rules import lab_active
+from canopy_worldvars import FINDS_STORAGE_KEY, FOREST_FLOOR_FINDS
 from canopy_valuation import layout_active, standing_forest_value
 
 
@@ -205,3 +206,23 @@ def render_personal_best():
         f"Personal best: standing {fmt_num(personal_best['standing_value'])} "
         f"· income {fmt_num(personal_best['income'])}"
     )
+
+
+# R4-PC-8: forest floor finds
+def finds_found():
+    try:
+        found = json.loads(_read_local_storage_item(FINDS_STORAGE_KEY))["found"]
+        return max(0, min(len(FOREST_FLOOR_FINDS), int(found)))
+    except (ValueError, TypeError, KeyError, OverflowError):
+        return 0
+
+
+def reveal_next_find(plot_index=None):
+    count = finds_found()
+    if count >= len(FOREST_FLOOR_FINDS):
+        return None
+    name = FOREST_FLOOR_FINDS[count]
+    _write_local_storage_item(FINDS_STORAGE_KEY, json.dumps({"found": count + 1}))
+    _log_event("find", f"Found on the forest floor: {name}", plot_index)
+    _gb_toast(f"Found: {name} ({count + 1} of {len(FOREST_FLOOR_FINDS)})")
+    return name

@@ -7,6 +7,7 @@ from js import document
 from pyodide.ffi import create_proxy
 
 import canopy_runstate as runstate
+from canopy_journal import meet_night_animal, night_animal, night_on
 from canopy_desktop import seed_tray
 from canopy_achievements import _sync_earned_and_toast, update_achievements_display
 from canopy_almanac import _ghost_stag_plot_index, render_almanac, render_forest_title
@@ -33,14 +34,14 @@ from canopy_forestlog import render_adopt_panel, render_specialist_panel
 from canopy_gbstate import _reset_gb_state
 from canopy_ghost import _bank_ghost, _reset_ghost_session
 from canopy_gridview import (
-    LEAF_BURST_COUNT, UI_PREF_SPRITES_OFF, _make_tile_mark, _plot_tooltip_text, _value_pop_size_class,
+    age_band, age_words, LEAF_BURST_COUNT, UI_PREF_SPRITES_OFF, _make_tile_mark, _plot_tooltip_text, _value_pop_size_class,
     plot_display_color, render_panel, sprite_kind,
 )
 from canopy_hazards import (
     FIRE_BURN_TICKS, _reset_fire, _reset_rival, blight_pressure, blight_status_for, easement_cost,
     fire_damp, fires, render_fire, render_rival,
 )
-from canopy_helpers import _announce, _el, _log_event, _plot_tile_id, _plot_tooltip_detail, soil_band, ui_pref
+from canopy_helpers import emit_event, _announce, _el, _log_event, _plot_tile_id, _plot_tooltip_detail, soil_band, ui_pref
 from canopy_infopanels import render_info_page, update_changelog_display
 from canopy_labui import render_lab_banner, set_lab_values
 from canopy_layout import _update_layout_best, apply_layout_to_plots, render_layout_badge
@@ -53,15 +54,13 @@ from canopy_levels import (
 from canopy_lifetime import _bank_lifetime
 from canopy_plot import Plot
 from canopy_plotsheet import remember_last_plot, render_plot_note_input, render_plot_sheet
-from canopy_realworld import render_grid_size_select, render_real_world
+from canopy_realworld import render_carbon_readout, render_grid_size_select, render_real_world
 from canopy_records import _bank_legacy_value, _personal_best_flashed, load_legacy_bonus
 from canopy_regions import (
-    _highland_tooltip_text, _wetland_tooltip_text, render_highland_panel, render_highland_stats,
-    render_wetland_panel, render_wetland_stats, wetland_flood_loss_fraction, wetland_flood_warning_active,
-    wetland_plot_flooded, wetland_wildlife_found,
+    _highland_tooltip_text, _wetland_tooltip_text, render_highland_panel, render_highland_stats, render_wetland_panel, render_wetland_stats, wetland_flood_loss_fraction, wetland_flood_warning_active, wetland_plot_flooded, wetland_wildlife_found, reset_biomes, biome_clear, biome_replant, biome_select, render_biome_sections,
 )
 from canopy_rules import (
-    ACCRUING_STATES, BARE, DEGRADE_PER_CLEAR_BY_DIFFICULTY, DIFFICULTY_NORMAL, GRID_SIZE_PRESETS, RECOVERED,
+    REPLANTING, SEASON_CYCLE_TICKS, ACCRUING_STATES, BARE, DEGRADE_PER_CLEAR_BY_DIFFICULTY, DIFFICULTY_NORMAL, GRID_SIZE_PRESETS, RECOVERED,
     SCENARIO_NONE, SPECIES, SPECIES_MANGROVE, STARTING_COMMUNITY_RELATIONS, STATE_ICON, STATE_LABEL,
     SYNERGY_PER_NEIGHBOUR, SYNERGY_REPLANT_FACTOR, UI_PREF_SYNERGY_MARKS_OFF, _is_mature_standing, carbon,
     expedition_meta, mature_neighbour_count, species_planted,
@@ -75,7 +74,7 @@ from canopy_tend import _heart_tree_aura, collect_golden_seedling, render_tend_p
 from canopy_valuation import standing_forest_value
 from canopy_vault import vault_crews_text, vault_summary_text
 from canopy_worldvars import (
-    CHALLENGE_NONE, CHALLENGE_NO_HIGHLAND, CHALLENGE_SPECS, HIGHLAND_COLS, HIGHLAND_ROWS,
+    UI_PREF_AGE_OVERLAY, CHALLENGE_NONE, CHALLENGE_NO_HIGHLAND, CHALLENGE_SPECS, HIGHLAND_COLS, HIGHLAND_ROWS,
     HIGHLAND_UNLOCK_STANDING_VALUE_THRESHOLD, MATURE_LETTER, PACE_NORMAL, REQUEST_PACE_FACTOR,
     RIVAL_BUYOUT_COST, STATE_LETTER, UI_PREF_PLOT_CONTRAST, UI_PREF_SOIL_OVERLAY, WETLAND_COLS,
     WETLAND_FLOOD_INTERVAL_TICKS, WETLAND_FLOOD_LOSS_YOUNG, WETLAND_ROWS,
@@ -208,6 +207,7 @@ def reset_session(grid_size=None, _render_after=True, difficulty=None, challenge
     _coach_dismissed.clear()
     _coach_dismissed.clear()
     runstate.forest_tick = 0
+    runstate.quiet_grove = False  # R4-PC-3: a new forest starts as usual
     runstate.adopted_plot_index = None
     _reset_gb_state()
     _apply_challenge_start()  # GB-17: Scorched Start burns the plots just built
@@ -234,6 +234,7 @@ def reset_session(grid_size=None, _render_after=True, difficulty=None, challenge
     runstate.wetland_floods_survived = 0
     runstate.wetland_flood_value_lost = 0.0
     wetland_wildlife_found.clear()  # GB-24
+    reset_biomes()  # R4-CA-4
 
     if _render_after:
         render()
@@ -254,12 +255,14 @@ def render_grid():
     # suite has no CSS engine to catch a purely visual layout bug like
     # this one.
     grid_el.style.gridTemplateColumns = f"repeat({runstate.GRID_COLS}, 1fr)"
+    night = night_on()  # R4-PC-2
     heart_aura = _heart_tree_aura()
     stag_plot = _ghost_stag_plot_index() if "ghost_stag" in runstate.rare_wildlife_found else None
     poacher_plot = _active_poacher_plot()
     storm_rows = _storm_warning_rows()
     contrast_on = ui_pref(UI_PREF_PLOT_CONTRAST) == "true"  # B-8
     soil_on = ui_pref(UI_PREF_SOIL_OVERLAY) == "true"  # B-10
+    age_on = ui_pref(UI_PREF_AGE_OVERLAY) == "true"  # R4-CA-10
     for plot in runstate.plots:
         tile = document.createElement("button")
         tile.id = _plot_tile_id(plot.index)
@@ -282,7 +285,7 @@ def render_grid():
         if plot.state == RECOVERED and plot.maturity_fraction() >= 1.0:
             tile.className += " plot-fully-mature"
         tile.title = STATE_LABEL[plot.state]
-        tile.innerText = STATE_ICON[plot.state]
+        tile.innerText = "\U0001F33C" if plot.species == "meadow" and plot.state in ACCRUING_STATES else STATE_ICON[plot.state]  # R4-CA-5
         note = plot_notes.get(plot.index)
         if note:  # B-24
             tile.className += " plot-has-note"
@@ -339,6 +342,10 @@ def render_grid():
         if plot.index == stag_plot:  # GB-20
             tile.className += " plot-ghost-stag"
             tile.appendChild(_make_tile_mark("ghost-stag-mark", "\U0001F98C"))
+        if night and plot.has_wildlife() and plot.state in ACCRUING_STATES:  # R4-PC-2
+            icon, name = night_animal(plot.index)
+            tile.appendChild(_make_tile_mark("night-mark", icon))
+            tile.title += f" \u2014 by night: a {name}"
         tile.style.backgroundColor = plot_display_color(plot)
         if ui_pref(UI_PREF_SPRITES_OFF) != "true":  # B-17: a small tree drawn in CSS behind the icon
             tile.appendChild(_make_tile_mark(f"tile-sprite tile-sprite--{sprite_kind(plot)}", ""))
@@ -354,7 +361,14 @@ def render_grid():
             soil_mark = _make_tile_mark("soil-badge", str(soil_pct))
             soil_mark.setAttribute("aria-hidden", "true")
             tile.appendChild(soil_mark)
+        if age_on and plot.state != BARE:  # R4-CA-10: a tint by age with the age printed (seasons stood)
+            seasons = plot.ticks_intact // SEASON_CYCLE_TICKS
+            age_mark = _make_tile_mark(f"age-mark age-mark--{age_band(plot)}", "new" if plot.state == REPLANTING else f"{seasons}s")
+            age_mark.setAttribute("aria-hidden", "true")
+            tile.appendChild(age_mark)
         tooltip = _plot_tooltip_text(plot)
+        if age_on and plot.state != BARE:
+            tooltip += " \u00b7 " + age_words(plot)
         terrain = expedition_terrain.get(plot.index) if runstate.current_expedition is not None else None
         if terrain:  # GB-3: the map's soil, as a triangle mark and words (never colour alone)
             tile.className += f" plot-terrain plot-terrain--{terrain}"
@@ -527,6 +541,17 @@ def render_highland_section():
     render_highland_grid()
     render_highland_panel()
     render_highland_stats()
+
+
+def biome_action(key, action, index=None):
+    """R4-CA-4: one click in the Boreal or Tropical region (a tile, Clear or Replant), then one redraw."""
+    if action == "select":
+        biome_select(key, index)
+    elif action == "clear" and not runstate.quiet_grove:
+        biome_clear(key)
+    elif action == "replant":
+        biome_replant(key)
+    render()
 
 
 def _make_wetland_select_handler(index):
@@ -885,6 +910,11 @@ def render_expedition():
 
 def render():
     render_info_page()
+    root = getattr(document, "documentElement", None)  # R4-PC-3
+    if root is not None and hasattr(root, "setAttribute"):
+        root.setAttribute("data-quiet", "true" if runstate.quiet_grove else "false")
+        root.setAttribute("data-night", "true" if night_on() else "false")  # R4-PC-2
+        root.setAttribute("data-level", runstate.current_level or "")  # R4-PC-10: a level may bring its own look
     render_grid()
     render_panel()
     render_plot_note_input()  # B-24
@@ -898,6 +928,7 @@ def render():
     render_stats()
     render_stakeholder_panel()
     render_real_world()
+    render_carbon_readout()  # R4-CA-8
     render_grid_size_select()
     render_reset_button()
     render_adopt_panel()
@@ -917,6 +948,7 @@ def render():
     render_session_summary()
     render_highland_section()
     render_wetland_section()
+    render_biome_sections(biome_action)  # R4-CA-4
     update_achievements_display()
     update_changelog_display()
     _sync_earned_and_toast()
@@ -937,5 +969,8 @@ def select_plot(index):
     drive_off_poacher(index)  # GB-13: clicking the plot a poacher is working on drives it off
     runstate.selected_index = index
     remember_last_plot()  # R4-CAMO-4
+    emit_event("select", index)
+    if 0 <= index < len(runstate.plots) and runstate.plots[index].has_wildlife() and runstate.plots[index].state in ACCRUING_STATES:
+        meet_night_animal(index)  # R4-PC-2
     _announce(selection_announcement(index))  # B-7: say which plot is now selected and what keys act on it
     render()

@@ -9,6 +9,7 @@ const CANOPY_PY_MODULES = [
   "canopy_helpers.py",
   "canopy_valuation.py",
   "canopy_records.py",
+  "canopy_journal.py",
   "canopy_weather.py",
   "canopy_effects.py",
   "canopy_clearcut.py",
@@ -41,6 +42,11 @@ const CANOPY_PY_MODULES = [
   "canopy_survey.py",
   "canopy_hazards.py",
   "canopy_desktop.py",
+  "canopy_activities.py",
+  "canopy_puzzles.py",
+  "canopy_places.py",
+  "canopy_runs.py",
+  "canopy_tales.py",
   "canopy_session.py",
   "canopy_comfort.py",
   "canopy_sessionview.py",
@@ -49,10 +55,89 @@ const CANOPY_PY_MODULES = [
   "canopy_handlers_core.py",
   "canopy_handlers_panels.py",
   "canopy_handlers_modes.py",
+  "canopy_handlers_extra.py",
   "canopy_loading.py",
   "canopy_tick.py",
   "canopy_setup.py",
 ];
+
+// R4-CA-8: the world-average above-ground forest biomass, read live (FAO via Our World in Data, open to any origin).
+// Quietly keeps the dated snapshot in data/forest_carbon.json when it cannot be reached.
+function readLiveBiomass(pyodide) {
+  if (typeof fetch !== "function") return;
+  fetch("https://ourworldindata.org/grapher/above-ground-biomass-in-forest-per-hectare.csv")
+    .then((response) => (response.ok ? response.text() : ""))
+    .then((text) => {
+      const row = text.split("\n").find((line) => line.startsWith("World,"));
+      if (!row) return;
+      const [, , year, value] = row.split(",");
+      if (!(Number(value) > 0)) return;
+      window.BIOMASS_LIVE = JSON.stringify({ value: Number(value), year: Number(year), date: new Date().toISOString().slice(0, 10) });
+      const render = pyodide.globals.get("render");
+      if (render) render();
+    })
+    .catch(() => {});
+}
+
+// R4-CA-14: the first time the wildlife log is opened, read each species' IUCN Red List category live from GBIF
+// (public, open to any origin). The dated snapshot stays when it cannot be reached.
+function watchWildlifeLog(pyodide) {
+  const details = document.getElementById("wildlife-log-details");
+  if (!details) return;
+  details.addEventListener("toggle", function once() {
+    if (!details.open) return;
+    details.removeEventListener("toggle", once);
+    const data = JSON.parse(window.WILDLIFE_STATUS_JSON || '{"species": []}');
+    Promise.all(data.species.map((species) => fetch("https://api.gbif.org/v1/species/" + species.gbif_key + "/iucnRedListCategory")
+      .then((response) => (response.status === 200 ? response.json() : null))
+      .then((json) => (json && json.code ? [species.gbif_key, json.code] : null))
+      .catch(() => null))).then((pairs) => {
+      const codes = {};
+      pairs.filter(Boolean).forEach(([key, code]) => { codes[key] = code; });
+      if (!Object.keys(codes).length) return;
+      window.WILDLIFE_LIVE = JSON.stringify({ date: new Date().toISOString().slice(0, 10), codes });
+      const render = pyodide.globals.get("render");
+      if (render) render();
+    });
+  });
+}
+
+// Page-only features (both layouts), loaded once the game has drawn. Each file builds its own controls.
+const CANOPY_EXTRA_SCRIPTS = [
+  "paint.js",
+  "view-tools.js",
+  "grove.js",
+  "grove-calm.js",
+  "grove-routine.js",
+  "grove-mystery.js",
+  "grove-panels.js",
+  "grove-carbon.js",
+  "grove-anomaly.js",
+  "grove-section.js",
+  "grove-drone.js",
+  "grove-camera.js",
+  "grove-nursery.js",
+  "grove-recipes.js",
+  "grove-cabin.js",
+  "grove-stag.js",
+  "grove-ramp.js",
+  "grove-notebook.js",
+  "grove-friend.js",
+  "grove-night.js",
+  "grove-valley.js",
+  "grove-tales.js",
+  "grove-voices.js",
+  "grove-3d.js",
+];
+
+function loadExtraScripts() {
+  CANOPY_EXTRA_SCRIPTS.forEach((src) => {
+    const script = document.createElement("script");
+    script.src = src;
+    script.async = false;
+    document.body.appendChild(script);
+  });
+}
 
 async function main() {
   const pyodide = await loadPyodide();
@@ -88,8 +173,14 @@ async function main() {
   ]);
   window.ACHIEVEMENTS_JSON = achievementsJson;
   window.CHANGELOG_JSON = changelogJson;
+  window.WILDLIFE_STATUS_JSON = await fetch("data/wildlife_status.json").then((response) => (response.ok ? response.text() : undefined));
+  window.FOREST_CARBON_JSON = await fetch("data/forest_carbon.json").then((response) => (response.ok ? response.text() : undefined));
+  window.TALES_JSON = await fetch("data/tales.json").then((response) => (response.ok ? response.text() : undefined));
   pyodide.runPython("import importlib; importlib.invalidate_caches()"); // files written just now must all be importable
   await pyodide.runPythonAsync(code);
+  readLiveBiomass(pyodide);
+  watchWildlifeLog(pyodide);
+  loadExtraScripts();
 
   if (window.GameTutorial) {
     GameTutorial.init(window.CANOPY_PC_TUTORIAL_STEPS || CANOPY_TUTORIAL_STEPS, { gameId: "canopy" });

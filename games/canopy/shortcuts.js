@@ -12,6 +12,7 @@ window.KeyboardShortcuts.init({
     { toggle: "expedition-toggle-button", panel: "expedition-panel" },
     { toggle: "session-summary-toggle-button", panel: "session-summary-panel" },
     { toggle: "info-page-toggle-button", panel: "info-page-panel" },
+    { toggle: "grove-toggle-button", panel: "grove-panel" },
   ],
   extra: [
     "Space — pause or resume time (when no button or plot has the focus)",

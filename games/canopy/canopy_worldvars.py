@@ -240,6 +240,7 @@ REQUEST_PACE_LABEL = {PACE_RELAXED: "Relaxed requests", PACE_NORMAL: "Normal req
 # --- B-8 / B-10 / B-26: display options stored per browser (settings.js writes them) ---
 UI_PREF_PLOT_CONTRAST = "canopy-plot-contrast"
 UI_PREF_SOIL_OVERLAY = "canopy-soil-overlay"
+UI_PREF_AGE_OVERLAY = "canopy-age-overlay"  # R4-CA-10
 UI_PREF_COACH = "canopy-coach-hints"  # B-27, opt-in
 UI_PREF_NUMBER_FORMAT = "canopy-number-format"
 NUMBER_FORMAT_STANDARD = "standard"  # one decimal, as the game always showed numbers
@@ -297,3 +298,76 @@ def rival_enabled():
 SEASON_FRAMES_MAX = 20
 SEASON_FRAME_LETTER = {PRESERVED: "P", BARE: "B", REPLANTING: "R", RECOVERED: "C"}
 season_frames = []
+
+
+# R4-CA-4: two more unlockable regions, the Boreal Forest and the Tropical Rainforest. Each is a 3 x 4 grid of the
+# usual Plot (same clear / replant rules), opened by the main forest's standing value like the Wetland Forest. They
+# differ in rhythm (growth speed and how long a stand needs before it shelters wildlife: a game choice, no source
+# gives a growth speed) and in the map they open with, which shows the main real-world cause of tree cover loss in
+# their countries (data/region_losses.json, Global Forest Watch via Our World in Data, 2015 to 2024): burned plots
+# that grow back by themselves in the boreal, farmland that stays bare until replanted in the tropics. No hazard,
+# no timer: nothing ever takes value away. Wildlife (data/wildlife_status.json, IUCN category via GBIF) appears as
+# more stands grow old, and once seen it stays seen.
+BIOME_KEYS = ("boreal", "tropical")
+BIOME_ROWS = 3
+BIOME_COLS = 4
+IUCN_WORDS = {
+    "LC": "Least Concern", "NT": "Near Threatened", "VU": "Vulnerable", "EN": "Endangered",
+    "CR": "Critically Endangered", "DD": "Data Deficient", "NE": "Not Evaluated",
+}
+BIOMES = {
+    "boreal": {
+        "title": "Boreal Forest",
+        "icon": "❄️",
+        "after": "wetland",
+        "unlock": 10000.0,
+        "growth": 0.6,
+        "wildlife_ticks": 90,
+        "regrowing": (1, 2, 5, 6),
+        "regrowth_ticks": 30,
+        "farmland": (),
+        "blurb": ("A cold northern forest. Stands grow at 60% of the main forest's speed and must stand 90 ticks "
+                  "before they shelter wildlife. The burned patch grows back by itself. (Speeds here are a game "
+                  "choice, not a measured rate.)"),
+        "cause": ("Real world: from 2015 to 2024, wildfire caused 72% of tree cover loss in Canada and 74% in "
+                  "Russia. Fire loss is temporary: the forest grows back, like the burned plots here. Whole-country "
+                  "figures. Source: Global Forest Watch, via Our World in Data (tree cover loss by dominant driver)."),
+        "wildlife": (
+            ("Canada lynx", "LC"), ("Reindeer or caribou", "VU"), ("Wolverine", "LC"), ("Boreal owl", "LC"),
+            ("Moose", "LC"), ("Canada warbler", "LC"),
+        ),
+    },
+    "tropical": {
+        "title": "Tropical Rainforest",
+        "icon": "\U0001F99C",
+        "after": "boreal",
+        "unlock": 20000.0,
+        "growth": 1.5,
+        "wildlife_ticks": 40,
+        "regrowing": (11,),
+        "regrowth_ticks": 20,
+        "farmland": (0, 4, 8),
+        "blurb": ("A warm rainforest. Stands grow at 150% of the main forest's speed and shelter wildlife after "
+                  "40 ticks. The farmland on its west edge stays bare until you replant it; the fallow field in "
+                  "the far corner grows back by itself. (Speeds here are a game choice, not a measured rate.)"),
+        "cause": ("Real world: from 2015 to 2024, permanent agriculture caused 64% of tree cover loss in Brazil and "
+                  "69% in Indonesia: that land stays cleared. In the Democratic Republic of Congo, shifting "
+                  "cultivation caused 84%: fields later left to grow back. Whole-country figures. Source: Global "
+                  "Forest Watch, via Our World in Data (tree cover loss by dominant driver)."),
+        "wildlife": (
+            ("Jaguar", "NT"), ("Harpy eagle", "VU"), ("Red-eyed tree frog", "LC"), ("Brown-throated sloth", "LC"),
+            ("Bornean orangutan", "CR"), ("Toco toucan", "LC"), ("Scarlet macaw", "LC"), ("Blue morpho", "NE"),
+        ),
+    },
+}
+
+# R4-PC-8: forest floor finds, revealed by tending fully grown plots. The shelf lives in localStorage, never in a save.
+FINDS_STORAGE_KEY = "canopy_finds_v1"
+FOREST_FLOOR_FINDS = (
+    "Fly agaric", "Chanterelle", "Puffball", "Shaggy mane", "Turkey tail",
+    "Bracket fungus", "Morel", "Stinkhorn", "Earthstar", "Honey fungus",
+    "Jay feather", "Owl feather", "Woodpecker feather", "Pigeon feather", "Hawk feather",
+    "Wren feather", "Crow feather", "Heron feather", "Kestrel feather", "Magpie feather",
+    "Rusty axe head", "Broken saw blade", "Old iron wedge", "Hand-forged nail", "Worn whetstone",
+    "Horseshoe", "Wooden mallet head", "Lantern hinge", "Split-handle adze", "Bent billhook",
+)
