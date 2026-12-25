@@ -33,6 +33,17 @@ def test_a_damaged_career_loads_instead_of_crashing(game_env, career):
     json.dumps(game_env.module.get_state(), allow_nan=False)
 
 
+def test_leaving_a_campaign_level_in_the_sandbox_stays_in_the_sandbox(game_env):
+    game = game_env.module
+    game.sandbox_enter()
+    game.on_cycle_campaign_level()
+    assert game_env.state.campaign_level
+    game.on_leave_campaign()
+    assert not game_env.state.campaign_level and isinstance(game_env.state, game.SandboxGridState)
+    game.on_cycle_scenario()  # crashed with "no attribute 'balance'" when a real grid had slipped in
+    assert isinstance(game_env.state, game.SandboxGridState)
+
+
 def test_a_damaged_legacy_line_is_dropped(game_env):
     good = _played(game_env)
     assert game_env.module.load_state(dict(good, legacy_lines=[{"plant": [], "left": 3}])) is True
