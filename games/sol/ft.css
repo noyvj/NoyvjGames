@@ -74,3 +74,5 @@ html[data-skin="mission"] button:focus-visible { outline: 3px solid #d8ffe2 !imp
 .ft-signature button.secondary.ft-button { width: auto; min-height: 44px; text-transform: none; }
 #ft-coach { font-size: 0.9rem; border-left: 4px solid #6fb3ff; }
 #ft-coach[hidden], #mars-return-to-earth-button[hidden] { display: none; }
+.ft-poly { width: 100%; max-width: 15rem; border-radius: 8px; display: block; }
+.ft-window a { color: #a9c3ff; display: inline-block; min-height: 24px; }
