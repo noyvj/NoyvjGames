@@ -61,3 +61,21 @@ POSTCARDS = {
     "deep_b": "Hush Cryostat. Please write softly. The helium is resting.",
     "deep_c": "Tenebra Loom. We wove you something light enough to send by post, and then it floated off the desk.",
 }
+
+# R4-PE-5: robot ship minds. (name, quirk, what you learn once you know it well)
+SHIP_MINDS = {
+    "bodkin": ("Bodkin", "Counts every crate twice, then apologises to the crate.", "It has never once been wrong on the first count."),
+    "marigold": ("Marigold", "Plays the same three notes on the hull speaker when docking.", "The three notes are the opening of a song it will not name."),
+    "stoat": ("Stoat", "Takes the longest possible way around an empty patch of sky.", "It says the straight line is boring, and arrives on time anyway."),
+    "quill": ("Quill", "Writes a short log entry about every single star it passes.", "Most entries say 'still there'. It finds that comforting."),
+    "bramble": ("Bramble", "Refuses to leave a dock until someone has said goodbye.", "A recording of a goodbye also works. It knows, and accepts it."),
+    "ocho": ("Ocho", "Believes it has eight engines. It has two.", "Nobody has had the heart to tell it, and it flies beautifully."),
+    "linnet": ("Linnet", "Names the cargo. All of it. Individually.", "It remembers every name and asks after them."),
+    "gudgeon": ("Gudgeon", "Keeps one loose bolt as a pet.", "The bolt's name is Sir. Sir has been to every colony."),
+    "tamsin": ("Tamsin", "Hums while the autopilot is meant to be silent.", "The hum drops half a tone when the hold is full."),
+    "osprey": ("Osprey", "Rates each docking clamp out of ten, politely.", "Cryo's third clamp is its only ten."),
+    "fig": ("Fig", "Asks what grain tastes like, roughly once a week.", "It is building a very careful theory and is nearly there."),
+    "ledger": ("Ledger", "Reads the accounts aloud as a bedtime story.", "The ending is always a modest profit, and it loves it."),
+    "nutmeg": ("Nutmeg", "Leaves the cabin light on for whoever comes next.", "Nobody ever does. It leaves it on just in case."),
+    "vesper": ("Vesper", "Slows down, very slightly, to watch a sunrise.", "It makes the time back before anyone notices."),
+}

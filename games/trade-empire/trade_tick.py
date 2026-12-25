@@ -5,7 +5,7 @@ from pyodide.ffi import create_proxy
 
 import trade_runstate as runstate
 from trade_blackout import blackout_note_endgame
-from trade_keepsakes import album_note_delivery, album_sync, relief_tick
+from trade_keepsakes import album_note_delivery, album_sync, minds_note_delivery, minds_sync, relief_tick
 from trade_cartel import cartel_tick
 from trade_charter import (
     LAB_AUTOMATION_RESEARCH_MULTIPLIER, LEDGER_MAX, background_revenue_this_tick, charter_perk,
@@ -126,7 +126,7 @@ def tick(event=None):
             guild_record_delivery(good, ship.location, qty)
             ledger_record_sale(qty, ship.route_key)
             apply_market_sale(good, qty)
-            for line in album_note_delivery(ship, ship.location, good, qty):
+            for line in album_note_delivery(ship, ship.location, good, qty) + minds_note_delivery(ship):
                 show_notice_toast(line)
             if profit >= SALE_SPARK_THRESHOLD:
                 _spark_burst_high_value_sale()
@@ -139,7 +139,7 @@ def tick(event=None):
                 show_notice_toast(
                     f"🚚 {ship.name} arrived at {ALL_COLONIES[ship.location]['name']}."
                 )
-    for line in relief_tick() + album_sync():
+    for line in relief_tick() + album_sync() + minds_sync(ships.values()):
         show_notice_toast(line)
     age_dock_pulses()
     guild_tick()

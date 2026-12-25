@@ -177,3 +177,38 @@ def test_postcards_outlive_a_new_charter_and_every_colony_has_one(game_env):
     saved["album"]["postcards"] = ["helion", "nowhere", None]
     m.load_state(saved)
     assert m.album["postcards"] == {"helion"}
+
+
+def test_an_automated_ship_wakes_a_mind_and_ten_runs_collects_it(game_env):
+    m = game_env.module
+    ship = m.ships["1"]
+    assert m.minds_sync(m.ships.values()) == []
+    ship.automated = True
+    lines = m.minds_sync(m.ships.values())
+    assert lines and m.album["aboard"]["1"][1] == 0
+    mind = m.album["aboard"]["1"][0]
+    assert not m.wake_another_mind("1")  # not known yet
+    for _ in range(m.MIND_TRIPS):
+        m.minds_note_delivery(ship)
+    assert m.album["minds"] == {mind}
+    assert m.minds_note_delivery(ship) == []
+    m.on_album_click(_Click("mind:1"))
+    assert m.album["aboard"]["1"] == [m.album["aboard"]["1"][0], 0]
+    assert m.album["aboard"]["1"][0] != mind
+
+
+def test_minds_save_load_and_carry_over(game_env):
+    m = game_env.module
+    m.album["minds"] = {"fig"}
+    m.album["aboard"] = {"2": ["quill", 4]}
+    saved = m.get_state()
+    m.load_state(saved)
+    assert m.album["minds"] == {"fig"} and m.album["aboard"] == {"2": ["quill", 4]}
+    saved["album"]["aboard"] = {"2": ["nobody", 4], "3": ["quill", 99], "4": ["quill", 1], "9": ["fig", 1], "5": "x"}
+    m.load_state(saved)
+    assert m.album["aboard"] == {"3": ["quill", 0]}
+    kept = m.album_lifetime()
+    m.album_restore_lifetime(kept)
+    assert m.album["minds"] == {"fig"} and m.album["aboard"] == {}
+    game_env.elements["album-toggle-button"].dispatch("click", None)
+    assert "1 of 14 collected" in game_env.elements["album-body"].innerHTML

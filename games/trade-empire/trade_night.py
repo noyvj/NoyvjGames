@@ -4,7 +4,9 @@ no number in the game; it only reads where the ships are."""
 from js import document
 
 import trade_runstate as runstate
+from trade_album_data import SHIP_MINDS
 from trade_colony import active_colony_ids
+from trade_keepsakes import album
 from trade_mapdraw import CANVAS_HEIGHT, CANVAS_WIDTH, NODE_POSITIONS, colony_map_label, route_edges, ship_view_position
 from trade_rules import ALL_COLONIES, GOOD_LABEL
 from trade_ships import ships
@@ -36,9 +38,11 @@ def night_caption(ship):
     if ship is None or not ship.in_transit:
         return "Every ship is docked. The lanes are quiet."
     start, end = ALL_COLONIES[ship.origin]["name"], ALL_COLONIES[ship.destination]["name"]
+    mind = album["aboard"].get(ship.id)
+    aboard = f" {SHIP_MINDS[mind[0]][0]} has the helm." if mind else ""
     if ship.cargo_good is None:
-        return f"{ship.name} is flying empty from {start} to {end}."
-    return f"{ship.name} is carrying {ship.cargo_qty} {GOOD_LABEL[ship.cargo_good]} from {start} to {end}."
+        return f"{ship.name} is flying empty from {start} to {end}.{aboard}"
+    return f"{ship.name} is carrying {ship.cargo_qty} {GOOD_LABEL[ship.cargo_good]} from {start} to {end}.{aboard}"
 
 
 def _svg(ship):

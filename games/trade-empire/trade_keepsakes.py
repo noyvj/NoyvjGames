@@ -1,9 +1,9 @@
-"""The colony album (R4-PE-1..3): wishlists, colony levels, gifts, relief runs, goodwill and postcards. State only, no page.
+"""The colony album (R4-PE-1..3, PE-5): wishlists, colony levels, gifts, relief runs, goodwill, postcards and ship minds. State only, no page.
 
-`album` is changed in place only. Gifts, goodwill and postcards belong to the player and carry over a charter renewal; wish progress
+`album` is changed in place only. Gifts, goodwill, postcards and known minds belong to the player and carry over a charter renewal; wish progress
 and a relief run in flight belong to the current corporation. Old saves have no `album` key and load with an empty one."""
 
-from trade_album_data import GIFTS, POSTCARDS, THANK_YOU_NOTES, WISHLISTS
+from trade_album_data import GIFTS, POSTCARDS, SHIP_MINDS, THANK_YOU_NOTES, WISHLISTS
 from trade_charter import development_threshold
 from trade_colony import active_colony_ids, colony_states
 from trade_research import travel_ticks
@@ -18,7 +18,9 @@ RELIEF_TICKS_MAX = 20
 GOODWILL_MAX = 5
 GOODWILL_STEP = 0.01  # each goodwill point adds 1% to every sale at that colony
 
-album = {"gifts": set(), "wishes": {}, "goodwill": {}, "relief": None, "postcards": set()}
+MIND_TRIPS = 10  # deliveries together before a ship mind is yours for good
+
+album = {"gifts": set(), "wishes": {}, "goodwill": {}, "relief": None, "postcards": set(), "minds": set(), "aboard": {}}
 
 
 def album_clear():
@@ -27,6 +29,53 @@ def album_clear():
     album["goodwill"] = {}
     album["relief"] = None
     album["postcards"] = set()
+    album["minds"] = set()
+    album["aboard"] = {}  # ship id -> [mind id, deliveries together]
+
+
+def _spare_mind():
+    """The next mind to wake: one you do not know yet, else any that is not flying."""
+    flying = {mind for mind, _trips in album["aboard"].values()}
+    free = [m for m in SHIP_MINDS if m not in flying]
+    unknown = [m for m in free if m not in album["minds"]]
+    return (unknown or free or [None])[0]
+
+
+def minds_sync(fleet):
+    """Every automated ship has a mind aboard. Returns toast lines for new arrivals."""
+    lines = []
+    for ship in fleet:
+        if not ship.automated or ship.id in album["aboard"]:
+            continue
+        mind = _spare_mind()
+        if mind is not None:
+            album["aboard"][ship.id] = [mind, 0]
+            lines.append(f"\U0001F916 {SHIP_MINDS[mind][0]} wakes up aboard {ship.name}.")
+    return lines
+
+
+def minds_note_delivery(ship):
+    """One more run together. At MIND_TRIPS the mind goes into the collection."""
+    entry = album["aboard"].get(ship.id)
+    if not ship.automated or entry is None or entry[1] >= MIND_TRIPS:
+        return []
+    entry[1] += 1
+    if entry[1] < MIND_TRIPS or entry[0] in album["minds"]:
+        return []
+    album["minds"].add(entry[0])
+    return [f"\U0001F916 You know {SHIP_MINDS[entry[0]][0]} well now. It is in your collection."]
+
+
+def wake_another_mind(ship_id):
+    """Only once the mind aboard is known, and only while there is one left to meet."""
+    entry = album["aboard"].get(ship_id)
+    if entry is None or entry[0] not in album["minds"]:
+        return False
+    mind = _spare_mind()
+    if mind is None or mind in album["minds"]:
+        return False
+    album["aboard"][ship_id] = [mind, 0]
+    return True
 
 
 def postcards_held():
@@ -194,6 +243,10 @@ def album_for_save():
         out["goodwill"] = dict(sorted(album["goodwill"].items()))
     if album["relief"] is not None:
         out["relief"] = dict(album["relief"])
+    if album["minds"]:
+        out["minds"] = sorted(album["minds"])
+    if album["aboard"]:
+        out["aboard"] = {ship_id: list(entry) for ship_id, entry in sorted(album["aboard"].items())}
     return out
 
 
@@ -212,6 +265,19 @@ def load_album(raw):
     cards = raw.get("postcards")
     if isinstance(cards, list):
         album["postcards"] = {c for c in cards if isinstance(c, str) and c in POSTCARDS}
+    minds = raw.get("minds")
+    if isinstance(minds, list):
+        album["minds"] = {m for m in minds if isinstance(m, str) and m in SHIP_MINDS}
+    aboard = raw.get("aboard")
+    if isinstance(aboard, dict):
+        taken = set()
+        for ship_id, entry in aboard.items():
+            if ship_id not in SHIP_ID_TEXT or not isinstance(entry, list) or len(entry) != 2:
+                continue
+            mind, trips = entry
+            if isinstance(mind, str) and mind in SHIP_MINDS and mind not in taken:
+                taken.add(mind)
+                album["aboard"][ship_id] = [mind, _whole(trips, MIND_TRIPS)]
     goodwill = raw.get("goodwill")
     if isinstance(goodwill, dict):
         album["goodwill"] = {c: n for c, n in goodwill.items() if c in WISHLISTS and _whole(n, GOODWILL_MAX)}
@@ -239,7 +305,10 @@ def load_album(raw):
 
 def album_lifetime():
     """What a new charter keeps."""
-    return {"gifts": set(album["gifts"]), "goodwill": dict(album["goodwill"]), "postcards": postcards_held()}
+    return {
+        "gifts": set(album["gifts"]), "goodwill": dict(album["goodwill"]), "postcards": postcards_held(),
+        "minds": set(album["minds"]),
+    }
 
 
 def album_restore_lifetime(kept):
@@ -247,3 +316,4 @@ def album_restore_lifetime(kept):
     album["gifts"] = set(kept["gifts"])
     album["goodwill"] = dict(kept["goodwill"])
     album["postcards"] = set(kept["postcards"])
+    album["minds"] = set(kept["minds"])

@@ -1,16 +1,18 @@
-"""The Colonies panel: wishlists and gifts (R4-PE-1), relief runs (R4-PE-2) and the postcard album (R4-PE-3).
-Redrawn only when its text changes, so a button is never replaced
+"""The Colonies panel: wishlists and gifts (R4-PE-1), relief runs (R4-PE-2), the postcard album (R4-PE-3)
+and ship minds (R4-PE-5). Redrawn only when its text changes, so a button is never replaced
 while it is being pressed."""
 
 from js import document
 
 import trade_runstate as runstate
-from trade_album_data import GIFTS, POSTCARDS, WISHLISTS
+from trade_album_data import GIFTS, POSTCARDS, SHIP_MINDS, WISHLISTS
 from trade_colony import active_colony_ids
 from trade_keepsakes import (
-    COLONY_LEVEL_MAX, album, colony_level, postcards_held, send_relief, short_good, thank_you_note, wish_text, wishes_done,
+    COLONY_LEVEL_MAX, MIND_TRIPS, album, colony_level, postcards_held, send_relief, short_good, thank_you_note, wake_another_mind, wish_text,
+    wishes_done,
 )
 from trade_rules import ALL_COLONIES, GOOD_LABEL
+from trade_ships import ships
 from trade_uikit import _html_escape
 
 
@@ -81,6 +83,27 @@ def _postcards_html():
     return f"<h3>Postcards</h3><p>{len(held)} of {len(POSTCARDS)}. {note}</p><div class=\"album-grid\">{cards}</div>"
 
 
+def _minds_html():
+    aboard = []
+    for ship_id, (mind, trips) in sorted(album["aboard"].items()):
+        name, quirk, _known = SHIP_MINDS[mind]
+        known = mind in album["minds"]
+        progress = "in your collection" if known else f"{trips} of {MIND_TRIPS} runs together"
+        line = (f"<li><strong>{_html_escape(name)}</strong>, aboard {_html_escape(ships[ship_id].name)} "
+                f"({progress}). {_html_escape(quirk)}")
+        if known and len(album["minds"]) < len(SHIP_MINDS):
+            line += (f' <button type="button" class="secondary" data-act="mind:{ship_id}">'
+                     f"Wake another mind on {_html_escape(ships[ship_id].name)}</button>")
+        aboard.append(line + "</li>")
+    known = "".join(
+        f"<li><strong>{_html_escape(SHIP_MINDS[m][0])}</strong>: {_html_escape(SHIP_MINDS[m][1])} "
+        f"{_html_escape(SHIP_MINDS[m][2])}</li>" for m in SHIP_MINDS if m in album["minds"]
+    )
+    now = f'<ul class="album-wishes">{"".join(aboard)}</ul>' if aboard else "<p>Automate a ship and a mind wakes in it.</p>"
+    return (f"<h3>Ship minds</h3><p>{len(album['minds'])} of {len(SHIP_MINDS)} collected. A mind is yours for good after "
+            f"{MIND_TRIPS} runs together.</p>{now}" + (f'<ul class="album-wishes">{known}</ul>' if known else ""))
+
+
 def render_album():
     panel = document.getElementById("album-panel")
     toggle = document.getElementById("album-toggle-button")
@@ -91,7 +114,7 @@ def render_album():
     if not runstate.album_open:
         return
     body = document.getElementById("album-body")
-    html = _wishlists_html() + _relief_html() + _postcards_html()
+    html = _wishlists_html() + _relief_html() + _postcards_html() + _minds_html()
     if body.innerHTML != html:
         body.innerHTML = html
 
@@ -107,5 +130,5 @@ def on_album_click(event=None):
         kind, _, arg = str(node.getAttribute("data-act")).partition(":")
     except Exception:  # noqa: BLE001 -- a click on empty space
         return
-    if kind == "relief" and send_relief(arg):
+    if (kind == "relief" and send_relief(arg)) or (kind == "mind" and wake_another_mind(arg)):
         render_album()
