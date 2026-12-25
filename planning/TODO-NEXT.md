@@ -1,6 +1,6 @@
 # Next TODO list (from the Round 4 ideas, started 2026-10-12)
 
-**Progress: 822/997 items checked off (82.4%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
+**Progress: 829/997 items checked off (83.1%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
 
 How it is built: one section per Round 4 section on the ideas sheet (`planning/IMPROVEMENT-IDEAS-ROUND-4.md`), in the sheet's order, ids `R4-<section code>-<number>`. Only ideas you answered "yes" to are items, with your note where you wrote one. A section that is not fully answered keeps its heading and ends with one item to add the rest once you have answered them. "No" answers are dropped (listed under the heading); "later" answers are parked in `planning/LATER.md`.
 
@@ -10,19 +10,19 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 
 | Section | Done | % | |
 |---|---:|---:|---|
+| PI. Tide: made for you | 28/30 | 93% | █████████░ |
 | PC. Canopy: made for you | 27/30 | 90% | █████████░ |
 | DR. Drift: general ideas | 9/10 | 90% | █████████░ |
 | CLP. Chronicle: made for you | 24/28 | 86% | █████████░ |
 | PA. Aftermath: made for you | 6/7 | 86% | █████████░ |
+| PD. Drift: made for you | 6/7 | 86% | █████████░ |
 | PE. Trade Empire: made for you | 6/7 | 86% | █████████░ |
 | PT. Thaw: made for you | 5/6 | 83% | ████████░░ |
 | PL. Loop: made for you | 5/6 | 83% | ████████░░ |
+| PO. Continuum: made for you | 5/6 | 83% | ████████░░ |
 | PU. Signal: made for you | 5/6 | 83% | ████████░░ |
 | CHMG. Le Champ de Mots: minigame ideas by week | 4/5 | 80% | ████████░░ |
-| PI. Tide: made for you | 23/30 | 77% | ████████░░ |
-| PD. Drift: made for you | 5/7 | 71% | ███████░░░ |
 | PH. Herd: made for you | 4/6 | 67% | ███████░░░ |
-| PO. Continuum: made for you | 4/6 | 67% | ███████░░░ |
 | DP. Dream game puzzles | 0/66 | 0% | ░░░░░░░░░░ |
 | PW. Whole site: made for you | 0/29 | 0% | ░░░░░░░░░░ |
 | XG. Whole site: general ideas | 0/17 | 0% | ░░░░░░░░░░ |
@@ -55,7 +55,7 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | AU. Sound | 0/1 | 0% | ░░░░░░░░░░ |
 | Y8. Carried over: site search listing | 0/1 | 0% | ░░░░░░░░░░ |
 | **Done: 60 sections at 100%** (SO, PS, SOPC, SOMO, CA, CAPC, CAMO, GR, PG, GRPC, GRMO, TI, TIPC, TIMO, AFPC, AFMO, HEPC, HEMO, THPC, THMO, LOPC, LOMO, DRPC, DRMO, TEPC, TEMO, COPC, COMO, PN, CHPC, CHMO, SIPC, SIMO, PX, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, CLPC, CLMO, UNPC, UNMO, LLPC, LLMO, OCPC, OCMO, LGPC, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 695/695 | 100% | ██████████ |
-| **All sections** | **822/997** | **82.4%** | ████████░░ |
+| **All sections** | **829/997** | **83.1%** | ████████░░ |
 
 <!-- PROGRESS-CHART:END -->
 
@@ -409,7 +409,7 @@ Dropped (you said no): PG-30.
 30 ideas on the sheet: 30 yes, 0 no, 0 later, 0 not answered yet.
 
 - [x] R4-PI-1: (big) Add Lighthouse Night: a dark, low-poly night harbour with a lighthouse beam, and the water glowing a stranger blue as acidity climbs. It gives you the creepy ocean tone you like. [Claude: look and art]
-- [ ] R4-PI-2: (big) Add rescue boats: in storm seasons, boats call for help and you choose which harbour gate or light to open for them, with nobody lost on screen and a "restore and try again" if you misjudge. This gives you a helper role. [needs you]
+- [x] R4-PI-2: (big) Add rescue boats: in storm seasons, boats call for help and you choose which harbour gate or light to open for them, with nobody lost on screen and a "restore and try again" if you misjudge. This gives you a helper role. [needs you]
 - [x] R4-PI-3: (big) Add Specimen Jars: unusual deep-water creatures that appear as the ocean changes, each stored in a jar on a shelf with a short fact read live from a named source such as the World Register of Marine Species. You get a creepy-but-calm collection to complete. [Claude: design]
 - [x] R4-PI-4: (small) Add a survey robot you can send to scan one stretch of sea and reveal its acidity, with twelve buoy sites to place and collect. It is a robot helper with a clear collection goal. [local AI: yes]
 - [x] R4-PI-5: (small) Add a Harbor Charter board with three standing goals (Seawall level 5, Reef level 5, Fleet level 5), each unlocking a named upgrade, done in any order. You always see three goals and no strict route. [local AI: yes]
@@ -417,7 +417,7 @@ Dropped (you said no): PG-30.
 - [x] R4-PI-7: (big) Add a marine radio story with branching replies to fishers and a lighthouse keeper with a secret, told at your own pace. This follows your Lifeline-style story taste. [Claude: story writing]
 - [x] R4-PI-8: (small) Let a friend's saved harbour become your sister settlement so you can compare choices with no chat. This follows your optional friend ties. [Claude: backend]
 - [x] R4-PI-9: (small) Add the Warden Engine, a seawall automaton that once saved the town and is now blamed for floods, and let you decide how to treat it. This follows your fondness for tragic, misunderstood savior characters. [local AI: yes]
-- [ ] R4-PI-10: (big) Add harbour mysteries (lights under water, empty boats) that you solve from tide logs by naming the cause. This follows your deduction and eerie taste. [needs you]
+- [x] R4-PI-10: (big) Add harbour mysteries (lights under water, empty boats) that you solve from tide logs by naming the cause. This follows your deduction and eerie taste. [needs you]
 - [x] R4-PI-11: (small) Add a shell shelf of 30 shells that wash up after storms by storm type, with no randomness. This follows your collecting habit. [local AI: yes]
 - [x] R4-PI-12: (small) Add a wave physics bench where you stack tide and surge waves to see why they combine. This follows your maths and physics interest. [local AI: in steps]
 - [x] R4-PI-13: (small) Add an acid balance puzzle that rebalances carbonate pieces on a board for a one-off boost. This follows your chemistry interest. [local AI: yes]
@@ -429,10 +429,10 @@ Dropped (you said no): PG-30.
 - [x] R4-PI-19: (small) Add a harbour watch screen that runs your saved plan through a slow sunrise-to-sunset time-lapse. This follows your calm watch mode taste. [local AI: yes]
 - [x] R4-PI-20: (small) Add a hand-drawn nautical chart look with a compass rose. This follows your occasional liking for hand-drawn art. [local AI: yes]
 - [ ] R4-PI-21: (small) Add bottle messages: you can send a friend a bottle with a shell and a picked icon note. This follows your wish for gifts and notes with no chat. [Claude: backend]
-- [ ] R4-PI-22: (big) Add wreck sites revealed by survey, each with three salvage items to collect. This follows your creepy ocean and collecting taste. [needs you]
+- [x] R4-PI-22: (big) Add wreck sites revealed by survey, each with three salvage items to collect. This follows your creepy ocean and collecting taste. [needs you]
 - [x] R4-PI-23: (big) Give harbour residents favourite and hated things they hint at, with small gifts raising friendship for perks. This follows your dream-game friendship idea. [Claude: backend]
-- [ ] R4-PI-24: (small) Add chart-reading puzzles that use bearings and soundings to place a lighthouse. This follows your spatial puzzle and maths taste. [needs you]
-- [ ] R4-PI-25: (big) Add a boatyard where you sort parts to restore old boats, each joining a shelf with the last captain's quiet log. This follows your restoring-machines idea. [needs you]
+- [x] R4-PI-24: (small) Add chart-reading puzzles that use bearings and soundings to place a lighthouse. This follows your spatial puzzle and maths taste. [needs you]
+- [x] R4-PI-25: (big) Add a boatyard where you sort parts to restore old boats, each joining a shelf with the last captain's quiet log. This follows your restoring-machines idea. [needs you]
 - [x] R4-PI-26: (small) Add a lighthouse lens puzzle where mirrors and prisms steer the beam. This follows your spatial puzzle taste. [local AI: yes]
 - [x] R4-PI-27: (small) Add a tide routine, a fixed three-step harbour round you can do by heart each season. This follows your preference for a calm routine. [local AI: yes]
 - [x] R4-PI-28: (small) Add signal flag decoding puzzles that unlock messages. This follows your code and cipher interest. [local AI: yes]
@@ -677,7 +677,7 @@ Dropped (you said no): PG-30.
 
 30 ideas on the sheet: 6 yes, 0 no, 0 later, 24 not answered yet.
 
-- [ ] R4-PD-1: (big) Neighbour book: every household you house becomes a card in a book with a short invented note, and you fill the pages for each background. You get a collector's goal inside a game where you are the helper. [needs you]
+- [x] R4-PD-1: (big) Neighbour book: every household you house becomes a card in a book with a short invented note, and you fill the pages for each background. You get a collector's goal inside a game where you are the helper. [needs you]
 - [x] R4-PD-2: (small) Three goals panel: Drift shows three goals at all times with no order, such as "services to 60", "five perfect fits" and "reach Stable". You get the goal layout you like best. [local AI: yes]
 - [x] R4-PD-3: (small) Night watch: a dim, calm screen for the autopilot that shows the region's windows lighting up as it runs. You get a relaxed way to leave it on late at night. [local AI: yes]
 - [x] R4-PD-4: (big) Arkship mode: the same game retold as a space habitat taking in refugees from a failing colony, with ring-ships in place of towns. You get your space setting for the same systems. [needs you]
@@ -774,7 +774,7 @@ Dropped (you said no): PG-30.
 30 ideas on the sheet: 5 yes, 0 no, 0 later, 25 not answered yet.
 
 - [x] R4-PO-1: (big) Lantern keeper: a hands-on mode where you walk the city carrying supplies to residents who need them, each delivery lifting a stat. You get a first-person helper role inside your city. [Claude: design]
-- [ ] R4-PO-2: (big) Relic hunt: each era leaves relics to find in the Look Back views, eight per era, filling a museum case. You get a collection with a clear 100 percent. [needs you]
+- [x] R4-PO-2: (big) Relic hunt: each era leaves relics to find in the Look Back views, eight per era, filling a museum case. You get a collection with a clear 100 percent. [needs you]
 - [x] R4-PO-3: (small) Night and fog look: a preset that shows the 3D city at night with lantern glow and low fog. You get the dark, moody feel you like. [local AI: yes]
 - [x] R4-PO-4: (big) Robot caretakers: in the last eras you commission and name robot helpers that each take a job, and collect all the models. You get your robots theme late in the game. [Claude: design]
 - [x] R4-PO-5: (small) Era sprints: play one era alone from a fixed start in under 20 minutes, with a medal that fills a tile on a grid of all eight. You get short wins that add up to the full picture. [local AI: yes]

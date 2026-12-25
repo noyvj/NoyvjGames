@@ -3171,12 +3171,12 @@
     },
     {
      "path": "games/tide/boot.js",
-     "bytes": 6463,
+     "bytes": 6565,
      "precached": true
     },
     {
      "path": "games/tide/changelog.json",
-     "bytes": 24581,
+     "bytes": 26341,
      "precached": true
     },
     {
@@ -3216,12 +3216,12 @@
     },
     {
      "path": "games/tide/game.py",
-     "bytes": 18274,
+     "bytes": 18371,
      "precached": true
     },
     {
      "path": "games/tide/harbour.css",
-     "bytes": 9364,
+     "bytes": 10785,
      "precached": true
     },
     {
@@ -3345,6 +3345,11 @@
      "precached": true
     },
     {
+     "path": "games/tide/tide_boatyard.py",
+     "bytes": 6616,
+     "precached": true
+    },
+    {
      "path": "games/tide/tide_bridge.py",
      "bytes": 3313,
      "precached": true
@@ -3357,6 +3362,11 @@
     {
      "path": "games/tide/tide_charter.py",
      "bytes": 13345,
+     "precached": true
+    },
+    {
+     "path": "games/tide/tide_charts.py",
+     "bytes": 6062,
      "precached": true
     },
     {
@@ -3485,6 +3495,11 @@
      "precached": true
     },
     {
+     "path": "games/tide/tide_mystery.py",
+     "bytes": 7474,
+     "precached": true
+    },
+    {
      "path": "games/tide/tide_panels.py",
      "bytes": 8023,
      "precached": true
@@ -3517,6 +3532,11 @@
     {
      "path": "games/tide/tide_renderer.py",
      "bytes": 9146,
+     "precached": true
+    },
+    {
+     "path": "games/tide/tide_rescue.py",
+     "bytes": 5704,
      "precached": true
     },
     {
@@ -3622,6 +3642,11 @@
     {
      "path": "games/tide/tide_workshop.py",
      "bytes": 5011,
+     "precached": true
+    },
+    {
+     "path": "games/tide/tide_wreck.py",
+     "bytes": 6598,
      "precached": true
     },
     {
@@ -3974,7 +3999,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15580778,
+   "bytes": 15616612,
    "bytes_complete": true
   },
   "aftermath": {
@@ -6990,12 +7015,12 @@
     },
     {
      "path": "games/drift/boot.js",
-     "bytes": 6260,
+     "bytes": 6286,
      "precached": true
     },
     {
      "path": "games/drift/changelog.json",
-     "bytes": 26900,
+     "bytes": 27365,
      "precached": true
     },
     {
@@ -7060,7 +7085,7 @@
     },
     {
      "path": "games/drift/drift_collection.py",
-     "bytes": 25531,
+     "bytes": 26006,
      "precached": true
     },
     {
@@ -7121,7 +7146,7 @@
     },
     {
      "path": "games/drift/drift_loading.py",
-     "bytes": 13698,
+     "bytes": 13728,
      "precached": true
     },
     {
@@ -7176,7 +7201,7 @@
     },
     {
      "path": "games/drift/drift_rules.py",
-     "bytes": 40857,
+     "bytes": 41069,
      "precached": true
     },
     {
@@ -7197,6 +7222,11 @@
     {
      "path": "games/drift/drift_seasons.py",
      "bytes": 1910,
+     "precached": true
+    },
+    {
+     "path": "games/drift/drift_servicebook.py",
+     "bytes": 4863,
      "precached": true
     },
     {
@@ -7246,7 +7276,7 @@
     },
     {
      "path": "games/drift/game.py",
-     "bytes": 11588,
+     "bytes": 11613,
      "precached": true
     },
     {
@@ -7316,7 +7346,7 @@
     },
     {
      "path": "games/drift/sources.json",
-     "bytes": 4369,
+     "bytes": 6002,
      "precached": false
     },
     {
@@ -7644,7 +7674,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15317680,
+   "bytes": 15325409,
    "bytes_complete": true
   },
   "champ-de-mots": {
@@ -8741,7 +8771,7 @@
     },
     {
      "path": "games/continuum/boot.js",
-     "bytes": 10754,
+     "bytes": 10794,
      "precached": true
     },
     {
@@ -8771,7 +8801,7 @@
     },
     {
      "path": "games/continuum/changelog.json",
-     "bytes": 21485,
+     "bytes": 21880,
      "precached": true
     },
     {
@@ -8905,8 +8935,13 @@
      "precached": true
     },
     {
+     "path": "games/continuum/continuum_relics.py",
+     "bytes": 5645,
+     "precached": true
+    },
+    {
      "path": "games/continuum/continuum_renderer.py",
-     "bytes": 6664,
+     "bytes": 6784,
      "precached": true
     },
     {
@@ -8946,7 +8981,7 @@
     },
     {
      "path": "games/continuum/continuum_setup.py",
-     "bytes": 12280,
+     "bytes": 12425,
      "precached": true
     },
     {
@@ -9041,7 +9076,7 @@
     },
     {
      "path": "games/continuum/game.py",
-     "bytes": 4692,
+     "bytes": 4716,
      "precached": true
     },
     {
@@ -9066,7 +9101,7 @@
     },
     {
      "path": "games/continuum/index.html",
-     "bytes": 69580,
+     "bytes": 69719,
      "precached": true
     },
     {
@@ -9171,7 +9206,7 @@
     },
     {
      "path": "games/continuum/pc.html",
-     "bytes": 74614,
+     "bytes": 74753,
      "precached": true
     },
     {
@@ -9255,6 +9290,11 @@
      "precached": true
     },
     {
+     "path": "games/continuum/relics.py",
+     "bytes": 8632,
+     "precached": true
+    },
+    {
      "path": "games/continuum/render3d-scenes.js",
      "bytes": 30800,
      "precached": true
@@ -9331,7 +9371,7 @@
     },
     {
      "path": "games/continuum/style.css",
-     "bytes": 36004,
+     "bytes": 36945,
      "precached": true
     },
     {
@@ -9694,7 +9734,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 16548097,
+   "bytes": 16564317,
    "bytes_complete": true
   },
   "signal": {
