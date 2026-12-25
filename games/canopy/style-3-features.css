@@ -772,3 +772,7 @@ html[data-season="winter"] .ambient-bg { filter: hue-rotate(35deg) saturate(0.55
 .age-mark--1 { background: rgba(170, 220, 120, 0.26); }
 .age-mark--2 { background: rgba(60, 130, 150, 0.26); }
 .age-mark--3 { background: rgba(60, 40, 120, 0.42); }
+
+/* R4-CA-11: tree rings */
+.tree-rings-svg { display: block; width: 120px; max-width: 40vw; margin: 0.4rem auto; }
+#tree-rings p { text-align: center; }

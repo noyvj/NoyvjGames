@@ -7,7 +7,7 @@ from canopy_clearcut import soil_dip_text
 from canopy_effects import clear_cut_dip_fraction, current_degrade_per_clear
 from canopy_helpers import plot_coordinate_label
 from canopy_rules import (
-    BARE, MIN_PRODUCTIVITY_MULTIPLIER, REPLANTING, SEASON_CYCLE_TICKS, SPECIALIZATION_LABEL, STATE_LABEL, VALID_ACTIONS,
+    BARE, MIN_PRODUCTIVITY_MULTIPLIER, PRESERVED, RECOVERED, REPLANTING, SEASON_CYCLE_TICKS, SPECIALIZATION_LABEL, STATE_LABEL, VALID_ACTIONS,
 )
 
 
@@ -120,6 +120,34 @@ def age_words(plot):
     return f"age: {seasons} season{'s' if seasons != 1 else ''} ({names[age_band(plot)]})"
 
 
+def tree_rings_svg(plot):
+    """R4-CA-11: a cross-cut of the trunk: one ring per season stood, a notch on the ring for each clearing next door."""
+    rings = plot.rings()
+    if plot.state not in (PRESERVED, RECOVERED) or plot.maturity_fraction() < 1.0 or rings < 1:
+        return ""
+    drawn = min(rings, 24)
+    step = 46 / (drawn + 1)
+    notches = [r for r in plot.scars if r <= rings]
+    words = (f"Tree rings of {plot_coordinate_label(plot.index)}: {rings} ring{'s' if rings != 1 else ''}, one for each season; "
+             + (f"{len(notches)} notch{'es' if len(notches) != 1 else ''} from clearings next door." if notches else "no notches: nothing next door was cleared."))
+    parts = ['<svg viewBox="0 0 100 100" role="img" aria-label="' + words + '" class="tree-rings-svg">',
+             '<circle cx="50" cy="50" r="48" fill="#c99d66" stroke="#4a321f" stroke-width="3"/>']
+    for i in range(1, drawn + 1):
+        parts.append(f'<circle cx="50" cy="50" r="{i * step:.1f}" fill="none" stroke="#6b4a2c" stroke-width="{0.6 + (i % 3) * 0.3:.1f}"/>')
+    for n, ring in enumerate(notches[-24:]):
+        radius = max(1, min(drawn, ring)) * step
+        parts.append(f'<path transform="rotate({(n * 67 + 20) % 360} 50 50)" d="M50 {50 - radius - 3:.1f} l3 3 -3 3 -3 -3 z" fill="#3a1f10"/>')
+    parts.append('<circle cx="50" cy="50" r="1.6" fill="#4a321f"/></svg><p class="species-note">' + words + '</p>')
+    return "".join(parts)
+
+
+def render_tree_rings():
+    el = document.getElementById("tree-rings")
+    if el is not None:
+        index = runstate.selected_index
+        el.innerHTML = tree_rings_svg(runstate.plots[index]) if index is not None and index < len(runstate.plots) else ""
+
+
 def sprite_kind(plot):
     """tree (standing), mature (fully grown), sapling (replanting) or stump (bare)."""
     if plot.state == BARE:
@@ -142,6 +170,7 @@ def render_panel():
     replant_button = document.getElementById("replant-button")
 
     soil_el = document.getElementById("soil-hint")
+    render_tree_rings()  # R4-CA-11
     if runstate.selected_index is None:
         panel_state_el.innerText = "No plot selected"
         clear_button.disabled = True

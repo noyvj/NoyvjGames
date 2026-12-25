@@ -255,6 +255,8 @@ def undo_last_clear(event=None):
         render_undo_chip()
         return False
     plot.__dict__.update(snapshot["fields"])
+    for other, scars in zip(runstate.plots, snapshot.get("scars_before", [])):
+        other.scars = scars
     if personal_best["income"] <= runstate.total_income + 1e-9 and personal_best["income"] > snapshot["best_income_before"]:
         # The undone payout had just set the income record: take the record back too.
         personal_best["income"] = snapshot["best_income_before"]
@@ -378,6 +380,7 @@ def _manual_clear(cut):
         return  # GB-8: the Heart Tree is never felled
     plot = runstate.plots[runstate.selected_index]
     before_fields = dict(plot.__dict__)
+    scars_before = [p.scars for p in runstate.plots]  # R4-CA-11
     best_income_before = personal_best["income"]
     payout = plot.clear_cut() if cut else plot.clear()
     if payout is not None:
@@ -396,6 +399,8 @@ def _manual_clear(cut):
         was_cleared = runstate.season_cleared
         runstate.season_cleared = True  # GB-30
         _arm_undo(runstate.selected_index, before_fields, payout, runstate.forest_log[-1], was_cleared, best_income_before, cut=cut)  # GB-18
+        if runstate._undo_snapshot is not None:
+            runstate._undo_snapshot["scars_before"] = scars_before
         if cut:
             _note_harvester_badge()
     render()

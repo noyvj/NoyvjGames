@@ -12,10 +12,10 @@ from canopy_effects import (
 from canopy_rules import (
     ACCRUING_STATES, BARE, BASE_ACCRUAL, BIODIVERSITY_ACCRUAL_PER_TICK, BIODIVERSITY_WILDLIFE_THRESHOLD,
     CLEAR_CUT_HEAL_TICKS, MATURITY_TICKS, MIN_PRODUCTIVITY_MULTIPLIER, PARTNER_RECOVERY_TICKS,
-    PARTNER_SHARE_RATIO, PRESERVED, RECOVERED, RECOVERY_TICKS, REPLANTING,
+    PARTNER_SHARE_RATIO, PRESERVED, RECOVERED, RECOVERY_TICKS, REPLANTING, SEASON_CYCLE_TICKS,
     SPECIALIST_BIODIVERSITY_MULTIPLIER, SPECIALIST_ECONOMIC_VALUE_MULTIPLIER, SPECIALIST_MIN_TICKS_INTACT,
     SPECIALIZATION_BIODIVERSITY, SPECIALIZATION_ECONOMIC, SPECIES, SPECIES_STANDARD, SYNERGY_REPLANT_FACTOR,
-    VALID_ACTIONS, VETERAN_REQUESTS_SURVIVED, current_season_multiplier, growth_per_tick,
+    VALID_ACTIONS, _edge_neighbours, VETERAN_REQUESTS_SURVIVED, current_season_multiplier, growth_per_tick,
     mature_neighbour_count, species_recovery_ticks, synergy_multiplier,
 )
 from canopy_worldvars import (
@@ -63,6 +63,21 @@ class Plot:
         self.tend_ticks_left = 0
         # GB-21: ticks left of the clear-cut soil dip (0 = none). Healing, not permanent: see CLEAR_CUT_* below.
         self.soil_dip_ticks = 0
+        # R4-CA-11: a ring number (season of this tree's life) for each clearing next door. Replaced, never mutated.
+        self.scars = []
+
+    def rings(self):
+        """One ring per season this tree has stood."""
+        return self.ticks_intact // SEASON_CYCLE_TICKS
+
+    def scar_neighbours(self):
+        """R4-CA-11: clearing a plot leaves a notch in each standing neighbour (the real forest only, not a copy)."""
+        if self.region != "main" or self.index >= len(runstate.plots) or runstate.plots[self.index] is not self:
+            return
+        for index in _edge_neighbours(self.index):
+            if index < len(runstate.plots) and runstate.plots[index].state in ACCRUING_STATES and not runstate.plots[index].blocked:
+                neighbour = runstate.plots[index]
+                neighbour.scars = (neighbour.scars + [neighbour.rings()])[-64:]
 
     def can_specialize(self):
         return (
@@ -145,6 +160,8 @@ class Plot:
             return None
         payout = self.value
         self.clear_count += 1
+        self.scars = []
+        self.scar_neighbours()
         self.state = BARE
         self.value = 0.0
         self.ticks_intact = 0
@@ -169,6 +186,7 @@ class Plot:
         """GB-7: killed back to bare by blight. Unlike clear() nothing is harvested and the soil is not harmed."""
         if self.state not in ACCRUING_STATES:
             return False
+        self.scars = []
         self.state = BARE
         self.value = 0.0
         self.ticks_intact = 0

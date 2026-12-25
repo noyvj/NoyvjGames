@@ -100,6 +100,7 @@ ELEMENT_IDS = [
     "highland-lock-banner",
     "highland-unlock-progress",
     "soil-hint",
+    "tree-rings",
     "stakeholder-badge",
     "highland-section",
     "highland-plot-grid",
