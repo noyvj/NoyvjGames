@@ -38,7 +38,6 @@ from herd_settings_code import on_settings_export
 from herd_summary import on_toggle_report_card
 from herd_buyundo import buy_undo_label, lever_costs_line  # noqa: F401 -- app.js reads them
 from herd_renderer import render
-from herd_week import on_week_click, render_week
 from herd_handlers_modes import on_modes_click, on_snapshot_load, on_snapshot_make
 from herd_handlers_play import (
     _make_bulk_handler, _make_decoupling_handler, _make_perk_handler, _make_policy_handler,
@@ -99,7 +98,6 @@ _PART_NAMES = (
     "herd_settings_code",
     "herd_summary",
     "herd_modes",
-    "herd_week",
     "herd_weekly",
     "herd_renderer",
     "herd_loading",
@@ -110,7 +108,13 @@ _PART_NAMES = (
     "herd_desk",
     "herd_more",
 )
-_PARTS = [importlib.import_module(_name) for _name in _PART_NAMES]
+_PARTS = []
+for _name in _PART_NAMES:
+    try:
+        _PARTS.append(importlib.import_module(_name))
+    except ModuleNotFoundError as error:  # LZ-4: boot.js writes herd_desk.py on the Desktop page only
+        if not _name == error.name == "herd_desk":
+            raise
 _LIVE = frozenset(runstate.LIVE_NAMES)
 
 # Every name the old single-file game.py had is still reachable as game.<name> (tests and the page use them).
@@ -299,8 +303,6 @@ def setup():
         )
     for kind in EXPLAIN_KINDS:
         document.getElementById(f"explain-{kind}-button").addEventListener("click", create_proxy(_make_explain_handler(kind)))
-    document.getElementById("week-box").addEventListener("click", create_proxy(on_week_click))
-    render_week()
     render()
     _seed_achievement_toast_baseline()
 
