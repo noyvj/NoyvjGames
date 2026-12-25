@@ -236,3 +236,30 @@ def test_after_a_purchase_a_line_names_what_the_money_could_have_bought(game_env
     assert line.hidden
     region.last_spend = ("realloc", 10.0)
     assert "could not have paid" in m.opportunity_text()
+
+
+# ---- PD-2: three goals ----
+
+
+def test_three_goals_are_always_on_show_and_a_met_one_is_replaced(game_env):
+    m, region = game_env.module, game_env.region
+    m.render()
+    body = m.document.getElementById("goals-body")
+    assert body.innerHTML.count("<li>") == 3 and "Integration Services to 60" in body.innerHTML
+    assert "0 of 12 goals met" in body.innerHTML
+    region.capacity["services"] = 64.0
+    m.render()
+    assert region.civics["goals_done"] == ["services60"]
+    assert body.innerHTML.count("<li>") == 3 and "Integration Services to 60" not in body.innerHTML
+    region.capacity["services"] = 0.0
+    saved = m.get_state()
+    assert m.load_state(saved) and region.civics["goals_done"] == ["services60"]
+    old = dict(saved)
+    del old["civics"]
+    assert m.load_state(old) and region.civics["goals_done"] == []
+
+
+def test_every_goal_can_be_listed_as_met(game_env):
+    m, region = game_env.module, game_env.region
+    region.civics["goals_done"] = [goal[0] for goal in m.GOALS]
+    assert "Every goal is met" in m.goals_html()

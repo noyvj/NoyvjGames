@@ -4,7 +4,9 @@ their buttons (data-act) run; drift_extras.handle_action() dispatches to them.""
 from js import document
 
 from drift_assist import tag_opt_in_run
-from drift_civics import ARRIVAL_SHAPES, PARTNERS, end_partner, set_shape, sign_partner
+from drift_civics import (
+    ARRIVAL_SHAPES, GOALS, PARTNERS, check_goals, end_partner, open_goals, set_shape, sign_partner,
+)
 from drift_model_region import region
 from drift_rules import (
     CAPACITY_LABEL, CAPACITY_PER_INVESTMENT, CAPACITY_TYPES, INVEST_COST, POLICY_BASE_COST, STRAIN_LEVEL_THRESHOLDS,
@@ -194,6 +196,21 @@ def opportunity_text():
     return f"{spent} could instead have bought {listed}."
 
 
+# ---- PD-2: three goals ----
+def goals_html():
+    check_goals(region)
+    rows = "".join(
+        f'<li>{label} <span class="goal-progress">{so_far:.0f} of {target:.0f}</span></li>' if target > 1
+        else f'<li>{label} <span class="goal-progress">not yet</span></li>'
+        for label, so_far, target in open_goals(region)
+    )
+    done = len(region.civics["goals_done"])
+    count = f'<p class="gauge-reference-note">{done} of {len(GOALS)} goals met. Any order.</p>'
+    if not rows:
+        return f'<p class="comparison-message">Every goal is met.</p>{count}'
+    return f'<ul class="goal-list">{rows}</ul>{count}'
+
+
 def _fill(element_id, html):
     element = document.getElementById(element_id)
     element.innerHTML = html
@@ -206,6 +223,7 @@ def render_community():
     groups = groups_html()
     _fill("coda-groups", groups)
     _fill("report-groups", groups)
+    document.getElementById("goals-body").innerHTML = goals_html()
     line = document.getElementById("opportunity-line")
     line.innerText = opportunity_text()
     line.hidden = line.innerText == ""

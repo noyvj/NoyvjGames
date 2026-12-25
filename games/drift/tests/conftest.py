@@ -47,6 +47,7 @@ ELEMENT_IDS = [
     "partners-body",
     "coda-groups",
     "opportunity-line",
+    "goals-body",
     "report-groups",
     "region-week-button",
     "scenario-toggle-button",

@@ -376,3 +376,8 @@ html[data-drift-difficulty="hard"] details:has(> #roi-display) { display: none; 
 /* R4-DR-4: the groups table. */
 .group-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
 .group-table th, .group-table td { text-align: left; padding: 0.2rem 0.35rem; border-bottom: 1px solid rgba(127, 127, 127, 0.35); overflow-wrap: anywhere; }
+
+/* R4-PD-2: the three goals. */
+.goal-list { margin: 0.2rem 0 0.4rem 1.1rem; padding: 0; font-size: 0.85rem; text-align: left; }
+.goal-list li { margin: 0.25rem 0; }
+.goal-progress { opacity: 0.8; white-space: nowrap; }

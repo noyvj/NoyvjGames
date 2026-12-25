@@ -174,8 +174,45 @@ def run_programme(region, programme):
     return True
 
 
+# PD-2: three goals on show at all times, in no particular order. A met goal stays met and the next one takes its place.
+# (id, label, how far along the region is, target)
+GOALS = (
+    ("services60", "Build Integration Services to 60", lambda r: r.capacity["services"], 60.0),
+    ("fit5", "Five Perfect Fit rounds in a row", lambda r: r.best_perfect_fit_streak, 5.0),
+    ("stable5", "Stay Stable for five rounds in a row", lambda r: r.best_stable_streak, 5.0),
+    ("integrated50", "Integrate 50 people", lambda r: r.integrated_population, 50.0),
+    ("wellbeing55", "Reach wellbeing 55", lambda r: r.wellbeing_score(), 55.0),
+    ("capacity150", "Build total capacity to 150", lambda r: r.total_capacity(), 150.0),
+    ("net_positive", "Turn net positive", lambda r: 1.0 if r.net_positive_round else 0.0, 1.0),
+    ("policy3", "Take one policy to level 3", lambda r: max(r.policy_level.values()), 3.0),
+    ("thriving", "Reach Thriving", lambda r: 1.0 if r.thriving_round else 0.0, 1.0),
+    ("integrated150", "Integrate 150 people", lambda r: r.integrated_population, 150.0),
+    ("stable15", "Stay Stable for fifteen rounds in a row", lambda r: r.best_stable_streak, 15.0),
+    ("capacity300", "Build total capacity to 300", lambda r: r.total_capacity(), 300.0),
+)
+GOALS_SHOWN = 3
+
+
+def check_goals(region):
+    """Records any goal the region now meets; returns the labels newly met."""
+    newly = []
+    for goal_id, label, current, target in GOALS:
+        if goal_id not in region.civics["goals_done"] and current(region) >= target:
+            met = set(region.civics["goals_done"]) | {goal_id}
+            region.civics["goals_done"] = [goal[0] for goal in GOALS if goal[0] in met]  # kept in list order
+            newly.append(label)
+    return newly
+
+
+def open_goals(region):
+    """[(label, progress so far, target)] for the three goals on show."""
+    rows = [(label, min(current(region), target), target)
+            for goal_id, label, current, target in GOALS if goal_id not in region.civics["goals_done"]]
+    return rows[:GOALS_SHOWN]
+
+
 # What a round spends or builds: Reset this round puts these back, and leaves the choices about which systems are on.
-ROUND_KEYS = ("partners", "festival", "hours", "cafe_until", "helpers_until")
+ROUND_KEYS = ("partners", "festival", "hours", "cafe_until", "helpers_until", "goals_done")
 
 
 def restore_round_civics(region, saved):
@@ -211,7 +248,7 @@ def uses_optional_civics(region):
 def new_civics():
     """Everything a region records for these features; only the parts that differ from this are saved."""
     return {"shape": "steady", "partners": [], "festivals": False, "festival": None,
-            "volunteers": False, "hours": 0, "cafe_until": 0, "helpers_until": 0}
+            "volunteers": False, "hours": 0, "cafe_until": 0, "helpers_until": 0, "goals_done": []}
 
 
 def is_shaped(region):
@@ -252,3 +289,5 @@ def load_civics(region, data):
     for key in ("cafe_until", "helpers_until"):
         if _round_number(raw.get(key)):
             region.civics[key] = raw[key]
+    if isinstance(raw.get("goals_done"), list):
+        region.civics["goals_done"] = [goal[0] for goal in GOALS if goal[0] in raw["goals_done"]]
