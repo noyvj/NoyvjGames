@@ -27,6 +27,14 @@ def _clean_ccs(raw):
 
 
 feature_field("ccs_units", lambda: {t: 0 for t in CCS_FEE}, _clean_ccs)
+# R4-GR-8 community solar: small rooftop sets whose capacity trickles in.
+COMMUNITY_SET_COST = 20
+COMMUNITY_SET_CAPACITY = 2
+COMMUNITY_PER_ROUND = 4  # capacity that can come online in one round
+COMMUNITY_MAX_SETS = 100
+
+feature_field("community_sets", lambda: 0, clean_int(0, COMMUNITY_MAX_SETS))
+feature_field("community_online", lambda: 0, clean_int(0, COMMUNITY_MAX_SETS * COMMUNITY_SET_CAPACITY))
 feature_field("biomass_units", lambda: 0, clean_int(0, WORKS_MAX))
 feature_field("works_message", lambda: "", clean_text(240))
 
@@ -86,8 +94,22 @@ class GridStateWorks:
         self.ccs_units = {**self.ccs_units, plant_type: self.ccs_fitted(plant_type) + 1}
         return True
 
+    def buy_community_solar(self):
+        if self.works_blocker() or self.funds < COMMUNITY_SET_COST or self.community_sets >= COMMUNITY_MAX_SETS:
+            return False
+        self.funds -= COMMUNITY_SET_COST
+        self.lifetime_build_spend += COMMUNITY_SET_COST
+        self.undo_record = None
+        self.community_sets += 1
+        self.renewable_unlocked = True
+        return True
+
+    def community_waiting(self):
+        """Capacity bought but not yet online."""
+        return max(0, self.community_sets * COMMUNITY_SET_CAPACITY - self.community_online)
+
     def works_capacity(self):
-        return self.biomass_units * BIOMASS_CAPACITY
+        return self.biomass_units * BIOMASS_CAPACITY + self.community_online
 
     def works_emissions(self):
         captured = sum(self.ccs_fitted(t) * PLANT_CAPACITY[t] * EMISSIONS_FACTOR[t] for t in CCS_FEE) * CCS_EMISSIONS_CUT
@@ -126,3 +148,8 @@ def capture_leaves_with_the_plant(state, plant_type):
 def capture_running_cost(state, info):
     state.ccs_units = {t: state.ccs_fitted(t) for t in CCS_FEE}  # a damaged or broken plant takes its capture with it
     pay_upkeep(state, sum(state.ccs_units.values()) * CCS_UPKEEP, "Carbon capture running costs: {:.0f} funds last round.")
+
+
+@round_end_hook
+def community_solar_arrives(state, info):
+    state.community_online += min(state.community_waiting(), COMMUNITY_PER_ROUND)

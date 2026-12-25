@@ -5,7 +5,8 @@ from grid_deck import btn, panel, para
 from grid_rules import PLANT_LABEL
 from grid_works import (
     BIOMASS_CAPACITY, BIOMASS_EMISSIONS, BIOMASS_REFUND, BIOMASS_UPKEEP, CCS_EMISSIONS_CUT, CCS_FEE,
-    CCS_OUTPUT_PENALTY, CCS_UPKEEP, REPOWER_FEE,
+    CCS_OUTPUT_PENALTY, CCS_UPKEEP, COMMUNITY_MAX_SETS, COMMUNITY_PER_ROUND, COMMUNITY_SET_CAPACITY, COMMUNITY_SET_COST,
+    REPOWER_FEE,
 )
 
 
@@ -71,3 +72,26 @@ def _capture(arg, value):
 
 
 panel("capture-panel", "deck-plants", "Carbon capture", capture_body, actions={"capture": _capture})
+
+
+def community_body():
+    state = runstate.state
+    out = para(
+        f"Neighbours put panels on their roofs. Each set costs {COMMUNITY_SET_COST} and ends up giving "
+        f"{COMMUNITY_SET_CAPACITY} clean capacity; up to {COMMUNITY_PER_ROUND} comes online per round. A small, low-risk "
+        "way to start on renewables when funds are short. Rooftop sets never wear out."
+    )
+    out += para(f"Sets bought: {state.community_sets}. Online: {state.community_online:g} capacity. "
+                f"Still coming: {state.community_waiting():g}.", "status-line")
+    blocker = state.works_blocker()
+    if blocker:
+        return out + para(blocker)
+    return out + btn("community-buy", f"Buy a rooftop set ({COMMUNITY_SET_COST})",
+                     disabled=state.funds < COMMUNITY_SET_COST or state.community_sets >= COMMUNITY_MAX_SETS)
+
+
+def _community(arg, value):
+    return runstate.state.buy_community_solar()
+
+
+panel("community-panel", "deck-plants", "Community solar", community_body, actions={"community-buy": _community})
