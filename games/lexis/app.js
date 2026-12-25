@@ -67,10 +67,29 @@
     if (result.right !== undefined) return result;   // a confirm: not a view
     A.view = result;
     render();
+    ["gentle", "standard", "sharp"].forEach(function (setting) {
+      $("contact-" + setting + "-button").setAttribute("aria-pressed", String(result.contact_setting === setting));
+    });
     renderTip();
+    lsSet(PLANET_KEY, A.currentPlanet);       // for "Previously on Marigold" next visit
     if (ladder) ladder.refresh();
     persist();
+    A.refreshRooms();
     return result;
+  }
+
+  // R4-PX-21: a two-line welcome back, about the planet you were last on.
+  var PLANET_KEY = "lexis:planet";
+  function showRecap(planet) {
+    var result = JSON.parse(A.engine.handle(JSON.stringify({ action: "recap", planet: planet || "pulse" })));
+    if (result.error) result = JSON.parse(A.engine.handle(JSON.stringify({ action: "recap" })));
+    if (!result.recap || !result.recap.length) return;
+    setText($("recap-scene"), result.recap[0]);
+    setText($("recap-next"), result.recap[1]);
+    var go = $("recap-go-button");
+    go.hidden = !planet || planet === A.currentPlanet || Boolean(!A.view.planets[planet] || !A.view.planets[planet].unlocked);
+    go.onclick = function () { A.currentPlanet = planet; send({ action: "open" }); $("recap").hidden = true; };
+    $("recap").hidden = false;
   }
 
   function addMarks(marks) {
@@ -113,6 +132,13 @@
   }
 
   function wireCompound() {
+    ["gentle", "standard", "sharp"].forEach(function (setting) {
+      $("contact-" + setting + "-button").addEventListener("click", function () {
+        A.outgoingGlyph = "";                       // a half-built message may hold a spare sign
+        A.outgoingMessage = [];
+        send({ action: "set_setting", setting: setting });
+      });
+    });
     $("tab-pulse").addEventListener("click", function () { A.currentPlanet = "pulse"; send({ action: "open" }); });
     $("tab-compound").addEventListener("click", function () { A.currentPlanet = "compound"; send({ action: "open" }); });
     guard("c-next-scene-button", function () { send({ action: "next_scene" }); });
@@ -150,7 +176,7 @@
     { selector: "#notebook-panel", title: "Write your guesses", text: "Write what you think each group of marks means. Nothing here is marked right or wrong. Ticking entries and pressing Check tells you how many are right, never which." },
     { selector: "#transmit-panel", title: "Answer", text: "Build a signal and send it. The station answers in its own terms, and when it cannot understand you, it says why." },
     { selector: "#tab-compound", title: "Planet 2", text: "When planet 1 answers, a second world comes into range. Its signs are built from parts, so learning the parts lets you read signs nobody showed you." },
-    { selector: "#tab-bridge", title: "Planet 3", text: "The third world builds on the first two: things you learned on planet 2, numbers from planet 1, and a few new marks that change what a message does. Contact here needs a particular result on its counter, and the crew tells you which." },
+    { selector: "#tab-bridge", title: "Planet 3", text: "The third world comes into range together with the second, and you can take them in either order. It uses things named as on planet 2, numbers from planet 1, and a few new marks that change what a message does. It is the harder one, and the crew notice which you pick first." },
     { title: "Farther worlds", text: "Past planet 3 there are two fainter worlds. Each comes into range when the one before it answers. Watch, write and answer as before, and check what you think you already know." },
     { selector: "#crew-log-toggle-button", title: "Crew log", text: "Each contact adds an entry from the crew, newest first, with the mission brief at the bottom. The story never says what a sign means. The Story button, bottom left, hides it." },
     { selector: "#settings-toggle-button", title: "Settings", text: "Text size, reduced motion, an effects switch, high contrast and the light or dark theme. The page follows your system's reduced-motion and theme choices until you pick your own. The What's New button lists every change to Lexis." },
@@ -317,7 +343,11 @@
       var toolbar = document.querySelector(".game-toolbar");
       if (toolbar) toolbar.appendChild(nightBtn);
     }
+    var lastPlanet = lsGet(PLANET_KEY);       // read before the first send overwrites it
     send({ action: "open" });
+    if (saved) showRecap(lastPlanet);
+    A.openFromLink();
+    guard("recap-close-button", function () { $("recap").hidden = true; });
     if (lsGet(BRIEF_KEY) === null) {      // the mission brief opens by itself the first time only
       $("crew-log-panel").hidden = false;
       setToggleState("crew-log-toggle-button", "crew-log-panel");
@@ -335,5 +365,5 @@
   });
 
   // what the other parts use (see the File map in CLAUDE.md)
-  A.addMarks = addMarks; A.addPart = addPart; A.send = send;
+  A.addMarks = addMarks; A.addPart = addPart; A.send = send; A.persist = persist;
 })();

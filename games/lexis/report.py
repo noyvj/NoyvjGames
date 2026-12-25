@@ -1,4 +1,4 @@
-"""Lexis -- the Contact report shown after contact with planet 3.
+"""Lexis -- the Contact report shown after contact with planets 2 and 3.
 
 The one place the game says, after the fact, what each sign really means and which notebook entries were
 right. Everything is computed from the state and the true language data (never stored), so it cannot
@@ -77,8 +77,8 @@ def _notebook_row(planet, notebook, truth, scenes_seen, scenes_total, spoken):
 
 def build(state, achievements_view, scenes_total):
     """The report as plain data. `scenes_total` maps planet to its curriculum length; `achievements_view` is
-    achievements.view(...). Returns None until contact with planet 3."""
-    if not state.contact.get("bridge"):
+    achievements.view(...). Returns None until contact with planets 2 and 3."""
+    if not (state.contact.get("compound") and state.contact.get("bridge")):
         return None
     pulse_truth = state.notebook.truth
 

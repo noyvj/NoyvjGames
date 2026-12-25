@@ -52,7 +52,7 @@
   var SLOW_MODES = { wide: true, bigsky: true };
   // The engine files game.py imports, in dependency order (they must match _PART_NAMES in game.py; a test checks it).
   // startEngine() writes each one into Pyodide's file system before it runs game.py.
-  var SIGNAL_PY_MODULES = ["signal_runstate.py", "signal_rules.py", "signal_puzzle.py", "signal_share.py", "signal_records.py", "signal_session.py", "signal_actions.py", "signal_savestate.py", "signal_replay.py"];
+  var SIGNAL_PY_MODULES = ["signal_runstate.py", "signal_rules.py", "signal_puzzle.py", "signal_share.py", "signal_records.py", "signal_ledger.py", "signal_session.py", "signal_actions.py", "signal_savestate.py", "signal_replay.py"];
 
   var $ = function (id) { return document.getElementById(id); };
   var catalog = { ach: [], log: [] };

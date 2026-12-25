@@ -41,6 +41,19 @@ PRESET_ORDER = ("easy", "hard", "wide", "bigsky")
 DAILY_MODES = tuple(k for k in PRESET_ORDER if PRESETS[k]["daily"])
 LETTER_TO_PRESET = {p["letter"]: key for key, p in PRESETS.items()}
 
+SEATS = ("a", "b")
+
+
+def seat_budget(mode, seat=None):
+    """Pings for one player. Two listeners split the board's budget, listener A taking the odd one (R4-PU-5)."""
+    budget = PRESETS[mode]["budget"]
+    if seat == "a":
+        return budget - budget // 2
+    if seat == "b":
+        return budget // 2
+    return budget
+
+
 # A puzzle is accepted only if a greedy solver identifies it in at most
 # budget - PAR_MARGIN pings, so a sensible player always has slack.
 PAR_MARGIN = 2

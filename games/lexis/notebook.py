@@ -107,12 +107,18 @@ class LexisState:
     # Small one-way facts achievements need ("a Check where every ticked entry was right", "a signal the
     # world could not understand"). Only ever set to True.
     flags: dict = field(default_factory=dict)
+    # Crew talks and side rooms (rooms.py), by name; saved by game.py only once something is in them.
+    rooms: dict = field(default_factory=dict)
+    # Contact setting (levels.py); saved only when it is not the standard one.
+    setting: str = "standard"
 
     def see_next_scene(self, total):
         self.scenes_seen = min(self.scenes_seen + 1, total)
 
     def to_dict(self):
         data = self._base_dict()
+        if self.setting != "standard":
+            data["setting"] = self.setting
         for key in FAR_PLANETS:
             notebook = getattr(self, key + "_notebook")
             seen, spoken = getattr(self, key + "_scenes_seen"), getattr(self, key + "_spoken")
@@ -146,6 +152,8 @@ class LexisState:
         state.contact = {"pulse": bool(contact.get("pulse")), "compound": bool(contact.get("compound")),
                          "bridge": bool(contact.get("bridge"))}
         state.flags = {str(k): True for k, v in _as_dict(data.get("flags")).items() if v}
+        if data.get("setting") in ("gentle", "sharp"):
+            state.setting = data["setting"]
         for key in FAR_PLANETS:
             part = _as_dict(data.get(key))
             setattr(state, key + "_notebook", Notebook.from_dict(part.get("notebook")))

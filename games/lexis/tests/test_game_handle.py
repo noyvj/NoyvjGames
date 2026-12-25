@@ -141,16 +141,15 @@ def _contact_with_planet_two():
     call(action="speak", planet="compound", glyph="tu")
 
 
-def test_planet_three_is_locked_until_planet_two_is_contacted():
+def test_planets_two_and_three_open_together_after_planet_one():
     assert "error" in call(action="open", planet="bridge")
-    _contact_with_planet_one()
-    assert "error" in call(action="open", planet="bridge")          # planet 1 alone is not enough
     assert call(action="open")["planets"]["bridge"]["unlocked"] is False
-    call(action="speak", planet="compound", glyph="ku")
-    call(action="speak", planet="compound", glyph="tu")
+    _contact_with_planet_one()
+    planets = call(action="open")["planets"]
+    assert planets["compound"]["unlocked"] and planets["bridge"]["unlocked"]
+    assert [planets[p]["level"] for p in ("pulse", "compound", "bridge")] == ["Gentle", "Medium", "Hard"]
     view = call(action="open", planet="bridge")
-    assert view["planet"] == "bridge" and call(action="open")["planets"]["bridge"]["unlocked"] is True
-    assert view["planets"]["bridge"]["contact"] is False
+    assert view["planet"] == "bridge" and view["planets"]["bridge"]["contact"] is False and view["primer"]
 
 
 def test_the_bridge_planet_starts_empty_and_reveals_scenes_in_order():

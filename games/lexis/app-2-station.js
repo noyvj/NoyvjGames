@@ -127,17 +127,85 @@
     });
   }
 
+  // R4-PX-5: every contact goal stays in view. Pressing one goes to its planet (if it is in range).
+  function renderGoals() {
+    var list = $("contact-goals");
+    var goals = A.view.goals || [];
+    goals.forEach(function (goal, index) {
+      var item = list.children[index];
+      if (!item) {
+        item = document.createElement("li");
+        var button = document.createElement("button");
+        button.type = "button";
+        button.addEventListener("click", function () {
+          if (button.getAttribute("aria-disabled") === "true") return;
+          A.currentPlanet = button.dataset.planet;
+          A.send({ action: "open" });
+        });
+        item.appendChild(button);
+        list.appendChild(item);
+      }
+      var state = goal.contact ? "✔ done" : (goal.unlocked ? "open" : "not in range yet");
+      var b = item.firstChild;
+      b.dataset.planet = goal.planet;
+      b.setAttribute("aria-disabled", String(!goal.unlocked));
+      b.setAttribute("aria-current", String(goal.planet === A.currentPlanet));
+      b.className = goal.contact ? "goal-done" : "";
+      b.textContent = "Planet " + goal.number + " (" + state + "): " + goal.goal;
+    });
+    while (list.children.length > goals.length) list.removeChild(list.lastChild);
+  }
+
+  // R4-PX-22: one bar for signs, transmissions and achievements.
+  function renderCompletion() {
+    var c = A.view.completion;
+    if (!c) return;
+    $("completion-bar").value = c.percent;
+    setText($("completion-percent"), c.percent + "%");
+    setText($("completion-parts"), c.parts.map(function (p) { return p.label + " " + p.done + "/" + p.total; }).join(" · "));
+  }
+
   var knownUnlocked = { pulse: null, compound: null, bridge: null, tally: null, turning: null };
   var PLANET_IDS = ["pulse", "compound", "bridge", "tally", "turning"];
   function tabLabel(n, info) {
-    return "Planet " + n + (info.unlocked ? (info.contact ? " (contact made)" : "") : " (not in range yet)");
+    return "Planet " + n + " · " + info.level + (info.unlocked ? (info.contact ? " (contact made)" : "") : " (not in range yet)");
+  }
+
+  // R4-PX-7: the same short hail opens every world, written more densely the harder the world is.
+  function renderHail() {
+    var hail = A.view.hail;
+    $("hail-panel").hidden = !hail;
+    if (!hail) return;
+    setText($("hail-summary"), "The hail from this world (" + hail.level + ")");
+    var box = $("hail-signs");
+    if (box.dataset.planet === hail.planet) return;
+    box.dataset.planet = hail.planet;
+    box.textContent = "";
+    (hail.marks || hail.words).forEach(function (word, index) {
+      var group = document.createElement("span");
+      group.className = "hail-word";
+      group.setAttribute("role", "img");
+      group.setAttribute("aria-label", "Hail word " + (index + 1));
+      if (hail.marks) group.appendChild(tokenNode(word));
+      else word.forEach(function (d) {
+        var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("class", "part");
+        svg.setAttribute("aria-hidden", "true");
+        var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", d);
+        svg.appendChild(path);
+        group.appendChild(svg);
+      });
+      box.appendChild(group);
+    });
   }
 
   function renderTabs() {
     var planets = A.view.planets;
     planetsInfo = planets;
-    // Planets 4 and 5 are too faint to show until planet 3 has answered.
-    var far = planets.bridge.contact;
+    // Planets 4 and 5 are too faint to show until planets 2 and 3 have answered.
+    var far = planets.bridge.contact && planets.compound.contact;
     var known = far ? 5 : 3;
     PLANET_IDS.forEach(function (id, index) {
       var tab = $("tab-" + id);
@@ -149,6 +217,9 @@
       tab.setAttribute("aria-pressed", String(A.currentPlanet === id));
       $("planet-" + id).hidden = A.currentPlanet !== id;
     });
+    renderGoals();
+    renderCompletion();
+    renderHail();
     var goal = A.view.goal || "";
     var done = planets[A.currentPlanet].contact;
     var line = done ? "Contact made. The crew has what it needs from this planet." : "Crew request: " + goal;
@@ -185,6 +256,13 @@
   function trayLabelsDiff(before, after) {
     var added = after.items.slice(before.items.length);
     return added.length ? "arrives: " + added.join(", ") : "no change";
+  }
+
+  // Sharp contact (R4-PX-30) slips a spare sign in among the ones you build with.
+  function withDecoys(real) {
+    var list = real.slice();
+    if (list.length) (A.view.decoys || []).forEach(function (code) { list.splice(Math.min(2, list.length), 0, code); });
+    return list;
   }
 
   function renderCompound() {
@@ -259,8 +337,11 @@
     setEnabled("c-send-button", Boolean(A.outgoingGlyph));
     setEnabled("c-back-button", Boolean(A.outgoingGlyph));
     setEnabled("c-clear-button", Boolean(A.outgoingGlyph));
-    fillOnce($("c-part-buttons"), A.view.letters.join(","), function (holder) {
-      A.view.letters.forEach(function (code, index) {
+    var parts = withDecoys(A.view.letters);
+    fillOnce($("c-part-buttons"), parts.join(","), function (holder) {
+      parts.forEach(function (code) {
+        // The sign's number in the notebook; a spare sign gets the next number along.
+        var index = (ordinalIn(A.view.letters, code) || A.view.letters.length + 1) - 1;
         var btn = document.createElement("button");
         btn.type = "button";
         btn.appendChild(partSvg(code));
@@ -274,5 +355,5 @@
   // what the other parts use (see the File map in CLAUDE.md)
   A.glyphNode = glyphNode; A.partSvg = partSvg; A.renderCompound = renderCompound;
   A.renderNotebook = renderNotebook; A.renderScenes = renderScenes; A.renderStation = renderStation;
-  A.renderTabs = renderTabs; A.renderTransmit = renderTransmit; A.seenTokens = seenTokens;
+  A.withDecoys = withDecoys; A.renderTabs = renderTabs; A.renderTransmit = renderTransmit; A.seenTokens = seenTokens;
 })();

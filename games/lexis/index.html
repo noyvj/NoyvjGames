@@ -112,10 +112,12 @@
     <button id="museum-toggle-button" type="button" aria-expanded="false" aria-controls="museum-panel">Glyph museum</button>
     <button id="evidence-toggle-button" type="button" aria-expanded="false" aria-controls="evidence-board-panel">Evidence board</button>
     <button id="star-map-toggle-button" type="button" aria-expanded="false" aria-controls="star-map-panel">Star map</button>
+    <button id="rooms-toggle-button" type="button" aria-expanded="false" aria-controls="rooms-panel">Side rooms</button>
   </div>
   <section id="crew-log-panel" class="panel" hidden aria-labelledby="crew-log-heading">
     <h2 id="crew-log-heading">Crew log</h2>
     <p class="note">What the crew says as each world answers. Newest first. The story never tells you what a sign means.</p>
+    <div id="crew-talks"></div>
     <div id="crew-log-entries"></div>
   </section>
   <section id="report-panel" class="panel" hidden aria-labelledby="report-heading">
@@ -156,6 +158,18 @@
     <div id="star-map-container" class="star-map" role="img" aria-label="Star map"></div>
     <p id="star-map-info" class="note" aria-live="polite"></p>
   </section>
+  <section id="rooms-panel" class="panel" hidden aria-labelledby="rooms-heading">
+    <h2 id="rooms-heading">Side rooms</h2>
+    <p class="note">Optional extras beside the voyage. Nothing is timed and nothing here changes a planet.</p>
+    <ul id="rooms-list" class="rooms-list"></ul>
+    <div id="room-view" hidden>
+      <button id="room-back-button" type="button">Back to the list</button>
+      <h3 id="room-title"></h3>
+      <p id="room-note" class="note"></p>
+      <div id="room-body"></div>
+      <p id="room-status" class="note" role="status" aria-live="polite"></p>
+    </div>
+  </section>
   <section id="settings-panel" class="panel" hidden aria-labelledby="settings-heading">
     <h2 id="settings-heading">Settings</h2>
     <p class="note">Display choices stay on this device. They never change a puzzle or a save.</p>
@@ -173,6 +187,13 @@
     <div class="settings-row"><label><input type="checkbox" id="sign-keyboard-checkbox" checked> Sign keyboard (phones only: the signs you know in a grid at the bottom)</label></div>
     <div class="settings-row"><button id="theme-setting-button" type="button" aria-pressed="false">Light theme</button></div>
     <div class="settings-row"><button id="display-reset-button" type="button">Reset display settings</button></div>
+    <h3 id="contact-settings-heading">Contact settings</h3>
+    <p class="note">For planets 1 to 3. Gentle sends two more transmissions from each. Sharp sends fewer, still enough to work everything out, and slips a spare sign in among the ones you build with. Change it whenever you like; it is kept in your save.</p>
+    <div class="settings-row text-size-control contact-choice" role="group" aria-labelledby="contact-settings-heading">
+      <button id="contact-gentle-button" type="button" aria-pressed="false">Gentle contact</button>
+      <button id="contact-standard-button" type="button" aria-pressed="true">Standard contact</button>
+      <button id="contact-sharp-button" type="button" aria-pressed="false">Sharp contact</button>
+    </div>
   </section>
   <p id="toast" class="note toast" role="status" aria-live="polite"></p>
 
@@ -183,6 +204,23 @@
     <button id="tab-tally" type="button" aria-pressed="false" disabled hidden>Planet 4 (not in range yet)</button>
     <button id="tab-turning" type="button" aria-pressed="false" disabled hidden>Planet 5 (not in range yet)</button>
   </nav>
+  <div id="recap" class="recap" hidden>
+    <p id="recap-scene"></p>
+    <p id="recap-next"></p>
+    <button id="recap-go-button" type="button">Take me there</button>
+    <button id="recap-close-button" type="button">Dismiss</button>
+  </div>
+  <div class="completion">
+    <label for="completion-bar">Completion <span id="completion-percent">0%</span></label>
+    <progress id="completion-bar" max="100" value="0"></progress>
+    <span id="completion-parts" class="completion-parts"></span>
+  </div>
+  <ul id="contact-goals" class="contact-goals" aria-label="Contact goals, in any order"></ul>
+  <details id="hail-panel" class="hail" hidden>
+    <summary id="hail-summary">The hail from this world</summary>
+    <div id="hail-signs" class="hail-signs"></div>
+    <p class="note">Every world opens with the same short hail: the same message, only the writing changes, and it gets denser as the worlds get harder. It is not part of any puzzle.</p>
+  </details>
   <div id="difficulty-slot"></div>
   <p id="goal-line" class="note goal" aria-live="polite"></p>
   <p id="method-tip" class="note goal" aria-live="polite" hidden></p>
@@ -303,6 +341,7 @@
     <section class="panel" aria-labelledby="b-counter-heading">
       <h2 id="b-counter-heading">Planet 3: the counting station</h2>
       <p class="note">A counter shows how many of each thing the station holds. Signs here are nouns you know, numbers you know, and small new signs that change what a message means.</p>
+      <p id="b-primer" class="note" hidden></p>
       <div id="b-stock" class="tray" aria-live="polite"></div>
       <p id="b-stock-text" class="station-text"></p>
     </section>
@@ -460,7 +499,7 @@
 <script src="../../shared/hub-auth.js"></script>
 <script src="../../shared/save-widget.js" data-game-id="lexis"></script>
 <script src="../../shared/opening-screen.js" data-game-id="lexis" data-game-name="Lexis" data-tagline="A message arrives from deep space. Work out what it says."></script>
-<script src="../../shared/story-toggle.js" data-game-id="lexis" data-story-selectors="#crew-log-panel, #crew-log-toggle-button"></script>
+<script src="../../shared/story-toggle.js" data-game-id="lexis" data-story-selectors="#crew-log-panel, #crew-log-toggle-button, .story-room"></script>
 <script>
   // pc.js (the Desktop boot only) defines window.LEXIS_PC_TUTORIAL_STEPS, because the Classic walkthrough points at
   // panels the Desktop layout moves into windows. app.js asks this function which steps to run.
@@ -473,6 +512,10 @@
 <script src="app-3-bridge.js"></script>
 <script src="app-4-boards.js"></script>
 <script src="app-5-far.js"></script>
+<script src="app-6-rooms.js"></script>
+<script src="app-7-puzzles.js"></script>
+<script src="app-8-worlds.js"></script>
+<script src="app-9-friends.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/last-played.js" data-game-id="lexis"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="lexis"></script>
