@@ -114,6 +114,7 @@ _PART_NAMES = (
     "grid_help",
     "grid_crew",
     "grid_gift",
+    "grid_units",
     "grid_priority",
     "grid_files",
     "grid_styles",
