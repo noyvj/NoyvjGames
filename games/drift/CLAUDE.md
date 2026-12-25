@@ -131,3 +131,9 @@ Grep the NOTES.md heading `## Systems reference` and read only the bullet you ne
 
 ## Desktop tools (R4-DRPC, 2026-12-25)
 Desktop page only. `pc.js` loads in order: `townview.js` (exposes `DriftTownView.api`; announces `townview-ready`, `townview-drawn`, `drift-redraw`), `desktop-core.js` (shared `DriftDesk`), `desktop-town.js` (building details, right-click menu, Shift compare, Ctrl+F, Enter), `desktop-gauges.js`, `desktop-timeline.js` (sticky bar, timeline strip), `desktop-windows.js` (tile and resize), `desktop-data.js` (Data window). Python: `drift_desktop.py` (`desk_json()`). One save key, `town_log` (what stood after each round), only once a round has resolved; older saves start the timeline at the next round. Per-device only: `drift-desk-windows-v1`.
+
+## Next-list ideas (R4-DR / R4-PD, 2026-12-25)
+Engine and save: `drift_civics.py` (pure; `region.civics`, saved under `civics` with only the non-default parts; old saves have none). Panels: `drift_community.py` (`render_community()`); festival and volunteer cards live in `drift_decisions.py`. Tests: `tests/test_next_ideas.py`.
+- Arrival shapes (before round 1; a shaped region keeps no bests or records, see `is_shaped`), community partners, festivals and volunteer hours (toggles in Optional systems), sister region code `SR-......-X` (numbers only, no text). Partners, festivals, hours and a sister tag the run.
+- Voices, opportunity line, groups split, three goals (`GOALS`), Night watch (`#night-watch`, runs only on a press; no timer).
+- Reset this round restores only `ROUND_KEYS`, never a system toggle or the shape. New decision verbs: `partner`, `festival`, `volunteer`.

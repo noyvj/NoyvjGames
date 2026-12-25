@@ -5,8 +5,8 @@ import json
 import trade_runstate as runstate
 from trade_blackout import blackout_has
 from trade_captains import CAPTAINS
-from trade_colony import active_colony_ids, colony_needing, colony_states
-from trade_mapdraw import colony_map_label, route_edges
+from trade_colony import _system_label_for_colony, active_colony_ids, colony_needing, colony_states
+from trade_mapdraw import NODE_POSITIONS, colony_map_label, route_edges
 from trade_mapview import render_map
 from trade_market import current_sell_price, good_profit_total, price_history, stockpile
 from trade_orders import (
@@ -92,9 +92,28 @@ def te_snapshot(extra_json="{}"):
     })
 
 
+def galaxy_data():
+    """R4-PE-6: what galaxy3d.js draws. Read only."""
+    return {
+        "colonies": [
+            {"id": c, "label": colony_map_label(c), "x": NODE_POSITIONS[c][0], "y": NODE_POSITIONS[c][1],
+             "system": _system_label_for_colony(c), "developed": colony_states[c].is_developed()}
+            for c in active_colony_ids() if c in colony_states
+        ],
+        "lanes": [[a, b] for a, b in route_edges()],
+        "ships": [
+            {"from": s.origin, "to": s.destination,
+             "t": round(1 - s.transit_ticks_remaining / s.transit_total_ticks, 3) if s.transit_total_ticks else 0}
+            for s in ships.values() if s.purchased and s.in_transit
+        ],
+    }
+
+
 def te_do(action, args_json="{}"):
     """One order from the page. Returns JSON; anything that changed the game redraws the page."""
     args = json.loads(args_json)
+    if action == "galaxy":
+        return json.dumps(galaxy_data())
     if action == "redraw":
         render_map()
         return "null"

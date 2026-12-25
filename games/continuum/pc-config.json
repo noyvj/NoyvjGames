@@ -36,6 +36,16 @@
       "Challenge runs"
     ],
     [
+      "sprints-panel",
+      "sprints-toggle-button",
+      "Era sprints"
+    ],
+    [
+      "caretakers-panel",
+      "caretakers-toggle-button",
+      "Robot caretakers"
+    ],
+    [
       "timelapse-panel",
       "timelapse-toggle-button",
       "Time-lapse"
@@ -133,6 +143,9 @@
           "watch-toggle-button",
           "strategy-toggle-button",
           "challenge-toggle-button",
+          "sprints-toggle-button",
+          "caretakers-toggle-button",
+          "lantern-toggle-button",
           "orders-toggle-button",
           "dynasty-toggle-button",
           "doctrines-toggle-button",
@@ -257,6 +270,7 @@
     ],
     "stagebar": [
       "#difficulty-slot",
+      "#sprint-banner",
       "#method-tip",
       "#camera-preset-buttons"
     ],

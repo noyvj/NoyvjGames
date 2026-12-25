@@ -68,7 +68,7 @@ def _sandbox_notify_page():
 
 
 def sandbox_is_active():
-    return runstate.sandbox_active and not runstate.watch_active
+    return runstate.sandbox_active and not runstate.watch_active and runstate.sprint_era is None
 
 
 def _sandbox_era_choice():
@@ -90,6 +90,8 @@ def _sandbox_swap_in(new_campaign):
 def sandbox_enter():
     """Sets the real settlement aside and starts a practice one. True when the sandbox is on."""
     if runstate.watch_active:  # QI-56: stop watching first; the sandbox then sets the real game aside itself
+        _sandbox_restore_real()
+    if runstate.sprint_era is not None:  # R4-PO-5: a sprint is left first
         _sandbox_restore_real()
     if runstate.sandbox_active:
         return True
@@ -118,6 +120,7 @@ def _sandbox_restore_real():
     real = runstate._sandbox_real
     runstate.sandbox_active = False
     runstate.watch_active = False
+    runstate.sprint_era = runstate.sprint_run = None
     runstate._sandbox_real = None
     if real is None:
         return

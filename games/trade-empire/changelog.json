@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-25",
+    "entry": "New: Colony wishlists: the new Colonies panel shows three things each colony wants. Fill all three and reach level 5 and the colony sends a keepsake gift. Gifts stay with you across new charters. Relief runs: when a colony is short of something, the Colonies panel can send it a free shuttle. Each one builds goodwill (1% more on sales there, up to 5%) and brings back a thank-you note. Colony postcards: each colony you develop sends a short postcard. The album in the Colonies panel keeps them, even across new charters. Night freight: a calm, dim map that follows one ship at a time and moves on to the next by itself. Nothing in it needs a click. Ship minds: a robot mind with its own name and quirk wakes in every automated ship. Ten runs together adds it to your collection, and then you can wake another. There are fourteen. Galaxy view: an optional low-poly view of the colonies and lanes that turns slowly. Drag it, use the arrow keys or the buttons. It holds still when motion is reduced."
+  },
+  {
+    "date": "2026-12-25",
     "entry": "The trade map is now a star chart you can use. Draw or tap a route between two colonies, zoom in, and assign or send ships from it. Desktop adds a fleet list you can drag onto routes, a ship menu, box select, number groups, a profit overlay (P), a route ledger ribbon and save files. Phones get an upright chart, a ship strip with Send all idle ships, long-press menus, half-asleep mode, a battery saver, colony cards and market cards. Nothing is sent or spent by a swipe or a drag alone, and old saves load as before."
   },
   {

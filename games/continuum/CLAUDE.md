@@ -154,6 +154,13 @@ Continuum has no `handle()` action list and no view dict: the engine modules (`s
 - **Browser tests.** Copy `tests/test_example_browser.py` (`from browser_helpers import open_game`; `base` is a fixture from `conftest.py`): it boots the page, clicks `#speed-1x-button`, asserts `#season-clock-display` and `page.errors == []`. See also `test_peers_browser.py`.
 - **Do not.** Invent a view key, id or action. Use `from continuum_runstate import state` (use `runstate.state`; a rebound variable also goes in `LIVE_NAMES`). Add a save field that is not validated on load or that changes what an old save means. Add timers that run while the page is hidden, audio files or survey prompts. Edit `pc.html`, `sw.js` or `offline-manifest.json`.
 
+## Next-list ideas (R4-PO, 2026-12-25)
+
+- **Night and fog**: `time-of-day-select` value `lantern` (`render3d-scenes.js` `addNightLook`, `render3d.js` `applyNightLook`).
+- **Era sprints** (`sprints.py` pure, `continuum_sprints.py`): 20 seasons from a fixed start, run through the sandbox set-aside with `runstate.sprint_era` set (no free stocks, not `sandbox_is_active()`, no era advance). Medals go in the REAL city's `campaign.ui["sprint_medals"]`. `tests/test_sprints.py` proves gold reachable with `watch.tend` and no medal for idling; retune `THRESHOLDS` if balance moves.
+- **Robot caretakers** (`caretakers.py`, `continuum_caretakers.py`): eight models from the Digital era, `campaign.ui["caretakers"]`, a small change after each season.
+- **Lantern keeper** (`lantern.py`, `continuum_lantern.py` `lantern_do()`, drawing in `lantern.js`): street-level walk, three callers per season, `campaign.ui["lantern"]`; your position and load are not saved, and the clock pauses while you are out.
+
 ## Long history
 
 The long history (per-item build notes, audit logs, site-wide-goal write-ups) was moved out of this file on 2026-10-18 into `NOTES.md` in this folder. Do not read it whole: grep its `## ` headings and read only the section you are told to.

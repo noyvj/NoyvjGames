@@ -11,6 +11,7 @@ from trade_colony import colony_states
 from trade_effects import cartel_effects, guild_contract
 from trade_exchange import exchange_fills, exchange_orders
 from trade_ghost import _ghost_for_save
+from trade_keepsakes import album_for_save
 from trade_market import (
     good_profit_recent, good_profit_total, good_trip_count, market_crash_ever, market_multiplier,
     need_history, price_history, price_memory, run_seed_draws, stockpile,
@@ -208,6 +209,7 @@ def get_state():
         },
         # Z-1b -- the run seed, only once it has been typed or used (a brand-new save is unchanged).
         **({"run_seed": runstate.run_seed} if runstate.run_seed and (runstate.run_seed_pinned or run_seed_draws()) else {}),
+        **({"album": album_for_save()} if album_for_save() else {}),  # R4-PE-1..3
         # Write-only projection (ACHIEVEMENTS-SYSTEM-DESIGN.md §1) — always
         # freshly recomputed here, never read back in load_state() below.
         "achievements_earned": achievement_ids_earned(),

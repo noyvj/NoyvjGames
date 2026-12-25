@@ -1,0 +1,362 @@
+"""The small engine pieces that sit beside RegionState (R4-DR / R4-PD): the region's `civics` record, arrival shapes
+(DR-6), community partners (DR-3), festivals (DR-7) and volunteer hours (DR-9). Pure functions on a region; no DOM.
+drift_model_region calls them, so this module imports nothing from it."""
+
+import copy
+import re
+
+import seed as seed_lib  # shared/seed.py, written next to this file by boot.js
+
+# DR-6: how arrivals are spread over the first rounds. Chosen before round 1; no luck.
+ARRIVAL_SHAPES = {
+    "steady": {"label": "Steady rise", "blurb": "The usual pattern: a few more people each round."},
+    "surge": {
+        "label": "Sudden surge",
+        "blurb": "Two and a half times as many people in rounds 1 to 4, then a quieter stretch up to round 12.",
+    },
+    "trickle": {
+        "label": "Slow trickle",
+        "blurb": "Fewer people than usual up to round 16, then the usual pattern.",
+    },
+    "waves": {
+        "label": "Two waves",
+        "blurb": "Twice as many people in rounds 3 to 6 and again in rounds 13 to 16, with calmer rounds between.",
+    },
+}
+
+
+def _round_number(value):
+    return isinstance(value, int) and not isinstance(value, bool) and value >= 1
+
+
+def shape_multiplier(shape, round_number):
+    """What the arrival shape does to one round's arrivals (1 for the steady pattern)."""
+    if shape == "surge":
+        return 2.5 if round_number <= 4 else (0.7 if round_number <= 12 else 1.0)
+    if shape == "trickle":
+        return 0.6 if round_number <= 16 else 1.0
+    if shape == "waves":
+        if 3 <= round_number <= 6 or 13 <= round_number <= 16:
+            return 2.0
+        return 0.7 if round_number <= 16 else 1.0
+    return 1.0
+
+
+# DR-3: local groups that offer help for a favour. Signing is a choice; a partnership can be ended any time.
+PARTNERS = {
+    "school": {
+        "label": "School board", "offer": "+15% integration throughput",
+        "price": "4 funds every round for extra school places", "throughput": 0.15, "upkeep": 4.0,
+    },
+    "faith": {
+        "label": "Faith hall", "offer": "+6 effective capacity against strain (beds and a shared kitchen)",
+        "price": "50 funds once, to make the hall safe to use", "coverage": 6.0, "cost": 50.0,
+    },
+    "workers": {
+        "label": "Workers' club", "offer": "+20% funds contributed back by integrated people",
+        "price": "your utility crews help them first: 5 less effective capacity",
+        "contribution": 0.2, "coverage": -5.0,
+    },
+}
+
+
+def partner_effect(region, key):
+    return sum(PARTNERS[p].get(key, 0.0) for p in region.civics["partners"])
+
+
+def sign_partner(region, partner_id):
+    partner = PARTNERS.get(partner_id)
+    if partner is None or partner_id in region.civics["partners"]:
+        return False
+    cost = partner.get("cost", 0.0)
+    if region.funds < cost:
+        return False
+    region.funds -= cost
+    region.civics["partners"] = [p for p in PARTNERS if p == partner_id or p in region.civics["partners"]]
+    region.round_buys += 1
+    region._log_decision("partner", f"sign:{partner_id}")
+    return True
+
+
+def end_partner(region, partner_id):
+    if partner_id not in region.civics["partners"]:
+        return False
+    region.civics["partners"] = [p for p in region.civics["partners"] if p != partner_id]
+    region.round_buys += 1
+    region._log_decision("partner", f"end:{partner_id}")
+    return True
+
+
+# DR-7: an optional cohesion festival every FESTIVAL_EVERY rounds: one theme, or none.
+FESTIVAL_EVERY = 6
+FESTIVAL_COST = 10.0
+FESTIVAL_PEOPLE = 6.0
+FESTIVAL_COVERAGE = 8.0
+FESTIVAL_FUNDS = 25.0
+FESTIVALS = {
+    "food": {"label": "Food", "helps": f"newcomers: up to {FESTIVAL_PEOPLE:.0f} waiting people settle in (social cohesion)"},
+    "sport": {"label": "Sport", "helps": f"residents: +{FESTIVAL_COVERAGE:.0f} effective capacity this round and next (service quality)"},
+    "craft": {"label": "Craft", "helps": f"local businesses: the craft market brings in {FESTIVAL_FUNDS:.0f} funds (economic health)"},
+}
+
+
+def festival_due(region):
+    """True when Festivals is on, this is a festival round and no theme has been picked for it."""
+    chosen = region.civics["festival"]
+    return (region.civics["festivals"] and region.round_number % FESTIVAL_EVERY == 0
+            and (chosen is None or chosen["round"] != region.round_number))
+
+
+def hold_festival(region, theme):
+    if theme not in FESTIVALS or not festival_due(region) or region.funds < FESTIVAL_COST:
+        return False
+    region.funds -= FESTIVAL_COST
+    region.civics["festival"] = {"round": region.round_number, "choice": theme}
+    if theme == "food":
+        region.integrated_population += min(region.pending_population(), FESTIVAL_PEOPLE)
+    elif theme == "craft":
+        region.funds += FESTIVAL_FUNDS
+    region.round_buys += 1
+    region._log_decision("festival", theme)
+    return True
+
+
+def _festival_coverage(region):
+    held = region.civics["festival"]
+    if held is None or held["choice"] != "sport" or not 0 <= region.round_number - held["round"] < 2:
+        return 0.0
+    return FESTIVAL_COVERAGE
+
+
+# DR-9: an optional second budget. Hours arrive each round and grow with social cohesion.
+VOLUNTEER_STEP = 20.0  # one extra hour a round for every this much social cohesion
+VOLUNTEER_MAX_HOURS = 60
+BUDDY_PEOPLE = 8.0
+CAFE_THROUGHPUT = 0.15
+CAFE_ROUNDS = 4
+HELPER_COVERAGE = 8.0
+HELPER_ROUNDS = 3
+PROGRAMMES = {
+    "buddy": {"label": "Buddy programme", "hours": 6, "does": f"up to {BUDDY_PEOPLE:.0f} waiting people settle in now"},
+    "cafe": {"label": "Language café", "hours": 10, "does": f"+{CAFE_THROUGHPUT * 100:.0f}% integration throughput for {CAFE_ROUNDS} rounds"},
+    "helpers": {"label": "Neighbourhood helpers", "hours": 8, "does": f"+{HELPER_COVERAGE:.0f} effective capacity for {HELPER_ROUNDS} rounds"},
+}
+
+
+def hours_per_round(region):
+    return 1 + int(region.social_cohesion() // VOLUNTEER_STEP)
+
+
+def civics_new_round(region):
+    """Called once at the end of each round."""
+    if region.civics["volunteers"]:
+        region.civics["hours"] = min(VOLUNTEER_MAX_HOURS, region.civics["hours"] + hours_per_round(region))
+
+
+def programme_running(region, programme):
+    key = {"cafe": "cafe_until", "helpers": "helpers_until"}.get(programme)
+    return bool(key) and region.round_number < region.civics[key]
+
+
+def run_programme(region, programme):
+    spec = PROGRAMMES.get(programme)
+    if (spec is None or not region.civics["volunteers"] or region.civics["hours"] < spec["hours"]
+            or programme_running(region, programme)):
+        return False
+    if programme == "buddy":
+        if region.pending_population() <= 0:
+            return False
+        region.integrated_population += min(region.pending_population(), BUDDY_PEOPLE)
+    elif programme == "cafe":
+        region.civics["cafe_until"] = region.round_number + CAFE_ROUNDS
+    else:
+        region.civics["helpers_until"] = region.round_number + HELPER_ROUNDS
+    region.civics["hours"] -= spec["hours"]
+    region.round_buys += 1
+    region._log_decision("volunteer", programme)
+    return True
+
+
+# PD-2: three goals on show at all times, in no particular order. A met goal stays met and the next one takes its place.
+# (id, label, how far along the region is, target)
+GOALS = (
+    ("services60", "Build Integration Services to 60", lambda r: r.capacity["services"], 60.0),
+    ("fit5", "Five Perfect Fit rounds in a row", lambda r: r.best_perfect_fit_streak, 5.0),
+    ("stable5", "Stay Stable for five rounds in a row", lambda r: r.best_stable_streak, 5.0),
+    ("integrated50", "Integrate 50 people", lambda r: r.integrated_population, 50.0),
+    ("wellbeing55", "Reach wellbeing 55", lambda r: r.wellbeing_score(), 55.0),
+    ("capacity150", "Build total capacity to 150", lambda r: r.total_capacity(), 150.0),
+    ("net_positive", "Turn net positive", lambda r: 1.0 if r.net_positive_round else 0.0, 1.0),
+    ("policy3", "Take one policy to level 3", lambda r: max(r.policy_level.values()), 3.0),
+    ("thriving", "Reach Thriving", lambda r: 1.0 if r.thriving_round else 0.0, 1.0),
+    ("integrated150", "Integrate 150 people", lambda r: r.integrated_population, 150.0),
+    ("stable15", "Stay Stable for fifteen rounds in a row", lambda r: r.best_stable_streak, 15.0),
+    ("capacity300", "Build total capacity to 300", lambda r: r.total_capacity(), 300.0),
+)
+GOALS_SHOWN = 3
+
+
+def check_goals(region):
+    """Records any goal the region now meets; returns the labels newly met."""
+    newly = []
+    for goal_id, label, current, target in GOALS:
+        if goal_id not in region.civics["goals_done"] and current(region) >= target:
+            met = set(region.civics["goals_done"]) | {goal_id}
+            region.civics["goals_done"] = [goal[0] for goal in GOALS if goal[0] in met]  # kept in list order
+            newly.append(label)
+    return newly
+
+
+def open_goals(region):
+    """[(label, progress so far, target)] for the three goals on show."""
+    rows = [(label, min(current(region), target), target)
+            for goal_id, label, current, target in GOALS if goal_id not in region.civics["goals_done"]]
+    return rows[:GOALS_SHOWN]
+
+
+# PD-6: a finished run's code. A friend pastes it and that region stands beside theirs as a sister. Numbers only, no text.
+SISTER_ROUND = 50  # a run counts as finished once this round has been played
+SISTER_INCOME = 3.0
+_SISTER_CODE = re.compile(r"^SR-([2-9A-HJKMNP-Z]{6})-([2-9A-HJKMNP-Z])$")
+
+
+def _sister_check(body):
+    return seed_lib.ALPHABET[seed_lib.fnv1a64(f"drift-sister|{body}") % len(seed_lib.ALPHABET)]
+
+
+def _pair(number):
+    base = len(seed_lib.ALPHABET)
+    number = max(0, min(base * base - 1, int(round(number))))
+    return seed_lib.ALPHABET[number // base] + seed_lib.ALPHABET[number % base]
+
+
+def sister_code(wellbeing, integrated, rounds):
+    body = _pair(wellbeing) + _pair(integrated) + _pair(rounds)
+    return f"SR-{body}-{_sister_check(body)}"
+
+
+def read_sister_code(text):
+    """{"code", "wellbeing", "integrated", "rounds"} for a good code, else None."""
+    code = "".join(text.split()).upper() if isinstance(text, str) else ""
+    match = _SISTER_CODE.match(code)
+    if not match or _sister_check(match.group(1)) != match.group(2):
+        return None
+    body, base = match.group(1), len(seed_lib.ALPHABET)
+    wellbeing, integrated, rounds = (
+        seed_lib.ALPHABET.index(body[i]) * base + seed_lib.ALPHABET.index(body[i + 1]) for i in (0, 2, 4)
+    )
+    if wellbeing > 100 or rounds < SISTER_ROUND:
+        return None
+    return {"code": code, "wellbeing": wellbeing, "integrated": integrated, "rounds": rounds}
+
+
+def own_sister_code(region):
+    """This region's code once round SISTER_ROUND has been played, else ""."""
+    if region.round_number <= SISTER_ROUND:
+        return ""
+    return sister_code(region.wellbeing_score(), region.integrated_population, region.round_number - 1)
+
+
+def link_sister(region, text):
+    """Returns "" when the sister was linked, else why not."""
+    found = read_sister_code(text)
+    if found is None:
+        return "That is not a finished-run code. Check it letter by letter (it looks like SR-222222-K)."
+    if found["code"] == own_sister_code(region):
+        return "That is this region's own code. Ask a friend for theirs."
+    region.civics["sister"] = {"code": found["code"], "since": region.round_number}
+    return ""
+
+
+def sister_region(region):
+    held = region.civics["sister"]
+    return read_sister_code(held["code"]) if held else None
+
+
+# What a round spends or builds: Reset this round puts these back, and leaves the choices about which systems are on.
+ROUND_KEYS = ("partners", "festival", "hours", "cafe_until", "helpers_until", "goals_done")
+
+
+def restore_round_civics(region, saved):
+    for key in ROUND_KEYS:
+        if key in saved:
+            region.civics[key] = copy.deepcopy(saved[key])
+
+
+# The effects the engine adds in (RegionState calls these).
+def civics_coverage(region):
+    helpers = HELPER_COVERAGE if programme_running(region, "helpers") else 0.0
+    return partner_effect(region, "coverage") + _festival_coverage(region) + helpers
+
+
+def civics_throughput(region):
+    cafe = CAFE_THROUGHPUT if programme_running(region, "cafe") else 0.0
+    return partner_effect(region, "throughput") + cafe
+
+
+def civics_contribution(region):
+    return partner_effect(region, "contribution")
+
+
+def civics_income(region, completed_round):
+    held = region.civics["sister"]
+    trade = SISTER_INCOME if held and completed_round >= held["since"] else 0.0
+    return trade - partner_effect(region, "upkeep")
+
+
+def uses_optional_civics(region):
+    """True when the region uses something that tags the run (personal and tier bests stay clean)."""
+    return bool(region.civics["partners"] or region.civics["festivals"] or region.civics["volunteers"]
+                or region.civics["sister"])
+
+
+def new_civics():
+    """Everything a region records for these features; only the parts that differ from this are saved."""
+    return {"shape": "steady", "partners": [], "festivals": False, "festival": None,
+            "volunteers": False, "hours": 0, "cafe_until": 0, "helpers_until": 0, "goals_done": [],
+            "sister": None}
+
+
+def is_shaped(region):
+    """A region on a non-default arrival shape keeps no bests or records, like an Atlas start."""
+    return region.civics["shape"] != "steady"
+
+
+def set_shape(region, shape):
+    if shape not in ARRIVAL_SHAPES or not region.can_set_start():
+        return False
+    region.civics["shape"] = shape
+    return True
+
+
+def civics_state_fields(region):
+    default = new_civics()
+    saved = {key: value for key, value in region.civics.items() if value != default[key]}
+    return {"civics": saved} if saved else {}
+
+
+def load_civics(region, data):
+    """Reads the civics record back; a missing or damaged part is left at its default (old saves have none)."""
+    region.civics = new_civics()
+    raw = data.get("civics")
+    if not isinstance(raw, dict):
+        return
+    if isinstance(raw.get("shape"), str) and raw["shape"] in ARRIVAL_SHAPES:
+        region.civics["shape"] = raw["shape"]
+    if isinstance(raw.get("partners"), list):
+        region.civics["partners"] = [p for p in PARTNERS if p in raw["partners"]]
+    region.civics["festivals"] = raw.get("festivals") is True
+    held = raw.get("festival")
+    if isinstance(held, dict) and held.get("choice") in FESTIVALS and _round_number(held.get("round")):
+        region.civics["festival"] = {"round": held["round"], "choice": held["choice"]}
+    region.civics["volunteers"] = raw.get("volunteers") is True
+    if _round_number(raw.get("hours")):
+        region.civics["hours"] = min(VOLUNTEER_MAX_HOURS, raw["hours"])
+    for key in ("cafe_until", "helpers_until"):
+        if _round_number(raw.get(key)):
+            region.civics[key] = raw[key]
+    if isinstance(raw.get("goals_done"), list):
+        region.civics["goals_done"] = [goal[0] for goal in GOALS if goal[0] in raw["goals_done"]]
+    held = raw.get("sister")
+    if isinstance(held, dict) and read_sister_code(held.get("code")) and _round_number(held.get("since")):
+        region.civics["sister"] = {"code": read_sister_code(held["code"])["code"], "since": held["since"]}

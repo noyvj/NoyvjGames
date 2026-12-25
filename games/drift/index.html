@@ -134,6 +134,7 @@
       <button id="non-visual-toggle-button" class="secondary" type="button">Non-Visual Mode: Off</button>
     </div>
     <p id="atlas-status" class="panel-note" role="status"></p>
+    <div id="shape-picker" class="section" hidden></div>
     <div id="howto-panel" class="section" hidden></div>
     <div id="achievements-panel" class="section achievements-panel" hidden></div>
     <div id="changelog-panel" class="section changelog-panel" hidden></div>
@@ -183,6 +184,7 @@
       <p id="report-copy-status" class="comparison-message" role="status" aria-live="polite"></p>
       <textarea id="report-copy-area" class="ledger-copy-area" readonly hidden aria-label="Region Report as text"></textarea>
       <div id="report-card" class="report-card"></div>
+      <div id="report-groups" hidden></div>
     </div>
     <div id="dual-panel" class="section dual-panel" hidden>
       <p class="meter-label">Side by side: your region and the neighbouring district</p>
@@ -287,6 +289,7 @@
       </div>
       <div class="region-visual-horizon"></div>
     </div>
+    <p id="sister-map" class="sister-map" hidden></p>
     <!-- I-7: Desktop only. townview.js shows the button and draws the window; the Classic page keeps the skyline alone. -->
     <button id="townview-toggle-button" class="secondary" type="button" hidden title="Homes, roads and arrivals, with pan and zoom (T)">🗺️ Town view</button>
     <div id="townview-panel" class="section" hidden><h2>Town view</h2><div id="townview-body"></div></div>
@@ -515,6 +518,7 @@
       <p id="coda-wellbeing-display" class="status-line">Projected long-horizon wellbeing: 0</p>
       <p id="coda-control-display" class="comparison-message"></p>
       <p id="coda-legacy-display" class="comparison-message"></p>
+      <div id="coda-groups" hidden></div>
       <div id="result-copy"></div>
       <script src="result-copy.js"></script>
       <div class="coda-legacy-buttons">
@@ -524,8 +528,11 @@
       </div>
     </div>
 
+    <div id="goals-panel" class="section"><p class="meter-label">Three goals</p><div id="goals-body"></div></div>
+
     <div id="capacity" class="section">
       <p class="meter-label">Capacity investments</p>
+      <p id="opportunity-line" class="comparison-message" role="status" hidden></p>
       <div class="invest-row" role="group" aria-labelledby="housing-name">
         <div class="invest-icon invest-icon--housing" aria-hidden="true">🏠</div>
         <div class="invest-fields">
@@ -688,11 +695,24 @@
         </div>
         <p id="autopilot-note" class="comparison-message"></p>
         <button id="autopilot-run-button" class="secondary" type="button">▶ Run Autopilot</button>
+        <button id="night-watch-button" class="secondary" type="button">🌙 Night watch</button>
         <ul id="autopilot-log" class="autopilot-log" aria-label="Autopilot rule log"></ul>
       </details>
       <details class="context-toggle">
         <summary>Advisors</summary>
         <div id="advisors-body"></div>
+      </details>
+      <details class="context-toggle">
+        <summary>Community partners</summary>
+        <div id="partners-body"></div>
+      </details>
+      <details class="context-toggle">
+        <summary>Sister region</summary>
+        <p id="sister-status" class="comparison-message" role="status"></p>
+        <input id="sister-code-input" type="text" maxlength="14" placeholder="SR-222222-K" autocomplete="off" aria-label="Friend's finished-run code">
+        <button id="sister-link-button" class="secondary" type="button">Link</button>
+        <button id="sister-unlink-button" class="secondary" type="button" hidden>Unlink</button>
+        <p id="sister-own-code" class="gauge-reference-note"></p>
       </details>
       <details class="context-toggle">
         <summary>Legacy</summary>
@@ -733,6 +753,8 @@
     <div id="decision-card" class="section decision-card" role="group" aria-label="Decisions this round" hidden></div>
     <div id="advance-round-wrap"><button id="advance-round-button" class="primary">Advance Round</button></div>
 
+    <details id="voices-box" class="section context-toggle" open hidden><summary>Voices this round</summary><div id="voices-body"></div></details>
+
     <div id="feedback-prompt" class="section">
       <p class="feedback-question">Did you come away feeling migration pressure is a manageable systems problem, rather than an unmanageable crisis?</p>
       <div class="feedback-buttons">
@@ -761,6 +783,8 @@
       </div>
     </div>
   </div>
+
+  <div id="night-watch" class="night-watch" role="dialog" aria-modal="true" aria-label="Night watch" tabindex="-1" hidden><div id="night-watch-body" class="night-watch-inner"></div></div>
 
   <!-- I-4: print-only copy of the Region Report (filled by game.py just before the print dialog opens). -->
   <div id="report-print-sheet" class="report-print-sheet" aria-hidden="true"></div>

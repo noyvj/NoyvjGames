@@ -5,6 +5,7 @@
 const DRIFT_PY_MODULES = [
   "drift_runstate.py",
   "drift_rules.py",
+  "drift_civics.py",
   "drift_model_region.py",
   "drift_regional.py",
   "drift_trendgraph.py",
@@ -32,6 +33,7 @@ const DRIFT_PY_MODULES = [
   "drift_grants.py",
   "drift_advisors.py",
   "drift_decisions.py",
+  "drift_community.py",
   "drift_legacy.py",
   "drift_mentor.py",
   "drift_dual.py",

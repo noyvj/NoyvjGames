@@ -3,6 +3,7 @@
 from js import document
 
 import drift_runstate as runstate
+from drift_civics import uses_optional_civics
 from drift_model_region import region
 from drift_rules import (
     CALENDAR_KINDS, CAPACITY_LABEL, CAPACITY_PER_INVESTMENT, INTEGRATION_RATE_PER_SERVICES_UNIT,
@@ -152,7 +153,7 @@ def tag_loaded_systems():
     """A loaded save that has an optional system on or an advisor hired is tagged too (the tag is saved, but a save made
     before FY-D3 has no tag to read)."""
     if (region.seasons_enabled or region.votes_enabled or region.emergency_enabled or region.grants_enabled
-            or region.lucky_enabled or region.advisors):
+            or region.lucky_enabled or region.advisors or uses_optional_civics(region)):
         tag_opt_in_run()
 
 

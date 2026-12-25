@@ -17,6 +17,7 @@ from trade_founding import (
     LEGACY_MAX_LEVEL, apply_founding_conditions, can_found_new_corporation, legacy_starting_credits,
 )
 from trade_ghost import _ghost_bank, ghost_best
+from trade_keepsakes import album_lifetime, album_restore_lifetime
 from trade_guild import _guild_clear
 from trade_loading import load_state
 from trade_market import buy_stockpile, sell_stockpile
@@ -59,6 +60,7 @@ def found_new_corporation():
         }],
         "met": set(runstate.captains_met),
         "records": copy.deepcopy(records),
+        "album": album_lifetime(),
         "seed": (runstate.run_seed, runstate.run_seed_pinned, runstate.hazard_rolls, runstate.guild_offers),
     }
     finishing_hard = runstate.hard_charter_active
@@ -77,6 +79,7 @@ def found_new_corporation():
     runstate.captains_met = keep["met"]
     records.clear()
     records.update(keep["records"])
+    album_restore_lifetime(keep["album"])
     ghost_best.clear()
     ghost_best.update(keep["ghost_best"])  # Z-3e5: the best path outlives a renewal; the new charter's own path starts empty
     _guild_clear(guild_first_offer_ticks())  # Guild Standing shortens the first wait

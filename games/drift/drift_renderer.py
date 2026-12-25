@@ -5,6 +5,7 @@ from js import document
 import drift_runstate as runstate
 from drift_achievements import _ever_reached_critical_strain, update_achievements_display
 from drift_collection import render_collection_summary, render_skins
+from drift_community import render_community
 from drift_extras import render_extras
 from drift_ledger import render_ledger
 from drift_ghost import maybe_update_ghost
@@ -237,7 +238,7 @@ def render():
     # completed.
     control_display = document.getElementById("control-region-contrast-display")
     if region.round_number > 1:
-        control_region = _simulate_control_region(region.round_number, region.accelerated_severity_enabled, region.calendar_enabled, region.seasons_enabled, region.hard_mode, region.atlas_region)
+        control_region = _simulate_control_region(region.round_number, region.accelerated_severity_enabled, region.calendar_enabled, region.seasons_enabled, region.hard_mode, region.atlas_region, region.civics["shape"])
         control_display.hidden = False
         control_display.innerText = control_region_contrast_message(control_region)
     else:
@@ -312,7 +313,7 @@ def render():
     )
     if runstate.coda_visible and region.has_long_horizon_story():
         document.getElementById("coda-control-display").innerText = coda_control_message(
-            region, _simulate_control_region(region.round_number, region.accelerated_severity_enabled, region.calendar_enabled, region.seasons_enabled, region.hard_mode, region.atlas_region)
+            region, _simulate_control_region(region.round_number, region.accelerated_severity_enabled, region.calendar_enabled, region.seasons_enabled, region.hard_mode, region.atlas_region, region.civics["shape"])
         )
 
     # I2: skyline building count/height tracking real capacity.
@@ -401,6 +402,7 @@ def render():
     render_round_tools()
     render_civic_tools()
     render_extras()
+    render_community()
     render_ledger()
     render_scrubber()
     render_collection_summary()

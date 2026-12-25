@@ -369,3 +369,37 @@ html.reduce-motion .lucky-break { animation: none; }
 /* AN-17: Hard leaves out the two planning boxes. */
 html[data-drift-difficulty="hard"] details:has(> #forecast-display),
 html[data-drift-difficulty="hard"] details:has(> #roi-display) { display: none; }
+
+/* R4-DR-2: the four voices after a round. */
+#voices-body .voice-line { margin: 0.35rem 0; font-size: 0.85rem; line-height: 1.45; }
+
+/* R4-DR-4: the groups table. */
+.group-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+.group-table th, .group-table td { text-align: left; padding: 0.2rem 0.35rem; border-bottom: 1px solid rgba(127, 127, 127, 0.35); overflow-wrap: anywhere; }
+
+/* R4-PD-2: the three goals. */
+.goal-list { margin: 0.2rem 0 0.4rem 1.1rem; padding: 0; font-size: 0.85rem; text-align: left; }
+.goal-list li { margin: 0.25rem 0; }
+.goal-progress { opacity: 0.8; white-space: nowrap; }
+
+/* R4-PD-3: Night watch, a dim full screen over the game. The fade-in stops with Reduce Motion. */
+#night-watch:not([hidden]) { position: fixed; inset: 0; z-index: 2000; display: flex; overflow-y: auto; padding: 1rem; background: #05070d; color: #aab4c8; }
+.night-watch-inner { margin: auto; width: min(34rem, 100%); text-align: center; }
+.night-watch-inner h2 { font-size: 1.1rem; font-weight: 500; color: #aab4c8; }
+.night-town { display: flex; align-items: flex-end; justify-content: center; gap: 0.4rem; margin: 1rem 0; }
+.night-building { display: flex; flex-direction: column-reverse; gap: 0.3rem; flex: 0 1 2.2rem; padding: 0.35rem; background: #101524; border: 1px solid #222a40; border-radius: 3px 3px 0 0; }
+.night-window { display: block; height: 0.8rem; background: #070a12; border-radius: 1px; }
+.night-window--lit { background: #d9b46a; box-shadow: 0 0 0.35rem rgba(217, 180, 106, 0.5); }
+.night-window--new { animation: night-on 0.9s ease both; }
+@keyframes night-on { from { opacity: 0.08; } to { opacity: 1; } }
+.night-line { margin: 0.4rem 0; font-size: 0.85rem; line-height: 1.5; }
+.night-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 0.8rem; }
+.night-watch-inner button.secondary { min-height: 44px; background: #141b2e; color: #c7d0e3; border: 1px solid #34405f; }
+.reduce-motion .night-window--new { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .night-window--new { animation: none; } }
+
+/* R4-PD-6: the sister region beside the picture. */
+.sister-map { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.6rem; margin: 0.4rem 0; font-size: 0.82rem; }
+.sister-town { display: grid; grid-template-columns: repeat(6, 0.55rem); gap: 2px; padding: 3px; background: #101524; border-radius: 3px; }
+.sister-town .night-window { height: 0.55rem; }
+#sister-code-input { max-width: 100%; min-height: 44px; font-size: 1rem; }

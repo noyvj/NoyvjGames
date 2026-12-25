@@ -128,6 +128,11 @@
     <div id="difficulty-slot"></div>
     <div id="time-controls"></div>
     <div id="ledger-ribbon" class="ledger-ribbon" role="group" aria-label="Ledger ribbon: your earned achievement badges"></div>
+    <div class="game-toolbar game-toolbar-views" role="group" aria-label="Keepsakes and views">
+      <button id="album-toggle-button" class="secondary" type="button" aria-controls="album-panel" aria-expanded="false">💌 Colonies</button>
+      <button id="night-toggle-button" class="secondary" type="button" aria-controls="night-panel" aria-expanded="false">🌙 Night freight</button>
+      <button id="galaxy-toggle-button" class="secondary" type="button" aria-controls="galaxy-panel" aria-expanded="false">🌌 Galaxy view</button>
+    </div>
     <div id="howto-panel" class="section" hidden></div>
     <div id="achievements-panel" class="section achievements-panel" hidden></div>
     <div id="changelog-panel" class="section changelog-panel" hidden></div>
@@ -253,6 +258,27 @@
       <ol id="charter-career-list" class="charter-career" aria-label="Completed charters, newest first"></ol>
     </div>
 
+    <div id="album-panel" class="section album-panel" hidden>
+      <p class="panel-label">Colony album</p>
+      <div id="album-body"></div>
+    </div>
+    <div id="night-panel" class="section night-panel" hidden>
+      <p class="panel-label">Night freight</p>
+      <p id="night-caption" aria-live="polite"></p>
+      <div id="night-view"></div>
+      <button id="night-next-button" class="secondary" type="button">Follow another ship</button>
+    </div>
+    <div id="galaxy-panel" class="section night-panel" hidden>
+      <p class="panel-label">Galaxy view</p>
+      <canvas id="galaxy-canvas" class="galaxy-canvas" tabindex="0" role="img" aria-label="Low-poly view of the colonies and lanes. Arrow keys turn it."></canvas>
+      <div>
+        <button type="button" class="secondary" data-galaxy="left">Turn left</button>
+        <button type="button" class="secondary" data-galaxy="right">Turn right</button>
+        <button type="button" class="secondary" data-galaxy="in">Closer</button>
+        <button type="button" class="secondary" data-galaxy="out">Farther</button>
+        <button type="button" class="secondary" data-galaxy="spin" id="galaxy-spin-button">Stop turning</button>
+      </div>
+    </div>
     <div id="captains-panel" class="section captains-panel" hidden>
       <p class="panel-label">Fleet Captains
         <details class="info-toggle"><summary>i</summary><p>A ship that becomes a veteran hauler (five round trips on one route) earns a captain's seat for the rest of the charter. You choose which of the four captains to post there. Every captain has a perk and a trade-off, serves on one ship at a time, and can be moved to a different ship once per charter. Nothing is random.</p></details>
@@ -1260,6 +1286,7 @@
   <script src="pc-tools.js"></script>
   <script src="pc-files.js"></script>
   <script src="phone-tools.js"></script>
+  <script src="galaxy3d.js"></script>
   <script src="boot.js"></script>
   <script src="../../shared/hub-auth.js"></script>
   <script src="../../shared/save-widget.js" data-game-id="trade-empire"></script>

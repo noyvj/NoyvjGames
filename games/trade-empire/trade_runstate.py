@@ -113,6 +113,11 @@ charter_open = False
 
 captains_open = False
 
+album_open = False
+
+night_open = False
+night_ship = None  # R4-PE-4: the ship being followed
+
 blackout_enabled = False
 blackout_clean = False  # on since before the first sale of this charter and never switched off
 blackout_done = False  # this charter reached the endgame on an unbroken Blackout
@@ -193,6 +198,9 @@ LIVE_NAMES = (
     "goods_sold_ever",
     "ever_repositioned",
     "captain_earned",
+    "album_open",
+    "night_open",
+    "night_ship",
     "captain_assignments",
     "captains_met",
     "endgame_reached",
