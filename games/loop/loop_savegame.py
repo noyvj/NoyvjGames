@@ -161,6 +161,11 @@ def steward_summary():
 # H-27: what a load had to repair. Each optional save key, the plain name shown to the player, and the value
 # a fresh chain has (a key whose saved value would reload as a different value than was written was repaired).
 LOAD_CHECKS = (
+    ("trade_link_investment", "Trade Link count", 0),
+    ("regional_trade_investment", "Regional Partner count", 0),
+    ("overseas_trade_investment", "Overseas Consortium count", 0),
+    ("first_loop_closed_cycle", "First closed cycle", None),
+    ("goods_category", "Goods category", "electronics"),
     ("challenge_mode", "Circular design challenge", False),
     ("zero_waste", "Zero-waste challenge", False),
     ("waste_focus", "Waste stream focus", None),

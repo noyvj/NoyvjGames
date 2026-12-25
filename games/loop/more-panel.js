@@ -50,6 +50,7 @@
     dialog.setAttribute("role", "dialog");
     dialog.setAttribute("aria-modal", "true");
     dialog.setAttribute("aria-label", config.title);
+    dialog.tabIndex = -1; // a click on plain text keeps the focus inside, so Escape and Tab still work
     const head = el("div", "more-head");
     head.appendChild(el("h2", "", config.title));
     head.appendChild(button("secondary more-close", "Close", close));

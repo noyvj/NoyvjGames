@@ -199,7 +199,7 @@ def past_chains_from_save(raw):
             continue
         if closed is not None and not (isinstance(closed, int) and not isinstance(closed, bool) and 1 <= closed <= 1_000_000):
             continue
-        if item.get("category") not in ALL_GOODS:
+        if not (isinstance(item.get("category"), str) and item["category"] in ALL_GOODS):
             continue
         if not all(isinstance(c, int) and not isinstance(c, bool) and 0 <= c <= 1_000_000 for c in counts):
             continue

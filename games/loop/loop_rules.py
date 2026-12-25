@@ -659,6 +659,8 @@ def rival_funds_after(cycles, target=None):
     funds = STARTING_FUNDS
     extracted = 0.0
     for _ in range(max(0, int(cycles))):
+        if extracted >= ENVIRONMENTAL_DAMAGE_SCALE:  # from here a cycle's sales only pay its extraction bill
+            break
         damage = min(1.0, extracted / ENVIRONMENTAL_DAMAGE_SCALE)
         multiplier = 1.0 + damage * (MAX_COST_MULTIPLIER - 1.0)
         funds += target * SALE_PRICE_PER_UNIT - target * EXTRACTION_COST_PER_UNIT * multiplier

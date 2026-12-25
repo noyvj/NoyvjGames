@@ -104,3 +104,25 @@ def test_a_scrap_station_save_shows_its_look_once_loaded(base):
         assert json.loads(page.evaluate(SAVE))["scrap_station"] is True
         assert page.page_errors == []
         browser.close()
+
+
+def test_hotkeys_do_nothing_behind_an_open_dialog(base):
+    with sync_playwright() as p:
+        browser, page = open_game(p, base, 1280, 800)
+        page.wait_for_selector("#more-stub button")
+        funds = "document.getElementById('funds-display').textContent"
+        page.click("#levels-open-button")
+        page.get_by_text("Arrow keys move between levels").click()
+        page.keyboard.press("1")
+        assert page.evaluate(funds) == "Funds: 300"
+        page.keyboard.press("Escape")
+        page.click("#more-stub button")
+        page.wait_for_selector(".more-dialog", state="visible")
+        page.locator(".more-head h2").click()
+        page.keyboard.press("1")
+        page.evaluate("document.activeElement.blur()")
+        page.keyboard.press("t")
+        assert page.evaluate(funds) == "Funds: 300" and page.page_errors == []
+        page.keyboard.press("Escape")
+        page.wait_for_selector(".more-dialog", state="hidden")
+        browser.close()

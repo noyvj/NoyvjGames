@@ -62,7 +62,8 @@
     // Is the opening screen, the tutorial or a confirm dialog in the way?
     blocked() {
       const found = document.querySelectorAll("#opening-screen, #tutorial-overlay:not([hidden]), " +
-        "#confirm-dialog-overlay:not([hidden]), .confirm-dialog-overlay, #kb-shortcuts-panel:not([hidden])");
+        "#confirm-dialog-overlay:not([hidden]), .confirm-dialog-overlay, #kb-shortcuts-panel:not([hidden]), " +
+        ".level-select, [aria-modal=true], #loop-sleep");
       return Array.prototype.some.call(found, (n) => n.getBoundingClientRect().width > 0);
     },
     el(tag, props, ...kids) {

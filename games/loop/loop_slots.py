@@ -55,6 +55,13 @@ def _plain_number(value, low, high):
     return isinstance(value, (int, float)) and not isinstance(value, bool) and value == value and low <= value <= high
 
 
+# QA-2: the range each of those numbers must be in (a NaN or an infinity is in none; a cycle count in the billions
+# would hang the page).
+REQUIRED_RANGES = {
+    "cycle_number": (1, 1_000_000), "funds": (-1e12, 1e12), "total_extracted": (0, 1e12), "total_produced": (0, 1e12),
+}
+
+
 def state_is_usable(state):
     """True when a saved snapshot has the keys load_state() cannot do without, each of the right kind."""
     if not isinstance(state, dict):
@@ -63,6 +70,10 @@ def state_is_usable(state):
         value = state.get(key)
         if isinstance(value, bool) or not isinstance(value, kind):
             return False
+    if not all(_plain_number(state[key], low, high) for key, (low, high) in REQUIRED_RANGES.items()):
+        return False
+    if state["cycle_number"] != int(state["cycle_number"]):
+        return False
     return all(_plain_number(v, 0, 1) for v in state["circular_fraction_log"])
 
 
