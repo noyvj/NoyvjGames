@@ -234,12 +234,15 @@ def test_three_standing_goals_unlock_upgrades_in_any_order(game_env):
     state.funds = 10000
     for _ in range(5):
         game_env.invest("output")
+    assert not state.has_upgrade("fleet") and state.coast_income_factor() == 1.0  # nothing changes by itself
+    game_env.module.render()
+    click(game_env, "goals:fit", "fleet")
     assert state.has_upgrade("fleet") and state.coast_income_factor() == 1.1
     state.reef = [3, 2] + [0] * 10
     for _ in range(5):
         game_env.invest("adaptation")
     state.check_goals()
-    assert state.has_upgrade("reef") and state.has_upgrade("seawall")
+    assert state.fit_upgrade("reef") and state.fit_upgrade("seawall") and not state.fit_upgrade("seawall")
     assert state.coast_acidity_uptake() == 0.3 and state.coast_surge_factor() == 0.9
 
 
@@ -457,7 +460,7 @@ def test_every_gear_level_is_solvable_from_the_box(game_env):
 
 def test_the_cross_section_follows_the_town_and_hides_layers(game_env):
     m, state = game_env.module, game_env.state
-    start = m.water_line(state), m.wall_height(state), m.fish_count(state)
+    start = m.water_line(state), m.wall_height(state), m.cutaway_fish(state)
     state.sea_level, state.acidity = 40.0, 40.0
     state.capacity["adaptation"] = 6
     state.fish_yield_history.extend([0.3] * 6)

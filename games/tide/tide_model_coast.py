@@ -100,7 +100,8 @@ STANDING_GOALS = {
     "fleet": ("Fleet level 5", "Cold Store", "output earns 10% more"),
 }
 STONE_TOE_SURGE, BREAKWATER_UPTAKE, COLD_STORE_INCOME = 0.9, 0.3, 1.1
-field("goals", [], c_ids(set(STANDING_GOALS)))
+field("goals", [], c_ids(set(STANDING_GOALS)))  # upgrades the player has fitted
+field("reached", [], c_ids(set(STANDING_GOALS)))  # goals met, even if the level later drops
 
 
 # R4-PI-9: the Warden Engine. What you do with it changes a number only for the two working choices.
@@ -429,13 +430,20 @@ class SettlementCoastMixin:
         return goal_id in hget(self, "goals")
 
     def check_goals(self):
-        """Unlocks any goal that has been reached. Standard play only; nothing in Trials or the Daily Tide."""
+        """Latches any goal that has been reached. Standard play only; nothing in Trials or the Daily Tide."""
         if not self.extras_ok():
             return
-        for goal_id, (label, upgrade, effect) in STANDING_GOALS.items():
-            if not self.has_upgrade(goal_id) and self.goal_level(goal_id) >= GOAL_LEVEL:
-                hset(self, "goals", hget(self, "goals") + [goal_id])
-                self._log_ticker(f"{label} reached: the {upgrade} is yours ({effect}).")
+        for goal_id, (label, upgrade, _effect) in STANDING_GOALS.items():
+            if goal_id not in hget(self, "reached") and self.goal_level(goal_id) >= GOAL_LEVEL:
+                hset(self, "reached", hget(self, "reached") + [goal_id])
+                self._log_ticker(f"{label} reached: the {upgrade} can be fitted (Three standing goals).")
+
+    def fit_upgrade(self, goal_id):
+        """A reached goal's upgrade changes numbers only once the player fits it."""
+        if not self.extras_ok() or self.has_upgrade(goal_id) or goal_id not in hget(self, "reached"):
+            return False
+        hset(self, "goals", hget(self, "goals") + [goal_id])
+        return True
 
     # ---- R4-PI-9 the Warden Engine -------------------------------------------
     def warden_choose(self, choice):

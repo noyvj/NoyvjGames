@@ -84,9 +84,9 @@
     if (!g) return;
     const cols = data.cols;
     const total = data.rows.length + 2;
-    const size = 48, lift = 1.25;
+    const size = 44, lift = 1.1;
     const cos = Math.cos(view.yaw), sin = Math.sin(view.yaw);
-    const at = (x, z, h) => [300 + (x * cos - z * sin) * size, 250 + (x * sin + z * cos) * size * 0.55 - h * lift];
+    const at = (x, z, h) => [300 + (x * cos - z * sin) * size, 258 + (x * sin + z * cos) * size * 0.55 - h * lift];
     const water = BASE + view.water;
     const cells = [];
     for (let r = 0; r < total; r++) {

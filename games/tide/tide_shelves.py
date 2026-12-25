@@ -7,7 +7,7 @@ import os
 
 from tide_harbour import DECORATORS
 from tide_model_coast import BUOY_SITES, GOAL_LEVEL, SHELL_IDS, SHELL_NAMES, STANDING_GOALS
-from tide_keep import button, has_keep, keep_add, keep_ids, note, section
+from tide_keep import button, has_keep, hget, keep_add, keep_ids, note, section
 
 # (measure, threshold) for each of the 24 jars, in the data file's order. measure: acid = highest acidity this run,
 # sea = sea level, season = seasons played.
@@ -60,9 +60,8 @@ def condition_words(kind, level):
 def collect_jars(state):
     """Called on every redraw: bottles any creature whose change has happened."""
     for entry, (kind, level) in zip(specimens()["specimens"], _PLAN):
-        if measure(state, kind) >= level and keep_add("jars", jar_key(entry)):
-            name = (entry["english_names"] or [entry["scientific_name"]])[0]
-            state._log_ticker(f"A new specimen jar on the shelf: {name}.")
+        if measure(state, kind) >= level:
+            keep_add("jars", jar_key(entry))
 
 
 def jar_detail(entry, read):
@@ -142,14 +141,23 @@ def goals_body(state):
     for goal_id, (label, upgrade, effect) in STANDING_GOALS.items():
         level = state.goal_level(goal_id)
         if state.has_upgrade(goal_id):
-            rows.append(note(f"\u2713 {label}: reached. {upgrade} active: {effect}."))
+            rows.append(note(f"\u2713 {label}: reached. {upgrade} fitted: {effect}."))
+        elif goal_id in hget(state, "reached"):
+            rows.append(note(f"\u2713 {label}: reached. {upgrade} is ready: {effect}.")
+                        + f'<div class="hb-row">{button("goals", "fit", f"Fit the {upgrade}", arg=goal_id)}</div>')
         else:
             rows.append(note(f"\u25cb {label} ({min(level, GOAL_LEVEL)} of {GOAL_LEVEL}): unlocks {upgrade}, {effect}."))
     ways = "Seawall level counts your Adaptation units, reef level adds up coral stages, fleet level counts your Output units."
     return "".join(rows) + note(ways)
 
 
-section("goals", "shelves", "Three standing goals", "A charter board with no strict route: finish the three in any order.", goals_body)
+def goals_act(state, name, arg):
+    if name == "fit" and state.fit_upgrade(arg):
+        return f"{STANDING_GOALS[arg][1]} fitted."
+    return ""
+
+
+section("goals", "shelves", "Three standing goals", "A charter board with no strict route: finish the three in any order.", goals_body, goals_act)
 
 
 def goals_watch(state):
@@ -165,7 +173,6 @@ def collect_shells(state):
     for kind in state.harbour.pop("storm_wrack", []):
         for name in SHELL_NAMES.get(kind, ()):
             if keep_add("shells", name):
-                state._log_ticker(f"After the storm a shell washed up: {name}.")
                 break
 
 

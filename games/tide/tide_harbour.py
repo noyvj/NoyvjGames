@@ -14,7 +14,7 @@ GROUPS = (
     ("shelves", "Shelves and collections"),
     ("views", "Harbour views"),
 )
-_built = {"container": None, "html": {}}
+_built = {"html": {}}
 DECORATORS = []  # functions run after the panels, for marks on other parts of the page (fog, chart look)
 
 
@@ -22,8 +22,8 @@ def _ensure():
     container = document.getElementById("tide-harbour")
     if container is None:
         return None
-    if _built["container"] is not container or container.getAttribute("data-built") != "true":
-        _built["container"], _built["html"] = container, {}
+    if container.getAttribute("data-built") != "true":  # never compare elements with `is`: each lookup is a new proxy
+        _built["html"] = {}
         container.setAttribute("data-built", "true")
         container.innerHTML = ""
         for group_id, group_title in GROUPS:

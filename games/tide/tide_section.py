@@ -12,7 +12,7 @@ def water_line(state):
     return round(150 - min(80.0, state.sea_level) * 1.0)
 
 
-def fish_count(state):
+def cutaway_fish(state):
     return max(1, round(state.fish_yield_multiplier() * len(_FISH_SPOTS)))
 
 
@@ -65,7 +65,7 @@ def section_words(state):
     if "pipes" not in _hidden:
         words.append(f"Under the town: the old outfall pipe, {hget(state, 'drains')} storm drains and {hget(state, 'pumps')} pumps.")
     if "fish" not in _hidden:
-        words.append(f"Fish: {fish_count(state)} of {len(_FISH_SPOTS)} shown, matching a fishing yield of {state.fish_yield_multiplier() * 100:.0f}%.")
+        words.append(f"Fish: {cutaway_fish(state)} of {len(_FISH_SPOTS)} shown, matching a fishing yield of {state.fish_yield_multiplier() * 100:.0f}%.")
     return " ".join(words)
 
 
@@ -79,7 +79,7 @@ def section_svg(state):
              f'<rect x="0" y="{top}" width="380" height="{320 - top}" fill="#6b7a3a" fill-opacity="{murk:.2f}"/>',
              f'<path d="M0 {top}q19 -6 38 0t38 0t38 0t38 0t38 0t38 0t38 0t38 0t38 0t38 0" class="cut-wave"/>']
     drawers = {"seabed": _seabed, "pilings": _pilings, "pipes": _pipes,
-               "fish": lambda s: "".join(_fish(x, y, i % 3 == 0) for i, (x, y) in enumerate(_FISH_SPOTS[: fish_count(s)]))}
+               "fish": lambda s: "".join(_fish(x, y, i % 3 == 0) for i, (x, y) in enumerate(_FISH_SPOTS[: cutaway_fish(s)]))}
     parts += [f'<g class="cut-layer--{key}">{drawers[key](state)}</g>' for key, _label in LAYERS if key not in _hidden]
     return f'<svg viewBox="0 0 600 320" class="cutaway" role="img" aria-label="{section_words(state)}">{"".join(parts)}</svg>'
 
