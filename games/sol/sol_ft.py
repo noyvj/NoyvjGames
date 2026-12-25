@@ -160,18 +160,19 @@ def world_key(text):
 
 
 # --- openings (R4-SO-11, R4-PS-9): which world is home, and which are open -------------------------------------------------
-OPENINGS = ("mars", "express")
+HOME_STARTS = {"mars": "Mars", "venus": "Venus"}  # openings that begin away from Earth
+OPENINGS = (*HOME_STARTS, "express")
 field("opening", str, clean_choice(OPENINGS), keep=False)
 EXPRESS_RESEARCH_SHARE = 0.25  # of the normal price, first research level only
 
 
 def home_world():
     """The world research is paid from."""
-    return "Mars" if state["opening"] == "mars" else "Earth"
+    return HOME_STARTS.get(state["opening"], "Earth")
 
 
 def world_open(planet):
-    """Can the player be on `planet`? Earth always, except in a Mars start before research has reached it."""
-    if planet == "Earth" and state["opening"] != "mars":
+    """Can the player be on `planet`? Earth always, except in a Mars or Venus start before research has reached it."""
+    if planet == "Earth" and state["opening"] not in HOME_STARTS:
         return True
     return planet in runstate.unlocked_bodies

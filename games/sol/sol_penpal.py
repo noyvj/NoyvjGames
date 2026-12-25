@@ -3,7 +3,7 @@ distant trading partner that sends one small gift each visit. No server, no chat
 
 from sol_breakit import lab_open
 from sol_econ import update_resource_display
-from sol_ft import field, refuse, state, view, world_open
+from sol_ft import field, home_world, refuse, state, view, world_open
 from sol_rules import PLANET_DISPLAY_NAMES, PLANETS, planet_state
 
 GIFT = 40
@@ -76,7 +76,7 @@ def _gift(_text):
     if not state["penpal"] or _visit["opened"]:
         return refuse("No parcel waiting.")
     name, world = state["penpal"]
-    home = world if world_open(world) else "Earth"
+    home = world if world_open(world) else home_world()
     planet_state[home]["resource_count"] += GIFT
     _visit["opened"] = True
     update_resource_display(home)

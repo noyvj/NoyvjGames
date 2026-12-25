@@ -5,6 +5,7 @@ import json
 from js import document
 
 import sol_runstate as runstate
+from sol_ft import home_world, world_open
 from sol_observatory import SURVEY_PER_CLUE, _award_survey
 from sol_rules import (
     GAS_GIANT_BODIES, PLANETS, PLANET_DISPLAY_NAMES, RESEARCH_NODES, TERRAFORM_MAX, planet_state,
@@ -115,23 +116,26 @@ def _research_level_progress(tier_index):
 
 
 def _world_available(planet):
-    return planet == "Earth" or planet in runstate.unlocked_bodies
+    return world_open(planet)
 
 
 def goals_list():
     """The ordered goal queue as plain dicts (id, label, current, target, reward, done)."""
     goals = []
-    earth = planet_state["Earth"]
-    goals.append({"id": "first_miner", "label": "Build your first Auto-Miner on Earth",
-                  "current": min(1, earth["generator_count"]), "target": 1,
-                  "reward": "Iron starts mining itself"})
-    goals.append({"id": "first_recycler", "label": "Build a Recycler on Earth",
-                  "current": min(1, earth["recycler_count"]), "target": 1,
+    home = home_world()  # R4-SO-11: a Mars or Venus start begins away from Earth
+    first, cfg = planet_state[home], PLANETS[home]
+    goals.append({"id": "first_miner", "label": f"Build your first {cfg['generator_singular']} on {home}",
+                  "current": min(1, first["generator_count"]), "target": 1,
+                  "reward": f"{cfg['resource_name']} starts mining itself"})
+    goals.append({"id": "first_recycler", "label": f"Build a Recycler on {home}",
+                  "current": min(1, first["recycler_count"]), "target": 1,
                   "reward": "Slows the ecology decline"})
     done, total = _research_level_progress(0)
     goals.append({"id": "research_near", "label": "Research the Near Bodies level",
-                  "current": done, "target": total, "reward": "Opens the Moon and Mars"})
-    for planet in ("Mars", "Moon"):
+                  "current": done, "target": total,
+                  "reward": {"Earth": "Opens the Moon and Mars", "Mars": "Opens Earth and the Moon",
+                             "Venus": "Opens Earth, the Moon and Mars"}[home]})
+    for planet in [p for p in ("Earth", "Mars", "Moon") if p != home]:
         goals.append({"id": "visit_" + planet.lower(), "label": f"Visit {PLANET_DISPLAY_NAMES.get(planet, planet)}",
                       "current": 1 if planet in runstate.visited_bodies else 0, "target": 1,
                       "reward": "Counts toward Grand Tour"})
