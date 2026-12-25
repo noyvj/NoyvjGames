@@ -1533,3 +1533,8 @@ Added readability and feedback features to Thaw without adding screen clutter: t
 **Game:** continuum
 **Did:** Added a night and fog look for the 3D town, era sprints (one era from a fixed start, a medal per era on a grid of eight), robot caretakers to commission and name in the last three eras, and the Lantern Keeper, a street-level walk where you carry supplies to residents. Sprint medal thresholds were set by running a plain caretaker bot and an idle player in every era, so gold is reachable and idling earns nothing.
 **Result:** saves load unchanged and nothing is timed. New boot files for `sw.js` and `offline-manifest.json` (in `games/continuum/`): `sprints.py`, `continuum_sprints.py`, `caretakers.py`, `continuum_caretakers.py`, `lantern.py`, `continuum_lantern.py`, `lantern.js`. Caretaker costs and delivery rewards have not been playtested by a person.
+
+### 2026-12-26 (Continuum, the relic hunt)
+**Game:** continuum
+**Did:** Built R4-PO-2 from the owner's recorded answer. Looking back at a finished era now shows eight glowing objects; each one picked up goes into a museum case with a name and a one-line description, with a count of how many are left. All 64 are invented for this settlement and make no real-world claim. The Relay Age never gets a Look Back, so its eight glow while the settlement is in it, which keeps the case completable.
+**Result:** old saves load unchanged, nothing is timed and every glowing object is a keyboard and tap button. New boot files for `sw.js` and `offline-manifest.json` (in `games/continuum/`): `relics.py`, `continuum_relics.py`. The 64 descriptions have not been read over by a person.

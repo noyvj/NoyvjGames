@@ -10,6 +10,17 @@
 .real-world-source { font-size: 0.8rem; }
 .settings-row #theme-toggle { flex: 0 0 auto; padding: 0.5rem 1.3rem 0.5rem 0.8rem; }
 
+/* R4-PO-2 relic hunt: glowing objects in Look Back; the ring and the aria label carry it, not colour alone. */
+.relic-floor { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin: 0.5rem 0; }
+button.relic-glow { width: 3rem; height: 3rem; min-width: 0; padding: 0; margin: 0; border-radius: 50%; border: 2px solid #ffd27a;
+  background: radial-gradient(circle, rgba(255, 214, 122, 0.55), rgba(255, 214, 122, 0.08) 70%); box-shadow: 0 0 10px 2px rgba(255, 200, 90, 0.7);
+  font-size: 1.3rem; animation: relic-pulse 2.4s ease-in-out infinite alternate; }
+@keyframes relic-pulse { to { box-shadow: 0 0 18px 6px rgba(255, 200, 90, 0.95); } }
+@media (prefers-reduced-motion: reduce) { button.relic-glow { animation: none; } }
+html.reduce-motion button.relic-glow { animation: none; }
+.relic-era { margin: 0.4rem 0 0; font-weight: 700; }
+.relic-list { margin: 0.2rem 0 0.6rem; padding-left: 1.1rem; font-size: 0.85rem; }
+
 /* Site-wide: a bare `display:` rule on a class must never defeat the HTML hidden attribute
    (playtest audit 2026-10-06, S2: Continuum, Aftermath, Drift, Champ de Mots, hub). */
 [hidden] { display: none !important; }
