@@ -74,6 +74,7 @@ _PART_NAMES = (
     "continuum_lantern",
     "continuum_advance",
     "continuum_advisors",
+    "continuum_weekly",
     "continuum_renderer",
     "continuum_watch",
     "continuum_inspect",

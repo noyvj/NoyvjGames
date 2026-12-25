@@ -28,6 +28,7 @@ from continuum_sprints import update_sprints_panel
 from continuum_techdebt import update_techdebt_display
 from continuum_timelapse import update_timelapse_panel
 from continuum_views import render_insights, update_views_panel
+from continuum_weekly import sync_weekly
 
 
 def render():
@@ -113,6 +114,7 @@ def render():
     render_insights(effects)
     render_hamlet(effects)
     _notify_visual_layer()
+    sync_weekly(render)  # FY-D6: the weekly challenge card, when this is this game's week
 
 
 # Late-bound name: these modules come before this one and call render(), so each holds a `render = None`
