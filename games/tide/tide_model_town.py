@@ -187,6 +187,7 @@ class SettlementTownMixin:
         self.last_breakdown = None
         # GD-27: the site most recently saved at the last second (transient, shown once, never saved).
         self.last_rescue = None
+        self._coast_init()  # harbour works (tide_model_coast.py)
         self._extras_init()  # GD-7 reef plot, GD-13 lucky catch (tide_model_extras.py)
 
     # ---- GD-25 quiet seasons -----------------------------------------
@@ -414,7 +415,9 @@ class SettlementTownMixin:
         weight = COASTLINES[self.coastline]["surge"]
         base = base * weight if weight != 1.0 else base
         cut = self.reef_surge_cut()  # GD-7: a healthy reef softens the surge
-        return base * (1 - cut) if cut > 0 else base
+        base = base * (1 - cut) if cut > 0 else base
+        factor = self.coast_surge_factor()  # harbour works (king tides and the like); 1.0 by default
+        return base * factor if factor != 1.0 else base
 
     # ---- GD-3 bracing ------------------------------------------------------
     def can_brace_storm(self):

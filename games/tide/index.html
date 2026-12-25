@@ -99,9 +99,11 @@
 <script src="ui.js" defer></script>
 <link rel="stylesheet" href="coast.css">
 <link rel="stylesheet" href="phone.css">
+<link rel="stylesheet" href="harbour.css">
 <script src="coast-build.js" defer></script>
 <script src="pc-tools.js" defer></script>
 <script src="phone.js" defer></script>
+<script src="harbour.js" defer></script>
 <!-- AdSense: placeholder client ID until application is approved -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
@@ -616,6 +618,7 @@
     </div>
 
     <div id="tide-boards" data-mview="coast"></div>
+    <div id="tide-harbour" data-mview="coast"></div>
     <p id="community-index" data-mview="coast" class="comparison-message" hidden></p>
     <!-- R-30: how many coastline rows players keep dry, from the community average (game.py set_community_coastline). -->
     <p id="coastline-community" data-mview="coast" class="comparison-message" hidden></p>

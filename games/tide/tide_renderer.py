@@ -25,6 +25,7 @@ from tide_flavour import (
 )
 from tide_ghost import maybe_update_ghost, render_ghost
 from tide_graphs import render_graphs
+from tide_harbour import render_harbour
 from tide_libraryview import render_library
 from tide_panels import (
     _maybe_update_best_coastline_saved, render_best_coastline_saved, render_info_page,
@@ -63,6 +64,7 @@ def render_tide_oct9():
     render_living_scene()  # D-13 / GD-16
     render_scene_settings()
     render_boards()  # GD-6 / GD-7 / GD-13
+    render_harbour()
 
 
 def render():

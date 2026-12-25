@@ -271,6 +271,8 @@ ELEMENT_IDS += ["live-search-input", "live-filter-status", "live-filter-summary"
 for _category in CATEGORIES:
     ELEMENT_IDS += [f"{_category}-count", f"{_category}-invest-button"]
 
+ELEMENT_IDS += ["tide-harbour"]
+
 INITIALLY_DISABLED_IDS = [f"{c}-invest-button" for c in CATEGORIES]
 
 

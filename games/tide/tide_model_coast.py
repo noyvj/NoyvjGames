@@ -1,0 +1,70 @@
+"""SettlementCoastMixin: the harbour works that change numbers (quota and fish stock ...). Every default changes nothing,
+so the standard game and the pinned core-number tests are untouched."""
+
+from tide_keep import c_float, c_int, field, hget, hset
+
+# R4-TI-1: the quota dial. level -> (name, share of the normal catch, change to the fish stock each season).
+QUOTA_LEVELS = {
+    1: ("Rest the grounds", 0.6, 8),
+    2: ("Light", 0.85, 4),
+    3: ("Balanced", 1.0, 0),
+    4: ("Heavy", 1.25, -6),
+    5: ("Strip the grounds", 1.5, -12),
+}
+STOCK_FULL_CATCH = 60.0  # below this stock the nets start coming up short
+STOCK_FLOOR_FACTOR = 0.2
+
+field("quota", 3, c_int(1, 5, 3))
+field("stock", 100.0, c_float(0.0, 100.0, 100.0))
+
+_EMPTY_STEP = {"funds": [], "acidity": []}
+
+
+class SettlementCoastMixin:
+    """A fourth part of SettlementState; `_coast_init()` is called at the end of the town `__init__`."""
+
+    def _coast_init(self):
+        self.harbour = {}
+
+    def extras_ok(self):
+        """Harbour works are off in Harbor Trials and the Daily Tide, whose par scores assume the standard rules."""
+        return not (self.trial or self.daily)
+
+    # ---- hooks read by advance_season() and the storm rules --------------
+    def set_quota(self, level):
+        if level not in QUOTA_LEVELS or not self.extras_ok():
+            return False
+        hset(self, "quota", level)
+        return True
+
+    def stock_factor(self):
+        return max(STOCK_FLOOR_FACTOR, min(1.0, hget(self, "stock") / STOCK_FULL_CATCH))
+
+    def coast_fishing_factor(self):
+        return QUOTA_LEVELS[hget(self, "quota")][1] * self.stock_factor()
+
+    def coast_income_factor(self):
+        return 1.0
+
+    def coast_acidity_uptake(self):
+        return 0.0
+
+    def coast_damage_factor(self):
+        return 1.0
+
+    def coast_surge_factor(self):
+        return 1.0
+
+    def _advance_coast(self, newly_flooded):
+        """Runs once per resolved season after storms; returns breakdown parts to add."""
+        parts = {"funds": [], "acidity": []}
+        self._advance_stock()
+        return parts
+
+    def _advance_stock(self):
+        before = hget(self, "stock")
+        after = max(0.0, min(100.0, before + QUOTA_LEVELS[hget(self, "quota")][2]))
+        hset(self, "stock", after)
+        if before >= STOCK_FULL_CATCH > after:
+            self._log_ticker("Overfishing: the fish stock is thin and the nets are coming up short. A lighter quota lets it recover.")
+            self._chronicle_event("The quota stayed high and the fish stock thinned.")

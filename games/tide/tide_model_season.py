@@ -2,6 +2,7 @@
 
 import tide_runstate as runstate
 from tide_coasts import _is_seawall_row, flooded_row_count, heritage_sites, tile_row_state
+from tide_model_coast import SettlementCoastMixin
 from tide_model_economy import SettlementEconomyMixin
 from tide_model_extras import SettlementExtrasMixin
 from tide_model_town import SettlementTownMixin
@@ -347,8 +348,8 @@ class SettlementSeasonMixin:
         mix = OUTPUT_MIX[self.output_mix]
         fishing_share = mix["fishing_share"]
         income = self.capacity["output"] * OUTPUT_INCOME_PER_UNIT * (
-            fishing_share * old_fish_yield + (1 - fishing_share)
-        )
+            fishing_share * old_fish_yield * self.coast_fishing_factor() + (1 - fishing_share)
+        ) * self.coast_income_factor()
         if self.coast_weight("output") != 1.0:  # D-8
             income *= self.coast_weight("output")
         tourism_income, aquaculture_income = self.diversified_income()
@@ -382,6 +383,7 @@ class SettlementSeasonMixin:
         acidity_change = (
             output_rise
             - self.capacity["reduction"] * ACIDITY_FALL_PER_REDUCTION
+            - self.coast_acidity_uptake()
         )
         acidity_start = self.acidity  # D-28
         self.acidity = max(0.0, self.acidity + acidity_change)
@@ -399,7 +401,7 @@ class SettlementSeasonMixin:
             self._log_ticker(f"Domino season: {newly_flooded} rows flooded at once. Emergency funds make adaptation "
                              f"{round(DOMINO_DISCOUNT * 100)}% cheaper for {DOMINO_DISCOUNT_SEASONS} seasons.")
             self._chronicle_event(f"{newly_flooded} rows went under in one season; the town rallied behind the walls.")
-        damage_this_season = rise * (1 - self.dampening_fraction())
+        damage_this_season = rise * (1 - self.dampening_fraction()) * self.coast_damage_factor()
         self.cumulative_damage += damage_this_season
         self.undampened_damage_total += rise
         self.damage_log.append(damage_this_season)
@@ -421,6 +423,7 @@ class SettlementSeasonMixin:
                 if newly_flooded == 0:
                     self.storms_clean += 1
         storm_cost = funds_before_storm - self.funds
+        coast_parts = self._advance_coast(newly_flooded)
         self.last_breakdown = {  # D-28
             "acidity": {
                 "from": acidity_start, "to": self.acidity,
@@ -441,6 +444,11 @@ class SettlementSeasonMixin:
                 ],
             },
         }
+
+        for key in ("acidity", "funds"):
+            self.last_breakdown[key]["parts"].extend(coast_parts[key])
+        self.last_breakdown["funds"]["to"] = self.funds
+        self.last_breakdown["acidity"]["to"] = self.acidity
 
         self.season += 1
         if not self.hard_lag_mode:  # GD-24: the badge needs hard lag for the whole run
@@ -501,7 +509,8 @@ class SettlementSeasonMixin:
         return first_half_avg, second_half_avg
 
 
-class SettlementState(SettlementTownMixin, SettlementEconomyMixin, SettlementExtrasMixin, SettlementSeasonMixin):
+class SettlementState(SettlementTownMixin, SettlementEconomyMixin, SettlementExtrasMixin, SettlementCoastMixin,
+                      SettlementSeasonMixin):
     """One settlement: the mixins hold the methods (split so no file is too big for the small local AI);
     __init__ is in SettlementTownMixin."""
 

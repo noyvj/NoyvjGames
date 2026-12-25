@@ -1,0 +1,13 @@
+/* The harbour panels under the boards (tide_harbour.py). */
+#tide-harbour { display: flex; flex-direction: column; gap: 0.5rem; width: 100%; min-width: 0; }
+.harbour-group > summary { cursor: pointer; font-weight: 700; }
+.harbour-panel { margin: 0.35rem 0 0 0; min-width: 0; }
+.harbour-panel > summary { cursor: pointer; }
+.hb-row { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; margin: 0.3rem 0; }
+.hb-row button[aria-pressed="true"] { outline: 2px solid currentColor; font-weight: 700; }
+#tide-harbour button[aria-disabled="true"] { opacity: 0.55; }
+#tide-harbour input[type="range"] { max-width: 100%; }
+#tide-harbour select, #tide-harbour input[type="text"] { max-width: 100%; }
+#tide-harbour svg { max-width: 100%; height: auto; }
+.hb-meter { height: 0.55rem; border: 1px solid currentColor; border-radius: 0.3rem; overflow: hidden; max-width: 16rem; }
+.hb-meter > span { display: block; height: 100%; background: currentColor; opacity: 0.65; }
