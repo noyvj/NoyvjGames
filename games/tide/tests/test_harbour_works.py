@@ -82,3 +82,14 @@ def test_king_tides_are_published_ahead_and_strengthen_an_overlapping_storm(game
     assert state.storm_surge_strength() == plain * 1.5
     state.season = 5
     assert state.storm_surge_strength() == plain
+
+
+def test_zoning_cuts_damage_and_slows_growth_without_moving_anyone(game_env):
+    state = game_env.state
+    state.set_zoning(True)
+    state.advance_season()
+    assert abs(state.damage_log[-1] - state.sea_rise_per_season() * 0.9) < 1e-9
+    assert state.population == 103  # half of the usual 6
+    state.population = 200
+    state._update_population()
+    assert state.displaced_total >= 0 and state.growth_room()[0] == state.housing_capacity() - 22

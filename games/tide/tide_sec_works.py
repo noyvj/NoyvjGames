@@ -3,7 +3,7 @@ tide_model_coast.py."""
 
 from tide_keep import button, hget, note, section
 from tide_model_coast import (
-    KING_SURGE_FACTOR, HATCHERY_COST, HATCHERY_DIE, HATCHERY_INCOME, HATCHERY_MAX, HATCHERY_SAFE, QUOTA_LEVELS, SEAWEED_COST, SEAWEED_MAX, SEAWEED_UPKEEP, SEAWEED_UPTAKE, STOCK_FULL_CATCH,
+    KING_SURGE_FACTOR, ZONE_DAMAGE_CUT, ZONE_GROWTH_SHARE, HATCHERY_COST, HATCHERY_DIE, HATCHERY_INCOME, HATCHERY_MAX, HATCHERY_SAFE, QUOTA_LEVELS, SEAWEED_COST, SEAWEED_MAX, SEAWEED_UPKEEP, SEAWEED_UPTAKE, STOCK_FULL_CATCH,
 )
 
 
@@ -113,3 +113,24 @@ def king_act(state, name, arg):
 
 
 section("king", "works", "King tide seasons", "The highest tides are known years ahead. A storm on one is stronger, so you can prepare.", king_body, king_act)
+
+
+# ---- R4-TI-7 zoning ----------------------------------------------------------
+def zoning_body(state):
+    if locked(state):
+        return locked(state)
+    on = hget(state, "zoning")
+    room, _rate = state.growth_room()
+    label = "Zoning: no new homes on the lowest row (on)" if on else "Zoning: off"
+    return (note(f"On: sea damage is {ZONE_DAMAGE_CUT * 100:.0f}% lower from now on, but the town grows at {ZONE_GROWTH_SHARE * 100:.0f}% speed and new homes avoid the lowest row. Nobody already there is moved.")
+            + note(f"New residents may fill up to {room} homes; {state.population} people live here.")
+            + f'<div class="hb-row">{button("zoning", "toggle", label, pressed=on)}</div>')
+
+
+def zoning_act(state, name, arg):
+    if not state.set_zoning(not hget(state, "zoning")):
+        return "Zoning cannot be changed now."
+    return "Zoning on: the lowest row takes no new homes." if hget(state, "zoning") else "Zoning lifted."
+
+
+section("zoning", "works", "Zoning the lowest row", "Planners can stop new homes where the sea comes first. Safer later, slower growth now.", zoning_body, zoning_act)

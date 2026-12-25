@@ -261,11 +261,12 @@ class SettlementTownMixin:
             )
             self._chronicle_event(f"{displaced} residents relocated inland.")
         elif (
-            self.population < capacity
+            self.population < self.growth_room()[0]
             and self.fish_yield_multiplier() >= POP_GROWTH_MIN_FISH_YIELD
         ):
-            growth = max(1, round(self.population * POP_GROWTH_RATE))
-            self.population = min(capacity, self.population + growth)
+            room, rate = self.growth_room()  # R4-TI-7 zoning slows growth and caps it below the lowest row
+            growth = max(1, round(self.population * POP_GROWTH_RATE * rate))
+            self.population = min(room, self.population + growth)
         self.peak_population = max(self.peak_population, self.population)
 
     def population_text(self):

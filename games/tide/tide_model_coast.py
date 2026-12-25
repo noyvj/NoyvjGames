@@ -1,6 +1,7 @@
 """SettlementCoastMixin: the harbour works that change numbers (quota and fish stock ...). Every default changes nothing,
 so the standard game and the pinned core-number tests are untouched."""
 
+from tide_rules import COASTLINE_ROWS, POP_PER_ROW, POP_PER_ROW_PER_TIER
 from tide_keep import c_bool, c_float, c_int, field, hget, hset
 
 # R4-TI-1: the quota dial. level -> (name, share of the normal catch, change to the fish stock each season).
@@ -34,6 +35,11 @@ KING_EVERY, KING_OFFSET, KING_SURGE_FACTOR = 4, 2, 1.5
 field("king", False, c_bool)
 
 
+# R4-TI-7: zoning bans new homes on the lowest row: less future damage, slower growth.
+ZONE_DAMAGE_CUT, ZONE_GROWTH_SHARE = 0.1, 0.5
+field("zoning", False, c_bool)
+
+
 class SettlementCoastMixin:
     """A fourth part of SettlementState; `_coast_init()` is called at the end of the town `__init__`."""
 
@@ -64,7 +70,7 @@ class SettlementCoastMixin:
         return hget(self, "seaweed") * SEAWEED_UPTAKE
 
     def coast_damage_factor(self):
-        return 1.0
+        return 1.0 - ZONE_DAMAGE_CUT if hget(self, "zoning") else 1.0
 
     def coast_surge_factor(self):
         factor = 1.0
@@ -121,6 +127,23 @@ class SettlementCoastMixin:
     def next_king_seasons(self, count=3):
         first = self.season + (KING_OFFSET - self.season) % KING_EVERY
         return [first + KING_EVERY * i for i in range(count)]
+
+    # ---- R4-TI-7 zoning ----------------------------------------------------
+    def set_zoning(self, on):
+        if not self.extras_ok():
+            return False
+        hset(self, "zoning", bool(on))
+        self._log_ticker("Zoning: no new homes on the lowest row." if on else "Zoning lifted: homes may be built on the lowest row again.")
+        return True
+
+    def growth_room(self):
+        """(housing that new residents may fill, growth rate factor). Nobody already living there is moved."""
+        capacity = self.housing_capacity()
+        if not hget(self, "zoning"):
+            return capacity, 1.0
+        if not self.row_lost(COASTLINE_ROWS - 1):
+            capacity -= POP_PER_ROW + POP_PER_ROW_PER_TIER * self.current_tier_index()
+        return capacity, ZONE_GROWTH_SHARE
 
     def _advance_coast(self, newly_flooded):
         """Runs once per resolved season after storms; returns breakdown parts to add."""
