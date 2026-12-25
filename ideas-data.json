@@ -8658,6 +8658,1008 @@
        "answered": false
       }
      ]
+    },
+    {
+     "code": "LD",
+     "title": "Loadout Lab: general ideas",
+     "items": [
+      {
+       "n": 1,
+       "tag": "small",
+       "text": "Pin one build beside the bench and see the difference in every stat as you swap parts. You compare two builds without remembering numbers.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "small",
+       "text": "A lock on each slot that keeps its part while Clear and the number keys change the others. You can test one part at a time.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "A near-miss shelf for the job, holding your last five builds that failed only one line, with the gap written out. You pick up an almost-answer instead of rebuilding it.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "Sort a job's filed builds by lightest, coolest or highest headline number. You find your best one quickly.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "An on-request count of how many unfiled passes on this job use each Core, with no builds shown. You know where to look when one or two are left.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "big",
+       "text": "A short test track where a passing rover hauls, climbs and steams according to its five numbers, skippable. You see the build do something.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "small",
+       "text": "A pair ledger of the nine pairs and their bigger three-part versions, each ticking the first time you switch it on. You know which combinations you have never tried.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "big",
+       "text": "A free bench with no job card, where you pick any bench condition and the game keeps your highest and lowest number for each stat. You can experiment without a target.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "big",
+       "text": "Two-rover jobs that need two builds to reach a total together without sharing a part, each proved possible. You plan across two benches.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "big",
+       "text": "Changing-room jobs where one build has to pass on two bench conditions at once. You get a tighter puzzle from the same parts.",
+       "answered": false
+      },
+      {
+       "n": 11,
+       "tag": "small",
+       "text": "Part tiles that show their numbers as this bench changes them, with the plain numbers on request. You no longer add the room rule in your head.",
+       "answered": false
+      },
+      {
+       "n": 12,
+       "tag": "small",
+       "text": "A coolest-pass mark beside the lightest-pass one. You get a second tidy goal on a job you already passed.",
+       "answered": false
+      },
+      {
+       "n": 13,
+       "tag": "small",
+       "text": "Name a filed build. Your favourites are easy to find in the Build Book.",
+       "answered": false
+      },
+      {
+       "n": 14,
+       "tag": "small",
+       "text": "A picture of the headline number growing step by step, one bar per part, bonus and conversion. The Why list becomes something you can see at a glance.",
+       "answered": false
+      },
+      {
+       "n": 15,
+       "tag": "small",
+       "text": "Found and total counts on each job button in the chapter row. You spot which benches still hide builds.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "LDP",
+     "title": "Loadout Lab: made for you",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "A hangar of Broken builds where each of the 40 stamps parks its absurd rover on a stand with its record number. You collect every one of your build breaks.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "small",
+       "text": "A progress window that opens over the bench with jobs, passes, stamps and parts under one percentage. You get the game-menu view you like.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "big",
+       "text": "Quill shows feelings with a lamp and posture, and gains one new attachment per finished chapter. You grow a companion that barely needs words.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "big",
+       "text": "After each chapter a rover goes out on a short branching radio mission, you choose which filed build to send, and you can replay it with another. You get a story made from your own collection.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "An optional short-handed medal for passing with one slot left empty, offered only on jobs where the solver says it can be done. You get a harder goal that never blocks anything.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "A top-shelf wall of the highest value each stat can ever reach on any bench, ticked when you build it. You hunt for the absolute ceiling.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "big",
+       "text": "A two-person bench by invite link: one sees the job card and room rule, the other sees the parts. You talk each other into a pass.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "A phone view that shows one slot's six parts at a time with the numbers pinned at the top. It plays one-handed from bed.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "The rover drawing shows its numbers: bigger wheels for speed, a fuller cargo bed for haul, a glow for heat, with numbers still beside it. You read a build as a picture.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A finish-the-page button that takes you to the job with the fewest passes left to find. It gives a three-hour night a route to 100%.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "GL",
+     "title": "Glitch Hunter: general ideas",
+     "items": [
+      {
+       "n": 1,
+       "tag": "small",
+       "text": "Faint numbered footprints showing where you have walked this attempt. You can see the order of your own moves on the board.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "small",
+       "text": "When a rule breaks, show the board just before and just after side by side with the two squares outlined. You see exactly what happened in that one move.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "Tap a line on the rule card to light the things in the room it talks about. New players connect the words to the board.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "A logged count such as 1 of 2 on each room in the picker once you have found its first glitch. You know which rooms still hide something.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "big",
+       "text": "A seventh quirk, Sign Flip, where a number or direction is read backwards, with six new rooms proved by the solver. You get a new kind of fault to hunt.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "big",
+       "text": "A new wing with ice floors and paired teleport pads, each with a posted rule and flawed versions of it. You get new things to break.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "big",
+       "text": "A patch step after a find: choose which of three one-line fixes would stop it, then watch your replay fail. You learn why the bug happened.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "big",
+       "text": "Chain rooms where one glitch only appears by first using another, proved by the solver. You get the hardest hunts for those who want them.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "Swipe on the board to move on a phone, keeping the arrow buttons. Long routes are quicker.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "Add three more famous-glitch cards, one unlocked per chapter and kept as bonus pages in the Glitch Log, each with its source. You collect real stories too.",
+       "answered": false
+      },
+      {
+       "n": 11,
+       "tag": "small",
+       "text": "Tap a Defect Wall poster to list every room where you caught that fault and replay any of them. The wall becomes an index.",
+       "answered": false
+      },
+      {
+       "n": 12,
+       "tag": "small",
+       "text": "Your own tick on each rule of the card to mark it as already tried, saved per room. You keep your place in a big hunt.",
+       "answered": false
+      },
+      {
+       "n": 13,
+       "tag": "big",
+       "text": "A quirk switch for finished rooms that turns on a different fault and keeps what you find as bonus pages, only where the solver says something new appears. Old rooms become new puzzles.",
+       "answered": false
+      },
+      {
+       "n": 14,
+       "tag": "small",
+       "text": "Type or paste a move string such as RRDDG to run it from the start, then stop wherever you like. You repeat a long set-up without tapping it out again.",
+       "answered": false
+      },
+      {
+       "n": 15,
+       "tag": "small",
+       "text": "A small mark on log pages found in the fewest moves, with a count of them. You can tidy old finds.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "GLP",
+     "title": "Glitch Hunter: made for you",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "A tiny test robot waits in the corner of each room, tilts its head at a glitch and collects a sticker for each quirk. You get a quiet companion.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "The last tester's messages turn up as you log faults, leading to an optional branching thread about why they left, with choices you can revisit. You get a story that your log unlocks.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "A shelf of 56 small figurines, one for each glitch, such as a box stuck in a wall. You collect one of every bug.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "Dry company patch notes after each chapter claiming your bugs were features. You get the dark humour in two lines.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "big",
+       "text": "Push-it-further records after a find: how many keys, how high a meter or how far out of the map you can get, with one record per room. You get to really break a room, not just once.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "A phone layout with the arrows under your thumb and the rule card behind one button. It is comfortable in bed.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "big",
+       "text": "A two-person test by invite link where one reads the rule card and the other sees the room. You have to describe it to each other.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "An optional old-monitor look with scan lines and a slow flicker, off by default. The lab gets a mood your computer can switch off.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "big",
+       "text": "An optional night wing where the faults feel eerie, such as a door that remembers you or a second you, with no jump scares and a plain cause at the end. You get an anomaly hunt.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A 100 percent card listing exactly what is left: pages, decoys and clean exits, with a bar. You can see the finish.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "MU",
+     "title": "Space Museum: general ideas",
+     "items": [
+      {
+       "n": 1,
+       "tag": "small",
+       "text": "A game mark and name band on every object that came from another game. Sixteen repeated shapes become easy to tell apart.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "A drawing of its own for each game's biggest achievement, such as a real lighthouse lamp or a tiny rover. The best things you earned look special.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "big",
+       "text": "An open-hours walk that moves through all twelve rooms showing your arrangement and the visitor notes, with no tasks. You can enjoy what you made.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "One overview page showing all twelve rooms small, exactly as arranged. You see the whole museum at once.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "Keep two layouts per room and switch between them. You can rearrange without losing the one that lit the lamp.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "On request, outline the placed object that is breaking an unmet brief. You find the odd one out quickly.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "small",
+       "text": "Sort the tray by name, game, date earned or size. A large collection stays usable.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "A tray filter for objects not on display anywhere. You can find what has never been shown.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "big",
+       "text": "A second wing of six rooms with new brief kinds, such as eras in order or no two matching themes side by side. You get new arranging puzzles.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A button on each object card that opens the game it came from. You can go and earn its neighbours.",
+       "answered": false
+      },
+      {
+       "n": 11,
+       "tag": "big",
+       "text": "A catalogue of every object still to be earned, shown as silhouettes grouped by game with how to get each. You know what completes the collection.",
+       "answered": false
+      },
+      {
+       "n": 12,
+       "tag": "big",
+       "text": "Small invented visitors stand beside the object they are talking about. The rooms feel lived in.",
+       "answered": false
+      },
+      {
+       "n": 13,
+       "tag": "big",
+       "text": "Optional special exhibitions that can be opened at any time, such as a sea show or a one-game retrospective, each with its own plaque. You get new reasons to curate after the last lamp.",
+       "answered": false
+      },
+      {
+       "n": 14,
+       "tag": "small",
+       "text": "Tap a slot to zoom into it on a phone, with the object's name and card. Small cases are easier to use.",
+       "answered": false
+      },
+      {
+       "n": 15,
+       "tag": "small",
+       "text": "From an object card, list the unmet briefs it would help and jump to the room. A new find has somewhere to go.",
+       "answered": false
+      },
+      {
+       "n": 16,
+       "tag": "big",
+       "text": "Benches, rugs and plants unlocked by finds that you can set freely and that no brief counts. You can decorate for looks.",
+       "answered": false
+      },
+      {
+       "n": 17,
+       "tag": "small",
+       "text": "A short unpacking animation for new arrivals, skippable and off under reduced motion. New objects feel like a delivery.",
+       "answered": false
+      },
+      {
+       "n": 18,
+       "tag": "small",
+       "text": "A tidy button that lines a room up by size or era. You get a neat starting point to adjust.",
+       "answered": false
+      },
+      {
+       "n": 19,
+       "tag": "big",
+       "text": "An export of one room as a single picture with its sign and labels, made on your own device. You keep a record of a favourite room.",
+       "answered": false
+      },
+      {
+       "n": 20,
+       "tag": "small",
+       "text": "A label word list that grows as finds arrive. Later cases can say more than the first ones.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "MUP",
+     "title": "Space Museum: made for you",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "A low-poly display for each game that grows with how much of it you have finished, such as more trees or deeper water. Your completion turns into scenery.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "A small caretaker robot that dusts, stops by the things it likes and shows it with a lamp. You get company that does not talk.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "A sticker wall with a percentage for each game's objects and one overall, kept apart from the museum's own 100 percent. You see every gap.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "big",
+       "text": "Matching sets of three finds that combine into one large centrepiece. You collect toward something you can see.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "An after-hours view where the ring is dark except for lit lamps and a torch that follows your pointer, switchable. It suits late nights.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "big",
+       "text": "A crew cabin that you furnish from a crate with no written brief, where getting it right tells that person's story. You get calm unpacking with a small mystery.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "big",
+       "text": "Letters from the last curator arrive as lamps light, with replies you can change later. You get an optional branching story.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "A proud-five case in the Atrium for your favourite objects from any game, with no rules. It shows what you care about.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "Choose one unmet lamp, arrangement and find as tonight's three, shown over the room. You always have three loose goals.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A PC view where the room fills the screen and the tray opens as a window over it. It feels like a game rather than a page.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "QP",
+     "title": "The Quiet Program: general ideas",
+     "items": [
+      {
+       "n": 1,
+       "tag": "small",
+       "text": "Tap an earlier beat in the history to see on the net where each message was then. You find the beat where the plan went wrong.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "small",
+       "text": "Hover or long-press an advice line to see a faint arrow for where it would send the message. Station names are easier to follow.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "Tap a message to light the station it is at and the stations it wants. Big nets are easier to read.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "A tiny worked example for each of Wick's four habits, opened from the fault card. You learn a habit by seeing it once.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "big",
+       "text": "A fifth habit, Last word first, where Wick carries out a beat's lines from the bottom up, with new proved Evenings. Order becomes the puzzle.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "big",
+       "text": "Forecast Evenings where a posted line breaks or mends at a named beat. You plan around a change you can see coming.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "big",
+       "text": "Reply Evenings where a delivered message sends an answer back the same night. Routes have to work both ways.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "big",
+       "text": "A long Night Round across all fourteen stations with five or six messages, proved solvable. You get a finale-sized routing puzzle.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "A mailbag that keeps every delivered message with who sent it and who got it, with a percentage. The post becomes a second collection.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "Choose a send by tapping the message and then a neighbouring station, keeping the buttons. It is faster on a phone.",
+       "answered": false
+      },
+      {
+       "n": 11,
+       "tag": "small",
+       "text": "Zoom and pan for the fourteen-station net on small screens. Late chapters stay readable.",
+       "answered": false
+      },
+      {
+       "n": 12,
+       "tag": "small",
+       "text": "A star in the Evening picker where you matched the fewest lines. You see which ones still have a shorter way.",
+       "answered": false
+      },
+      {
+       "n": 13,
+       "tag": "big",
+       "text": "A two-caller set where Wick handles post from both ends of the net with a separate line budget for each. You coordinate two plans.",
+       "answered": false
+      },
+      {
+       "n": 14,
+       "tag": "big",
+       "text": "After an ending, the net map changes to show what that choice left behind. Each ending has something to look at.",
+       "answered": false
+      },
+      {
+       "n": 15,
+       "tag": "small",
+       "text": "An ending shelf that lets you reread any ending you have reached and names the ones left. You do not lose the words.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "QPP",
+     "title": "The Quiet Program: made for you",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "Short optional radio talks between chapters where your answers build Wick's trust and change what it chooses to keep. You get a branching friendship.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "A late optional thread where Wick notices you route the way it once did and asks if you are an older copy of it. You get a quiet parallel-self twist.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "big",
+       "text": "At the end of a chapter you may help Wick mend one habit, so optional replays play without it. You repair someone rather than only using them.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "Wick's three lamps make small gestures, such as a slow dim or a double blink, with the mood also in words. It can show feelings without talking.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "big",
+       "text": "A drawn desk where the forty keepsakes sit as objects you can pick up and reread. Your collection becomes a place.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "A line after a delivery saying what the message did for the person who got it. You see that you helped.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "big",
+       "text": "A tired courier character who once ran the net badly and regrets it, told through fragments, neither hero nor villain. You get a flawed, quiet person to piece together.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "A play-the-chapter mode that moves straight to the next Evening with one Wick line between. It suits a long night.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "A messages-and-deadlines window that opens over the net on PC. It feels like a mission view.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "Dry, faded station signs that fill in as each station lights, such as closed for lunch since spring. You get small jokes to collect.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "NC",
+     "title": "Night Cameras: general ideas",
+     "items": [
+      {
+       "n": 1,
+       "tag": "small",
+       "text": "Flip between this frame and the one before with one key or a long press. Small changes are easy to spot.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "small",
+       "text": "A contact strip showing one camera's twelve frames at once. You find the moment without stepping through.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "A play button that steps through the frames at a chosen speed, off under reduced motion. You can watch the night and pause when something moves.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "big",
+       "text": "After closing a case, replay the true night on the floor plan frame by frame. You see how it all fitted together.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "An opt-in button that marks Not seen for every person in the empty rooms you are looking at. It removes repetitive tapping.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "Show your noted route for one person as a line on the floor plan. Gaps in their night stand out.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "big",
+       "text": "A seventh area, a rooftop greenhouse with ladders and vents, with six new proved cases. You get a new place to learn.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "big",
+       "text": "Door logs as a second kind of clue that names a frame but not a person. You combine what you saw with what was recorded.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "big",
+       "text": "Cases where one regular's statement is honestly mistaken and the cameras show which part. You test a memory against footage.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A file page for each regular with their habits, rooms they avoid and cases they were in. You learn the cast as you go.",
+       "answered": false
+      },
+      {
+       "n": 11,
+       "tag": "small",
+       "text": "Group the Night Book by area or by person, with a count for each. You can reread one regular's nights together.",
+       "answered": false
+      },
+      {
+       "n": 12,
+       "tag": "big",
+       "text": "Endless quiet shifts generated and checked by the same solver. There is more after the thirty-six.",
+       "answered": false
+      },
+      {
+       "n": 13,
+       "tag": "small",
+       "text": "A camera-count mark in the case picker showing which cases you closed with the fewest cameras. You know which to play again.",
+       "answered": false
+      },
+      {
+       "n": 14,
+       "tag": "small",
+       "text": "Pinch or tap to enlarge the monitor on a phone. Objects are easier to see.",
+       "answered": false
+      },
+      {
+       "n": 15,
+       "tag": "small",
+       "text": "Pin a camera beside the one you are watching. Two rooms can be followed together.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "NCP",
+     "title": "Night Cameras: made for you",
+     "items": [
+      {
+       "n": 1,
+       "tag": "small",
+       "text": "A hidden-regulars album that fills when you catch Soot the cat or Dot the pigeon in a frame, with a percentage. You collect sightings.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "Optional spot-the-change nights where one or two odd details have to be found before the cause, all explained at the end. You get the anomaly-hunt feel.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "big",
+       "text": "An investigator's kit that grows as cases close: a timeline ruler, a coverage overlay and a frame flip, each optional. Learning makes the desk easier.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "big",
+       "text": "A two-person desk by invite link: one watches the cameras and the other keeps the plan and notes. You argue about what was seen.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "A PC view where the monitor fills the screen and the plan and notes open as windows over it. It feels like sitting at the desk.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "Camera buttons in a thumb row under the picture, with a swipe to step frames. It works lying down.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "small",
+       "text": "A line on the result card saying who can stop worrying now. You solve cases to help somebody.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "A short shift that offers one two-camera case you have not closed. It suits under twenty minutes.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "big",
+       "text": "A desk that you decorate with one keepsake from each closed case. Finished nights stay around you.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A clean-seal wall with one window per case that lights up as you earn it. You can see exactly how close 100 percent is.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "TS",
+     "title": "Three Sides of the Story: general ideas",
+     "items": [
+      {
+       "n": 1,
+       "tag": "small",
+       "text": "An endings shelf where every ending you have reached can be reread, with blank places showing which thread the others belong to. You keep what you found.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "A branch map for each thread showing the answers taken and the ones still untried. You can see what is left to explore.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "A reservoir line chart with one lane per person, day by day, hidden on Hard. The week's decisions become a picture.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "A ripple mark on any message that exists because of a choice made in another thread. You notice how one person's week touches another's.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "A button that jumps forward to the next scene you have not seen, keeping your earlier answers. Replays are quicker.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "Notebook entries with a link back to the scene where you first met them. You can check what was said.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "big",
+       "text": "A second week, when rain arrives, where the same three deal with what they did. The story continues.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "big",
+       "text": "Choose which ending each person brings into the Council and see how the meeting changes. You test other weeks without replaying them.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "big",
+       "text": "A town picture that changes with your choices, such as wilting rows, a tanker queue or clinic lights. You see the effects, not only the words.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "One simple picture on the fact cards that are about shares or losses. The figures are easier to take in.",
+       "answered": false
+      },
+      {
+       "n": 11,
+       "tag": "small",
+       "text": "A promises list showing who promised what to whom and whether it was kept on this path. You follow the trust between them.",
+       "answered": false
+      },
+      {
+       "n": 12,
+       "tag": "small",
+       "text": "On request, one line before a choice on what each of the other two would want. You weigh all three views.",
+       "answered": false
+      },
+      {
+       "n": 13,
+       "tag": "small",
+       "text": "A council minutes page after the meeting listing what was decided and what each person gave up. The ending is clear at a glance.",
+       "answered": false
+      },
+      {
+       "n": 14,
+       "tag": "small",
+       "text": "A drawn bucket split showing who got water in your ending. Fairness becomes visible.",
+       "answered": false
+      },
+      {
+       "n": 15,
+       "tag": "big",
+       "text": "An optional short thread for Sam the tanker driver, seeing the ten moments from the road. You get a view from someone with no side.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "TSP",
+     "title": "Three Sides of the Story: made for you",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "An optional night thread for Inspector Voss, who reads meters in the dark, is tired and does the right thing badly. You get a quiet, flawed person.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "small",
+       "text": "After each ending, one line on what this person got right and one on what they got wrong. Nobody is left as the hero.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "A postcard for each of the thirty moment versions, kept in an album with a percentage. You collect every side.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "big",
+       "text": "Each ending places a small landmark on a town map that fills as you find all twelve. Short stories build one picture.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "A dry local radio host who reads the day's bulletin between threads. You get dark humour in a sentence.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "big",
+       "text": "Friends by invite link each live one person's week and meet in one Council with all three sets of choices. You argue it out together.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "small",
+       "text": "Answer buttons at the bottom of a phone screen with the reservoir pinned at the top. You can read it in bed one-handed.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "big",
+       "text": "A hidden late message from someone who seems to have lived this week already, leading to one extra ending. You get a secret to piece together.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "A short-visit option that plays one day and ends on a clear stopping line. It fits under twenty minutes.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A night theme of warm amber text on deep slate with strong contrast. It is moody and still readable.",
+       "answered": false
+      }
+     ]
     }
    ]
   },
