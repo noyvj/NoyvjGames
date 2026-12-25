@@ -7,6 +7,7 @@ from canopy_records import finds_found
 from canopy_effects import current_perfect_streak_multiplier
 from canopy_helpers import _el, _plot_ref, _shared_announce
 from canopy_rules import (
+    in_planting_season, planting_hint_text,
     ACCRUING_STATES, BARE, REPLANTING, SEASONS, SEASON_CYCLE_TICKS, SEASON_GROWTH_MULTIPLIER, SEASON_ICON,
     SEASON_LABEL, STATE_LABEL, current_season, ticks_until_next_season,
 )
@@ -32,6 +33,10 @@ def render_season_indicator():
             f"{SEASON_ICON[season]} {SEASON_LABEL[season]} "
             f"· {ticks_until_next_season()} ticks to {SEASON_LABEL[next_season]}"
         )
+    hint_el = _el("planting-hint")  # R4-CA-12: the season strip says when the chosen planting does best
+    if hint_el is not None:
+        hint_el.innerText = planting_hint_text(runstate.species_choice)
+        hint_el.className = "planting-hint planting-hint--now" if in_planting_season(runstate.species_choice) else "planting-hint"
     weather = weather_at(runstate.forest_tick)
     weather_el = _el("weather-text")
     if weather_el is not None:

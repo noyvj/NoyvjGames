@@ -776,3 +776,8 @@ html[data-season="winter"] .ambient-bg { filter: hue-rotate(35deg) saturate(0.55
 /* R4-CA-11: tree rings */
 .tree-rings-svg { display: block; width: 120px; max-width: 40vw; margin: 0.4rem auto; }
 #tree-rings p { text-align: center; }
+
+/* R4-CA-12: planting season hint */
+.planting-hint { display: block; font-size: 0.82rem; flex-basis: 100%; }
+.planting-hint--now { font-weight: 700; }
+.planting-hint--now::before { content: "\2713  "; }

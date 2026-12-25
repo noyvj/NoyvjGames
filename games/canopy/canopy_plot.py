@@ -11,7 +11,7 @@ from canopy_effects import (
 )
 from canopy_rules import (
     ACCRUING_STATES, BARE, BASE_ACCRUAL, BIODIVERSITY_ACCRUAL_PER_TICK, BIODIVERSITY_WILDLIFE_THRESHOLD,
-    CLEAR_CUT_HEAL_TICKS, MATURITY_TICKS, MIN_PRODUCTIVITY_MULTIPLIER, PARTNER_RECOVERY_TICKS,
+    CLEAR_CUT_HEAL_TICKS, IN_SEASON_RECOVERY_FACTOR, in_planting_season, MATURITY_TICKS, MIN_PRODUCTIVITY_MULTIPLIER, PARTNER_RECOVERY_TICKS,
     PARTNER_SHARE_RATIO, PRESERVED, RECOVERED, RECOVERY_TICKS, REPLANTING, SEASON_CYCLE_TICKS,
     SPECIALIST_BIODIVERSITY_MULTIPLIER, SPECIALIST_ECONOMIC_VALUE_MULTIPLIER, SPECIALIST_MIN_TICKS_INTACT,
     SPECIALIZATION_BIODIVERSITY, SPECIALIZATION_ECONOMIC, SPECIES, SPECIES_STANDARD, SYNERGY_REPLANT_FACTOR,
@@ -213,6 +213,8 @@ class Plot:
         if self.region == "main" and mature_neighbour_count(self):  # GB-5: a mature neighbour shelters the seedling
             base_ticks = max(1, int(round(base_ticks * SYNERGY_REPLANT_FACTOR)))
         self.replant_ticks_remaining = species_recovery_ticks(self.species or SPECIES_STANDARD, base_ticks)
+        if self.region == "main" and in_planting_season(self.species):  # R4-CA-12
+            self.replant_ticks_remaining = max(1, int(round(self.replant_ticks_remaining * IN_SEASON_RECOVERY_FACTOR)))
         self.replant_ticks_total = max(RECOVERY_TICKS, self.replant_ticks_remaining)
         self.partner_share = PARTNER_SHARE_RATIO if partner else 0.0
         return True

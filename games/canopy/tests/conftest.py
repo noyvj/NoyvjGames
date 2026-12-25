@@ -124,6 +124,7 @@ ELEMENT_IDS = [
     # GB batch 1: season indicator, tier title, Tend, undo, names, Almanac
     "season-indicator",
     "season-text",
+    "planting-hint",
     "weather-text",
     "perfect-streak-text",
     "forest-visual",
