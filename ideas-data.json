@@ -743,6 +743,21 @@
        "n": "Af1",
        "text": "**Aftermath: an old run number that was already paid pays nothing when replayed. Should the page say why?** Recommended: yes, one short line.",
        "answered": false
+      },
+      {
+       "n": "So6",
+       "text": "**SOL is over its load-size budget (set before the round 4 features). Raise the budget, or load the \"More\" views only when opened?** Recommended: load them only when opened.",
+       "answered": false
+      },
+      {
+       "n": "So7",
+       "text": "**SOL: loaded saves now cap buildings at 100,000 per world (huge numbers froze the panels). OK?** Recommended: yes.",
+       "answered": false
+      },
+      {
+       "n": "So8",
+       "text": "**SOL: should trade routes be able to point at worlds that are still locked?** Recommended: no, unlocked worlds only.",
+       "answered": false
       }
      ]
     }

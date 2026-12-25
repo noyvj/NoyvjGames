@@ -633,3 +633,15 @@ Recommended: yes, a crate is a gift.
 ### Af1. Aftermath: an old run number that was already paid pays nothing when replayed. Should the page say why?
 
 Recommended: yes, one short line.
+
+### So6. SOL is over its load-size budget (set before the round 4 features). Raise the budget, or load the "More" views only when opened?
+
+Recommended: load them only when opened.
+
+### So7. SOL: loaded saves now cap buildings at 100,000 per world (huge numbers froze the panels). OK?
+
+Recommended: yes.
+
+### So8. SOL: should trade routes be able to point at worlds that are still locked?
+
+Recommended: no, unlocked worlds only.
