@@ -4,10 +4,13 @@ rules are here; grove-*.js draws them. Nothing here is timed and nothing can be 
 import json
 
 import canopy_runstate as runstate
-from canopy_forestlog import WILDLIFE_SPECIES, wildlife_species_for_plot
+from canopy_achievements import ACHIEVEMENT_CHECKS, ACHIEVEMENT_PROGRESS, achievement_ledger
+from canopy_forestlog import WILDLIFE_SPECIES, species_seen, wildlife_species_for_plot
 from canopy_helpers import _gb_hash, event_listeners, plot_coordinate_label
 from canopy_journal import grove_add, grove_count, grove_get, grove_set
-from canopy_rules import ACCRUING_STATES, MATURITY_TICKS, REPLANTING
+from canopy_rules import (
+    ACCRUING_STATES, BARE, MATURITY_TICKS, PRESERVED, RECOVERED, REPLANTING, SEASONS, current_season,
+)
 
 # --- R4-PC-16: the routine card --------------------------------------------------------------------------------------
 CHORES = (
@@ -273,3 +276,83 @@ def _nursery_listener(kind, index):
 
 
 event_listeners.append(_nursery_listener)
+
+
+# --- R4-PC-15: the explorer achievements -----------------------------------------------------------------------------
+EXPLORER_STATES = (PRESERVED, BARE, REPLANTING, RECOVERED)
+EXPLORER_ACTIVITY_GOAL = 10
+EXPLORER_IDS = (
+    "explorer_hands", "explorer_answers", "explorer_bond", "explorer_seasons", "explorer_year_round",
+    "explorer_faces", "explorer_seeds", "explorer_neighbours", "explorer_curious",
+)
+
+
+def explored(prefix):
+    """The things of one sort tried so far ("act", "season", "work", "state", "species")."""
+    return {tag.split(":", 1)[1] for tag in grove_get("explored", []) if tag.startswith(prefix + ":")}
+
+
+def _explore(*tags):
+    known = grove_get("explored", [])
+    new = [t for t in tags if t not in known]
+    if new:
+        grove_set("explored", known + new)
+
+
+def _explorer_listener(kind, index):
+    plot = runstate.plots[index] if type(index) is int and 0 <= index < len(runstate.plots) else None
+    if kind in ("tend", "replant", "clear"):
+        _explore("act:" + kind)
+        if kind != "clear":
+            _explore("work:" + current_season())
+        if kind == "replant" and plot is not None:
+            _explore("species:" + (plot.species or "standard"))
+    if kind == "tick" or kind in ("tend", "replant", "clear"):
+        tags = ["season:" + current_season()]
+        tags += ["state:" + p.state for p in runstate.plots if not p.blocked]
+        if runstate.stakeholder_grants_count:
+            tags.append("act:grant")
+        if runstate.stakeholder_declines_count:
+            tags.append("act:decline")
+        if runstate.adopted_plot_index is not None:
+            tags.append("act:adopt")
+        if any(p.specialization for p in runstate.plots):
+            tags.append("act:specialize")
+        if runstate.total_replants:
+            tags.append("act:replant")
+        if any(p.clear_count for p in runstate.plots):
+            tags.append("act:clear")
+        _explore(*dict.fromkeys(tags))
+
+
+def _did(*names):
+    return set(names) <= explored("act")
+
+
+_EXPLORER_GOALS = {
+    "explorer_seasons": (lambda: len(explored("season")), len(SEASONS)),
+    "explorer_year_round": (lambda: len(explored("work")), len(SEASONS)),
+    "explorer_faces": (lambda: len(explored("state")), len(EXPLORER_STATES)),
+    "explorer_seeds": (lambda: len(explored("species") & set(NURSERY_KINDS)), len(NURSERY_KINDS)),
+    "explorer_neighbours": (lambda: len(species_seen()), len(WILDLIFE_SPECIES)),
+    "explorer_curious": (lambda: len(grove_get("opened", [])), EXPLORER_ACTIVITY_GOAL),
+}
+
+ACHIEVEMENT_CHECKS.update({
+    "explorer_hands": lambda: _did("clear", "replant", "tend"),
+    "explorer_answers": lambda: _did("grant", "decline"),
+    "explorer_bond": lambda: _did("adopt", "specialize"),
+})
+ACHIEVEMENT_CHECKS.update({
+    name: lambda count=count, goal=goal: count() >= goal for name, (count, goal) in _EXPLORER_GOALS.items()
+})
+ACHIEVEMENT_CHECKS["explorer_complete"] = lambda: all(
+    ACHIEVEMENT_CHECKS[name]() or name in achievement_ledger for name in EXPLORER_IDS
+)
+ACHIEVEMENT_PROGRESS.update({
+    name: lambda count=count, goal=goal: (min(count(), goal), goal) for name, (count, goal) in _EXPLORER_GOALS.items()
+})
+ACHIEVEMENT_PROGRESS["explorer_complete"] = lambda: (
+    sum(ACHIEVEMENT_CHECKS[n]() or n in achievement_ledger for n in EXPLORER_IDS), len(EXPLORER_IDS))
+
+event_listeners.append(_explorer_listener)

@@ -159,6 +159,56 @@
       "id": "two_maps",
       "label": "Two Maps",
       "description": "Finish Expeditions on two different seeds."
+    },
+    {
+      "id": "explorer_hands",
+      "label": "Trail Head",
+      "description": "Clear, replant and tend a plot."
+    },
+    {
+      "id": "explorer_answers",
+      "label": "Both Answers",
+      "description": "Grant one community request and decline another."
+    },
+    {
+      "id": "explorer_bond",
+      "label": "Close Bond",
+      "description": "Adopt a tree and specialize a plot."
+    },
+    {
+      "id": "explorer_seasons",
+      "label": "Turning Year",
+      "description": "See all four seasons."
+    },
+    {
+      "id": "explorer_year_round",
+      "label": "A Hand in Every Season",
+      "description": "Tend or replant in all four seasons."
+    },
+    {
+      "id": "explorer_faces",
+      "label": "Every Face",
+      "description": "See a plot in every state: standing, cleared, replanting and regrown."
+    },
+    {
+      "id": "explorer_seeds",
+      "label": "Every Seed",
+      "description": "Plant every species."
+    },
+    {
+      "id": "explorer_neighbours",
+      "label": "All the Neighbours",
+      "description": "Have every animal arrive in your forest."
+    },
+    {
+      "id": "explorer_curious",
+      "label": "Curious Keeper",
+      "description": "Open ten different activities."
+    },
+    {
+      "id": "explorer_complete",
+      "label": "Explorer",
+      "description": "Earn the other nine explorer achievements."
     }
   ]
 }
