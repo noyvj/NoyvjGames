@@ -3,6 +3,7 @@
 loaded save and a played one can never disagree. All are reachable without luck and none is hidden
 (easy to 100%)."""
 
+import levels
 from answers import PLACE_KEYS, is_right, tally_truth, turning_truth
 from bridge import MARKERS
 from compound import COMPONENTS
@@ -29,7 +30,7 @@ ACHIEVEMENTS = (
     ("who_is_calling", "Who Is Calling", "Name both senders on the Evidence board.", "Two callers with no mouths, and you know them both."),
 )
 
-SCENES_PULSE = 6
+SCENES_PULSE = 6            # the standard curriculum; levels.py has the other contact settings
 SCENES_COMPOUND = 4
 SHOWN_GLYPHS = {"ko", "mo", "mu", "to"}
 
@@ -60,7 +61,7 @@ def earned(state, station, tray):
         got.add("third_contact")
     if all(state.bridge_notebook.entries.get(letter) == role for letter, role in MARKERS.items()):
         got.add("markers_known")
-    if state.scenes_seen >= SCENES_PULSE and state.compound_scenes_seen >= SCENES_COMPOUND:
+    if state.flags.get("heard_all") or levels.heard_all(state):
         got.add("patient_listener")
     if state.contact.get("tally"):
         got.add("fourth_contact")

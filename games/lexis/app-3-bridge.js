@@ -23,7 +23,7 @@
   // One token of a message: a noun (two-part sign), a small sign (marker), or a number (pulses).
   function tokenOfMessage(token) {
     if (NUMBER_TOKEN.test(token)) return tokenNode(token);
-    if (token.length === 1 && (A.view.components || {})[token] && "pnq".indexOf(token) !== -1) return markerNode(token);
+    if (token.length === 1 && (A.view.components || {})[token] && "pnqr".indexOf(token) !== -1) return markerNode(token);
     if ((A.view.components || {})[token[0]] !== undefined) return glyphNode(token);
     var other = document.createElement("span");
     other.textContent = token;
@@ -149,8 +149,12 @@
     fillOnce($("b-noun-buttons"), A.view.nouns.join(","), function (holder) {
       A.view.nouns.forEach(function (glyph, index) { bridgeButton(holder, glyphNode(glyph), "Add thing " + (index + 1) + " to your message", glyph); });
     });
-    fillOnce($("b-marker-buttons"), A.view.markers.join(",") || "-", function (holder) {
-      A.view.markers.forEach(function (letter, index) { bridgeButton(holder, markerNode(letter), "Add small sign " + (index + 1) + " to your message", letter); });
+    var markers = A.withDecoys(A.view.markers);
+    fillOnce($("b-marker-buttons"), markers.join(",") || "-", function (holder) {
+      markers.forEach(function (letter) {
+        var index = (ordinalIn(A.view.markers, letter) || A.view.markers.length + 1) - 1;
+        bridgeButton(holder, markerNode(letter), "Add small sign " + (index + 1) + " to your message", letter);
+      });
       if (!A.view.markers.length) holder.textContent = "None yet.";
     });
     fillOnce($("b-number-buttons"), A.view.numbers.join(","), function (holder) {

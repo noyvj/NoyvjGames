@@ -67,6 +67,9 @@
     if (result.right !== undefined) return result;   // a confirm: not a view
     A.view = result;
     render();
+    ["gentle", "standard", "sharp"].forEach(function (setting) {
+      $("contact-" + setting + "-button").setAttribute("aria-pressed", String(result.contact_setting === setting));
+    });
     renderTip();
     lsSet(PLANET_KEY, A.currentPlanet);       // for "Previously on Marigold" next visit
     if (ladder) ladder.refresh();
@@ -129,6 +132,13 @@
   }
 
   function wireCompound() {
+    ["gentle", "standard", "sharp"].forEach(function (setting) {
+      $("contact-" + setting + "-button").addEventListener("click", function () {
+        A.outgoingGlyph = "";                       // a half-built message may hold a spare sign
+        A.outgoingMessage = [];
+        send({ action: "set_setting", setting: setting });
+      });
+    });
     $("tab-pulse").addEventListener("click", function () { A.currentPlanet = "pulse"; send({ action: "open" }); });
     $("tab-compound").addEventListener("click", function () { A.currentPlanet = "compound"; send({ action: "open" }); });
     guard("c-next-scene-button", function () { send({ action: "next_scene" }); });

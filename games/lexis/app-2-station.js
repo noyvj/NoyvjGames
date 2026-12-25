@@ -258,6 +258,13 @@
     return added.length ? "arrives: " + added.join(", ") : "no change";
   }
 
+  // Sharp contact (R4-PX-30) slips a spare sign in among the ones you build with.
+  function withDecoys(real) {
+    var list = real.slice();
+    if (list.length) (A.view.decoys || []).forEach(function (code) { list.splice(Math.min(2, list.length), 0, code); });
+    return list;
+  }
+
   function renderCompound() {
     var tray = $("c-tray");
     tray.textContent = "";
@@ -330,8 +337,11 @@
     setEnabled("c-send-button", Boolean(A.outgoingGlyph));
     setEnabled("c-back-button", Boolean(A.outgoingGlyph));
     setEnabled("c-clear-button", Boolean(A.outgoingGlyph));
-    fillOnce($("c-part-buttons"), A.view.letters.join(","), function (holder) {
-      A.view.letters.forEach(function (code, index) {
+    var parts = withDecoys(A.view.letters);
+    fillOnce($("c-part-buttons"), parts.join(","), function (holder) {
+      parts.forEach(function (code) {
+        // The sign's number in the notebook; a spare sign gets the next number along.
+        var index = (ordinalIn(A.view.letters, code) || A.view.letters.length + 1) - 1;
         var btn = document.createElement("button");
         btn.type = "button";
         btn.appendChild(partSvg(code));
@@ -345,5 +355,5 @@
   // what the other parts use (see the File map in CLAUDE.md)
   A.glyphNode = glyphNode; A.partSvg = partSvg; A.renderCompound = renderCompound;
   A.renderNotebook = renderNotebook; A.renderScenes = renderScenes; A.renderStation = renderStation;
-  A.renderTabs = renderTabs; A.renderTransmit = renderTransmit; A.seenTokens = seenTokens;
+  A.withDecoys = withDecoys; A.renderTabs = renderTabs; A.renderTransmit = renderTransmit; A.seenTokens = seenTokens;
 })();

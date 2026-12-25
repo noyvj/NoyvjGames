@@ -46,6 +46,7 @@ import deduce_compound
 import far
 import hail
 import info
+import levels
 import museum
 import report
 import rooms
@@ -87,10 +88,22 @@ stock = Stock()
 _settled_cache = {}
 
 
+def _scenes(planet):
+    """The transmissions of planets 1 to 3 at the contact setting in play (SCENES, CSCENES and BSCENES above are
+    the standard ones)."""
+    return levels.scenes(planet if planet in ("compound", "bridge") else "pulse", state.setting)
+
+
+def _seen(planet):
+    """How many of them have been received (a count kept from a longer setting is read as "all")."""
+    count = {"compound": state.compound_scenes_seen, "bridge": state.bridge_scenes_seen}.get(planet, state.scenes_seen)
+    return min(count, len(_scenes(planet)))
+
+
 def _settled(planet, k):
-    key = (planet, k)
+    key = (state.setting, planet, k)
     if key not in _settled_cache:
-        scenes = {"compound": CSCENES, "bridge": BSCENES}.get(planet, SCENES)[:k]
+        scenes = _scenes(planet)[:k]
         check = {"compound": deduce_compound.determinate, "bridge": deduce_bridge.determinate}.get(planet, deduce.determinate)
         _settled_cache[key] = bool(scenes) and check(scenes)
     return _settled_cache[key]
@@ -141,13 +154,13 @@ def _planets_view():
 
 # --- views ----------------------------------------------------------------------------------------
 def _pulse_view():
-    seen = SCENES[:state.scenes_seen]
+    seen = _scenes("pulse")[:state.scenes_seen]
     return {
         "planet": "pulse",
         "planets": _planets_view(),
         "language": {"id": LANGUAGE.id, "name": LANGUAGE.name, "token_len": LANGUAGE.token_len},
         "scenes": [scene.to_dict() for scene in seen],
-        "scenes_total": len(SCENES),
+        "scenes_total": len(_scenes("pulse")),
         "notebook": dict(state.notebook.entries),
         "station": station.to_dict(),
         "station_text": describe(station),
@@ -162,7 +175,7 @@ def _pulse_view():
 
 def _letters_seen():
     seen = []
-    for scene in CSCENES[:state.compound_scenes_seen]:
+    for scene in _scenes("compound")[:state.compound_scenes_seen]:
         for letter in scene.glyph:
             if letter not in seen:
                 seen.append(letter)
@@ -170,14 +183,15 @@ def _letters_seen():
 
 
 def _compound_view():
-    seen = CSCENES[:state.compound_scenes_seen]
+    seen = _scenes("compound")[:state.compound_scenes_seen]
     return {
         "planet": "compound",
         "planets": _planets_view(),
-        "components": dict(COMPONENT_PATHS),
+        "components": dict(COMPONENT_PATHS, **{c: levels.DECOYS[c] for c in levels.decoys("compound", state.setting)}),
         "letters": _letters_seen(),
+        "decoys": levels.decoys("compound", state.setting),
         "scenes": [scene.to_dict() for scene in seen],
-        "scenes_total": len(CSCENES),
+        "scenes_total": len(_scenes("compound")),
         "notebook": dict(state.compound_notebook.entries),
         "tray": [item.label() for item in tray.items],
         "tray_text": describe_tray(tray),
@@ -192,7 +206,7 @@ def _bridge_nouns_and_markers():
     """What the player may build with: every noun planet 2's parts can spell (planet 2 is in range whenever
     planet 3 is, and the goal asks for one no transmission here shows), and only the markers transmissions
     have shown, in first-seen order."""
-    scenes = BSCENES[:state.bridge_scenes_seen]
+    scenes = _scenes("bridge")[:state.bridge_scenes_seen]
     markers = []
     for scene in scenes:
         for token in scene.message.split()[1:]:
@@ -202,17 +216,18 @@ def _bridge_nouns_and_markers():
 
 
 def _bridge_view():
-    seen = BSCENES[:state.bridge_scenes_seen]
+    seen = _scenes("bridge")[:state.bridge_scenes_seen]
     nouns, markers = _bridge_nouns_and_markers()
     return {
         "planet": "bridge",
         "planets": _planets_view(),
-        "components": all_paths(),
+        "components": dict(all_paths(), **{c: levels.DECOYS[c] for c in levels.decoys("bridge", state.setting)}),
+        "decoys": levels.decoys("bridge", state.setting),
         "nouns": nouns,
         "markers": markers,
         "numbers": [spell_number(n) for n in range(MAX_NUMBER + 1)],
         "scenes": [scene.to_dict() for scene in seen],
-        "scenes_total": len(BSCENES),
+        "scenes_total": len(_scenes("bridge")),
         "notebook": dict(state.bridge_notebook.entries),
         "stock": stock.to_dict()["items"],
         "stock_text": describe_stock(stock),
@@ -232,8 +247,10 @@ def _extras():
     return {
         "story": story.view(state.contact, bool(state.flags.get("bridge_first"))),
         "info": info.view(state.contact),
+        "contact_setting": state.setting,
         "report": report.build(state, achievements.view(state, station, tray),
-                               {"pulse": len(SCENES), "compound": len(CSCENES), "bridge": len(BSCENES), **far.scene_totals()}),
+                               {"pulse": len(_scenes("pulse")), "compound": len(_scenes("compound")),
+                                "bridge": len(_scenes("bridge")), **far.scene_totals()}),
     }
 
 
@@ -247,7 +264,7 @@ def _clean_pins(raw):
             continue
         key = str(key)
         text = " ".join(text.split())[:MAX_PIN_TEXT]
-        if key.isdigit() and int(key) < len(SCENES) and text:
+        if key.isdigit() and int(key) < levels.longest("pulse") and text:
             pins[str(int(key))] = text
     return pins
 
@@ -255,13 +272,14 @@ def _clean_pins(raw):
 def _evidence_view():
     """The Evidence board: the Pulse transmissions received so far, and the names given to them."""
     pins = getattr(state, "evidence_pins", None) or {}
-    return {"fragments": [scene.marks for scene in SCENES[:state.scenes_seen]], "pins": dict(pins)}
+    return {"fragments": [scene.marks for scene in _scenes("pulse")[:state.scenes_seen]], "pins": dict(pins)}
 
 
 def _case_gates():
     """Which Evidence board cases are in range, and which have turned up (every transmission received)."""
     return ({"compound": unlocked("compound"), "bridge": unlocked("bridge")},
-            {"compound": state.compound_scenes_seen >= len(CSCENES), "bridge": state.bridge_scenes_seen >= len(BSCENES)})
+            {"compound": state.compound_scenes_seen >= len(_scenes("compound")),
+             "bridge": state.bridge_scenes_seen >= len(_scenes("bridge"))})
 
 
 def _home_view():
@@ -289,7 +307,7 @@ def _completion_view():
     it can be reached, and it reads 100 only when all of it is done."""
     home = _home_view()
     ach = achievements.earned(state, station, tray)
-    totals = [len(SCENES), len(CSCENES), len(BSCENES), *far.scene_totals().values()]
+    totals = [len(_scenes("pulse")), len(_scenes("compound")), len(_scenes("bridge")), *far.scene_totals().values()]
     parts = [("Signs decoded", home["signs"], home["signs_total"]),
              ("Transmissions", sum(_seen_counts(p)[0] for p in PLANETS), sum(totals)),
              ("Achievements", len(ach), len(achievements.ACHIEVEMENTS))]
@@ -357,11 +375,7 @@ def _seen_counts(planet):
         return state.tally_scenes_seen, len(far.TSCENES)
     if planet == "turning":
         return state.turning_scenes_seen, len(far.USCENES)
-    if planet == "compound":
-        return state.compound_scenes_seen, len(CSCENES)
-    if planet == "bridge":
-        return state.bridge_scenes_seen, len(BSCENES)
-    return state.scenes_seen, len(SCENES)
+    return _seen(planet), len(_scenes(planet))
 
 
 def _pulse_hint():
@@ -433,15 +447,15 @@ def _recap(planet):
         first = "Previously on Marigold: you had reached %s and not yet received a transmission there." % name
     else:
         if planet == "compound":
-            after = describe_tray(Tray(CSCENES[seen - 1].after.items))
+            after = describe_tray(Tray(_scenes("compound")[seen - 1].after.items))
         elif planet == "bridge":
-            after = describe_stock(BSCENES[seen - 1].after)
+            after = describe_stock(_scenes("bridge")[seen - 1].after)
         elif planet == "tally":
             after = far.tally.describe_wall(far.TSCENES[seen - 1].after)
         elif planet == "turning":
             after = far.turning.describe_store(far.USCENES[seen - 1].after)
         else:
-            after = describe(SCENES[seen - 1].after)
+            after = describe(_scenes("pulse")[seen - 1].after)
         first = "Previously on Marigold, %s: after transmission %d, %s" % (name, seen, after[:1].lower() + after[1:])
     return [first, "Next: " + _home_view()["goal"]]
 
@@ -460,12 +474,17 @@ def handle(request_json):
     if not unlocked(planet):
         return json.dumps({"error": "that planet is not in range yet"})
     if action == "room":                       # side rooms (rooms.py): never touches a planet
-        ctx = Ctx(state, station, tray, stock, {"pulse": SCENES, "compound": CSCENES, "bridge": BSCENES})
+        ctx = Ctx(state, station, tray, stock, {p: _scenes(p) for p in ("pulse", "compound", "bridge")})
         return json.dumps(rooms.handle(ctx, request))
     if action == "recap":                      # read only
         return json.dumps({"recap": _recap(planet)})
     if action == "hint":                       # read only: nothing changes, nothing is saved
         return json.dumps({"ladder": _hint_ladder(planet)})
+    if action == "set_setting" and request.get("setting") in levels.SETTINGS:
+        if levels.heard_all(state):
+            state.flags["heard_all"] = True            # earned marks stay earned
+        state.setting = request["setting"]
+        return json.dumps(_view(planet))
     compound_planet = planet == "compound"
     bridge_planet = planet == "bridge"
     far_planet = planet in far.PLANETS
@@ -474,11 +493,11 @@ def handle(request_json):
         far.next_scene(state, planet)
     elif action == "next_scene":
         if bridge_planet:
-            state.bridge_scenes_seen = min(state.bridge_scenes_seen + 1, len(BSCENES))
+            state.bridge_scenes_seen = min(state.bridge_scenes_seen + 1, len(_scenes("bridge")))
         elif compound_planet:
-            state.compound_scenes_seen = min(state.compound_scenes_seen + 1, len(CSCENES))
+            state.compound_scenes_seen = min(state.compound_scenes_seen + 1, len(_scenes("compound")))
         else:
-            state.see_next_scene(len(SCENES))
+            state.see_next_scene(len(_scenes("pulse")))
     elif action == "write":
         form, gloss = str(request.get("form", "")), request.get("gloss", "")
         if far_planet:
@@ -638,15 +657,17 @@ def load_state(data):
         incoming = LexisState.from_dict(data)
     except (ValueError, TypeError, AttributeError, OverflowError):
         incoming = LexisState()
+    if incoming.setting != "standard":
+        state.setting = incoming.setting
     for form, gloss in incoming.notebook.entries.items():
         state.notebook.entries.setdefault(form, gloss)
     for letter, gloss in incoming.compound_notebook.entries.items():
         state.compound_notebook.entries.setdefault(letter, gloss)
-    state.scenes_seen = min(max(state.scenes_seen, incoming.scenes_seen), len(SCENES))
-    state.compound_scenes_seen = min(max(state.compound_scenes_seen, incoming.compound_scenes_seen), len(CSCENES))
+    state.scenes_seen = min(max(state.scenes_seen, incoming.scenes_seen), levels.longest("pulse"))
+    state.compound_scenes_seen = min(max(state.compound_scenes_seen, incoming.compound_scenes_seen), levels.longest("compound"))
     for letter, gloss in incoming.bridge_notebook.entries.items():
         state.bridge_notebook.entries.setdefault(letter, gloss)
-    state.bridge_scenes_seen = min(max(state.bridge_scenes_seen, incoming.bridge_scenes_seen), len(BSCENES))
+    state.bridge_scenes_seen = min(max(state.bridge_scenes_seen, incoming.bridge_scenes_seen), levels.longest("bridge"))
     state.bridge_spoken = (incoming.bridge_spoken
                            + [s for s in state.bridge_spoken if s not in incoming.bridge_spoken])[-200:]
     state.spoken = (incoming.spoken + [s for s in state.spoken if s not in incoming.spoken])[-200:]
