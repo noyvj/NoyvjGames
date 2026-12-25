@@ -1,8 +1,10 @@
 """SettlementCoastMixin: the harbour works that change numbers (quota and fish stock ...). Every default changes nothing,
 so the standard game and the pinned core-number tests are untouched."""
 
+import math
+
 from tide_coasts import tile_row_state
-from tide_rules import COASTLINE_ROWS, FLOODED, POP_PER_ROW, POP_PER_ROW_PER_TIER
+from tide_rules import COASTLINE_ROWS, FLOODED, POP_PER_ROW, POP_PER_ROW_PER_TIER, TIDE_AMPLITUDE, TIDE_PERIOD_FACTOR
 from tide_keep import c_bool, c_counts, c_float, c_int, field, hget, hset
 
 # R4-TI-1: the quota dial. level -> (name, share of the normal catch, change to the fish stock each season).
@@ -54,6 +56,11 @@ PUMP_COST, PUMP_CUT, PUMP_UPKEEP, PUMP_MAX = 70, 15, 3, 2
 field("rain", False, c_bool)
 field("drains", 0, c_int(0, DRAIN_MAX))
 field("pumps", 0, c_int(0, PUMP_MAX))
+
+
+# R4-TI-10: tidal turbines earn with the strength of the tide, which follows a fixed cycle (no fuel, no acid).
+TURBINE_COST, TURBINE_MAX, TURBINE_BASE, TURBINE_PER_TIDE = 80, 3, 3, 2
+field("turbines", 0, c_int(0, TURBINE_MAX))
 
 
 class SettlementCoastMixin:
@@ -201,6 +208,20 @@ class SettlementCoastMixin:
     def rain_damage(self):
         return max(0, RAIN_DAMAGE - hget(self, "drains") * DRAIN_CUT - hget(self, "pumps") * PUMP_CUT)
 
+    # ---- R4-TI-10 tidal power ----------------------------------------------
+    def build_turbine(self):
+        have = hget(self, "turbines")
+        if not self.extras_ok() or have >= TURBINE_MAX or not self.pay(TURBINE_COST, "Tidal turbine"):
+            return False
+        hset(self, "turbines", have + 1)
+        self._log_ticker(f"A tidal turbine went into the channel ({have + 1} of {TURBINE_MAX}). Its income rises and falls with the tide.")
+        return True
+
+    def turbine_income(self, season=None):
+        """What one turbine earns in  (this one by default): a strong tide, high or low, moves more water."""
+        season = self.season if season is None else season
+        return round(TURBINE_BASE + abs(TIDE_AMPLITUDE * math.sin(season * TIDE_PERIOD_FACTOR)) * TURBINE_PER_TIDE)
+
     def _advance_coast(self, newly_flooded):
         """Runs once per resolved season after storms; returns breakdown parts to add."""
         parts = {"funds": [], "acidity": []}
@@ -235,6 +256,11 @@ class SettlementCoastMixin:
                 parts["funds"].append(("Rain flooding", -cost))
             self._log_ticker(f"Heavy rain: water came from behind the walls and cost {cost:.0f} funds." if cost
                              else "Heavy rain fell, and the drains and pumps carried it all away.")
+        turbines = hget(self, "turbines")
+        if turbines:
+            earned = turbines * self.turbine_income()
+            self.funds += earned
+            parts["funds"].append(("Tidal power", earned))
         return parts
 
     def _advance_stock(self):

@@ -121,3 +121,12 @@ def test_rain_floods_need_drains_and_pumps_not_walls(game_env):
     for kind in ("drains", "drains", "pumps", "pumps"):
         assert state.build_drainage(kind)
     assert state.rain_damage() == 0 and state.build_drainage("pumps") is False
+
+
+def test_tidal_income_follows_the_tide_cycle(game_env):
+    state = game_env.state
+    assert len({state.turbine_income(s) for s in range(1, 12)}) > 2
+    assert state.build_turbine() and state.funds == 220
+    expected = state.turbine_income()
+    state.advance_season()
+    assert ("Tidal power", expected) in state.last_breakdown["funds"]["parts"]

@@ -3,7 +3,7 @@ tide_model_coast.py."""
 
 from tide_keep import button, hget, note, section
 from tide_model_coast import (
-    DRAIN_COST, DRAIN_MAX, PUMP_COST, PUMP_MAX, PUMP_UPKEEP, RAIN_EVERY, SAND_COST, SAND_SEASONS, KING_SURGE_FACTOR, ZONE_DAMAGE_CUT, ZONE_GROWTH_SHARE, HATCHERY_COST, HATCHERY_DIE, HATCHERY_INCOME, HATCHERY_MAX, HATCHERY_SAFE, QUOTA_LEVELS, SEAWEED_COST, SEAWEED_MAX, SEAWEED_UPKEEP, SEAWEED_UPTAKE, STOCK_FULL_CATCH,
+    TURBINE_COST, TURBINE_MAX, DRAIN_COST, DRAIN_MAX, PUMP_COST, PUMP_MAX, PUMP_UPKEEP, RAIN_EVERY, SAND_COST, SAND_SEASONS, KING_SURGE_FACTOR, ZONE_DAMAGE_CUT, ZONE_GROWTH_SHARE, HATCHERY_COST, HATCHERY_DIE, HATCHERY_INCOME, HATCHERY_MAX, HATCHERY_SAFE, QUOTA_LEVELS, SEAWEED_COST, SEAWEED_MAX, SEAWEED_UPKEEP, SEAWEED_UPTAKE, STOCK_FULL_CATCH,
 )
 
 
@@ -187,3 +187,22 @@ def rain_act(state, name, arg):
 
 
 section("rain", "works", "Storm drains and pumps", "Floods have more than one cause: rain behind the seawall needs its own defence.", rain_body, rain_act)
+
+
+# ---- R4-TI-10 tidal power ----------------------------------------------------
+def tidal_body(state):
+    if locked(state):
+        return locked(state)
+    have = hget(state, "turbines")
+    upcoming = ", ".join(f"S{s}: {state.turbine_income(s)}" for s in range(state.season, state.season + 5))
+    label = "All turbines in" if have >= TURBINE_MAX else f"Add a turbine ({TURBINE_COST})"
+    return (note(f"{have} of {TURBINE_MAX} turbines. This season each earns {state.turbine_income()} funds; clean energy that follows the tide.")
+            + note(f"Income per turbine in the coming seasons: {upcoming}.")
+            + f'<div class="hb-row">{button("tidal", "build", label, off=have >= TURBINE_MAX or state.funds < TURBINE_COST)}</div>')
+
+
+def tidal_act(state, name, arg):
+    return "Tidal turbine added." if state.build_turbine() else "Cannot add a turbine now."
+
+
+section("tidal", "works", "Tidal power", "A clean energy plant for a seaside town. Its income follows the tide cycle.", tidal_body, tidal_act)
