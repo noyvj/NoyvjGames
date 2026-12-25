@@ -490,3 +490,6 @@ html[data-reduced-motion="true"] .evidence-pin { transition: none; }
 .spectrum text { font-size: 7px; fill: currentColor; text-anchor: middle; }
 .spectrum-name { margin: 0.3rem 0 0.1rem; font-size: 0.8rem; }
 .token-buttons button[aria-pressed="true"] { border-width: 3px; font-weight: 700; text-decoration: underline; }
+
+/* R4-PX-2: the guardian's log. */
+.guardian-entry { font-family: ui-monospace, monospace; margin: 0.3rem 0 0; }

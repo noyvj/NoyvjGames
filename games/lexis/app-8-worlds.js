@@ -198,4 +198,29 @@
     });
     body.appendChild(roomEl("p", "note", "It learns new answers as you make contact with planets 2 and 3."));
   };
+  // ---- the broken guardian (R4-PX-2) -----------------------------------------------------------
+  roomViews.guardian = function (room, body, call, result) {
+    var places = roomEl("div", "token-buttons");
+    places.setAttribute("role", "group");
+    places.setAttribute("aria-label", "Places to look");
+    room.places.forEach(function (place) {
+      places.appendChild(roomButton((place.found ? "✔ " : "") + place.place, "guardian-" + place.id, function () {
+        call("look", { place: place.id });
+      }));
+    });
+    body.appendChild(places);
+    if (result && result.found) {
+      var status = roomEl("p", "note", "A piece of the log turns up. It takes its place by date.");
+      status.setAttribute("role", "status");
+      body.appendChild(status);
+    }
+    room.log.forEach(function (piece) {
+      var card = roomEl("article", "room-card room-card-done log-entry");
+      card.appendChild(roomEl("h4", "", "Day " + piece.day + " · " + piece.place));
+      card.appendChild(roomEl("p", "log-aside", piece.seen));
+      card.appendChild(roomEl("p", "guardian-entry", piece.entry));
+      body.appendChild(card);
+    });
+    if (room.ending) body.appendChild(roomEl("p", "station-text", room.ending));
+  };
 })();

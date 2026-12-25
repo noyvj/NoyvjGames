@@ -71,6 +71,8 @@
     $("rooms-list").hidden = Boolean(room);
     $("room-view").hidden = !room;
     if (!room) return;
+    var info = result.rooms.filter(function (r) { return r.id === room.id; })[0];
+    $("room-view").className = info && info.story ? "story-room" : "";    // hidden with Story: off
     setText($("room-title"), room.title);
     setText($("room-note"), room.blurb);
     var body = $("room-body");
