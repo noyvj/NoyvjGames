@@ -60,5 +60,41 @@
     },
   });
 
+  // Scrap station: the same rules in orbit. The look is a flag on the chain, shown by CSS.
+  const banner = el("div", "loop-station-banner");
+  banner.setAttribute("role", "note");
+  (function () {
+    const picture = svg("svg", { viewBox: "0 0 120 40", "aria-hidden": "true" }, banner);
+    const part = function (points, fill) { svg("polygon", { points: points, fill: fill }, picture); };
+    [[8, 8], [22, 30], [96, 6], [110, 26], [80, 34], [38, 5]].forEach(function (star) { svg("circle", { cx: star[0], cy: star[1], r: 1, fill: "#cfe0ff" }, picture); });
+    part("48,20 54,11 66,11 72,20 66,29 54,29", "#5a6f94");
+    part("54,11 66,11 60,20", "#86a0c8");
+    part("20,16 46,19 46,21 20,24", "#3f5a86");
+    part("74,19 100,16 100,24 74,21", "#3f5a86");
+    part("57,18 63,18 63,23 57,23", "#ffd56a");
+    banner.appendChild(el("span", "", "Orbital scrap station: hulls dock in, parts ship out."));
+  })();
+  const flow = document.getElementById("chain-flow-section");
+  if (flow) flow.insertBefore(banner, flow.firstChild);
+  P.onState(function (s) { document.documentElement.setAttribute("data-loop-station", String(s.station.on)); });
+  P.addTab({
+    id: "station", label: "Scrap station",
+    draw: function (host, s) {
+      host.appendChild(el("p", "", "A scrap station on a dark orbit. The rules, prices and scores are the same as at home; only the look changes."));
+      if (s.station.on) {
+        const home = P.button("secondary", "Move back to the home yard", function () { P.act("station_set", false); });
+        home.setAttribute("data-key", "station-home");
+        host.appendChild(home);
+      } else if (s.station.fresh) {
+        const dock = P.button("", "Set up on the station", function () { P.act("station_set", true); });
+        dock.setAttribute("data-key", "station-dock");
+        host.appendChild(dock);
+      } else {
+        host.appendChild(P.confirmButton("station-new", "Start a new chain on the station",
+          "Yes: file this chain in Past Chains and start there", function () { P.act("station_set", true); }));
+      }
+    },
+  });
+
   window.LoopMore = P;
 })();

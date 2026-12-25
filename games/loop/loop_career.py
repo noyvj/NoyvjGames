@@ -140,6 +140,7 @@ def new_chain():
     """A fresh chain that starts at the career's franchise level (GH-10). Every place that starts a chain uses this."""
     chain = ChainState()
     chain.franchise = career_franchise["level"]
+    chain.station = runstate.chain.station  # R4-PL-2: a new chain starts where the last one was
     return chain
 
 

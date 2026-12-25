@@ -122,6 +122,7 @@ class ChainState:
         self.landfill = False
         self.landfill_rigs = 0
         self.landfill_dug = 0.0
+        self.station = False  # R4-PL-2: set on the orbital scrap station: a look only, the rules are the same
         self.widen = {m: 0 for m in CIRCULARITY_INVESTMENTS}  # GH-8: widenings per measure (a bottleneck level only)
 
     def throughput_cap(self, measure):

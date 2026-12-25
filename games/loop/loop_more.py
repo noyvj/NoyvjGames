@@ -8,6 +8,8 @@ from loop_bridge import _window
 from loop_crewrules import (
     CYCLES_PER_LEVEL, MAX_LEVEL, MAX_XP, ROBOTS, STATIONS, clean_store, level_for,
 )
+from loop_handlers import restart_chain
+from loop_renderer import render
 from loop_rules import CIRCULARITY_INVESTMENTS, EXTRACTION_COST_PER_UNIT
 
 STORE_KEY = "loop-more-v1"
@@ -101,13 +103,35 @@ def crew_assign(key):
     return _answer(False, "That robot has not turned up yet.")
 
 
+def _station(chain):
+    return {"on": chain.station, "fresh": chain.cycle_number == 1 and chain.lifetime_investment_spend == 0}
+
+
+def station_set(on):
+    """R4-PL-2: moves to the scrap station or back. A chain already under way is filed first and a new one starts
+    there; going home only changes the look."""
+    if runstate.parked_chain is not None:
+        return _answer(False, "Finish the side run first.")
+    if not on:
+        runstate.chain.station = False
+        text = "Back in the home yard. The chain is as you left it."
+    else:
+        fresh = _station(runstate.chain)["fresh"]
+        if not fresh:
+            restart_chain()
+        runstate.chain.station = True
+        text = "Docked. Same rules, more stars." if fresh else "Docked, with a new chain. The old one is in Past Chains."
+    render()
+    return _answer(True, text)
+
+
 def more_state():
     """Everything the More to do panel shows, as one JSON string."""
     store = _load()
     before = json.dumps(store, sort_keys=True)
     with runstate.real_chain():
         _credit_crew(store, runstate.chain)
-        data = {"crew": _crew(store, runstate.chain)}
+        data = {"crew": _crew(store, runstate.chain), "station": _station(runstate.chain)}
     if json.dumps(store, sort_keys=True) != before:
         _save(store)
     return json.dumps(data)
