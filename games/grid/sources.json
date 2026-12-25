@@ -1,6 +1,6 @@
 {
   "game": "grid",
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "research": [
     {
       "title": "Rapid rollout of clean technologies makes energy cheaper, not more costly",
@@ -25,6 +25,24 @@
       "by": "IEA",
       "url": "https://www.iea.org/reports/breakthrough-agenda-report-2025/power",
       "note": "Current real-world electricity cost figures, grounding the global-comparison line."
+    },
+    {
+      "title": "Electric Power Monthly, Table 6.07.B: capacity factors by month",
+      "by": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_6_07_b",
+      "note": "How solar, wind and hydro output differed between summer and winter months in 2025 (Summer and winter panel; dated snapshot in data/seasonal_factors.json)."
+    },
+    {
+      "title": "Electric Power Annual, Table 4.3: existing capacity by energy source",
+      "by": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/electricity/annual/html/epa_04_03.html",
+      "note": "Net summer and net winter capacity of coal, gas and nuclear plants in 2025 (Summer and winter panel)."
+    },
+    {
+      "title": "Hourly electricity consumption varies throughout the day and across seasons",
+      "by": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/todayinenergy/detail.php?id=42915",
+      "note": "Air conditioning shapes summer demand and heating shapes winter demand."
     }
   ],
   "inspiration": [],
