@@ -1,9 +1,11 @@
 """The forest log and wildlife log lines, and the specialist and adopt panels."""
 
+import json
+
 from js import document
 
 import canopy_runstate as runstate
-from canopy_helpers import plot_coordinate_label
+from canopy_helpers import plot_coordinate_label, read_data_json
 from canopy_rules import STATE_LABEL
 from canopy_worldvars import RARE_WILDLIFE
 
@@ -87,3 +89,56 @@ def _rare_entry(rare_id):
         if entry[0] == rare_id:
             return entry
     return None
+
+
+# R4-CA-14: a fact card per species, with its IUCN Red List status. data/wildlife_status.json is a dated snapshot (status
+# as published through GBIF, text from Wikipedia); the page reads the status live from GBIF when the log is opened.
+def load_wildlife_status():
+    return read_data_json("WILDLIFE_STATUS_JSON", "wildlife_status.json")
+
+
+def species_card(data, name):
+    """The card for a wildlife-log icon name ("owl") or a region species' common name ("Jaguar"), or None."""
+    for card in data["species"]:
+        if (card["group"] == "current" and card["log_icon"] == name) or (card["group"] != "current" and card["common_name"] == name):
+            return card
+    return None
+
+
+def live_wildlife_status():
+    try:
+        import js as _js  # noqa: PLC0415
+    except ImportError:
+        return {}
+    raw = getattr(_js, "WILDLIFE_LIVE", None)
+    try:
+        live = json.loads(str(raw)) if raw else {}
+        return live if isinstance(live, dict) else {}
+    except ValueError:
+        return {}
+
+
+def status_words(data, card, live_codes=None):
+    code = (live_codes or {}).get(str(card["gbif_key"])) or (card["iucn"] or {}).get("code")
+    words = data["category_words"].get(code)
+    return f"{words} ({code})" if words else "Not Evaluated"
+
+
+def wildlife_fact_line(data, icon, name, card, live_codes=None):
+    return (f"{icon} {name} = {card['common_name']} ({card['scientific_name']}): IUCN Red List status "
+            f"{status_words(data, card, live_codes)}. {card['wikipedia']['extract']}")
+
+
+def wildlife_fact_cards(seen, region_names=()):
+    """(card lines, source line) for the log: the icons seen in the forest and any region species seen."""
+    data = load_wildlife_status()
+    if data is None:
+        return "", ""
+    live = live_wildlife_status()
+    codes = live.get("codes") if isinstance(live.get("codes"), dict) else {}
+    lines = [wildlife_fact_line(data, icon, name, species_card(data, name), codes) for icon, name in seen if species_card(data, name)]
+    lines += [wildlife_fact_line(data, "\U0001F43E", name, species_card(data, name), codes)
+              for name in region_names if species_card(data, name)]
+    when = f"read live on {live.get('date')}" if codes else f"a dated snapshot read on {data['read']}"
+    source = f"Status: IUCN Red List as published through GBIF, {when}. Text: Wikipedia (CC BY-SA 4.0)."
+    return "\n\n".join(lines) if lines else "Species you see appear here with a fact card.", source

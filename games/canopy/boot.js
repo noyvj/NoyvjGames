@@ -72,6 +72,29 @@ function readLiveBiomass(pyodide) {
     .catch(() => {});
 }
 
+// R4-CA-14: the first time the wildlife log is opened, read each species' IUCN Red List category live from GBIF
+// (public, open to any origin). The dated snapshot stays when it cannot be reached.
+function watchWildlifeLog(pyodide) {
+  const details = document.getElementById("wildlife-log-details");
+  if (!details) return;
+  details.addEventListener("toggle", function once() {
+    if (!details.open) return;
+    details.removeEventListener("toggle", once);
+    const data = JSON.parse(window.WILDLIFE_STATUS_JSON || '{"species": []}');
+    Promise.all(data.species.map((species) => fetch("https://api.gbif.org/v1/species/" + species.gbif_key + "/iucnRedListCategory")
+      .then((response) => (response.status === 200 ? response.json() : null))
+      .then((json) => (json && json.code ? [species.gbif_key, json.code] : null))
+      .catch(() => null))).then((pairs) => {
+      const codes = {};
+      pairs.filter(Boolean).forEach(([key, code]) => { codes[key] = code; });
+      if (!Object.keys(codes).length) return;
+      window.WILDLIFE_LIVE = JSON.stringify({ date: new Date().toISOString().slice(0, 10), codes });
+      const render = pyodide.globals.get("render");
+      if (render) render();
+    });
+  });
+}
+
 async function main() {
   const pyodide = await loadPyodide();
   window.pyodide = pyodide; // exposed for the save/load bridge below
@@ -106,10 +129,12 @@ async function main() {
   ]);
   window.ACHIEVEMENTS_JSON = achievementsJson;
   window.CHANGELOG_JSON = changelogJson;
+  window.WILDLIFE_STATUS_JSON = await fetch("data/wildlife_status.json").then((response) => (response.ok ? response.text() : undefined));
   window.FOREST_CARBON_JSON = await fetch("data/forest_carbon.json").then((response) => (response.ok ? response.text() : undefined));
   pyodide.runPython("import importlib; importlib.invalidate_caches()"); // files written just now must all be importable
   await pyodide.runPythonAsync(code);
   readLiveBiomass(pyodide);
+  watchWildlifeLog(pyodide);
 
   if (window.GameTutorial) {
     GameTutorial.init(window.CANOPY_PC_TUTORIAL_STEPS || CANOPY_TUTORIAL_STEPS, { gameId: "canopy" });

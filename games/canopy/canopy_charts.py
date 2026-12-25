@@ -3,7 +3,7 @@
 from js import document
 
 import canopy_runstate as runstate
-from canopy_forestlog import WILDLIFE_SPECIES, _rare_entry, forest_log_lines, species_seen
+from canopy_forestlog import WILDLIFE_SPECIES, _rare_entry, forest_log_lines, species_seen, wildlife_fact_cards
 from canopy_ghost import (
     GHOST_PREF_KEY, ghost_chart_points, ghost_enabled, ghost_note_text, site_median_note_text, site_median_points,
     store_site_median,
@@ -12,6 +12,7 @@ from canopy_helpers import (
     SPARKLINE_HEIGHT, SPARKLINE_WIDTH, _el, _sparkline_points, _svg_text, _write_local_storage_item,
     plot_coordinate_label,
 )
+from canopy_regions import biome_state
 from canopy_rules import SEASONS, SEASON_CYCLE_TICKS, SEASON_LABEL
 from canopy_valuation import BADGE_ICON, playstyle_badge
 from canopy_worldvars import RARE_WILDLIFE, _report_history, request_history
@@ -239,6 +240,11 @@ def render_forest_log_panels():
         )
         lines = forest_log_lines(kinds={"wildlife", "rare", "discovery"})  # GB-20/GB-8: rare finds live here too
         wildlife_el.innerText = head + rare_head + ("\n" + "\n".join(lines) if lines else "")
+    facts_el = document.getElementById("wildlife-facts-list")  # R4-CA-14
+    source_el = document.getElementById("wildlife-facts-source")
+    if facts_el is not None and source_el is not None:
+        region_seen = [n for biome in biome_state.values() for n in sorted(biome["wildlife"])]
+        facts_el.innerText, source_el.innerText = wildlife_fact_cards(seen, region_seen)
     history_el = document.getElementById("forest-history-list")
     if history_el is not None:
         lines = forest_log_lines()
