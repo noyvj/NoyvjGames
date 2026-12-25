@@ -1,4 +1,5 @@
-"""Made for you: looks and company. R4-PN-4, the Moonlit farm look (a dark sky, soft lamps and still fireflies); R4-PN-8, a silent
+"""Made for you: looks and company. R4-PN-4, the Moonlit farm look (a dark sky, soft lamps and still fireflies); R4-PN-17, the
+Hydroponic bay (a dark space-station garden tended by little robots); R4-PN-8, a silent
 watering-can robot whose eyes react when plots grow or wilt. Looks are a per-device preference, not part of the save, and only mine.css draws them. Nothing here moves or changes a plot.
 Part of the split of the old single-file game.py: see "File map" in games/champ-de-mots/CLAUDE.md.
 """
@@ -15,6 +16,7 @@ PREF_LOOK = "champ-mine-look"
 LOOKS = {
     "": ("Usual farm", "The farm as your visual style draws it."),
     "moonlit": ("Moonlit", "A dark night sky, soft lamps and fireflies."),
+    "hydroponic": ("Hydroponic bay", "A space-station garden with grow lights and tending robots."),
 }
 
 

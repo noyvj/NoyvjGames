@@ -12,6 +12,9 @@ def test_moonlit_is_a_device_preference_that_marks_the_farm(game_env, monkeypatc
     assert game_env.elements["farm"].getAttribute("data-look") == "moonlit"
     module.set_farm_look("nonsense")
     assert module.farm_look() == "moonlit"
+    module.set_farm_look("hydroponic")
+    module.render()
+    assert game_env.elements["farm"].getAttribute("data-look") == "hydroponic"
     assert "mine" not in module.get_state()
 
 

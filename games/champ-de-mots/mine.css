@@ -77,3 +77,8 @@ html:not([data-theme="light"]) .mine-fail { color: #ff9d8f; }
 .mine-welcome p { margin: 0; flex: 1 1 100%; }
 
 #farm .plot.plot--fog { filter: saturate(0.45); box-shadow: inset 0 0 12px 6px rgba(205, 214, 228, 0.75); }
+
+/* R4-PN-17: the Hydroponic bay. Grow lights, deck plates and a still robot at the end of each week. */
+#farm[data-look="hydroponic"] { background: repeating-linear-gradient(90deg, rgba(120, 150, 190, 0.14) 0 1px, transparent 1px 48px), linear-gradient(#0a0f18, #121a28); color: #dfeaf7; border: 2px solid #3d4d66; border-radius: 0.8rem; padding: 0.6rem; }
+#farm[data-look="hydroponic"] .row { background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect x='9' y='10' width='22' height='18' rx='5' fill='%238fa3bd'/><rect x='12' y='14' width='16' height='8' rx='3' fill='%23101a2a'/><circle cx='17' cy='18' r='2' fill='%237ff0ff'/><circle cx='23' cy='18' r='2' fill='%237ff0ff'/><path d='M9 20 L2 28 L5 34' fill='none' stroke='%238fa3bd' stroke-width='3'/><path d='M31 20 L38 16' stroke='%238fa3bd' stroke-width='3'/><circle cx='14' cy='33' r='4' fill='%234a5872'/><circle cx='27' cy='33' r='4' fill='%234a5872'/><rect x='18' y='4' width='4' height='6' fill='%234a5872'/></svg>") right 6px top 6px / 34px 34px no-repeat, linear-gradient(180deg, rgba(214, 120, 255, 0.28), rgba(20, 28, 44, 0.92) 26px); border-top: 4px solid #c98cff; border-radius: 0.3rem; margin-bottom: 0.5rem; padding: 0.35rem 2.8rem 0.35rem 0.35rem; }
+#farm[data-look="hydroponic"] :is(.row-label, .row-chapter, .row-progress, .row-lock, .row-due, .row-perfect-badge, .semester-title, .semester-progress, .semester-band h2, .semester-band h3, .semester-band summary) { color: #dfeaf7; }
