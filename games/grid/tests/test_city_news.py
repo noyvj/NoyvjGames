@@ -1,18 +1,5 @@
 """R4-GR-2: big new demand is announced a few rounds ahead."""
-
-
-def press(game_env, panel_id, action, arg=""):
-    """A click on a data-action button inside a deck panel."""
-
-    class Target:
-        def getAttribute(self, name):
-            return {"data-action": action, "data-arg": arg}.get(name)
-
-    class Event:
-        type = "click"
-        target = Target()
-
-    game_env.elements[panel_id].dispatch("click", Event())
+from .deck_helpers import press
 
 
 def test_off_by_default_and_saves_nothing_new(game_env):

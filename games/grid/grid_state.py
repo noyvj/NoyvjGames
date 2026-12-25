@@ -438,6 +438,7 @@ class GridState(GridStateRound, GridStateExtras, GridStateFeatures, GridStateCha
         # GC-21: remember this build so it can be taken back free this round (not in Ironman).
         self.undo_record = None if self.ironman else previous
         self.replay_note("B", plant_type)
+        self.features_after_build(plant_type)
         return True
 
     # ---- GC-21 undo last build ---------------------------------------------------------

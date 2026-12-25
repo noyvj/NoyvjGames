@@ -125,6 +125,20 @@ def draw(spec):
         set_html(f"{spec['id']}-body", spec["body"]())
 
 
+def open_panel(arg, value):
+    """A notice's "show me" button: open the panel it names."""
+    element = document.getElementById(arg)
+    element.open = True
+    for spec in PANELS:
+        if spec["id"] == arg:
+            draw(spec)
+    if hasattr(element, "scrollIntoView"):
+        element.scrollIntoView()
+
+
+ACTIONS["open-panel"] = open_panel
+
+
 def render_deck():
     if "changed" not in _hooks:  # before setup() has built the panels
         return
