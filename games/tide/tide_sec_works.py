@@ -1,7 +1,9 @@
 """Harbour works panels (R4-TI): the quota dial and its neighbours. Each registers a panel; the rules are in
 tide_model_coast.py."""
 
-from tide_keep import button, hget, note, section
+from tide_coasts import heritage_sites
+from tide_keep import button, has_keep, hget, keep_ids, note, section
+from tide_stories import HERITAGE_STORIES
 from tide_model_coast import (
     TURBINE_COST, TURBINE_MAX, DRAIN_COST, DRAIN_MAX, PUMP_COST, PUMP_MAX, PUMP_UPKEEP, RAIN_EVERY, SAND_COST, SAND_SEASONS, KING_SURGE_FACTOR, ZONE_DAMAGE_CUT, ZONE_GROWTH_SHARE, HATCHERY_COST, HATCHERY_DIE, HATCHERY_INCOME, HATCHERY_MAX, HATCHERY_SAFE, QUOTA_LEVELS, SEAWEED_COST, SEAWEED_MAX, SEAWEED_UPKEEP, SEAWEED_UPTAKE, STOCK_FULL_CATCH,
 )
@@ -271,3 +273,18 @@ def ph_live(name, value):
 
 
 section("ph", "works", "What acidity means: the pH scale", "A small pH change is a big deal, because the scale counts in tenfold steps.", ph_body, live=ph_live)
+
+
+# ---- R4-TI-14 heritage stories --------------------------------------------------
+def stories_body(state):
+    out = []
+    for site in heritage_sites(state.coastline):
+        if has_keep("stories", site["id"]):
+            out.append(f'<p class="comparison-message"><strong>{site["emoji"]} {site["name"]}</strong><br>'
+                       + "<br>".join(HERITAGE_STORIES[site["id"]]) + "</p>")
+        else:
+            out.append(note(f"{site['emoji']} {site['name']}: protect it (Coastal programmes) to hear its story."))
+    return "".join(out) + note(f"Stories kept across all coasts: {len(keep_ids('stories'))} of {len(HERITAGE_STORIES)}.")
+
+
+section("stories", "shelves", "Heritage stories", "Each saved site has a short story. Invented, like the town.", stories_body)

@@ -62,6 +62,7 @@ _PART_NAMES = (
     "tide_model_town",
     "tide_model_economy",
     "tide_model_extras",
+    "tide_stories",
     "tide_model_coast",
     "tide_model_season",
     "tide_coastline",

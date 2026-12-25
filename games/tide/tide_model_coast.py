@@ -4,8 +4,9 @@ so the standard game and the pinned core-number tests are untouched."""
 import math
 
 from tide_coasts import tile_row_state
+from tide_stories import HERITAGE_STORIES
 from tide_rules import COASTLINE_ROWS, FLOODED, POP_PER_ROW, POP_PER_ROW_PER_TIER, TIDE_AMPLITUDE, TIDE_PERIOD_FACTOR
-from tide_keep import c_amounts, c_bool, c_counts, c_float, c_int, field, hget, hset
+from tide_keep import keep_add, c_amounts, c_bool, c_counts, c_float, c_int, field, hget, hset
 
 # R4-TI-1: the quota dial. level -> (name, share of the normal catch, change to the fish stock each season).
 QUOTA_LEVELS = {
@@ -260,6 +261,13 @@ class SettlementCoastMixin:
         hset(self, "flow", {k: round(v, 1) for k, v in flow.items() if round(v, 1)})
         hset(self, "spend", {})
         hset(self, "opening", round(self.funds, 1))
+
+    def reveal_story(self, site_id):
+        """R4-TI-14: protecting a site tells its story and keeps it on the shelf."""
+        story = HERITAGE_STORIES.get(site_id)
+        if story:
+            keep_add("stories", site_id)
+            self._log_ticker("Saved, and with it a story: " + " ".join(story))
 
     def _advance_coast(self, newly_flooded):
         """Runs once per resolved season after storms; returns breakdown parts to add."""

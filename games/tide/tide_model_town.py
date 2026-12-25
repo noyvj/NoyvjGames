@@ -346,6 +346,7 @@ class SettlementTownMixin:
             self.last_rescue = site_id
             self._log_ticker(f"\U0001F6DF SAVED! The {site['name'].lower()} was protected with its row about to flood.")
             self._chronicle_event(f"The {site['name'].lower()} was saved at the last second, just before its row flooded.")
+        self.reveal_story(site_id)  # R4-TI-14
         return True
 
     def protected_heritage_count(self):

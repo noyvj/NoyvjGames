@@ -13,6 +13,7 @@ const TIDE_PY_MODULES = [
   "tide_model_town.py",
   "tide_model_economy.py",
   "tide_model_extras.py",
+  "tide_stories.py",
   "tide_model_coast.py",
   "tide_model_season.py",
   "tide_coastline.py",

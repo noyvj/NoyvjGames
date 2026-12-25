@@ -159,3 +159,14 @@ def test_ph_explainer_shows_tenfold_steps(game_env):
     assert m.ph_line(7.15) == "pH 7.15: 10.00 times the hydrogen ions of the 1950 average (8.15)."
     assert m.handle_harbour_live("ph:slide", "6.15") is True
     assert m.game_ph(0) == 8.05 and round(m.game_ph(10), 2) == 7.95
+
+
+def test_protecting_a_site_reveals_its_three_line_story(game_env):
+    m = game_env.module
+    assert all(len(lines) == 3 for lines in m.HERITAGE_STORIES.values())
+    assert all(s["id"] in m.HERITAGE_STORIES for c in m.COASTLINES.values() for s in c["heritage"])
+    game_env.state.funds = 1000
+    assert game_env.state.protect_heritage("lighthouse")
+    m.render()
+    assert "Verrall sisters" in game_env.elements["hb-stories-body"].innerHTML
+    assert m.get_state()["keep"] == {"stories": ["lighthouse"]}
