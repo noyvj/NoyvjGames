@@ -11,6 +11,7 @@ LOOKS = (
     ("plain", "Plain"),
     ("amber", "Amber phosphor"),
     ("green", "Green phosphor"),
+    ("tron", "Neon grid lines"),
 )
 LOOK_IDS = tuple(look for look, _name in LOOKS)
 

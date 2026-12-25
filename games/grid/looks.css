@@ -6,3 +6,13 @@ body:has(#game.look-amber)::after { background: #ffb53a; }
 body:has(#game.look-green)::after { background: #55ff7a; }
 html[data-theme="light"] body:has(#game.look-amber)::before, html[data-theme="light"] body:has(#game.look-green)::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 2147482999; background: #fff; mix-blend-mode: difference; }
 body:has(#game.look-amber), body:has(#game.look-green) { font-family: ui-monospace, Menlo, Consolas, monospace; }
+
+/* R4-PG-21 neon on black: glowing grid lines. Works over the light theme too. */
+body:has(#game.look-tron) { background: #01040a linear-gradient(rgba(0, 229, 255, 0.09) 1px, transparent 1px) 0 0 / 100% 32px !important; color: #d6fbff !important; }
+body:has(#game.look-tron) #game { background: transparent !important; box-shadow: none !important; }
+body:has(#game.look-tron) :is(.section, .plant-row, details.deck-panel, .info-toggle, .skyline-strip) { background: #040d16 !important; color: #d6fbff !important; border: 1px solid #00e5ff !important; box-shadow: 0 0 8px rgba(0, 229, 255, 0.55), inset 0 0 6px rgba(0, 229, 255, 0.2); }
+body:has(#game.look-tron) #game :is(p, span, label, li, td, th, summary, strong, div, h1, h2, h3, h4) { color: #d6fbff !important; }
+body:has(#game.look-tron) #game :is(h1, h2, h3, summary) { text-shadow: 0 0 6px #00e5ff; }
+body:has(#game.look-tron) #game :is(button, input, select) { background: #000 !important; color: #8ff6ff !important; border: 1px solid #00e5ff !important; box-shadow: 0 0 5px rgba(0, 229, 255, 0.5); }
+body:has(#game.look-tron) #game button[aria-pressed="true"] { background: #053a45 !important; box-shadow: 0 0 10px #ff9d00; border-color: #ff9d00 !important; }
+body:has(#game.look-tron) #game button:disabled { opacity: 0.45; box-shadow: none; }

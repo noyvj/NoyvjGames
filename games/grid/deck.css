@@ -20,3 +20,7 @@ body:has(#game.calm-view) :is(#nuclear-row, #hydro-row, #challenge-panel, #town-
 .deck-terminal { background: #05070a; color: #9fe6a0; font-family: monospace; font-size: 0.85rem; border-radius: 8px; padding: 0.5rem 0.7rem; max-height: 14rem; overflow-y: auto; }
 #terminal-panel input { font-family: monospace; background: #05070a; color: #9fe6a0; }
 .style-highlight { outline: 2px solid #e0c24c; outline-offset: 2px; border-radius: 4px; font-weight: 700; }
+.capacity-panel { width: 100%; }
+.capacity-panel > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 0.4rem; }
+.capacity-panel > summary::before { content: "▸"; }
+.capacity-panel[open] > summary::before { content: "▾"; }
