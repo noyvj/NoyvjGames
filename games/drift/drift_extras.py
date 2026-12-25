@@ -1,8 +1,11 @@
 """The optional systems panel (Seasons, and the other opt-in rules added after it): one row per system with its On/Off
 button and a status line, plus the one click handler that serves every button these systems render."""
 
+import importlib
+
 from js import document
 
+import drift_runstate as runstate
 from drift_model_region import region
 from drift_archive import archive_action
 from drift_advisors import advisor_action, advisors_state_fields, load_advisors, render_advisors
@@ -16,7 +19,6 @@ from drift_decisions import (
 )
 from drift_rules import LUCKY_FUNDS, LUCKY_SPACING, LUCKY_TEXT, _small_int
 from drift_assist import tag_loaded_systems, tag_opt_in_run
-from drift_district import district_action, render_district
 from drift_dual import dual_action, render_dual
 from drift_grants import grants_state_fields, grants_status_text, load_grants
 from drift_legacy import ROW_HOOKS, legacy_action, render_legacy
@@ -167,6 +169,38 @@ SYSTEMS = {
 }
 
 
+def district_module():
+    """GI-8 is a content pack (modules.json): None until drift_district.py has been fetched."""
+    try:
+        return importlib.import_module("drift_district")
+    except ImportError:
+        return None
+
+
+def render_district():
+    """Draws the District Planner, fetching its pack the first time it is opened (boot.js driftLoadPack)."""
+    opened = runstate.district_open
+    module = district_module() if opened else None
+    if module is not None:
+        module.render_district()
+        return
+    document.getElementById("district-toggle-button").innerText = (
+        "Hide District Planner" if opened else "\U0001f3d8\ufe0f District Planner")
+    document.getElementById("district-panel").hidden = not opened
+    if opened:
+        from js import window  # noqa: PLC0415 -- Pyodide only
+
+        document.getElementById("district-body").innerHTML = '<p class="panel-note">Loading the District Planner...</p>'
+        window.driftLoadPack("district")
+
+
+def district_pack_loaded(ok):
+    """boot.js calls this when the district pack has arrived, or the player gave up on it."""
+    if not ok:
+        runstate.district_open = False
+    render_district()
+
+
 def render_extras():
     rows = []
     for key, (label, is_on, status, _toggle) in SYSTEMS.items():
@@ -217,7 +251,8 @@ def handle_action(action):
     if kind == "vote":
         return cast_vote_action(arg)
     if kind == "district":
-        return district_action(arg)
+        module = district_module()
+        return module.district_action(arg) if module is not None else ""
     if kind == "dual":
         return dual_action(arg)
     if kind == "archive":

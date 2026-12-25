@@ -37,7 +37,6 @@ const DRIFT_PY_MODULES = [
   "drift_legacy.py",
   "drift_mentor.py",
   "drift_dual.py",
-  "drift_district.py",
   "drift_extras.py",
   "drift_weekly.py",
   "drift_slots.py",
@@ -46,6 +45,46 @@ const DRIFT_PY_MODULES = [
   "drift_savestate.py",
   "drift_slotswitch.py",
 ];
+
+// LZ-4: optional parts stay out of the first load. Content packs are listed in modules.json and fetched by
+// shared/lazy-packs.js, which is itself only fetched when a pack is first asked for.
+let packLoader = null;
+function driftPackLoader() {
+  if (!packLoader) {
+    packLoader = new Promise((resolve, reject) => {
+      const tag = document.createElement("script");
+      tag.src = "../../shared/lazy-packs.js";
+      tag.onload = () => {
+        window.NoyvjPacks.register({ game: "drift", manifest: "modules.json" });
+        resolve(window.NoyvjPacks);
+      };
+      tag.onerror = () => { packLoader = null; tag.remove(); reject(new Error("The loader could not be fetched.")); };
+      document.body.appendChild(tag);
+    });
+  }
+  return packLoader;
+}
+window.driftLoadPack = (id) => {
+  const done = (ok) => window.pyodide.globals.get("district_pack_loaded")(ok);
+  driftPackLoader().then((packs) => packs.load(id)).then(() => done(true), () => done(false));
+};
+
+// R4-DRMO: the phone layout is only fetched on a phone-width screen (and never on the Desktop page).
+(function () {
+  if (window.NOYVJ_LAYOUT === "pc") return;
+  const narrow = window.matchMedia("(max-width: 600px)");
+  let asked = false;
+  function load() {
+    if (asked || !narrow.matches) return;
+    asked = true;
+    const tag = document.createElement("script");
+    tag.src = "phone.js";
+    tag.onerror = () => { asked = false; tag.remove(); };
+    document.body.appendChild(tag);
+  }
+  load();
+  narrow.addEventListener("change", load);
+})();
 
 // Z-6: the weekly challenge card (shared/weekly.js) and its schedule, loaded while Pyodide starts; a page without them just has none.
 const weeklyReady = new Promise((resolve) => {

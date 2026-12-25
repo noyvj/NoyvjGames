@@ -17,9 +17,8 @@ from drift_collection import (
 )
 from drift_ledger import LEDGER_FILTERS, LEDGER_SORTS, _copy_to_clipboard, ledger_csv, render_ledger
 from drift_dual import render_dual
-from drift_district import render_district
 from drift_slots import switcher
-from drift_extras import action_from_event, handle_action
+from drift_extras import action_from_event, handle_action, render_district
 from drift_ghost import GHOST_PREF_KEY, _ghost_el
 from drift_legacy import buy_perk, refund_perks
 from drift_loading import render_load_note
