@@ -453,3 +453,18 @@ def test_every_gear_level_is_solvable_from_the_box(game_env):
             break
         click(game_env, "gears:peg", "1")
     assert "0" in m.keep_ids("gears")
+
+
+def test_the_cross_section_follows_the_town_and_hides_layers(game_env):
+    m, state = game_env.module, game_env.state
+    start = m.water_line(state), m.wall_height(state), m.fish_count(state)
+    state.sea_level, state.acidity = 40.0, 40.0
+    state.capacity["adaptation"] = 6
+    state.fish_yield_history.extend([0.3] * 6)
+    m.render()
+    body = game_env.elements["hb-cutaway-body"]
+    assert m.water_line(state) < start[0] and m.wall_height(state) > start[1]
+    assert "cut-layer--fish" in body.innerHTML and "seawalls" in body.innerHTML
+    click(game_env, "cutaway:layer", "fish")
+    assert "cut-layer--fish" not in body.innerHTML and "cut-layer--pipes" in body.innerHTML
+    click(game_env, "cutaway:layer", "fish")

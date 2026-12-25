@@ -98,3 +98,13 @@ html[data-reduced-motion="true"] .lapse-lines li, html[data-reduced-motion="true
 .cog { fill: #9aa9b5; fill-opacity: 0.35; }
 .cog--drive { fill: #2b8a8a; fill-opacity: 0.55; }
 .cog--turbine { fill: #c9942f; fill-opacity: 0.55; }
+
+/* R4-PI-15 harbour cross-section */
+.cutaway { width: 100%; height: auto; display: block; border-radius: 0.4rem; }
+.cut-sky { fill: #bfe3f5; } .cut-water { fill: #2a7fae; } .cut-wave { fill: none; stroke: #e8f6ff; stroke-width: 2; }
+.cut-land { fill: #b99563; } .cut-house { fill: #c85c4a; stroke: #3b2f1e; } .cut-bed { fill: #d8c08a; } .cut-rock { fill: #6d6257; }
+.cut-post { fill: #7a5433; stroke: #3b2f1e; } .cut-wall { fill: #8d939b; stroke: #33363b; }
+.cut-pipe { fill: none; stroke: #4b5058; stroke-width: 6; } .cut-pipe--drain { stroke: #2f6f4f; stroke-dasharray: 10 3; }
+.cut-pump { fill: #d9a21b; stroke: #3b2f1e; } .cut-fish { fill: #ffd27a; stroke: #7a4a00; }
+.cut-weed { fill: none; stroke: #2f8f4e; stroke-width: 6; stroke-linecap: round; } .cut-coral { fill: #e8788a; stroke: #8a2f44; }
+.cut-tank { fill: #cfe9e4; stroke: #1f5f55; } .cut-turbine { fill: none; stroke: #f2f2f2; stroke-width: 4; stroke-linecap: round; }

@@ -106,6 +106,7 @@ _PART_NAMES = (
     "tide_routine",
     "tide_flags",
     "tide_gears",
+    "tide_section",
     "tide_renderer",
     "tide_loading",
     "tide_actions",
