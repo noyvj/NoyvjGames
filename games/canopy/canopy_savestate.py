@@ -3,6 +3,7 @@
 import copy
 
 import canopy_runstate as runstate
+from canopy_plot import FRIENDSHIP_MAX
 from canopy_achievements import achievement_ids_earned
 from canopy_desktop import desk_seed_state_fields
 from canopy_effects import vault_owned
@@ -174,6 +175,8 @@ def _plot_to_dict(plot):
         **({"species": plot.species} if plot.species else {}),  # GB-6: only when a species was chosen
         **({"scars": list(plot.scars)} if plot.scars else {}),  # R4-CA-11: ring notches
         **({"boost_ticks": plot.boost_ticks} if plot.boost_ticks > 0 else {}),  # R4-PC-21
+        **({"friendship": plot.friendship} if plot.friendship > 0 else {}),  # R4-PC-27
+        **({"gift_season": plot.gift_season} if plot.gift_season >= 0 else {}),
         **({"soil_dip_ticks": plot.soil_dip_ticks} if plot.soil_dip_ticks > 0 else {}),  # GB-21: only while healing
         **({"partner_share": plot.partner_share} if plot.partner_share else {}),  # B11: the partner's cut is permanent, so it must survive a save
     }
@@ -207,6 +210,8 @@ def _apply_plot_dict(plot, plot_data):
     plot.species = saved_species if isinstance(saved_species, str) and saved_species in SPECIES and saved_species != SPECIES_STANDARD else None
     plot.replant_ticks_total = max(RECOVERY_TICKS, plot.replant_ticks_remaining)
     plot.boost_ticks = int(_number_or(plot_data.get("boost_ticks"), 0, 0, 10 ** 4))  # R4-PC-21
+    plot.friendship = int(_number_or(plot_data.get("friendship"), 0, 0, FRIENDSHIP_MAX))  # R4-PC-27
+    plot.gift_season = int(_number_or(plot_data.get("gift_season"), -1, -1, 10 ** 9))
     saved_scars = plot_data.get("scars")  # R4-CA-11
     plot.scars = [s for s in saved_scars if type(s) is int and 0 <= s < 10 ** 6][-64:] if isinstance(saved_scars, list) else []
     # GB-21: a save is authoritative, so a missing or malformed key means no dip (a bool or NaN never counts).

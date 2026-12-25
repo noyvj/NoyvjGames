@@ -25,6 +25,8 @@ from canopy_worldvars import (
 
 BALANCE_GROWTH_MULTIPLIER = 1.5
 BALANCE_BOOST_TICKS = 40
+FRIENDSHIP_MAX = 10
+FRIENDSHIP_BONUS_PER_LEVEL = 0.01
 
 
 class Plot:
@@ -70,6 +72,9 @@ class Plot:
         # R4-CA-11: a ring number (season of this tree's life) for each clearing next door. Replaced, never mutated.
         self.scars = []
         self.boost_ticks = 0  # R4-PC-21: a solved carbon balance speeds growth for a while
+        # R4-PC-27: friendship with an adopted tree (0 to FRIENDSHIP_MAX) and the season of its last gift
+        self.friendship = 0
+        self.gift_season = -1
 
     def rings(self):
         """One ring per season this tree has stood."""
@@ -143,6 +148,8 @@ class Plot:
         delta *= expedition_growth_multiplier(self)  # GB-3: the Expedition's map terrain and Growth upgrades (1.0 outside one)
         if self.tend_ticks_left > 0:  # GB-4: a Tended plot grows faster for a few ticks
             delta *= TEND_GROWTH_MULTIPLIER
+        if self.friendship:  # R4-PC-27: at most +10%
+            delta *= 1 + FRIENDSHIP_BONUS_PER_LEVEL * self.friendship
         if self.boost_ticks > 0:  # R4-PC-21
             delta *= BALANCE_GROWTH_MULTIPLIER
             self.boost_ticks -= 1
@@ -175,6 +182,8 @@ class Plot:
         self.ticks_intact = 0
         self.biodiversity = 0.0
         self.boost_ticks = 0
+        self.friendship = 0  # R4-PC-27: a new tree starts as a stranger
+        self.gift_season = -1
         self.specialization = None
         self.partner_share = 0.0  # B11: a partnership is only good for one planting
         self.tend_ticks_left = 0  # GB-4: a cleared plot is no longer being tended
