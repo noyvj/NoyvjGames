@@ -2,7 +2,7 @@
 on each card is read live from NASA's image library by the page (ft-wonders.js)."""
 
 import sol_runstate as runstate
-from sol_ft import clean_ids, field, state, tick_hooks, view
+from sol_ft import campaign_only, clean_ids, field, state, tick_hooks, view
 from sol_rules import planet_state
 from sol_why import name_of
 
@@ -29,6 +29,7 @@ ALL_SIGHTS = [name for names in SIGHTS.values() for name in names]
 field("wonders", list, clean_ids(ALL_SIGHTS))
 
 
+@campaign_only
 def check_wonders():
     """Opens every sight whose deed is done. Kept for good: a reset or prestige never takes one back."""
     for world, names in SIGHTS.items():

@@ -3,7 +3,7 @@ branches of six small nodes. No refunds. Separate from prestige: nothing here is
 
 import sol_runstate as runstate
 from sol_achievements import achievement_ids_earned
-from sol_ft import add_hook, clean_ids, field, refuse, state, tick_hooks, view
+from sol_ft import add_hook, campaign_only, clean_ids, field, refuse, state, tick_hooks, view
 from sol_rules import PLANETS
 from sol_story import ACHIEVEMENTS
 
@@ -35,6 +35,7 @@ for _branch, (_name, _kind, _step, _words, _nodes) in BRANCHES.items():
     add_hook(_kind, f"Mastery: {_name}", lambda _planet, b=_branch, s=_step: 1 + s * taken(b))
 
 
+@campaign_only
 def collect_points():
     for aid in achievement_ids_earned():
         if aid not in state["mastery_ach"]:

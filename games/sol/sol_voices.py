@@ -2,7 +2,7 @@
 older caretaker who seems cold, and slowly turns out not to be. Nothing here changes a number."""
 
 import sol_runstate as runstate
-from sol_ft import tick_hooks, view
+from sol_ft import campaign_only, tick_hooks, view
 from sol_rules import PLANETS, planet_state
 from sol_story import line_sources, render_story_log, story_log, story_note
 
@@ -72,6 +72,7 @@ def warden_progress():
             + 2 * sum(1 for t in terraform if t >= 100))
 
 
+@campaign_only
 def check_voices():
     changed = False
     progress = warden_progress()

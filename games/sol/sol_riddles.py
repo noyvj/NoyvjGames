@@ -1,6 +1,6 @@
 """R4-PS-10: six riddle achievements. Each description is a short cryptic line about a place; once met it stays met."""
 
-from sol_ft import clean_ids, field, state, tick_hooks
+from sol_ft import campaign_only, clean_ids, field, on_campaign, state, tick_hooks
 from sol_rules import planet_state
 
 RIDDLES = {  # achievement id: test
@@ -17,11 +17,12 @@ field("riddles_solved", list, clean_ids(list(RIDDLES)))
 
 
 def riddle_met(riddle_id):
-    if riddle_id not in state["riddles_solved"] and RIDDLES[riddle_id]():
+    if on_campaign() and riddle_id not in state["riddles_solved"] and RIDDLES[riddle_id]():
         state["riddles_solved"].append(riddle_id)
     return riddle_id in state["riddles_solved"]
 
 
+@campaign_only
 def check_riddles():
     for riddle_id in RIDDLES:
         riddle_met(riddle_id)

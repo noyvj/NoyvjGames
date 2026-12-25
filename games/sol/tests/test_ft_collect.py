@@ -69,3 +69,17 @@ def test_recipe_steps_are_made_in_order_and_ticked(game_env):
     assert json.loads(m.ft_action("recipes", "make", "fuel"))["message"] == "Made: Water."
     assert json.loads(m.ft_action("recipes", "make", "fuel"))["ok"]
     assert json.loads(m.ft_data("recipes"))["made"] == 1 and m.planet_state["Mars"]["resource_count"] == 0
+
+
+def test_nothing_is_recorded_or_spent_while_the_worlds_are_a_copy(game_env):
+    m = game_env.module
+    m.runstate._scarcity = {"date": "2026-10-03"}
+    game_env.earth.update(generator_count=12, recycler_count=8, terraform_progress=100.0, resource_count=1000)
+    m.run_ticks()
+    for feature in ("wonders", "album", "shelf", "styles", "mastery", "robots", "tales"):
+        m.ft_data(feature)
+    assert json.loads(m.ft_action("mastery", "take", "drill1"))["ok"] is False
+    m.runstate._scarcity = None
+    game_env.earth.update(generator_count=0, recycler_count=0, terraform_progress=0.0, resource_count=0)
+    data = m.get_state()
+    assert not {"tales", "stickers", "robot_log", "riddles_solved", "mastery_nodes"} & set(data)

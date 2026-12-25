@@ -1,7 +1,7 @@
 """R4-PS-24: colony tales. Three sentences each, written from what really happened in your game (which world, how many
 machines stood there) and kept in a book. A tale, once written, stays."""
 
-from sol_ft import field, state, tick_hooks, view
+from sol_ft import campaign_only, field, state, tick_hooks, view
 from sol_rules import PLANET_DISPLAY_NAMES, PLANETS, planet_state
 
 # A detail each world brings to its own tales.
@@ -48,6 +48,7 @@ def _clean(value):
 field("tales", list, _clean)
 
 
+@campaign_only
 def check_tales():
     written = {entry[0] for entry in state["tales"]}
     for world in PLANETS:

@@ -3,7 +3,7 @@ for a full list (La1). All three are open at once, in any order; nothing locks a
 
 import sol_runstate as runstate
 from sol_depot import shipment_hooks
-from sol_ft import clean_ids, clean_int, field, state, tick_hooks, view
+from sol_ft import campaign_only, clean_ids, clean_int, field, state, tick_hooks, view
 from sol_rules import PLANETS, planet_state
 
 
@@ -48,6 +48,7 @@ field("style_goals", list, clean_ids(GOAL_IDS))
 field("depot_shipments", lambda: 0, clean_int(10 ** 9))
 
 
+@campaign_only
 def _count_shipment(_world):
     state["depot_shipments"] += 1
 
@@ -55,6 +56,7 @@ def _count_shipment(_world):
 shipment_hooks.append(_count_shipment)
 
 
+@campaign_only
 def check_styles():
     """A goal once reached stays reached."""
     for _name, _badge, goals in STYLES.values():

@@ -1,12 +1,13 @@
 """R4-SO-15: interface colour themes named after worlds, each unlocked by finishing that world."""
 
-from sol_ft import clean_ids, field, state, tick_hooks, view
+from sol_ft import campaign_only, clean_ids, field, state, tick_hooks, view
 from sol_overview import THEME_NAMES
 from sol_rules import PLANETS, TERRAFORM_MAX, planet_state
 
 field("themes_unlocked", list, clean_ids(PLANETS))
 
 
+@campaign_only
 def _unlock_finished():
     for planet in PLANETS:
         if planet_state[planet]["terraform_progress"] >= TERRAFORM_MAX and planet not in state["themes_unlocked"]:

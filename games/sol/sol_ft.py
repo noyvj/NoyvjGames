@@ -112,6 +112,22 @@ def view(feature, data, **actions):
     views[feature] = (data, actions)
 
 
+def on_campaign():
+    """False while the worlds on screen are a copy (Scarcity Run, a trial run, Watch mode): nothing may be recorded."""
+    return runstate._scarcity is None and not runstate._dry_run and not runstate.watch_active
+
+
+def campaign_only(fn):
+    """For the recorders: they do nothing on a copy of the game."""
+    def guarded(*args):
+        return fn(*args) if on_campaign() else None
+    return guarded
+
+
+# Features that only touch their own small board (or a display preference), so they stay usable on a copy.
+SELF_CONTAINED = ("buy", "rescue", "stars", "coop")
+
+
 def run_ticks():
     for hook in tick_hooks:
         hook()
@@ -125,6 +141,8 @@ def ft_action(feature, action, argument=""):
     """Runs one action of a feature; returns {"ok": bool, "message": str} as JSON."""
     if runstate.watch_active:
         return json.dumps({"ok": False, "message": "Stop Watch mode first."})
+    if runstate._scarcity is not None and feature not in SELF_CONTAINED:
+        return json.dumps({"ok": False, "message": "Leave the Scarcity Run first: this belongs to your campaign."})
     result = views[feature][1][action](str(argument))
     if isinstance(result, str):
         result = {"ok": True, "message": result}

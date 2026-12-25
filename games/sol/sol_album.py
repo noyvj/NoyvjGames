@@ -2,7 +2,7 @@
 Stickers stay when a world is reset or after a prestige."""
 
 from sol_depot import shipment_hooks
-from sol_ft import clean_ids, field, state, tick_hooks, view
+from sol_ft import campaign_only, clean_ids, field, state, tick_hooks, view
 from sol_rules import GAS_GIANT_BODIES, PLANETS, planet_state
 from sol_why import name_of
 
@@ -24,11 +24,13 @@ RELIEF_HOME = {}  # request id -> the world it ships from; filled by sol_relief
 field("stickers", list, clean_ids(ALL_STICKERS))
 
 
+@campaign_only
 def add_sticker(sticker):
     if sticker in ALL_STICKERS and sticker not in state["stickers"]:
         state["stickers"].append(sticker)
 
 
+@campaign_only
 def check_album():
     for world in PLANETS:
         here = planet_state[world]

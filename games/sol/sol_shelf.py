@@ -1,7 +1,7 @@
 """R4-PS-7: the number shelf. A small plaque for each named size, the first time your lifetime gathering reaches it."""
 
 import sol_runstate as runstate
-from sol_ft import clean_ids, field, state, tick_hooks, view
+from sol_ft import campaign_only, clean_ids, field, state, tick_hooks, view
 
 # (name, power of ten, note)
 SIZES = [
@@ -26,6 +26,7 @@ def lifetime_total():
             + state.get("sum_bonus", 0))
 
 
+@campaign_only
 def check_shelf():
     total = lifetime_total()
     for name, power, _note in SIZES:

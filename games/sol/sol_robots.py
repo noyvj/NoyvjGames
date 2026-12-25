@@ -2,7 +2,7 @@
 one mistake early on that it never quite lives down."""
 
 import sol_runstate as runstate
-from sol_ft import field, state, tick_hooks, view
+from sol_ft import campaign_only, field, state, tick_hooks, view
 from sol_rules import PLANETS, planet_state
 from sol_why import name_of
 
@@ -47,6 +47,7 @@ def _clean(value):
 field("robot_log", list, _clean)
 
 
+@campaign_only
 def check_robots():
     seen = set(state["robot_log"])
     for world in ROBOTS:
