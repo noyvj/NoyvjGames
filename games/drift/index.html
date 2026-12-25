@@ -289,6 +289,7 @@
       </div>
       <div class="region-visual-horizon"></div>
     </div>
+    <p id="sister-map" class="sister-map" hidden></p>
     <!-- I-7: Desktop only. townview.js shows the button and draws the window; the Classic page keeps the skyline alone. -->
     <button id="townview-toggle-button" class="secondary" type="button" hidden title="Homes, roads and arrivals, with pan and zoom (T)">🗺️ Town view</button>
     <div id="townview-panel" class="section" hidden><h2>Town view</h2><div id="townview-body"></div></div>
@@ -704,6 +705,14 @@
       <details class="context-toggle">
         <summary>Community partners</summary>
         <div id="partners-body"></div>
+      </details>
+      <details class="context-toggle">
+        <summary>Sister region</summary>
+        <p id="sister-status" class="comparison-message" role="status"></p>
+        <input id="sister-code-input" type="text" maxlength="14" placeholder="SR-222222-K" autocomplete="off" aria-label="Friend's finished-run code">
+        <button id="sister-link-button" class="secondary" type="button">Link</button>
+        <button id="sister-unlink-button" class="secondary" type="button" hidden>Unlink</button>
+        <p id="sister-own-code" class="gauge-reference-note"></p>
       </details>
       <details class="context-toggle">
         <summary>Legacy</summary>

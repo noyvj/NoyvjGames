@@ -10,7 +10,7 @@ from drift_assist import ASSIST_MODES, plan_suggestion, plan_summary_line, set_a
 from drift_calendar import (
     _reset_civic_notes, _round_marks, council_options, council_pick, round_announcement_text,
 )
-from drift_community import on_night_key, set_night_watch
+from drift_community import add_sister, on_night_key, remove_sister, set_night_watch
 from drift_collection import (
     SKIN_BY_ID, _check_new_achievements_for_toast, _collect_after_round, _seed_achievement_toast_baseline,
     choose_skin, render_collection_summary, render_skins,
@@ -61,6 +61,22 @@ def on_toggle_night(event=None):
 def set_night_focus():
     """The redraw replaced the Night watch buttons; keep the keyboard on Run."""
     _refocus("night:run")
+
+
+def on_sister_link(event=None):
+    linked, message = add_sister(getattr(document.getElementById("sister-code-input"), "value", ""))
+    if linked:
+        document.getElementById("sister-code-input").value = ""
+        render()
+    else:
+        document.getElementById("sister-status").innerText = message
+    announce(message)
+
+
+def on_sister_unlink(event=None):
+    remove_sister()
+    render()
+    announce("Sister region unlinked.")
 
 
 def on_systems_click(event=None):

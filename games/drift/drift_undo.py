@@ -255,6 +255,7 @@ def replay_region(source, log=None):
     sim.civics["shape"] = source.civics["shape"]  # DR-6
     sim.civics["festivals"] = source.civics["festivals"]  # DR-7
     sim.civics["volunteers"] = source.civics["volunteers"]  # DR-9
+    sim.civics["sister"] = copy.deepcopy(source.civics["sister"])  # PD-6
     sim.apply_legacy(source.legacy_perks, source.hard_mode)
     if source.crisis_start_enabled:
         sim.set_crisis_start(True)

@@ -306,3 +306,39 @@ def test_keys_stay_inside_the_night_watch_screen(game_env):
     assert one.stopped and not tab.stopped
     m.on_night_key(escape)
     assert m.document.getElementById("night-watch").hidden
+
+
+# ---- PD-6: the sister region ----
+
+
+def test_a_finished_run_code_reads_back_and_bad_codes_do_not(game_env):
+    m, region = game_env.module, game_env.region
+    code = m.sister_code(72.4, 340, 55)
+    assert m.read_sister_code(code.lower()) == {"code": code, "wellbeing": 72, "integrated": 340, "rounds": 55}
+    assert m.read_sister_code(code[:-1] + ("2" if code[-1] != "2" else "3")) is None
+    assert m.read_sister_code(m.sister_code(72, 340, 10)) is None
+    assert m.read_sister_code("hello") is None
+    assert m.own_sister_code(region) == ""
+    region.round_number = 51
+    assert m.read_sister_code(m.own_sister_code(region))["rounds"] == 50
+
+
+def test_linking_a_sister_adds_income_shows_her_region_and_tags_the_run(game_env):
+    m, region = game_env.module, game_env.region
+    box = m.document.getElementById("sister-code-input")
+    box.value = "nonsense"
+    m.on_sister_link()
+    assert region.civics["sister"] is None and "not a finished-run code" in m.document.getElementById("sister-status").innerText
+    box.value = m.sister_code(72, 340, 55)
+    m.on_sister_link()
+    assert m.runstate.assisted_run and box.value == ""
+    assert "wellbeing 72, 340 people" in m.document.getElementById("sister-map").innerHTML
+    game_env.invest("housing")
+    game_env.advance_round()
+    assert region.ledger[-1]["income"] == round(50 * (1 - region.strain_log[-1]) + 3, 2)
+    assert m.replay_matches(region)
+    saved = m.get_state()
+    assert m.load_state(saved) and region.civics["sister"]["since"] == 1
+    assert m.load_state(dict(saved, civics={"sister": {"code": "SR-BAD", "since": 1}})) and region.civics["sister"] is None
+    m.on_sister_unlink()
+    assert m.document.getElementById("sister-map").hidden

@@ -397,3 +397,9 @@ html[data-drift-difficulty="hard"] details:has(> #roi-display) { display: none; 
 .night-watch-inner button.secondary { min-height: 44px; background: #141b2e; color: #c7d0e3; border: 1px solid #34405f; }
 .reduce-motion .night-window--new { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .night-window--new { animation: none; } }
+
+/* R4-PD-6: the sister region beside the picture. */
+.sister-map { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.6rem; margin: 0.4rem 0; font-size: 0.82rem; }
+.sister-town { display: grid; grid-template-columns: repeat(6, 0.55rem); gap: 2px; padding: 3px; background: #101524; border-radius: 3px; }
+.sister-town .night-window { height: 0.55rem; }
+#sister-code-input { max-width: 100%; min-height: 44px; font-size: 1rem; }

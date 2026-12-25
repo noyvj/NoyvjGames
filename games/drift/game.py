@@ -27,7 +27,7 @@ from drift_handlers import (
     on_toggle_achievements, on_toggle_calendar, on_toggle_changelog, on_toggle_coda, on_toggle_collection,
     on_scrubber_change, on_scrubber_clear, on_scrubber_run, on_systems_click, on_toggle_crisis_start, on_toggle_district, on_toggle_dual,
     on_toggle_info_page, on_toggle_ledger, on_toggle_night, on_toggle_region_week, on_toggle_scrubber, setup_batch3,
-    on_night_key,
+    on_night_key, on_sister_link, on_sister_unlink,
 )
 from drift_ghost import _ghost_el
 from drift_messages import CODA_LEGACY_CHOICES
@@ -195,6 +195,8 @@ def setup():
         ("autopilot-run-button", on_autopilot_run),
         ("copy-summary-button", on_copy_summary),
         ("night-watch-button", on_toggle_night),
+        ("sister-link-button", on_sister_link),
+        ("sister-unlink-button", on_sister_unlink),
     ):
         document.getElementById(button_id).addEventListener("click", create_proxy(handler))
     for branch in COUNCIL_BRANCHES:

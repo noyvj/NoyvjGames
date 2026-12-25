@@ -3,6 +3,9 @@
 drift_model_region calls them, so this module imports nothing from it."""
 
 import copy
+import re
+
+import seed as seed_lib  # shared/seed.py, written next to this file by boot.js
 
 # DR-6: how arrivals are spread over the first rounds. Chosen before round 1; no luck.
 ARRIVAL_SHAPES = {
@@ -211,6 +214,65 @@ def open_goals(region):
     return rows[:GOALS_SHOWN]
 
 
+# PD-6: a finished run's code. A friend pastes it and that region stands beside theirs as a sister. Numbers only, no text.
+SISTER_ROUND = 50  # a run counts as finished once this round has been played
+SISTER_INCOME = 3.0
+_SISTER_CODE = re.compile(r"^SR-([2-9A-HJKMNP-Z]{6})-([2-9A-HJKMNP-Z])$")
+
+
+def _sister_check(body):
+    return seed_lib.ALPHABET[seed_lib.fnv1a64(f"drift-sister|{body}") % len(seed_lib.ALPHABET)]
+
+
+def _pair(number):
+    base = len(seed_lib.ALPHABET)
+    number = max(0, min(base * base - 1, int(round(number))))
+    return seed_lib.ALPHABET[number // base] + seed_lib.ALPHABET[number % base]
+
+
+def sister_code(wellbeing, integrated, rounds):
+    body = _pair(wellbeing) + _pair(integrated) + _pair(rounds)
+    return f"SR-{body}-{_sister_check(body)}"
+
+
+def read_sister_code(text):
+    """{"code", "wellbeing", "integrated", "rounds"} for a good code, else None."""
+    code = "".join(text.split()).upper() if isinstance(text, str) else ""
+    match = _SISTER_CODE.match(code)
+    if not match or _sister_check(match.group(1)) != match.group(2):
+        return None
+    body, base = match.group(1), len(seed_lib.ALPHABET)
+    wellbeing, integrated, rounds = (
+        seed_lib.ALPHABET.index(body[i]) * base + seed_lib.ALPHABET.index(body[i + 1]) for i in (0, 2, 4)
+    )
+    if wellbeing > 100 or rounds < SISTER_ROUND:
+        return None
+    return {"code": code, "wellbeing": wellbeing, "integrated": integrated, "rounds": rounds}
+
+
+def own_sister_code(region):
+    """This region's code once round SISTER_ROUND has been played, else ""."""
+    if region.round_number <= SISTER_ROUND:
+        return ""
+    return sister_code(region.wellbeing_score(), region.integrated_population, region.round_number - 1)
+
+
+def link_sister(region, text):
+    """Returns "" when the sister was linked, else why not."""
+    found = read_sister_code(text)
+    if found is None:
+        return "That is not a finished-run code. Check it letter by letter (it looks like SR-222222-K)."
+    if found["code"] == own_sister_code(region):
+        return "That is this region's own code. Ask a friend for theirs."
+    region.civics["sister"] = {"code": found["code"], "since": region.round_number}
+    return ""
+
+
+def sister_region(region):
+    held = region.civics["sister"]
+    return read_sister_code(held["code"]) if held else None
+
+
 # What a round spends or builds: Reset this round puts these back, and leaves the choices about which systems are on.
 ROUND_KEYS = ("partners", "festival", "hours", "cafe_until", "helpers_until", "goals_done")
 
@@ -237,18 +299,22 @@ def civics_contribution(region):
 
 
 def civics_income(region, completed_round):
-    return -partner_effect(region, "upkeep")
+    held = region.civics["sister"]
+    trade = SISTER_INCOME if held and completed_round >= held["since"] else 0.0
+    return trade - partner_effect(region, "upkeep")
 
 
 def uses_optional_civics(region):
     """True when the region uses something that tags the run (personal and tier bests stay clean)."""
-    return bool(region.civics["partners"] or region.civics["festivals"] or region.civics["volunteers"])
+    return bool(region.civics["partners"] or region.civics["festivals"] or region.civics["volunteers"]
+                or region.civics["sister"])
 
 
 def new_civics():
     """Everything a region records for these features; only the parts that differ from this are saved."""
     return {"shape": "steady", "partners": [], "festivals": False, "festival": None,
-            "volunteers": False, "hours": 0, "cafe_until": 0, "helpers_until": 0, "goals_done": []}
+            "volunteers": False, "hours": 0, "cafe_until": 0, "helpers_until": 0, "goals_done": [],
+            "sister": None}
 
 
 def is_shaped(region):
@@ -291,3 +357,6 @@ def load_civics(region, data):
             region.civics[key] = raw[key]
     if isinstance(raw.get("goals_done"), list):
         region.civics["goals_done"] = [goal[0] for goal in GOALS if goal[0] in raw["goals_done"]]
+    held = raw.get("sister")
+    if isinstance(held, dict) and read_sister_code(held.get("code")) and _round_number(held.get("since")):
+        region.civics["sister"] = {"code": read_sister_code(held["code"])["code"], "since": held["since"]}

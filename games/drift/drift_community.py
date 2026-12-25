@@ -6,7 +6,8 @@ from js import document
 import drift_runstate as runstate
 from drift_assist import tag_opt_in_run
 from drift_civics import (
-    ARRIVAL_SHAPES, GOALS, PARTNERS, check_goals, end_partner, open_goals, set_shape, sign_partner,
+    ARRIVAL_SHAPES, GOALS, PARTNERS, SISTER_INCOME, SISTER_ROUND, check_goals, end_partner, link_sister, open_goals,
+    own_sister_code, set_shape, sign_partner, sister_region,
 )
 from drift_model_region import region
 from drift_rules import (
@@ -279,6 +280,46 @@ def on_night_key(event):
         event.stopPropagation()
 
 
+# ---- PD-6: the sister region, linked by a friend's finished-run code ----
+def sister_map_html(sister):
+    lit = min(12, sister["integrated"] // 20 + 1)
+    windows = "".join(f'<i class="night-window{" night-window--lit" if i < lit else ""}"></i>' for i in range(12))
+    return (
+        f'<span class="sister-town" aria-hidden="true">{windows}</span>'
+        f'<span>Sister region: wellbeing {sister["wellbeing"]}, {sister["integrated"]} people integrated, '
+        f'{sister["rounds"]} rounds.</span>'
+    )
+
+
+def render_sister():
+    sister = sister_region(region)
+    _fill("sister-map", sister_map_html(sister) if sister else "")
+    document.getElementById("sister-unlink-button").hidden = sister is None
+    document.getElementById("sister-status").innerText = (
+        f"Linked: the trade tie brings +{SISTER_INCOME:.0f} funds every round." if sister else
+        f"Paste a friend's finished-run code. Their region stands beside yours and the trade tie brings +{SISTER_INCOME:.0f} "
+        "funds a round; send them yours so they get the same. Linking tags the run: no personal or tier bests."
+    )
+    own = own_sister_code(region)
+    document.getElementById("sister-own-code").innerText = (
+        f"Your finished-run code: {own}" if own else
+        f"You get your own code once round {SISTER_ROUND} has been played."
+    )
+
+
+def add_sister(text):
+    """Returns (linked, sentence)."""
+    problem = link_sister(region, text)
+    if problem:
+        return False, problem
+    tag_opt_in_run()
+    return True, "Sister region linked."
+
+
+def remove_sister():
+    region.civics["sister"] = None
+
+
 def _fill(element_id, html):
     element = document.getElementById(element_id)
     element.innerHTML = html
@@ -293,6 +334,7 @@ def render_community():
     _fill("report-groups", groups)
     document.getElementById("goals-body").innerHTML = goals_html()
     render_night_watch()
+    render_sister()
     line = document.getElementById("opportunity-line")
     line.innerText = opportunity_text()
     line.hidden = line.innerText == ""
