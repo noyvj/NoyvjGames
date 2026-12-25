@@ -574,6 +574,7 @@ PREF_DEFAULTS = {
     "ribbon_juice": True,
     "calm_view": False,  # R4-GR-12
     "calm_offer_done": False,
+    "look": "plain",  # R4-PG-15
 }
 RANK_THEMES = ("default", "teal", "amber", "violet", "rose", "gold")
 # C-28: how the trend graph and the plant-mix bars are coloured. "contrast" uses brighter, thicker lines and bars;
@@ -584,6 +585,7 @@ PREF_CHOICES = {
     "unit": ("units", "mw"),
     "rank_theme": RANK_THEMES,
     "chart_theme": CHART_THEMES,
+    "look": ("plain", "amber", "green", "tron", "blueprint"),
 }
 
 

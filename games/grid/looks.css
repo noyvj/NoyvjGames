@@ -1,0 +1,8 @@
+/* Grid display looks (grid_looks.py puts look-<name> on #game). */
+
+/* R4-PG-15 phosphor: tint the whole page. The overlays never take clicks. */
+body:has(#game.look-amber)::after, body:has(#game.look-green)::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 2147483000; mix-blend-mode: multiply; }
+body:has(#game.look-amber)::after { background: #ffb53a; }
+body:has(#game.look-green)::after { background: #55ff7a; }
+html[data-theme="light"] body:has(#game.look-amber)::before, html[data-theme="light"] body:has(#game.look-green)::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 2147482999; background: #fff; mix-blend-mode: difference; }
+body:has(#game.look-amber), body:has(#game.look-green) { font-family: ui-monospace, Menlo, Consolas, monospace; }

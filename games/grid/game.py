@@ -105,6 +105,7 @@ _PART_NAMES = (
     "grid_deck",
     "grid_city_ui",
     "grid_calm",
+    "grid_looks",
     "grid_note",
     "grid_orders",
     "grid_restore",
