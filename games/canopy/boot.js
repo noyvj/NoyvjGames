@@ -112,6 +112,7 @@ const CANOPY_EXTRA_SCRIPTS = [
   "grove-anomaly.js",
   "grove-section.js",
   "grove-drone.js",
+  "grove-camera.js",
 ];
 
 function loadExtraScripts() {

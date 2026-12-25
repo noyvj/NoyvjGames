@@ -4,8 +4,8 @@ rules are here; grove-*.js draws them. Nothing here is timed and nothing can be 
 import json
 
 import canopy_runstate as runstate
-from canopy_forestlog import wildlife_species_for_plot
-from canopy_helpers import event_listeners, plot_coordinate_label
+from canopy_forestlog import WILDLIFE_SPECIES, wildlife_species_for_plot
+from canopy_helpers import _gb_hash, event_listeners, plot_coordinate_label
 from canopy_journal import grove_add, grove_count, grove_get, grove_set
 from canopy_rules import ACCRUING_STATES, MATURITY_TICKS, REPLANTING
 
@@ -170,3 +170,44 @@ def drone_json():
         "scans": grove_get("drone_scans", 0), "log": grove_get("drone_log", []), "total": len(views),
         "mapped": [v["index"] for v in views if v["index"] in mapped],
     })
+
+
+# --- R4-PC-23: camera traps ------------------------------------------------------------------------------------------
+# The scene is 300 by 200; the animal stands still, so there is no hurry. A shot is framed by where the viewfinder is.
+CAMERA_STAR_DISTANCES = (18, 45, 75)  # three, two and one star
+
+
+def camera_spot(index, shot):
+    return 60 + _gb_hash(2301, index, shot) % 181, 60 + _gb_hash(2302, index, shot) % 91
+
+
+def camera_json(index):
+    view = next((v for v in plot_views() if v["index"] == index), None)
+    album = grove_get("album", {})
+    shot = grove_get("camera_shots", 0)
+    result = {
+        "plots": [v["index"] for v in plot_views() if v["wild"]], "photos": shot,
+        "album": [{"icon": icon, "name": name, "stars": album.get(name, 0)} for icon, name in WILDLIFE_SPECIES],
+    }
+    if view is not None and view["wild"]:
+        icon, name = wildlife_species_for_plot(index)
+        x, y = camera_spot(index, shot)
+        result.update(index=index, label=view["label"], animal=name, icon=icon, x=x, y=y)
+    return json.dumps(result)
+
+
+def camera_snap(index, x, y):
+    """Takes the picture with the viewfinder centred on (x, y). Returns 0 to 3 stars, or -1 with no animal there."""
+    view = next((v for v in plot_views() if v["index"] == index), None)
+    if view is None or not view["wild"]:
+        return -1
+    name = wildlife_species_for_plot(index)[1]
+    spot_x, spot_y = camera_spot(index, grove_get("camera_shots", 0))
+    away = ((x - spot_x) ** 2 + (y - spot_y) ** 2) ** 0.5
+    stars = sum(away <= limit for limit in CAMERA_STAR_DISTANCES)
+    if stars:
+        grove_count("camera_shots")
+        album = grove_get("album", {})
+        album[name] = max(stars, album.get(name, 0))
+        grove_set("album", album)
+    return stars
