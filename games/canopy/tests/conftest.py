@@ -52,6 +52,7 @@ ELEMENT_IDS = [
     "legacy-bonus-display",
     "stakeholder-panel",
     "stakeholder-message",
+    "stakeholder-projection",
     "stakeholder-grant-button",
     "stakeholder-decline-button",
     "info-page-toggle-button",

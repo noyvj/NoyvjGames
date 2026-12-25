@@ -1,5 +1,7 @@
 """The Plot class (one forest plot: state, value, growth, degradation) and the plot grids built from it."""
 
+import copy
+
 import canopy_runstate as runstate
 from canopy_clearcut import CLEAR_CUT_BONUS
 from canopy_effects import (
@@ -228,6 +230,22 @@ class Plot:
         if self.replant_ticks_remaining <= 0:
             return self.finish_recovery()
         return False
+
+
+PROJECTION_SEASONS = 10
+
+
+def projected_value(plot, ticks, clear_first=False):
+    """What this plot would be worth `ticks` from now (cleared and replanted at once when clear_first), at today's
+    growth rates. A copy is stepped, so nothing in the forest changes."""
+    clone = copy.copy(plot)
+    if clear_first:
+        clone.clear()
+        clone.replant()
+    for _ in range(ticks):
+        clone.accrue_tick()
+        clone.advance_recovery()
+    return clone.value
 
 
 runstate.plots = [Plot(i) for i in range(runstate.GRID_ROWS * runstate.GRID_COLS)]
