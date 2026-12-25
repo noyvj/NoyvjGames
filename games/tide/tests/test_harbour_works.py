@@ -130,3 +130,12 @@ def test_tidal_income_follows_the_tide_cycle(game_env):
     expected = state.turbine_income()
     state.advance_season()
     assert ("Tidal power", expected) in state.last_breakdown["funds"]["parts"]
+
+
+def test_the_pathway_note_quotes_the_ipcc_snapshot(game_env):
+    game_env.module.render()
+    note = game_env.elements["sea-pathway-note"].innerText
+    assert "SSP2-4.5" in note and "0.56 m" in note and "dated snapshot" in note
+    game_env.state.set_sea_scenario("severe")
+    game_env.module.render()
+    assert "SSP5-8.5" in game_env.elements["sea-pathway-note"].innerText

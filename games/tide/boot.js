@@ -102,6 +102,7 @@ async function main() {
   ]);
   window.ACHIEVEMENTS_JSON = achievementsJson;
   window.CHANGELOG_JSON = changelogJson;
+  window.SEA_LEVEL_JSON = await fetch("data/sea_level_pathways.json").then((response) => (response.ok ? response.text() : undefined));
   await pyodide.runPythonAsync(code);
 
   if (window.GameTutorial) {

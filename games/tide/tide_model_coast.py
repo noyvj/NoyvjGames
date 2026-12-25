@@ -218,7 +218,7 @@ class SettlementCoastMixin:
         return True
 
     def turbine_income(self, season=None):
-        """What one turbine earns in  (this one by default): a strong tide, high or low, moves more water."""
+        """What one turbine earns in `season` (this one by default): a strong tide, high or low, moves more water."""
         season = self.season if season is None else season
         return round(TURBINE_BASE + abs(TIDE_AMPLITUDE * math.sin(season * TIDE_PERIOD_FACTOR)) * TURBINE_PER_TIDE)
 

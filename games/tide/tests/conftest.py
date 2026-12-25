@@ -158,6 +158,7 @@ ELEMENT_IDS = [
     "fish-recovery-banner",
     "seasons-survived-display",
     "sea-scenario-select",
+    "sea-pathway-note",
     "then-vs-now-graph",
     "output-mix-preview",
     "adaptation-tier-badge",

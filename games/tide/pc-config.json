@@ -194,6 +194,7 @@
     ],
     "stagebar": [
       ".sea-scenario-label",
+      "#sea-pathway-note",
       "#forecast-line",
       "#easy-tip"
     ],
