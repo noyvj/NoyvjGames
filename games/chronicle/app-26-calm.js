@@ -70,6 +70,35 @@
     show();
   }
 
+  // the archivist's footnotes: about paperwork only, never about the history itself
+  var FOOTNOTES = [
+    "This footnote has been filed under F, for footnote. Nobody is proud of the system.",
+    "Three sources per claim. The fourth is out getting the paperclips back.",
+    "The index to the index is nearly finished. Its index is not.",
+    "A form exists for requesting more forms. It is out of stock.",
+    "Box 12 is labelled Miscellaneous. So is the shelf it sits on.",
+    "The archive regrets that the stapler has been reclassified as an artefact.",
+    "Please return folders to where you found them, or to where they should have been.",
+    "Dates are kept in order. The people keeping them are another matter.",
+    "A memo about reducing memos has been circulated twice.",
+    "The rubber stamp says RECEIVED. It has not said anything else in years.",
+    "Filed alphabetically, then chronologically, then by whoever got there first.",
+    "Somebody has alphabetised the alphabet. We are not discussing it.",
+  ];
+  var notesOn = A.kit.recall("footnotes", true) !== false;
+  function footnote() {
+    var line = $("footnote"), u = A.view && A.view.understood;
+    line.hidden = !notesOn || !u;
+    if (!line.hidden) line.textContent = "Archivist's footnote: " + FOOTNOTES[u.total % FOOTNOTES.length];
+  }
+  A.hooks.push(footnote);
+  $("footnotes-checkbox").checked = notesOn;
+  $("footnotes-checkbox").addEventListener("change", function (ev) {
+    notesOn = ev.target.checked;
+    A.kit.remember("footnotes", notesOn);
+    footnote();
+  });
+
   panel("gallery-toggle-button", "gallery-panel", load);
   $("gallery-toggle-button").addEventListener("click", function () { play(!$("gallery-panel").hidden && !still()); });
   $("gallery-play-button").addEventListener("click", function () { play(!playing); });

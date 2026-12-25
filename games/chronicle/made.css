@@ -30,3 +30,4 @@ html:not([data-reduced-motion="true"]) .gallery-card { animation: gallery-in 1.2
 .gallery-date { font-weight: 800; color: var(--accent-ink); margin: 0.2rem 0; }
 .gallery-sources { list-style: none; padding: 0; margin: 0; font-size: 0.85rem; }
 .gallery-sources .source-meta { display: block; }
+.footnote { font-size: 0.82rem; font-style: italic; color: var(--muted); border-top: 1px solid var(--line); padding-top: 0.4rem; overflow-wrap: anywhere; }

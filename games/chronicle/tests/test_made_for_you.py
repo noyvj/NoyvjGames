@@ -1,9 +1,13 @@
 """R4-CLP: the "made for you" features in the engine."""
 
 import json
+import re
+from pathlib import Path
 
 import progress
 from core import S
+
+GAME_DIR = Path(__file__).resolve().parent.parent
 
 
 def state_json(g):
@@ -184,3 +188,12 @@ def test_a_class_review_is_five_cards_saved_after_every_answer(p, g, sample):
     g.load_state({"classrun": {"set": sample.id, "at": 9, "cards": []}})
     g.load_state({"classrun": {"set": sample.id, "at": 0, "cards": [{"key": "ev:zz", "asked": 0, "right": None}]}})
     assert S["classrun"] is None
+
+
+# ---- CLP-20: dry footnotes -------------------------------------------------------------------------------------------
+
+def test_footnotes_joke_about_paperwork_and_never_about_suffering():
+    text = (GAME_DIR / "app-26-calm.js").read_text(encoding="utf-8")
+    block = text.split("var FOOTNOTES = [")[1].split("];")[0]
+    assert block.count('",') >= 10
+    assert not re.search(r"\b(war|dead|death|died|kill\w*|shot|slave\w*|massacre|battle|president|lincoln|washington)\b", block, re.I)
