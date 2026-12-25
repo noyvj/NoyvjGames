@@ -330,7 +330,7 @@ def _clean_crises(raw):
     active = []
     for entry in raw.get("active", []):
         if not (
-            isinstance(entry, dict) and _kind(entry.get("kind")) is not None and entry.get("region") in _REGIONS
+            isinstance(entry, dict) and _kind(entry.get("kind")) is not None and isinstance(entry.get("region"), str) and entry["region"] in _REGIONS
             and _int(entry.get("left"), 1, 3) and _int(entry.get("base"), 0, 10000000) and _int(entry.get("need"), 1, 5)
         ):
             return None

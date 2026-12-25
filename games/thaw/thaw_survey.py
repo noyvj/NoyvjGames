@@ -159,7 +159,7 @@ def clean_survey(raw):
     if not isinstance(raw, dict) or raw.get("on") is not True or not _int(raw.get("seed", 0), 0, len(SURVEY_MAPS) - 1):
         return None
     revealed = raw.get("revealed", [])
-    if not isinstance(revealed, list) or len(set(revealed)) != len(revealed) or any(x not in _REGIONS for x in revealed):
+    if not isinstance(revealed, list) or any(not isinstance(x, str) or x not in _REGIONS for x in revealed) or len(set(revealed)) != len(revealed):
         return None
     return {"on": True, "seed": raw.get("seed", 0), "revealed": [x for x in "ABC" if x in revealed]}
 

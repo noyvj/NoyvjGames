@@ -405,7 +405,7 @@ def clean_stabilise(raw):
     opened = []
     for entry in raw.get("open", []):
         if not (
-            isinstance(entry, dict) and entry.get("region") in _REGIONS and _int(entry.get("round"), 1, 1000000)
+            isinstance(entry, dict) and isinstance(entry.get("region"), str) and entry["region"] in _REGIONS and _int(entry.get("round"), 1, 1000000)
             and isinstance(entry.get("cells"), list)
         ):
             return None

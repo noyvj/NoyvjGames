@@ -11,7 +11,7 @@
   }
 
   function button(className, text, onClick) {
-    const node = el("button", className, text);
+    const node = el("button", className || "primary", text); // no class = the dialog's main action, in the game's style
     node.type = "button";
     if (onClick) node.addEventListener("click", onClick);
     return node;

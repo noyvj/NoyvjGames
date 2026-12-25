@@ -156,7 +156,7 @@ def load_state(data):
              "text": str(e.get("text", "")), **({"pinned": True} if e.get("pinned") is True else {}),
              **({"read": True} if e.get("read") is True else {})}
             for e in saved_log
-            if isinstance(e, dict) and isinstance(e.get("round", 0), (int, float))
+            if isinstance(e, dict) and isinstance(e.get("round", 0), (int, float)) and math.isfinite(e.get("round", 0))
         ]
         # at most MAX_PINNED pins survive a load, then the usual cap (oldest unpinned first)
         seen = 0

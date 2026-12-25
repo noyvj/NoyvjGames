@@ -55,7 +55,7 @@ def _clean_records(raw):
         return out
     for key, entry in raw.items():
         if key in CHALLENGE_BY_KEY and isinstance(entry, dict) and _num(entry.get("saved"), -1000000, 1000000000) \
-                and entry.get("medal") in _RANK:
+                and isinstance(entry.get("medal"), str) and entry["medal"] in _RANK:
             out[key] = {"saved": float(entry["saved"]), "medal": entry["medal"]}
     return out
 
@@ -509,7 +509,7 @@ def import_challenge_state(data, problems):
     ok = isinstance(raw, dict) and isinstance(raw.get("id"), str) and (raw["id"] in CHALLENGE_BY_KEY or case is not None)
     done = raw.get("done") if ok else None
     if ok and done is not None and not (
-        isinstance(done, dict) and _num(done.get("saved"), -1000000, 1000000000) and done.get("medal") in _RANK
+        isinstance(done, dict) and _num(done.get("saved"), -1000000, 1000000000) and isinstance(done.get("medal"), str) and done["medal"] in _RANK
     ):
         ok = False
     if not ok:
