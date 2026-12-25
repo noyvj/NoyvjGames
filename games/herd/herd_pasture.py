@@ -178,8 +178,9 @@ def hall_of_fame_html():
 
 def pasture_cow_title(threshold):
     """Hover text for a pasture cow: the animal that revealed it (the threshold-th unit)."""
-    roster = cow_roster()
-    if len(roster) < threshold:
+    farm = runstate.farm
+    if farm.herd_size < threshold:  # only this one animal is needed, not the whole roster
         return ""
-    name, served = roster[threshold - 1]
+    name = cow_name(threshold - 1)
+    served = max(0, farm.round_number - farm.herd_unit_rounds()[threshold - 1])
     return f"{name}, animal #{threshold}, {served} round{'s' if served != 1 else ''} on the farm"

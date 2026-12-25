@@ -58,9 +58,10 @@ def _apply_state(data):
     # see BCM114-DEV-LOG.md 2026-09-02.
     runstate.buy_undo = None
     _load_rules_from_save(data)
-    runstate.farm.round_number = data.get("round_number", runstate.farm.round_number)
+    # check_save has already refused anything that is not a sensible number; counts are stored as whole ints.
+    runstate.farm.round_number = int(data.get("round_number", runstate.farm.round_number))
     runstate.farm.funds = data.get("funds", runstate.farm.funds)
-    runstate.farm.herd_size = data.get("herd_size", runstate.farm.herd_size)
+    runstate.farm.herd_size = int(data.get("herd_size", runstate.farm.herd_size))
     runstate.farm.methane = data.get("methane", runstate.farm.methane)
     # Merge key-by-key rather than replacing the dict outright: a save
     # missing a measure (an older save format from before that measure
@@ -72,8 +73,9 @@ def _apply_state(data):
     runstate.farm.decoupling_investment = {m: 0 for m in DECOUPLING_MEASURES}
     saved_decoupling_investment = data.get("decoupling_investment")
     if isinstance(saved_decoupling_investment, dict):
-        runstate.farm.decoupling_investment.update(saved_decoupling_investment)
-    runstate.farm.plant_pivot_investment = data.get("plant_pivot_investment", runstate.farm.plant_pivot_investment)
+        for measure in DECOUPLING_MEASURES:  # known measures only: an extra key would break the totals
+            runstate.farm.decoupling_investment[measure] = _safe_int(saved_decoupling_investment.get(measure), 0)
+    runstate.farm.plant_pivot_investment = int(data.get("plant_pivot_investment", runstate.farm.plant_pivot_investment))
     runstate.farm.counterfactual_funds = data.get("counterfactual_funds", runstate.farm.counterfactual_funds)
     runstate.farm.counterfactual_methane = data.get("counterfactual_methane", runstate.farm.counterfactual_methane)
     saved_methane_history = data.get("methane_history")
@@ -89,7 +91,7 @@ def _apply_state(data):
     runstate.farm.seen_methane_penalty_nudge = data.get(
         "seen_methane_penalty_nudge", runstate.farm.seen_methane_penalty_nudge
     )
-    runstate.farm.certification_streak = data.get("certification_streak", 0)
+    runstate.farm.certification_streak = _safe_int(data.get("certification_streak"), 0)
     runstate.farm.certified = bool(data.get("certified", False))
     saved_cert_round = _safe_int(data.get("certified_round"), 0)
     runstate.farm.certified_round = saved_cert_round if runstate.farm.certified and saved_cert_round >= 1 else None  # GF-2

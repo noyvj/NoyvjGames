@@ -260,7 +260,7 @@ def real_world_comparison_chart_svg():
     bar_comparison_svg() -- the simplest chart shape in that module, for
     a single current value against a single hardcoded real-world
     reference rather than a round-by-round history."""
-    return comparison_chart.bar_comparison_svg(
+    svg = comparison_chart.bar_comparison_svg(
         runstate.farm.decoupled_fraction() * 100,
         REAL_WORLD_REDUCTION_FRACTION * 100,
         unit="%",
@@ -268,6 +268,8 @@ def real_world_comparison_chart_svg():
         reference_label="Real farms (documented)",
         aria_label="Your emissions-intensity reduction against the documented real-world benchmark",
     )
+    # The shared chart draws its lower bar 12 units past its own 64-unit box, which cut the bar in half: make room.
+    return svg.replace('viewBox="0 0 220 64"', 'viewBox="0 0 220 76"', 1)
 
 
 # ---- F-21 season calendar --------------------------------------------------------------

@@ -113,7 +113,7 @@ def clean_plots(raw):
     plots = {}
     if isinstance(raw, dict):
         for key, kind in raw.items():
-            if isinstance(key, str) and kind in PLOT_KINDS:
+            if isinstance(key, str) and isinstance(kind, str) and kind in PLOT_KINDS:
                 parts = key.split(",")
                 if len(parts) == 2 and all(p.isdigit() for p in parts) and in_grid(int(parts[0]), int(parts[1])):
                     plots[plot_key(int(parts[0]), int(parts[1]))] = kind
