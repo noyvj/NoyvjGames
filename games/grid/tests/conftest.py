@@ -386,6 +386,7 @@ def game_env():
     module = importlib.util.module_from_spec(spec)
     sys.modules["game"] = module
     spec.loader.exec_module(module)  # runs setup() at the bottom of game.py
+    module.load_lazy_parts()  # LZ-4: the panels the page fetches when first opened are all present in tests
     # A seed that offers no surprise grant in its first 40 rounds, so the older tests (which count rounds
     # and funds exactly) never meet one; the grant tests set their own seeds.
     module.state.seed = QUIET_SEED

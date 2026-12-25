@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "game": "grid",
+  "packs": [
+    {"id": "solar-curve", "label": "Solar price curve", "kind": "python", "url": "grid_curve.py", "bytes": 4837, "modes": "The 'Your solar cost against the real price curve' panel"},
+    {"id": "haunted-substation", "label": "The haunted substation", "kind": "python", "url": "grid_haunt.py", "bytes": 6597, "modes": "The haunted substation panel"},
+    {"id": "rule-tiles-rules", "label": "Rule tiles puzzles", "kind": "python", "url": "grid_tiles.py", "bytes": 3139, "modes": "The Rule tiles panel"},
+    {"id": "rule-tiles", "label": "Rule tiles", "kind": "python", "url": "grid_tiles_ui.py", "bytes": 3457, "modes": "The Rule tiles panel", "needs": ["rule-tiles-rules"]},
+    {"id": "storm-scripts-rules", "label": "Storm scripts storms", "kind": "python", "url": "grid_script.py", "bytes": 3622, "modes": "The Storm scripts panel"},
+    {"id": "storm-scripts", "label": "Storm scripts", "kind": "python", "url": "grid_script_ui.py", "bytes": 3129, "modes": "The Storm scripts panel", "needs": ["storm-scripts-rules"]},
+    {"id": "two-operators-rules", "label": "Two operators cases", "kind": "python", "url": "grid_coop.py", "bytes": 2923, "modes": "The Two operators panel"},
+    {"id": "two-operators", "label": "Two operators", "kind": "python", "url": "grid_coop_ui.py", "bytes": 4601, "modes": "The Two operators panel", "needs": ["two-operators-rules"]},
+    {"id": "terminal", "label": "Control room terminal", "kind": "python", "url": "grid_terminal.py", "bytes": 4959, "modes": "The Control room terminal panel"}
+  ]
+}

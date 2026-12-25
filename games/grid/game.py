@@ -71,13 +71,10 @@ _PART_NAMES = (
     "grid_siting",
     "grid_book",
     "grid_city",
-    "grid_coop",
     "grid_island",
     "grid_moon",
     "grid_brownout",
     "grid_family",
-    "grid_tiles",
-    "grid_script",
     "grid_works",
     "grid_seasons",
     "grid_fault",
@@ -141,7 +138,6 @@ _PART_NAMES = (
     "grid_arbitrage",
     "grid_schematic",
     "grid_realgrid",
-    "grid_curve",
     "grid_catalogue",
     "grid_timeline",
     "grid_slots",
@@ -165,12 +161,8 @@ _PART_NAMES = (
     "grid_extras_handlers",
     "grid_scenarios_ui",
     "grid_brownout_ui",
-    "grid_haunt",
     "grid_family_ui",
-    "grid_tiles_ui",
-    "grid_script_ui",
-    "grid_coop_ui",
-    "grid_terminal",
+    "grid_packs",
     "grid_watch",
 )
 _PARTS = [importlib.import_module(_name) for _name in _PART_NAMES]
@@ -205,6 +197,15 @@ class _GameModule(types.ModuleType):
 
     def __dir__(self):
         return sorted(set(super().__dir__()) | _LIVE)
+
+
+def load_lazy_parts():
+    """Import every lazy panel module now and re-export its names, as the loop above does for the rest. Only the
+    tests call this: the page fetches and imports each one when its panel is first opened (grid_packs.py)."""
+    for name in importlib.import_module("grid_packs").lazy_modules():
+        part = importlib.import_module(name)
+        _PARTS.append(part)
+        globals().update({key: value for key, value in vars(part).items() if not key.startswith("__") and key not in _LIVE})
 
 
 try:

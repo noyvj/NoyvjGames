@@ -21,13 +21,10 @@ const GRID_PY_MODULES = [
   "grid_siting.py",
   "grid_book.py",
   "grid_city.py",
-  "grid_coop.py",
   "grid_island.py",
   "grid_moon.py",
   "grid_brownout.py",
   "grid_family.py",
-  "grid_tiles.py",
-  "grid_script.py",
   "grid_works.py",
   "grid_seasons.py",
   "grid_fault.py",
@@ -91,7 +88,6 @@ const GRID_PY_MODULES = [
   "grid_arbitrage.py",
   "grid_schematic.py",
   "grid_realgrid.py",
-  "grid_curve.py",
   "grid_catalogue.py",
   "grid_timeline.py",
   "grid_slots.py",
@@ -115,12 +111,8 @@ const GRID_PY_MODULES = [
   "grid_extras_handlers.py",
   "grid_scenarios_ui.py",
   "grid_brownout_ui.py",
-  "grid_haunt.py",
   "grid_family_ui.py",
-  "grid_tiles_ui.py",
-  "grid_script_ui.py",
-  "grid_coop_ui.py",
-  "grid_terminal.py",
+  "grid_packs.py",
   "grid_watch.py",
 ];
 
@@ -178,6 +170,9 @@ async function startEngine(loading) {
     const moduleSource = await (await fetch(name)).text();
     pyodide.FS.writeFile(name, moduleSource, { encoding: "utf8" });
   }));
+  // LZ-4: grid_packs.py's Python side of the lazy loader (modules.json lists the panels fetched when first opened).
+  const lazyPacksSource = await (await fetch("../../shared/lazy_packs.py")).text();
+  pyodide.FS.writeFile("lazy_packs.py", lazyPacksSource, { encoding: "utf8" });
   // Shared info-page widget (see shared/info_page.py) -- written into
   // Pyodide's virtual filesystem before game.py runs so `import
   // info_page` resolves normally, same pattern as Continuum's
@@ -224,15 +219,19 @@ async function startEngine(loading) {
   // ("No module named 'seed'"); forget it before the game imports its modules.
   pyodide.runPython("import importlib; importlib.invalidate_caches()");
   await pyodide.runPythonAsync(code);
-  // R4-GR-13: the real solar price curve, read live from Our World in Data; the dated snapshot stays if the read fails.
-  fetch("https://ourworldindata.org/grapher/solar-pv-prices-vs-cumulative-capacity.csv")
-    .then((response) => (response.ok ? response.text() : Promise.reject()))
-    .then((csv) => {
-      window.SOLAR_CURVE_LIVE_CSV = csv;
-      window.SOLAR_CURVE_LIVE_DATE = new Date().toISOString().slice(0, 10);
-      pyodide.globals.get("render")();
-    })
-    .catch(() => {});
+  // R4-GR-13: the real solar price curve, read live from Our World in Data once its panel's pack is loaded (LZ-4, so
+  // a visit that never opens it makes no outside request); the dated snapshot stays if the read fails.
+  document.addEventListener("noyvj-pack-loaded", (event) => {
+    if (!event.detail || event.detail.id !== "solar-curve" || window.SOLAR_CURVE_LIVE_CSV) return;
+    fetch("https://ourworldindata.org/grapher/solar-pv-prices-vs-cumulative-capacity.csv")
+      .then((response) => (response.ok ? response.text() : Promise.reject()))
+      .then((csv) => {
+        window.SOLAR_CURVE_LIVE_CSV = csv;
+        window.SOLAR_CURVE_LIVE_DATE = new Date().toISOString().slice(0, 10);
+        pyodide.globals.get("render")();
+      })
+      .catch(() => {});
+  });
 
   if (window.GameTutorial) {
     GameTutorial.init(window.GRID_PC_TUTORIAL_STEPS || GRID_TUTORIAL_STEPS, { gameId: "grid" });
