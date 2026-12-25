@@ -1,6 +1,6 @@
 # Next TODO list (from the Round 4 ideas, started 2026-10-12)
 
-**Progress: 675/992 items checked off (68.0%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
+**Progress: 713/992 items checked off (71.9%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
 
 How it is built: one section per Round 4 section on the ideas sheet (`planning/IMPROVEMENT-IDEAS-ROUND-4.md`), in the sheet's order, ids `R4-<section code>-<number>`. Only ideas you answered "yes" to are items, with your note where you wrote one. A section that is not fully answered keeps its heading and ends with one item to add the rest once you have answered them. "No" answers are dropped (listed under the heading); "later" answers are parked in `planning/LATER.md`.
 
@@ -16,13 +16,12 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | PC. Canopy: made for you | 24/30 | 80% | ████████░░ |
 | CHMG. Le Champ de Mots: minigame ideas by week | 4/5 | 80% | ████████░░ |
 | CA. Canopy: general ideas | 11/14 | 79% | ████████░░ |
+| PI. Tide: made for you | 23/30 | 77% | ████████░░ |
 | DP. Dream game puzzles | 0/66 | 0% | ░░░░░░░░░░ |
-| PI. Tide: made for you | 0/30 | 0% | ░░░░░░░░░░ |
 | PN. Le Champ de Mots: made for you | 0/30 | 0% | ░░░░░░░░░░ |
 | PW. Whole site: made for you | 0/29 | 0% | ░░░░░░░░░░ |
 | CLP. Chronicle: made for you | 0/28 | 0% | ░░░░░░░░░░ |
 | XG. Whole site: general ideas | 0/17 | 0% | ░░░░░░░░░░ |
-| TI. Tide: general ideas | 0/15 | 0% | ░░░░░░░░░░ |
 | DR. Drift: general ideas | 0/10 | 0% | ░░░░░░░░░░ |
 | PA. Aftermath: made for you | 0/7 | 0% | ░░░░░░░░░░ |
 | PD. Drift: made for you | 0/7 | 0% | ░░░░░░░░░░ |
@@ -58,8 +57,8 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | OCP. Overclock: made for you | 0/1 | 0% | ░░░░░░░░░░ |
 | AU. Sound | 0/1 | 0% | ░░░░░░░░░░ |
 | Y8. Carried over: site search listing | 0/1 | 0% | ░░░░░░░░░░ |
-| **Done: 55 sections at 100%** (SO, PS, SOPC, SOMO, CAPC, CAMO, GRPC, GRMO, TIPC, TIMO, AFPC, AFMO, HEPC, HEMO, THPC, THMO, LOPC, LOMO, DRPC, DRMO, TEPC, TEMO, COPC, COMO, CHPC, CHMO, SIPC, SIMO, PX, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, CLPC, CLMO, UNPC, UNMO, LLPC, LLMO, OCPC, OCMO, LGPC, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 592/592 | 100% | ██████████ |
-| **All sections** | **675/992** | **68.0%** | ███████░░░ |
+| **Done: 56 sections at 100%** (SO, PS, SOPC, SOMO, CAPC, CAMO, GRPC, GRMO, TI, TIPC, TIMO, AFPC, AFMO, HEPC, HEMO, THPC, THMO, LOPC, LOMO, DRPC, DRMO, TEPC, TEMO, COPC, COMO, CHPC, CHMO, SIPC, SIMO, PX, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, CLPC, CLMO, UNPC, UNMO, LLPC, LLMO, OCPC, OCMO, LGPC, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 607/607 | 100% | ██████████ |
+| **All sections** | **713/992** | **71.9%** | ███████░░░ |
 
 <!-- PROGRESS-CHART:END -->
 
@@ -392,56 +391,56 @@ Dropped (you said no): PG-30.
 
 15 ideas on the sheet: 15 yes, 0 no, 0 later, 0 not answered yet.
 
-- [ ] R4-TI-1: (small) Add a fishing quota dial: set how much you catch each season against the fish stock. You learn overfishing as a separate pressure from acidity. [local AI: yes]
-- [ ] R4-TI-2: (big) Add managed retreat: you can deliberately move the lowest row inland, with residents, farmers and the council each reacting differently. You face a hard real-world choice from several points of view. [local AI: after split]
-- [ ] R4-TI-3: (big) Add a town meeting every five seasons where three groups argue for different plans and you choose a compromise. You see how a community actually decides. [Claude: backend]
-- [ ] R4-TI-4: (big) Add seaweed farms that soak up some acidity locally but cost upkeep. You get a new, researched way to fight acidification besides spending points. [local AI: in steps]
-- [ ] R4-TI-5: (small) Add a hatchery industry whose young die at lower acidity than adult fish, acting as an early warning. You learn how some businesses feel ocean change first. [local AI: yes]
-- [ ] R4-TI-6: (small) Add king tide seasons that are shown in advance and make storm surges worse when they overlap. You get a sensible reason to prepare for particular seasons. [local AI: yes]
-- [ ] R4-TI-7: (small) Add zoning: ban new homes on the lowest row to cut future damage at the cost of slower growth. You see the trade-off real planners face. [local AI: yes]
-- [ ] R4-TI-8: (small) Add beach nourishment: pay to restore a lost shore row for a few seasons, repeatable. You get a short-term fix that teaches why it is not permanent. [local AI: yes]
-- [ ] R4-TI-9: (small) Add storm drains and pumps as a defence against rain flooding, separate from the seawall. You learn that floods have more than one cause. [local AI: yes]
-- [ ] R4-TI-10: (small) Add a tidal power plant option whose income follows the tide cycle. You get a clean energy choice that fits the seaside setting. [local AI: yes]
-- [ ] R4-TI-11: (small) Add a sea-level pathway picker (low, middle, high) using published scenario names and numbers read live from a named source such as the IPCC. You can play against the future you choose and see where the numbers come from. [local AI: in steps]
-- [ ] R4-TI-12: (small) Add a money flow view showing where each season's funds go (fishing, upkeep, walls, reduction). You can see at once what is eating your budget. [local AI: yes]
-- [ ] R4-TI-13: (small) Add a pH explainer that shows acidity as a pH number and a small slider demonstrating that each step is a tenfold change. You finally see why a small number change is a big deal. [local AI: yes]
-- [ ] R4-TI-14: (small) Give each heritage site a short, invented three-line history that is revealed when you protect it. Saving a site feels like saving a story, not a tile. [local AI: yes]
-- [ ] R4-TI-15: (small) Add a small coastline preview for each scenario on the start screen showing its rows, walls and starting risks. You can choose a scenario knowing what you are getting. [local AI: yes]
+- [x] R4-TI-1: (small) Add a fishing quota dial: set how much you catch each season against the fish stock. You learn overfishing as a separate pressure from acidity. [local AI: yes]
+- [x] R4-TI-2: (big) Add managed retreat: you can deliberately move the lowest row inland, with residents, farmers and the council each reacting differently. You face a hard real-world choice from several points of view. [local AI: after split]
+- [x] R4-TI-3: (big) Add a town meeting every five seasons where three groups argue for different plans and you choose a compromise. You see how a community actually decides. [Claude: backend]
+- [x] R4-TI-4: (big) Add seaweed farms that soak up some acidity locally but cost upkeep. You get a new, researched way to fight acidification besides spending points. [local AI: in steps]
+- [x] R4-TI-5: (small) Add a hatchery industry whose young die at lower acidity than adult fish, acting as an early warning. You learn how some businesses feel ocean change first. [local AI: yes]
+- [x] R4-TI-6: (small) Add king tide seasons that are shown in advance and make storm surges worse when they overlap. You get a sensible reason to prepare for particular seasons. [local AI: yes]
+- [x] R4-TI-7: (small) Add zoning: ban new homes on the lowest row to cut future damage at the cost of slower growth. You see the trade-off real planners face. [local AI: yes]
+- [x] R4-TI-8: (small) Add beach nourishment: pay to restore a lost shore row for a few seasons, repeatable. You get a short-term fix that teaches why it is not permanent. [local AI: yes]
+- [x] R4-TI-9: (small) Add storm drains and pumps as a defence against rain flooding, separate from the seawall. You learn that floods have more than one cause. [local AI: yes]
+- [x] R4-TI-10: (small) Add a tidal power plant option whose income follows the tide cycle. You get a clean energy choice that fits the seaside setting. [local AI: yes]
+- [x] R4-TI-11: (small) Add a sea-level pathway picker (low, middle, high) using published scenario names and numbers read live from a named source such as the IPCC. You can play against the future you choose and see where the numbers come from. [local AI: in steps]
+- [x] R4-TI-12: (small) Add a money flow view showing where each season's funds go (fishing, upkeep, walls, reduction). You can see at once what is eating your budget. [local AI: yes]
+- [x] R4-TI-13: (small) Add a pH explainer that shows acidity as a pH number and a small slider demonstrating that each step is a tenfold change. You finally see why a small number change is a big deal. [local AI: yes]
+- [x] R4-TI-14: (small) Give each heritage site a short, invented three-line history that is revealed when you protect it. Saving a site feels like saving a story, not a tile. [local AI: yes]
+- [x] R4-TI-15: (small) Add a small coastline preview for each scenario on the start screen showing its rows, walls and starting risks. You can choose a scenario knowing what you are getting. [local AI: yes]
 
 ## PI. Tide: made for you
 
 30 ideas on the sheet: 30 yes, 0 no, 0 later, 0 not answered yet.
 
-- [ ] R4-PI-1: (big) Add Lighthouse Night: a dark, low-poly night harbour with a lighthouse beam, and the water glowing a stranger blue as acidity climbs. It gives you the creepy ocean tone you like. [Claude: look and art]
+- [x] R4-PI-1: (big) Add Lighthouse Night: a dark, low-poly night harbour with a lighthouse beam, and the water glowing a stranger blue as acidity climbs. It gives you the creepy ocean tone you like. [Claude: look and art]
 - [ ] R4-PI-2: (big) Add rescue boats: in storm seasons, boats call for help and you choose which harbour gate or light to open for them, with nobody lost on screen and a "restore and try again" if you misjudge. This gives you a helper role. [needs you]
-- [ ] R4-PI-3: (big) Add Specimen Jars: unusual deep-water creatures that appear as the ocean changes, each stored in a jar on a shelf with a short fact read live from a named source such as the World Register of Marine Species. You get a creepy-but-calm collection to complete. [Claude: design]
-- [ ] R4-PI-4: (small) Add a survey robot you can send to scan one stretch of sea and reveal its acidity, with twelve buoy sites to place and collect. It is a robot helper with a clear collection goal. [local AI: yes]
-- [ ] R4-PI-5: (small) Add a Harbor Charter board with three standing goals (Seawall level 5, Reef level 5, Fleet level 5), each unlocking a named upgrade, done in any order. You always see three goals and no strict route. [local AI: yes]
-- [ ] R4-PI-6: (small) Add sea fog that hides distant rows until buoys or the lighthouse reveal them. This follows your dark foggy taste and exploration. [local AI: yes]
-- [ ] R4-PI-7: (big) Add a marine radio story with branching replies to fishers and a lighthouse keeper with a secret, told at your own pace. This follows your Lifeline-style story taste. [Claude: story writing]
-- [ ] R4-PI-8: (small) Let a friend's saved harbour become your sister settlement so you can compare choices with no chat. This follows your optional friend ties. [Claude: backend]
-- [ ] R4-PI-9: (small) Add the Warden Engine, a seawall automaton that once saved the town and is now blamed for floods, and let you decide how to treat it. This follows your fondness for tragic, misunderstood savior characters. [local AI: yes]
+- [x] R4-PI-3: (big) Add Specimen Jars: unusual deep-water creatures that appear as the ocean changes, each stored in a jar on a shelf with a short fact read live from a named source such as the World Register of Marine Species. You get a creepy-but-calm collection to complete. [Claude: design]
+- [x] R4-PI-4: (small) Add a survey robot you can send to scan one stretch of sea and reveal its acidity, with twelve buoy sites to place and collect. It is a robot helper with a clear collection goal. [local AI: yes]
+- [x] R4-PI-5: (small) Add a Harbor Charter board with three standing goals (Seawall level 5, Reef level 5, Fleet level 5), each unlocking a named upgrade, done in any order. You always see three goals and no strict route. [local AI: yes]
+- [x] R4-PI-6: (small) Add sea fog that hides distant rows until buoys or the lighthouse reveal them. This follows your dark foggy taste and exploration. [local AI: yes]
+- [x] R4-PI-7: (big) Add a marine radio story with branching replies to fishers and a lighthouse keeper with a secret, told at your own pace. This follows your Lifeline-style story taste. [Claude: story writing]
+- [x] R4-PI-8: (small) Let a friend's saved harbour become your sister settlement so you can compare choices with no chat. This follows your optional friend ties. [Claude: backend]
+- [x] R4-PI-9: (small) Add the Warden Engine, a seawall automaton that once saved the town and is now blamed for floods, and let you decide how to treat it. This follows your fondness for tragic, misunderstood savior characters. [local AI: yes]
 - [ ] R4-PI-10: (big) Add harbour mysteries (lights under water, empty boats) that you solve from tide logs by naming the cause. This follows your deduction and eerie taste. [needs you]
-- [ ] R4-PI-11: (small) Add a shell shelf of 30 shells that wash up after storms by storm type, with no randomness. This follows your collecting habit. [local AI: yes]
-- [ ] R4-PI-12: (small) Add a wave physics bench where you stack tide and surge waves to see why they combine. This follows your maths and physics interest. [local AI: in steps]
-- [ ] R4-PI-13: (small) Add an acid balance puzzle that rebalances carbonate pieces on a board for a one-off boost. This follows your chemistry interest. [local AI: yes]
-- [ ] R4-PI-14: (small) Add drain lines, a Flow-Free-style puzzle that routes floodwater out of town, lowering the next storm's damage. This follows your Flow Free fondness, and it visibly counts. [local AI: yes]
-- [ ] R4-PI-15: (big) Add a harbour cross-section showing seabed, pilings, pipes and fish in layers. This follows your dream game's cutaway views. [Claude: layered SVG art]
+- [x] R4-PI-11: (small) Add a shell shelf of 30 shells that wash up after storms by storm type, with no randomness. This follows your collecting habit. [local AI: yes]
+- [x] R4-PI-12: (small) Add a wave physics bench where you stack tide and surge waves to see why they combine. This follows your maths and physics interest. [local AI: in steps]
+- [x] R4-PI-13: (small) Add an acid balance puzzle that rebalances carbonate pieces on a board for a one-off boost. This follows your chemistry interest. [local AI: yes]
+- [x] R4-PI-14: (small) Add drain lines, a Flow-Free-style puzzle that routes floodwater out of town, lowering the next storm's damage. This follows your Flow Free fondness, and it visibly counts. [local AI: yes]
+- [x] R4-PI-15: (big) Add a harbour cross-section showing seabed, pilings, pipes and fish in layers. This follows your dream game's cutaway views. [Claude: layered SVG art]
 - [ ] R4-PI-16: (big) Add a Europa dome harbour scenario under an icy moon's surface. This follows your space and dark-ocean taste. [needs you]
-- [ ] R4-PI-17: (small) Add a salvage beach where you sort washed-up objects onto a shelf in a calm puzzle. This follows your liking for the calm of tidy-up games. [local AI: yes]
-- [ ] R4-PI-18: (small) Add a harbour saboteur puzzle where you find who is secretly overfishing from catch records. This follows your Among Us and deduction taste. [local AI: yes]
-- [ ] R4-PI-19: (small) Add a harbour watch screen that runs your saved plan through a slow sunrise-to-sunset time-lapse. This follows your calm watch mode taste. [local AI: yes]
-- [ ] R4-PI-20: (small) Add a hand-drawn nautical chart look with a compass rose. This follows your occasional liking for hand-drawn art. [local AI: yes]
+- [x] R4-PI-17: (small) Add a salvage beach where you sort washed-up objects onto a shelf in a calm puzzle. This follows your liking for the calm of tidy-up games. [local AI: yes]
+- [x] R4-PI-18: (small) Add a harbour saboteur puzzle where you find who is secretly overfishing from catch records. This follows your Among Us and deduction taste. [local AI: yes]
+- [x] R4-PI-19: (small) Add a harbour watch screen that runs your saved plan through a slow sunrise-to-sunset time-lapse. This follows your calm watch mode taste. [local AI: yes]
+- [x] R4-PI-20: (small) Add a hand-drawn nautical chart look with a compass rose. This follows your occasional liking for hand-drawn art. [local AI: yes]
 - [ ] R4-PI-21: (small) Add bottle messages: you can send a friend a bottle with a shell and a picked icon note. This follows your wish for gifts and notes with no chat. [Claude: backend]
 - [ ] R4-PI-22: (big) Add wreck sites revealed by survey, each with three salvage items to collect. This follows your creepy ocean and collecting taste. [needs you]
-- [ ] R4-PI-23: (big) Give harbour residents favourite and hated things they hint at, with small gifts raising friendship for perks. This follows your dream-game friendship idea. [Claude: backend]
+- [x] R4-PI-23: (big) Give harbour residents favourite and hated things they hint at, with small gifts raising friendship for perks. This follows your dream-game friendship idea. [Claude: backend]
 - [ ] R4-PI-24: (small) Add chart-reading puzzles that use bearings and soundings to place a lighthouse. This follows your spatial puzzle and maths taste. [needs you]
 - [ ] R4-PI-25: (big) Add a boatyard where you sort parts to restore old boats, each joining a shelf with the last captain's quiet log. This follows your restoring-machines idea. [needs you]
-- [ ] R4-PI-26: (small) Add a lighthouse lens puzzle where mirrors and prisms steer the beam. This follows your spatial puzzle taste. [local AI: yes]
-- [ ] R4-PI-27: (small) Add a tide routine, a fixed three-step harbour round you can do by heart each season. This follows your preference for a calm routine. [local AI: yes]
-- [ ] R4-PI-28: (small) Add signal flag decoding puzzles that unlock messages. This follows your code and cipher interest. [local AI: yes]
-- [ ] R4-PI-29: (big) Add a low-poly 3D coast you can rotate with water rising visibly. This follows your low-poly taste. [Claude: 3D]
-- [ ] R4-PI-30: (small) Add a tidal turbine gear puzzle where you fit gears to turn a tidal turbine. This follows your tinkering and spatial taste. [local AI: yes]
+- [x] R4-PI-26: (small) Add a lighthouse lens puzzle where mirrors and prisms steer the beam. This follows your spatial puzzle taste. [local AI: yes]
+- [x] R4-PI-27: (small) Add a tide routine, a fixed three-step harbour round you can do by heart each season. This follows your preference for a calm routine. [local AI: yes]
+- [x] R4-PI-28: (small) Add signal flag decoding puzzles that unlock messages. This follows your code and cipher interest. [local AI: yes]
+- [x] R4-PI-29: (big) Add a low-poly 3D coast you can rotate with water rising visibly. This follows your low-poly taste. [Claude: 3D]
+- [x] R4-PI-30: (small) Add a tidal turbine gear puzzle where you fit gears to turn a tidal turbine. This follows your tinkering and spatial taste. [local AI: yes]
 
 ## TIPC. Tide: PC view
 

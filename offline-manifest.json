@@ -3027,12 +3027,12 @@
     },
     {
      "path": "games/tide/boot.js",
-     "bytes": 4978,
+     "bytes": 5645,
      "precached": true
     },
     {
      "path": "games/tide/changelog.json",
-     "bytes": 23504,
+     "bytes": 24223,
      "precached": true
     },
     {
@@ -3058,12 +3058,12 @@
     {
      "path": "games/tide/data/sea_level_pathways.json",
      "bytes": 8815,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/tide/data/specimens.json",
      "bytes": 44193,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/tide/feedback.js",
@@ -3072,17 +3072,27 @@
     },
     {
      "path": "games/tide/game.py",
-     "bytes": 17534,
+     "bytes": 18255,
+     "precached": true
+    },
+    {
+     "path": "games/tide/harbour.css",
+     "bytes": 9364,
+     "precached": true
+    },
+    {
+     "path": "games/tide/harbour.js",
+     "bytes": 9420,
      "precached": true
     },
     {
      "path": "games/tide/index.html",
-     "bytes": 62923,
+     "bytes": 63161,
      "precached": true
     },
     {
      "path": "games/tide/pc-config.json",
-     "bytes": 5523,
+     "bytes": 5774,
      "precached": false
     },
     {
@@ -3097,7 +3107,7 @@
     },
     {
      "path": "games/tide/pc.html",
-     "bytes": 67711,
+     "bytes": 68138,
      "precached": true
     },
     {
@@ -3171,6 +3181,21 @@
      "precached": true
     },
     {
+     "path": "games/tide/tide_art.py",
+     "bytes": 9111,
+     "precached": true
+    },
+    {
+     "path": "games/tide/tide_beach.py",
+     "bytes": 5484,
+     "precached": true
+    },
+    {
+     "path": "games/tide/tide_bench.py",
+     "bytes": 3595,
+     "precached": true
+    },
+    {
      "path": "games/tide/tide_boards.py",
      "bytes": 6442,
      "precached": true
@@ -3196,8 +3221,13 @@
      "precached": true
     },
     {
+     "path": "games/tide/tide_coast3d.py",
+     "bytes": 2141,
+     "precached": true
+    },
+    {
      "path": "games/tide/tide_coastline.py",
-     "bytes": 13924,
+     "bytes": 14213,
      "precached": true
     },
     {
@@ -3207,7 +3237,7 @@
     },
     {
      "path": "games/tide/tide_controls.py",
-     "bytes": 13353,
+     "bytes": 16748,
      "precached": true
     },
     {
@@ -3221,8 +3251,23 @@
      "precached": true
     },
     {
+     "path": "games/tide/tide_flags.py",
+     "bytes": 5507,
+     "precached": true
+    },
+    {
      "path": "games/tide/tide_flavour.py",
      "bytes": 9584,
+     "precached": true
+    },
+    {
+     "path": "games/tide/tide_friend.py",
+     "bytes": 4172,
+     "precached": true
+    },
+    {
+     "path": "games/tide/tide_gears.py",
+     "bytes": 6476,
      "precached": true
     },
     {
@@ -3237,7 +3282,22 @@
     },
     {
      "path": "games/tide/tide_handlers.py",
-     "bytes": 18781,
+     "bytes": 20212,
+     "precached": true
+    },
+    {
+     "path": "games/tide/tide_harbour.py",
+     "bytes": 3625,
+     "precached": true
+    },
+    {
+     "path": "games/tide/tide_keep.py",
+     "bytes": 6118,
+     "precached": true
+    },
+    {
+     "path": "games/tide/tide_lens.py",
+     "bytes": 4622,
      "precached": true
     },
     {
@@ -3252,12 +3312,17 @@
     },
     {
      "path": "games/tide/tide_loading.py",
-     "bytes": 23422,
+     "bytes": 23607,
+     "precached": true
+    },
+    {
+     "path": "games/tide/tide_model_coast.py",
+     "bytes": 27377,
      "precached": true
     },
     {
      "path": "games/tide/tide_model_economy.py",
-     "bytes": 22448,
+     "bytes": 22745,
      "precached": true
     },
     {
@@ -3267,12 +3332,12 @@
     },
     {
      "path": "games/tide/tide_model_season.py",
-     "bytes": 26288,
+     "bytes": 27034,
      "precached": true
     },
     {
      "path": "games/tide/tide_model_town.py",
-     "bytes": 30311,
+     "bytes": 30915,
      "precached": true
     },
     {
@@ -3283,6 +3348,16 @@
     {
      "path": "games/tide/tide_prefs.py",
      "bytes": 1876,
+     "precached": true
+    },
+    {
+     "path": "games/tide/tide_puzzles.py",
+     "bytes": 8954,
+     "precached": true
+    },
+    {
+     "path": "games/tide/tide_radio.py",
+     "bytes": 7244,
      "precached": true
     },
     {
@@ -3297,12 +3372,22 @@
     },
     {
      "path": "games/tide/tide_renderer.py",
-     "bytes": 8958,
+     "bytes": 9019,
+     "precached": true
+    },
+    {
+     "path": "games/tide/tide_residents.py",
+     "bytes": 2305,
      "precached": true
     },
     {
      "path": "games/tide/tide_rivals.py",
      "bytes": 7408,
+     "precached": true
+    },
+    {
+     "path": "games/tide/tide_routine.py",
+     "bytes": 2837,
      "precached": true
     },
     {
@@ -3322,7 +3407,7 @@
     },
     {
      "path": "games/tide/tide_savestate.py",
-     "bytes": 13718,
+     "bytes": 13911,
      "precached": true
     },
     {
@@ -3333,6 +3418,26 @@
     {
      "path": "games/tide/tide_seasonflow.py",
      "bytes": 8420,
+     "precached": true
+    },
+    {
+     "path": "games/tide/tide_sec_works.py",
+     "bytes": 17618,
+     "precached": true
+    },
+    {
+     "path": "games/tide/tide_section.py",
+     "bytes": 5434,
+     "precached": true
+    },
+    {
+     "path": "games/tide/tide_shelves.py",
+     "bytes": 8481,
+     "precached": true
+    },
+    {
+     "path": "games/tide/tide_stories.py",
+     "bytes": 2788,
      "precached": true
     },
     {
@@ -3353,6 +3458,11 @@
     {
      "path": "games/tide/tide_views.py",
      "bytes": 15337,
+     "precached": true
+    },
+    {
+     "path": "games/tide/tide_warden.py",
+     "bytes": 3032,
      "precached": true
     },
     {
@@ -3715,7 +3825,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15406837,
+   "bytes": 15572766,
    "bytes_complete": true
   },
   "aftermath": {

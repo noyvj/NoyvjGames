@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 197;
+const SW_VERSION = 198;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -498,6 +498,30 @@ const PRECACHE_URLS = [
   "games/herd/sources.json",
   "games/herd/story.json",
   "icons/favicon-herd.svg",
+  "games/tide/harbour.css",
+  "games/tide/harbour.js",
+  "games/tide/tide_art.py",
+  "games/tide/tide_beach.py",
+  "games/tide/tide_bench.py",
+  "games/tide/tide_coast3d.py",
+  "games/tide/tide_flags.py",
+  "games/tide/tide_friend.py",
+  "games/tide/tide_gears.py",
+  "games/tide/tide_harbour.py",
+  "games/tide/tide_keep.py",
+  "games/tide/tide_lens.py",
+  "games/tide/tide_model_coast.py",
+  "games/tide/tide_puzzles.py",
+  "games/tide/tide_radio.py",
+  "games/tide/tide_residents.py",
+  "games/tide/tide_routine.py",
+  "games/tide/tide_sec_works.py",
+  "games/tide/tide_section.py",
+  "games/tide/tide_shelves.py",
+  "games/tide/tide_stories.py",
+  "games/tide/tide_warden.py",
+  "games/tide/data/sea_level_pathways.json",
+  "games/tide/data/specimens.json",
   "games/canopy/data/forest_carbon.json",
   "games/canopy/data/wildlife_status.json",
   "games/canopy/canopy_activities.py",
