@@ -744,3 +744,9 @@ Opens at the first closed loop. Tiers 60 s (free), 30 s (500 funds), 15 s (1500)
 ## R4 Loop PC and phone ring tools (2026-12-25)
 
 R4-LOPC-1 to 10 and R4-LOMO-1 to 10. Python: `loop_ringtools.py` (what the tools read and buy) and `loop_history.py` (this cycle's undo and redo, never saved; `_run_action` records it, `load_state` empties it). JS: `loop-bus.js` (shared helpers, `window.loopRendered`), `loop-ring.js` (live ring), `pc-*.js` (Desktop only) and `loop-phone*.js` (phone layout only), styles in `style-7-tools.css` and `pc.css`. A swipe only changes the view, except the goods card, which asks before relabelling. All choices kept by these tools are browser preferences (`loop-splits`, `loop-goals`, `loop-layouts`, `loop-goods-pin`, `loop-split-at`, `loop-large-print`).
+
+## FY-D6 Weekly challenge (2026-12-25)
+
+`loop_weekly.py` over `shared/weekly.py` and `shared/weekly.js`: the hub picks one game and modifier per UTC week from `shared/weekly-schedule.json`. `loop_factory_floor`: the Factory floor puzzle level is solved. Taking it on enters the level only while the chain has not started (the player's chain is parked as for any puzzle).
+
+A `weekly_lib.Adapter` shows the corner card only in this game's week, checks only once the player has taken it on (`noyvj-weekly-v1`, per device) and never writes into a save, so old saves load unchanged. Wording rule: never "missed", "failed" or a streak; a goal not met this time says nothing is wasted.

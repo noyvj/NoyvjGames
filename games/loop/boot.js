@@ -29,6 +29,7 @@ const LOOP_PY_MODULES = [
   "loop_landfill.py",
   "loop_daily.py",
   "loop_puzzles.py",
+  "loop_weekly.py",
   "loop_autopilot.py",
   "loop_runoptions.py",
   "loop_slots.py",
@@ -93,6 +94,15 @@ if (window.NoyvjDifficulty) {
   document.documentElement.setAttribute("data-loop-difficulty", window.NoyvjDifficulty.get("loop"));
 }
 
+// FY-D6: the weekly challenge card (shared/weekly.js) and its schedule, loaded while Pyodide starts; a page without them just has none.
+const weeklyReady = new Promise((resolve) => {
+  const tag = document.createElement("script");
+  tag.src = "../../shared/weekly.js";
+  tag.onload = () => (window.NoyvjWeekly ? window.NoyvjWeekly.load().then(resolve, resolve) : resolve());
+  tag.onerror = () => resolve();
+  document.head.appendChild(tag);
+});
+
 async function main() {
   const pyodide = await loadPyodide();
   window.pyodide = pyodide; // exposed for the save/load bridge below
@@ -126,6 +136,10 @@ async function main() {
   window.CHANGELOG_JSON = changelogJson;
   // GH-22: the dated Wikipedia snapshot behind the material cards (Python reads it, else the file itself).
   window.MATERIALS_JSON = await fetch("data/materials.json").then((response) => (response.ok ? response.text() : undefined));
+  // FY-D6: the shared weekly challenge (shared/weekly.py, and shared/weekly.js loaded above).
+  pyodide.FS.writeFile("weekly.py", await (await fetch("../../shared/weekly.py")).text(), { encoding: "utf8" });
+  await weeklyReady;
+  pyodide.runPython("import importlib; importlib.invalidate_caches()"); // files written just now must all be importable
   await pyodide.runPythonAsync(code);
   wireMaterialCards(pyodide);
   // R4-PL: the More to do panel (robot crew and the rest), added after the game so the page is ready.
