@@ -501,3 +501,7 @@ html[data-reduced-motion="true"] .evidence-pin { transition: none; }
 .mural .mural-back { fill: var(--panel, #1b2030); stroke: rgba(127, 127, 127, 0.8); stroke-width: 1; }
 .mural .mural-line { stroke: rgba(127, 127, 127, 0.8); stroke-width: 1; }
 html[data-theme="light"] .mural .mural-back { fill: #f3efe4; }
+
+/* R4-PX-29: pencil sketches. */
+.sketch-page { grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); }
+.specimen svg.sketch { width: 100%; max-width: 9rem; height: auto; fill: none; stroke: currentColor; stroke-width: 0.7; opacity: 0.85; stroke-linecap: round; }

@@ -302,4 +302,29 @@
     });
     body.appendChild(roomEl("p", "note", "Four more crates arrive after contact with planet 3."));
   };
+  // ---- sketch page (R4-PX-29) ------------------------------------------------------------------
+  // Two passes with a small, fixed wobble look like a pencil. The same page always draws the same.
+  function pencil(strokes, seed) {
+    var svg = roomSvg("svg", { viewBox: "0 0 100 100", "class": "sketch", "aria-hidden": "true" });
+    function shake() { seed = (seed * 75 + 74) % 65537; return (seed % 21) / 10 - 1; }
+    [0, 1].forEach(function () {
+      strokes.forEach(function (points) {
+        var d = points.map(function (p, i) { return (i ? "L" : "M") + (p[0] + shake()).toFixed(1) + " " + (p[1] + shake()).toFixed(1); }).join(" ");
+        svg.appendChild(roomSvg("path", { d: d }));
+      });
+    });
+    return svg;
+  }
+
+  roomViews.sketches = function (room, body) {
+    var page = roomEl("ul", "shelf sketch-page");
+    room.people.forEach(function (person, i) {
+      var item = roomEl("li", person.strokes ? "specimen" : "specimen specimen-empty");
+      if (person.strokes) item.appendChild(pencil(person.strokes, 11 + i * 97));
+      item.appendChild(roomEl("strong", "", person.name));
+      item.appendChild(roomEl("span", "note", person.note));
+      page.appendChild(item);
+    });
+    body.appendChild(page);
+  };
 })();
