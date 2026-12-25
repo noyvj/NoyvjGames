@@ -70,7 +70,7 @@ def _toggle(arg, value):
     _play["result"] = ""
 
 
-def _check(arg, value):
+def _check_together(arg, value):
     case, seat = _play["case"], _play["seat"]
     other = str(_play["partner"]).strip()
     limit = 2 ** (4 if seat == "A" else 6)
@@ -95,4 +95,4 @@ panel("coop-panel", "deck-play", "Two operators", coop_body,
               'aria-label="Partner\'s choice number" placeholder="Partner\'s number">'
               '<button type="button" class="secondary" data-action="coop-check">Check together</button>'),
       actions={"field:coop-code": _type_code, "field:coop-partner": _type_partner, "coop-new": _new,
-               "coop-join": _join, "coop-seat": _seat, "coop-toggle": _toggle, "coop-check": _check})
+               "coop-join": _join, "coop-seat": _seat, "coop-toggle": _toggle, "coop-check": _check_together})
