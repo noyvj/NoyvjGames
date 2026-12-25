@@ -438,6 +438,25 @@ class ChainState:
         any price spike."""
         return self.extraction_cost_multiplier() * self.shock_price_multiplier()
 
+    def purchase_units(self, kind):
+        """Units a cycle one more purchase of `kind` supplies, with every multiplier applied."""
+        if kind in CIRCULARITY_INVESTMENTS:
+            return self.supply_multiplier() * self.supply_per_unit(kind) * self.measure_multiplier(kind)
+        per_unit = {
+            "trade": IMPORT_SUPPLY_PER_UNIT, "regional": REGIONAL_IMPORT_SUPPLY_PER_UNIT,
+            "overseas": OVERSEAS_IMPORT_SUPPLY_PER_UNIT,
+        }[kind]
+        return self.supply_multiplier() * per_unit
+
+    def purchase_gain(self, kind, count=1):
+        """What `count` more purchases would really add this cycle: nothing when the kind is ruled out (a puzzle) or
+        its partner is struck, and no more than the room under a Bottleneck cap."""
+        if not self.allows(kind) or kind == self.blocked_partner():
+            return 0.0
+        units = self.purchase_units(kind) * count
+        cap = self.throughput_cap(kind) if kind in CIRCULARITY_INVESTMENTS else None
+        return units if cap is None else min(units, max(0.0, cap - self._uncapped_supply(kind)))
+
     def partner_supply(self, kind):
         """Units one trade partner imports per cycle (0 while a port strike shuts it)."""
         if kind == self.blocked_partner():
