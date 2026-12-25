@@ -5,6 +5,7 @@ from grid_after_action import on_after_action
 from grid_callouts import _confirm_dialog_ask
 from grid_deck import btn, notice, panel, para, redraw_page
 from grid_island import ISLAND, STAGES, check_island, island_active, island_ending
+from grid_moon import moon_status_text
 from grid_runs import _start_new_run
 
 
@@ -66,3 +67,9 @@ def _start_island(arg, value):
 
 
 panel("island-panel", "deck-play", "Island rescue", island_body, actions={"island-start": _start_island})
+
+
+@notice
+def moon_notice():
+    text = moon_status_text(runstate.state)
+    return para(text, "status-line") if text else ""

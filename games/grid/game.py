@@ -73,6 +73,7 @@ _PART_NAMES = (
     "grid_city",
     "grid_coop",
     "grid_island",
+    "grid_moon",
     "grid_works",
     "grid_daily",
     "grid_state_round",

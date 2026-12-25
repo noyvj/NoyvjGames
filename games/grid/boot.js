@@ -23,6 +23,7 @@ const GRID_PY_MODULES = [
   "grid_city.py",
   "grid_coop.py",
   "grid_island.py",
+  "grid_moon.py",
   "grid_works.py",
   "grid_daily.py",
   "grid_state_round.py",

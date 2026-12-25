@@ -56,6 +56,8 @@ class GridStateWorks:
 
     def works_blocker(self):
         """Why no plant work can be done right now ("" = it can, funds aside)."""
+        if self.scenario == "moon_base":
+            return "Plant works are not offered on the Moon base."
         if self.campaign_level or self.challenge or self.daily_active():
             return "Plant works are not offered in campaign levels, challenges or the daily grid."
         return ""

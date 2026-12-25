@@ -12,6 +12,7 @@ CLEAN_SHARE_NEEDED = 0.8
 NEAT_SPARE = 0.10
 DEFAULT_PAR = 900
 PAR_SPEND = {"standard": 700, "coal_legacy": 700, "greenfield": 700, "emergency": 900, "electrified": 900}
+BADGE_SCENARIOS = [s for s in SCENARIO_ORDER if s != "moon_base"]  # the Moon is about nights, not spare capacity
 BADGES = {"thrifty": "\U0001FA99 Thrifty plan", "neat": "\U0001F4D0 Neat plan"}
 
 
@@ -26,7 +27,7 @@ def finished(state):
 
 def earned_now(state):
     """The badges this grid meets right now."""
-    if not finished(state) or state.scenario not in SCENARIO_ORDER or state.campaign_level or state.custom_scenario:
+    if not finished(state) or state.scenario not in BADGE_SCENARIOS or state.campaign_level or state.custom_scenario:
         return []
     out = []
     if state.lifetime_build_spend <= par_spend(state.scenario):
@@ -57,7 +58,8 @@ def badge_notice():
 
 
 def _count():
-    return sum(1 for s in SCENARIO_ORDER for k in BADGES if book_get(f"badge:{k}:{s}"))
+    """Badges earned."""
+    return sum(1 for s in BADGE_SCENARIOS for k in BADGES if book_get(f"badge:{k}:{s}"))
 
 
 def badges_body():
@@ -68,7 +70,7 @@ def badges_body():
     out += para(f"This run: {state.lifetime_build_spend:.0f} spent (par {par_spend(state.scenario)}), capacity "
                 f"{state.total_capacity():.0f} against demand {state.demand:.0f}.", "status-line")
     out += "<ul>"
-    for scenario in SCENARIO_ORDER:
+    for scenario in BADGE_SCENARIOS:
         got = [BADGES[k] for k in BADGES if book_get(f"badge:{k}:{scenario}")]
         out += (f"<li>{SCENARIOS[scenario]['label']} (par {par_spend(scenario)}): "
                 f"{', '.join(got) if got else 'no badge yet'}</li>")
@@ -76,4 +78,4 @@ def badges_body():
 
 
 panel("badges-panel", "deck-goals", "Clever-solution badges", badges_body,
-      summary=lambda: f"Clever-solution badges ({_count()} of {len(BADGES) * len(SCENARIO_ORDER)})")
+      summary=lambda: f"Clever-solution badges ({_count()} of {len(BADGES) * len(BADGE_SCENARIOS)})")

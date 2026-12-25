@@ -12,6 +12,7 @@ from grid_rules import (
     SNAPSHOT_MAX, WEATHER_LOG_MAX_ENTRIES, WEATHER_VARIANCE_FRACTION, SCENARIOS, ELECTRIFICATION_EVENTS,
     ELECTRIFICATION_NOTICE_ROUNDS, incident_ids, BOSS_REWARD_FUNDS, boss_for_round,
 )
+from grid_moon import is_lunar_night, moon_supply, on_moon
 from grid_newplants import OFFSHORE_WEATHER_SWING
 
 
@@ -112,6 +113,10 @@ class GridStateRound:
         the emissions-driven disruption/brownout math at all (see
         PLANT_TYPES' comment on why that's a deliberately separate axis).
         """
+        if on_moon(self):  # R4-PG-11: no weather there, and at night the batteries carry the day's sun
+            self.last_weather_renewable_nameplate = 0.0
+            self.last_weather_renewable_actual = 0.0
+            return moon_supply(self, is_lunar_night(self))
         capacity = self._effective_capacity_before_boss(weather_rng)
         return self.features_adjust_capacity(self._apply_boss_penalty(capacity))
 
