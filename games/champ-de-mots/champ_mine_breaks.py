@@ -4,14 +4,13 @@ fog over plots not watered for a few farm days, which lifts when they are watere
 Part of the split of the old single-file game.py: see "File map" in games/champ-de-mots/CLAUDE.md.
 """
 
-from calendar import timegm
-
 import champ_runstate as runstate
 from champ_arrange import PLOT_MARKS
 from champ_calendar import _parse_iso_date, study_today
 from champ_extras import ui_button, ui_text
 from champ_mine import STRIP, Run, register_tool, show_tool, strip_button
 from champ_model import is_wilting, state
+from champ_planner import _day_number
 from champ_util import pref_get, pref_set
 from champ_mine_routines import questions_for
 
@@ -20,11 +19,6 @@ AWAY_DAYS = 3
 WALK_SIZE = 10
 rescue = {"done": ""}  # the date the offer was taken or put aside
 rescue_run = Run("rescue", "rescue")
-
-
-def _day_number(iso):
-    parsed = _parse_iso_date(iso)
-    return timegm((*parsed, 0, 0, 0)) // 86400 if parsed else None
 
 
 def days_away():
