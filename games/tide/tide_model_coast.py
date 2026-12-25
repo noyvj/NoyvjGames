@@ -47,6 +47,15 @@ _ROW_KEYS = {str(r) for r in range(COASTLINE_ROWS)}
 field("sand", {}, c_counts(_ROW_KEYS, 0, SAND_SEASONS))
 
 
+# R4-TI-9: rain floods the town from behind the seawall. Drains and pumps are the defence; walls do not help.
+RAIN_EVERY, RAIN_DAMAGE = 3, 40
+DRAIN_COST, DRAIN_CUT, DRAIN_MAX = 50, 10, 2
+PUMP_COST, PUMP_CUT, PUMP_UPKEEP, PUMP_MAX = 70, 15, 3, 2
+field("rain", False, c_bool)
+field("drains", 0, c_int(0, DRAIN_MAX))
+field("pumps", 0, c_int(0, PUMP_MAX))
+
+
 class SettlementCoastMixin:
     """A fourth part of SettlementState; `_coast_init()` is called at the end of the town `__init__`."""
 
@@ -170,6 +179,28 @@ class SettlementCoastMixin:
         self._log_ticker(f"Sand was trucked onto row {row + 1}. It will hold for {SAND_SEASONS} seasons, then the sea takes it back.")
         return True
 
+    # ---- R4-TI-9 rain flooding ---------------------------------------------
+    def set_rain_seasons(self, on):
+        if not self.extras_ok():
+            return False
+        hset(self, "rain", bool(on))
+        return True
+
+    def build_drainage(self, kind):
+        cost, most = (DRAIN_COST, DRAIN_MAX) if kind == "drains" else (PUMP_COST, PUMP_MAX)
+        have = hget(self, kind) if kind in ("drains", "pumps") else most
+        if not self.extras_ok() or have >= most or not self.pay(cost, "Drainage"):
+            return False
+        hset(self, kind, have + 1)
+        self._log_ticker(f"Built a {'storm drain' if kind == 'drains' else 'pumping station'} ({have + 1} of {most}).")
+        return True
+
+    def seasons_until_rain(self):
+        return (-self.season) % RAIN_EVERY
+
+    def rain_damage(self):
+        return max(0, RAIN_DAMAGE - hget(self, "drains") * DRAIN_CUT - hget(self, "pumps") * PUMP_CUT)
+
     def _advance_coast(self, newly_flooded):
         """Runs once per resolved season after storms; returns breakdown parts to add."""
         parts = {"funds": [], "acidity": []}
@@ -195,6 +226,15 @@ class SettlementCoastMixin:
                 if row not in left:
                     self._log_ticker(f"The sand on row {int(row) + 1} has washed away. Nourishment buys time, not ground.")
             hset(self, "sand", left)
+        if hget(self, "pumps"):
+            self.upkeep(hget(self, "pumps") * PUMP_UPKEEP, "Pump upkeep", parts)
+        if hget(self, "rain") and self.season % RAIN_EVERY == 0:
+            cost = min(self.funds, self.rain_damage())
+            self.funds -= cost
+            if cost:
+                parts["funds"].append(("Rain flooding", -cost))
+            self._log_ticker(f"Heavy rain: water came from behind the walls and cost {cost:.0f} funds." if cost
+                             else "Heavy rain fell, and the drains and pumps carried it all away.")
         return parts
 
     def _advance_stock(self):

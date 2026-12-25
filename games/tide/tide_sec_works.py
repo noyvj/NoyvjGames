@@ -3,7 +3,7 @@ tide_model_coast.py."""
 
 from tide_keep import button, hget, note, section
 from tide_model_coast import (
-    SAND_COST, SAND_SEASONS, KING_SURGE_FACTOR, ZONE_DAMAGE_CUT, ZONE_GROWTH_SHARE, HATCHERY_COST, HATCHERY_DIE, HATCHERY_INCOME, HATCHERY_MAX, HATCHERY_SAFE, QUOTA_LEVELS, SEAWEED_COST, SEAWEED_MAX, SEAWEED_UPKEEP, SEAWEED_UPTAKE, STOCK_FULL_CATCH,
+    DRAIN_COST, DRAIN_MAX, PUMP_COST, PUMP_MAX, PUMP_UPKEEP, RAIN_EVERY, SAND_COST, SAND_SEASONS, KING_SURGE_FACTOR, ZONE_DAMAGE_CUT, ZONE_GROWTH_SHARE, HATCHERY_COST, HATCHERY_DIE, HATCHERY_INCOME, HATCHERY_MAX, HATCHERY_SAFE, QUOTA_LEVELS, SEAWEED_COST, SEAWEED_MAX, SEAWEED_UPKEEP, SEAWEED_UPTAKE, STOCK_FULL_CATCH,
 )
 
 
@@ -156,3 +156,34 @@ def sand_act(state, name, arg):
 
 
 section("sand", "works", "Beach nourishment", "Pay to truck sand onto a lost shore row. A short-term fix that teaches why it is not permanent.", sand_body, sand_act)
+
+
+# ---- R4-TI-9 rain flooding: drains and pumps ---------------------------------
+def rain_body(state):
+    if locked(state):
+        return locked(state)
+    on = hget(state, "rain")
+    drains, pumps = hget(state, "drains"), hget(state, "pumps")
+    wait = state.seasons_until_rain()
+    forecast = ("Rain is due when this season ends." if wait == 0 else f"Next heavy rain: Season {state.season + wait}.") if on else (
+        f"Turn on rain seasons to face heavy rain every {RAIN_EVERY}rd season.")
+    return (note("Walls hold back the sea, but rain falls behind them. Drains and pumps are a separate defence.")
+            + note(forecast) + note(f"Damage from a heavy rain now: {state.rain_damage()} funds.")
+            + '<div class="hb-row">'
+            + button("rain", "toggle", "Rain seasons: on" if on else "Rain seasons: off", pressed=on)
+            + button("rain", "drains", f"Storm drain {drains}/{DRAIN_MAX} ({DRAIN_COST})", off=drains >= DRAIN_MAX or state.funds < DRAIN_COST)
+            + button("rain", "pumps", f"Pumps {pumps}/{PUMP_MAX} ({PUMP_COST}, upkeep {PUMP_UPKEEP})", off=pumps >= PUMP_MAX or state.funds < PUMP_COST)
+            + "</div>")
+
+
+def rain_act(state, name, arg):
+    if name == "toggle":
+        if not state.set_rain_seasons(not hget(state, "rain")):
+            return "Rain seasons cannot be changed now."
+        return "Rain seasons on." if hget(state, "rain") else "Rain seasons off."
+    if state.build_drainage(name):
+        return f"Built. A heavy rain would now cost {state.rain_damage()} funds."
+    return "That cannot be built now."
+
+
+section("rain", "works", "Storm drains and pumps", "Floods have more than one cause: rain behind the seawall needs its own defence.", rain_body, rain_act)

@@ -108,3 +108,16 @@ def test_sand_brings_a_lost_row_back_only_for_a_few_seasons(game_env):
     for _ in range(3):
         state.advance_season()
     assert state.row_lost(lost[-1]) and "sand" not in state.harbour
+
+
+def test_rain_floods_need_drains_and_pumps_not_walls(game_env):
+    state = game_env.state
+    state.set_rain_seasons(True)
+    state.season = 3
+    state.capacity["adaptation"] = 10
+    state.advance_season()
+    assert ("Rain flooding", -40) in state.last_breakdown["funds"]["parts"]
+    state.funds = 1000
+    for kind in ("drains", "drains", "pumps", "pumps"):
+        assert state.build_drainage(kind)
+    assert state.rain_damage() == 0 and state.build_drainage("pumps") is False
