@@ -22,3 +22,19 @@ def test_sums_are_whole_and_a_right_answer_adds_stock(game_env):
     _q, answer = m.sum_number(0)
     assert json.loads(m.ft_action("sums", "answer", str(answer)))["ok"] is True
     assert game_env.earth["resource_count"] == 20 and m.get_state()["sum_bonus"] == 20
+
+
+def test_the_lab_is_post_game_only_and_every_breakage_can_be_found(game_env):
+    m = game_env.module
+    assert json.loads(m.ft_action("breakit", "push", "boom"))["ok"] is False
+    m.best_run_ticks = 100
+    before = m.get_state()
+    pushes = ["halve", "boom", "boom", "boom", "boom", "boom", "boom", "boom", "boom", "spend", "square", "square",
+              "square", "square", "square", "square", "square", "discount", "divide", "heal", "wither", "wither", "nothing"]
+    for op in pushes:
+        assert json.loads(m.ft_action("breakit", "push", op))["ok"], op
+    data = json.loads(m.ft_data("breakit"))
+    assert len(data["log"]) == data["total"] == 11, data["log"]
+    after = m.get_state()
+    after.pop("breakages")
+    assert {k: v for k, v in after.items() if k != "achievements_earned"} == {k: v for k, v in before.items() if k != "achievements_earned"}

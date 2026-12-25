@@ -76,3 +76,28 @@
     },
   });
 })();
+
+// R4-PS-23: the break-it lab.
+(function () {
+  "use strict";
+  const ft = window.SolFt;
+
+  ft.register({
+    id: "breakit", title: "Breakage", group: "Puzzles", about: "After the finish: push toy numbers until they break",
+    render(body, data, act) {
+      if (!data.open) {
+        body.append(ft.para("This lab opens once every world is terraformed. It uses toy numbers only, so your game is safe."));
+        return;
+      }
+      body.append(ft.para("Toy numbers only. Your game is not touched."));
+      Object.entries(data.toys).forEach(([toy, value]) => body.append(ft.card([
+        ft.para(toy.charAt(0).toUpperCase() + toy.slice(1) + ": " + value),
+        ft.el("div", { class: "ft-row" }, data.operations.filter((o) => o.toy === toy).map((o) =>
+          ft.button(o.label, () => act("push", o.id), { key: "op-" + o.id, title: o.label + " " + toy }))),
+      ])));
+      body.append(ft.button("Mend", () => act("mend"), { key: "mend" }),
+        ft.heading("Breakage log " + data.log.length + "/" + data.total),
+        ft.el("ul", { class: "ft-log" }, data.log.map((line) => ft.el("li", { text: line }))));
+    },
+  });
+})();

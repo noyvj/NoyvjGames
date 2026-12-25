@@ -58,6 +58,7 @@ const SOL_PY_MODULES = [
   "sol_sums.py",
   "sol_windows.py",
   "sol_tidy.py",
+  "sol_breakit.py",
   "sol_watch.py",
 ];
 
