@@ -111,3 +111,11 @@ html[data-reduced-motion="true"] .lapse-lines li, html[data-reduced-motion="true
 
 /* R4-PI-29 low-poly coast: sideways drags turn it, vertical swipes still scroll the page. */
 .coast3d { width: 100%; height: auto; display: block; touch-action: pan-y; cursor: grab; border-radius: 0.4rem; background: #bfe3f5; }
+
+/* R4-PI-2 rescue boats: a home boat is also numbered and listed in words. */
+.rescue-chart { width: 100%; max-width: 22rem; }
+.rescue-basin { fill: none; stroke: currentColor; stroke-width: 2; }
+.rescue-wall { stroke: #2fa8d8; stroke-width: 4; stroke-dasharray: 4 4; }
+.rescue-dot { fill: #f2d14b; stroke: #1b2233; }
+.rescue-dot--home { fill: #9fd8ef; }
+.rescue-number { fill: #101522; font-weight: 700; }
