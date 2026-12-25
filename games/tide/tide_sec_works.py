@@ -245,10 +245,11 @@ PH_SOURCE = "https://en.wikipedia.org/wiki/Ocean_acidification"
 
 
 def game_ph(acidity):
-    return PH_TODAY - max(0.0, acidity) * 0.01
+    return max(6.0, PH_TODAY - max(0.0, acidity) * 0.01)
 
 
 def ph_line(ph):
+    ph = max(6.0, min(8.3, ph))
     ratio = 10 ** (PH_EARLIER - ph)
     return f"pH {ph:.2f}: {ratio:.2f} times the hydrogen ions of the 1950 average ({PH_EARLIER})."
 

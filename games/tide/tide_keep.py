@@ -6,6 +6,7 @@ Each panel under `#tide-harbour` registers itself here with `section()`; `tide_h
 
 import json
 
+import tide_runstate as runstate
 from tide_bridge import _read_local_storage_item, _write_local_storage_item
 
 KEEP_KEY = "tide-harbour-keep-v1"
@@ -146,7 +147,7 @@ def has_keep(kind, item):
 
 def keep_add(kind, item):
     """True when the item is new."""
-    if has_keep(kind, item):
+    if runstate.watch_active or has_keep(kind, item):  # the watched copy earns nothing
         return False
     _session.setdefault(kind, []).append(item)
     _write_local_storage_item(KEEP_KEY, json.dumps(keepsakes()))
