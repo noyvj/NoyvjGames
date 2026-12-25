@@ -57,6 +57,7 @@ _PART_NAMES = (
     "continuum_heritage",
     "continuum_infopanels",
     "continuum_savestate",
+    "continuum_sprints",
     "continuum_timelapse",
     "continuum_citizens",
     "continuum_panels",

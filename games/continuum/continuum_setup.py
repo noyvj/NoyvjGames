@@ -44,6 +44,7 @@ from continuum_scenario import (
     on_toggle_hard_mode,
 )
 from continuum_techdebt import on_toggle_quick_build, on_toggle_refactor
+from continuum_sprints import on_sprint_leave, on_sprints_click, on_toggle_sprints
 from continuum_timelapse import (
     on_timelapse_next, on_timelapse_play, on_timelapse_prev, on_timelapse_scrub, on_timelapse_strip,
     on_toggle_timelapse,
@@ -156,6 +157,9 @@ def setup():
     document.getElementById("hard-mode-toggle-button").addEventListener(
         "click", create_proxy(on_toggle_hard_mode)
     )
+    document.getElementById("sprints-toggle-button").addEventListener("click", create_proxy(on_toggle_sprints))
+    document.getElementById("sprints-panel").addEventListener("click", create_proxy(on_sprints_click))
+    document.getElementById("sprint-leave-button").addEventListener("click", create_proxy(on_sprint_leave))
     document.getElementById("challenge-toggle-button").addEventListener(
         "click", create_proxy(on_toggle_challenge)
     )

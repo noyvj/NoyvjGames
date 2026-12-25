@@ -130,19 +130,16 @@
       <button id="howto-toggle-button" class="secondary" type="button">📖 How to Play</button>
       <!-- Milestone 15: achievements toggle, same toolbar placement SOL uses. -->
       <button id="achievements-toggle-button" class="secondary" type="button">🏆 Achievements</button>
-      <!-- "What's New" changelog panel (site-wide goal, planning/TODO.md,
-           origin K16): same hidden-until-opened idiom as the achievements
-           panel above, populated from changelog.json newest-first. -->
+      <!-- What's New, filled from changelog.json. -->
       <button id="changelog-toggle-button" class="secondary" type="button">📋 What's New</button>
-      <!-- K5 (planning/TODO.md): the civilization summary report. On-demand,
-           not a forced end screen -- see summary.py's own module docstring
-           for why. Same hidden-until-opened idiom as the two panels above. -->
+      <!-- K5: the civilization summary, on demand (summary.py). -->
       <button id="summary-toggle-button" class="secondary" type="button">📜 Civilization Summary</button>
       <button id="founders-toggle-button" class="secondary" type="button">📓 Founder's Log</button>
       <button id="minutes-toggle-button" class="secondary" type="button" title="A dated ledger of every major decision you have made, worded like council meeting minutes.">🏛️ Council Minutes</button>
       <!-- K1/K24/K28: optional City Views (dashboard, civic map, flow diagram). -->
       <!-- K-10 / K-11: the daily challenge and the scenario editor with share codes (challengerun.py). -->
       <button id="challenge-toggle-button" class="secondary" type="button" title="The daily challenge, and a scenario editor that makes short share codes other players can try to beat.">🎯 Challenge Runs</button>
+      <button id="sprints-toggle-button" class="secondary" type="button" aria-controls="sprints-panel" aria-expanded="false" title="Play one era on its own from a fixed start and fill its tile. No clock.">🏅 Era Sprints</button>
       <button id="timelapse-toggle-button" class="secondary" type="button" title="Scrub back through the settlement's recorded history, with the moments that mattered pinned on a timeline.">⏱ Time-lapse</button>
       <button id="advisors-toggle-button" class="secondary" type="button" title="Four invented advisors each recommend one action every season. The game checks what each would really do.">🧭 Advisors</button>
       <!-- Round 3 batch 3: the Dynasty and its banners (K-2, K-20), era doctrines (K-6), notable citizens
@@ -156,19 +153,17 @@
       <button id="beyond-toggle-button" class="secondary" type="button" title="An optional endless mode after the Relay Age: each era has a named pressure that grows with entropy.">🌌 The Beyond</button>
       <button id="geography-toggle-button" class="secondary" type="button" title="An optional map drawn before the first season: river, coast, mountains and desert each give a small boon and a small price.">🗺 Geography</button>
       <button id="views-toggle-button" class="secondary" type="button" title="Optional data views of the same city: a numbers dashboard, a top-down map and a resource flow diagram.">📊 City Views</button>
-      <!-- Milestone 19 (site-wide settings panel, TODO.md origin A9):
-           consolidates what used to be a standalone text-size toolbar
-           control (Phase 5) into one panel, alongside a new
-           reduce-motion toggle. See settings.js (renamed from
-           accessibility.js). A browser preference, not game state --
-           same category as champ-de-mots' accent-sensitivity toggle --
-           so it's persisted to localStorage rather than the save file. -->
+      <!-- Settings: a browser preference (settings.js, localStorage), not part of the save. -->
       <button id="settings-toggle-button" class="secondary" type="button">⚙️ Settings</button>
       <!-- QI-55 / QI-56: strategy notes (strategy.json) and watch mode (watch.py on a throwaway copy). -->
       <button id="strategy-toggle-button" class="secondary" type="button" data-strategy-toggle>💡 Strategy notes</button>
       <button id="watch-toggle-button" class="secondary" type="button" data-watch-toggle title="A copy of your settlement plays itself slowly. Your own game is not changed or saved over.">👁 Watch mode</button>
     </div>
     <div id="difficulty-slot"></div>
+    <div id="sprint-banner" class="section sprint-banner" hidden>
+      <p id="sprint-banner-text" role="status"></p>
+      <button id="sprint-leave-button" class="secondary" type="button">Back to my city</button>
+    </div>
     <p id="method-tip" class="progress-code-label" hidden>Method: before you advance a season, look for what is falling, fix that first, and spend what is left on research.</p>
     <div id="howto-panel" class="section" hidden></div>
     <!-- K27: keyboard cheat-sheet, toggled with the ? key. -->
@@ -196,6 +191,7 @@
     <!-- K-14: the post-mortem report, opened from the Civilization Summary (postmortem.py). -->
     <button id="postmortem-toggle-button" type="button" hidden>Post-mortem</button>
     <div id="postmortem-panel" class="section postmortem-panel" hidden></div>
+    <div id="sprints-panel" class="section sprints-panel" hidden><div id="sprints-grid"></div></div>
     <!-- K-10 / K-11: challenge runs. The text is written by game.py (update_challenge_panel);
          the controls are static so they have real labels. -->
     <div id="challenge-panel" class="section challenge-panel" hidden>

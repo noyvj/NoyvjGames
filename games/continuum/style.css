@@ -15,6 +15,12 @@
 [hidden] { display: none !important; }
 
 /* R4-PO-3: the sky behind the Night and fog look, the same in either theme. */
+.sprint-banner p { margin: 0 0 0.5rem; }
+.sprint-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 0.5rem; }
+.sprint-tile { border: 1px dashed rgba(201, 147, 84, 0.55); border-radius: 8px; padding: 0.4rem; text-align: center; min-width: 0; }
+.sprint-tile p { margin: 0.2rem 0; }
+.sprint-tile--filled { border-style: solid; background: rgba(201, 147, 84, 0.16); }
+
 #visual3d-container.look-lantern { background: linear-gradient(#070a18, #1a2140 70%, #262c4a); }
 
 /* Audit 2026-10-06 (S5): on phones keep the toast above the ad bar and the collapsed save widget. */

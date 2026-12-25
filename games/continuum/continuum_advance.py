@@ -23,6 +23,7 @@ from continuum_beyond import _beyond_after_season
 from continuum_challenge import _finish_challenge_run
 from continuum_citizens import _citizens_after_season, _neighbours_allowed, _player_era_index
 from continuum_clock import render_clock, season_length
+from continuum_sprints import sprint_after_season
 from continuum_dynasty import _dynasty_start_message
 from continuum_extras import _bank_if_collapsed
 from continuum_founders import _tick_play_time
@@ -73,7 +74,7 @@ def on_advance_season(event=None):
             effects = current_effects()
     runstate.found_status = ""
     report = runstate.state.advance_season(effects)
-    if runstate.sandbox_active and not runstate.watch_active:  # Z-18: resources are not binding and the settlement cannot collapse
+    if runstate.sandbox_active and not runstate.watch_active and runstate.sprint_era is None:  # Z-18: resources are not binding and the settlement cannot collapse
         sandbox.relief(runstate.state, effects)
     if runstate.campaign.revisiting is None:
         settle = techdebt.after_season(runstate.campaign.ui, runstate.state)
@@ -93,6 +94,7 @@ def on_advance_season(event=None):
                 "climbing. A refactor season would pay it down.",
             )
     runstate.state.record_score(sustainability.score(runstate.state, effects))
+    sprint_after_season(sustainability.score(runstate.state, effects))  # R4-PO-5
     if runstate.campaign.revisiting is None:
         _beyond_after_season(sustainability.score(runstate.state, effects))
     if runstate.campaign.revisiting is None:
