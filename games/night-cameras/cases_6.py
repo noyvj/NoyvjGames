@@ -87,7 +87,7 @@ CASES = (
           "why": "Haru moved the bucket to reach the cable that runs behind the water butt.",
           "remark": "\"The cable is behind the butt. So was the bucket.\""},
          {"obj": "tap", "by": "haru", "k": 10,
-          "why": "Still beside the butt, Haru rinsed muddy hands and did not turn the tap all the way off.",
+          "why": "Later, Haru rinsed muddy hands at the butt and did not turn the tap all the way off.",
           "remark": "\"Old washer. You have to lean on it. I did not lean.\""},
      ],
     },

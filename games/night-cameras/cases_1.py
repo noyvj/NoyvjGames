@@ -31,8 +31,8 @@ CASES = (
      },
      "events": [
          {"obj": "frontdoor", "by": "ivo", "k": 7,
-          "why": "Ivo stepped out to check the street lamp and left the door on the latch to get back in.",
-          "remark": "\"The lamp outside was flickering. I meant to shut it behind me.\""},
+          "why": "Ivo opened the front door to look at the street lamp and left it on the latch.",
+          "remark": "\"The lamp outside was flickering. I meant to shut the door again.\""},
      ],
     },
     {

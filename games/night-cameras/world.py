@@ -12,7 +12,6 @@ Frames are numbered 1 to 12 (00:30 to 06:00). A case dictionary holds:
   key       a smallest set of cameras that settles the case (proved in tests)"""
 
 import areas
-import cast
 
 FRAMES = 12
 TIMES = tuple("%02d:%02d" % ((30 * n) // 60, (30 * n) % 60) for n in range(1, FRAMES + 1))

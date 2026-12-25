@@ -33,8 +33,8 @@ CASES = (
      },
      "events": [
          {"obj": "landlamp", "by": "sunniva", "k": 6,
-          "why": "Sunniva came down for a glass of water and switched the lamp on for the stairs.",
-          "remark": "\"I cannot see those steps without it. I fell asleep before I came back.\""},
+          "why": "Sunniva switched the lamp on to see the stairs, on the way to get a glass of water.",
+          "remark": "\"I cannot see those steps without it. Then I went to bed and forgot it.\""},
      ],
     },
     {
@@ -103,8 +103,8 @@ CASES = (
      },
      "events": [
          {"obj": "stairdoor", "by": "femi", "k": 9,
-          "why": "Femi wedged the door to carry traps up the back stairs and never went back down that way.",
-          "remark": "\"I took the lift down. The wedge is mine. It is a good wedge.\""},
+          "why": "Femi wedged the door to carry traps through without setting them down, and forgot the wedge.",
+          "remark": "\"Yes, the wedge is mine. It is a good wedge. I would like it back.\""},
      ],
     },
 )

@@ -54,7 +54,7 @@ CASES = (
      "events": [
          {"obj": "yarddoor", "by": "nadia", "k": 7,
           "why": "Nadia propped the door to air the mop buckets in the yard.",
-          "remark": "\"They smell. I was coming back for them after the kitchen.\""},
+          "remark": "\"They smell. I was coming back for them after the floors.\""},
      ],
     },
     {
