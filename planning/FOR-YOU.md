@@ -613,3 +613,11 @@ Recommended: yes.
 ### Wk4. The weekly challenge card now starts folded on every Desktop page, because open it covered main buttons. Keep that?
 
 Recommended: yes.
+
+### Dg9. Dream game (design in `planning/DG-7-INTERCONNECTED.md`): should parcels and shared fights give real resources, or decorations only?
+
+Recommended: small real resources, about a tenth of one building task per parcel.
+
+### Dg10. Dream game: should shared fight sites be friends only, or also joinable by invite code?
+
+Recommended: friends only to start.
