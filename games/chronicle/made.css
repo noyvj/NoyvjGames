@@ -1,2 +1,5 @@
 /* Chronicle: the "made for you" extras. Colours are the variables from style.css, so both themes follow. */
 .understood-line { margin: 0.4rem 0; font-weight: 700; color: var(--accent-ink); overflow-wrap: anywhere; }
+.checklist-total { font-weight: 700; margin: 0.3rem 0; }
+.checklist-group summary { cursor: pointer; padding: 0.35rem 0; font-weight: 700; }
+.note-list .source-meta { display: block; }

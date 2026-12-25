@@ -40,3 +40,32 @@ def test_practice_is_saved_merged_and_hostile_values_dropped(p, g):
     assert S["practice"] == {"case": {"a", "b"}}
     p.call("reset")
     assert S["practice"] == {}
+
+
+# ---- CLP-2: the 100% checklist ---------------------------------------------------------------------------------------
+
+def checklist(p):
+    return p.call("checklist")["checklist"]
+
+
+def test_the_checklist_lists_everything_missing_with_its_mode_and_gives_nothing_away(p, g, sample):
+    c = checklist(p)
+    assert c["found"] == 0 and c["total"] == sum(x["total"] for x in c["groups"])
+    assert [x["id"] for x in c["groups"]] == ["events", "elsewhere", "people", "places", "links", "claims", "passages", "choices"]
+    text = json.dumps(c)
+    for a in sample.accounts:
+        assert not any(x["author"] in x_text for x in a["passages"] for x_text in [json.dumps(c["groups"][6])])
+    assert not any(str(year) in text for year in (1789, 1863, 1969))
+    assert all(m["how"] and m["mode"] for x in c["groups"] for m in x["missing"])
+    link = c["groups"][4]["missing"][0]["what"]
+    r = sample.relations[0]
+    assert sample.events[r["from"]]["title"] not in link
+
+
+def test_the_checklist_shrinks_as_things_are_found(p, g, sample):
+    p.solve()
+    c = checklist(p)
+    assert c["found"] == p.call("boot")["view"]["set"]["found"] > 0
+    S["sets"][sample.id]["learned"] |= set(sample.events)
+    events = checklist(p)["groups"][:4]
+    assert all(x["missing"] == [] for x in events)

@@ -62,6 +62,16 @@
     <button id="info-page-toggle-button" type="button" aria-expanded="false" aria-controls="info-page-panel">About Chronicle</button>
   </div>
 
+  <div class="game-toolbar more-toolbar" role="group" aria-label="More ways to explore">
+    <button id="checklist-toggle-button" type="button" aria-expanded="false" aria-controls="checklist-panel">Checklist</button>
+  </div>
+
+  <section id="checklist-panel" class="panel" hidden aria-labelledby="checklist-heading">
+    <h2 id="checklist-heading">100% checklist</h2>
+    <p class="note">Everything still to find in this set, and which way to play finds it. Nothing is hidden or left to luck.</p>
+    <div id="checklist-body"></div>
+  </section>
+
   <section id="howto-panel" class="panel" hidden></section>
   <div id="difficulty-slot"></div>
 
@@ -410,6 +420,7 @@
       { toggle: "achievements-toggle-button", panel: "achievements-panel" },
       { toggle: "changelog-toggle-button", panel: "changelog-panel" },
       { toggle: "settings-toggle-button", panel: "settings-panel" },
+      { toggle: "checklist-toggle-button", panel: "checklist-panel" },
       { toggle: "info-page-toggle-button", panel: "info-page-panel" },
     ],
     extra: [

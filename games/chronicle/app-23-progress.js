@@ -34,6 +34,37 @@
     if (u) line.textContent = "Things I understand: " + u.total + (u.words ? " (includes " + u.words + ")" : "");
   });
 
+  var MODE_NAMES = { timeline: "Timeline", web: "Cause web", myth: "Myth or record", account: "Whose account?", decision: "Decision points" };
+  panel("checklist-toggle-button", "checklist-panel", function () {
+    var res = send({ action: "checklist" });
+    if (!res || !res.ok) return;
+    var list = res.checklist, box = clear($("checklist-body"));
+    box.appendChild(el("p", "checklist-total", list.found + " of " + list.total + " found in " + list.title + "."));
+    list.groups.forEach(function (g) {
+      var d = el("details", "checklist-group");
+      d.open = openGroups[g.id] === true;
+      var head = el("summary", null, g.title + ": " + g.found + " of " + g.total + (g.missing.length ? "" : " \u2714 complete"));
+      head.setAttribute("data-fk", "check-" + g.id);
+      d.appendChild(head);
+      d.addEventListener("toggle", function () { openGroups[g.id] = d.open; });
+      var ul = el("ul", "note-list");
+      g.missing.forEach(function (m, i) {
+        var li = el("li");
+        li.appendChild(el("strong", null, m.what));
+        li.appendChild(el("span", "source-meta", m.how));
+        li.appendChild(button("Go to " + MODE_NAMES[m.mode], "go-" + g.id + "-" + i, function () {
+          A.switchMode(m.mode);
+          $("mode-" + m.mode + "-button").focus();
+          $("mode-tabs").scrollIntoView({ block: "start" });
+        }));
+        ul.appendChild(li);
+      });
+      d.appendChild(ul);
+      box.appendChild(d);
+    });
+  });
+  var openGroups = {};
+
   // what the other parts use (see the File map in CLAUDE.md)
   A.panel = panel; A.button = button;
 })();
