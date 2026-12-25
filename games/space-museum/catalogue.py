@@ -89,14 +89,14 @@ FIND_IDS = tuple("m.f%02d" % (n + 1) for n in range(len(_FINDS)))
 # ---- site objects ------------------------------------------------------------------------------------------------------------------------
 GAME_THEME = {
     "Machines": "robot-repair-shop robot-script logic-gates hull-repair binary-bakery overclock circuit-playground repair-the-ships-code grid "
-                "memory-archivist query-the-archive teach-the-machine ai-mistakes",
+                "memory-archivist query-the-archive teach-the-machine ai-mistakes glitch-hunter loadout-lab",
     "Sea": "tide dead-reckoning lighthouse water-works material-match",
-    "Stars": "sol constellations slingshot orbit-maths zero-g-shift continuum mirror-lab",
+    "Stars": "sol constellations slingshot orbit-maths zero-g-shift continuum mirror-lab shared-station",
     "Numbers": "reaction-bench picture-grid trade-empire pocket-bazaar pattern-match rule-finder",
-    "Words": "lexis champ-de-mots stranded radio-decode signal chronicle last-line",
+    "Words": "lexis champ-de-mots stranded radio-decode signal chronicle last-line terminal-logs",
     "Weather": "canopy aftermath herd thaw loop drift food-bank fog-rescue derelict-garden",
-    "Crew": "station-medic heist-committee",
-    "Quiet": "evidence-hunt anomaly-catalogue space-museum",
+    "Crew": "station-medic heist-committee housing-board keep-talking saboteur-puzzle",
+    "Quiet": "evidence-hunt anomaly-catalogue space-museum undersleep",
 }
 _DEFAULT_THEME = {slug: theme for theme, slugs in GAME_THEME.items() for slug in slugs.split()}
 

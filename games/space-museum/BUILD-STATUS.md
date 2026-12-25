@@ -11,5 +11,7 @@ Updated after every milestone. Read `planning/space-museum-plan.md`, `CLAUDE.md`
 - M5 Standard kit: opening screen, tutorial, settings, About, What's New, keyboard help, light theme, sources.
 - M6 14 achievements, panel, toast, manifest, reachability test; catalogue rebuilt (901 objects).
 
+- M7 Desktop page, register.json, favicon, docs.
+
 ## Next
-- M7 Desktop boot and wrap-up.
+- Hub registration (QI-24-R): `scripts/register_game.py space-museum`.
