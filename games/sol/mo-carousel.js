@@ -36,7 +36,7 @@
     mine.textContent = real ? real.textContent : "Mine";
     const label = (button, title, cost) => {
       button.textContent = "";
-      button.append(el("span", { text: "Buy " + title }), el("small", { text: cost + " " + world.resource }));
+      button.append(el("span", { text: title }), el("small", { text: cost + " " + world.resource }));
       button.classList.toggle("sol-cannot", world.count < cost);
     };
     label(gen, world.generatorName, world.generatorCost);

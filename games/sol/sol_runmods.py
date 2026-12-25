@@ -105,7 +105,7 @@ def _build_mutator_cards(panel):
         card.appendChild(_make_text("prestige-node-desc", entry["desc"]))
         full = not picked and len(mutators_next) >= MUTATOR_MAX_PICKS
         card.appendChild(_make_button(
-            "Picked for next run" if picked else ("Limit reached" if full else "Pick for next run"),
+            "Picked" if picked else ("Full" if full else "Pick"),
             {"data-action": "mutator", "data-mutator": entry["id"]}, None, selected=picked, disabled=full))
         panel.appendChild(card)
 

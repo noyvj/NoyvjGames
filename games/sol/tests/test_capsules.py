@@ -279,9 +279,9 @@ def test_the_panel_is_closed_until_toggled_and_counts_capsules(game_env):
     toggle = game_env.elements["capsules-toggle-button"]
     m.tick()
     assert game_env.elements["capsules-panel"].hidden is True
-    assert toggle.innerText == "⏳ Time Capsules (0/3)"
+    assert toggle.innerText == "Capsules (0/3)"
     _open(game_env)
-    assert game_env.elements["capsules-panel"].hidden is False and toggle.innerText.startswith("Hide Time Capsules")
+    assert game_env.elements["capsules-panel"].hidden is False and toggle.getAttribute("aria-expanded") == "true"
     assert "No capsules yet." in _panel_text(game_env)
 
 
@@ -292,7 +292,7 @@ def test_freezing_from_the_panel_uses_the_typed_name_and_shows_a_card(game_env):
     m._capsule_refs["name"].value = "Before the push"
     game_env.panel_click("capsules-panel", action="freeze")
     text = _panel_text(game_env)
-    assert "Before the push" in text and "3 worlds" in text and "Replay 3 minutes without you" in text
+    assert "Before the push" in text and "3 worlds" in text and "Replay" in text
     assert "Compare with now" in text and "Delete" in text
     assert m._capsule_refs["name"].value == ""  # the field is fresh for the next one
 
@@ -324,9 +324,9 @@ def test_the_panel_deletes_and_refuses_a_fourth(game_env):
     for name in "abc":
         m.freeze_capsule(name)
     _open(game_env)
-    assert "delete one first" in _panel_text(game_env)
+    assert "Full: all 3 kept" in _panel_text(game_env)
     freeze = [e for e in game_env.elements["capsules-panel"].descendants()
-              if getattr(e, "tagName", "") == "BUTTON" and e.innerText.startswith("Freeze a capsule")][0]
+              if getattr(e, "tagName", "") == "BUTTON" and e.getAttribute("data-action") == "freeze"][0]
     assert freeze.disabled is True
     game_env.panel_click("capsules-panel", action="freeze")  # ignored
     assert len(m.capsules) == 3

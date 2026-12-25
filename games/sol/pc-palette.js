@@ -117,7 +117,7 @@
     document.body.append(box);
     ui.keys.register({ id: "palette", label: "Command palette", def: "Ctrl+K", whenTyping: true, run: open });
     const help = [...document.querySelectorAll("#pc-menu-panel .pc-menu-group")].find((g) => g.querySelector("h3").textContent === "Help");
-    if (help) help.append(el("button", { type: "button", class: "secondary", id: "sol-palette-button", text: "Search everything (Ctrl+K)",
+    if (help) help.append(el("button", { type: "button", class: "secondary", id: "sol-palette-button", text: "Search (Ctrl+K)",
       onclick: () => setTimeout(open, 0) }));
   });
 })();

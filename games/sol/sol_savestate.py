@@ -4,6 +4,7 @@ import copy
 import json
 
 import sol_runstate as runstate
+import sol_ft
 from sol_achievements import TROPHY_HISTORY_MAX, achievement_ids_earned, recent_trophies
 from sol_charter import (
     MISSION_BY_ID, MISSION_SLOTS, _load_megaprojects, _slots_are_default, megaproject_progress,
@@ -123,6 +124,7 @@ def serialize_state():
         **({"comets_caught_run": list(comets_caught_run)} if comets_caught_run else {}),
         **({"comets_caught_total": runstate.comets_caught_total} if runstate.comets_caught_total else {}),
         **({"scarcity_days": {d: dict(r) for d, r in scarcity_days.items()}} if scarcity_days else {}),
+        **sol_ft.dump(),  # round-4 features: only the fields that are not at their default
     }
 
 
@@ -272,6 +274,7 @@ def _load_session_additions(data):
     runstate.mutators_run[:] = _clean_mutators(data.get("mutators_run"))
     _load_observatory(data)
     _load_scarcity(data)
+    sol_ft.load(data)
 
     saved_story = data.get("story_log")
     story_log.clear()

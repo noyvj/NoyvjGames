@@ -18,7 +18,7 @@ from sol_util import _display_toast, _make_button, _make_text
 # hints at (nothing is timed, random or lost) records a silly Codex curio. The
 # Codex section of the Charter stays hidden, and so does its "found n/7" count,
 # until the first clue is found; after that every clue that is still open shows
-# its odd sentence and a "Show a hint" button that spells out what to do. All
+# its odd sentence and a "Hint" button that spells out what to do. All
 # seven are live conditions on state, except Venus-last, which watches worlds
 # finishing terraforming in order (a loaded save counts worlds already done as
 # earlier). Collector achievement: Codex Keeper.
@@ -101,7 +101,7 @@ def _build_codex_section(panel):
             if clue["id"] in _codex_hints:
                 card.appendChild(_make_text("chain-card-count", "Hint: " + clue["hint"]))
             else:
-                card.appendChild(_make_button("Show a hint", {"data-action": "hint", "data-clue": clue["id"]}, None))
+                card.appendChild(_make_button("Hint", {"data-action": "hint", "data-clue": clue["id"]}, None))
         panel.appendChild(card)
 
 

@@ -508,7 +508,7 @@ def test_the_panel_shows_the_seed_goal_rules_and_par(game_env):
     text = _panel_text(game_env)
     spec = m.scarcity_spec(TODAY)
     assert challenges.seed_words(TODAY) in text and challenges.goal_text(spec) in text
-    assert "(par)" in text and "Today's Scarcity Run" in text and "no streaks" in text
+    assert "(par)" in text and "Today" in text and "no streaks" in text
     assert "ecology decays" in text.lower() and "Start on Earth" in text
 
 
@@ -535,7 +535,7 @@ def test_picking_a_past_day_shows_its_card_and_playing_it_starts_the_run(game_en
     assert m._scarcity["spec"]["date"] == "2026-10-03"
     assert game_env.elements["scarcity-strip"].hidden is False
     assert challenges.seed_words("2026-10-03") in game_env.elements["scarcity-strip-text"].innerText
-    assert "Leave the run" in _panel_text(game_env)
+    assert "Leave" in _panel_text(game_env)
     game_env.elements["scarcity-leave-button"].dispatch("click", None)
     assert m._scarcity is None and game_env.elements["scarcity-strip"].hidden is True
 
@@ -585,7 +585,7 @@ def test_the_three_scarcity_achievements_and_the_catalogue_size(game_env):
     m = game_env.module
     ids = {entry["id"] for entry in m.ACHIEVEMENTS}
     assert {"scarcity_survivor", "outplayed_governor", "seven_scarce_days"} <= ids
-    assert len(m.ACHIEVEMENTS) == 36
+    assert len(m.ACHIEVEMENTS) == 42
     assert not {"scarcity_survivor", "outplayed_governor", "seven_scarce_days"} & set(m.achievement_ids_earned())
     for i in range(6):
         m.scarcity_days[challenges.add_days("2026-10-01", i)] = {"ticks": 900, "tries": 1}

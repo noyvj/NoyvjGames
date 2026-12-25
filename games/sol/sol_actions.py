@@ -6,11 +6,12 @@ from js import document
 from pyodide.ffi import create_proxy
 
 import sol_runstate as runstate
+from sol_ft import factor, home_world, on_world_reset, state as ft_state, world_open
 from sol_charter import stamp_bonus
 from sol_econ import (
-    _forget_close_call_history, _recompute_research, _update_travel_progress, _yield_multiplier,
-    current_trade_destination, generator_cost, other_real_planets, recycler_cost, research_node_cost,
-    research_node_status, sky_city_local_cost, sky_city_mars_cost, trade_route_cost, update_ecology_display,
+    _forget_close_call_history, _recompute_research, fork_swap_cost, _update_travel_progress, _yield_multiplier,
+    current_trade_destination, other_real_planets, purchase_plan, research_node_cost,
+    research_node_status, sky_city_mars_cost, trade_route_cost, update_ecology_display,
     update_generator_display, update_resource_display, update_sky_city_display, update_terraform_display,
     update_trade_display, update_travel_display,
 )
@@ -35,7 +36,16 @@ def research_node_action(node_id):
     node = RESEARCH_NODE_BY_ID.get(node_id)
     if node is None or research_node_status(node) != "available":
         return False
-    earth = planet_state["Earth"]
+    earth = planet_state[home_world()]  # the purse research is paid from
+    if node.get("fork_other") in researched_nodes:  # R4-SO-4: swap a fork to this side for a small fee
+        fee = fork_swap_cost(node)
+        if earth["resource_count"] < fee:
+            return False
+        earth["resource_count"] -= fee
+        researched_nodes.discard(node["fork_other"])
+        researched_nodes.add(node_id)
+        _player_action("research", "Earth")
+        return True
     cost = research_node_cost(node)
     if earth["resource_count"] < cost:
         return False
@@ -46,6 +56,8 @@ def research_node_action(node_id):
     if runstate.completed_tiers > before:
         tier = RESEARCH_TIERS[before]
         runstate.unlocked_bodies.update(tier["unlocks"])
+        if ft_state["opening"] == "mars":
+            runstate.unlocked_bodies.add("Earth")  # R4-SO-11: a Mars start reaches Earth with the first level
         for body in tier["unlocks"]:
             _note_split(body)
         update_travel_display()
@@ -84,7 +96,7 @@ def _mine(planet, event=None):
     # rule, there must always be a lever.
     state = planet_state[planet]
     gained = (1 * _yield_multiplier() * _streak_click() * anomaly_factor("click") * (1 + stamp_bonus(planet))
-              * scarcity_yield(planet))
+              * scarcity_yield(planet) * factor("yield", planet) * factor("click", planet))
     state["resource_count"] += gained
     runstate.total_manual_clicks += 1
     runstate.lifetime_resources_mined_by_click += gained
@@ -105,11 +117,11 @@ def _mine(planet, event=None):
 def _buy_generator(planet):
     state = planet_state[planet]
     button = document.getElementById(_dom_id(planet, "buy-generator-button"))
-    cost = generator_cost(planet)
+    count, cost = purchase_plan(planet, "generator")
     if state["resource_count"] >= cost:
         state["resource_count"] -= cost
-        state["generator_count"] += 1
-        runstate.lifetime_generators_built += 1
+        state["generator_count"] += count
+        runstate.lifetime_generators_built += count
         runstate.any_generator_ever_built = True
         update_resource_display(planet)
         update_generator_display(planet)
@@ -122,11 +134,11 @@ def _buy_generator(planet):
 def _buy_recycler(planet):
     state = planet_state[planet]
     button = document.getElementById(_dom_id(planet, "buy-recycler-button"))
-    cost = recycler_cost(planet)
+    count, cost = purchase_plan(planet, "recycler")
     if state["resource_count"] >= cost:
         state["resource_count"] -= cost
-        state["recycler_count"] += 1
-        runstate.lifetime_recyclers_built += 1
+        state["recycler_count"] += count
+        runstate.lifetime_recyclers_built += count
         update_resource_display(planet)
         update_ecology_display(planet)
         update_terraform_display(planet)
@@ -161,13 +173,13 @@ def _buy_sky_city(planet):
     state = planet_state[planet]
     mars_state = planet_state["Mars"]
     button = document.getElementById(_dom_id(planet, "buy-sky-city-button"))
-    local_cost = sky_city_local_cost(planet)
-    mars_cost = sky_city_mars_cost(planet)
+    count, local_cost = purchase_plan(planet, "sky")
+    mars_cost = sum(sky_city_mars_cost(planet, i) for i in range(count))
     if state["resource_count"] >= local_cost and mars_state["resource_count"] >= mars_cost:
         state["resource_count"] -= local_cost
         mars_state["resource_count"] -= mars_cost
-        state["sky_city_count"] += 1
-        runstate.lifetime_sky_cities_built += 1
+        state["sky_city_count"] += count
+        runstate.lifetime_sky_cities_built += count
         update_resource_display(planet)
         update_resource_display("Mars")
         update_sky_city_display(planet)
@@ -237,7 +249,7 @@ def _report_arrival(planet):
 
 
 def _travel_to(planet):
-    if planet != "Earth" and planet not in runstate.unlocked_bodies:
+    if not world_open(planet):
         return False
     if planet == runstate.current_planet:
         return True
@@ -306,6 +318,7 @@ def _reset_world(planet):
     def _do_reset():
         planet_state[planet] = _fresh_planet_state(planet)
         _forget_close_call_history(planet)
+        on_world_reset(planet)
         update_resource_display(planet)
         update_generator_display(planet)
         update_ecology_display(planet)

@@ -252,8 +252,9 @@ def update_chains_display():
     panel = document.getElementById("chains-panel")
     found = chains_found()
     toggle.innerText = (
-        f"Hide Chain Reactions ({found}/{len(CHAINS)})" if runstate.chains_open else f"⚡ Chain Reactions ({found}/{len(CHAINS)})"
+        f"Chains ({found}/{len(CHAINS)})"
     )
+    toggle.setAttribute("aria-expanded", "true" if runstate.chains_open else "false")
     panel.hidden = not runstate.chains_open
     if not runstate.chains_open:
         return

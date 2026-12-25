@@ -83,7 +83,8 @@ def copy_result_fields():
 def update_stats_panel_display():
     toggle = document.getElementById("stats-toggle-button")
     panel = document.getElementById("stats-panel")
-    toggle.innerText = "Hide Stats & Share" if runstate.stats_open else "📊 Stats & Share"
+    toggle.innerText = "Stats"
+    toggle.setAttribute("aria-expanded", "true" if runstate.stats_open else "false")
     panel.hidden = not runstate.stats_open
     if not runstate.stats_open:
         return

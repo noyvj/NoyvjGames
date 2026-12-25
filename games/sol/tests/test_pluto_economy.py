@@ -24,7 +24,7 @@ def test_pluto_resource_label_names_tholins_in_html():
 
 def test_pluto_click_button_configured(game_env):
     button = game_env.elements["pluto-click-button"]
-    assert button.innerText == "Collect Tholins"
+    assert button.innerText == "Collect"
     assert button.disabled is False
 
 

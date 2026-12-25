@@ -1,6 +1,7 @@
 """The per-tick simulation of one world: Governor step, incoming trade restore and _simulate_planet."""
 
 import sol_runstate as runstate
+from sol_ft import factor
 from sol_charter import stamp_bonus
 from sol_doctrines import _doctrine_step
 from sol_econ import (
@@ -101,7 +102,7 @@ def _simulate_planet(planet, incoming_trade_restore):
         if multiplier > 0:
             # Sky City bonus (Milestone 10): a no-op multiplier of exactly 1
             # on planets without the sky city keys (the other six planets).
-            sky_city_bonus = 1 + sky_city_bonus_per_city(planet) * state.get("sky_city_count", 0)
+            sky_city_bonus = 1 + sky_city_bonus_per_city(planet) * state.get("sky_city_count", 0) * factor("sky", planet)
             spec = _specialization(planet)
             produced = (
                 state["generator_count"]
@@ -114,6 +115,7 @@ def _simulate_planet(planet, incoming_trade_restore):
                 * megaproject_factor("produce")
                 * (1 + stamp_bonus(planet))
                 * scarcity_yield(planet)
+                * factor("yield", planet)
                 * (1 + SPECIALIZATION_OUTPUT_BONUS if spec == "output" else 1)
                 * (1.2 if prestige_has("governors_mandate") and planet != runstate.current_planet else 1)
             )
@@ -132,13 +134,13 @@ def _simulate_planet(planet, incoming_trade_restore):
     if mutator_active("thin_atmosphere"):
         decay *= MUTATOR_THIN_DECAY_FACTOR
     decay *= anomaly_factor("decay")
-    decay *= scarcity_decay()
+    decay *= scarcity_decay() * factor("decay", planet)
     spec = _specialization(planet)
     if spec == "output":
         decay *= 1 + SPECIALIZATION_OUTPUT_DECAY_PENALTY
     elif spec == "stability":
         decay *= 1 - SPECIALIZATION_STABILITY_DECAY_CUT
-    restore = state["recycler_count"] * cfg["recycler_restore_per_sec"] * (TICK_INTERVAL_MS / 1000) * anomaly_factor("recycle") * megaproject_factor("recycle")
+    restore = state["recycler_count"] * cfg["recycler_restore_per_sec"] * (TICK_INTERVAL_MS / 1000) * anomaly_factor("recycle") * megaproject_factor("recycle") * factor("restore", planet)
     state["ecology_health"] = clamp(
         state["ecology_health"] - decay + restore + incoming_trade_restore, 0.0, ECOLOGY_MAX
     )

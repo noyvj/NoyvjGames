@@ -219,7 +219,7 @@ def test_trade_route_alone_can_recover_a_planet_with_no_local_recyclers(game_env
 def test_cycle_destination_button_configured(game_env):
     button = game_env.elements["cycle-trade-destination-button"]
     assert button.disabled is False
-    assert button.innerText == "Change Destination"
+    assert button.innerText == "Destination"
 
 
 def test_cycling_destination_changes_the_displayed_destination(game_env):

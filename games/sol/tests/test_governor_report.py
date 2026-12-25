@@ -21,7 +21,7 @@ def test_panel_hidden_by_default(game_env):
 def test_toggle_opens_and_closes_the_panel(game_env):
     game_env.toggle_governor_report()
     assert game_env.elements["governor-report-panel"].hidden is False
-    assert "Hide" in game_env.elements["governor-report-toggle-button"].innerText
+    assert game_env.elements["governor-report-toggle-button"].getAttribute("aria-expanded") == "true"
 
     game_env.toggle_governor_report()
     assert game_env.elements["governor-report-panel"].hidden is True

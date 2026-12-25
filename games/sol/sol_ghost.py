@@ -28,7 +28,8 @@ def update_splits_display(force=False):
     updated in place, so the ghost button is never swallowed by a rebuild."""
     toggle = document.getElementById("splits-toggle-button")
     panel = document.getElementById("splits-panel")
-    toggle.innerText = "Hide Splits" if runstate.splits_open else "⏱️ Splits"
+    toggle.innerText = "Splits"
+    toggle.setAttribute("aria-expanded", "true" if runstate.splits_open else "false")
     panel.hidden = not runstate.splits_open
     if not runstate.splits_open:
         runstate._splits_signature = None
@@ -84,7 +85,7 @@ def _build_splits_panel():
     else:
         panel.appendChild(_make_text("splits-row", f"Your best recording: {_split_time(runstate._pb_ghost['ticks'])}."))
     panel.appendChild(_make_button(
-        "Ghost run: On" if ghost_enabled() else "Ghost run: Off", {"data-action": "ghost-toggle"}, None,
+        "Ghost: On" if ghost_enabled() else "Ghost: Off", {"data-action": "ghost-toggle"}, None,
         selected=ghost_enabled(), disabled=runstate._pb_ghost is None and not ghost_enabled()))
     track = document.createElement("div")
     track.className = "ghost-track"

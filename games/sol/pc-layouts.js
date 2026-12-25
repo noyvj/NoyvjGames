@@ -43,9 +43,9 @@
     const panel = byId("pc-menu-panel");
     const group = el("div", { class: "pc-menu-group", id: "sol-layout-group" }, [el("h3", { text: "Layouts" })]);
     Object.keys(PRESETS).forEach((name, i) => {
-      group.append(el("button", { type: "button", class: "secondary", text: name + " layout (F" + (i + 1) + ")",
+      group.append(el("button", { type: "button", class: "secondary", text: name + " (F" + (i + 1) + ")", "aria-label": name + " layout",
         onclick: () => setTimeout(() => apply(name), 0) }));
-      group.append(el("button", { type: "button", class: "secondary", text: "Save this screen as " + name,
+      group.append(el("button", { type: "button", class: "secondary", text: "Save", "aria-label": "Save this screen as " + name,
         onclick: () => setTimeout(() => keep(name), 0) }));
       ui.keys.register({ id: "layout-" + name.toLowerCase(), label: name + " layout", def: "F" + (i + 1), run: () => apply(name) });
     });

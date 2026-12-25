@@ -5,11 +5,12 @@ Imported late: nothing here is saved."""
 import json
 
 import sol_runstate as runstate
+from sol_ft import factor, factors, prefs, world_open
 from sol_actions import _travel_to
 from sol_charter import stamp_bonus
 from sol_codex import goals_list
 from sol_econ import (
-    _yield_multiplier, generator_cost, production_multiplier, recycler_cost, research_node_cost, research_node_status,
+    _yield_multiplier, production_multiplier, purchase_plan, research_node_cost, research_node_status,
     update_resource_display,
 )
 from sol_overview import update_overview_display
@@ -40,8 +41,9 @@ def income_sources(planet):
         return []
     sources = [[PLANETS[planet]["generator_singular"] + "s", running]]
     spec = _specialization(planet)
-    for label, factor in (
-        ("Sky Cities", 1 + sky_city_bonus_per_city(planet) * state.get("sky_city_count", 0)),
+    for label, multiplier in (
+        ("Sky Cities", 1 + sky_city_bonus_per_city(planet) * state.get("sky_city_count", 0)
+         * factor("sky", planet)),
         ("Research and Prestige", _yield_multiplier()),
         ("Events and megaprojects", anomaly_factor("produce") * megaproject_factor("produce")),
         ("Charter stamps", 1 + stamp_bonus(planet)),
@@ -49,11 +51,12 @@ def income_sources(planet):
         ("Output focus", 1 + SPECIALIZATION_OUTPUT_BONUS if spec == "output" else 1),
         ("Governor's mandate", 1.2 if prestige_has("governors_mandate") and planet != runstate.current_planet else 1),
         ("Ecology penalty", production_multiplier(planet)),
+        *factors("yield", planet),
     ):
-        extra = running * (factor - 1)
+        extra = running * (multiplier - 1)
         if abs(extra) > 1e-9:
             sources.append([label, extra])
-        running *= factor
+        running *= multiplier
     return sources
 
 
@@ -64,7 +67,7 @@ def _world(planet):
         "key": planet,
         "name": PLANET_DISPLAY_NAMES.get(planet, planet),
         "resource": cfg["resource_name"],
-        "unlocked": planet == "Earth" or planet in runstate.unlocked_bodies,
+        "unlocked": world_open(planet),
         "current": planet == runstate.current_planet,
         "count": state["resource_count"],
         "terraform": state["terraform_progress"],
@@ -76,8 +79,8 @@ def _world(planet):
         "generatorName": cfg["generator_singular"],
         "generatorRate": cfg["generator_rate"],
         "recyclerRate": cfg["recycler_restore_per_sec"],
-        "generatorCost": generator_cost(planet),
-        "recyclerCost": recycler_cost(planet),
+        "generatorCost": purchase_plan(planet, "generator")[1],
+        "recyclerCost": purchase_plan(planet, "recycler")[1],
         "sources": sources,
         "rate": sum(value for _label, value in sources),
     }
@@ -105,6 +108,11 @@ def ui_set_compact(on):
     runstate.compact_numbers = bool(on)
     for planet in PLANETS:
         update_resource_display(planet)
+
+
+def ui_set_collapse(on):
+    prefs["collapse_done"] = bool(on)
+    update_overview_display()
 
 
 def ui_load_count():

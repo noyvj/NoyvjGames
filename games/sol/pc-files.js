@@ -105,7 +105,7 @@
     const input = el("input", { type: "text", maxlength: "40", value: name, "aria-label": "New name" });
     const go = () => { const next = input.value.trim(); if (next) run(next); else draw(); };
     input.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
-    card.querySelector("h3").replaceWith(el("div", { class: "sol-rename" }, [input, el("button", { type: "button", class: "secondary", text: "Save name", onclick: go })]));
+    card.querySelector("h3").replaceWith(el("div", { class: "sol-rename" }, [input, el("button", { type: "button", class: "secondary", text: "Rename", onclick: go })]));
     input.focus();
     input.select();
   }
@@ -188,7 +188,7 @@
   ui.ready.then(() => {
     document.body.append(box);
     const group = [...document.querySelectorAll("#pc-menu-panel .pc-menu-group")].find((g) => g.querySelector("h3").textContent === "Game");
-    group.prepend(el("button", { type: "button", class: "secondary", id: "sol-files-button", text: "📂 Load game", onclick: () => setTimeout(open, 0) }));
+    group.prepend(el("button", { type: "button", class: "secondary", id: "sol-files-button", text: "Load", onclick: () => setTimeout(open, 0) }));
     ui.commands.push({ label: "Load game", words: "save file slot rename duplicate", run: open });
     ui.keys.register({ id: "files", label: "Load game screen", run: open });
   });

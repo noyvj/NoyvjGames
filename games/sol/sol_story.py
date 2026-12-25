@@ -128,9 +128,14 @@ def story_note(entry_id):
     return True
 
 
+line_sources = {}  # kind -> fn(key) -> text or None; later modules add their own kinds of log line
+
+
 def story_line(entry_id):
     """The display text for a log entry id, or None if it is not a known one."""
     kind, _, key = entry_id.partition(":")
+    if kind in line_sources:
+        return line_sources[kind](key)
     if kind == "arrive":
         return STORY_ARRIVAL_LINES.get(key)
     if kind == "terraform":
@@ -159,7 +164,7 @@ def render_story_log():
     panel = document.getElementById("captains-log")
     list_el = document.getElementById("captains-log-list")
     lines = story_log_lines()
-    own = [line for line in (story_line(e) for e in story_log if not e.startswith("rumor:")) if line]
+    own = [line for line in (story_line(e) for e in story_log if not e.startswith(("rumor:", "quip:"))) if line]
     latest.hidden = not own  # the rival ticker stays in the log list, never in the headline line
     latest.innerText = f"Captain's log: {own[-1]}" if own else ""
     panel.hidden = not lines
