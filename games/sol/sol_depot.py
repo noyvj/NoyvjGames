@@ -52,7 +52,7 @@ def _park(text):
     store["resource_count"] -= take
     state["depot_cargo"] = round(state["depot_cargo"] + arrived, 3)
     for hook in shipment_hooks:
-        hook()
+        hook(world)
     update_resource_display(world)
     return f"Parked {take} {PLANETS[world]['resource_name']}: {round(arrived, 1)} cargo arrived."
 
@@ -86,7 +86,7 @@ def _upgrade(_text):
     return f"The depot now holds {depot_cap()}."
 
 
-shipment_hooks = []  # fn(), after each parked load
+shipment_hooks = []  # fn(world), after each parked load
 
 
 def _depot_data():

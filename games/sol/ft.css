@@ -91,3 +91,7 @@ html[data-skin="mission"] button:focus-visible { outline: 3px solid #d8ffe2 !imp
 #ft-plan { border: 3px double #e0a43a; text-align: left; }
 .ft-ask { margin-top: 0.4rem; }
 .ft-plaque { border: 2px double #c9a44a; text-align: center; }
+.ft-stickers { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); gap: 0.4rem; }
+.ft-sticker { display: flex; flex-direction: column; align-items: center; text-align: center; font-size: 0.76rem; border: 2px solid #c9a44a; border-radius: 10px; padding: 0.3rem; }
+.ft-sticker span:first-child { font-size: 1.4rem; }
+.ft-sticker.ft-blank { border: 2px dashed #4a5170; opacity: 0.75; }

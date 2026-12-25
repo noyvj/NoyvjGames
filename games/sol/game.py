@@ -95,6 +95,7 @@ _PART_NAMES = (
     "sol_skins",
     "sol_signatures",
     "sol_depot",
+    "sol_album",
     "sol_rescue",
     "sol_openings",
     "sol_relief",

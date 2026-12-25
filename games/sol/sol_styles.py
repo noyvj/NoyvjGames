@@ -48,7 +48,7 @@ field("style_goals", list, clean_ids(GOAL_IDS))
 field("depot_shipments", lambda: 0, clean_int(10 ** 9))
 
 
-def _count_shipment():
+def _count_shipment(_world):
     state["depot_shipments"] += 1
 
 

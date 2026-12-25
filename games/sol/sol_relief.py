@@ -1,6 +1,7 @@
 """R4-PS-1: relief requests from small outposts. A request waits as long as you like; sending it brings a thank-you
 in the captain's log and a small permanent perk. Ignoring one costs nothing."""
 
+from sol_album import RELIEF_HOME
 from sol_econ import update_resource_display
 from sol_ft import add_hook, clean_ids, field, refuse, state, view
 from sol_rules import PLANETS, planet_state
@@ -31,6 +32,7 @@ REQUESTS = [
      "The Kuiper Lantern is lit. Nobody needed it, and everybody is glad."),
 ]
 REQUEST_BY_ID = {r[0]: r for r in REQUESTS}
+RELIEF_HOME.update({r[0]: r[2] for r in REQUESTS})
 
 field("relief_done", list, clean_ids(REQUEST_BY_ID))
 

@@ -43,3 +43,19 @@ def test_riddle_achievements_are_earned_by_the_place_and_stay(game_env):
     m.planet_state["Mars"]["terraform_progress"] = 0.0
     assert "riddle_great_mountain" in m.achievement_ids_earned()
     assert all("?" != e["description"] and len(e["description"]) > 20 for e in m.ACHIEVEMENTS)
+
+
+def test_album_stickers_for_buildings_routes_and_ships_stay(game_env):
+    m = game_env.module
+    total = json.loads(m.ft_data("album"))["total"]
+    assert total == 8 * 11 + len(m.GAS_GIANT_BODIES)
+    m.runstate.unlocked_bodies = {"Mars"}
+    game_env.earth.update(generator_count=1, resource_count=100)
+    game_env.earth["trade_routes"]["Mars"] = 1
+    m.ft_action("depot", "park", "Earth:10")
+    game_env.earth["resource_count"] = 120
+    m.ft_action("relief", "send", "tharsis")
+    data = json.loads(m.ft_data("album"))
+    assert data["found"] == 4  # miner, route, depot ship, relief ship
+    game_env.earth.update(generator_count=0, trade_routes={})
+    assert json.loads(m.ft_data("album"))["found"] == 4
