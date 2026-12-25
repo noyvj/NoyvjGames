@@ -843,3 +843,6 @@ def _scenario_profile(start_id):
         "income": fields["income"], "capacity": {t: fields[t] for t in CAPACITY_TYPES}, "arrivals": 0.0, "severity": 0.0,
         "severity_rate": fields["severity_rate"], "horizon": fields["horizon"],
     }
+
+# R4-PD-1: the service book's page ids, in order (drift_servicebook.py holds the pages).
+SERVICE_PAGE_IDS = ("homes", "language_class", "school", "clinic", "bus_line", "interpreters", "credentials", "sponsors")

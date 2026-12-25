@@ -162,6 +162,9 @@ Continuum has no `handle()` action list and no view dict: the engine modules (`s
 - **Robot caretakers** (`caretakers.py`, `continuum_caretakers.py`): eight models from the Digital era, `campaign.ui["caretakers"]`, a small change after each season.
 - **Lantern keeper** (`lantern.py`, `continuum_lantern.py` `lantern_do()`, drawing in `lantern.js`): street-level walk, three callers per season, `campaign.ui["lantern"]`; your position and load are not saved, and the clock pauses while you are out.
 
+## Relic hunt (R4-PO-2, 2026-12-26, owner answer La46)
+`relics.py` (pure: 64 invented relics, eight per era, no real-world claim) and `continuum_relics.py` (panel inside Look Back: glowing buttons for the era being revisited, "relics left" counter, museum case). The Relay Age is never completed so it has no Look Back; its eight glow while the settlement is in it. Nothing in the practice sandbox or watch mode. Finds: `campaign.ui["relics"]` (only once found) plus localStorage `continuum-relics-v1`, merged, so the case carries across settlements. Changes no number.
+
 ## Long history
 
 The long history (per-item build notes, audit logs, site-wide-goal write-ups) was moved out of this file on 2026-10-18 into `NOTES.md` in this folder. Do not read it whole: grep its `## ` headings and read only the section you are told to.

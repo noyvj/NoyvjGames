@@ -1049,3 +1049,6 @@ The owner answered these on the ideas sheet; "yes" means the recommended answer 
 `continuum_weekly.py` over `shared/weekly.py` and `shared/weekly.js`: the hub picks one game and modifier per UTC week from `shared/weekly-schedule.json`. `continuum_tribal_sprint`: the Tribal era sprint ends with any medal. Taking it on starts the sprint only while the city is at season 1; the city is set aside as for any sprint.
 
 A `weekly_lib.Adapter` shows the corner card only in this game's week, checks only once the player has taken it on (`noyvj-weekly-v1`, per device) and never writes into a save, so old saves load unchanged. Wording rule: never "missed", "failed" or a streak; a goal not met this time says nothing is wasted.
+
+## R4-PO-2 relic hunt (2026-12-26)
+Owner answer La46: invented objects with a one-sentence description, found by tapping a glowing object in the era's Look Back, with a "relics left" counter. One departure: the Relay Age is never completed (nothing comes after it), so without an exception its eight relics could not be found; they glow in the Look Back panel while the settlement is in the Relay Age. On a phone, opening an era lands on the City tab, so the revisit banner says how many glow under Look Back. Tests: `tests/test_relic_hunt.py`, `tests/test_relic_hunt_browser.py`.

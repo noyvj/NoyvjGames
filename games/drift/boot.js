@@ -21,6 +21,7 @@ const DRIFT_PY_MODULES = [
   "drift_regionweek.py",
   "drift_tiers.py",
   "drift_archive.py",
+  "drift_servicebook.py",
   "drift_plans.py",
   "drift_assist.py",
   "drift_scenario.py",

@@ -62,6 +62,7 @@ _PART_NAMES = (
     "drift_regionweek",
     "drift_tiers",
     "drift_archive",
+    "drift_servicebook",
     "drift_plans",
     "drift_assist",
     "drift_scenario",

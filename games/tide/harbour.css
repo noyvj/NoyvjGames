@@ -111,3 +111,24 @@ html[data-reduced-motion="true"] .lapse-lines li, html[data-reduced-motion="true
 
 /* R4-PI-29 low-poly coast: sideways drags turn it, vertical swipes still scroll the page. */
 .coast3d { width: 100%; height: auto; display: block; touch-action: pan-y; cursor: grab; border-radius: 0.4rem; background: #bfe3f5; }
+
+/* R4-PI-2 rescue boats: a home boat is also numbered and listed in words. */
+.rescue-chart { width: 100%; max-width: 22rem; }
+.rescue-basin { fill: none; stroke: currentColor; stroke-width: 2; }
+.rescue-wall { stroke: #2fa8d8; stroke-width: 4; stroke-dasharray: 4 4; }
+.rescue-dot { fill: #f2d14b; stroke: #1b2233; }
+.rescue-dot--home { fill: #9fd8ef; }
+.rescue-number { fill: #101522; font-weight: 700; }
+
+/* R4-PI-10 harbour mysteries */
+.mystery-log { margin: 0.25rem 0; padding-left: 1.2rem; }
+.mystery-log li { margin: 0.2rem 0; }
+#tide-harbour .hb-row button { white-space: normal; max-width: 100%; }
+
+/* R4-PI-22 and R4-PI-24: tap-a-square sea charts (five to seven across; fits a 320px phone). */
+.chart-board { display: grid; grid-template-columns: repeat(var(--chart-cols, 5), minmax(0, 2.8rem)); gap: 2px; max-width: 100%; }
+.chart-board .chart-cell, #tide-harbour .chart-board button.chart-cell { min-width: 0; width: 100%; aspect-ratio: 1; padding: 0; margin: 0;
+  display: flex; align-items: center; justify-content: center; flex-direction: column; font-size: 0.8rem; line-height: 1.1; }
+.chart-cell--sand { border: 1px dashed currentColor; border-radius: 0.3rem; }
+.chart-cell--land { border: 3px double currentColor; border-radius: 0.3rem; font-weight: 700; }
+#tide-harbour .chart-board button.chart-cell[aria-pressed="true"] { outline: 3px solid currentColor; outline-offset: -3px; font-weight: 700; }

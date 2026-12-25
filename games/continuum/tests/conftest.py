@@ -104,6 +104,9 @@ ELEMENT_IDS = [
     "revisit-status-display",
     "revisit-era-list",
     "exit-revisit-button",
+    "relic-finds",
+    "museum-summary",
+    "museum-list",
     # Milestone 17 — research tree search/filter.
     "research-search-input",
     # "What's New" changelog panel (site-wide goal, planning/TODO.md,

@@ -39,6 +39,7 @@ from continuum_orders import on_orders_add, on_orders_master, on_toggle_orders
 from continuum_panels import render_research, research_branch_filter
 from continuum_peers import on_peer_hide, on_peer_metric
 from continuum_progress import on_advance_era, on_exit_revisit
+from continuum_relics import on_relics_click
 from continuum_renderer import render
 from continuum_scenario import (
     _make_consulting_start_handler, _make_select_scenario_handler, on_consulting_abandon,
@@ -160,6 +161,7 @@ def setup():
     )
     document.getElementById("caretakers-toggle-button").addEventListener("click", create_proxy(on_toggle_caretakers))
     document.getElementById("caretakers-panel").addEventListener("click", create_proxy(on_caretakers_click))
+    document.getElementById("relic-finds").addEventListener("click", create_proxy(on_relics_click))
     document.getElementById("sprints-toggle-button").addEventListener("click", create_proxy(on_toggle_sprints))
     document.getElementById("sprints-panel").addEventListener("click", create_proxy(on_sprints_click))
     document.getElementById("sprint-leave-button").addEventListener("click", create_proxy(on_sprint_leave))

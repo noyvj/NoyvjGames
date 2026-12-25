@@ -104,6 +104,9 @@ def test_load_state_full_round_trip_restores_every_tracked_field(game_env):
     assert result is True
 
     restored = game_env.module.get_state()
+    # The collection belongs to the browser, not the run: loading only ever adds to it (service book pages included).
+    assert set(snapshot["collection"]["services"]) <= set(restored.pop("collection")["services"])
+    snapshot.pop("collection")
     assert restored == snapshot
     assert game_env.region.round_number == snapshot["round_number"]
     assert game_env.region.funds == snapshot["funds"]

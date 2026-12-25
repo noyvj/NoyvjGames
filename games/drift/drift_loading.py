@@ -111,7 +111,7 @@ def _ledger_state_fields():
         out["ledger"] = [[row[name] for name in LEDGER_FIELDS] for row in region.ledger]
     if region.rewind_used_round is not None:
         out["rewind_used_round"] = region.rewind_used_round
-    if collection["titles"] or collection["civic"]:
+    if collection["titles"] or collection["civic"] or collection.get("services"):
         out["collection"] = copy.deepcopy(collection)
     if region.best_perfect_fit_streak > 0:
         out["perfect_fit"] = {"streak": region.perfect_fit_streak, "best": region.best_perfect_fit_streak}

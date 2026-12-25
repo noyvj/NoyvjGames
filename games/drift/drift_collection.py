@@ -14,7 +14,7 @@ from drift_achievements import (
 from drift_model_region import region
 from drift_pages import _read_local_storage_item, _write_local_storage_item
 from drift_rules import (
-    ATLAS_BY_ID, ATLAS_CLEAR_ROUND, CAPACITY_TYPES, REGION_NAME_MAX_LENGTH, RUN_HISTORY_MAX, RUN_HISTORY_STORAGE_KEY, RUN_STARS_NET_POSITIVE_ROUND, RUN_STARS_ROI, RUN_STARS_ROUND, RUN_STARS_WELLBEING, is_week_id, is_custom_id,
+    ATLAS_BY_ID, ATLAS_CLEAR_ROUND, CAPACITY_TYPES, REGION_NAME_MAX_LENGTH, RUN_HISTORY_MAX, SERVICE_PAGE_IDS, RUN_HISTORY_STORAGE_KEY, RUN_STARS_NET_POSITIVE_ROUND, RUN_STARS_ROI, RUN_STARS_ROUND, RUN_STARS_WELLBEING, is_week_id, is_custom_id,
 )
 from drift_visuals import _set_pressed
 
@@ -205,6 +205,11 @@ def _clean_collection(raw):
             found = civic.get(entry["id"])
             if isinstance(found, int) and not isinstance(found, bool) and found >= 1:
                 out["civic"][entry["id"]] = found
+    pages = raw.get("services")  # R4-PD-1: the key exists only once a page is filled
+    if isinstance(pages, list):
+        kept = [pid for pid in SERVICE_PAGE_IDS if pid in pages]
+        if kept:
+            out["services"] = kept
     return out
 
 
@@ -235,6 +240,10 @@ def merge_collection(other):
         if found_id not in collection["civic"]:
             collection["civic"][found_id] = found_round
             grew = True
+    pages = [p for p in SERVICE_PAGE_IDS if p in collection.get("services", []) or p in other.get("services", [])]
+    if pages != collection.get("services", []):
+        collection["services"] = pages
+        grew = True
     if grew:
         _store_collection()
     return grew
