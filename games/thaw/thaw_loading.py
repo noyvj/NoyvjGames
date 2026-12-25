@@ -20,17 +20,8 @@ from thaw_share import forget_all
 
 
 def load_state(data):
-    """Take the dict from get_state() (possibly from a previous session)
-    and restore the game to that point, across all four regions, then
-    re-render so the UI reflects the loaded state immediately. The exact
-    inverse of get_state() (except "achievements_earned" -- see
-    get_state()'s own comment, that key is never read back).
-
-    A non-dict payload is rejected outright rather than raising. A dict
-    missing "region_b"/"region_c"/"region_d" entirely — e.g. a save made
-    before that region existed — leaves that region's live state
-    untouched instead of crashing, same reasoning as every other
-    per-field fallback in _apply_region_state()."""
+    """Restores a dict from get_state() across all four regions and redraws ("achievements_earned" is never
+    read back). A non-dict is rejected; a missing region keeps its live state."""
     if runstate.sandbox is not None and runstate.leave_sandbox_hook is not None:
         runstate.leave_sandbox_hook()  # GG-8: loading a save leaves the Director sandbox first (the real game is put back, then replaced)
     if not isinstance(data, dict):
@@ -156,7 +147,7 @@ def load_state(data):
              "text": str(e.get("text", "")), **({"pinned": True} if e.get("pinned") is True else {}),
              **({"read": True} if e.get("read") is True else {})}
             for e in saved_log
-            if isinstance(e, dict) and isinstance(e.get("round", 0), (int, float))
+            if isinstance(e, dict) and isinstance(e.get("round", 0), (int, float)) and math.isfinite(e.get("round", 0))
         ]
         # at most MAX_PINNED pins survive a load, then the usual cap (oldest unpinned first)
         seen = 0

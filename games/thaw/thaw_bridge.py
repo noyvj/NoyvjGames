@@ -57,6 +57,10 @@ def _decimate(values, limit=FIELD_NOTES_CURVE_POINTS):
     return [values[round(i * step)] for i in range(limit)]
 
 
+def _int(value, low, high):
+    return isinstance(value, int) and not isinstance(value, bool) and low <= value <= high
+
+
 def _num(value, low, high):
     return (
         isinstance(value, (int, float)) and not isinstance(value, bool)

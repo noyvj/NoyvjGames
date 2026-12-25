@@ -79,6 +79,16 @@ def invest_block_reason(r, category):
     return ""
 
 
+def before_first_round():
+    """No region, D included, has advanced yet."""
+    return all(r.round_number == 1 for r in (region, region_b, region_c, region_d))
+
+
+def run_not_started():
+    """The only time the optional run settings (events, sensor routing, survey) can be chosen."""
+    return not runstate.run_over and before_first_round()
+
+
 def invest_cost(category):
     """What one unit of `category` costs now: the table price, with the difficulty's Monitoring
     price and the daily boon's discount (GG-30) applied."""
@@ -379,20 +389,8 @@ class RegionState:
         return value
 
     def intervention_feedback_message(self):
-        """Iteration Pass 3 fix: an immediate, legible efficacy readout
-        for the intervention lever, true from the very first preserve/
-        monitor investment — unlike trajectory_message()/
-        acceleration_message(), it doesn't need melt to have started yet
-        to say something real. Flow principle #2 (immediate feedback):
-        without this, a player who invests early gets no visible sign
-        their action did anything until a feedback loop they may never
-        trigger this session finally kicks in.
-
-        G18: phrasing now varies by dampening magnitude rather than one
-        fixed sentence regardless of how much protection is actually in
-        place — a player at 8% and a player at 80% were reading
-        identical text before this, which undersold how much stronger a
-        heavily-invested lever really is."""
+        """A readout of what preservation and monitoring already buy, shown from the first unit (before any
+        melt, so the investment never looks like it did nothing). The wording grows with the dampening."""
         dampening = self.feedback_dampening_fraction()
         if dampening <= 0.0:
             return "No preservation or monitoring investment yet — a future melt would hit at full force."

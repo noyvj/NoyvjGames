@@ -168,3 +168,17 @@ html[data-theme="light"] .desk-menu { background: #fbf6ec; color: #1b1710; }
 html[data-theme="light"] .desk-toast { background: #fbf6ec; color: #1b1710; }
 /* Key hints are no use on a phone-width window, and they would overlap the columns. */
 @media (max-width: 700px) { html[data-layout="pc"] #pc-hintbar { display: none; } }
+
+/* A window narrower than the Desktop layout needs (a resized window, or this page opened on a phone): one column
+   that scrolls as a page, so no column is crushed to a few letters. Last in the file so it wins. */
+@media (max-width: 959px) {
+  html[data-layout="pc"], html[data-layout="pc"] body { height: auto; overflow: auto; }
+  html[data-layout="pc"] #game { height: auto; overflow: visible; }
+  html[data-layout="pc"] #pc-topbar { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "tools"; padding-right: 0; }
+  html[data-layout="pc"] #pc-topbar > .game-toolbar { justify-content: flex-start; flex-direction: row; }
+  html[data-layout="pc"] #pc-body { display: flex; flex-direction: column; }
+  html[data-layout="pc"] #pc-stage { display: flex; flex-direction: column; }
+  html[data-layout="pc"] #pc-stage > #status, html[data-layout="pc"] #pc-stage > #region-comparison { overflow: visible; }
+  html[data-layout="pc"] #pc-side { overflow: visible; }
+  html[data-layout="pc"] #pc-hintbar { display: none; }
+}

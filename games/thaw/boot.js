@@ -5,7 +5,6 @@
 const THAW_PY_MODULES = [
   "thaw_runstate.py",
   "thaw_rules.py",
-  "thaw_fieldrules.py",
   "thaw_coldcase.py",
   "thaw_model.py",
   "thaw_bridge.py",
@@ -41,7 +40,6 @@ const THAW_PY_MODULES = [
   "thaw_loading.py",
   "thaw_handlers.py",
   "thaw_desk.py",
-  "thaw_more.py",
 ];
 
 // Z-6: the weekly challenge card (shared/weekly.js) and its schedule, loaded while Pyodide starts; a page without them just has none.
@@ -81,59 +79,77 @@ function thawWatchDifficulty() {
   if (api.get("thaw") === "hard") setHardMode(true);
 }
 
+// LZ-4: the More to do panel (drone fleet and the rest) is a set of lazy packs (modules.json): a plain button stands in
+// for it, and nothing else of it is fetched until that button is pressed. A failed pack leaves the game and the save
+// alone, shows the loader's Try again card, and the button can be pressed again.
+function thawMountMore(pyodide) {
+  const status = document.getElementById("status");
+  if (!status || !window.NoyvjPacks) return;
+  const strip = document.createElement("div");
+  strip.id = "more-stub";
+  strip.className = "more-strip";
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "secondary more-open";
+  button.textContent = "More to do";
+  button.setAttribute("aria-haspopup", "dialog");
+  strip.appendChild(button);
+  status.insertBefore(strip, status.firstChild);
+  let busy = false;
+  button.addEventListener("click", async () => {
+    if (busy) return;
+    busy = true;
+    button.setAttribute("aria-busy", "true");
+    try {
+      await Promise.all(["more-engine", "more-style", "more-panel"].map((id) => window.NoyvjPacks.load(id)));
+      // the ice cores are the one optional part: without them the archive says it could not load
+      const cores = await window.NoyvjPacks.load("more-cores").catch(() => null);
+      if (cores) window.ICE_CORES_JSON = JSON.stringify(cores);
+      pyodide.runPython("import thaw_more\nglobals().update({name: getattr(thaw_more, name) for name in thaw_more.PAGE_NAMES})");
+      await window.NoyvjPacks.load("more-tabs"); // replaces this button with the panel's own launcher
+      const launcher = document.querySelector(".more-strip .more-open");
+      if (launcher) launcher.focus(); // closing the panel returns here
+      if (window.ThawMore) window.ThawMore.open();
+    } catch (error) {
+      // the loader has already said what went wrong
+    } finally {
+      busy = false;
+      button.removeAttribute("aria-busy");
+    }
+  });
+}
+
+// The shared Python helpers game.py imports: the weekly challenge (Z-6), the info page, the scientist's log (Z11),
+// challenge codes (G-8, run_code.py needs seed.py) and the best-run ghost (Z-3e3).
+const THAW_SHARED_MODULES = [
+  "../../shared/weekly.py",
+  "../../shared/info_page.py",
+  "../../shared/narrative_log.py",
+  "../../shared/seed.py",
+  "../../shared/run_code.py",
+  "../../shared/ghost.py",
+];
+
+function thawFetchText(url) {
+  return fetch(url).then((response) => response.text());
+}
+
 async function main() {
+  // Every file is asked for at once, while Pyodide itself is still downloading, not one after another.
+  const modules = Promise.all(THAW_SHARED_MODULES.concat(THAW_PY_MODULES).map(async (url) => [url.split("/").pop(), await thawFetchText(url)]));
+  const data = Promise.all(["achievements.json", "changelog.json", "game.py"].map(thawFetchText));
   const pyodide = await loadPyodide();
   window.pyodide = pyodide; // exposed for the save/load bridge below
-  // Z-6: the shared weekly challenge (shared/weekly.py, and shared/weekly.js loaded above): this game's modifiers are difficulty presets.
-  const weeklySource = await (await fetch("../../shared/weekly.py")).text();
-  pyodide.FS.writeFile("weekly.py", weeklySource, { encoding: "utf8" });
-  // game.py imports these (see the list at the top of this file); same fetch-then-writeFile pattern as Continuum's ENGINE_MODULES.
-  await Promise.all(THAW_PY_MODULES.map(async (name) => {
-    const moduleSource = await (await fetch(name)).text();
-    pyodide.FS.writeFile(name, moduleSource, { encoding: "utf8" });
-  }));
-  // Shared info-page widget (see shared/info_page.py) -- written into
-  // Pyodide's virtual filesystem before game.py runs so `import
-  // info_page` resolves normally, same pattern as Continuum's
-  // ENGINE_MODULES loop.
-  const infoPageSource = await (await fetch("../../shared/info_page.py")).text();
-  pyodide.FS.writeFile("info_page.py", infoPageSource, { encoding: "utf8" });
-  // Shared narrative-log widget (Z11, see shared/narrative_log.py) --
-  // same fetch-then-writeFile pattern as info_page.py above, so
-  // game.py's `import narrative_log` resolves. G19's scientist's log
-  // reuses this component's append-and-cap bookkeeping (its own
-  // rendering stays bespoke -- see the CLAUDE.md build note for why).
-  const narrativeLogSource = await (await fetch("../../shared/narrative_log.py")).text();
-  pyodide.FS.writeFile("narrative_log.py", narrativeLogSource, { encoding: "utf8" });
-  // G-8: challenge codes are the shared run code (shared/run_code.py, which needs seed.py next to it).
-  for (const name of ["seed.py", "run_code.py"]) {
-    pyodide.FS.writeFile(name, await (await fetch("../../shared/" + name)).text(), { encoding: "utf8" });
-  }
-  // Z-3e3: the shared best-run ghost (shared/ghost.py): Region A's pace line and its sentence are built through it.
-  const ghostSource = await (await fetch("../../shared/ghost.py")).text();
-  pyodide.FS.writeFile("ghost.py", ghostSource, { encoding: "utf8" });
-  // "What's New" changelog (K16, planning/TODO.md) -- same fetch
-  // convention as achievements.json above.
-  const [achievementsJson, changelogJson, code] = await Promise.all([
-    fetch("achievements.json").then((response) => response.text()),
-    fetch("changelog.json").then((response) => response.text()),
-    fetch("game.py").then((response) => response.text()),
-  ]);
+  // game.py imports these from Pyodide's file system (the list of its own modules is at the top of this file).
+  for (const [name, source] of await modules) pyodide.FS.writeFile(name, source, { encoding: "utf8" });
+  const [achievementsJson, changelogJson, code] = await data;
   window.ACHIEVEMENTS_JSON = achievementsJson;
-  window.CHANGELOG_JSON = changelogJson;
-  // R4-PT-4: the ice core list (without it the archive says it could not load).
-  window.ICE_CORES_JSON = await fetch("data/ice_cores.json").then((response) => (response.ok ? response.text() : undefined), () => undefined);
+  window.CHANGELOG_JSON = changelogJson; // "What's New" (K16)
   await weeklyReady;
   pyodide.runPython("import importlib; importlib.invalidate_caches()"); // files written just now must all be importable
   await pyodide.runPythonAsync(code);
   thawWatchDifficulty();
-  // R4-PT: the More to do panel (drone fleet and the rest), added after the game so the page is ready.
-  ["more-panel.js", "more.js"].forEach((src) => {
-    const script = document.createElement("script");
-    script.src = src;
-    script.async = false; // the shell before the tabs
-    document.body.appendChild(script);
-  });
+  thawMountMore(pyodide); // R4-PT, added after the game so the page is ready
 
   if (window.GameTutorial) {
     GameTutorial.init(window.THAW_PC_TUTORIAL_STEPS || THAW_TUTORIAL_STEPS, { gameId: "thaw" });

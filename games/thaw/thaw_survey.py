@@ -6,8 +6,8 @@ not the richest. A run that uses it is unranked. With the mode off every region'
 so no number of the game changes (tests/test_golden_core_numbers.py and tests/test_survey_mode.py)."""
 
 import thaw_runstate as runstate
-from thaw_bridge import _escape
-from thaw_model import region, region_b, region_c, region_d
+from thaw_bridge import _escape, _int
+from thaw_model import region, region_b, region_c, region_d, run_not_started
 from thaw_rules import SURVEY_COST, SURVEY_MAPS, SURVEY_TIERS
 from thaw_sciencelog import _log_action
 
@@ -37,16 +37,8 @@ def apply_ground():
     region_d.carbon_density, region_d.income_factor = region.carbon_density, region.income_factor
 
 
-def _can_toggle():
-    return not runstate.run_over and all(r.round_number == 1 for r in (region, region_b, region_c, region_d))
-
-
-def can_toggle_survey():
-    return _can_toggle()
-
-
 def set_survey(on):
-    if not _can_toggle():
+    if not run_not_started():
         return False
     runstate.survey = new_survey(on, runstate.survey["seed"] if on else 0)
     apply_ground()
@@ -55,7 +47,7 @@ def set_survey(on):
 
 def next_map():
     """Cycles the map (which region holds which ground) before round 1 while the mode is on."""
-    if not runstate.survey["on"] or not _can_toggle():
+    if not runstate.survey["on"] or not run_not_started():
         return False
     runstate.survey = new_survey(True, (runstate.survey["seed"] + 1) % len(SURVEY_MAPS))
     apply_ground()
@@ -126,7 +118,7 @@ def survey_setup_text():
 
 def survey_setup_html():
     on = runstate.survey["on"]
-    locked = not _can_toggle()
+    locked = not run_not_started()
     lock = " (Locked once the first round has been played.)" if locked else ""
     map_button = (
         f'<button type="button" id="setup-survey-map" class="secondary" data-action="survey-map"{" disabled" if locked else ""}>'
@@ -151,15 +143,11 @@ def handle_action(action):
     return False
 
 
-def _int(value, low, high):
-    return isinstance(value, int) and not isinstance(value, bool) and low <= value <= high
-
-
 def clean_survey(raw):
     if not isinstance(raw, dict) or raw.get("on") is not True or not _int(raw.get("seed", 0), 0, len(SURVEY_MAPS) - 1):
         return None
     revealed = raw.get("revealed", [])
-    if not isinstance(revealed, list) or len(set(revealed)) != len(revealed) or any(x not in _REGIONS for x in revealed):
+    if not isinstance(revealed, list) or any(not isinstance(x, str) or x not in _REGIONS for x in revealed) or len(set(revealed)) != len(revealed):
         return None
     return {"on": True, "seed": raw.get("seed", 0), "revealed": [x for x in "ABC" if x in revealed]}
 
@@ -177,9 +165,3 @@ def import_survey_state(data, problems):
         problems.append("survey mode")
     apply_ground()
 
-
-def ground_note(label):
-    """For the region readouts: what is known about a region's ground ('' outside survey mode)."""
-    if not runstate.survey["on"]:
-        return ""
-    return reveal_text(label) if label in runstate.survey["revealed"] else f"Region {label}: ground not surveyed."

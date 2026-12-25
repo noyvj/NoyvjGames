@@ -5,9 +5,9 @@ shortest-route plan for a slightly shorter bonus, and ignoring it costs nothing,
 timed and the layout is a fixed function of (region, round): no luck. A run that uses it is unranked."""
 
 import thaw_runstate as runstate
-from thaw_bridge import _escape
+from thaw_bridge import _escape, _int
 from thaw_events import add_note, event_roll
-from thaw_model import region, region_b, region_c, region_d
+from thaw_model import region, region_b, region_c, run_not_started
 from thaw_rules import (
     STABILISE_AUTO_ROUNDS, STABILISE_BLOCKED, STABILISE_BONUS, STABILISE_HAND_ROUNDS, STABILISE_MAX_OPEN,
     STABILISE_MIN_PAR, STABILISE_SIZE, STABILISE_STATION,
@@ -158,16 +158,12 @@ def par(puzzle):
 # ---------------------------------------------------------------------------------------------------------------------
 # State and actions
 # ---------------------------------------------------------------------------------------------------------------------
-def _can_toggle():
-    return not runstate.run_over and all(r.round_number == 1 for r in (region, region_b, region_c, region_d))
-
-
 def can_toggle_stabilise():
-    return _can_toggle()
+    return run_not_started()
 
 
 def set_stabilise(on):
-    if not _can_toggle():
+    if not run_not_started():
         return False
     runstate.stabilise = new_stabilise(on)
     return True
@@ -392,10 +388,6 @@ def stabilise_setup_text():
 # ---------------------------------------------------------------------------------------------------------------------
 # Save: written only while the mode is on; every field checked on load.
 # ---------------------------------------------------------------------------------------------------------------------
-def _int(value, low, high):
-    return isinstance(value, int) and not isinstance(value, bool) and low <= value <= high
-
-
 def clean_stabilise(raw):
     if not isinstance(raw, dict) or raw.get("on") is not True or not isinstance(raw.get("open", []), list):
         return None
@@ -405,7 +397,7 @@ def clean_stabilise(raw):
     opened = []
     for entry in raw.get("open", []):
         if not (
-            isinstance(entry, dict) and entry.get("region") in _REGIONS and _int(entry.get("round"), 1, 1000000)
+            isinstance(entry, dict) and isinstance(entry.get("region"), str) and entry["region"] in _REGIONS and _int(entry.get("round"), 1, 1000000)
             and isinstance(entry.get("cells"), list)
         ):
             return None

@@ -264,3 +264,8 @@ html:not([data-reduced-motion="true"]):not([data-lite="true"]) .threshold-crosse
 
 /* Site-wide blanket rule, kept in the last stylesheet too (shared/tests/test_hidden_attribute_rule.py expects it in style.css). */
 [hidden] { display: none !important; }
+
+/* The More to do launcher (the panel itself loads on demand, modules.json). */
+.more-strip { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 0 0 8px; width: 100%; }
+.more-strip-extra { display: contents; }
+.more-strip button { min-height: 44px; width: auto; flex: 1 1 130px; margin: 0; }

@@ -5,7 +5,10 @@
   if (!window.MorePanel || !status) return;
   const P = window.MorePanel.create({
     stateName: "more_state", label: "More to do", title: "More to do at the station",
-    mount: function (launcher) { status.insertBefore(launcher, status.firstChild); },
+    mount: function (launcher) {
+      const stub = document.getElementById("more-stub"); // boot.js's stand-in button
+      if (stub) stub.replaceWith(launcher); else status.insertBefore(launcher, status.firstChild);
+    },
     watch: ["temperature-display", "round-display", "funds-display"],
   });
   const el = P.el, svg = P.svg;

@@ -11,7 +11,7 @@
   }
 
   function button(className, text, onClick) {
-    const node = el("button", className, text);
+    const node = el("button", className || "primary", text); // no class = the dialog's main action, in the game's style
     node.type = "button";
     if (onClick) node.addEventListener("click", onClick);
     return node;
@@ -33,11 +33,6 @@
 
   // config = {stateName, label, title, mount(launcher), watch: [element ids that change when the game does]}
   function create(config) {
-    const link = document.createElement("link");
-    link.rel = "stylesheet";
-    link.href = "more-panel.css";
-    document.head.appendChild(link);
-
     let state = null, current = null, opener = null, pending = false;
     const tabs = [];
     const listeners = [];

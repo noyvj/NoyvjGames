@@ -241,33 +241,11 @@ def _region_state_dict(r):
 
 
 def _apply_region_state(r, data):
-    """The exact inverse of _region_state_dict() — restores one
-    RegionState's fields in place from a previously-saved dict.
+    """The inverse of _region_state_dict(): restores one RegionState in place.
 
-    Every field is read with `.get(key, <current live value>)` rather than
-    a bare `data["key"]` — a save may be a hand-edited/truncated payload,
-    or simply come from a different build of this game with a different
-    field set (an older save from before some field existed, or a newer
-    one this build doesn't know about yet). A bare index raised a
-    KeyError partway through these assignments, leaving some fields
-    already overwritten from the save and others still at their pre-load
-    values — worse than either a clean load or leaving the field alone.
-    Falling back to the field's current value keeps a partial/malformed
-    save loading everything it safely can instead of crashing outright.
-
-    `capacity` is merged into the live dict key-by-key rather than
-    replaced wholesale, same reasoning as above but at the nested-dict
-    level: a save whose capacity is missing a category (an older save
-    format from before that category existed, or a hand-edited/corrupted
-    payload) must not wipe that category's key out of the live dict
-    entirely — invest(), feedback_dampening_fraction() and render() all do
-    unconditional capacity["monitor"]-style key access, so a missing key
-    would crash the game on the very next call, including the re-render
-    load_state() itself triggers. Same fix shape as SOL's planet_state and
-    Continuum's resources/allocation/buildings dicts. Also mirrors Tide's
-    load_state(), which already used this exact `.get()` pattern
-    throughout (see that file's REVIEW(patterns) comment flagging Thaw,
-    among others, as still doing bare data["key"] indexing)."""
+    Every field falls back to the live value when the save lacks it (an older, newer or hand-edited save), so a
+    partial save loads what it can instead of stopping half way. `capacity` is merged key by key: a missing category
+    must never remove that key, because invest() and render() index it directly."""
     r.round_number = data.get("round_number", r.round_number)
     r.funds = data.get("funds", r.funds)
     saved_capacity = data.get("capacity")

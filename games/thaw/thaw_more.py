@@ -16,6 +16,9 @@ from thaw_model import deg, region
 from thaw_records import climate_archive
 
 STORE_KEY = "thaw-more-v1"
+# This module is a lazy pack (modules.json): boot.js copies these into the page's globals once it is in.
+PAGE_NAMES = ("more_state", "drone_build", "drone_rename", "drone_puzzle", "drone_tiles", "drone_upgrade",
+              "mission_send", "winter_start", "winter_step", "winter_stop")
 
 
 def _load():
