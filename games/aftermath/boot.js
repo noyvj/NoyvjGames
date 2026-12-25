@@ -142,7 +142,7 @@ async function main() {
     GameTutorial.init(window.AFTERMATH_PC_TUTORIAL_STEPS || AFTERMATH_TUTORIAL_STEPS, { gameId: "aftermath" });
   }
   // The phone page's own thin top strip (knowledge, resilience, resources) is view-phone.js (R4-AFMO-9).
-  if (window.MobileDock) {
+  if (window.MobileDock && window.NOYVJ_LAYOUT !== "pc") { // the Desktop page keeps its turn controls in the side column
     // E1 (planning/TODO.md's mobile-dock rollout): docks the whole
     // Resilience/Growth/Face-Next-Event/Start-New-Run cluster as one
     // unit on mobile, same shared/mobile-dock.js mechanism Canopy's

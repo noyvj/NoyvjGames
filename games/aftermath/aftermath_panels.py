@@ -10,7 +10,7 @@ from pyodide.ffi import create_proxy
 import aftermath_runstate as runstate
 from aftermath_achievements import (
     _default_achievement_progress, _seed_achievement_toast_baseline, achievement_ids_earned,
-    save_achievement_progress,
+    save_achievement_progress, show_toast,
 )
 from aftermath_persist import (
     _sanitize_meta, clean_counts, clean_names, clean_scores, clean_skill_data, run_log_history, save_highest_awarded_run,
@@ -337,19 +337,10 @@ def skill_toast_duration_ms(skill_id):
 
 def _display_skill_unlock_toast(skill_id):
     skill = SKILLS[skill_id]
-    toast = document.getElementById("skill-unlock-toast")
-    text = document.getElementById("skill-unlock-toast-text")
-    text.innerText = f"🔓 {skill['label']} unlocked — {skill['real_practice']}"
-    toast.hidden = False
-    toast.classList.add("visible")
-
-    def _hide(*args):
-        toast.hidden = True
-        toast.classList.remove("visible")
-        proxy.destroy()
-
-    proxy = create_proxy(_hide)
-    setTimeout(proxy, skill_toast_duration_ms(skill_id))
+    show_toast(
+        "skill-unlock-toast", "skill-unlock-toast-text",
+        f"🔓 {skill['label']} unlocked — {skill['real_practice']}", skill_toast_duration_ms(skill_id),
+    )
 
 
 # ===========================================================================

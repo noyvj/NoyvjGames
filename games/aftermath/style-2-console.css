@@ -211,9 +211,10 @@ button.primary:disabled::after {
   left: 50%;
   transform: translateX(-50%) translateY(-12px);
   z-index: 400; /* above panels/ad-bar, below the save widget (9999) */
+  pointer-events: none; /* it only reports: never in the way of the buttons under it */
   max-width: 90vw;
   padding: 0.6rem 1rem;
-  border-radius: 999px;
+  border-radius: 1.2rem; /* a pill on one line, a rounded card when it wraps */
   background: linear-gradient(135deg, rgba(184, 145, 30, 0.95), rgba(140, 105, 20, 0.95));
   border: 1px solid rgba(245, 214, 130, 0.5);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
