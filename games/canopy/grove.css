@@ -26,3 +26,6 @@
 .anomaly-scene { width: 100%; }
 .anomaly-found { stroke: #ffd166; stroke-width: 4; }
 .anomaly-places { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.3rem; max-width: 320px; }
+.grove-plots { display: grid; gap: 0.25rem; max-width: 340px; }
+.grove-plots .grove-button { margin: 0; padding: 0.2rem; }
+.grove-section { width: 100%; max-width: 420px; align-self: center; }

@@ -92,8 +92,18 @@
     if (!panel.hidden) draw();
   });
 
+  /* A button for every plot, laid out like the forest. */
+  function plotPicker(chosen, onPick, prefix) {
+    const data = json("plot_views_json");
+    const box = el("div", { class: "grove-plots", style: "grid-template-columns: repeat(" + data.cols + ", minmax(0, 1fr))" });
+    data.plots.forEach((plot) => {
+      box.append(button(plot.label, () => onPick(plot.index), { id: (prefix || "pick") + "-" + plot.index, "aria-pressed": String(plot.index === chosen) }));
+    });
+    return box;
+  }
+
   window.CanopyGrove = {
-    el, button, call, json, redraw, register, open, refresh,
+    el, button, call, json, redraw, register, open, refresh, plotPicker,
     isOpen: (id) => !panel.hidden && openId === id,
     /* Once a second while the page is showing, for the few things that follow the forest. */
     everySecond(fn) { tickers.push(fn); },

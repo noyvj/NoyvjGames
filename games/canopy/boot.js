@@ -110,6 +110,7 @@ const CANOPY_EXTRA_SCRIPTS = [
   "grove-panels.js",
   "grove-carbon.js",
   "grove-anomaly.js",
+  "grove-section.js",
 ];
 
 function loadExtraScripts() {

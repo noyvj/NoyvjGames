@@ -4,9 +4,10 @@ rules are here; grove-*.js draws them. Nothing here is timed and nothing can be 
 import json
 
 import canopy_runstate as runstate
+from canopy_forestlog import wildlife_species_for_plot
 from canopy_helpers import event_listeners, plot_coordinate_label
 from canopy_journal import grove_add, grove_count, grove_get, grove_set
-from canopy_rules import MATURITY_TICKS, REPLANTING
+from canopy_rules import ACCRUING_STATES, MATURITY_TICKS, REPLANTING
 
 # --- R4-PC-16: the routine card --------------------------------------------------------------------------------------
 CHORES = (
@@ -77,3 +78,53 @@ def routine_json():
 
 
 event_listeners.append(_routine_listener)
+
+
+# --- shared by the plot activities -----------------------------------------------------------------------------------
+def plot_views():
+    """What the side activities may know about each real plot of the main forest (read-only)."""
+    return [{
+        "index": p.index, "label": plot_coordinate_label(p.index), "state": p.state, "rings": p.rings(),
+        "wild": p.has_wildlife(), "animal": wildlife_species_for_plot(p.index)[1], "species": p.species or "standard",
+        "soil_dip": p.soil_dip_ticks > 0, "scars": len(p.scars), "cleared": p.clear_count,
+    } for p in runstate.plots if not p.blocked]
+
+
+def plot_views_json():
+    return json.dumps({"plots": plot_views(), "cols": runstate.GRID_COLS, "selected": runstate.selected_index})
+
+
+# --- R4-PC-30: the cross-section of one plot -------------------------------------------------------------------------
+# Soil horizon names and order: https://en.wikipedia.org/wiki/Soil_horizon (read 2026-12-25).
+SOIL_LAYERS = (
+    ("O", "Litter", "Fallen leaves and other plant matter, not yet broken down."),
+    ("A", "Topsoil", "Dark mineral soil mixed with humus: most of the soil life is here."),
+    ("E", "Washed layer", "A pale layer that water has washed minerals out of. Not every soil has one."),
+    ("B", "Subsoil", "Where clay and iron washed down from above collect."),
+    ("C", "Loose rock", "Weathered parent material that has barely become soil."),
+    ("R", "Bedrock", "Solid rock."),
+)
+
+
+def cross_section_json(index):
+    views = {v["index"]: v for v in plot_views()}
+    if index not in views:
+        return ""
+    view = views[index]
+    grove_add("sections", index)
+    standing = view["state"] in ACCRUING_STATES
+    depth = min(4, 1 + view["rings"] // 3) if standing else 0
+    notes = []
+    if not standing:
+        notes.append("Nothing stands here. Old roots are slowly breaking down in the topsoil.")
+    else:
+        notes.append(("The roots are young and stay in the topsoil.", "The roots reach the washed layer.",
+                      "The roots reach down into the subsoil.", "Deep roots run down to the loose rock.")[depth - 1])
+    if view["soil_dip"]:
+        notes.append("The topsoil is thin and pale: it was clear-cut and is still healing.")
+    if view["wild"]:
+        notes.append("There are burrows under the roots.")
+    if view["scars"]:
+        notes.append("Clearings next door have left their mark on the rings above.")
+    return json.dumps(dict(view, depth=depth, notes=notes, layers=[{"code": c, "name": n, "text": t} for c, n, t in SOIL_LAYERS],
+                           looked=len(grove_get("sections", [])), total=len(views)))

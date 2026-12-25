@@ -1,6 +1,6 @@
 {
   "game": "canopy",
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "research": [
     {
       "title": "Forests in the IPCC Special Report on Land Use: 7 Things to Know",
@@ -67,6 +67,20 @@
       "url": "https://en.wikipedia.org/wiki/Great_Green_Wall_(Africa)",
       "read": "2026-09-27",
       "note": "The game's \"In the real world\" note about a replant-fund offer takes its facts from this page."
+    },
+    {
+      "title": "Soil horizon",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Soil_horizon",
+      "read": "2026-12-25",
+      "note": "Layer names and order (O, A, E, B, C, R) for the cross-section activity."
+    },
+    {
+      "title": "Photosynthesis",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Photosynthesis",
+      "read": "2026-12-25",
+      "note": "The photosynthesis equation and its reverse, respiration, for the carbon balance puzzle."
     }
   ],
   "inspiration": [],
