@@ -1,6 +1,6 @@
 """Made for you: looks and company. R4-PN-4, the Moonlit farm look (a dark sky, soft lamps and still fireflies); R4-PN-17, the
 Hydroponic bay (a dark space-station garden tended by little robots); R4-PN-8, a silent
-watering-can robot whose eyes react when plots grow or wilt; R4-PN-18, the crow, an optional dry, dark bird. Looks are a per-device preference, not part of the save, and only mine.css draws them. Nothing here moves or changes a plot.
+watering-can robot whose eyes react when plots grow or wilt; R4-PN-18, the crow, an optional dry, dark bird; R4-PN-27, the calm farm (no goals, golden plot or combos on show). Looks are a per-device preference, not part of the save, and only mine.css draws them. Nothing here moves or changes a plot.
 Part of the split of the old single-file game.py: see "File map" in games/champ-de-mots/CLAUDE.md.
 """
 
@@ -193,3 +193,31 @@ state.on_review_listeners.append(note_miss)
 STRIP.append(_strip_crow)
 register_tool("crow", "The crow", "🐦‍⬛", "Looks and friends", _render_crow,
               note="Optional. A dry, slightly dark crow sits above the farm and comments in French and English.")
+
+
+# --- R4-PN-27: calm farm ------------------------------------------------------
+
+PREF_CALM = "champ-mine-calm"
+
+
+def calm_on():
+    return pref_get(PREF_CALM, "0") == "1"
+
+
+def _apply_calm(strip):
+    _element("farm").setAttribute("data-calm", "1" if calm_on() else "0")
+    return False
+
+
+def _render_calm(body):
+    on = calm_on()
+    button = ui_button(f"Calm farm: {'on' if on else 'off'} (press to change)",
+                       lambda: pref_set(PREF_CALM, "0" if on else "1"), "calm-toggle-button")
+    button.setAttribute("aria-pressed", "true" if on else "false")
+    body.appendChild(button)
+    body.appendChild(ui_text("p", "Points and progress are still counted; they are only out of sight.", "row-blurb"))
+
+
+STRIP.append(_apply_calm)
+register_tool("calm", "Calm farm", "🍃", "Looks and friends", _render_calm,
+              note="Just the plots: no goals, no golden plot, no quest and no combos on show.")

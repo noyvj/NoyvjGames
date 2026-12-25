@@ -99,3 +99,7 @@ html:not([data-theme="light"]) .mine-fail { color: #ff9d8f; }
 .mine-card p { margin: 0.25rem 0; }
 
 .mine-room { max-width: 28rem; margin: 0.5rem auto; border-radius: 0.6rem; overflow: hidden; line-height: 0; }
+
+/* R4-PN-27: the calm farm */
+:root:has(#farm[data-calm="1"]) :is(#golden-display, #quest-display, #combo-display, #mine-goals, #mine-words, #mine-route, #mine-handed, [id$="-combo-display"]) { display: none !important; }
+#farm[data-calm="1"] .plot--golden { outline: none; box-shadow: none; }

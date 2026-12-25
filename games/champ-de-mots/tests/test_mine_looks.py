@@ -42,3 +42,15 @@ def test_the_crow_is_off_until_asked_and_notices_a_miss(game_env, monkeypatch):
     assert module.crow_line() == module.CROW_MISSED
     module.render()
     assert "mine-crow" in [c.id for c in game_env.elements["mine-strip"].children]
+
+
+def test_calm_farm_marks_the_farm_and_hides_only_by_style(game_env, monkeypatch):
+    module = game_env.module
+    store = {}
+    looks = __import__("champ_mine_looks")
+    monkeypatch.setattr(looks, "pref_get", lambda key, default=None: store.get(key, default))
+    module.render()
+    assert game_env.elements["farm"].getAttribute("data-calm") == "0"
+    store[looks.PREF_CALM] = "1"
+    module.render()
+    assert game_env.elements["farm"].getAttribute("data-calm") == "1"
