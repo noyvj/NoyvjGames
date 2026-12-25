@@ -128,3 +128,45 @@ def cross_section_json(index):
         notes.append("Clearings next door have left their mark on the rings above.")
     return json.dumps(dict(view, depth=depth, notes=notes, layers=[{"code": c, "name": n, "text": t} for c, n, t in SOIL_LAYERS],
                            looked=len(grove_get("sections", [])), total=len(views)))
+
+
+# --- R4-PC-22: the drone surveyor ------------------------------------------------------------------------------------
+STATE_WORDS = {"preserved": "standing forest", "cleared": "cleared ground", "replanting": "young trees", "recovered": "regrown forest"}
+DRONE_LOG_LIMIT = 12
+
+
+def _scan_line(view):
+    parts = [STATE_WORDS.get(view["state"], view["state"])]
+    if view["state"] in ACCRUING_STATES:
+        parts.append(f"{view['rings']} ring{'s' if view['rings'] != 1 else ''}")
+    if view["wild"]:
+        parts.append(f"{view['animal']} seen")
+    if view["soil_dip"]:
+        parts.append("thin soil")
+    if view["cleared"]:
+        parts.append(f"cleared {view['cleared']} time{'s' if view['cleared'] != 1 else ''}")
+    return f"{view['label']}: " + ", ".join(parts)
+
+
+def drone_scan(index=None):
+    """Scans a plot (by default the first one the drone has not mapped). Returns the plot scanned, or -1."""
+    views = plot_views()
+    if index is None:
+        mapped = grove_get("drone_plots", [])
+        index = next((v["index"] for v in views if v["index"] not in mapped), views[0]["index"] if views else -1)
+    view = next((v for v in views if v["index"] == index), None)
+    if view is None:
+        return -1
+    grove_add("drone_plots", index)
+    grove_count("drone_scans")
+    grove_set("drone_log", ([_scan_line(view)] + grove_get("drone_log", []))[:DRONE_LOG_LIMIT])
+    return index
+
+
+def drone_json():
+    views = plot_views()
+    mapped = grove_get("drone_plots", [])
+    return json.dumps({
+        "scans": grove_get("drone_scans", 0), "log": grove_get("drone_log", []), "total": len(views),
+        "mapped": [v["index"] for v in views if v["index"] in mapped],
+    })
