@@ -147,7 +147,7 @@ def test_planets_two_and_three_open_together_after_planet_one():
     _contact_with_planet_one()
     planets = call(action="open")["planets"]
     assert planets["compound"]["unlocked"] and planets["bridge"]["unlocked"]
-    assert [planets[p]["level"] for p in ("pulse", "compound", "bridge")] == ["Gentle", "Medium", "Hard"]
+    assert [planets[p]["level"] for p in ("pulse", "compound", "bridge")] == ["Starter", "Medium", "Hard"]
     view = call(action="open", planet="bridge")
     assert view["planet"] == "bridge" and view["planets"]["bridge"]["contact"] is False and view["primer"]
 

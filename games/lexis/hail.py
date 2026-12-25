@@ -6,7 +6,7 @@ a puzzle sign: planet 1 uses the three word groups the language leaves unused, a
 their own, so the hail never gives an answer away.
 """
 
-LEVELS = {"pulse": "Gentle", "compound": "Medium", "bridge": "Hard", "tally": "Hard", "turning": "Hard"}
+LEVELS = {"pulse": "Starter", "compound": "Medium", "bridge": "Hard", "tally": "Hard", "turning": "Hard"}
 
 PULSE_HAIL = ("1100", "1101", "1110")          # unused word forms (pulse.py)
 
