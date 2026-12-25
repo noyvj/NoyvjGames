@@ -57,6 +57,7 @@ const GRID_PY_MODULES = [
   "grid_orders.py",
   "grid_restore.py",
   "grid_help.py",
+  "grid_crew.py",
   "grid_files.py",
   "grid_styles.py",
   "grid_clever.py",
