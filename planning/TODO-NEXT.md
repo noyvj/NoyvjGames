@@ -1,6 +1,6 @@
 # Next TODO list (from the Round 4 ideas, started 2026-10-12)
 
-**Progress: 604/992 items checked off (60.9%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
+**Progress: 640/992 items checked off (64.5%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
 
 How it is built: one section per Round 4 section on the ideas sheet (`planning/IMPROVEMENT-IDEAS-ROUND-4.md`), in the sheet's order, ids `R4-<section code>-<number>`. Only ideas you answered "yes" to are items, with your note where you wrote one. A section that is not fully answered keeps its heading and ends with one item to add the rest once you have answered them. "No" answers are dropped (listed under the heading); "later" answers are parked in `planning/LATER.md`.
 
@@ -10,10 +10,10 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 
 | Section | Done | % | |
 |---|---:|---:|---|
+| GR. Grid: general ideas | 14/15 | 93% | █████████░ |
+| PG. Grid: made for you | 25/29 | 86% | █████████░ |
 | PU. Signal: made for you | 5/6 | 83% | ████████░░ |
 | CHMG. Le Champ de Mots: minigame ideas by week | 4/5 | 80% | ████████░░ |
-| GR. Grid: general ideas | 2/15 | 13% | █░░░░░░░░░ |
-| PG. Grid: made for you | 1/29 | 3% | ░░░░░░░░░░ |
 | DP. Dream game puzzles | 0/66 | 0% | ░░░░░░░░░░ |
 | PC. Canopy: made for you | 0/30 | 0% | ░░░░░░░░░░ |
 | PI. Tide: made for you | 0/30 | 0% | ░░░░░░░░░░ |
@@ -59,7 +59,7 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | AU. Sound | 0/1 | 0% | ░░░░░░░░░░ |
 | Y8. Carried over: site search listing | 0/1 | 0% | ░░░░░░░░░░ |
 | **Done: 55 sections at 100%** (SO, PS, SOPC, SOMO, CAPC, CAMO, GRPC, GRMO, TIPC, TIMO, AFPC, AFMO, HEPC, HEMO, THPC, THMO, LOPC, LOMO, DRPC, DRMO, TEPC, TEMO, COPC, COMO, CHPC, CHMO, SIPC, SIMO, PX, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, CLPC, CLMO, UNPC, UNMO, LLPC, LLMO, OCPC, OCMO, LGPC, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 592/592 | 100% | ██████████ |
-| **All sections** | **604/992** | **60.9%** | ██████░░░░ |
+| **All sections** | **640/992** | **64.5%** | ██████░░░░ |
 
 <!-- PROGRESS-CHART:END -->
 
@@ -308,55 +308,55 @@ Dropped (you said no): CA-15.
 15 ideas on the sheet: 15 yes, 0 no, 0 later, 0 not answered yet.
 
 - [x] R4-GR-1: (big) Add city growth that includes electrifying transport and heating, so demand jumps are announced as stories ("Bus fleets go electric in 3 rounds"). You learn why clean power matters for more than lights. [local AI: in steps]
-- [ ] R4-GR-2: (small) Announce big new demand a few rounds ahead ("A data centre opens in 3 rounds, +40 demand"). You can plan builds instead of being surprised. [local AI: yes]
+- [x] R4-GR-2: (small) Announce big new demand a few rounds ahead ("A data centre opens in 3 rounds, +40 demand"). You can plan builds instead of being surprised. [local AI: yes]
 - [x] R4-GR-3: (big) Add transmission lines: plants far from the city can only deliver fully if you build and pay for lines. You get a planning puzzle about where power is made versus used. [needs you]
 - [ ] R4-GR-4: (big) Add a winter and summer split to each round, because summer air conditioning and winter heating create different peaks that different plants cover best. You see why one plant type is never enough. [needs you]
-- [ ] R4-GR-5: (big) Add community consultation when you build: residents voice different views (jobs, noise, safety, view) and you pick a compensation option. You see several points of view on every plant. [Claude: backend]
-- [ ] R4-GR-6: (small) Add repowering: convert an old coal plant into a gas or biomass plant for a fee instead of fully retiring it. You get a middle option and a taste of how real utilities decide. [local AI: yes]
-- [ ] R4-GR-7: (small) Add a carbon capture retrofit for fossil plants, with a short note giving the arguments for and against it. You get a debated option to weigh yourself. [local AI: yes]
-- [ ] R4-GR-8: (small) Add community solar: buy rooftop solar in tiny increments that trickle in capacity. You get a low-risk way to start renewables with a small budget. [Claude: backend]
-- [ ] R4-GR-9: (small) Add a household bill meter showing the average electricity bill and how it affects lower-income households. You see that a good grid is also an affordable one. [local AI: yes]
-- [ ] R4-GR-10: (small) Show each plant's nameplate capacity next to what it really delivers on average, with the typical figures read live from a named source such as the US Energy Information Administration. You learn why a 100 MW solar farm is not 100 MW all day. [local AI: in steps]
-- [ ] R4-GR-11: (small) Add legacy cost notes when you retire a plant (ash, waste, site cleanup) as a small recurring line. You see costs that last past a plant's life. [local AI: yes]
-- [ ] R4-GR-12: (small) Add a beginner view that hides advanced rows until you have built your first battery and first renewable. New players get a calm screen and veterans can switch it off. [local AI: yes]
-- [ ] R4-GR-13: (small) Add a learning-curve chart showing how your renewable costs fell with what you built, beside the real historical solar price curve read live from a named source such as Our World in Data. You see that the game's cost drop matches real life. [local AI: in steps]
-- [ ] R4-GR-14: (small) Add a fleet age timeline: a bar showing when each plant reaches the end of its life across the next rounds. You can see a retirement cliff coming and plan for it. [local AI: yes]
-- [ ] R4-GR-15: (small) Add a note to self: write one line at the end of a round and see it at the start of the next. You keep your plan in mind across a long run. [local AI: yes]
+- [x] R4-GR-5: (big) Add community consultation when you build: residents voice different views (jobs, noise, safety, view) and you pick a compensation option. You see several points of view on every plant. [Claude: backend]
+- [x] R4-GR-6: (small) Add repowering: convert an old coal plant into a gas or biomass plant for a fee instead of fully retiring it. You get a middle option and a taste of how real utilities decide. [local AI: yes]
+- [x] R4-GR-7: (small) Add a carbon capture retrofit for fossil plants, with a short note giving the arguments for and against it. You get a debated option to weigh yourself. [local AI: yes]
+- [x] R4-GR-8: (small) Add community solar: buy rooftop solar in tiny increments that trickle in capacity. You get a low-risk way to start renewables with a small budget. [Claude: backend]
+- [x] R4-GR-9: (small) Add a household bill meter showing the average electricity bill and how it affects lower-income households. You see that a good grid is also an affordable one. [local AI: yes]
+- [x] R4-GR-10: (small) Show each plant's nameplate capacity next to what it really delivers on average, with the typical figures read live from a named source such as the US Energy Information Administration. You learn why a 100 MW solar farm is not 100 MW all day. [local AI: in steps]
+- [x] R4-GR-11: (small) Add legacy cost notes when you retire a plant (ash, waste, site cleanup) as a small recurring line. You see costs that last past a plant's life. [local AI: yes]
+- [x] R4-GR-12: (small) Add a beginner view that hides advanced rows until you have built your first battery and first renewable. New players get a calm screen and veterans can switch it off. [local AI: yes]
+- [x] R4-GR-13: (small) Add a learning-curve chart showing how your renewable costs fell with what you built, beside the real historical solar price curve read live from a named source such as Our World in Data. You see that the game's cost drop matches real life. [local AI: in steps]
+- [x] R4-GR-14: (small) Add a fleet age timeline: a bar showing when each plant reaches the end of its life across the next rounds. You can see a retirement cliff coming and plan for it. [local AI: yes]
+- [x] R4-GR-15: (small) Add a note to self: write one line at the end of a round and see it at the start of the next. You keep your plan in mind across a long run. [local AI: yes]
 
 ## PG. Grid: made for you
 
 30 ideas on the sheet: 29 yes, 1 no, 0 later, 0 not answered yet.
 Dropped (you said no): PG-30.
 
-- [ ] R4-PG-1: (small) Add a control room terminal: a dark console where you can type short commands such as "build solar 2" or "advance 3" as an alternative to buttons. It suits your computers-and-code taste and is a second way to play. [local AI: yes]
-- [ ] R4-PG-2: (small) Add a work orders board with three open jobs at all times ("Reach 40% clean", "Build 2 batteries", "Go 3 rounds with no brownout"), done in any order, each unlocking something when finished. You always have three goals in view and no strict order. [local AI: yes]
-- [ ] R4-PG-3: (big) Add Incident Files: every kind of disruption gets a file the first time you handle it, with what caused it and what stops it, and a completion percent. This gives you a collection to fill that doubles as the lesson. [local AI: in steps]
-- [ ] R4-PG-4: (big) Add an island rescue scenario: a remote island has lost power after a storm and you rebuild its grid from scratch, with islanders, fishers and the clinic each voicing what they need. It is a helper story that shows several points of view. [Claude: story text and scenario balance]
-- [ ] R4-PG-5: (big) Add three operator styles (Engineer, Economist, Campaigner) that change which numbers the dashboard highlights and which perks you earn, each with its own badge to complete. You get many ways to play inside one game. [needs you]
-- [ ] R4-PG-6: (small) Add a clever-solution badge for finishing a scenario with the cheapest or neatest plan, not the fastest. This follows your preference for rewarding clever over fast. [local AI: yes]
-- [ ] R4-PG-7: (big) Add a two-operator mode where one friend runs supply and the other runs demand programmes, each seeing different screens and talking it out. This follows your Keep Talking enjoyment and co-op puzzle idea. [Claude: backend]
-- [ ] R4-PG-8: (small) Add a blackout restore sequence: after a big outage you rebuild in a named order with a clear ending, so no run is lost. This follows your wish that a failure should offer a way to restore. [local AI: yes]
-- [ ] R4-PG-9: (small) After three bad rounds in a row, offer a "would you like help?" button that eases demand or gives a hint, never forced. This follows your wish for an offer of easier play after repeated failures. [local AI: yes]
-- [ ] R4-PG-10: (small) Add line-crew robots you name and upgrade that handle maintenance on plants. This follows your robot taste. [local AI: yes]
-- [ ] R4-PG-11: (big) Add a Moon base scenario powering a colony through long lunar nights, with the day length read live from a named source such as NASA. This follows your space and sci-fi taste. [Claude: design]
-- [ ] R4-PG-12: (big) Add a Brownout City story scenario in a dark dystopian city that rations power by district, played from several residents' views. This follows your dystopia taste and the multiple-viewpoints rule. [Claude: story writing]
-- [ ] R4-PG-13: (small) Add a priority list for shortages (hospital, school, homes, factory) with the consequences explained in plain words. This follows your care about healthcare and housing. [local AI: yes]
-- [ ] R4-PG-14: (big) Add a parts catalogue of 40 components (turbines, panels, transformers) with specs read live from a named source such as the US Energy Information Administration. This follows your collect-one-of-everything habit. [local AI: in steps]
-- [ ] R4-PG-15: (small) Add amber and green phosphor display themes for a retro control room. This follows your old computers and dark colour taste. [local AI: yes]
-- [ ] R4-PG-16: (small) Add a silent droid called Spark that shows feelings with lights and never speaks. This follows your wordless droid companion idea. [local AI: yes]
+- [x] R4-PG-1: (small) Add a control room terminal: a dark console where you can type short commands such as "build solar 2" or "advance 3" as an alternative to buttons. It suits your computers-and-code taste and is a second way to play. [local AI: yes]
+- [x] R4-PG-2: (small) Add a work orders board with three open jobs at all times ("Reach 40% clean", "Build 2 batteries", "Go 3 rounds with no brownout"), done in any order, each unlocking something when finished. You always have three goals in view and no strict order. [local AI: yes]
+- [x] R4-PG-3: (big) Add Incident Files: every kind of disruption gets a file the first time you handle it, with what caused it and what stops it, and a completion percent. This gives you a collection to fill that doubles as the lesson. [local AI: in steps]
+- [x] R4-PG-4: (big) Add an island rescue scenario: a remote island has lost power after a storm and you rebuild its grid from scratch, with islanders, fishers and the clinic each voicing what they need. It is a helper story that shows several points of view. [Claude: story text and scenario balance]
+- [x] R4-PG-5: (big) Add three operator styles (Engineer, Economist, Campaigner) that change which numbers the dashboard highlights and which perks you earn, each with its own badge to complete. You get many ways to play inside one game. [needs you]
+- [x] R4-PG-6: (small) Add a clever-solution badge for finishing a scenario with the cheapest or neatest plan, not the fastest. This follows your preference for rewarding clever over fast. [local AI: yes]
+- [x] R4-PG-7: (big) Add a two-operator mode where one friend runs supply and the other runs demand programmes, each seeing different screens and talking it out. This follows your Keep Talking enjoyment and co-op puzzle idea. [Claude: backend]
+- [x] R4-PG-8: (small) Add a blackout restore sequence: after a big outage you rebuild in a named order with a clear ending, so no run is lost. This follows your wish that a failure should offer a way to restore. [local AI: yes]
+- [x] R4-PG-9: (small) After three bad rounds in a row, offer a "would you like help?" button that eases demand or gives a hint, never forced. This follows your wish for an offer of easier play after repeated failures. [local AI: yes]
+- [x] R4-PG-10: (small) Add line-crew robots you name and upgrade that handle maintenance on plants. This follows your robot taste. [local AI: yes]
+- [x] R4-PG-11: (big) Add a Moon base scenario powering a colony through long lunar nights, with the day length read live from a named source such as NASA. This follows your space and sci-fi taste. [Claude: design]
+- [x] R4-PG-12: (big) Add a Brownout City story scenario in a dark dystopian city that rations power by district, played from several residents' views. This follows your dystopia taste and the multiple-viewpoints rule. [Claude: story writing]
+- [x] R4-PG-13: (small) Add a priority list for shortages (hospital, school, homes, factory) with the consequences explained in plain words. This follows your care about healthcare and housing. [local AI: yes]
+- [ ] R4-PG-14: (big) Add a parts catalogue of 40 components (turbines, panels, transformers) with specs read live from a named source such as the US Energy Information Administration. This follows your collect-one-of-everything habit. [local AI: in steps] (2026-12-25: partly built, 17 sourced cards so far, not 40.)
+- [x] R4-PG-15: (small) Add amber and green phosphor display themes for a retro control room. This follows your old computers and dark colour taste. [local AI: yes]
+- [x] R4-PG-16: (small) Add a silent droid called Spark that shows feelings with lights and never speaks. This follows your wordless droid companion idea. [local AI: yes]
 - [ ] R4-PG-17: (big) Add fault tracing: a flicker happens, you check three instruments, and you name the cause for a bonus. This follows your deduction and investigation taste. [needs you]
-- [ ] R4-PG-18: (big) Add rule-tile puzzles where grid rules are words you rearrange ("coal costs double", "wind pays more") to reach a goal. This follows your love of Baba Is You style puzzles. [Claude: new puzzle engine]
-- [ ] R4-PG-19: (small) Add own-best bars for cost, emissions and rounds on each scenario so you can beat yourself without ranking against anyone. This follows your preference for optimising without competing. [local AI: yes]
+- [x] R4-PG-18: (big) Add rule-tile puzzles where grid rules are words you rearrange ("coal costs double", "wind pays more") to reach a goal. This follows your love of Baba Is You style puzzles. [Claude: new puzzle engine]
+- [x] R4-PG-19: (small) Add own-best bars for cost, emissions and rounds on each scenario so you can beat yourself without ranking against anyone. This follows your preference for optimising without competing. [local AI: yes]
 - [ ] R4-PG-20: (big) Add equippable parts for each plant, three slots each, with fixed unlocks from milestones (no random drops). This follows your looter-style taste without luck. [needs you]
-- [ ] R4-PG-21: (small) Add a neon-on-black Tron-style skin with glowing lines. This follows your Tron fandom and dark look. [local AI: yes]
+- [x] R4-PG-21: (small) Add a neon-on-black Tron-style skin with glowing lines. This follows your Tron fandom and dark look. [local AI: yes]
 - [ ] R4-PG-22: (big) Add a Continental Grid endgame where several regions run together and numbers reach billions. This follows your love of huge exponential growth. [needs you]
-- [ ] R4-PG-23: (small) Add a hand-drawn blueprint look for plant pictures. This follows your occasional liking for hand-drawn art. [local AI: yes]
-- [ ] R4-PG-24: (small) Add spare capacity favours: a friend's grid can send you one gift of spare capacity, and you can send one back. This follows your helper role and optional friend ties. [Claude: backend]
+- [x] R4-PG-23: (small) Add a hand-drawn blueprint look for plant pictures. This follows your occasional liking for hand-drawn art. [local AI: yes]
+- [x] R4-PG-24: (small) Add spare capacity favours: a friend's grid can send you one gift of spare capacity, and you can send one back. This follows your helper role and optional friend ties. [Claude: backend]
 - [x] R4-PG-25: (small) Add a physics bench where you adjust voltage, current and distance to see why power is lost in wires. This follows your physics interest. [local AI: in steps]
-- [ ] R4-PG-26: (small) Add unit conversion mini-puzzles (kW, MW, GW) that give a small funds bonus when right. This follows your maths interest, and the puzzle visibly counts. [local AI: yes]
-- [ ] R4-PG-27: (big) Add script puzzles where you write the shortest set of if-then rules that survive a storm. This follows your wish to learn coding through puzzles. [Claude: new puzzle engine]
-- [ ] R4-PG-28: (big) Add a household story following one family across the run through branching choices about bills and heating. This follows your Lifeline-style story taste and your housing concerns. [Claude: story writing]
-- [ ] R4-PG-29: (small) Add a haunted substation scenario with odd readings you must explain, with no jump scares. This follows your liking for anomaly and eerie games. [local AI: yes]
+- [x] R4-PG-26: (small) Add unit conversion mini-puzzles (kW, MW, GW) that give a small funds bonus when right. This follows your maths interest, and the puzzle visibly counts. [local AI: yes]
+- [x] R4-PG-27: (big) Add script puzzles where you write the shortest set of if-then rules that survive a storm. This follows your wish to learn coding through puzzles. [Claude: new puzzle engine]
+- [x] R4-PG-28: (big) Add a household story following one family across the run through branching choices about bills and heating. This follows your Lifeline-style story taste and your housing concerns. [Claude: story writing]
+- [x] R4-PG-29: (small) Add a haunted substation scenario with odd readings you must explain, with no jump scares. This follows your liking for anomaly and eerie games. [local AI: yes]
 
 ## GRPC. Grid: PC view
 

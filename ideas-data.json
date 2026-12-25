@@ -638,6 +638,26 @@
        "n": "CN1",
        "text": "**Continuum's new low-power flat map on phones uses simple placeholder drawings. Is that good enough for now, or do you want them restyled?** Recommended: good enough for now; say restyle if the look matters for the assessment.",
        "answered": false
+      },
+      {
+       "n": "GD1",
+       "text": "**Grid: splitting every round into a winter and a summer half (idea GR-4) would change the balance of the whole game. Should I build it, and only as an optional mode?** Recommended: yes, as an optional mode, so current saves and scores are unaffected.",
+       "answered": false
+      },
+      {
+       "n": "GD2",
+       "text": "**Grid: fault tracing (idea PG-17) adds a small \"something flickered, check three instruments, name the cause\" puzzle. Should it be optional, with a bonus and no penalty for skipping?** Recommended: yes.",
+       "answered": false
+      },
+      {
+       "n": "GD3",
+       "text": "**Grid: equippable parts for each plant, three slots, unlocked at fixed milestones (idea PG-20). Should the parts change the numbers, or only the look?** Recommended: small number changes, since you like looter-style choices, with a switch to turn the effects off.",
+       "answered": false
+      },
+      {
+       "n": "GD4",
+       "text": "**Grid: a Continental Grid endgame where several regions run together and numbers reach billions (idea PG-22). Build it as a separate mode that unlocks after finishing a normal game?** Recommended: yes.",
+       "answered": false
       }
      ]
     }

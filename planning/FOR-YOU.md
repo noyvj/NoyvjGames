@@ -549,3 +549,19 @@ Recommended: yes, they differ only in how they look, so no balance changes.
 
 Recommended: good enough for now; say restyle if the look matters for the assessment.
 
+### GD1. Grid: splitting every round into a winter and a summer half (idea GR-4) would change the balance of the whole game. Should I build it, and only as an optional mode?
+
+Recommended: yes, as an optional mode, so current saves and scores are unaffected.
+
+### GD2. Grid: fault tracing (idea PG-17) adds a small "something flickered, check three instruments, name the cause" puzzle. Should it be optional, with a bonus and no penalty for skipping?
+
+Recommended: yes.
+
+### GD3. Grid: equippable parts for each plant, three slots, unlocked at fixed milestones (idea PG-20). Should the parts change the numbers, or only the look?
+
+Recommended: small number changes, since you like looter-style choices, with a switch to turn the effects off.
+
+### GD4. Grid: a Continental Grid endgame where several regions run together and numbers reach billions (idea PG-22). Build it as a separate mode that unlocks after finishing a normal game?
+
+Recommended: yes.
+
