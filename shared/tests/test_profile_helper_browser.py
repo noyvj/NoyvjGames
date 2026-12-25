@@ -9,7 +9,6 @@ from conftest import API, page_html
 TAG = '<script src="/shared/profile.js" data-game-id="canopy"></script>'
 PAGE = page_html(TAG, "<p>a game</p>")
 SIGNED_IN = "localStorage.setItem('hub_bearer_token','tok-abc')"
-CLOCK = "window.__t = 1000000; "
 
 
 def open_page(harness, init=(), page=PAGE):

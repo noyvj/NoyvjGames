@@ -6,9 +6,7 @@ Runs the real scripts in headless Chromium against the fake origin from conftest
 the network. Also holds one static test that keeps the decorative backgrounds off the main thread.
 """
 
-import json
 import re
-from pathlib import Path
 
 from conftest import ROOT, page_html
 
