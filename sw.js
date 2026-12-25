@@ -431,6 +431,7 @@ const PRECACHE_URLS = [
   "games/tide/tide_workshop.py",
   "games/tide/tutorial-steps.js",
   "games/tide/ui.js",
+  "games/aftermath/modules.json",
   "games/aftermath/index.html",
   "games/aftermath/style.css",
   "games/aftermath/game.py",

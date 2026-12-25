@@ -629,3 +629,7 @@ Recommended: yes, disable them all.
 ### Th2. Thaw: supply crates can go past the ladder's unit limits and closed Monitoring. Keep that?
 
 Recommended: yes, a crate is a gift.
+
+### Af1. Aftermath: an old run number that was already paid pays nothing when replayed. Should the page say why?
+
+Recommended: yes, one short line.

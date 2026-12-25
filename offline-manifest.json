@@ -3907,12 +3907,12 @@
     },
     {
      "path": "games/aftermath/aftermath_achievements.py",
-     "bytes": 18271,
+     "bytes": 18482,
      "precached": true
     },
     {
      "path": "games/aftermath/aftermath_actions.py",
-     "bytes": 10996,
+     "bytes": 11611,
      "precached": true
     },
     {
@@ -3942,7 +3942,7 @@
     },
     {
      "path": "games/aftermath/aftermath_codex.py",
-     "bytes": 16027,
+     "bytes": 15953,
      "precached": true
     },
     {
@@ -3967,8 +3967,9 @@
     },
     {
      "path": "games/aftermath/aftermath_extras.py",
-     "bytes": 8627,
-     "precached": true
+     "bytes": 8686,
+     "precached": true,
+     "pack": "more-engine"
     },
     {
      "path": "games/aftermath/aftermath_extrasdata.py",
@@ -3992,7 +3993,7 @@
     },
     {
      "path": "games/aftermath/aftermath_handlers.py",
-     "bytes": 25307,
+     "bytes": 25360,
      "precached": true
     },
     {
@@ -4022,7 +4023,7 @@
     },
     {
      "path": "games/aftermath/aftermath_panels.py",
-     "bytes": 24846,
+     "bytes": 22263,
      "precached": true
     },
     {
@@ -4032,7 +4033,7 @@
     },
     {
      "path": "games/aftermath/aftermath_persist.py",
-     "bytes": 28293,
+     "bytes": 30265,
      "precached": true
     },
     {
@@ -4072,17 +4073,17 @@
     },
     {
      "path": "games/aftermath/aftermath_savestate.py",
-     "bytes": 15398,
+     "bytes": 15298,
      "precached": true
     },
     {
      "path": "games/aftermath/aftermath_skillmap.py",
-     "bytes": 34102,
+     "bytes": 33794,
      "precached": true
     },
     {
      "path": "games/aftermath/aftermath_skilltree.py",
-     "bytes": 5882,
+     "bytes": 5267,
      "precached": true
     },
     {
@@ -4098,12 +4099,14 @@
     {
      "path": "games/aftermath/aftermath_views.py",
      "bytes": 11708,
-     "precached": true
+     "precached": true,
+     "pack": "views-engine"
     },
     {
      "path": "games/aftermath/aftermath_watch.py",
      "bytes": 3859,
-     "precached": true
+     "precached": true,
+     "pack": "watch"
     },
     {
      "path": "games/aftermath/aftermath_weekly.py",
@@ -4112,7 +4115,7 @@
     },
     {
      "path": "games/aftermath/boot.js",
-     "bytes": 5773,
+     "bytes": 6216,
      "precached": true
     },
     {
@@ -4137,8 +4140,9 @@
     },
     {
      "path": "games/aftermath/extras.js",
-     "bytes": 18134,
-     "precached": true
+     "bytes": 18115,
+     "precached": true,
+     "pack": "more"
     },
     {
      "path": "games/aftermath/feedback.js",
@@ -4147,12 +4151,17 @@
     },
     {
      "path": "games/aftermath/game.py",
-     "bytes": 13753,
+     "bytes": 14717,
      "precached": true
     },
     {
      "path": "games/aftermath/index.html",
-     "bytes": 59098,
+     "bytes": 59340,
+     "precached": true
+    },
+    {
+     "path": "games/aftermath/modules.json",
+     "bytes": 1598,
      "precached": true
     },
     {
@@ -4167,7 +4176,7 @@
     },
     {
      "path": "games/aftermath/pc.html",
-     "bytes": 63471,
+     "bytes": 63713,
      "precached": true
     },
     {
@@ -4217,7 +4226,7 @@
     },
     {
      "path": "games/aftermath/style-2-console.css",
-     "bytes": 19721,
+     "bytes": 19865,
      "precached": true
     },
     {
@@ -4252,28 +4261,32 @@
     },
     {
      "path": "games/aftermath/view-common.js",
-     "bytes": 3557,
+     "bytes": 5138,
      "precached": true
     },
     {
      "path": "games/aftermath/view-desktop.css",
      "bytes": 11880,
-     "precached": true
+     "precached": true,
+     "pack": "desktop-css"
     },
     {
      "path": "games/aftermath/view-desktop.js",
-     "bytes": 35723,
-     "precached": true
+     "bytes": 35575,
+     "precached": true,
+     "pack": "desktop-view"
     },
     {
      "path": "games/aftermath/view-phone.css",
      "bytes": 13168,
-     "precached": true
+     "precached": true,
+     "pack": "phone-css"
     },
     {
      "path": "games/aftermath/view-phone.js",
-     "bytes": 30832,
-     "precached": true
+     "bytes": 30642,
+     "precached": true,
+     "pack": "phone-view"
     }
    ],
    "shared": [
@@ -4380,6 +4393,16 @@
     {
      "path": "shared/layout-pref.js",
      "bytes": 2407,
+     "precached": true
+    },
+    {
+     "path": "shared/lazy-packs.css",
+     "bytes": 3563,
+     "precached": true
+    },
+    {
+     "path": "shared/lazy-packs.js",
+     "bytes": 32236,
      "precached": true
     },
     {
@@ -4585,7 +4608,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15480399,
+   "bytes": 15520285,
    "bytes_complete": true
   },
   "herd": {
@@ -5357,7 +5380,7 @@
     },
     {
      "path": "games/thaw/community-compare.js",
-     "bytes": 4412,
+     "bytes": 4457,
      "precached": true
     },
     {
@@ -5496,7 +5519,7 @@
     },
     {
      "path": "games/thaw/run-report.js",
-     "bytes": 4196,
+     "bytes": 4304,
      "precached": true
     },
     {
@@ -5556,7 +5579,7 @@
     },
     {
      "path": "games/thaw/thaw_achievements.py",
-     "bytes": 20752,
+     "bytes": 20918,
      "precached": true
     },
     {
@@ -5648,7 +5671,7 @@
     },
     {
      "path": "games/thaw/thaw_readouts.py",
-     "bytes": 20166,
+     "bytes": 20770,
      "precached": true
     },
     {
@@ -5658,7 +5681,7 @@
     },
     {
      "path": "games/thaw/thaw_renderer.py",
-     "bytes": 15194,
+     "bytes": 15322,
      "precached": true
     },
     {
@@ -5673,7 +5696,7 @@
     },
     {
      "path": "games/thaw/thaw_runs.py",
-     "bytes": 20805,
+     "bytes": 20823,
      "precached": true
     },
     {
@@ -5738,7 +5761,7 @@
     },
     {
      "path": "games/thaw/thaw_timeline.py",
-     "bytes": 14370,
+     "bytes": 14446,
      "precached": true
     },
     {
@@ -6061,7 +6084,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15382430,
+   "bytes": 15383575,
    "bytes_complete": true
   },
   "loop": {
