@@ -4,6 +4,8 @@ Written 2026-12-24 (TODO C-2). Every quick-idea game that is built and on the hu
 
 Ideas that would fit more than four of these games are in the first section (QG) so they are asked only once. Ideas already asked in Round 4's whole-site sections (XG, PW) are not repeated.
 
+Added 2026-12-25: Loadout Lab (LD), Glitch Hunter (GL), Space Museum (MU), The Quiet Program (QP), Night Cameras (NC) and Three Sides of the Story (TS), at the end of the sheet.
+
 ## QG. Quick-idea games: shared ideas
 
 1. **[BIG]** A player-made level editor in the puzzle games where a built level is only accepted once the game's own solver proves it can be finished. You can make puzzles without ever shipping a broken one.
@@ -1116,3 +1118,194 @@ Ideas that would fit more than four of these games are in the first section (QG)
 8. **[BIG]** A large crafting tree of parts unlocked by materials. You get many branches.
 9. **[SMALL]** A one-brief visit button. It suits under 20 minutes.
 10. **[SMALL]** A warm workshop night theme with one-word buttons. It is comfortable late.
+
+## LD. Loadout Lab: general ideas
+
+1. **[SMALL]** Pin one build beside the bench and see the difference in every stat as you swap parts. You compare two builds without remembering numbers.
+2. **[SMALL]** A lock on each slot that keeps its part while Clear and the number keys change the others. You can test one part at a time.
+3. **[SMALL]** A near-miss shelf for the job, holding your last five builds that failed only one line, with the gap written out. You pick up an almost-answer instead of rebuilding it.
+4. **[SMALL]** Sort a job's filed builds by lightest, coolest or highest headline number. You find your best one quickly.
+5. **[SMALL]** An on-request count of how many unfiled passes on this job use each Core, with no builds shown. You know where to look when one or two are left.
+6. **[BIG]** A short test track where a passing rover hauls, climbs and steams according to its five numbers, skippable. You see the build do something.
+7. **[SMALL]** A pair ledger of the nine pairs and their bigger three-part versions, each ticking the first time you switch it on. You know which combinations you have never tried.
+8. **[BIG]** A free bench with no job card, where you pick any bench condition and the game keeps your highest and lowest number for each stat. You can experiment without a target.
+9. **[BIG]** Two-rover jobs that need two builds to reach a total together without sharing a part, each proved possible. You plan across two benches.
+10. **[BIG]** Changing-room jobs where one build has to pass on two bench conditions at once. You get a tighter puzzle from the same parts.
+11. **[SMALL]** Part tiles that show their numbers as this bench changes them, with the plain numbers on request. You no longer add the room rule in your head.
+12. **[SMALL]** A coolest-pass mark beside the lightest-pass one. You get a second tidy goal on a job you already passed.
+13. **[SMALL]** Name a filed build. Your favourites are easy to find in the Build Book.
+14. **[SMALL]** A picture of the headline number growing step by step, one bar per part, bonus and conversion. The Why list becomes something you can see at a glance.
+15. **[SMALL]** Found and total counts on each job button in the chapter row. You spot which benches still hide builds.
+
+## LDP. Loadout Lab: made for you
+
+1. **[BIG]** A hangar of Broken builds where each of the 40 stamps parks its absurd rover on a stand with its record number. You collect every one of your build breaks.
+2. **[SMALL]** A progress window that opens over the bench with jobs, passes, stamps and parts under one percentage. You get the game-menu view you like.
+3. **[BIG]** Quill shows feelings with a lamp and posture, and gains one new attachment per finished chapter. You grow a companion that barely needs words.
+4. **[BIG]** After each chapter a rover goes out on a short branching radio mission, you choose which filed build to send, and you can replay it with another. You get a story made from your own collection.
+5. **[SMALL]** An optional short-handed medal for passing with one slot left empty, offered only on jobs where the solver says it can be done. You get a harder goal that never blocks anything.
+6. **[SMALL]** A top-shelf wall of the highest value each stat can ever reach on any bench, ticked when you build it. You hunt for the absolute ceiling.
+7. **[BIG]** A two-person bench by invite link: one sees the job card and room rule, the other sees the parts. You talk each other into a pass.
+8. **[SMALL]** A phone view that shows one slot's six parts at a time with the numbers pinned at the top. It plays one-handed from bed.
+9. **[SMALL]** The rover drawing shows its numbers: bigger wheels for speed, a fuller cargo bed for haul, a glow for heat, with numbers still beside it. You read a build as a picture.
+10. **[SMALL]** A finish-the-page button that takes you to the job with the fewest passes left to find. It gives a three-hour night a route to 100%.
+
+## GL. Glitch Hunter: general ideas
+
+1. **[SMALL]** Faint numbered footprints showing where you have walked this attempt. You can see the order of your own moves on the board.
+2. **[SMALL]** When a rule breaks, show the board just before and just after side by side with the two squares outlined. You see exactly what happened in that one move.
+3. **[SMALL]** Tap a line on the rule card to light the things in the room it talks about. New players connect the words to the board.
+4. **[SMALL]** A logged count such as 1 of 2 on each room in the picker once you have found its first glitch. You know which rooms still hide something.
+5. **[BIG]** A seventh quirk, Sign Flip, where a number or direction is read backwards, with six new rooms proved by the solver. You get a new kind of fault to hunt.
+6. **[BIG]** A new wing with ice floors and paired teleport pads, each with a posted rule and flawed versions of it. You get new things to break.
+7. **[BIG]** A patch step after a find: choose which of three one-line fixes would stop it, then watch your replay fail. You learn why the bug happened.
+8. **[BIG]** Chain rooms where one glitch only appears by first using another, proved by the solver. You get the hardest hunts for those who want them.
+9. **[SMALL]** Swipe on the board to move on a phone, keeping the arrow buttons. Long routes are quicker.
+10. **[SMALL]** Add three more famous-glitch cards, one unlocked per chapter and kept as bonus pages in the Glitch Log, each with its source. You collect real stories too.
+11. **[SMALL]** Tap a Defect Wall poster to list every room where you caught that fault and replay any of them. The wall becomes an index.
+12. **[SMALL]** Your own tick on each rule of the card to mark it as already tried, saved per room. You keep your place in a big hunt.
+13. **[BIG]** A quirk switch for finished rooms that turns on a different fault and keeps what you find as bonus pages, only where the solver says something new appears. Old rooms become new puzzles.
+14. **[SMALL]** Type or paste a move string such as RRDDG to run it from the start, then stop wherever you like. You repeat a long set-up without tapping it out again.
+15. **[SMALL]** A small mark on log pages found in the fewest moves, with a count of them. You can tidy old finds.
+
+## GLP. Glitch Hunter: made for you
+
+1. **[BIG]** A tiny test robot waits in the corner of each room, tilts its head at a glitch and collects a sticker for each quirk. You get a quiet companion.
+2. **[BIG]** The last tester's messages turn up as you log faults, leading to an optional branching thread about why they left, with choices you can revisit. You get a story that your log unlocks.
+3. **[SMALL]** A shelf of 56 small figurines, one for each glitch, such as a box stuck in a wall. You collect one of every bug.
+4. **[SMALL]** Dry company patch notes after each chapter claiming your bugs were features. You get the dark humour in two lines.
+5. **[BIG]** Push-it-further records after a find: how many keys, how high a meter or how far out of the map you can get, with one record per room. You get to really break a room, not just once.
+6. **[SMALL]** A phone layout with the arrows under your thumb and the rule card behind one button. It is comfortable in bed.
+7. **[BIG]** A two-person test by invite link where one reads the rule card and the other sees the room. You have to describe it to each other.
+8. **[SMALL]** An optional old-monitor look with scan lines and a slow flicker, off by default. The lab gets a mood your computer can switch off.
+9. **[BIG]** An optional night wing where the faults feel eerie, such as a door that remembers you or a second you, with no jump scares and a plain cause at the end. You get an anomaly hunt.
+10. **[SMALL]** A 100 percent card listing exactly what is left: pages, decoys and clean exits, with a bar. You can see the finish.
+
+## MU. Space Museum: general ideas
+
+1. **[SMALL]** A game mark and name band on every object that came from another game. Sixteen repeated shapes become easy to tell apart.
+2. **[BIG]** A drawing of its own for each game's biggest achievement, such as a real lighthouse lamp or a tiny rover. The best things you earned look special.
+3. **[BIG]** An open-hours walk that moves through all twelve rooms showing your arrangement and the visitor notes, with no tasks. You can enjoy what you made.
+4. **[SMALL]** One overview page showing all twelve rooms small, exactly as arranged. You see the whole museum at once.
+5. **[SMALL]** Keep two layouts per room and switch between them. You can rearrange without losing the one that lit the lamp.
+6. **[SMALL]** On request, outline the placed object that is breaking an unmet brief. You find the odd one out quickly.
+7. **[SMALL]** Sort the tray by name, game, date earned or size. A large collection stays usable.
+8. **[SMALL]** A tray filter for objects not on display anywhere. You can find what has never been shown.
+9. **[BIG]** A second wing of six rooms with new brief kinds, such as eras in order or no two matching themes side by side. You get new arranging puzzles.
+10. **[SMALL]** A button on each object card that opens the game it came from. You can go and earn its neighbours.
+11. **[BIG]** A catalogue of every object still to be earned, shown as silhouettes grouped by game with how to get each. You know what completes the collection.
+12. **[BIG]** Small invented visitors stand beside the object they are talking about. The rooms feel lived in.
+13. **[BIG]** Optional special exhibitions that can be opened at any time, such as a sea show or a one-game retrospective, each with its own plaque. You get new reasons to curate after the last lamp.
+14. **[SMALL]** Tap a slot to zoom into it on a phone, with the object's name and card. Small cases are easier to use.
+15. **[SMALL]** From an object card, list the unmet briefs it would help and jump to the room. A new find has somewhere to go.
+16. **[BIG]** Benches, rugs and plants unlocked by finds that you can set freely and that no brief counts. You can decorate for looks.
+17. **[SMALL]** A short unpacking animation for new arrivals, skippable and off under reduced motion. New objects feel like a delivery.
+18. **[SMALL]** A tidy button that lines a room up by size or era. You get a neat starting point to adjust.
+19. **[BIG]** An export of one room as a single picture with its sign and labels, made on your own device. You keep a record of a favourite room.
+20. **[SMALL]** A label word list that grows as finds arrive. Later cases can say more than the first ones.
+
+## MUP. Space Museum: made for you
+
+1. **[BIG]** A low-poly display for each game that grows with how much of it you have finished, such as more trees or deeper water. Your completion turns into scenery.
+2. **[BIG]** A small caretaker robot that dusts, stops by the things it likes and shows it with a lamp. You get company that does not talk.
+3. **[SMALL]** A sticker wall with a percentage for each game's objects and one overall, kept apart from the museum's own 100 percent. You see every gap.
+4. **[BIG]** Matching sets of three finds that combine into one large centrepiece. You collect toward something you can see.
+5. **[SMALL]** An after-hours view where the ring is dark except for lit lamps and a torch that follows your pointer, switchable. It suits late nights.
+6. **[BIG]** A crew cabin that you furnish from a crate with no written brief, where getting it right tells that person's story. You get calm unpacking with a small mystery.
+7. **[BIG]** Letters from the last curator arrive as lamps light, with replies you can change later. You get an optional branching story.
+8. **[SMALL]** A proud-five case in the Atrium for your favourite objects from any game, with no rules. It shows what you care about.
+9. **[SMALL]** Choose one unmet lamp, arrangement and find as tonight's three, shown over the room. You always have three loose goals.
+10. **[SMALL]** A PC view where the room fills the screen and the tray opens as a window over it. It feels like a game rather than a page.
+
+## QP. The Quiet Program: general ideas
+
+1. **[SMALL]** Tap an earlier beat in the history to see on the net where each message was then. You find the beat where the plan went wrong.
+2. **[SMALL]** Hover or long-press an advice line to see a faint arrow for where it would send the message. Station names are easier to follow.
+3. **[SMALL]** Tap a message to light the station it is at and the stations it wants. Big nets are easier to read.
+4. **[SMALL]** A tiny worked example for each of Wick's four habits, opened from the fault card. You learn a habit by seeing it once.
+5. **[BIG]** A fifth habit, Last word first, where Wick carries out a beat's lines from the bottom up, with new proved Evenings. Order becomes the puzzle.
+6. **[BIG]** Forecast Evenings where a posted line breaks or mends at a named beat. You plan around a change you can see coming.
+7. **[BIG]** Reply Evenings where a delivered message sends an answer back the same night. Routes have to work both ways.
+8. **[BIG]** A long Night Round across all fourteen stations with five or six messages, proved solvable. You get a finale-sized routing puzzle.
+9. **[SMALL]** A mailbag that keeps every delivered message with who sent it and who got it, with a percentage. The post becomes a second collection.
+10. **[SMALL]** Choose a send by tapping the message and then a neighbouring station, keeping the buttons. It is faster on a phone.
+11. **[SMALL]** Zoom and pan for the fourteen-station net on small screens. Late chapters stay readable.
+12. **[SMALL]** A star in the Evening picker where you matched the fewest lines. You see which ones still have a shorter way.
+13. **[BIG]** A two-caller set where Wick handles post from both ends of the net with a separate line budget for each. You coordinate two plans.
+14. **[BIG]** After an ending, the net map changes to show what that choice left behind. Each ending has something to look at.
+15. **[SMALL]** An ending shelf that lets you reread any ending you have reached and names the ones left. You do not lose the words.
+
+## QPP. The Quiet Program: made for you
+
+1. **[BIG]** Short optional radio talks between chapters where your answers build Wick's trust and change what it chooses to keep. You get a branching friendship.
+2. **[BIG]** A late optional thread where Wick notices you route the way it once did and asks if you are an older copy of it. You get a quiet parallel-self twist.
+3. **[BIG]** At the end of a chapter you may help Wick mend one habit, so optional replays play without it. You repair someone rather than only using them.
+4. **[SMALL]** Wick's three lamps make small gestures, such as a slow dim or a double blink, with the mood also in words. It can show feelings without talking.
+5. **[BIG]** A drawn desk where the forty keepsakes sit as objects you can pick up and reread. Your collection becomes a place.
+6. **[SMALL]** A line after a delivery saying what the message did for the person who got it. You see that you helped.
+7. **[BIG]** A tired courier character who once ran the net badly and regrets it, told through fragments, neither hero nor villain. You get a flawed, quiet person to piece together.
+8. **[SMALL]** A play-the-chapter mode that moves straight to the next Evening with one Wick line between. It suits a long night.
+9. **[SMALL]** A messages-and-deadlines window that opens over the net on PC. It feels like a mission view.
+10. **[SMALL]** Dry, faded station signs that fill in as each station lights, such as closed for lunch since spring. You get small jokes to collect.
+
+## NC. Night Cameras: general ideas
+
+1. **[SMALL]** Flip between this frame and the one before with one key or a long press. Small changes are easy to spot.
+2. **[SMALL]** A contact strip showing one camera's twelve frames at once. You find the moment without stepping through.
+3. **[SMALL]** A play button that steps through the frames at a chosen speed, off under reduced motion. You can watch the night and pause when something moves.
+4. **[BIG]** After closing a case, replay the true night on the floor plan frame by frame. You see how it all fitted together.
+5. **[SMALL]** An opt-in button that marks Not seen for every person in the empty rooms you are looking at. It removes repetitive tapping.
+6. **[SMALL]** Show your noted route for one person as a line on the floor plan. Gaps in their night stand out.
+7. **[BIG]** A seventh area, a rooftop greenhouse with ladders and vents, with six new proved cases. You get a new place to learn.
+8. **[BIG]** Door logs as a second kind of clue that names a frame but not a person. You combine what you saw with what was recorded.
+9. **[BIG]** Cases where one regular's statement is honestly mistaken and the cameras show which part. You test a memory against footage.
+10. **[SMALL]** A file page for each regular with their habits, rooms they avoid and cases they were in. You learn the cast as you go.
+11. **[SMALL]** Group the Night Book by area or by person, with a count for each. You can reread one regular's nights together.
+12. **[BIG]** Endless quiet shifts generated and checked by the same solver. There is more after the thirty-six.
+13. **[SMALL]** A camera-count mark in the case picker showing which cases you closed with the fewest cameras. You know which to play again.
+14. **[SMALL]** Pinch or tap to enlarge the monitor on a phone. Objects are easier to see.
+15. **[SMALL]** Pin a camera beside the one you are watching. Two rooms can be followed together.
+
+## NCP. Night Cameras: made for you
+
+1. **[SMALL]** A hidden-regulars album that fills when you catch Soot the cat or Dot the pigeon in a frame, with a percentage. You collect sightings.
+2. **[BIG]** Optional spot-the-change nights where one or two odd details have to be found before the cause, all explained at the end. You get the anomaly-hunt feel.
+3. **[BIG]** An investigator's kit that grows as cases close: a timeline ruler, a coverage overlay and a frame flip, each optional. Learning makes the desk easier.
+4. **[BIG]** A two-person desk by invite link: one watches the cameras and the other keeps the plan and notes. You argue about what was seen.
+5. **[SMALL]** A PC view where the monitor fills the screen and the plan and notes open as windows over it. It feels like sitting at the desk.
+6. **[SMALL]** Camera buttons in a thumb row under the picture, with a swipe to step frames. It works lying down.
+7. **[SMALL]** A line on the result card saying who can stop worrying now. You solve cases to help somebody.
+8. **[SMALL]** A short shift that offers one two-camera case you have not closed. It suits under twenty minutes.
+9. **[BIG]** A desk that you decorate with one keepsake from each closed case. Finished nights stay around you.
+10. **[SMALL]** A clean-seal wall with one window per case that lights up as you earn it. You can see exactly how close 100 percent is.
+
+## TS. Three Sides of the Story: general ideas
+
+1. **[SMALL]** An endings shelf where every ending you have reached can be reread, with blank places showing which thread the others belong to. You keep what you found.
+2. **[BIG]** A branch map for each thread showing the answers taken and the ones still untried. You can see what is left to explore.
+3. **[SMALL]** A reservoir line chart with one lane per person, day by day, hidden on Hard. The week's decisions become a picture.
+4. **[SMALL]** A ripple mark on any message that exists because of a choice made in another thread. You notice how one person's week touches another's.
+5. **[SMALL]** A button that jumps forward to the next scene you have not seen, keeping your earlier answers. Replays are quicker.
+6. **[SMALL]** Notebook entries with a link back to the scene where you first met them. You can check what was said.
+7. **[BIG]** A second week, when rain arrives, where the same three deal with what they did. The story continues.
+8. **[BIG]** Choose which ending each person brings into the Council and see how the meeting changes. You test other weeks without replaying them.
+9. **[BIG]** A town picture that changes with your choices, such as wilting rows, a tanker queue or clinic lights. You see the effects, not only the words.
+10. **[SMALL]** One simple picture on the fact cards that are about shares or losses. The figures are easier to take in.
+11. **[SMALL]** A promises list showing who promised what to whom and whether it was kept on this path. You follow the trust between them.
+12. **[SMALL]** On request, one line before a choice on what each of the other two would want. You weigh all three views.
+13. **[SMALL]** A council minutes page after the meeting listing what was decided and what each person gave up. The ending is clear at a glance.
+14. **[SMALL]** A drawn bucket split showing who got water in your ending. Fairness becomes visible.
+15. **[BIG]** An optional short thread for Sam the tanker driver, seeing the ten moments from the road. You get a view from someone with no side.
+
+## TSP. Three Sides of the Story: made for you
+
+1. **[BIG]** An optional night thread for Inspector Voss, who reads meters in the dark, is tired and does the right thing badly. You get a quiet, flawed person.
+2. **[SMALL]** After each ending, one line on what this person got right and one on what they got wrong. Nobody is left as the hero.
+3. **[SMALL]** A postcard for each of the thirty moment versions, kept in an album with a percentage. You collect every side.
+4. **[BIG]** Each ending places a small landmark on a town map that fills as you find all twelve. Short stories build one picture.
+5. **[SMALL]** A dry local radio host who reads the day's bulletin between threads. You get dark humour in a sentence.
+6. **[BIG]** Friends by invite link each live one person's week and meet in one Council with all three sets of choices. You argue it out together.
+7. **[SMALL]** Answer buttons at the bottom of a phone screen with the reservoir pinned at the top. You can read it in bed one-handed.
+8. **[BIG]** A hidden late message from someone who seems to have lived this week already, leading to one extra ending. You get a secret to piece together.
+9. **[SMALL]** A short-visit option that plays one day and ends on a clear stopping line. It fits under twenty minutes.
+10. **[SMALL]** A night theme of warm amber text on deep slate with strong contrast. It is moody and still readable.

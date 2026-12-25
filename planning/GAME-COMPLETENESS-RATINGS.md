@@ -102,3 +102,16 @@ First rating for every quick-idea game that is built and on the hub (TODO C-2). 
 | Circuit Playground | 4 | 15 | Sandbox, 30 jobs, 20 discoveries; DC only |
 | AI Mistakes | 4 | 15 | 36 cases and field guide; extras only |
 | Material Match | 4 | 15 | 30 materials, 40 briefs; extras only |
+
+## Rated 2026-12-25 (Round 5 additions: the six games that reached the hub after the first pass)
+
+Same method and the same Round 5 sizes: the general list is the requested amount for the rating, with 10 made-for-you ideas on top. All six have every planned milestone done and no open build items of their own, so none is below 3. With these, every game on the hub has a Round 4 or Round 5 section.
+
+| Game | Rating | General ideas requested | Why |
+|---|---|---|---|
+| Loadout Lab | 4 | 15 | 40 jobs, every build enumerated, Build Book, Parts Shelf and Broken stamps; extras only. Not yet played through by a person |
+| Glitch Hunter | 4 | 15 | 36 rooms, 56 solver-checked glitches, Glitch Log with replays, Defect Wall and Free Poke; extras only |
+| Space Museum | 3 | 20 | 36 jobs and 40 finds are complete, but the core promise (a museum of what you earned across the site) is only partly met: other games' objects share 16 shapes, with size and era from a hash of the id, and no brief needs them |
+| The Quiet Program | 4 | 15 | 30 Evenings, 40 fragments, three Quiet Hours and three endings; extras only. Not yet play-tested for feel |
+| Night Cameras | 4 | 15 | 36 proved cases, Night Book and annex map; extras only |
+| Three Sides of the Story | 4 | 15 | 50 scenes, 12 endings, Compare, Notebook and 36 fact cards; extras only. Story text not yet read by the owner |
