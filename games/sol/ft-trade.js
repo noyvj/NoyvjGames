@@ -69,3 +69,32 @@
     update();
   });
 })();
+
+// R4-SO-2: the orbital depot.
+(function () {
+  "use strict";
+  const ft = window.SolFt;
+  let amount = "50";
+
+  ft.register({
+    id: "depot", title: "Depot", group: "Trade", about: "Park surplus, draw it on another world",
+    render(body, data, act) {
+      if (!data.open) {
+        body.append(ft.para("Open a second world first: the depot moves cargo between worlds."));
+        return;
+      }
+      body.append(ft.para("Cargo: " + data.cargo + " of " + data.cap + ". A shipment keeps " + data.keep + "% of what you park."),
+        ft.meter(data.cargo, data.cap, "Depot fill"));
+      body.append(ft.el("div", { class: "ft-row", role: "group", "aria-label": "How much at a time" },
+        ["10", "50", "all"].map((a) => ft.button(a === "all" ? "All" : a, () => { amount = a; ft.show("depot"); }, { key: "amount-" + a, pressed: amount === a }))));
+      data.worlds.forEach((w) => body.append(ft.card([
+        ft.para(w.name + ": " + w.have + " " + w.resource),
+        ft.el("div", { class: "ft-row" }, [
+          ft.button("Park", () => act("park", w.key + ":" + amount), { key: "park-" + w.key, disabled: w.have < 1, title: "Send " + w.resource + " to the depot" }),
+          ft.button("Draw", () => act("draw", w.key + ":" + amount), { key: "draw-" + w.key, disabled: data.cargo <= 0, title: "Take cargo as " + w.resource }),
+        ]),
+      ])));
+      if (!data.maxed) body.append(ft.button("Enlarge (" + data.upgrade + " Iron)", () => act("upgrade"), { key: "enlarge", disabled: !data.canUpgrade }));
+    },
+  });
+})();
