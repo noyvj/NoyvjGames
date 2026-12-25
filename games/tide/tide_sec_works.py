@@ -3,7 +3,7 @@ tide_model_coast.py."""
 
 from tide_keep import button, hget, note, section
 from tide_model_coast import (
-    HATCHERY_COST, HATCHERY_DIE, HATCHERY_INCOME, HATCHERY_MAX, HATCHERY_SAFE, QUOTA_LEVELS, SEAWEED_COST, SEAWEED_MAX, SEAWEED_UPKEEP, SEAWEED_UPTAKE, STOCK_FULL_CATCH,
+    KING_SURGE_FACTOR, HATCHERY_COST, HATCHERY_DIE, HATCHERY_INCOME, HATCHERY_MAX, HATCHERY_SAFE, QUOTA_LEVELS, SEAWEED_COST, SEAWEED_MAX, SEAWEED_UPKEEP, SEAWEED_UPTAKE, STOCK_FULL_CATCH,
 )
 
 
@@ -84,3 +84,32 @@ def hatchery_act(state, name, arg):
 
 
 section("hatchery", "works", "Hatchery", "A shellfish and fish nursery. Its young die first when the water turns, so it warns you early.", hatchery_body, hatchery_act)
+
+
+# ---- R4-TI-6 king tides ----------------------------------------------------
+def king_body(state):
+    if locked(state):
+        return locked(state)
+    on = hget(state, "king")
+    seasons = state.next_king_seasons()
+    calendar = "Next king tide seasons: " + ", ".join(str(s) for s in seasons) + "."
+    wait = state.seasons_until_storm()
+    if wait is None:
+        overlap = "Storm seasons are off, so king tides have no storm to make worse. Turn them on under Coastal programmes."
+    elif state.is_king_season(state.season + wait):
+        overlap = f"Warning: the storm due in Season {state.season + wait} falls on a king tide. Its surge is {KING_SURGE_FACTOR:g} times stronger."
+    else:
+        overlap = f"The next storm (Season {state.season + wait}) misses the king tides."
+    now = note("This is a king tide season.", "reef-warning") if state.is_king_season(state.season) else ""
+    label = "King tides count: on" if on else "King tides count: off"
+    return (note(calendar) + now + note(overlap if on else "Turn this on to let king tides strengthen storms that land on them.")
+            + f'<div class="hb-row">{button("king", "toggle", label, pressed=on)}</div>')
+
+
+def king_act(state, name, arg):
+    if not state.set_king_tides(not hget(state, "king")):
+        return "King tides cannot be changed now."
+    return "King tides now count." if hget(state, "king") else "King tides switched off."
+
+
+section("king", "works", "King tide seasons", "The highest tides are known years ahead. A storm on one is stronger, so you can prepare.", king_body, king_act)

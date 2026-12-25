@@ -70,3 +70,15 @@ def test_hatchery_dies_before_the_adult_fish_and_earns_while_healthy(game_env):
     assert state.hatchery_health() == 0.5 and state.fish_yield_multiplier() == 1.0
     state.acidity = 25.0
     assert state.hatchery_health() == 0.0
+
+
+def test_king_tides_are_published_ahead_and_strengthen_an_overlapping_storm(game_env):
+    state = game_env.state
+    assert state.next_king_seasons() == [2, 6, 10]
+    state.set_storm_mode(True)
+    state.season = 10  # storms land on multiples of 5, king tides on 2, 6, 10
+    plain = state.storm_surge_strength()
+    state.set_king_tides(True)
+    assert state.storm_surge_strength() == plain * 1.5
+    state.season = 5
+    assert state.storm_surge_strength() == plain

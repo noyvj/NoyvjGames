@@ -1,7 +1,7 @@
 """SettlementCoastMixin: the harbour works that change numbers (quota and fish stock ...). Every default changes nothing,
 so the standard game and the pinned core-number tests are untouched."""
 
-from tide_keep import c_float, c_int, field, hget, hset
+from tide_keep import c_bool, c_float, c_int, field, hget, hset
 
 # R4-TI-1: the quota dial. level -> (name, share of the normal catch, change to the fish stock each season).
 QUOTA_LEVELS = {
@@ -27,6 +27,11 @@ field("seaweed", 0, c_int(0, SEAWEED_MAX))
 # R4-TI-5: a hatchery. Larvae die at far lower acidity than adult fish and feel it at once (no lag): an early warning.
 HATCHERY_COST, HATCHERY_INCOME, HATCHERY_MAX, HATCHERY_SAFE, HATCHERY_DIE = 60, 12, 3, 8.0, 20.0
 field("hatchery", 0, c_int(0, HATCHERY_MAX))
+
+
+# R4-TI-6: king tides (the highest astronomical tides) come on a fixed, published calendar. A storm on one is worse.
+KING_EVERY, KING_OFFSET, KING_SURGE_FACTOR = 4, 2, 1.5
+field("king", False, c_bool)
 
 
 class SettlementCoastMixin:
@@ -62,7 +67,11 @@ class SettlementCoastMixin:
         return 1.0
 
     def coast_surge_factor(self):
-        return 1.0
+        factor = 1.0
+        wait = self.seasons_until_storm()
+        if hget(self, "king") and self.extras_ok() and wait is not None and self.is_king_season(self.season + wait):
+            factor *= KING_SURGE_FACTOR
+        return factor
 
     # ---- R4-TI-4 seaweed farms ------------------------------------------
     def build_seaweed(self):
@@ -98,6 +107,20 @@ class SettlementCoastMixin:
 
     def hatchery_health(self):
         return max(0.0, min(1.0, (HATCHERY_DIE - self.acidity) / (HATCHERY_DIE - HATCHERY_SAFE)))
+
+    # ---- R4-TI-6 king tides ----------------------------------------------
+    def set_king_tides(self, on):
+        if not self.extras_ok():
+            return False
+        hset(self, "king", bool(on))
+        return True
+
+    def is_king_season(self, season):
+        return season % KING_EVERY == KING_OFFSET
+
+    def next_king_seasons(self, count=3):
+        first = self.season + (KING_OFFSET - self.season) % KING_EVERY
+        return [first + KING_EVERY * i for i in range(count)]
 
     def _advance_coast(self, newly_flooded):
         """Runs once per resolved season after storms; returns breakdown parts to add."""
