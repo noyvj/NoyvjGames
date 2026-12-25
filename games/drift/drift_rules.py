@@ -501,7 +501,7 @@ def _to_int(value, default):
 # Ceilings for numbers read from a save: far above anything play can reach, far below the point where sums overflow
 # or a loop over rounds or decisions freezes the page.
 MAX_SAVED_NUMBER = 1e15
-MAX_SAVED_ROUND = 10_000
+MAX_SAVED_ROUND = 5_000
 
 
 def _finite_number(value, default, low=0.0):

@@ -66,7 +66,8 @@ def reset_round():
     region.braced_rounds = list(snap.get("braced_rounds", region.braced_rounds))
     region.round_buys = 0
     region.last_spend = None
-    region.decision_log = [e for e in region.decision_log if e[0] != region.round_number]  # GI-10
+    # GI-10. A council pick is not a purchase and stays adopted, so it stays in the record too.
+    region.decision_log = [e for e in region.decision_log if e[0] != region.round_number or e[1] == "council"]
     if "scoped" in snap:  # GI-23: this round's votes and rebates go back too
         region.restore_round_scoped(snap["scoped"])
     runstate.neighbor = _clone_region(snap["neighbor"]) if snap["neighbor"] is not None else None

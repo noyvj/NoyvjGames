@@ -91,7 +91,7 @@ def test_absurd_numbers_in_a_save_neither_freeze_the_page_nor_break_saving(game_
         {"decision_log": [[1, "invest", "housing", 10**30]]}, {"decision_log": [[10**30, "brace", None, 1]]},
     ):
         assert m.load_state(data), data
-        assert m.region.round_number <= 10_000
+        assert m.region.round_number <= 5_000
         game_env.advance_round()
         json.dumps(m.get_state(), allow_nan=False)
 
@@ -120,3 +120,13 @@ def test_the_unmanaged_region_is_cached_and_still_right_after_going_back(game_en
     assert near.round_number == 5 and near.wellbeing_log == far[:4]
     assert m._simulate_control_region(5, False) is near
     assert m._simulate_control_region(20, False).wellbeing_log == far
+
+
+def test_reset_this_round_keeps_a_council_pick_in_the_what_if_record(game_env):
+    m = game_env.module
+    _play(game_env, 12)
+    assert m.council_pick("education") is True
+    game_env.invest("housing")
+    assert m.reset_round() is True
+    assert [e for e in game_env.region.decision_log if e[1] == "council"]
+    assert m.replay_matches(game_env.region)
