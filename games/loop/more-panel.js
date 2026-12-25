@@ -33,11 +33,6 @@
 
   // config = {stateName, label, title, mount(launcher), watch: [element ids that change when the game does]}
   function create(config) {
-    const link = document.createElement("link");
-    link.rel = "stylesheet";
-    link.href = "more-panel.css";
-    document.head.appendChild(link);
-
     let state = null, current = null, opener = null, pending = false;
     const tabs = [];
     const listeners = [];

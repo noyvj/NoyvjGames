@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "game": "loop",
+  "packs": [
+    {"id": "more-rules", "label": "More to do: rules", "kind": "python", "url": "loop_crewrules.py", "bytes": 7248, "modes": "More to do panel"},
+    {"id": "more-city", "label": "More to do: city", "kind": "python", "url": "loop_city.py", "bytes": 2969, "modes": "More to do panel", "needs": ["more-rules"]},
+    {"id": "more-engine", "label": "More to do: engine", "kind": "python", "url": "loop_more.py", "bytes": 10791, "modes": "More to do panel", "needs": ["more-city"]},
+    {"id": "more-style", "label": "More to do: style", "kind": "css", "url": "more-panel.css", "bytes": 3554, "modes": "More to do panel"},
+    {"id": "more-panel", "label": "More to do: panel", "kind": "script", "url": "more-panel.js", "bytes": 7534, "modes": "More to do panel"},
+    {"id": "more-tabs", "label": "More to do: tabs", "kind": "script", "url": "more.js", "bytes": 11957, "modes": "More to do panel", "needs": ["more-engine", "more-style", "more-panel"]}
+  ]
+}

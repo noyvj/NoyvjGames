@@ -161,3 +161,9 @@ body.loop-phone .loop-sleep:not([hidden]) { display: flex; flex-direction: colum
 .loop-sleep-said { font-size: 0.85rem; min-height: 2.4em; }
 .loop-sleep-wake { align-self: center; margin: 0 0 auto; min-height: 44px; min-width: 140px; }
 html[data-theme="light"] body.loop-phone .loop-sleep:not([hidden]) { background: #f4f6ff; color: #1b2140; }
+
+/* LZ-4: the stand-in "More to do" button, until the extras are loaded (more-panel.css then styles its launcher). */
+#more-stub { display: flex; flex-shrink: 0; flex-wrap: wrap; justify-content: center; width: 100%; margin: 0 0 8px; }
+#more-stub button { flex: 1 1 130px; min-height: 44px; margin: 0; }
+#more-stub p { flex: 1 1 100%; margin: 4px 0 0; }
+#more-stub p:empty { display: none; }

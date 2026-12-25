@@ -3,7 +3,6 @@
 // offline-manifest.json) or the page cannot import it.
 const LOOP_PY_MODULES = [
   "loop_rules.py",
-  "loop_crewrules.py",
   "loop_model.py",
   "loop_runstate.py",
   "loop_bridge.py",
@@ -42,8 +41,6 @@ const LOOP_PY_MODULES = [
   "loop_slotactions.py",
   "loop_watch.py",
   "loop_ringtools.py",
-  "loop_city.py",
-  "loop_more.py",
 ];
 
 // GH-22: when the Material cards panel is first opened, read each material's summary from Wikipedia (CORS open) and
@@ -67,6 +64,86 @@ function wireMaterialCards(pyodide) {
         pyodide.globals.get("render")();
       }
     });
+  });
+}
+
+// LZ-4: the More to do extras (robot crew, scrap station, strategies, city) are lazy packs (modules.json). The loader
+// and the packs are fetched only when they are needed: at once for a device that has used them before, else on the
+// first thing the player does (the crew and strategy counts follow play), or when the button is pressed.
+const LOOP_MORE_PACKS = ["more-engine", "more-style", "more-panel"];
+const LOOP_MORE_RECORD = "loop-more-v1";
+
+function loopPackLoader() {
+  if (window.NoyvjPacks) return Promise.resolve();
+  return new Promise((resolve, reject) => {
+    const tag = document.createElement("script");
+    tag.src = "../../shared/lazy-packs.js";
+    tag.setAttribute("data-game-id", "loop");
+    tag.setAttribute("data-manifest", "modules.json");
+    tag.onload = () => resolve();
+    tag.onerror = () => { tag.remove(); reject(new Error("loader not fetched")); };
+    document.head.appendChild(tag);
+  });
+}
+
+function loopMountMore(pyodide) {
+  const status = document.getElementById("status");
+  if (!status) return;
+  const strip = document.createElement("div");
+  strip.id = "more-stub";
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "secondary";
+  button.textContent = "More to do";
+  button.setAttribute("aria-haspopup", "dialog");
+  const problem = document.createElement("p");
+  problem.setAttribute("role", "status");
+  strip.append(button, problem);
+  const chip = document.getElementById("next-up-chip"); // where the panel's own launcher goes
+  if (chip && window.NOYVJ_LAYOUT !== "pc") chip.parentNode.insertBefore(strip, chip);
+  else status.insertBefore(strip, status.firstChild);
+
+  let loading = null;
+  function load(ui) { // one attempt at a time; a failed one can be made again
+    if (loading) return loading;
+    loading = (async () => {
+      await loopPackLoader();
+      await window.NoyvjPacks.ready();
+      if (!window.NoyvjPacks.known("more-tabs")) await window.NoyvjPacks.register({ game: "loop", manifest: "modules.json" }); // the list itself was not read
+      await Promise.all(LOOP_MORE_PACKS.map((id) => window.NoyvjPacks.load(id, { ui })));
+      pyodide.runPython("import loop_more\nglobals().update({name: getattr(loop_more, name) for name in loop_more.PAGE_NAMES})");
+      await window.NoyvjPacks.load("more-tabs", { ui }); // replaces this button with the panel's own launcher
+    })().catch((error) => { loading = null; throw error; });
+    return loading;
+  }
+
+  button.addEventListener("click", async () => {
+    if (button.getAttribute("aria-busy")) return;
+    button.setAttribute("aria-busy", "true");
+    problem.textContent = "";
+    try {
+      await load(true).catch((error) => { // a quiet attempt may have been under way: ask again, with the card
+        if (error.dismissed || !window.NoyvjPacks) throw error;
+        return load(true);
+      });
+      const launcher = document.querySelector(".more-strip .more-open");
+      if (launcher) launcher.focus(); // closing the panel returns here
+      if (window.LoopMore) window.LoopMore.open();
+    } catch (error) {
+      if (!window.NoyvjPacks) problem.textContent = "More to do could not be loaded. Check your connection and press again.";
+    } finally {
+      button.removeAttribute("aria-busy");
+    }
+  });
+
+  const quietly = () => { load(false).catch(() => {}); }; // silent: the button stays and says what is wrong if pressed
+  let used = null;
+  try { used = window.localStorage.getItem(LOOP_MORE_RECORD); } catch (error) { /* storage blocked */ }
+  if (used) { quietly(); return; }
+  const first = new MutationObserver(() => { first.disconnect(); quietly(); });
+  ["cycle-display", "funds-display"].forEach((id) => {
+    const node = document.getElementById(id);
+    if (node) first.observe(node, { childList: true, characterData: true, subtree: true });
   });
 }
 
@@ -142,13 +219,7 @@ async function main() {
   pyodide.runPython("import importlib; importlib.invalidate_caches()"); // files written just now must all be importable
   await pyodide.runPythonAsync(code);
   wireMaterialCards(pyodide);
-  // R4-PL: the More to do panel (robot crew and the rest), added after the game so the page is ready.
-  ["more-panel.js", "more.js"].forEach((src) => {
-    const script = document.createElement("script");
-    script.src = src;
-    script.async = false; // the shell before the tabs
-    document.body.appendChild(script);
-  });
+  loopMountMore(pyodide); // R4-PL, LZ-4: after the game, so the page is ready
   if (window.LoopDaily) window.LoopDaily.mount(pyodide); // GH-7: the "Today's run" button
 
   if (window.GameTutorial) {
