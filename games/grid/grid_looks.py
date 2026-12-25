@@ -37,11 +37,16 @@ def looks_body():
                "nothing about play.")
     for look, name in LOOKS:
         out += btn("look-pick", name, look, pressed=current_look() == look) + " "
-    return out
+    on = runstate.prefs.get("spark") is not False
+    return out + "<br>" + btn("spark-toggle", "Spark the droid: " + ("shown" if on else "hidden"), pressed=on)
+
+
+def _spark(arg, value):
+    set_pref("spark", runstate.prefs.get("spark") is False)
 
 
 def _pick(arg, value):
     set_pref("look", arg)
 
 
-panel("looks-panel", "deck-goals", "Looks", looks_body, actions={"look-pick": _pick})
+panel("looks-panel", "deck-goals", "Looks", looks_body, actions={"look-pick": _pick, "spark-toggle": _spark})
