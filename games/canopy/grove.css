@@ -41,3 +41,8 @@
 @media (prefers-reduced-motion: reduce) { .stag-companion { transition: none; } }
 .ramp-chip { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; font-size: 0.82rem; margin-bottom: 0.5rem; }
 .ramp-chip[hidden] { display: none; }
+.note-pages { list-style: none; margin: 0; padding: 0.5rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 0.4rem; background: #efe6cf; border-radius: 6px; }
+.note-page { display: flex; flex-direction: column; align-items: center; text-align: center; color: #3b3226; font: italic 0.78rem "Bradley Hand", "Segoe Print", cursive; }
+.note-line { fill: none; stroke: #3b3226; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.note-echo { stroke-width: 0.7; opacity: 0.55; }
+.note-blank .note-line { stroke: #a89c84; }

@@ -119,6 +119,7 @@ const CANOPY_EXTRA_SCRIPTS = [
   "grove-cabin.js",
   "grove-stag.js",
   "grove-ramp.js",
+  "grove-notebook.js",
 ];
 
 function loadExtraScripts() {
