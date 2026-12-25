@@ -6,6 +6,7 @@ from js import document
 from drift_model_region import region
 from drift_archive import archive_action
 from drift_advisors import advisor_action, advisors_state_fields, load_advisors, render_advisors
+from drift_community import shape_action
 from drift_decisions import (
     cast_vote_action, emergency_action, emergency_state_fields, emergency_status_text, load_emergency, load_votes,
     render_decision_card, votes_state_fields, votes_status_text,
@@ -128,6 +129,8 @@ def action_from_event(event):
 def handle_action(action):
     """Runs one rendered button's action. Returns the message to announce, or "" when nothing happened."""
     kind, _, arg = str(action).partition(":")
+    if kind == "shape":
+        return shape_action(arg)
     if kind == "toggle" and arg in SYSTEMS:
         return SYSTEMS[arg][3]()
     if kind == "vote":

@@ -6,6 +6,7 @@ import re
 from js import document
 
 import drift_runstate as runstate
+from drift_civics import is_shaped
 from drift_messages import arrival_stream_dot_count
 from drift_model_region import region
 from drift_pages import _read_local_storage_item, _write_local_storage_item
@@ -174,7 +175,7 @@ tier_bests = _load_tier_bests()
 def _maybe_update_tier_best():
     """Called every render. A named tier's best moves up when a round has been played, the run is not assisted
     and the wellbeing score or the net-positive round beats what that tier holds."""
-    if runstate.assisted_run or region.round_number <= 1 or region.atlas_region:  # GI-4: an Atlas start has its own numbers
+    if runstate.assisted_run or region.round_number <= 1 or region.atlas_region or is_shaped(region):  # GI-4: an Atlas start has its own numbers
         return
     tier_id = current_tier_id()
     if tier_id == "custom":

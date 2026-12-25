@@ -9,6 +9,7 @@ from datetime import date
 from js import document
 
 import drift_runstate as runstate
+from drift_civics import is_shaped
 from drift_model_region import region
 from drift_rules import (
     CALENDAR_KINDS, WEEK_BESTS_MAX, WEEK_PREFIX, WEEK_ROUNDS, _finite_number, is_week_id, start_profile, week_key,
@@ -55,7 +56,7 @@ def record_week_best(completed_round):
     score = week_score()
     if score is None:
         return None
-    if runstate.assisted_run:
+    if runstate.assisted_run or is_shaped(region):
         return f"Region of the Week: {score:.1f} average wellbeing (assisted, so it is not kept as your best)."
     key = region.atlas_region[len(WEEK_PREFIX):]
     old = week_bests.get(key)

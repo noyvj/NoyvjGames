@@ -45,6 +45,7 @@ from drift_undo import _reset_undo_state
 _PART_NAMES = (
     "drift_runstate",
     "drift_rules",
+    "drift_civics",
     "drift_model_region",
     "drift_regional",
     "drift_trendgraph",
@@ -72,6 +73,7 @@ _PART_NAMES = (
     "drift_grants",
     "drift_advisors",
     "drift_decisions",
+    "drift_community",
     "drift_legacy",
     "drift_mentor",
     "drift_dual",
@@ -225,7 +227,8 @@ def setup():
             "click", create_proxy(_make_trend_layer_handler(layer_key))
         )
     for body_id in ("extras-body", "decision-card", "advisors-body", "collection-list", "dual-body", "legacy-body", "slot-bar", "district-body",
-                    "legacy-capacity"):
+                    "legacy-capacity",
+                    "shape-picker"):
         document.getElementById(body_id).addEventListener("click", create_proxy(on_systems_click))
     document.getElementById("summary-copy-area").hidden = True
     for select_id in ("scrubber-round-select", "scrubber-decision-select"):  # GI-10

@@ -3,6 +3,7 @@
 import copy
 
 import drift_runstate as runstate
+from drift_civics import new_civics, shape_multiplier
 from drift_rules import (
     ACCELERATED_SEVERITY_MULTIPLIER, ARRIVALS_PER_SEVERITY_POINT, AUTOPILOT_DEFAULT_RULES,
     BACKGROUND_SEVERITY_RISE_PER_ROUND, BASE_ARRIVALS_PER_ROUND, BASE_REGIONAL_INCOME_PER_ROUND,
@@ -139,6 +140,7 @@ class RegionState:
         # GI-4: the Region Atlas start (None = the home region) and the income per round that start earns.
         self.atlas_region = None
         self.base_income = BASE_REGIONAL_INCOME_PER_ROUND
+        self.civics = new_civics()  # R4-DR: arrival shape and the rest of drift_civics
         self.lucky_enabled = False  # GI-16
         self.lucky_homes = 0  # free Housing builds received (not counted as invested)
         self.lucky_last = None  # [round, kind] of the latest windfall, for the message (not saved)
@@ -536,6 +538,7 @@ class RegionState:
             base *= SECOND_WAVE_ARRIVALS_MULTIPLIER
         base *= self._event_arrivals_multiplier()
         base *= self._season_arrivals_multiplier()  # GI-24
+        base *= shape_multiplier(self.civics["shape"], self.round_number)  # DR-6
         base *= LEGACY_HARD_ARRIVALS[self.hard_mode]  # GI-9
         return base + self.spillover_arrivals
 

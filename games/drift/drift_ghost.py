@@ -13,6 +13,7 @@ import ghost as ghost_lib
 from js import document
 
 import drift_runstate as runstate
+from drift_civics import is_shaped
 from drift_model_region import region
 from drift_pages import _read_local_storage_item, _write_local_storage_item
 
@@ -55,7 +56,7 @@ runstate.ghost_baseline = runstate.ghost_best  # what this session races (fixed 
 
 
 def ghost_eligible():
-    return not runstate.assisted_run and not region.atlas_region
+    return not runstate.assisted_run and not region.atlas_region and not is_shaped(region)
 
 
 def ghost_enabled():

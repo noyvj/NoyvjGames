@@ -8,6 +8,7 @@ import drift_runstate as runstate
 from drift_achievements import achievement_ids_earned, announce
 from drift_assist import _assist_state_fields, _load_assist_state
 from drift_calendar import _reset_civic_notes
+from drift_civics import civics_state_fields, load_civics
 from drift_extras import load_systems, systems_state_fields
 from drift_legacy import legacy_state_fields, load_legacy
 from drift_mentor import load_mentor, mentor_state_fields
@@ -82,6 +83,7 @@ def get_state():
         **systems_state_fields(),
         **legacy_state_fields(),
         **mentor_state_fields(),
+        **civics_state_fields(region),
         **slots_state_fields(),  # I-6
         "coda_visible": runstate.coda_visible,
         "info_page_open": runstate.info_page_open,
@@ -256,6 +258,7 @@ def load_state(data):
     load_systems(data)
     load_legacy(data)
     load_mentor(data)
+    load_civics(region, data)
     load_slots(data)  # I-6
     _after_load_batch3()
     autopilot_log.clear()

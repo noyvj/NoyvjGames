@@ -3,6 +3,7 @@
 from js import document
 
 from drift_model_region import RegionState
+from drift_civics import shape_multiplier
 from drift_rules import (
     ACCELERATED_SEVERITY_MULTIPLIER, ARRIVALS_PER_SEVERITY_POINT, BACKGROUND_SEVERITY_RISE_PER_ROUND,
     BASE_ARRIVALS_PER_ROUND, INVEST_COST, MODEL_REGION_WELLBEING_SCORE, STRAIN_LEVEL_THRESHOLDS,
@@ -206,8 +207,9 @@ def session_milestone_message(region_state):
 # this recomputes as though it had been on/off for the whole run, since
 # it's a passive ambient contrast, not a precise parallel save).
 def _simulate_control_region(round_number, accelerated_severity_enabled, calendar_enabled=False, seasons_enabled=False,
-                             hard_mode=0, atlas_region=None):
+                             hard_mode=0, atlas_region=None, arrival_shape="steady"):
     control = RegionState()
+    control.civics["shape"] = arrival_shape  # DR-6: the same pattern of arrivals as yours
     if atlas_region:  # GI-4: the same starting pressure as yours, with nothing ever built
         control.apply_atlas(atlas_region)
         control.capacity = dict.fromkeys(control.capacity, 0.0)
@@ -249,10 +251,10 @@ def _rival_buys(rival_region, rival):
 
 
 def simulate_rival(rival_id, round_number, accelerated_severity_enabled, calendar_enabled=False, seasons_enabled=False,
-                   hard_mode=0):
+                   hard_mode=0, arrival_shape="steady"):
     """The rival region as it stands at the start of `round_number` (cached; a cached run is only ever extended)."""
     rival = RIVAL_BY_ID[rival_id]
-    key = (rival_id, bool(accelerated_severity_enabled), bool(calendar_enabled), bool(seasons_enabled), hard_mode)
+    key = (rival_id, bool(accelerated_severity_enabled), bool(calendar_enabled), bool(seasons_enabled), hard_mode, arrival_shape)
     sim = _rival_cache.get(key)
     if sim is None or sim.round_number > round_number:
         sim = RegionState()
@@ -261,6 +263,7 @@ def simulate_rival(rival_id, round_number, accelerated_severity_enabled, calenda
         sim.calendar_enabled = bool(calendar_enabled)
         sim.seasons_enabled = bool(seasons_enabled)  # GI-24: the same seasons as yours
         sim.hard_mode = hard_mode  # GI-9
+        sim.civics["shape"] = arrival_shape  # DR-6
         _rival_cache[key] = sim
     while sim.round_number < round_number:
         _rival_buys(sim, rival)
@@ -281,7 +284,8 @@ def rivals_standings(region_state):
              "net_positive": by_60(region_state.net_positive_round)}]
     for rival in RIVALS:
         sim = simulate_rival(rival["id"], RIVALS_CARD_ROUND + 1, region_state.accelerated_severity_enabled,
-                             region_state.calendar_enabled, region_state.seasons_enabled, region_state.hard_mode)
+                             region_state.calendar_enabled, region_state.seasons_enabled, region_state.hard_mode,
+                             region_state.civics["shape"])
         rows.append({"name": rival["name"], "you": False, "thriving": by_60(sim.thriving_round),
                      "net_positive": by_60(sim.net_positive_round)})
     never = RIVALS_CARD_ROUND + 1
@@ -341,6 +345,7 @@ def forecast_arrivals(region_state, rounds=FORECAST_ROUNDS):
         base = BASE_ARRIVALS_PER_ROUND + severity * ARRIVALS_PER_SEVERITY_POINT
         if region_state.seasons_enabled:  # GI-24
             base *= season_for_round(region_state.round_number + step)["arrivals_mult"]
+        base *= shape_multiplier(region_state.civics["shape"], region_state.round_number + step)  # DR-6
         out.append(base)
         severity += rise
     return out

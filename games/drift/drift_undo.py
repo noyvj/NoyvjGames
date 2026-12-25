@@ -243,6 +243,7 @@ def replay_region(source, log=None):
     sim.calendar_enabled = source.calendar_enabled
     sim.seasons_enabled = source.seasons_enabled
     sim.lucky_enabled = source.lucky_enabled  # GI-16
+    sim.civics["shape"] = source.civics["shape"]  # DR-6
     sim.apply_legacy(source.legacy_perks, source.hard_mode)
     if source.crisis_start_enabled:
         sim.set_crisis_start(True)
