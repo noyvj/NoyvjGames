@@ -70,3 +70,11 @@ html[data-reduced-motion="true"] .night-beam { animation: none; }
 @media (prefers-reduced-motion: reduce) { .lapse-sky, .lapse-sun { animation: none; } .lapse-lines li, .lapse-water { animation: none; opacity: 0.9; } }
 html[data-reduced-motion="true"] .lapse-sky, html[data-reduced-motion="true"] .lapse-sun { animation: none; }
 html[data-reduced-motion="true"] .lapse-lines li, html[data-reduced-motion="true"] .lapse-water { animation: none; opacity: 0.9; }
+
+/* R4-PI-20 nautical chart */
+.compass-rose { width: 6rem; display: block; margin: 0 auto; }
+.coastline-grid--chart { position: relative; background: #efe3c2 !important; padding: 0.3rem; border: 2px solid #3b2f1e; border-radius: 6px 14px 8px 12px / 12px 6px 14px 8px; }
+.coastline-grid--chart .coastline-tile { border: 1px solid #3b2f1e; border-radius: 3px 7px 4px 6px / 6px 3px 7px 4px; filter: sepia(0.5); }
+.coastline-grid--chart .coastline-land { background: #e6d3a3 !important; }
+.coastline-grid--chart .coastline-flooded { background: repeating-linear-gradient(-20deg, #cfdfe0 0 5px, #5b7c8a 5px 6px) !important; }
+.coastline-grid--chart::after { content: ""; position: absolute; right: 2px; bottom: 2px; width: 3.5rem; height: 3.5rem; pointer-events: none; opacity: 0.85; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%233b2f1e'%3E%3Cpath d='M50 4 58 42 50 50 42 42Z M96 50 58 58 50 50 58 42Z M50 96 42 58 50 50 58 58Z M4 50 42 42 50 50 42 58Z'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='%233b2f1e'/%3E%3C/svg%3E") center/contain no-repeat; }

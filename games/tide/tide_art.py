@@ -103,7 +103,7 @@ def decorate_coast(state):
     grid = document.getElementById("coastline-grid")
     if grid is None:
         return
-    marks = "coastline-grid--night" if hget(state, "night") else ""
+    marks = " ".join(name for name, on in (("coastline-grid--night", hget(state, "night")), ("coastline-grid--chart", hget(state, "chart"))) if on)
     grid.className = " ".join(part for part in (grid.className, marks) if part)
     for row in fogged_rows(state):
         for col in range(COASTLINE_COLS):
@@ -156,3 +156,30 @@ def watch_act(state, name, arg):
 
 
 section("lapse", "views", "Harbour watch", "Your planned seasons pass from sunrise to sunset. Calm, and nothing to do.", watch_body, watch_act)
+
+
+# ---- R4-PI-20 hand-drawn nautical chart look -----------------------------------
+field("chart", False, c_bool)
+
+
+def compass_rose_svg():
+    points = "".join(
+        f'<polygon points="50,{8 if a % 90 == 0 else 22} 56,44 50,50 44,44" transform="rotate({a} 50 50)" fill="{"#3b2f1e" if a % 90 == 0 else "#8a7657"}"/>'
+        for a in range(0, 360, 45))
+    letters = "".join(f'<text x="{x}" y="{y}" font-size="11" text-anchor="middle" fill="currentColor">{t}</text>'
+                      for t, x, y in (("N", 50, 8), ("E", 96, 54), ("S", 50, 100), ("W", 5, 54)))
+    return f'<svg viewBox="0 0 100 102" class="compass-rose" role="img" aria-label="A compass rose">{points}{letters}</svg>'
+
+
+def chart_body(state):
+    on = hget(state, "chart")
+    return (compass_rose_svg() + note("Draws the coast like an old sea chart: ink, paper and hatched water. The same information, a different hand.")
+            + f'<div class="hb-row">{button("chart", "toggle", "Chart look: on" if on else "Chart look: off", pressed=on)}</div>')
+
+
+def chart_act(state, name, arg):
+    hset(state, "chart", not hget(state, "chart"))
+    return "Chart look on." if hget(state, "chart") else "Chart look off."
+
+
+section("chart", "views", "Nautical chart", "A hand-drawn chart look for the coastline, with a compass rose.", chart_body, chart_act)

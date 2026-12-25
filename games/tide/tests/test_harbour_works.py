@@ -375,3 +375,9 @@ def test_harbour_watch_plays_the_plan_without_spending(game_env):
     assert "Planned season 1" in html and "lapse-sun" in html
     assert state.funds == 300 and state.season == 1 and m.runstate.state is state
     m.planner_plan[0]["adaptation"] = 0
+
+
+def test_chart_look_marks_the_coast_and_draws_a_compass(game_env):
+    click(game_env, "chart:toggle")
+    assert "coastline-grid--chart" in game_env.elements["coastline-grid"].className
+    assert "compass-rose" in game_env.elements["hb-chart-body"].innerHTML
