@@ -144,6 +144,20 @@ EXPECTED_ROUTES = [
     ("POST", "/users/me/coop/join"),
     ("POST", "/users/me/coop/{world_id}/turn"),
     ("DELETE", "/users/me/coop/{world_id}"),
+    ("GET", "/users/me/grove"),
+    ("POST", "/users/me/grove"),
+    ("POST", "/users/me/grove/join"),
+    ("POST", "/users/me/grove/{grove_id}/act"),
+    ("POST", "/users/me/grove/{grove_id}/help"),
+    ("DELETE", "/users/me/grove/{grove_id}"),
+    ("GET", "/users/me/bottles"),
+    ("POST", "/users/me/bottles"),
+    ("DELETE", "/users/me/bottles/{code}"),
+    ("GET", "/bottles/{code}"),
+    ("GET", "/users/me/badge-card"),
+    ("PUT", "/users/me/badge-card"),
+    ("DELETE", "/users/me/badge-card"),
+    ("GET", "/badge-cards/{code}"),
 ]
 
 

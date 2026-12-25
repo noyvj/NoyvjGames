@@ -34,6 +34,8 @@ Rule for the page parts: state used by more than one part lives on the object (`
 - **Do not**: invent a view key or an action name (copy it from the lists above); look up an element id in JS that `index.html` or a JS builder does not create; rebind `S`, `SETS`, `SET_ORDER` or `LOAD_PROBLEMS` (change them in place); use `random`, a clock or the network in the engine; reveal an answer or `confidence` in a puzzle view before it is finished.
 
 ## Page extras
+`badges.js` (R4-CLP-9, friends' badges) is separate from the app parts because it is the one game script that calls the server (`app/badges.py`, only for the `#badges-panel`): an emblem and finished set ids under a code; friend codes live in localStorage `chronicle-friends-v1`, never the save. `app-34-finished.js` writes the finished set ids on the panel for it. A new set needs its id in `SET_NAMES` there and in `SET_IDS` in `app/badges.py`. Test `tests/test_badges_browser.py`.
+
 Desktop/phone extras (R4-CLPC, R4-CLMO) and the "made for you" features (R4-CLP) are described in `NOTES.md`; read it before editing `app-5-*.js` and later parts.
 
 ## One-line pitch

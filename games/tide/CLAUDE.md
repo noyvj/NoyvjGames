@@ -49,6 +49,7 @@ You run a coastal settlement, balancing fishing/industry output against ocean he
 
 | File | Holds (ask for it when you change...) |
 |------|------|
+| `bottles.js` | R4-PI-21 bottle messages (plain JS, `#bottle-panel`): a shell and an icon note from fixed lists under a code (`app/bottles.py`); link `index.html#bottle=CODE`; the opened shelf is localStorage `tide-bottles-v1`, never a save. Test `tests/test_bottles_browser.py`. |
 | `game.py` | Entry point. Imports the parts, re-exports every name (`game.<name>` still works for tests and the page), forwards live state, and `setup()` wires the buttons. Ask for it only to add a button listener. |
 | `tide_rules.py` | Fixed numbers and tables: costs, thresholds, tiers, the five coastlines (`COASTLINES`), crew, workshop ranges, storm and market numbers, storage keys, `INVEST_LABELS`, `sea_level_wave_cue_duration`. |
 | `tide_runstate.py` | The variables that get REPLACED while playing (`state` = the live `SettlementState`, `almanac`, panel-open flags, ticker and ledger filters, library picks, planner length ...) and `LIVE_NAMES`. |
