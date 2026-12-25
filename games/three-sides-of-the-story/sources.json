@@ -1,0 +1,138 @@
+{
+  "game": "three-sides-of-the-story",
+  "updated": "2026-12-25",
+  "research": [
+    {
+      "title": "Water use (AQUASTAT)",
+      "by": "Food and Agriculture Organization of the United Nations",
+      "url": "https://www.fao.org/aquastat/en/overview/methodology/water-use/",
+      "read": "2026-12-25",
+      "note": "Two fact cards on the share of fresh water withdrawn by farming, industry and towns, worldwide and as an average of countries."
+    },
+    {
+      "title": "Drinking-water fact sheet",
+      "by": "World Health Organization",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/drinking-water",
+      "read": "2026-12-25",
+      "note": "Two fact cards: how many people lived with water stress in 2022, and infection risk where clinics have poor water."
+    },
+    {
+      "title": "Water scarcity",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Water_scarcity",
+      "read": "2026-12-25",
+      "note": "Fact cards on how many face severe scarcity, the 1,700 cubic metre water-stress yardstick, and physical against economic scarcity."
+    },
+    {
+      "title": "Non-revenue water",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Non-revenue_water",
+      "read": "2026-12-25",
+      "note": "Fact cards on non-revenue water, the World Bank's suggested ceiling and the share of losses from theft and meters."
+    },
+    {
+      "title": "Drip irrigation",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Drip_irrigation",
+      "read": "2026-12-25",
+      "note": "Fact cards on how drip irrigation works and how few farmers used it in 2023."
+    },
+    {
+      "title": "Water restriction",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Water_restriction",
+      "read": "2026-12-25",
+      "note": "Fact cards on warnings before fines and on odd and even watering days."
+    },
+    {
+      "title": "Boil-water advisory",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Boil-water_advisory",
+      "read": "2026-12-25",
+      "note": "Fact cards on how long to boil, the longer time at height and what sets off a boil-water notice."
+    },
+    {
+      "title": "Turbidity",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Turbidity",
+      "read": "2026-12-25",
+      "note": "Fact cards on what turbidity is, why it matters for disinfection and ultraviolet, and a US limit."
+    },
+    {
+      "title": "Autoclave",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Autoclave",
+      "read": "2026-12-25",
+      "note": "Fact cards on a typical steriliser cycle and why load size changes it."
+    },
+    {
+      "title": "Drought",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Drought",
+      "read": "2026-12-25",
+      "note": "Fact cards on the kinds of drought and an FAO estimate of drought damage."
+    },
+    {
+      "title": "Water metering",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Water_metering",
+      "read": "2026-12-25",
+      "note": "Fact cards on the leak dial on mechanical meters and smart meters flagging constant flow."
+    },
+    {
+      "title": "Leak detection",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Leak_detection",
+      "read": "2026-12-25",
+      "note": "Fact cards on surface signs of a leak and listening for one with ground microphones."
+    },
+    {
+      "title": "Deficit irrigation",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Deficit_irrigation",
+      "read": "2026-12-25",
+      "note": "Fact cards on deficit irrigation and what it trades away."
+    },
+    {
+      "title": "Reservoir",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Reservoir",
+      "read": "2026-12-25",
+      "note": "A fact card on the water below a reservoir's outlets."
+    },
+    {
+      "title": "Well",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Well",
+      "read": "2026-12-25",
+      "note": "Fact cards on hand-dug wells being shallow and easy to contaminate."
+    },
+    {
+      "title": "Water chlorination",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Water_chlorination",
+      "read": "2026-12-25",
+      "note": "Fact cards on the first town chlorinated throughout and on chlorine by-products."
+    }
+  ],
+  "inspiration": [
+    {
+      "title": "Lifeline",
+      "kind": "game",
+      "note": "The shape of a story told as short messages with a few answers each time. Three Sides adds no waiting timer, a free rewind and three people living the same week."
+    }
+  ],
+  "other": [
+    {
+      "title": "Pyodide",
+      "by": "The Pyodide project",
+      "url": "https://pyodide.org/",
+      "note": "Runs the game's Python rules in the browser through WebAssembly (version 0.26.4, loaded from a CDN), so the game needs no server of its own and no build step."
+    },
+    {
+      "title": "Generated sound (Web Audio)",
+      "by": "this project",
+      "note": "The optional chimes for achievements and finished levels are generated in code with the browser's Web Audio API, from plain sine tones. Sound is off unless you turn it on; there are no audio files and nothing is downloaded."
+    }
+  ]
+}
