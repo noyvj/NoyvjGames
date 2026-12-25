@@ -3,11 +3,9 @@ water, and helping others). R4-PN-30, the banter pack (friendly things to say in
 Part of the split of the old single-file game.py: see "File map" in games/champ-de-mots/CLAUDE.md.
 """
 
-import random
-
 from champ_extras import ui_button, ui_text
 from champ_growth import plot_for_fr
-from champ_mine import Run, choice_question, register_tool
+from champ_mine import Run, choice_question, new_rng, register_tool
 
 
 RIGHTS = (
@@ -86,7 +84,7 @@ rights_run = Run("rights", "rights")
 
 
 def start_rights():
-    return rights_run.start(pack_questions("Everyday rights", RIGHTS, random.Random()))
+    return rights_run.start(pack_questions("Everyday rights", RIGHTS, new_rng()))
 
 
 register_tool("rights", "Everyday rights pack", "🤝", "Games",
@@ -124,7 +122,7 @@ banter_run = Run("banter", "banter")
 
 
 def start_banter():
-    return banter_run.start(pack_questions("Banter", BANTER, random.Random()))
+    return banter_run.start(pack_questions("Banter", BANTER, new_rng()))
 
 
 register_tool("banter", "Banter pack", "😜", "Games",

@@ -4,6 +4,8 @@ any, is saved inside the save's "mine" key only when it is not the default. Run 
 Part of the split of the old single-file game.py: see "File map" in games/champ-de-mots/CLAUDE.md.
 """
 
+import random
+
 from js import document
 from pyodide.ffi import create_proxy
 
@@ -106,6 +108,11 @@ def known_plots(raw, limit=1000):
         if isinstance(plot_id, str) and plot_id in state.plots_by_id and plot_id not in ids:
             ids.append(plot_id)
     return ids[:limit]
+
+
+def new_rng(seed=None):
+    """The one place the "Made for you" tools draw randomness: unseeded for a fresh set, seeded to repeat one."""
+    return random.Random(seed)
 
 
 def today_key():

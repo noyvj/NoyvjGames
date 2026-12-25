@@ -3,10 +3,8 @@
 Part of the split of the old single-file game.py: see "File map" in games/champ-de-mots/CLAUDE.md.
 """
 
-import random
-
 from champ_extras import ui_button, ui_text
-from champ_mine import register_tool, water_words
+from champ_mine import new_rng, register_tool, water_words
 from champ_points import record_practice
 
 
@@ -50,7 +48,7 @@ crate = {"room": "bedroom", "placed": {}, "note": "", "rooms_done": []}
 def order(room):
     """The order things come out of the box: mixed, and the same each time."""
     indices = list(range(len(ROOMS[room][3])))
-    random.Random(room).shuffle(indices)
+    new_rng(room).shuffle(indices)
     return indices
 
 
@@ -64,7 +62,7 @@ def next_item(room):
 
 def choices_for(room, index):
     items = ROOMS[room][3]
-    rng = random.Random(f"{room}-{index}")
+    rng = new_rng(f"{room}-{index}")
     others = rng.sample([item[1] for i, item in enumerate(items) if i != index], 2)
     found = [items[index][1], items[index][2], *others]
     rng.shuffle(found)

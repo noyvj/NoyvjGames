@@ -3,11 +3,10 @@ with each night's count kept so the steady growth shows.
 Part of the split of the old single-file game.py: see "File map" in games/champ-de-mots/CLAUDE.md.
 """
 
-import random
 import zlib
 
 from champ_extras import ui_button, ui_text
-from champ_mine import Run, known_plots, plot_french, plot_question, register_tool, today_key, whole
+from champ_mine import Run, known_plots, new_rng, plot_french, plot_question, register_tool, today_key, whole
 from champ_model import is_due, state
 
 
@@ -19,7 +18,7 @@ def word_plots():
 def questions_for(plots, rng=None, typed=False):
     """[(question, plot_id)] for these plots. Without `rng` each plot's question is seeded by its own id, so it is the
     same every time."""
-    return [(plot_question(p, rng or random.Random(zlib.crc32(p.plot_id.encode("utf-8"))), typed=typed), p.plot_id)
+    return [(plot_question(p, rng or new_rng(zlib.crc32(p.plot_id.encode("utf-8"))), typed=typed), p.plot_id)
             for p in plots]
 
 
@@ -146,7 +145,7 @@ def _stage_done(run):
 def start_stage(stage):
     if stage not in [s[0] for s in MARATHON_STAGES]:
         return False
-    rng = random.Random()
+    rng = new_rng()
     marathon["stage"] = stage
     return marathon_run.start(questions_for(marathon_plots(stage, rng), rng, typed=stage != "new"), _stage_done)
 
@@ -218,7 +217,7 @@ def half_plots(rng):
 
 
 def start_half():
-    rng = random.Random()
+    rng = new_rng()
     return half_run.start(questions_for(half_plots(rng), rng, typed=False))
 
 

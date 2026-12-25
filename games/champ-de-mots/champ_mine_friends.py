@@ -4,12 +4,10 @@ code a friend pastes into their own farm).
 Part of the split of the old single-file game.py: see "File map" in games/champ-de-mots/CLAUDE.md.
 """
 
-import random
-
 from js import document
 
 from champ_extras import ui_button, ui_text
-from champ_mine import STRIP, Run, choice_question, register_tool, whole
+from champ_mine import STRIP, Run, choice_question, new_rng, register_tool, whole
 from champ_model import state
 
 
@@ -35,7 +33,7 @@ duet_run = Run("duet", "duet")
 
 def make_code(rng=None):
     """DUET-<weeks covered>-<five letters>; the weeks follow how far this farm has been planted."""
-    rng = rng or random.Random()
+    rng = rng or new_rng()
     planted = [p.sequence for p in state.plots if p.last_reviewed is not None]
     weeks = max(2, max(planted, default=2))
     return f"DUET-{weeks:02d}-" + "".join(rng.choice(CODE_LETTERS) for _ in range(5))
@@ -67,13 +65,13 @@ def duet_words(code):
         if french and english and french not in seen and english not in seen:
             seen.update((french, english))
             pool.append((plot.plot_id, french, english))
-    return random.Random(read[0]).sample(pool, min(DUET_SIZE, len(pool)))
+    return new_rng(read[0]).sample(pool, min(DUET_SIZE, len(pool)))
 
 
 def duet_questions(code, seat):
     words = duet_words(code)
     mine, theirs = (1, 2) if seat == "fr" else (2, 1)
-    rng = random.Random(f"{code}-{seat}")
+    rng = new_rng(f"{code}-{seat}")
     items = []
     for word in words:
         others = [w[theirs] for w in words if w is not word]

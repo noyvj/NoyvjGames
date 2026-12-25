@@ -4,14 +4,12 @@ board can be finished.
 Part of the split of the old single-file game.py: see "File map" in games/champ-de-mots/CLAUDE.md.
 """
 
-import random
-
 from js import document
 from pyodide.ffi import create_proxy
 
 import champ_extras
 from champ_extras import ui_button, ui_text
-from champ_mine import register_tool, water_words, whole
+from champ_mine import new_rng, register_tool, water_words, whole
 from champ_model import state
 from champ_points import record_practice
 
@@ -59,7 +57,7 @@ def short_words():
 
 def new_board(index, rng=None):
     """Set up layout `index`, using planted words first."""
-    rng = rng or random.Random()
+    rng = rng or new_rng()
     words = short_words()
     planted = [w for w in words if state.plots_by_id[w[0]].last_reviewed is not None]
     pairs = rng.sample(planted, 4) if len(planted) >= 4 else planted + rng.sample(

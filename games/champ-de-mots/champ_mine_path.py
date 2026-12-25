@@ -3,10 +3,8 @@ on the road to the exam.
 Part of the split of the old single-file game.py: see "File map" in games/champ-de-mots/CLAUDE.md.
 """
 
-import random
-
 from champ_extras import ui_button, ui_text
-from champ_mine import Run, register_tool, whole
+from champ_mine import Run, new_rng, register_tool, whole
 from champ_mine_routines import hardness, questions_for
 from champ_model import is_due, state
 from champ_planner import exam_days_left
@@ -34,7 +32,7 @@ def _lay_stone(run):
 
 
 def start_quest():
-    rng = random.Random()
+    rng = new_rng()
     return path_run.start(questions_for(quest_plots(rng), rng), _lay_stone)
 
 

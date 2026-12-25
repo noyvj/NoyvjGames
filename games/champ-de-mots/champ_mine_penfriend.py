@@ -4,10 +4,8 @@ again. Hand-written dialogue.
 Part of the split of the old single-file game.py: see "File map" in games/champ-de-mots/CLAUDE.md.
 """
 
-import random
-
 from champ_extras import ui_button, ui_text
-from champ_mine import register_tool, water_words
+from champ_mine import new_rng, register_tool, water_words
 from champ_points import record_practice
 
 
@@ -113,7 +111,7 @@ def open_thread(thread):
 def replies(thread, node):
     """The node's replies in a fixed mixed order, so the right one is not always first."""
     options = list(NODES[thread][node][2])
-    random.Random(f"{thread}-{node}").shuffle(options)
+    new_rng(f"{thread}-{node}").shuffle(options)
     return options
 
 

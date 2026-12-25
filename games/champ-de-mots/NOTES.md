@@ -1240,3 +1240,37 @@ Uses the panel kit of "L-section tools" above plus `champ_quiz.render_question` 
 **Minigames.** `champ_gendergarden.py`, `champ_remix.py`, `champ_pinball.py`, `champ_semmap.py` are extras-kit panels (keys `gg`, `remix`, `pinball`, `semmap`) styled by `mg.css`, which may animate (the farm stylesheets may not). Pinball sentences are written out by hand; Remix rewrites use only the regular -er verbs in its `VERBS` list. Add a sentence or verb only when its French is certain.
 
 **Save keys** (written only once used, so older saves load unchanged): `plot_answers`, `gender_garden`, `week_play` (right minigame answers per week, `champ_growth.note_week_play`).
+
+## R4-PN: the "Made for you" tools (2026-12-26)
+
+Everything sits behind one button (`#mine-toggle-button`, panel `#mine-panel`) with a small strip above the farm
+(`#mine-strip`), because `index.html` is close to its size cap. The panel and every tool are built from Python.
+
+| Module | Items |
+|--------|-------|
+| `champ_mine.py` | the kit: `register_tool`, `Run` (question sets), `water_words`, `ui_select`, the strip |
+| `champ_mine_goals.py` | PN-1 three standing goals |
+| `champ_mine_collect.py` | PN-2 greenhouse, PN-12 jars, PN-25 rule cards |
+| `champ_mine_looks.py` | PN-4 Moonlit, PN-8 robot, PN-17 Hydroponic bay, PN-18 crow, PN-27 calm farm |
+| `champ_mine_routines.py` | PN-5 bedtime ten, PN-6 marathon, PN-29 half-listening |
+| `champ_mine_penfriend.py` | PN-7 pen-friend |
+| `champ_mine_verbs.py` | PN-9 verb compiler |
+| `champ_mine_flow.py` | PN-10 word flow boards |
+| `champ_mine_gates.py` | PN-11 grammar rule board |
+| `champ_mine_friends.py` | PN-13 two-person translation, PN-14 cheer cards (pasted codes, no server) |
+| `champ_mine_breaks.py` | PN-15 welcome-back walk, PN-16 memory fog |
+| `champ_mine_badges.py` | PN-20 smart routes, PN-21 words seen, PN-28 course completion |
+| `champ_mine_phrases.py` | PN-22 rights pack, PN-30 banter pack |
+| `champ_mine_path.py` | PN-23 path stones |
+| `champ_mine_guide.py` | PN-24 suggestion on request |
+| `champ_mine_crate.py` | PN-26 unpack the crate |
+
+**Save.** `get_state()["mine"]` is a dict of tool key to whatever that tool's `save()` returns; a tool with nothing
+saved is left out, and the key is left out when empty, so older saves load unchanged. `load(raw)` must accept anything.
+Looks (farm look, robot, crow, fog, calm) are per-device preferences, not part of the save.
+
+**Hooks added for these.** `champ_arrange.PLOT_MARKS` (extra plot class and tooltip), `champ_points.practice_listeners`,
+`champ_proficiency.test_listeners`, `champ_minigames_core.route_listeners`, `champ_mine.ROUTES`.
+
+**Not built.** PN-3 and PN-19 wait on the owner. PN-13 and PN-14 were tagged for a backend and work with codes instead.
+
