@@ -9,9 +9,12 @@ const TIDE_PY_MODULES = [
   "tide_trialdata.py",
   "tide_bridge.py",
   "tide_prefs.py",
+  "tide_keep.py",
   "tide_model_town.py",
   "tide_model_economy.py",
   "tide_model_extras.py",
+  "tide_stories.py",
+  "tide_model_coast.py",
   "tide_model_season.py",
   "tide_coastline.py",
   "tide_library.py",
@@ -39,6 +42,23 @@ const TIDE_PY_MODULES = [
   "tide_workshop.py",
   "tide_events.py",
   "tide_savestate.py",
+  "tide_sec_works.py",
+  "tide_harbour.py",
+  "tide_art.py",
+  "tide_shelves.py",
+  "tide_radio.py",
+  "tide_friend.py",
+  "tide_warden.py",
+  "tide_bench.py",
+  "tide_puzzles.py",
+  "tide_beach.py",
+  "tide_residents.py",
+  "tide_lens.py",
+  "tide_routine.py",
+  "tide_flags.py",
+  "tide_gears.py",
+  "tide_section.py",
+  "tide_coast3d.py",
   "tide_renderer.py",
   "tide_loading.py",
   "tide_actions.py",
@@ -98,6 +118,8 @@ async function main() {
   ]);
   window.ACHIEVEMENTS_JSON = achievementsJson;
   window.CHANGELOG_JSON = changelogJson;
+  window.SPECIMENS_JSON = await fetch("data/specimens.json").then((response) => (response.ok ? response.text() : undefined));
+  window.SEA_LEVEL_JSON = await fetch("data/sea_level_pathways.json").then((response) => (response.ok ? response.text() : undefined));
   await pyodide.runPythonAsync(code);
 
   if (window.GameTutorial) {

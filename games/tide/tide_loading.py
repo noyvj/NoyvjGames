@@ -3,6 +3,7 @@
 import copy
 
 import tide_runstate as runstate
+from tide_keep import keep_merge, load_harbour
 from tide_achievements import _earned_snapshot
 from tide_almanac import almanac_resync
 from tide_bridge import _clamped_int, _finite_number
@@ -331,6 +332,8 @@ def load_state(data):
         for item in saved_crew:
             if item in CREW and item not in runstate.state.crew and len(runstate.state.crew) < CREW_MAX:
                 runstate.state.crew.append(item)
+    load_harbour(runstate.state, data.get("harbour"))  # harbour works: absent or bad means all defaults
+    keep_merge(data.get("keep"))
     saved_reef = data.get("reef")  # GD-7: anything but a list of REEF_TILES whole numbers from -1 to 3 leaves an empty reef
     runstate.state.reef = [0] * REEF_TILES
     if (isinstance(saved_reef, list) and len(saved_reef) == REEF_TILES

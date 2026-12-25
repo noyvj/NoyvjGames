@@ -138,6 +138,15 @@
       "label": "🏝️ Harbour boards"
     },
     {
+      "id": "pc-harbour-panel",
+      "title": "Harbour works, life, puzzles and views",
+      "members": [
+        "#tide-harbour"
+      ],
+      "group": "Game",
+      "label": "⚓ Harbour works and puzzles"
+    },
+    {
       "id": "pc-status-panel",
       "title": "Status, graphs and history",
       "members": [
@@ -194,6 +203,7 @@
     ],
     "stagebar": [
       ".sea-scenario-label",
+      "#sea-pathway-note",
       "#forecast-line",
       "#easy-tip"
     ],

@@ -99,9 +99,11 @@
 <script src="ui.js" defer></script>
 <link rel="stylesheet" href="coast.css">
 <link rel="stylesheet" href="phone.css">
+<link rel="stylesheet" href="harbour.css">
 <script src="coast-build.js" defer></script>
 <script src="pc-tools.js" defer></script>
 <script src="phone.js" defer></script>
+<script src="harbour.js" defer></script>
 <!-- AdSense: placeholder client ID until application is approved -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
@@ -555,6 +557,7 @@
           <option value="severe">Severe (high-emissions pathway, 6.5/season)</option>
         </select>
       </label>
+      <p id="sea-pathway-note" class="comparison-message"></p>
       <!-- D-8: named coastlines (elevation, heritage, economy, storms); locked once the first season is played. -->
       <label class="sea-scenario-label" for="coastline-select" title="Choose the shape of the coast before the first season: each has its own elevation, heritage sites, economy and storm rhythm. Locked once the first season is played.">Coastline
         <select id="coastline-select">
@@ -566,6 +569,7 @@
         </select>
       </label>
       <p id="coastline-blurb" class="comparison-message coastline-blurb"></p>
+      <div id="coast-previews"></div>
       <p id="damage-display" class="status-line">Cumulative damage: 0</p>
       <p id="damage-saved-display" class="comparison-message">No adaptation investment yet — every season of sea-level rise is hitting at full force.</p>
       <p id="damage-trend-display" class="comparison-message">Not enough seasons yet to show a trend.</p>
@@ -616,6 +620,7 @@
     </div>
 
     <div id="tide-boards" data-mview="coast"></div>
+    <div id="tide-harbour" data-mview="coast"></div>
     <p id="community-index" data-mview="coast" class="comparison-message" hidden></p>
     <!-- R-30: how many coastline rows players keep dry, from the community average (game.py set_community_coastline). -->
     <p id="coastline-community" data-mview="coast" class="comparison-message" hidden></p>

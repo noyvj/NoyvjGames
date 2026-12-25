@@ -1,6 +1,8 @@
 """Output mix, sea scenario, coastline picker, settlement history and the programmes list."""
 
+import json
 import math
+import os
 
 from js import document
 
@@ -49,13 +51,47 @@ def render_fish_recovery_banner():
         banner.hidden = True
 
 
+# R4-TI-11: the game pairs its three scenarios with published SSP names (its own pairing) and quotes the IPCC numbers.
+SEA_SCENARIO_SSP = {"conservative": "SSP1-2.6", "moderate": "SSP2-4.5", "severe": "SSP5-8.5"}
+
+
+def load_sea_level_pathways():
+    """The dated IPCC snapshot: the page's global when boot.js fetched it, else the file beside the code."""
+    try:
+        import js  # noqa: PLC0415
+    except ImportError:
+        js = None
+    raw = getattr(js, "SEA_LEVEL_JSON", None) if js is not None else None
+    try:
+        if raw is None:
+            with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "sea_level_pathways.json"), encoding="utf-8") as handle:
+                raw = handle.read()
+        return json.loads(str(raw))
+    except (ValueError, OSError):
+        return None
+
+
+def sea_pathway_note(scenario, data):
+    ssp = SEA_SCENARIO_SSP[scenario]
+    value = data["rows"]["total_2100"]["values"][ssp]
+    return (f"{ssp}: the IPCC's sixth assessment projects a likely global sea level rise of {value['median']:.2f} m "
+            f"({value['likely_low']:.2f} to {value['likely_high']:.2f} m) by 2100 compared with {data['baseline']} (median and likely range). "
+            f"Source: {data['source']['name']}; a dated snapshot read on {data['read']} (the IPCC page cannot be read live). "
+            "The game's rise per season is its own simpler scale.")
+
+
 def render_sea_scenario_controls():
     """D19: syncs the scenario <select>, locking it once play has begun."""
     select = document.getElementById("sea-scenario-select")
     if select is not None:
         select.value = runstate.state.sea_scenario
         select.disabled = bool(runstate.state.damage_log) or runstate.state.season != 1 or bool(runstate.state.daily)
+    note = document.getElementById("sea-pathway-note")
+    if note is not None:
+        data = load_sea_level_pathways()
+        note.innerText = sea_pathway_note(runstate.state.sea_scenario, data) if data else ""
     render_coastline_controls()
+    render_coast_previews()
 
 
 def coastline_blurb_text(coast_id):
@@ -264,3 +300,35 @@ def storm_forecast_text():
         f"{runstate.state.current_tier()['name']} (turns back up to {storm_wall_capacity():.0f}); your current tier would hold back "
         f"about {held:.0f} of a {surge:.0f} surge."
     )
+
+
+# ---- R4-TI-15 coast previews: what each coast holds, before the first season ----------
+def coast_preview_html(coast_id, sea_rise, chosen):
+    info = COASTLINES[coast_id]
+    rows = sorted(info["thresholds"], reverse=True)  # row 1 (highest ground) first
+    bars = "".join(f'<span class="coast-row" style="width:{40 + 60 * t / max(rows):.0f}%">{t:g}</span>' for t in rows)
+    first = math.ceil(min(rows) / sea_rise)
+    half = math.ceil(sorted(rows)[len(rows) // 2] / sea_rise)
+    risks = (f"First row floods about season {first}, half the town about season {half}; "
+             f"storms (if on) every {info['storm_interval']} seasons" + (", stronger surge" if info["surge"] > 1 else "")
+             + ". No walls at the start.")
+    mark = ' <span class="coast-chosen">(your coast)</span>' if chosen else ""
+    return (f'<div class="coast-card"><strong>{info["label"]}{mark}</strong>'
+            f'<div class="coast-rows" role="img" aria-label="Six rows, each labelled with the sea level that floods it">{bars}</div>'
+            f"<p class=\"comparison-message\">{risks}</p></div>")
+
+
+def render_coast_previews():
+    el = document.getElementById("coast-previews")
+    if el is None:
+        return
+    state = runstate.state
+    show = state.season == 1 and not state.damage_log and not state.daily
+    el.hidden = not show
+    if not show:
+        return
+    cards = "".join(coast_preview_html(cid, state.sea_rise_per_season(), cid == state.coastline) for cid in COASTLINES)
+    html = ('<details class="sea-level-stats-toggle"><summary>Compare the coasts before you start</summary>'
+            f'<div class="coast-cards">{cards}</div></details>')
+    if el.innerHTML != html:
+        el.innerHTML = html

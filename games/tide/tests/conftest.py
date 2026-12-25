@@ -158,6 +158,7 @@ ELEMENT_IDS = [
     "fish-recovery-banner",
     "seasons-survived-display",
     "sea-scenario-select",
+    "sea-pathway-note",
     "then-vs-now-graph",
     "output-mix-preview",
     "adaptation-tier-badge",
@@ -205,6 +206,7 @@ ELEMENT_IDS = [
     # 2026-10-11: D-8 coastline picker, D-3 run codes, GD-5 Daily Tide.
     "coastline-select",
     "coastline-blurb",
+    "coast-previews",
     "run-code-output",
     "run-code-copy",
     "run-code-status",
@@ -270,6 +272,8 @@ for _key in ("all", "fish", "sea", "economy", "storm", "chronicle"):
 ELEMENT_IDS += ["live-search-input", "live-filter-status", "live-filter-summary"]
 for _category in CATEGORIES:
     ELEMENT_IDS += [f"{_category}-count", f"{_category}-invest-button"]
+
+ELEMENT_IDS += ["tide-harbour"]
 
 INITIALLY_DISABLED_IDS = [f"{c}-invest-button" for c in CATEGORIES]
 

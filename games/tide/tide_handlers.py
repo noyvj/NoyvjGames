@@ -6,6 +6,7 @@ import info_page
 from js import document
 
 import tide_runstate as runstate
+from tide_harbour import handle_harbour, handle_harbour_live
 from tide_achievements import update_achievements_display
 from tide_actions import (
     record_autosave, restore_autosave, rewind_season, start_daily, start_charter_run, start_new_run, start_rival_run, start_trial_run,
@@ -575,6 +576,48 @@ def on_boards_click(event=None):
         return
     if handle_board_action(action, getter("data-arg"), start_rival_run, start_trial_run, start_charter_run):
         render()
+
+
+def _data_of(event, name):
+    """The element (or its nearest ancestor) carrying data-`name`, and that value."""
+    target = getattr(event, "target", None)
+    if target is None:
+        return None, None
+    closest = getattr(target, "closest", None)
+    if closest is not None:
+        target = closest(f"[data-{name}]") or target
+    getter = getattr(target, "getAttribute", None)
+    return target, getter(f"data-{name}") if getter is not None else None
+
+
+def on_harbour_click(event=None):
+    """One listener for every button in the harbour panels."""
+    target, action = _data_of(event, "action")
+    if not action or target.getAttribute("data-change") is not None:
+        return
+    handled, sentence = handle_harbour(action, target.getAttribute("data-arg"))
+    if handled:
+        if sentence:
+            announce(sentence)
+        render()
+
+
+def on_harbour_change(event=None):
+    """Selects and sliders that change the settlement when released."""
+    target, action = _data_of(event, "change")
+    if not action:
+        return
+    handled, sentence = handle_harbour(action, getattr(target, "value", ""))
+    if handled:
+        if sentence:
+            announce(sentence)
+        render()
+
+
+def on_harbour_input(event=None):
+    target, action = _data_of(event, "live")
+    if action:
+        handle_harbour_live(action, getattr(target, "value", ""))
 
 
 def _make_scene_pref_handler(pref_id):

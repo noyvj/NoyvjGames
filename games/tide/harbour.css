@@ -1,0 +1,113 @@
+/* The harbour panels under the boards (tide_harbour.py). */
+#tide-harbour { display: flex; flex-direction: column; gap: 0.5rem; width: 100%; min-width: 0; }
+.harbour-group > summary { cursor: pointer; font-weight: 700; }
+.harbour-panel { margin: 0.35rem 0 0 0; min-width: 0; }
+.harbour-panel > summary { cursor: pointer; }
+.hb-row { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; margin: 0.3rem 0; }
+.hb-row button[aria-pressed="true"] { outline: 2px solid currentColor; font-weight: 700; }
+#tide-harbour button[aria-disabled="true"] { opacity: 0.55; }
+#tide-harbour input[type="range"] { max-width: 100%; }
+#tide-harbour select, #tide-harbour input[type="text"] { max-width: 100%; }
+#tide-harbour svg { max-width: 100%; height: auto; }
+.hb-meter { height: 0.55rem; border: 1px solid currentColor; border-radius: 0.3rem; overflow: hidden; max-width: 16rem; }
+.hb-meter > span { display: block; height: 100%; background: currentColor; opacity: 0.65; }
+.hb-flow { list-style: none; margin: 0.2rem 0; padding: 0; }
+.hb-flow li { margin: 0.25rem 0; }
+
+/* R4-TI-8: a row held up with trucked-in sand (dots, not colour alone). */
+.coastline-tile.coastline-sand { background-image: radial-gradient(#8a6d2f 18%, transparent 20%); background-size: 6px 6px; background-color: #d9bf7f; }
+
+/* R4-TI-15: coast preview cards. */
+.coast-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.5rem; }
+.coast-card { border: 1px solid currentColor; border-radius: 0.4rem; padding: 0.4rem; min-width: 0; }
+.coast-rows { display: flex; flex-direction: column; gap: 2px; margin: 0.3rem 0; }
+.coast-row { display: block; font-size: 0.7rem; padding: 0 0.25rem; border: 1px solid currentColor; border-radius: 2px; }
+
+/* R4-PI-1 Lighthouse Night */
+.night-scene { width: 100%; border-radius: 0.4rem; }
+.night-beam { transform-origin: 256px 48px; animation: hb-beam 9s ease-in-out infinite alternate; }
+@keyframes hb-beam { from { transform: rotate(-9deg); } to { transform: rotate(16deg); } }
+.coastline-grid--night { background: #070b16; filter: brightness(0.7) saturate(1.25); border-radius: 0.4rem; }
+@media (prefers-reduced-motion: reduce) { .night-beam { animation: none; } }
+html[data-reduced-motion="true"] .night-beam { animation: none; }
+
+/* R4-PI-3 Specimen Jars */
+.jar-shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 0.35rem; border-bottom: 3px solid currentColor; padding-bottom: 0.35rem; }
+.jar { min-width: 0; overflow-wrap: anywhere; border-radius: 0.3rem 0.3rem 0.9rem 0.9rem; }
+.jar--empty { display: block; border: 1px dashed currentColor; padding: 0.35rem; font-size: 0.75rem; opacity: 0.75; }
+.jar-card { border: 1px solid currentColor; border-radius: 0.4rem; padding: 0.4rem; margin-top: 0.4rem; }
+
+/* R4-PI-6 sea fog: flat grey with stripes, never colour alone. */
+.coastline-tile.coastline-fog { background: repeating-linear-gradient(45deg, #7c8796 0 4px, #9aa4b3 4px 8px) !important; color: transparent !important; }
+.radio-you { padding-left: 1rem; font-style: italic; }
+.hb-table { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
+.hb-table th, .hb-table td { border: 1px solid currentColor; padding: 0.15rem 0.3rem; text-align: left; }
+
+/* R4-PI-13 acid balance board */
+.acid-board { display: grid; grid-template-columns: repeat(4, minmax(0, 3.6rem)); gap: 0.25rem; }
+#tide-harbour .acid-cell { aspect-ratio: 1; padding: 0; min-width: 0; font-weight: 700; }
+#tide-harbour .acid-cell--acid { border-style: double; border-width: 4px; }
+
+/* R4-PI-14 drain lines: a letter and a border style per pipe, never colour alone. */
+.drain-board { display: grid; grid-template-columns: repeat(5, minmax(0, 3rem)); gap: 2px; }
+#tide-harbour .drain-cell { aspect-ratio: 1; min-width: 0; padding: 0; font-weight: 700; }
+.drain-cell--0 { border-style: solid !important; box-shadow: inset 0 0 0 3px #2b8a8a !important; }
+.drain-cell--1 { border-style: dashed !important; box-shadow: inset 0 0 0 3px #a35d00 !important; }
+.drain-cell--2 { border-style: dotted !important; box-shadow: inset 0 0 0 3px #7a3fa0 !important; }
+.drain-cell--3 { border-style: double !important; border-width: 4px !important; box-shadow: inset 0 0 0 2px #2f7d32 !important; }
+.drain-cell--4 { border-style: ridge !important; border-width: 4px !important; box-shadow: inset 0 0 0 2px #b02a37 !important; }
+.drain-cell--5 { border-style: groove !important; border-width: 4px !important; box-shadow: inset 0 0 0 2px #555 !important; }
+.hb-scroll { overflow-x: auto; max-width: 100%; }
+
+/* R4-PI-19 harbour watch */
+.lapse-sky { position: relative; height: 8rem; overflow: hidden; border-radius: 0.4rem; border: 1px solid currentColor; animation: lapse-day linear forwards; background: #f6c58f; }
+@keyframes lapse-day { 0% { background-color: #f6a672; } 25% { background-color: #a9d8ff; } 70% { background-color: #8fc8f5; } 90% { background-color: #e8825a; } 100% { background-color: #2b2350; } }
+.lapse-sun { position: absolute; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: #ffe27a; left: 0; top: 80%; animation: lapse-sun linear forwards; }
+@keyframes lapse-sun { 0% { left: 2%; top: 75%; } 50% { left: 47%; top: 8%; } 100% { left: 90%; top: 80%; } }
+.lapse-water { position: absolute; left: 0; bottom: 0; width: 100%; background: #1d5f8a; opacity: 0; animation: lapse-show 1.5s ease forwards; }
+.lapse-lines li { opacity: 0; animation: lapse-show 1.5s ease forwards; }
+@keyframes lapse-show { to { opacity: 0.9; } }
+@media (prefers-reduced-motion: reduce) { .lapse-sky, .lapse-sun { animation: none; } .lapse-lines li, .lapse-water { animation: none; opacity: 0.9; } }
+html[data-reduced-motion="true"] .lapse-sky, html[data-reduced-motion="true"] .lapse-sun { animation: none; }
+html[data-reduced-motion="true"] .lapse-lines li, html[data-reduced-motion="true"] .lapse-water { animation: none; opacity: 0.9; }
+
+/* R4-PI-20 nautical chart */
+.compass-rose { width: 6rem; display: block; margin: 0 auto; }
+.coastline-grid--chart { position: relative; background: #efe3c2 !important; padding: 0.3rem; border: 2px solid #3b2f1e; border-radius: 6px 14px 8px 12px / 12px 6px 14px 8px; }
+.coastline-grid--chart .coastline-tile { border: 1px solid #3b2f1e; border-radius: 3px 7px 4px 6px / 6px 3px 7px 4px; filter: sepia(0.5); }
+.coastline-grid--chart .coastline-land { background: #e6d3a3 !important; }
+.coastline-grid--chart .coastline-flooded { background: repeating-linear-gradient(-20deg, #cfdfe0 0 5px, #5b7c8a 5px 6px) !important; }
+.coastline-grid--chart::after { content: ""; position: absolute; right: 2px; bottom: 2px; width: 3.5rem; height: 3.5rem; pointer-events: none; opacity: 0.85; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%233b2f1e'%3E%3Cpath d='M50 4 58 42 50 50 42 42Z M96 50 58 58 50 50 58 42Z M50 96 42 58 50 50 58 58Z M4 50 42 42 50 50 42 58Z'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='%233b2f1e'/%3E%3C/svg%3E") center/contain no-repeat; }
+
+/* R4-PI-26 lighthouse lens */
+.lens-board { display: grid; grid-template-columns: repeat(5, minmax(0, 3rem)); gap: 2px; }
+.lens-board .lens-cell { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border: 1px solid currentColor; min-width: 0; padding: 0; font-size: 1.1rem; }
+.lens-board .lens-cell--lit { background: #fff1a8 !important; color: #1b1b1b !important; }
+
+/* R4-PI-28 signal flags */
+.flag { width: 2.4rem; height: 1.9rem; }
+.flag-hoist { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+.flag-word { display: inline-flex; flex-wrap: wrap; gap: 0.2rem; }
+.flag-answer { font-size: 1.2rem; letter-spacing: 0.2rem; }
+.flag-key-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(3.2rem, 1fr)); gap: 0.25rem; }
+#tide-harbour .flag-key { display: flex; flex-direction: column; align-items: center; min-width: 0; padding: 0.2rem; }
+.flag-key .flag { pointer-events: none; }
+
+/* R4-PI-30 tidal turbine gears */
+.gear-board { width: 100%; max-height: 22rem; }
+.cog { fill: #9aa9b5; fill-opacity: 0.35; }
+.cog--drive { fill: #2b8a8a; fill-opacity: 0.55; }
+.cog--turbine { fill: #c9942f; fill-opacity: 0.55; }
+
+/* R4-PI-15 harbour cross-section */
+.cutaway { width: 100%; height: auto; display: block; border-radius: 0.4rem; }
+.cut-sky { fill: #bfe3f5; } .cut-water { fill: #2a7fae; } .cut-wave { fill: none; stroke: #e8f6ff; stroke-width: 2; }
+.cut-land { fill: #b99563; } .cut-house { fill: #c85c4a; stroke: #3b2f1e; } .cut-bed { fill: #d8c08a; } .cut-rock { fill: #6d6257; }
+.cut-post { fill: #7a5433; stroke: #3b2f1e; } .cut-wall { fill: #8d939b; stroke: #33363b; }
+.cut-pipe { fill: none; stroke: #4b5058; stroke-width: 6; } .cut-pipe--drain { stroke: #2f6f4f; stroke-dasharray: 10 3; }
+.cut-pump { fill: #d9a21b; stroke: #3b2f1e; } .cut-fish { fill: #ffd27a; stroke: #7a4a00; }
+.cut-weed { fill: none; stroke: #2f8f4e; stroke-width: 6; stroke-linecap: round; } .cut-coral { fill: #e8788a; stroke: #8a2f44; }
+.cut-tank { fill: #cfe9e4; stroke: #1f5f55; } .cut-turbine { fill: none; stroke: #f2f2f2; stroke-width: 4; stroke-linecap: round; }
+
+/* R4-PI-29 low-poly coast: sideways drags turn it, vertical swipes still scroll the page. */
+.coast3d { width: 100%; height: auto; display: block; touch-action: pan-y; cursor: grab; border-radius: 0.4rem; background: #bfe3f5; }
