@@ -4,7 +4,7 @@ import json
 
 def test_every_tale_is_whole(game_env):
     m = game_env.module
-    assert "ranger" in m.TALES
+    assert {"ranger", "logger", "warden", "owner"} <= set(m.TALES)
     for key, tale in m.TALES.items():
         nodes = tale["nodes"]
         reached, todo = set(), [tale["start"]]
