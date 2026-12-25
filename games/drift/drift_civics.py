@@ -214,6 +214,98 @@ def open_goals(region):
     return rows[:GOALS_SHOWN]
 
 
+# PD-5: the region charter. Every CHARTER_EVERY rounds the council sets one goal for the stretch; clearing it adds a
+# clause. A missed goal simply comes round again, in the same order, so nothing is lost and nothing depends on luck.
+CHARTER_EVERY = 5
+
+
+def _rounds_with(key, need):
+    def progress(region, rows):
+        done = sum(1 for row in rows if row.get(key, 0.0) > 0)
+        return done >= need, f"{min(done, need)} of {need} round{'s' if need > 1 else ''} with a purchase"
+    return progress
+
+
+def _strain_under(limit):
+    def progress(region, rows):
+        missed = sum(1 for row in rows if row.get("strain", 0.0) >= limit)
+        if missed:
+            return False, "missed this time; the goal comes round again"
+        return len(rows) > 0, f"{len(rows)} of {CHARTER_EVERY} rounds clear so far"
+    return progress
+
+
+def _at_least(value_of, target, what):
+    def progress(region, rows):
+        value = value_of(region, rows)
+        return value >= target, f"{min(value, target):.0f} of {target:.0f} {what}"
+    return progress
+
+
+def _queue(region, rows):
+    arrived = sum(row.get("arrivals", 0.0) for row in rows)
+    waiting = region.pending_population()
+    return bool(rows) and waiting <= arrived, f"{waiting:.0f} waiting now, {arrived:.0f} arrived in the stretch"
+
+
+# (id, the council's goal, the clause it writes, progress(region, ledger rows of the stretch) -> (met, words))
+CHARTER = (
+    ("classes", "Buy Integration Services in two of the five rounds",
+     "Language, work and school access are paid for year after year, not once.", _rounds_with("services", 2)),
+    ("homes", "Buy Housing in at least one of the five rounds",
+     "Homes are built before they are needed.", _rounds_with("housing", 1)),
+    ("works", "Buy Infrastructure in at least one of the five rounds",
+     "Water, power, transport and clinics grow with the population.", _rounds_with("infrastructure", 1)),
+    ("steady", "Keep strain below critical for all five rounds",
+     "No part of the region is left to run past breaking point.", _strain_under(0.6)),
+    ("welcome", "Integrate 15 people over the five rounds",
+     "Everyone who arrives has a path to work and study.",
+     _at_least(lambda r, rows: sum(row.get("integrated_new", 0.0) for row in rows), 15, "people")),
+    ("reserve", "End the stretch with 100 funds or more",
+     "Something is always set aside for a hard season.", _at_least(lambda r, rows: r.funds, 100, "funds")),
+    ("lever", "Hold at least one policy level by the end of the stretch",
+     "Good practice is written into standing policy.",
+     _at_least(lambda r, rows: sum(r.policy_level.values()), 1, "policy level")),
+    ("calm", "Stay Stable (strain below 25%) for all five rounds",
+     "Services keep pace for long-time and new residents alike.", _strain_under(0.25)),
+    ("queue", "End the stretch with no more people waiting than arrived during it",
+     "Waiting lists are counted, published and kept short.", _queue),
+    ("flourish", "End the stretch with wellbeing of 55 or more",
+     "The region judges itself by how everyone is doing.",
+     _at_least(lambda r, rows: r.wellbeing_score(), 55, "wellbeing")),
+)
+CHARTER_BY_ID = {entry[0]: entry for entry in CHARTER}
+
+
+def charter_next(region):
+    """The next clause not yet written, or None once the charter is complete."""
+    held = {entry["id"] for entry in region.civics["charter"]}
+    return next((entry for entry in CHARTER if entry[0] not in held), None)
+
+
+def charter_stretch(round_number):
+    """(first, last) round of the five-round stretch a round belongs to."""
+    first = (round_number - 1) // CHARTER_EVERY * CHARTER_EVERY + 1
+    return first, first + CHARTER_EVERY - 1
+
+
+def charter_rows(region, round_number):
+    first, last = charter_stretch(round_number)
+    return [row for row in region.ledger if first <= row.get("round", 0) <= last]
+
+
+def check_charter(region, completed_round):
+    """Called after a round's ledger row is written: judges the goal when its stretch has just ended."""
+    goal = charter_next(region)
+    if goal is None or completed_round % CHARTER_EVERY:
+        return False
+    rows = charter_rows(region, completed_round)
+    if len(rows) < CHARTER_EVERY or not goal[3](region, rows)[0]:
+        return False
+    region.civics["charter"].append({"id": goal[0], "round": completed_round})
+    return True
+
+
 # PD-6: a finished run's code. A friend pastes it and that region stands beside theirs as a sister. Numbers only, no text.
 SISTER_ROUND = 50  # a run counts as finished once this round has been played
 SISTER_INCOME = 3.0
@@ -314,7 +406,7 @@ def new_civics():
     """Everything a region records for these features; only the parts that differ from this are saved."""
     return {"shape": "steady", "partners": [], "festivals": False, "festival": None,
             "volunteers": False, "hours": 0, "cafe_until": 0, "helpers_until": 0, "goals_done": [],
-            "sister": None}
+            "sister": None, "charter": []}
 
 
 def is_shaped(region):
@@ -360,3 +452,9 @@ def load_civics(region, data):
     held = raw.get("sister")
     if isinstance(held, dict) and read_sister_code(held.get("code")) and _round_number(held.get("since")):
         region.civics["sister"] = {"code": read_sister_code(held["code"])["code"], "since": held["since"]}
+    seen = set()
+    for entry in raw.get("charter") if isinstance(raw.get("charter"), list) else []:
+        clause = entry.get("id") if isinstance(entry, dict) else None
+        if isinstance(clause, str) and clause in CHARTER_BY_ID and clause not in seen and _round_number(entry.get("round")):
+            seen.add(clause)
+            region.civics["charter"].append({"id": clause, "round": entry["round"]})

@@ -4,7 +4,7 @@ import copy
 
 import drift_runstate as runstate
 from drift_civics import (
-    civics_contribution, civics_coverage, civics_income, civics_new_round, civics_throughput,
+    check_charter, civics_contribution, civics_coverage, civics_income, civics_new_round, civics_throughput,
     new_civics, restore_round_civics, shape_multiplier,
 )
 from drift_rules import (
@@ -792,6 +792,7 @@ class RegionState:
 
         # I-8: the round ledger row, written once every value is final.
         self._append_ledger_row(completed_round, spent_this_round, income, arrivals, integrated_new, auto)
+        check_charter(self, completed_round)  # PD-5: reads the row just written
 
         # I11 -- session-milestone snapshot, taken last of all so it
         # captures this round's fully-settled values (matches wellbeing_log

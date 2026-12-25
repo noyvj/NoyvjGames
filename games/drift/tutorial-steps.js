@@ -33,7 +33,7 @@ const DRIFT_TUTORIAL_STEPS = [
   {
     selector: "#advance-round-button",
     title: "Advance Round",
-    text: "Locks in this round's investments and resolves everything: new arrivals, strain, integration progress, and income. There's no wait-timer here — every round is an active decision, so invest first, then advance.",
+    text: "Locks in this round's investments and resolves everything: new arrivals, strain, integration progress, and income. There's no wait-timer here — every round is an active decision, so invest first, then advance. Under the three goals, the council also sets one goal for every five rounds: clear it and a clause is written into the region charter.",
   },
   {
     selector: "#round-tools",

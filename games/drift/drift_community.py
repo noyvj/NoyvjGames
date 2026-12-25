@@ -1,13 +1,16 @@
 """R4-DR / R4-PD panels that sit around the region: the arrival shape picker (DR-6). Pure display plus the actions
 their buttons (data-act) run; drift_extras.handle_action() dispatches to them."""
 
+from html import escape
+
 from js import document
 
 import drift_runstate as runstate
 from drift_assist import tag_opt_in_run
 from drift_civics import (
-    ARRIVAL_SHAPES, GOALS, PARTNERS, SISTER_INCOME, SISTER_ROUND, check_goals, end_partner, link_sister, open_goals,
-    own_sister_code, set_shape, sign_partner, sister_region,
+    ARRIVAL_SHAPES, CHARTER, CHARTER_BY_ID, GOALS, PARTNERS, SISTER_INCOME, SISTER_ROUND, charter_next, charter_rows,
+    charter_stretch, check_goals, end_partner, link_sister, open_goals, own_sister_code, set_shape, sign_partner,
+    sister_region,
 )
 from drift_model_region import region
 from drift_rules import (
@@ -213,6 +216,41 @@ def goals_html():
     return f'<ul class="goal-list">{rows}</ul>{count}'
 
 
+# ---- PD-5: the region charter ----
+def charter_line():
+    """The council's goal for this five-round stretch, how it stands, and the news of a clause just written."""
+    written = region.civics["charter"]
+    fresh = "New clause written into the charter. " if written and written[-1]["round"] == region.round_number - 1 else ""
+    goal = charter_next(region)
+    if goal is None:
+        return f"{fresh}The council has no more goals: the charter is complete."
+    first, last = charter_stretch(region.round_number)
+    met, words = goal[3](region, charter_rows(region, region.round_number))
+    state = "on track" if met else "not yet"
+    return f"{fresh}Council goal, rounds {first} to {last}: {goal[1]}. So far: {words} ({state})."
+
+
+def charter_html():
+    written = region.civics["charter"]
+    name = escape(region.region_name) if region.region_name else "this region"
+    if not written:
+        return (f'<p class="comparison-message">No clauses yet. Each council goal you clear writes one clause of the charter '
+                f"of {name}. A missed goal comes round again.</p>")
+    clauses = "".join(
+        f'<li>{CHARTER_BY_ID[entry["id"]][2]} <span class="goal-progress">(adopted after round {entry["round"]})</span></li>'
+        for entry in written
+    )
+    return f'<h3 class="charter-title">Charter of {name}</h3><ol class="charter-list">{clauses}</ol>'
+
+
+def render_charter():
+    document.getElementById("charter-line").innerText = charter_line()
+    document.getElementById("charter-summary").innerText = (
+        f"📜 Region charter ({len(region.civics['charter'])} of {len(CHARTER)} clauses)"
+    )
+    document.getElementById("charter-body").innerHTML = charter_html()
+
+
 # ---- PD-3: Night watch, a dim screen for the Autopilot. Nothing moves on its own: each press runs the rules once. ----
 NIGHT_BUILDINGS = 8
 NIGHT_WINDOWS = 6  # windows in each building
@@ -333,6 +371,7 @@ def render_community():
     _fill("coda-groups", groups)
     _fill("report-groups", groups)
     document.getElementById("goals-body").innerHTML = goals_html()
+    render_charter()
     render_night_watch()
     render_sister()
     line = document.getElementById("opportunity-line")
