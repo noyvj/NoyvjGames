@@ -215,6 +215,50 @@ def open_goals(region):
     return rows[:GOALS_SHOWN]
 
 
+# DR-1: who is arriving, as shares of each round's arrivals. Groups only, never a named person or household. The mix
+# follows a fixed cycle (no luck) and the shares are invented for the game. The bar is always shown; the settling bonus
+# is an optional rule. (key, label, the capacity whose purchase meets that group's need, what the need is)
+ARRIVAL_GROUPS = (
+    ("families", "Families", "housing", "room to live together"),
+    ("singles", "Single adults", "services", "language and work access"),
+    ("older", "Older people", "infrastructure", "clinics and transport"),
+    ("children", "Children", "services", "school places and language support"),
+)
+MIX_CYCLE = (  # percent in ARRIVAL_GROUPS order, one row a round
+    (45, 25, 10, 20), (20, 50, 15, 15), (30, 15, 40, 15), (30, 20, 10, 40),
+    (55, 15, 15, 15), (20, 25, 35, 20), (35, 35, 15, 15), (25, 15, 30, 30),
+)
+MIX_BONUS = 0.15  # the share of a round's arrivals who settle in at once when every group's need was bought
+MIX_MET_PERCENT = 75  # a round counts as well matched from this much of its arrivals
+
+
+def arrival_mix(round_number):
+    """[(key, label, need capacity, need words, percent)] for one round."""
+    shares = MIX_CYCLE[(round_number - 1) % len(MIX_CYCLE)]
+    return [(*group, share) for group, share in zip(ARRIVAL_GROUPS, shares)]
+
+
+def mix_met_percent(round_number, spend):
+    """The percent of a round's arrivals whose need was bought, from that round's spending by capacity type."""
+    return sum(share for _key, _label, need, _words, share in arrival_mix(round_number) if spend.get(need, 0.0) > 0)
+
+
+def mix_settlers(round_number, spend, arrivals, waiting):
+    """People who settle in at once for a matched round (never more than are waiting)."""
+    return min(waiting, arrivals * MIX_BONUS * mix_met_percent(round_number, spend) / 100)
+
+
+def mix_round_end(region, completed_round, spend, arrivals):
+    """Called once per round after its arrivals were added. Returns the people settled by the optional bonus."""
+    if not region.civics["mix_on"]:
+        return 0.0
+    if mix_met_percent(completed_round, spend) >= MIX_MET_PERCENT:
+        region.civics["mix_met"] += 1
+    settled = mix_settlers(completed_round, spend, arrivals, region.pending_population())
+    region.integrated_population += settled
+    return settled
+
+
 # DR-5: modular or permanent homes (optional). While it is on, the Housing button builds modular units: cheap and up at
 # once, with a running cost. Permanent homes cost more, take rounds to build and cost nothing to keep. A permanent home
 # costs 2 funds per unit of capacity; a modular one 1.4 plus 0.1 a round, so it has cost more after about 6 rounds.
@@ -482,7 +526,8 @@ def civics_income(region, completed_round):
 def uses_optional_civics(region):
     """True when the region uses something that tags the run (personal and tier bests stay clean)."""
     return bool(region.civics["partners"] or region.civics["festivals"] or region.civics["volunteers"]
-                or region.civics["sister"] or uses_homes_choice(region))
+                or region.civics["sister"] or uses_homes_choice(region) or region.civics["mix_on"]
+                or region.civics["mix_met"])
 
 
 def new_civics():
@@ -490,7 +535,7 @@ def new_civics():
     return {"shape": "steady", "partners": [], "festivals": False, "festival": None,
             "volunteers": False, "hours": 0, "cafe_until": 0, "helpers_until": 0, "goals_done": [],
             "sister": None, "charter": [], "homes_mode": False, "modules": 0, "building": [], "home_units": 0.0,
-            "home_spend": 0.0}
+            "home_spend": 0.0, "mix_on": False, "mix_met": 0}
 
 
 def is_shaped(region):
@@ -537,6 +582,9 @@ def load_civics(region, data):
     if isinstance(held, dict) and read_sister_code(held.get("code")) and _round_number(held.get("since")):
         region.civics["sister"] = {"code": read_sister_code(held["code"])["code"], "since": held["since"]}
     _load_homes(region, raw)
+    region.civics["mix_on"] = raw.get("mix_on") is True
+    if _round_number(raw.get("mix_met")):
+        region.civics["mix_met"] = min(_HOMES_MAX, raw["mix_met"])
     seen = set()
     for entry in raw.get("charter") if isinstance(raw.get("charter"), list) else []:
         clause = entry.get("id") if isinstance(entry, dict) else None

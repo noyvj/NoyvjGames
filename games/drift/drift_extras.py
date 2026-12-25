@@ -7,7 +7,7 @@ from drift_model_region import region
 from drift_archive import archive_action
 from drift_advisors import advisor_action, advisors_state_fields, load_advisors, render_advisors
 from drift_civics import (
-    FESTIVAL_COST, FESTIVAL_EVERY, MODULE_COST, MODULE_UPKEEP, PERMANENT_COST, PERMANENT_ROUNDS,
+    FESTIVAL_COST, FESTIVAL_EVERY, MIX_BONUS, MODULE_COST, MODULE_UPKEEP, PERMANENT_COST, PERMANENT_ROUNDS,
 )
 from drift_community import home_action, partner_action, shape_action
 from drift_decisions import (
@@ -118,6 +118,24 @@ def lucky_row_html():
 ROW_HOOKS.append(lucky_row_html)
 
 
+def _toggle_mix():
+    region.civics["mix_on"] = not region.civics["mix_on"]
+    if region.civics["mix_on"]:
+        tag_opt_in_run()
+        return "Arrival mix is on: buying what each arriving group needs helps some of them settle in at once."
+    return "Arrival mix is off: the bar stays, without a settling bonus."
+
+
+def mix_status_text():
+    most = f"{MIX_BONUS * 100:.0f}%"
+    if region.civics["mix_on"]:
+        return f"On: up to {most} of a round's arrivals settle in at once, by how many had their need bought that round."
+    return (
+        f"Off. Switch it on and buying the capacity a group needs during the round helps them settle: up to {most} of the "
+        "round's arrivals at once. Nothing is taken away when a need is not bought."
+    )
+
+
 def _toggle_homes():
     region.civics["homes_mode"] = not region.civics["homes_mode"]
     if region.civics["homes_mode"]:
@@ -144,6 +162,7 @@ SYSTEMS = {
     "lucky": ("Lucky Break", lambda: region.lucky_enabled, lucky_status_text, _toggle_lucky),
     "volunteers": ("Volunteer hours", lambda: region.civics["volunteers"], volunteers_status_text, _toggle_volunteers),
     "festivals": ("Festivals", lambda: region.civics["festivals"], festivals_status_text, _toggle_festivals),
+    "mix": ("Arrival mix", lambda: region.civics["mix_on"], mix_status_text, _toggle_mix),
     "homes": ("Modular or permanent homes", lambda: region.civics["homes_mode"], homes_status_text, _toggle_homes),
 }
 

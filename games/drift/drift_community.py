@@ -8,6 +8,7 @@ from js import document
 import drift_runstate as runstate
 from drift_assist import tag_opt_in_run
 from drift_civics import (
+    arrival_mix, mix_met_percent, mix_settlers,
     PERMANENT_COST, PERMANENT_ROUNDS, PERMANENT_UNITS, module_upkeep, modules_running,
     ARRIVAL_SHAPES, CHARTER, CHARTER_BY_ID, GOALS, PARTNERS, SISTER_INCOME, SISTER_ROUND, charter_next, charter_rows,
     charter_stretch, check_goals, end_partner, link_sister, open_goals, own_sister_code, set_shape, sign_partner,
@@ -135,6 +136,36 @@ def partner_action(arg):
     if action == "end" and end_partner(region, partner_id):
         return f'The partnership with the {PARTNERS[partner_id]["label"].lower()} has ended.'
     return ""
+
+
+# ---- DR-1: who is arriving this round ----
+def mix_html():
+    """The composition bar for the arrivals of this round, what each group needs and, with the optional rule on, how
+    much of that has been bought."""
+    on = region.civics["mix_on"]
+    number, spend = region.round_number, region.round_spend
+    mix = arrival_mix(number)
+    spoken = ", ".join(f"{label} {share} percent" for _key, label, _need, _words, share in mix)
+    bar = "".join(
+        f'<span class="mix-seg mix-seg--{key}" style="width:{share}%"></span>' for key, _label, _need, _words, share in mix
+    )
+    rows = "".join(
+        f'<li><span class="mix-key mix-seg--{key}" aria-hidden="true"></span><strong>{label} {share}%</strong>: {words} '
+        f'({CAPACITY_LABEL[need]}){" ✓ bought" if on and spend.get(need, 0.0) > 0 else ""}</li>'
+        for key, label, need, words, share in mix
+    )
+    if on:
+        settlers = mix_settlers(number, spend, region.arrivals_this_round(), float("inf"))
+        status = (
+            f"Needs bought for {mix_met_percent(number, spend)}% of this round's arrivals: about {settlers:.0f} will settle "
+            f"in when the round ends. Well-matched rounds so far: {region.civics['mix_met']}."
+        )
+    else:
+        status = "Switch on Arrival mix in Optional systems and buying what a group needs helps them settle in at once."
+    return (
+        f'<div class="mix-bar" role="img" aria-label="Arriving this round: {spoken}">{bar}</div>'
+        f'<ul class="mix-list">{rows}</ul><p class="gauge-reference-note">{status}</p>'
+    )
 
 
 # ---- DR-5: modular or permanent homes ----
@@ -410,6 +441,7 @@ def render_community():
     document.getElementById("goals-body").innerHTML = goals_html()
     render_charter()
     _fill("homes-box", homes_html())
+    _fill("mix-box", mix_html())
     render_night_watch()
     render_sister()
     line = document.getElementById("opportunity-line")

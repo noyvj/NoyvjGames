@@ -13,7 +13,7 @@ const DRIFT_TUTORIAL_STEPS = [
   {
     selector: "#pressure",
     title: "Displacement pressure & strain",
-    text: "Arrivals rise each round with background climate severity — largely outside your control. Strain measures how far cumulative arrivals have outrun your cumulative capacity across the whole run; higher strain directly cuts into your income each round and stays elevated even if you catch up later, so getting ahead of pressure matters more than reacting to it.",
+    text: "Arrivals rise each round with background climate severity — largely outside your control. Strain measures how far cumulative arrivals have outrun your cumulative capacity across the whole run; higher strain directly cuts into your income each round and stays elevated even if you catch up later, so getting ahead of pressure matters more than reacting to it. The bar shows who is arriving this round and what each group needs.",
   },
   {
     selector: "#capacity",

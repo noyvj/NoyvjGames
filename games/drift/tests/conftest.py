@@ -50,6 +50,7 @@ ELEMENT_IDS = [
     "goals-body",
     "charter-line",
     "homes-box",
+    "mix-box",
     "charter-summary",
     "charter-body",
     "night-watch",

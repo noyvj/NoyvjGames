@@ -260,6 +260,7 @@ def replay_region(source, log=None):
     sim.civics["festivals"] = source.civics["festivals"]  # DR-7
     sim.civics["volunteers"] = source.civics["volunteers"]  # DR-9
     sim.civics["sister"] = copy.deepcopy(source.civics["sister"])  # PD-6
+    sim.civics["mix_on"] = source.civics["mix_on"]  # DR-1
     sim.apply_legacy(source.legacy_perks, source.hard_mode)
     if source.crisis_start_enabled:
         sim.set_crisis_start(True)
@@ -308,7 +309,7 @@ def scrubber_note():
     if not replay_matches(region):
         return ("This run cannot be replayed exactly: it began before decisions were recorded, used the neighbouring "
                 "district or a system with its own choices (advisors, votes, emergency response, grants), or switched "
-                "Accelerated Severity, the Crisis Calendar or Seasons after round 1.")
+                "Accelerated Severity, the Crisis Calendar, Seasons or Arrival mix after round 1.")
     return ""
 
 

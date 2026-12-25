@@ -5,7 +5,7 @@ import copy
 import drift_runstate as runstate
 from drift_civics import (
     MODULE_COST, build_modular, build_permanent, check_charter, civics_contribution, civics_coverage, civics_income, civics_new_round, civics_throughput,
-    new_civics, restore_round_civics, shape_multiplier,
+    mix_round_end, new_civics, restore_round_civics, shape_multiplier,
 )
 from drift_rules import (
     ACCELERATED_SEVERITY_MULTIPLIER, ARRIVALS_PER_SEVERITY_POINT, AUTOPILOT_DEFAULT_RULES,
@@ -756,6 +756,7 @@ class RegionState:
         self.total_arrivals += arrivals
         self.arrivals_log.append(arrivals)
         del self.arrivals_log[:-DRIFT_LOG_MAX_ENTRIES]
+        integrated_new += mix_round_end(self, completed_round, spent_this_round, arrivals)  # DR-1
         severity_rise = BACKGROUND_SEVERITY_RISE_PER_ROUND
         if self.accelerated_severity_enabled:
             severity_rise *= ACCELERATED_SEVERITY_MULTIPLIER

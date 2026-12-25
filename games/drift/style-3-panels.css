@@ -412,3 +412,14 @@ html[data-drift-difficulty="hard"] details:has(> #roi-display) { display: none; 
 /* R4-DR-5: permanent homes under the Housing button */
 #homes-box button { margin-top: 0.35rem; }
 #homes-box .invest-effect { margin-top: 0.2rem; }
+
+/* R4-DR-1: who is arriving. Each group has its own pattern as well as a colour, and is named in the list below. */
+.mix-bar { display: flex; height: 0.85rem; margin: 0.35rem 0 0.25rem; border: 1px solid currentColor; border-radius: 4px; overflow: hidden; }
+.mix-seg, .mix-key { display: block; box-sizing: border-box; }
+.mix-seg + .mix-seg { border-left: 2px solid #14161f; }
+.mix-seg--families { background: #6f8fe0; }
+.mix-seg--singles { background: repeating-linear-gradient(45deg, #e0b04c 0 3px, #5a4210 3px 6px); }
+.mix-seg--older { background: repeating-linear-gradient(0deg, #d8d8e0 0 2px, #4a4c5c 2px 4px); }
+.mix-seg--children { background: radial-gradient(circle, #0d3f36 28%, transparent 32%) 0 0 / 6px 6px #59c9a5; }
+.mix-list { list-style: none; margin: 0; padding: 0; font-size: 0.76rem; line-height: 1.45; text-align: left; }
+.mix-key { display: inline-block; width: 0.8rem; height: 0.8rem; margin-right: 0.35rem; vertical-align: -0.1rem; border: 1px solid currentColor; }
