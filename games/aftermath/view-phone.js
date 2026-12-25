@@ -21,7 +21,6 @@
     parts.forEach(function (p) { if (p.update) p.update(state); });
   }
 
-  function onNarrow() { return media.matches; }
   function onChange() { if (V.state()) start(V.state()); }
   if (media.addEventListener) media.addEventListener("change", onChange);
   else media.addListener(onChange);
@@ -54,11 +53,6 @@
       game.insertBefore(top, game.querySelector(".game-toolbar"));
     }
     return top;
-  }
-
-  function skillById(id) {
-    const state = V.state();
-    return state && state.skills.find(function (s) { return s.id === id; });
   }
 
   // ---- R4-AFMO-4: the home card: resilience level, knowledge and the next skill you can reach -----------
@@ -453,7 +447,7 @@
         const id = from.row.getAttribute("data-skill");
         from = null;
         if (dx > -60 || Math.abs(dy) > 40) return; // only a clear, level swipe to the left
-        const skill = skillById(id);
+        const skill = V.skill(id);
         if (!skill || skill.owned) return;
         if (skill.pinned) { say(skill.label + " is already a goal."); return; }
         V.press("skill-" + id + "-pin-button");
@@ -512,7 +506,7 @@
         const id = node.getAttribute("data-skill");
         if (last && last.id === id && event.timeStamp - last.time < 400) {
           last = null;
-          const skill = skillById(id);
+          const skill = V.skill(id);
           if (skill && skill.available) askBuy(skill, node);
           else if (skill) say(skill.owned ? "You already own " + skill.label + "." : skill.label + " cannot be bought yet.");
           return;

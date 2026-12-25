@@ -65,23 +65,12 @@ INFO_PAGE = {
 }
 
 
-# Rendering/toggle logic lives in shared/info_page.py now (see that
-# module's docstring) -- this used to be a ~25+4 line implementation
-# byte-identical across all 8 climate games. info_page_open stays local
-# here since it's part of this game's save contract.
+# Rendering and toggling live in shared/info_page.py.
 def render_info_page():
     info_page.render(INFO_PAGE, runstate.info_page_open)
 
 
-# ===========================================================================
-# K16 (planning/TODO.md "What's New" changelog, site-wide goal): a small
-# in-game "what's new" panel, same shape as SOL/Canopy/Grid's reference
-# achievements integration -- a flat JSON catalog fetched into the Pyodide
-# boot sequence and handed to Python as a window global (see index.html),
-# rendered into a hidden-until-opened panel. Unlike achievements.json this
-# catalog isn't a set of checkable conditions -- it's just curated highlight
-# text -- so there's no earned/unearned state, only a newest-first list.
-# ===========================================================================
+# K16: the in-game "What's New" panel, a newest-first list read from changelog.json.
 CHANGELOG_FILENAME = "changelog.json"
 
 
@@ -156,15 +145,8 @@ def update_changelog_display():
         panel.appendChild(row)
 
 
-# ===========================================================================
-# E12: export/import code for the localStorage-based skill tree, run
-# history, legacy system, and achievement progress -- everything this
-# game persists *outside* the per-run save-widget round trip (see
-# get_state()/load_state()'s own big comment below for why those two
-# mechanisms are kept separate). A base64-wrapped JSON blob, the same
-# shape as the shared save widget's own codes, but carrying this game's
-# cross-run progress instead of one run's live state.
-# ===========================================================================
+# E12: a progress code carries what get_state() does not: the skill tree, history, legacy, achievements and meta, as a
+# base64 JSON blob.
 PROGRESS_EXPORT_VERSION = 1
 
 
@@ -252,26 +234,7 @@ def progress_summary_text():
     )
 
 
-# ===========================================================================
-# E13: reset skill tree.
-#
-# Z22 cross-game audit: this used to be gated behind a lightweight in-UI
-# two-click confirmation (click once to arm, click again to actually
-# reset) rather than a browser confirm() dialog -- chosen at the time to
-# stay self-contained in the fake-DOM test harness with no new `window`
-# global needed, and any other skill-tree/run action cleared the pending
-# confirmation so a stray click much later couldn't accidentally fire it.
-# shared/confirm-dialog.js didn't exist yet when that was written; now
-# that it does (and every other game's own reset/retire-style action
-# already routes through it -- Grid's retire-last-plant, Herd's pivot
-# investment, Loop's Start New Chain, Trade Empire's automate/research,
-# SOL's reset-world/prestige), migrated to match: a real modal is a
-# stronger affordance than a button whose label silently changes meaning
-# after the first click, offers "don't ask me again," and doesn't block
-# on some *other* button being clicked first to "escape" a still-armed
-# reset the way the two-click version could. `_confirm_dialog_ask()` is
-# the same helper shape as every other game's own copy.
-# ===========================================================================
+# E13: reset skill tree. Asked through shared/confirm-dialog.js; without it (pytest) the action runs at once.
 def _confirm_dialog_ask(action_id, message, confirm_label, on_confirm, allow_skip=None):
     try:
         from js import window  # noqa: PLC0415 -- Pyodide-only, deliberately lazy

@@ -64,11 +64,6 @@ except (ValueError, OSError, NameError, KeyError):
 
 RUN_COMPLETE_TARGETS = {"run_complete_1": 1, "run_complete_5": 5, "run_complete_10": 10}
 KNOWLEDGE_TARGETS = {"knowledge_25": 25, "knowledge_100": 100}
-SKILL_ACHIEVEMENT_IDS = {
-    "reinforced_infrastructure": "unlock_reinforced_infrastructure",
-    "community_reserves": "unlock_community_reserves",
-    "early_warning": "unlock_early_warning",
-}
 
 
 def _default_achievement_progress():

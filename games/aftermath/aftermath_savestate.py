@@ -36,24 +36,8 @@ def steward_summary():
     ]
 
 
-# SAVE-BUTTON-INTEGRATION.md contract for the shared shared/save-widget.js:
-# get_state()/load_state() cover Aftermath's in-memory *per-run* state
-# only — the current RunState (run_number, event_index, resources,
-# resilience_capacity, growth_capacity, damage_taken, event_log) — which
-# is what needs to round-trip so a saved-and-reloaded run resumes at the
-# exact point it was saved. The persistent skill tree (SkillTreeState),
-# run_history, and legacy_events are deliberately NOT part of this
-# round trip: per CLAUDE.md's Tech notes, those are a distinct,
-# already-working persistence mechanism keyed to localStorage (not to a
-# save code) that survives across runs and browser visits on its own.
-# Folding them into this save system would mean a loaded save code could
-# silently overwrite a browser's separately-accumulated skill tree with
-# whatever it looked like at save time — the wrong behavior for state
-# that's supposed to be permanent. A save code loaded on a different
-# browser/device therefore resumes the exact in-progress run, but keeps
-# whatever skill tree/legacy history (or lack of it) already exists
-# locally — consistent with how that persistence already behaves
-# independent of any one run.
+# The save contract of shared/save-widget.js: get_state()/load_state() cover only the current run. The skill tree, run
+# history and legacy stay in this browser's storage, so loading a code never overwrites them.
 def get_state():
     """Return the current run's in-memory state as a plain JSON-safe dict.
     `event_log` is deep-copied — it's a list of dicts, and a shallow copy
@@ -127,14 +111,8 @@ def get_state():
     }
 
 
-# Direct key access (data["run_number"], etc.), no defensive handling --
-# unlike SkillTreeState.load()'s try/except. This is intentional, not an
-# oversight: a real save handed here always came from this same site's own
-# get_state() via the save widget's fetch/PUT round trip, so a malformed
-# payload means something upstream already went wrong, and a loud KeyError
-# is preferable to silently starting a run in a half-restored state. Pinned
-# by tests/test_save_system.py::test_load_state_on_a_malformed_dict_raises_rather_than_corrupting_the_run
-# so this stays a deliberate choice, not something a future change reverts.
+# The required run keys are read with data["..."] on purpose: a malformed save must raise, not start a half-restored run
+# (tests/test_save_system.py and tests/test_bad_saves.py pin it).
 stop_watching = None  # set by aftermath_watch.py, which is imported after this module
 
 

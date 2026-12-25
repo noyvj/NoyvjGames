@@ -48,10 +48,6 @@ def set_invest_step(value):
     return True
 
 
-def step_label(step):
-    return "Max" if step == "max" else f"x{step}"
-
-
 def resilience_button_label(run_state, step):
     units = run_state.step_units("resilience", step)
     if step == 1 or units < 1:

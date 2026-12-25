@@ -160,16 +160,6 @@ def route_info(skill_id):
     return {"steps": steps, "total": running, "have": have, "short": max(0, running - have)}
 
 
-def route_text(skill_id):
-    info = route_info(skill_id)
-    if not info["steps"]:
-        return ""
-    parts = ", then ".join(f"{s['label']} ({s['cost']})" for s in info["steps"])
-    if len(info["steps"]) == 1:
-        return f"Unlock {parts}."
-    return f"Route: {parts}."
-
-
 # ---- layout: tiers left to right, rows in a fixed, crossing-light order -------------------------------
 SKILL_MAP_ORDER = (
     "early_warning",
@@ -213,7 +203,6 @@ def skill_map_size():
 
 
 # ---- state of the map (view state only; nothing is saved) -----------------------------------------------
-skill_map_status_text = ""
 
 
 def newly_available_children(skill_id):

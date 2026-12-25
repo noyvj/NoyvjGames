@@ -34,6 +34,7 @@
       return node;
     },
     byId: function (id) { return document.getElementById(id); },
+    skill: function (id) { return last && last.skills.find(function (s) { return s.id === id; }); },
     // Press one of the game's own buttons, only when a player could press it.
     press: function (id) {
       const button = document.getElementById(id);
