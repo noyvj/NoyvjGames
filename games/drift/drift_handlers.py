@@ -35,7 +35,7 @@ from drift_report import (
     _celebrate_band_rise, _clear_band_note, region_report_html, region_report_text, render_report,
 )
 from drift_rules import (
-    CALENDAR_KINDS, CAPACITY_LABEL, CAPACITY_TYPES, INVEST_COST, NEIGHBOR_SUPPORT_AMOUNT, POLICIES, POLICY_MAX_LEVEL, REALLOCATION_FUNDS_COST, REALLOCATION_UNITS, REGION_NAME_MAX_LENGTH, _to_float, _to_int, is_week_id,
+    CALENDAR_KINDS, CAPACITY_LABEL, CAPACITY_TYPES, NEIGHBOR_SUPPORT_AMOUNT, POLICIES, POLICY_MAX_LEVEL, REALLOCATION_FUNDS_COST, REALLOCATION_UNITS, REGION_NAME_MAX_LENGTH, _to_float, _to_int, is_week_id,
 )
 from drift_settings import (
     CONFIRM_CHOICES, CONFIRM_STORAGE_KEY, GLOSSARY_ORDER, _guard_large_move, _note_save_activity,

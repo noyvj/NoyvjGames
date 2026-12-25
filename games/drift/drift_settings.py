@@ -185,12 +185,6 @@ GLOSSARY = {
 GLOSSARY_ORDER = ("capacity", "strain", "integration", "control")
 
 
-def _show_glossary(term, pin=False):
-    runstate.glossary_open = term
-    runstate.glossary_pinned = pin or (runstate.glossary_pinned and runstate.glossary_open == term)
-    render_glossary()
-
-
 def render_glossary():
     pop = document.getElementById("glossary-pop")
     for term in GLOSSARY_ORDER:
