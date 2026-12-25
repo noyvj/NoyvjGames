@@ -408,3 +408,17 @@ def test_a_saved_tree_with_unknown_or_orphan_nodes_is_cleaned(g):
     g.reset_engine()
     g.load_state({"tree": ["decades", "nonsense", 4, "strength"]})
     assert S["tree"] == {"strength"}
+
+
+# ---- CLP-8: the world mosaic -----------------------------------------------------------------------------------------
+
+def test_every_solved_puzzle_lays_one_tile(p, g, sample):
+    assert p.call("boot")["view"]["solves"] == 0
+    use_every_mode(sample)
+    prog = S["sets"][sample.id]
+    prog["solved"]["s:1"] = {"checks": 1}
+    progress.record("dig", "not-a-puzzle")
+    assert p.call("boot")["view"]["solves"] == 1 + len(sample.decisions) + 2
+    page = (GAME_DIR / "app-31-mosaic.js").read_text()
+    land = re.findall(r'^    "([.#]{24})",$', page, re.M)
+    assert len(land) == 11 and 50 <= sum(row.count("#") for row in land) <= 130

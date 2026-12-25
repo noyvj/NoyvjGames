@@ -301,3 +301,17 @@ def test_historians_tree(base, width, height):
         page.click("#tree-body button >> text=View: Gap lens")
         assert no_sideways_scroll(page) and page.page_errors == []
         browser.close()
+
+
+@pytest.mark.parametrize("width,height", SIZES)
+def test_world_mosaic(base, width, height):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_game(p, base, width, height)
+        seeded(page, dict(SEED, practice={"logic": ["a", "b", "c"], "chain": ["d"]}))
+        page.click("#mosaic-toggle-button")
+        text = page.inner_text("#mosaic-body")
+        assert "Tiles laid: 4 of " in text
+        assert page.locator(".mosaic-art polygon").count() >= 2 and page.locator(".mosaic-art .mosaic-empty").count() > 20
+        page.locator("#mosaic-panel").screenshot(path="/private/tmp/claude-501/-Users-alexhart-BCM-Project-folder-bcm206/16b56002-fd33-4675-b592-acdd8a6adbd3/scratchpad/mosaic%d.png" % width)
+        assert no_sideways_scroll(page) and page.page_errors == []
+        browser.close()

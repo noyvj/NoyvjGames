@@ -105,10 +105,18 @@ def where(cset):
     return "%s, \u201c%s\u201d, in %s" % (text, part, cset.title) if part else "%s in %s" % (text, cset.title)
 
 
+def solves():
+    """Every puzzle solved in any set: each solved round of the five modes and each finished exercise."""
+    rounds = sum(len(_prog(set_id)[key]) for set_id in SET_ORDER
+                 for key in ("solved", "wsolved", "msolved", "asolved", "decided"))
+    return rounds + sum(count(k) for k in KINDS if k not in NOT_UNDERSTANDING)
+
+
 def view(cset):
     counts = {k: count(k) for k in KINDS if count(k)}
     words = ["%d %s%s" % (n, KIND_WORDS[k], "" if n == 1 else "s") for k, n in counts.items()]
-    return {"goals": goals(cset), "where": where(cset), "understood": dict(understood(), counts=counts, words=", ".join(words))}
+    return {"goals": goals(cset), "where": where(cset), "understood": dict(understood(), counts=counts, words=", ".join(words)),
+            "solves": solves()}
 
 
 def saved():

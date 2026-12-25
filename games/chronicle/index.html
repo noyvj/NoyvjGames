@@ -73,6 +73,7 @@
     <button id="vault-toggle-button" type="button" aria-expanded="false" aria-controls="vault-panel">Vault</button>
     <button id="dig-toggle-button" type="button" aria-expanded="false" aria-controls="dig-panel">Dig site</button>
     <button id="tree-toggle-button" type="button" aria-expanded="false" aria-controls="tree-panel">Historian's Tree</button>
+    <button id="mosaic-toggle-button" type="button" aria-expanded="false" aria-controls="mosaic-panel">World mosaic</button>
     <button id="drill-toggle-button" type="button" aria-expanded="false" aria-controls="drill-panel">Glitch hunt</button>
     <button id="gallery-toggle-button" type="button" aria-expanded="false" aria-controls="gallery-panel">Slow Gallery</button>
     <button id="sleep-toggle-button" type="button" aria-pressed="false">Bed mode</button>
@@ -191,6 +192,11 @@
     <p class="note">Each thing you understand is one point. Spend points on new views of what you have found, along any path. There are enough for every one.</p>
     <div id="tree-body"></div>
     <div id="tree-lens" aria-live="polite"></div>
+  </section>
+
+  <section id="mosaic-panel" class="panel" hidden aria-labelledby="mosaic-heading">
+    <h2 id="mosaic-heading">World mosaic</h2>
+    <div id="mosaic-body" aria-live="polite"></div>
   </section>
 
   <section id="howto-panel" class="panel" hidden></section>
@@ -543,6 +549,7 @@
 <script src="app-28-vault.js"></script>
 <script src="app-29-dig.js"></script>
 <script src="app-30-tree.js"></script>
+<script src="app-31-mosaic.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/last-played.js" data-game-id="chronicle"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="chronicle"></script>
@@ -569,6 +576,7 @@
       { toggle: "vault-toggle-button", panel: "vault-panel" },
       { toggle: "dig-toggle-button", panel: "dig-panel" },
       { toggle: "tree-toggle-button", panel: "tree-panel" },
+      { toggle: "mosaic-toggle-button", panel: "mosaic-panel" },
       { toggle: "logic-toggle-button", panel: "logic-panel" },
       { toggle: "gallery-toggle-button", panel: "gallery-panel" },
       { toggle: "info-page-toggle-button", panel: "info-page-panel" },
