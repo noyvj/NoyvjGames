@@ -1,13 +1,14 @@
-"""The Colonies panel: wishlists and gifts (R4-PE-1), relief runs (R4-PE-2). Redrawn only when its text changes, so a button is never replaced
+"""The Colonies panel: wishlists and gifts (R4-PE-1), relief runs (R4-PE-2) and the postcard album (R4-PE-3).
+Redrawn only when its text changes, so a button is never replaced
 while it is being pressed."""
 
 from js import document
 
 import trade_runstate as runstate
-from trade_album_data import GIFTS, WISHLISTS
+from trade_album_data import GIFTS, POSTCARDS, WISHLISTS
 from trade_colony import active_colony_ids
 from trade_keepsakes import (
-    COLONY_LEVEL_MAX, album, colony_level, send_relief, short_good, thank_you_note, wish_text, wishes_done,
+    COLONY_LEVEL_MAX, album, colony_level, postcards_held, send_relief, short_good, thank_you_note, wish_text, wishes_done,
 )
 from trade_rules import ALL_COLONIES, GOOD_LABEL
 from trade_uikit import _html_escape
@@ -68,6 +69,18 @@ def _relief_html():
     return "".join(parts)
 
 
+def _postcards_html():
+    held = postcards_held()
+    cards = "".join(
+        f'<div class="album-card postcard"><p class="album-name"><strong>{_html_escape(ALL_COLONIES[c]["name"])}</strong></p>'
+        f"<p>{_html_escape(POSTCARDS[c])}</p></div>"
+        for c in POSTCARDS if c in held
+    )
+    missing = len(POSTCARDS) - len(held)
+    note = "The album is complete." if not missing else f"{missing} still to come, one from each colony you develop."
+    return f"<h3>Postcards</h3><p>{len(held)} of {len(POSTCARDS)}. {note}</p><div class=\"album-grid\">{cards}</div>"
+
+
 def render_album():
     panel = document.getElementById("album-panel")
     toggle = document.getElementById("album-toggle-button")
@@ -78,7 +91,7 @@ def render_album():
     if not runstate.album_open:
         return
     body = document.getElementById("album-body")
-    html = _wishlists_html() + _relief_html()
+    html = _wishlists_html() + _relief_html() + _postcards_html()
     if body.innerHTML != html:
         body.innerHTML = html
 

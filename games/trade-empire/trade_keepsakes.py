@@ -1,9 +1,9 @@
-"""The colony album (R4-PE-1, PE-2): wishlists, colony levels, gifts, relief runs and goodwill. State only, no page.
+"""The colony album (R4-PE-1..3): wishlists, colony levels, gifts, relief runs, goodwill and postcards. State only, no page.
 
-`album` is changed in place only. Gifts and goodwill belong to the player and carry over a charter renewal; wish progress
+`album` is changed in place only. Gifts, goodwill and postcards belong to the player and carry over a charter renewal; wish progress
 and a relief run in flight belong to the current corporation. Old saves have no `album` key and load with an empty one."""
 
-from trade_album_data import GIFTS, THANK_YOU_NOTES, WISHLISTS
+from trade_album_data import GIFTS, POSTCARDS, THANK_YOU_NOTES, WISHLISTS
 from trade_charter import development_threshold
 from trade_colony import active_colony_ids, colony_states
 from trade_research import travel_ticks
@@ -18,7 +18,7 @@ RELIEF_TICKS_MAX = 20
 GOODWILL_MAX = 5
 GOODWILL_STEP = 0.01  # each goodwill point adds 1% to every sale at that colony
 
-album = {"gifts": set(), "wishes": {}, "goodwill": {}, "relief": None}
+album = {"gifts": set(), "wishes": {}, "goodwill": {}, "relief": None, "postcards": set()}
 
 
 def album_clear():
@@ -26,6 +26,21 @@ def album_clear():
     album["wishes"] = {}
     album["goodwill"] = {}
     album["relief"] = None
+    album["postcards"] = set()
+
+
+def postcards_held():
+    """Collected postcards, plus any colony that is developed right now."""
+    developed = {c for c, state in colony_states.items() if state.is_developed()}
+    return album["postcards"] | developed
+
+
+def _collect_postcards():
+    new = postcards_held() - album["postcards"]
+    album["postcards"] |= new
+    if len(new) > 1:
+        return [f"\U0001F4EE {len(new)} new postcards are waiting in the Colonies panel."]
+    return [f"\U0001F4EE A postcard from {ALL_COLONIES[c]['name']}." for c in new]
 
 
 def goodwill_multiplier(colony_id):
@@ -152,8 +167,8 @@ def album_note_delivery(ship, colony_id, good, qty):
 
 
 def album_sync():
-    """Unlocks any gift that is now earned (all three wishes and level 5). Returns toast lines."""
-    lines = []
+    """Collects postcards and unlocks any gift now earned (all three wishes and level 5). Returns toast lines."""
+    lines = _collect_postcards()
     for colony_id in active_colony_ids():
         if colony_id in album["gifts"] or colony_id not in colony_states:
             continue
@@ -167,6 +182,8 @@ def album_for_save():
     out = {}
     if album["gifts"]:
         out["gifts"] = sorted(album["gifts"])
+    if album["postcards"]:
+        out["postcards"] = sorted(album["postcards"])
     wishes = {
         colony_id: {"done": sorted(p["done"]), "ships": sorted(p["ships"]), "count": p["count"]}
         for colony_id, p in album["wishes"].items() if p["count"]
@@ -192,6 +209,9 @@ def load_album(raw):
     gifts = raw.get("gifts")
     if isinstance(gifts, list):
         album["gifts"] = {c for c in gifts if isinstance(c, str) and c in WISHLISTS}
+    cards = raw.get("postcards")
+    if isinstance(cards, list):
+        album["postcards"] = {c for c in cards if isinstance(c, str) and c in POSTCARDS}
     goodwill = raw.get("goodwill")
     if isinstance(goodwill, dict):
         album["goodwill"] = {c: n for c, n in goodwill.items() if c in WISHLISTS and _whole(n, GOODWILL_MAX)}
@@ -219,10 +239,11 @@ def load_album(raw):
 
 def album_lifetime():
     """What a new charter keeps."""
-    return {"gifts": set(album["gifts"]), "goodwill": dict(album["goodwill"])}
+    return {"gifts": set(album["gifts"]), "goodwill": dict(album["goodwill"]), "postcards": postcards_held()}
 
 
 def album_restore_lifetime(kept):
     album_clear()
     album["gifts"] = set(kept["gifts"])
     album["goodwill"] = dict(kept["goodwill"])
+    album["postcards"] = set(kept["postcards"])

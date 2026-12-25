@@ -43,3 +43,21 @@ THANK_YOU_NOTES = (
     "We have written your company into the colony charter, on the page about friends.",
     "No need to ask next time. Our docks are yours whenever you want them.",
 )
+
+# R4-PE-3: one short invented postcard from each colony, sent once it develops.
+POSTCARDS = {
+    "aurum": "Greetings from Aurum. The wind took the roof off the ore shed again. We nailed it back with a grain sack on top. Wish you were here to hold the other end.",
+    "verdant": "Verdant Reach says hello. The top terrace has tomatoes. Somebody has named the new pump Gerald and will not explain why.",
+    "ferrum": "From the Forge: it is warm here, as usual. We made a door so large we had to build a wall around it.",
+    "cryo": "Cryo Vault, very quiet today. The ice sings when the pumps start. Bring socks if you visit.",
+    "helion": "Sunny, as ever, on Helion. We have so much light that the night shift wears hats indoors.",
+    "kepler_a": "Kepler Alpha sends a picture of a rock. It is an extremely good rock. You would have to see it.",
+    "kepler_b": "Hydroponics report from Beta: the lettuce has escaped into the air ducts and is doing well there.",
+    "kepler_c": "Gamma here. The isotope clerk counts everything twice and then counts the counting. All correct.",
+    "rift_a": "From the edge of the chart: the stars thin out on one side, and the crystals catch what is left.",
+    "rift_b": "All contained at Beta. Very, very contained. We are baking a cake to celebrate how contained it is.",
+    "rift_c": "Rift Gamma: the first long spool came out without a single knot. We stood and looked at it for a while.",
+    "deep_a": "Nadir Foundry. No sky to speak of, so we painted one on the canteen ceiling. Your crews like it.",
+    "deep_b": "Hush Cryostat. Please write softly. The helium is resting.",
+    "deep_c": "Tenebra Loom. We wove you something light enough to send by post, and then it floated off the desk.",
+}

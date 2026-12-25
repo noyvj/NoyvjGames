@@ -39,7 +39,8 @@ def test_the_gift_needs_all_three_wishes_and_level_five(game_env):
     state.development_level = 2
     state.cumulative_delivered = m.development_threshold() * 2
     assert m.colony_level("ferrum") == 3
-    assert m.album_sync() == []
+    assert m.album_sync()  # only the postcard
+    assert m.album["gifts"] == set()
     state.cumulative_delivered = m.development_threshold() * 4
     assert m.colony_level("ferrum") == 5
     assert m.album_sync()
@@ -150,3 +151,29 @@ def test_relief_and_goodwill_save_and_load(game_env):
     saved["album"]["goodwill"] = {"aurum": 99, "nowhere": 1}
     m.load_state(saved)
     assert m.album["relief"] is None and m.album["goodwill"] == {}
+
+
+def test_a_developed_colony_sends_a_postcard_once(game_env):
+    m = game_env.module
+    assert m.postcards_held() == set()
+    _state(game_env, "helion").development_level = 2
+    lines = m.album_sync()
+    assert lines and "Helion" in lines[0]
+    assert m.album_sync() == []
+    assert m.get_state()["album"]["postcards"] == ["helion"]
+    game_env.elements["album-toggle-button"].dispatch("click", None)
+    html = game_env.elements["album-body"].innerHTML
+    assert "1 of 14" in html and "wears hats indoors" in html
+
+
+def test_postcards_outlive_a_new_charter_and_every_colony_has_one(game_env):
+    m = game_env.module
+    assert set(m.POSTCARDS) == set(m.ALL_COLONIES)
+    _state(game_env, "helion").development_level = 2
+    kept = m.album_lifetime()  # banked even before a tick has collected it
+    m.album_restore_lifetime(kept)
+    assert m.album["postcards"] == {"helion"}
+    saved = m.get_state()
+    saved["album"]["postcards"] = ["helion", "nowhere", None]
+    m.load_state(saved)
+    assert m.album["postcards"] == {"helion"}
