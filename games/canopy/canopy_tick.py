@@ -15,6 +15,7 @@ from canopy_hazards import _blight_tick, _fire_tick, _note_recovery, _rival_tick
 from canopy_handlers_core import process_tend_queue
 from canopy_helpers import emit_event, _announce, _log_event, _plot_ref
 from canopy_land import advance_land
+from canopy_regrowth import advance_regrowth
 from canopy_regions import (
     _advance_wetland_tick, _maybe_unlock_highland, _maybe_unlock_wetland, note_wetland_wildlife, advance_biomes,
 )
@@ -81,6 +82,7 @@ def tick(event=None):
             _log_event("mature", f"{_plot_ref(plot.index)} reached full maturity", plot.index)
     if newly_mature:
         _register_chain_bloom(newly_mature)  # GB-27
+    advance_regrowth()  # R4-CA-3: opt-in; before the stale-request check, which drops an offer for a regrown plot
     if runstate.pending_stakeholder_request is not None and not _stakeholder_target_is_still_standing():
         # The requested plot was cleared/replanted directly (see the
         # grant/decline guard above) — drop the now-stale request so a new

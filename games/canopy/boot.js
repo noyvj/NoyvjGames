@@ -37,6 +37,7 @@ const CANOPY_PY_MODULES = [
   "canopy_challenge.py",
   "canopy_almanac.py",
   "canopy_contracts.py",
+  "canopy_regrowth.py",
   "canopy_levels.py",
   "canopy_vault.py",
   "canopy_expedition.py",

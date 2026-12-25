@@ -53,6 +53,7 @@ _PART_NAMES = (
     "canopy_challenge",
     "canopy_almanac",
     "canopy_contracts",
+    "canopy_regrowth",
     "canopy_levels",
     "canopy_vault",
     "canopy_expedition",

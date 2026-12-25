@@ -107,6 +107,7 @@
   const SYNERGY_MARKS_OFF_KEY = "canopy-synergy-marks-off"; // GB-5: hides only the +link marks
   const SPRITES_OFF_KEY = "canopy-sprites-off"; // B-17: tile tree sprites are on unless this is "true"
   const COMMUNITY_KEY = "canopy-community-plot"; // GB-19: opt-in
+  const REGROWTH_KEY = "canopy-natural-regrowth"; // R4-CA-3: off unless this is "true"
   const BLIGHT_OFF_KEY = "canopy-blight-off"; // GB-7: blight is on unless this is "true"
   const NUMBER_FORMAT_KEY = "canopy-number-format";
   const NUMBER_FORMATS = ["standard", "grouped", "compact", "precise"];
@@ -329,6 +330,14 @@
         refreshGame();
       });
     }
+    const regrowthCheckbox = document.getElementById("regrowth-checkbox");
+    if (regrowthCheckbox) {
+      regrowthCheckbox.checked = readFlag(REGROWTH_KEY);
+      regrowthCheckbox.addEventListener("change", function () {
+        writeStored(REGROWTH_KEY, regrowthCheckbox.checked);
+        refreshGame();
+      });
+    }
     const levelEffectsCheckbox = document.getElementById("level-effects-checkbox");
     applyLevelEffects(readLevelEffects());
     if (levelEffectsCheckbox) {
@@ -380,6 +389,8 @@
         }
         if (contrastCheckbox) contrastCheckbox.checked = false;
         if (soilCheckbox) soilCheckbox.checked = false;
+        if (regrowthCheckbox) regrowthCheckbox.checked = false;
+        writeStored(REGROWTH_KEY, false);
         if (levelEffectsCheckbox) levelEffectsCheckbox.checked = true;
         applyLevelEffects(true);
         if (formatSelect) formatSelect.value = DEFAULT_NUMBER_FORMAT;

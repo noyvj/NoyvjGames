@@ -12,6 +12,7 @@ from canopy_hazards import _reset_fire, _reset_rival, blight_pressure, fire_damp
 from canopy_helpers import _index_or_none, _number_or
 from canopy_labui import set_lab_values
 from canopy_land import load_land_state
+from canopy_regrowth import regrowth_progress
 from canopy_layout import clean_layout_cells
 from canopy_plot import Plot
 from canopy_plotsheet import apply_last_plot, set_plot_note
@@ -92,6 +93,7 @@ def load_state(data):
             for plot, ch in zip(runstate.plots, cells):
                 plot.blocked = ch == "0"
     load_land_state(data)  # R4-CA-1: after the plots and any layout
+    regrowth_progress.clear()  # R4-CA-3: drifting seed is never saved
     _reset_rival()
     saved_rival = data.get("rival")
     if isinstance(saved_rival, dict) and runstate.current_difficulty == DIFFICULTY_RIVAL:

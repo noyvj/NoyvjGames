@@ -56,6 +56,7 @@ from canopy_levels import (
 from canopy_lifetime import _bank_lifetime
 from canopy_plot import Plot
 from canopy_plotsheet import remember_last_plot, render_plot_note_input, render_plot_sheet
+from canopy_regrowth import regrowth_note, regrowth_progress, seeding
 from canopy_realworld import render_carbon_readout, render_grid_size_select, render_real_world
 from canopy_records import _bank_legacy_value, _personal_best_flashed, load_legacy_bonus
 from canopy_regions import (
@@ -186,6 +187,7 @@ def reset_session(grid_size=None, _render_after=True, difficulty=None, challenge
         apply_layout_to_plots(runstate.current_layout["cells"])
     apply_land_blocks()  # R4-CA-1: the river or road tiles
     reset_land_run()
+    regrowth_progress.clear()
     runstate.selected_index = None
     runstate.total_income = 0.0
     runstate.community_relations = STARTING_COMMUNITY_RELATIONS
@@ -398,6 +400,14 @@ def render_grid():
                 dry_mark.setAttribute("aria-hidden", "true")
                 tile.appendChild(dry_mark)
             tooltip += f" \u00b7 {land_tile_note(plot.index)}"
+        if seeding(plot):  # R4-CA-3: drifting seed specks (still under reduced motion, see style.css)
+            tile.className += " plot-seeding"
+            for n in range(3):
+                speck = _make_tile_mark(f"seed-speck seed-speck--{n}", "")
+                speck.setAttribute("aria-hidden", "true")
+                tile.appendChild(speck)
+        if regrowth_note(plot):
+            tooltip += f" \u00b7 {regrowth_note(plot)}"
         terrain = expedition_terrain.get(plot.index) if runstate.current_expedition is not None else None
         if terrain:  # GB-3: the map's soil, as a triangle mark and words (never colour alone)
             tile.className += f" plot-terrain plot-terrain--{terrain}"
