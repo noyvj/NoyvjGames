@@ -143,3 +143,10 @@ def test_every_wrong_single_answer_is_explained_by_a_frame_or_the_sheet():
                 call({"action": "fresh"})
                 text = call({"action": "answer", "picks": guess})["feedback"]
                 assert text and "not what the other views" not in text and "could be argued" not in text, (case_id, who, k, text)
+
+
+def test_the_resume_note_names_the_open_case():
+    start()
+    assert game.resume_note() == ""
+    call({"action": "case", "id": "c2n1"})
+    assert game.resume_note() == "Case 2.1: The Dock Door" and len(game.resume_note()) <= 80

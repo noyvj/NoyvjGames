@@ -221,6 +221,15 @@ def get_state():
     return state.to_dict(GAME)
 
 
+def resume_note():
+    """One plain line for the hub's "Pick up where you stopped" strip (read by shared/last-played.js). Nothing for a fresh game."""
+    if not state.to_dict(GAME):
+        return ""
+    chapter = cases.CHAPTER_OF[GAME.current]
+    number = cases.ORDER.index(GAME.current) - chapter * 6 + 1
+    return "Case %d.%d: %s" % (chapter + 1, number, cases.BY_ID[GAME.current]["name"])
+
+
 def load_state(data):
     if hasattr(data, "to_py"):
         data = data.to_py()
