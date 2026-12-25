@@ -11,3 +11,4 @@
 .grove-count { font-weight: 700; }
 .grove-list-plain { margin: 0.2rem 0; padding-left: 1.2rem; }
 [data-quiet="true"] #action-panel::before { content: "Quiet Grove: no requests, no hazards, no clearing."; display: block; font-weight: 700; font-size: 0.85rem; margin-bottom: 0.4rem; }
+.routine-strip { font-size: 0.82rem; margin: 0.4rem 0 0; }

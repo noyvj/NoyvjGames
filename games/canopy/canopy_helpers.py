@@ -113,7 +113,16 @@ def _svg_text(text):
     return str(text).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
 
 
+event_listeners = []  # called with (kind, plot index) for every logged action and every plot selection
+
+
+def emit_event(kind, plot_index=None):
+    for listener in event_listeners:
+        listener(kind, plot_index)
+
+
 def _log_event(kind, text, plot_index=None):
+    emit_event(kind, plot_index)
     runstate.forest_log.append({"tick": runstate.forest_tick, "kind": kind, "plot": plot_index, "text": text})
     del runstate.forest_log[:-FOREST_LOG_MAX_ENTRIES]
     if kind not in ("wildlife", "mature"):  # B-7: everything else is worth saying aloud

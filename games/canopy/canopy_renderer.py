@@ -40,7 +40,7 @@ from canopy_hazards import (
     FIRE_BURN_TICKS, _reset_fire, _reset_rival, blight_pressure, blight_status_for, easement_cost,
     fire_damp, fires, render_fire, render_rival,
 )
-from canopy_helpers import _announce, _el, _log_event, _plot_tile_id, _plot_tooltip_detail, soil_band, ui_pref
+from canopy_helpers import emit_event, _announce, _el, _log_event, _plot_tile_id, _plot_tooltip_detail, soil_band, ui_pref
 from canopy_infopanels import render_info_page, update_changelog_display
 from canopy_labui import render_lab_banner, set_lab_values
 from canopy_layout import _update_layout_best, apply_layout_to_plots, render_layout_badge
@@ -961,5 +961,6 @@ def select_plot(index):
     drive_off_poacher(index)  # GB-13: clicking the plot a poacher is working on drives it off
     runstate.selected_index = index
     remember_last_plot()  # R4-CAMO-4
+    emit_event("select", index)
     _announce(selection_announcement(index))  # B-7: say which plot is now selected and what keys act on it
     render()
