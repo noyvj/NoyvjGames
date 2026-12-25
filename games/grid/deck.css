@@ -1,0 +1,14 @@
+/* The newer panels built by grid_deck.py. */
+.deck-mount:empty, #deck-notices:empty { display: none; }
+.deck-notice p { margin: 0.35rem 0; }
+.deck-panel { overflow-wrap: anywhere; }
+.deck-panel button, .deck-notice button { margin: 0.25rem 0.35rem 0.25rem 0; min-height: 44px; }
+.deck-panel input[type="text"], .deck-panel select { max-width: 100%; box-sizing: border-box; min-height: 44px; font: inherit; }
+.deck-panel input[type="text"] { width: 100%; }
+.deck-panel ul, .deck-panel ol { padding-left: 1.2rem; }
+.deck-panel h4 { margin: 0.6rem 0 0.2rem; }
+.deck-row { border-top: 1px solid rgba(140, 160, 255, 0.2); padding: 0.4rem 0; }
+.deck-wide { overflow-x: auto; }
+.deck-panel table { border-collapse: collapse; font-size: 0.85rem; }
+.deck-panel td, .deck-panel th { border: 1px solid rgba(140, 160, 255, 0.3); padding: 0.2rem 0.4rem; text-align: left; }
+.deck-panel [aria-pressed="true"] { outline: 2px solid #e0c24c; }

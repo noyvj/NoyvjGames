@@ -22,6 +22,7 @@ from grid_dispatch_ui import apply_dispatch_action, render_dispatch
 from grid_features_ui import apply_storm_prep_action
 from grid_siting_ui import build_map
 from grid_after_action import after_action
+from grid_deck import build as build_deck
 from grid_announce import _check_new_achievements_for_toast
 from grid_runs import _start_new_run
 from grid_renderer import render, wire_lazy_panels
@@ -263,8 +264,18 @@ def on_buy_line(event=None):
         render()
 
 
+def on_deck_change(changed):
+    """After a button in one of the deck panels: bank what changed, redraw, announce any unlock."""
+    if changed:
+        after_action()
+    render()
+    if changed:
+        _check_new_achievements_for_toast()
+
+
 def wire_extras_listeners():
     """Called once from setup() in game.py."""
+    build_deck(on_deck_change)
     build_map(on_toggle_map, _make_map_tile_handler, on_buy_line)
     document.getElementById("challenge-cycle-button").addEventListener("click", create_proxy(on_cycle_challenge))
     document.getElementById("storm-toggle-button").addEventListener("click", create_proxy(on_toggle_storm_season))
