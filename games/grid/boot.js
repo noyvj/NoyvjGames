@@ -76,6 +76,7 @@ const GRID_PY_MODULES = [
   "grid_schematic.py",
   "grid_realgrid.py",
   "grid_curve.py",
+  "grid_catalogue.py",
   "grid_timeline.py",
   "grid_slots.py",
   "grid_gridley.py",
@@ -193,6 +194,7 @@ async function startEngine(loading) {
   ]);
   window.ACHIEVEMENTS_JSON = achievementsJson;
   window.CHANGELOG_JSON = changelogJson;
+  window.REFERENCE_PLANTS_JSON = await fetch('data/reference_plants.json').then((response) => (response.ok ? response.text() : undefined));
   window.SOLAR_CURVE_JSON = await fetch('data/solar_learning_curve.json').then((response) => (response.ok ? response.text() : undefined));
   window.CAPACITY_FACTORS_JSON = await fetch('data/capacity_factors.json').then((response) => (response.ok ? response.text() : undefined));
   await weeklyReady;
