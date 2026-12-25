@@ -22,3 +22,11 @@
 .coast-card { border: 1px solid currentColor; border-radius: 0.4rem; padding: 0.4rem; min-width: 0; }
 .coast-rows { display: flex; flex-direction: column; gap: 2px; margin: 0.3rem 0; }
 .coast-row { display: block; font-size: 0.7rem; padding: 0 0.25rem; border: 1px solid currentColor; border-radius: 2px; }
+
+/* R4-PI-1 Lighthouse Night */
+.night-scene { width: 100%; border-radius: 0.4rem; }
+.night-beam { transform-origin: 256px 48px; animation: hb-beam 9s ease-in-out infinite alternate; }
+@keyframes hb-beam { from { transform: rotate(-9deg); } to { transform: rotate(16deg); } }
+.coastline-grid--night { background: #070b16; filter: brightness(0.7) saturate(1.25); border-radius: 0.4rem; }
+@media (prefers-reduced-motion: reduce) { .night-beam { animation: none; } }
+html[data-reduced-motion="true"] .night-beam { animation: none; }

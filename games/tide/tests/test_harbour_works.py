@@ -195,3 +195,11 @@ def test_town_meeting_opens_every_five_seasons_and_takes_one_choice(game_env):
     assert not state.meeting_open() and not state.meeting_choose("fishers")
     state.season = 11
     assert state.meeting_open()
+
+
+def test_lighthouse_night_water_glows_bluer_with_acid(game_env):
+    m = game_env.module
+    assert m.water_blue(0) == "#0e2444" and m.water_blue(100) == "#1cbeff"
+    click(game_env, "night:toggle")
+    assert "coastline-grid--night" in game_env.elements["coastline-grid"].className
+    assert "night-scene" in game_env.elements["hb-night-body"].innerHTML
