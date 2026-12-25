@@ -66,4 +66,79 @@
       body.appendChild(part);
     });
   };
+  // ---- machine world (R4-PX-1) -----------------------------------------------------------------
+  var program = [], job = "";
+
+  roomViews.machine = function (room, body, call, result) {
+    function signOf(i) { return A.roomSign([room.shapes[i]], "sign " + (i + 1)); }
+    function programRow(list) {
+      var row = roomEl("span", "room-message");
+      if (!list.length) row.textContent = "empty";
+      list.forEach(function (i) { row.appendChild(signOf(i)); });
+      return row;
+    }
+    function refresh(key) { call("", {}, key); }
+
+    var records = roomEl("details", "room-card");
+    records.open = true;
+    records.appendChild(roomEl("summary", "", "Recorded runs (store and spare start at 0)"));
+    room.records.forEach(function (rec, n) {
+      var line = roomEl("p", "tally-line");
+      line.appendChild(roomEl("strong", "", "Run " + (n + 1)));
+      line.appendChild(programRow(rec.program));
+      line.appendChild(roomEl("span", "", "strip: " + rec.strip.join(", ") + " · ends with store " + rec.store + ", spare " + rec.spare));
+      records.appendChild(line);
+    });
+    body.appendChild(records);
+
+    var bench = roomEl("section", "room-card");
+    bench.appendChild(roomEl("h4", "", "Your program (up to " + room.max + " signs)"));
+    bench.appendChild(programRow(program));
+    var pad = roomEl("div", "token-buttons");
+    pad.setAttribute("role", "group");
+    pad.setAttribute("aria-label", "Signs to add");
+    room.shapes.forEach(function (_d, i) {
+      var add = roomButton("", "machine-sign" + i, function () {
+        if (program.length < room.max) program.push(i);
+        refresh("machine-sign" + i);
+      });
+      add.appendChild(signOf(i));
+      add.setAttribute("aria-label", "Add sign " + (i + 1));
+      pad.appendChild(add);
+    });
+    bench.appendChild(pad);
+    var row = roomEl("div", "builder");
+    row.appendChild(roomButton("Back one", "machine-back", function () { program.pop(); refresh(); }));
+    row.appendChild(roomButton("Clear", "machine-clear", function () { program.length = 0; refresh(); }));
+    row.appendChild(roomButton("Run", "machine-run", function () { call("run", { program: program, job: job }); }));
+    bench.appendChild(row);
+    var status = roomEl("p", "station-text", result && result.program ? "Strip: " + (result.strip.join(", ") || "nothing") +
+      ". Store " + result.store + ", spare " + result.spare + "." + (result.early ? " Stopped: it ran too long." : "") +
+      (result.met ? " Job done." : "") : "Press Run to try it.");
+    status.setAttribute("role", "status");
+    bench.appendChild(status);
+    body.appendChild(bench);
+
+    room.jobs.forEach(function (j, n) {
+      var card = roomEl("section", "room-card" + (j.done ? " room-card-done" : ""));
+      var pick = roomButton((j.done ? "✔ " : "") + "Job " + (n + 1) + ": " + j.text, "machine-job" + n, function () {
+        job = job === j.id ? "" : j.id;
+        refresh("machine-job" + n);
+      });
+      pick.setAttribute("aria-pressed", String(job === j.id));
+      card.appendChild(pick);
+      body.appendChild(card);
+    });
+    body.appendChild(roomEl("p", "note", "Press a job to aim at it, then Run."));
+    if (room.meanings) {
+      var key = roomEl("ul", "rooms-list");
+      room.meanings.forEach(function (text, i) {
+        var item = roomEl("li", "");
+        item.appendChild(signOf(i));
+        item.appendChild(roomEl("span", "", text));
+        key.appendChild(item);
+      });
+      body.appendChild(key);
+    }
+  };
 })();
