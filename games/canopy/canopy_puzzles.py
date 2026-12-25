@@ -3,8 +3,11 @@ from a number, so it is the same every time; nothing is timed and a wrong answer
 
 import json
 
-from canopy_helpers import _gb_hash
+import canopy_runstate as runstate
+from canopy_helpers import _gb_hash, plot_coordinate_label
 from canopy_journal import grove_add, grove_count, grove_get, grove_set
+from canopy_plot import BALANCE_BOOST_TICKS
+from canopy_rules import ACCRUING_STATES
 
 # --- R4-PC-17: the mystery of the dying plot -------------------------------------------------------------------------
 SAMPLES = ("soil", "camera", "water")
@@ -254,3 +257,95 @@ def panel_open(index):
         return False
     grove_set("panel", {"index": index, "path": [panel_start(PANELS[index])]})
     return True
+
+
+# --- R4-PC-21: the carbon balance -------------------------------------------------------------------------------------
+# Two kinds of round take turns. "flows": pick the things a plot gives out or keeps so they add up to what it takes in
+# (game units). "equation": balance photosynthesis or its reverse, respiration
+# (6 CO2 + 6 H2O <-> C6H12O6 + 6 O2; source: https://en.wikipedia.org/wiki/Photosynthesis, read 2026-12-25).
+FLOW_NAMES = ("Wood growth", "Leaf breathing", "Root breathing", "Fallen leaves", "Soil life", "Seeds and fruit")
+
+
+def _flow_round(number):
+    for attempt in range(200):
+        cards = []
+        for i in range(len(FLOW_NAMES)):
+            value = 2 + _gb_hash(2121, number, attempt, i) % 18
+            while value in cards:
+                value = 2 + (value - 1) % 18
+            cards.append(value)
+        picks = sorted({_gb_hash(2122, number, attempt, i) % len(cards) for i in range(5)})[:3]
+        if len(picks) < 3:
+            continue
+        target = sum(cards[i] for i in picks)
+        matches = [mask for mask in range(1, 1 << len(cards)) if sum(c for i, c in enumerate(cards) if mask >> i & 1) == target]
+        if len(matches) == 1:
+            return cards, target, picks
+    raise ValueError("no fair round")  # unreachable: a test tries the first 200 rounds
+
+
+def balance_round(number):
+    if number % 2:
+        cards, target, picks = _flow_round(number)
+        return {"kind": "flows", "cards": [{"name": n, "value": v} for n, v in zip(FLOW_NAMES, cards)], "target": target, "answer": picks}
+    sugar = 1 + (number // 2 - 1) % 3
+    reverse = number % 4 == 0
+    return {"kind": "equation", "sugar": sugar, "reverse": reverse, "answer": {"co2": 6 * sugar, "water": 6 * sugar, "oxygen": 6 * sugar}}
+
+
+def _balance_number():
+    return grove_get("balance_round", 1) if grove_get("balance_round", 1) > 0 else 1
+
+
+def balance_json():
+    number = _balance_number()
+    data = balance_round(number)
+    data.pop("answer")
+    return json.dumps(dict(data, round=number, solved=grove_get("balances", 0), boost_ticks=BALANCE_BOOST_TICKS,
+                           done=grove_get("balance_done", False)))
+
+
+def _boost_target():
+    standing = [p for p in runstate.plots if not p.blocked and p.state in ACCRUING_STATES]
+    if not standing:
+        return None
+    selected = runstate.selected_index
+    if selected is not None and runstate.plots[selected] in standing:
+        return runstate.plots[selected]
+    return max(standing, key=lambda p: p.ticks_intact)
+
+
+def balance_check(answer_json):
+    """Checks an answer ("[0,2,4]" for flows, {"co2": 6, ...} for an equation). A right one boosts a plot."""
+    number = _balance_number()
+    data = balance_round(number)
+    if grove_get("balance_done", False):
+        return json.dumps({"ok": False, "text": "Already balanced. Take the next one."})
+    try:
+        answer = json.loads(answer_json)
+        if data["kind"] == "flows":
+            picks = sorted({i for i in answer if type(i) is int and 0 <= i < len(data["cards"])})
+            total = sum(data["cards"][i]["value"] for i in picks)
+            right = total == data["target"]
+            text = f"That adds to {total}; the plot takes in {data['target']}."
+        else:
+            off = [name for name, key in (("carbon dioxide", "co2"), ("water", "water"), ("oxygen", "oxygen"))
+                   if answer.get(key) != data["answer"][key]]
+            right = not off
+            text = "Atoms do not match yet: check " + ", ".join(off) + "." if off else ""
+    except (ValueError, TypeError, AttributeError, KeyError):
+        return json.dumps({"ok": False, "text": "Choose your numbers first."})
+    if not right:
+        return json.dumps({"ok": False, "text": text})
+    grove_set("balance_done", True)
+    grove_count("balances")
+    plot = _boost_target()
+    if plot is None:
+        return json.dumps({"ok": True, "text": "Balanced. Replant something for the next boost to reach."})
+    plot.boost_ticks = BALANCE_BOOST_TICKS
+    return json.dumps({"ok": True, "text": f"Balanced. Plot {plot_coordinate_label(plot.index)} grows half as fast again for a while."})
+
+
+def balance_next():
+    grove_set("balance_round", _balance_number() + 1)
+    grove_set("balance_done", False)

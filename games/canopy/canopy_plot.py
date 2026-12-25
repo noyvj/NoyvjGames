@@ -23,6 +23,10 @@ from canopy_worldvars import (
 )
 
 
+BALANCE_GROWTH_MULTIPLIER = 1.5
+BALANCE_BOOST_TICKS = 40
+
+
 class Plot:
     def __init__(self, index, region="main"):
         self.species = None  # GB-6: None means the standard seedling
@@ -65,6 +69,7 @@ class Plot:
         self.soil_dip_ticks = 0
         # R4-CA-11: a ring number (season of this tree's life) for each clearing next door. Replaced, never mutated.
         self.scars = []
+        self.boost_ticks = 0  # R4-PC-21: a solved carbon balance speeds growth for a while
 
     def rings(self):
         """One ring per season this tree has stood."""
@@ -138,6 +143,9 @@ class Plot:
         delta *= expedition_growth_multiplier(self)  # GB-3: the Expedition's map terrain and Growth upgrades (1.0 outside one)
         if self.tend_ticks_left > 0:  # GB-4: a Tended plot grows faster for a few ticks
             delta *= TEND_GROWTH_MULTIPLIER
+        if self.boost_ticks > 0:  # R4-PC-21
+            delta *= BALANCE_GROWTH_MULTIPLIER
+            self.boost_ticks -= 1
         if self.specialization == SPECIALIZATION_ECONOMIC:
             delta *= SPECIALIST_ECONOMIC_VALUE_MULTIPLIER
         if self.partner_share:  # B11: partner's cut comes off the top, permanently
@@ -166,6 +174,7 @@ class Plot:
         self.value = 0.0
         self.ticks_intact = 0
         self.biodiversity = 0.0
+        self.boost_ticks = 0
         self.specialization = None
         self.partner_share = 0.0  # B11: a partnership is only good for one planting
         self.tend_ticks_left = 0  # GB-4: a cleared plot is no longer being tended
