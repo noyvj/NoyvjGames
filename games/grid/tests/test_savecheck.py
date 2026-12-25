@@ -35,6 +35,17 @@ def test_a_damaged_career_loads_instead_of_crashing(game_env, career):
     json.dumps(game_env.module.get_state(), allow_nan=False)
 
 
+@pytest.mark.parametrize("end", ["min", "max"])
+def test_every_sandbox_slider_end_still_draws_and_advances(game_env, end):
+    game = game_env.module
+    game.sandbox_enter()
+    for key, spec in game.SANDBOX_BALANCE.items():
+        game_env.state.set_balance(key, spec[end])
+    game_env.build("solar")
+    game.render()  # revenue 0 divided by zero in the plan table and stopped the redraw
+    game_env.advance_round()
+
+
 def test_leaving_a_campaign_level_in_the_sandbox_stays_in_the_sandbox(game_env):
     game = game_env.module
     game.sandbox_enter()
@@ -44,6 +55,17 @@ def test_leaving_a_campaign_level_in_the_sandbox_stays_in_the_sandbox(game_env):
     assert not game_env.state.campaign_level and isinstance(game_env.state, game.SandboxGridState)
     game.on_cycle_scenario()  # crashed with "no attribute 'balance'" when a real grid had slipped in
     assert isinstance(game_env.state, game.SandboxGridState)
+
+
+@pytest.mark.parametrize("bad", [float("inf"), float("-inf")])
+def test_an_infinite_number_in_the_history_is_dropped(game_env, bad):
+    good = _played(game_env)
+    snapshots = [dict(good["round_snapshots"][0], round=bad)]
+    broken = dict(good, demand_response_level=bad, aging_breakdown_count=bad, arbitrage_revenue_total=bad,
+                  funds_history=[bad, 1.0], demand_history=[bad], round_snapshots=snapshots)
+    assert game_env.module.load_state(broken) is True
+    game_env.advance_round()
+    json.dumps(game_env.module.get_state(), allow_nan=False)
 
 
 def test_every_money_line_a_round_hook_books_survives_a_save(game_env):

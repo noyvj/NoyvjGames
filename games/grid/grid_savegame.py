@@ -27,7 +27,7 @@ def _load_arbitrage_and_emergency(data):
     mode = data.get("arbitrage_mode", runstate.state.arbitrage_mode)
     runstate.state.arbitrage_mode = mode if mode in ARBITRAGE_MODES else "idle"
     total = data.get("arbitrage_revenue_total", runstate.state.arbitrage_revenue_total)
-    ok = isinstance(total, (int, float)) and not isinstance(total, bool) and total == total
+    ok = isinstance(total, (int, float)) and not isinstance(total, bool) and total == total and abs(total) != float("inf")
     runstate.state.arbitrage_revenue_total = max(0.0, float(total)) if ok else 0.0
     runstate.state.last_arbitrage = None
     em = data.get("emergency", runstate.state.emergency)
@@ -167,7 +167,7 @@ def _merge_plant_dict(live, saved):
 def _as_int(value, default, minimum=0, maximum=None):
     """Validation helper for hand-edited/corrupt saves: bool and non-numeric
     values fall back to the default, numbers are clamped into range."""
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or value != value:
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or value != value or abs(value) == float("inf"):
         return default
     value = int(value)
     if value < minimum:
@@ -278,7 +278,7 @@ def _finite_number(value, default=0.0):
 
 def _number_list(raw, fallback):
     if not isinstance(raw, list) or not all(
-        not isinstance(v, bool) and isinstance(v, (int, float)) and v == v for v in raw
+        not isinstance(v, bool) and isinstance(v, (int, float)) and v == v and abs(v) != float("inf") for v in raw
     ):
         return list(fallback)
     return list(raw)
