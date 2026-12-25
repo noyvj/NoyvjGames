@@ -142,6 +142,8 @@ _PART_NAMES = (
     "champ_wateropts",
     "champ_semmap",
     "champ_farm",
+    "champ_mine",
+    "champ_mine_goals",
     "champ_renderer",
     "champ_desk",
     "champ_setup",

@@ -29,6 +29,7 @@ from champ_crossword import crossword_state, load_crossword
 from champ_layout import farm_layout, load_layout
 from champ_boss import load_market
 from champ_village import load_village, village_state
+from champ_mine import load_mine, mine_state
 from champ_voyage import load_voyage, voyage_state
 from champ_achievements import market_wins
 
@@ -123,6 +124,9 @@ def get_state():
         # L-3: cities cleared on the voyage, only once one has been finished.
         **({"voyage": voyage_state()} if voyage_state() else {}),
         # L-25: plots answered correctly under Hardcore mode, only once there is one.
+        # R4-PN: the "Made for you" tools, only what is not the default.
+        **({"mine": mine_state()} if mine_state() else {}),
+        # L-25: see above.
         **({"hardcore_done": sorted(hardcore_done)} if hardcore_done else {}),
         # L-1 (shop): coins and skins, only once a coin has been earned.
         **({"coins": saved_coins()} if coins_state["earned"] or coins_state["owned"] else {}),
@@ -168,6 +172,7 @@ def load_state(data):
     load_layout(data.get("farm_layout"))
     load_market(data.get("market_wins"))
     load_village(data.get("village"))
+    load_mine(data.get("mine"))
     load_voyage(data.get("voyage"))
     answer_log.clear()
     answer_log.update(_validated_answer_log(data.get("plot_answers"), state.plots_by_id))

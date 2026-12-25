@@ -216,6 +216,11 @@
       "Farm visits"
     ],
     [
+      "mine-panel",
+      "mine-toggle-button",
+      "Made for you"
+    ],
+    [
       "blitz-panel",
       "blitz-toggle-button",
       "Greetings & Basics Blitz"
@@ -353,6 +358,8 @@
     "side": [
       "#season-strip",
       "#mascot",
+      "#mine-strip",
+      "#mine-toggle-button",
       "#status > .controls",
       "#placement-hint",
       "#combo-display",

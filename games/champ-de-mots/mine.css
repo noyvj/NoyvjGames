@@ -1,0 +1,14 @@
+/* R4-PN "Made for you": the panel's list, the strip above the farm and the small drawings. No animation anywhere. */
+.mine-strip { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: flex-start; justify-content: center; margin: 0.5rem 0; }
+.mine-strip:empty { display: none; }
+.mine-strip button { margin: 0; }
+.mine-list { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.6rem; }
+.mine-list button { margin: 0; }
+.mine-answer { font-weight: 700; }
+.mine-row { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0.35rem 0; }
+.mine-row button { margin: 0; }
+
+.mine-goals { list-style: none; margin: 0; padding: 0; flex: 1 1 16rem; max-width: 34rem; text-align: left; font-size: 0.85rem; }
+.mine-goals li { display: flex; justify-content: space-between; gap: 0.6rem; padding: 0.1rem 0; }
+.mine-bar { height: 0.7rem; border: 1px solid currentColor; border-radius: 0.4rem; overflow: hidden; margin: 0.25rem 0 0.5rem; }
+.mine-bar > span { display: block; height: 100%; background: #4f8a4b; }

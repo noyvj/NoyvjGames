@@ -27,6 +27,7 @@ from champ_seasons import render_seasons
 from champ_practice import render_practice
 from champ_wateropts import render_water_options
 from champ_farm import render_farm, render_status
+from champ_mine import render_mine_strip
 import sys
 
 
@@ -58,6 +59,7 @@ def render():
     render_shop()
     render_seasons()
     render_mascot()
+    render_mine_strip()
     render_extras()
     minigames.render()
     _after_render()
