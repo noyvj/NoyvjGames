@@ -27,11 +27,11 @@
     "topbar": [".hub-back-link", "h1", ".game-toolbar"],
     "stagebar": ["#stats", "#toast"],
     "stage": ["#evening-panel"],
-    "side": ["#difficulty-slot", "#goals", "#hint-box"],
+    "side": [".faults", "#hint-box", "#goals", "#difficulty-slot"],
     "hidden": [".tagline"]
   },
   "readouts": [],
-  "side_label": "Difficulty, goals and suggestions",
+  "side_label": "Wick's habits, suggestions, goals and difficulty",
   "hints": [
     ["1-9", "Add an advice line"],
     ["S", "Send the beat"],

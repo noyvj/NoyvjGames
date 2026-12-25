@@ -120,7 +120,8 @@ html[data-reduced-motion="true"] .envelope { transition: none; }
 .advice { display: grid; gap: 0.35rem; }
 .advice-group { display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; }
 .advice { font-size: 0.9rem; }
-.advice button { padding: 0.3rem 0.55rem; }
+.advice button { padding: 0.3rem 0.55rem; display: inline-flex; flex-direction: row; align-items: center; justify-content: center; }
+.advice button kbd { display: inline-block; flex: 0 0 auto; width: auto; }
 .advice button.suggested { outline: 3px dashed var(--focus); outline-offset: 1px; }
 kbd { font-size: 0.65rem; border: 1px solid var(--edge); border-radius: 3px; padding: 0 0.2rem; margin-right: 0.3rem; opacity: 0.8; }
 @media (hover: none) { kbd { display: none; } }
