@@ -115,7 +115,8 @@ def _render_words(body):
 
 
 def _save_words():
-    return words_seen() if seen["words"] else None
+    """Only when the count is ahead of what the rest of the save already shows, so answering alone adds no key."""
+    return seen["words"] if seen["words"] > _baseline() else None
 
 
 def _load_words(raw):
