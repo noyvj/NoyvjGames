@@ -15,10 +15,10 @@ def test_mastered_words_come_first_and_every_hint_counts_once(game_env):
     plot = module.plot_for_fr("une pomme")
     plot.stage = "automated"
     assert module.teachable() == ([[w[0] for w in module.WORDS].index("une pomme")], "mastered")
-    for count, (kind, _label) in enumerate(module.HINTS, start=1):
+    for count, (kind, _label) in enumerate(module.STUDENT_HINTS, start=1):
         module.next_word()
         module.render()
-        assert module.give_hint(kind) and not module.give_hint(kind)
+        assert module.teach_hint(kind) and not module.teach_hint(kind)
         module.render()
         assert "student-said" in game_env.elements
         assert module.practice_ledger["student"]["correct"] == count

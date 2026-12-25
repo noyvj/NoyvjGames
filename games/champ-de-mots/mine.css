@@ -109,3 +109,5 @@ html:not([data-theme="light"]) .mine-fail { color: #ff9d8f; }
 /* the Desktop side column is two wide: the strip and its button take the whole row */
 #pc-side > #mine-strip, #pc-side > #mine-toggle-button { grid-column: 1 / -1; }
 #farm:is([data-look="moonlit"], [data-look="hydroponic"]) .row-due { color: #c9f2d2; }
+
+.mine-tree { max-width: 22rem; margin: 0.5rem auto; line-height: 0; }

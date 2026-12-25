@@ -8,7 +8,7 @@ from champ_mine import register_tool, ui_select, water_words
 from champ_points import record_practice
 
 
-PERSONS = ("je", "tu", "il / elle", "nous", "vous", "ils / elles")
+VERB_PERSONS = ("je", "tu", "il / elle", "nous", "vous", "ils / elles")
 ENDINGS = {
     "er": ("e", "es", "e", "ons", "ez", "ent"),
     "ir": ("is", "is", "it", "issons", "issez", "issent"),
@@ -17,7 +17,7 @@ ENDINGS = {
 GRAMMAR = {"er": "fren151-w2-grammar003", "ir": "fren152-w2-grammar002", "re": "fren152-w2-grammar002"}
 # every ending of the three groups, so the wrong group's ending is always on offer
 BANK = ("e", "es", "s", "", "t", "it", "is", "ons", "issons", "ez", "issez", "ent", "issent")
-VERBS = ("parler", "regarder", "habiter", "finir", "choisir", "vendre", "attendre")
+COMPILER_VERBS = ("parler", "regarder", "habiter", "finir", "choisir", "vendre", "attendre")
 UNSET = "-"
 compiler = {"verb": "parler", "rules": [UNSET] * 6, "results": None, "passed": {}, "tried": set()}
 
@@ -29,9 +29,9 @@ def group_of(verb):
 def form(verb, person, ending):
     """What the rule writes for this person: the stem plus the ending, with j' before a vowel or a silent h."""
     word = verb[:-2] + ending
-    if PERSONS[person] == "je":
+    if VERB_PERSONS[person] == "je":
         return f"j'{word}" if word[0] in "aeiouéèêh" else f"je {word}"
-    return f"{PERSONS[person].split(' / ')[0]} {word}"
+    return f"{VERB_PERSONS[person].split(' / ')[0]} {word}"
 
 
 def expected(verb, person):
@@ -39,7 +39,7 @@ def expected(verb, person):
 
 
 def choose_verb(verb):
-    if verb in VERBS:
+    if verb in COMPILER_VERBS:
         compiler.update({"verb": verb, "rules": [UNSET] * 6, "results": None})
 
 
@@ -88,24 +88,24 @@ def _load(raw):
     passed = raw.get("passed") if isinstance(raw, dict) else None
     compiler["passed"] = {}
     for verb, persons in (passed.items() if isinstance(passed, dict) else ()):
-        if verb in VERBS and isinstance(persons, list):
+        if verb in COMPILER_VERBS and isinstance(persons, list):
             kept = [n for n in range(6) if n in persons]
             if kept:
                 compiler["passed"][verb] = kept
     compiler["tried"] = set()
-    compiler["verb"] = VERBS[0]
-    choose_verb(VERBS[0])
+    compiler["verb"] = COMPILER_VERBS[0]
+    choose_verb(COMPILER_VERBS[0])
 
 
 def _render(body):
-    body.appendChild(ui_text("p", f"Tests green so far: {green_total()} of {6 * len(VERBS)}.", "status-line"))
+    body.appendChild(ui_text("p", f"Tests green so far: {green_total()} of {6 * len(COMPILER_VERBS)}.", "status-line"))
     verb = compiler["verb"]
-    options = [(v, f"{v} ({len(compiler['passed'].get(v, []))}/6)") for v in VERBS]
+    options = [(v, f"{v} ({len(compiler['passed'].get(v, []))}/6)") for v in COMPILER_VERBS]
     body.appendChild(ui_select("compiler-verb", "Verb ", options, verb, choose_verb))
     body.appendChild(ui_text("p", f"Stem: {verb[:-2]}- (the infinitive without its last two letters)", "practice-context"))
     endings = [(UNSET, "choose an ending")] + [(e, f"-{e}" if e else "(no ending)") for e in BANK]
     results = compiler["results"]
-    for person, name in enumerate(PERSONS):
+    for person, name in enumerate(VERB_PERSONS):
         row = ui_text("div", "", "mine-row")
         row.appendChild(ui_select(f"compiler-rule-{person}", f"{name} → {verb[:-2]} + ", endings,
                                   compiler["rules"][person], lambda value, p=person: set_rule(p, value)))

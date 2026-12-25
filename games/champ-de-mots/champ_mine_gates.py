@@ -11,10 +11,9 @@ from champ_mine import register_tool, water_words
 from champ_points import record_practice
 
 
-ARTICLES = ("le", "la", "les")
 # (what the gate asks, what the scene must show, tiles, grammar plot). A tile is a fixed word, or
 # (the options, the index it starts on, the right index, {option: picture})
-LEVELS = (
+GATE_LEVELS = (
     ("The cats are sleeping.", "🐈🐈 💤", (
         (("Le", "La", "Les"), 0, 2, {}), (("chat", "chats"), 0, 1, {"chat": "🐈", "chats": "🐈🐈"}),
         (("dort", "dorment"), 0, 1, {"dort": "💤", "dorment": "💤"})), "fren151-w1-grammar001"),
@@ -67,11 +66,11 @@ gates = {"level": 0, "choice": [], "open": [], "note": "", "tried": set()}
 
 
 def _tiles(level):
-    return LEVELS[level][2]
+    return GATE_LEVELS[level][2]
 
 
 def open_level(level):
-    if not 0 <= level < len(LEVELS):
+    if not 0 <= level < len(GATE_LEVELS):
         return False
     gates.update({"level": level, "note": "",
                   "choice": [None if isinstance(t, str) else t[1] for t in _tiles(level)]})
@@ -112,7 +111,7 @@ def check_gate():
         if level not in gates["open"]:
             gates["open"].append(level)
             record_practice("gates", True)
-        water_words([LEVELS[level][3]], "gates")
+        water_words([GATE_LEVELS[level][3]], "gates")
         gates["note"] = f"The gate swings open. {sentence()}"
         return True
     attempt = (level, tuple(gates["choice"]))
@@ -129,12 +128,12 @@ def _save():
 
 def _load(raw):
     opened = raw.get("open") if isinstance(raw, dict) else None
-    gates["open"] = [n for n in range(len(LEVELS)) if isinstance(opened, list) and n in opened]
+    gates["open"] = [n for n in range(len(GATE_LEVELS)) if isinstance(opened, list) and n in opened]
     gates.update({"tried": set(), "note": "", "choice": []})
 
 
 def _first_shut():
-    return next((n for n in range(len(LEVELS)) if n not in gates["open"]), 0)
+    return next((n for n in range(len(GATE_LEVELS)) if n not in gates["open"]), 0)
 
 
 def _keys(tile):
@@ -148,11 +147,11 @@ def _keys(tile):
 
 
 def _render(body):
-    body.appendChild(ui_text("p", f"Gates open: {len(gates['open'])} of {len(LEVELS)}.", "status-line"))
+    body.appendChild(ui_text("p", f"Gates open: {len(gates['open'])} of {len(GATE_LEVELS)}.", "status-line"))
     if not gates["choice"]:
         open_level(_first_shut())
     level = gates["level"]
-    asked, target, tiles, _plot = LEVELS[level]
+    asked, target, tiles, _plot = GATE_LEVELS[level]
     is_open = level in gates["open"] and is_right()
     body.appendChild(ui_text("p", f"Gate {level + 1}: make it say “{asked}” {'🔓' if is_open else '🔒'}",
                              "practice-prompt"))
@@ -180,7 +179,7 @@ def _render(body):
         note.id = "gates-note"
         note.setAttribute("role", "status")
         body.appendChild(note)
-    count = len(LEVELS)
+    count = len(GATE_LEVELS)
     body.appendChild(ui_button("← Previous gate", lambda: open_level((level - 1) % count), "gates-previous-button"))
     body.appendChild(ui_button("Next gate →", lambda: open_level((level + 1) % count), "gates-next-button"))
 

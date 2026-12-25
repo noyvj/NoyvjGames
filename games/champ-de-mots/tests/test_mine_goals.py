@@ -28,3 +28,24 @@ def test_the_panel_lists_tools_and_an_old_save_loads_clean(game_env):
     assert "mine" not in module.get_state()
     module.load_state({"version": 1, "current_day": 0, "plots": {}})
     assert module.mine_state() == {}
+
+
+def test_made_for_you_names_do_not_shadow_other_modules():
+    """game.py re-exports every module-level name, so a public name defined twice silently replaces the earlier one."""
+    import ast
+    import re
+    from pathlib import Path
+
+    game_dir = Path(__file__).resolve().parents[1]
+    listed = re.search(r"_PART_NAMES = \((.*?)\)", (game_dir / "game.py").read_text(encoding="utf-8"), re.S).group(1)
+    where = {}
+    for part in re.findall(r'"(\w+)"', listed):
+        for node in ast.parse((game_dir / f"{part}.py").read_text(encoding="utf-8")).body:
+            names = [node.name] if isinstance(node, (ast.FunctionDef, ast.ClassDef)) else [
+                t.id for t in getattr(node, "targets", []) if isinstance(t, ast.Name)]
+            for name in names:
+                if not name.startswith("_"):
+                    where.setdefault(name, []).append(part)
+    clashes = {n: parts for n, parts in where.items()
+               if len(parts) > 1 and any(p.startswith("champ_mine") and p != "champ_mnemonic" for p in parts)}
+    assert clashes == {}

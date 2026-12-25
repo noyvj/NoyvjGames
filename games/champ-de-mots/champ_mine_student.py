@@ -47,7 +47,7 @@ WORDS = (
     ("il pleut", "🌧️", "Il pleut, prends un parapluie.", "It is raining, take an umbrella."),
     ("il neige", "❄️", "Il neige dans les Alpes.", "It is snowing in the Alps."),
 )
-HINTS = (("picture", "🖼️ A picture"), ("sentence", "📝 An example sentence"), ("english", "🇬🇧 The English"))
+STUDENT_HINTS = (("picture", "🖼️ A picture"), ("sentence", "📝 An example sentence"), ("english", "🇬🇧 The English"))
 NOTEBOOK_SHOWN = 12
 student = {"taught": [], "count": 0, "word": None, "said": ""}  # word: index into WORDS
 
@@ -76,8 +76,8 @@ def next_word(rng=None):
     student.update({"word": (rng or new_rng()).choice(fresh), "said": ""})
 
 
-def give_hint(kind):
-    if student["word"] is None or student["said"] or kind not in [h[0] for h in HINTS]:
+def teach_hint(kind):
+    if student["word"] is None or student["said"] or kind not in [h[0] for h in STUDENT_HINTS]:
         return False
     french, picture, sentence, sentence_english = WORDS[student["word"]]
     plot = plot_for_fr(french)
@@ -127,8 +127,8 @@ def _render(body):
             body.appendChild(ui_button("Another word", next_word, "student-next-button", "primary"))
         else:
             body.appendChild(ui_text("p", "Which hint will you give?", "practice-context"))
-            for kind, label in HINTS:
-                body.appendChild(ui_button(label, lambda k=kind: give_hint(k), f"student-{kind}-button", "choice"))
+            for kind, label in STUDENT_HINTS:
+                body.appendChild(ui_button(label, lambda k=kind: teach_hint(k), f"student-{kind}-button", "choice"))
     if student["taught"]:
         recent = student["taught"][-NOTEBOOK_SHOWN:]
         body.appendChild(ui_text("p", "Nino's notebook: " + ", ".join(

@@ -3,7 +3,7 @@
 
 def test_the_right_rules_write_the_right_french(game_env):
     module = game_env.module
-    forms = {v: [module.expected(v, p) for p in range(6)] for v in module.VERBS}
+    forms = {v: [module.expected(v, p) for p in range(6)] for v in module.COMPILER_VERBS}
     assert forms["parler"] == ["je parle", "tu parles", "il parle", "nous parlons", "vous parlez", "ils parlent"]
     assert forms["habiter"][0] == "j'habite" and forms["attendre"][:3] == ["j'attends", "tu attends", "il attend"]
     assert forms["finir"] == ["je finis", "tu finis", "il finit", "nous finissons", "vous finissez", "ils finissent"]

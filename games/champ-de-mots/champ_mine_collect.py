@@ -68,7 +68,7 @@ def _step(by, count):
     greenhouse.update({"shelf": (greenhouse["shelf"] + by) % count, "plant": None})
 
 
-def _pick(plot_id):
+def _pick_plant(plot_id):
     greenhouse["plant"] = plot_id
 
 
@@ -87,7 +87,7 @@ def _render_greenhouse(body):
                              "mine-shelf-title"))
     shelf = ui_text("div", "", "mine-shelf")
     for plot in plots:
-        button = ui_button("", lambda pid=plot.plot_id: _pick(pid), f"greenhouse-plant-{plot.plot_id}", "mine-plant")
+        button = ui_button("", lambda pid=plot.plot_id: _pick_plant(pid), f"greenhouse-plant-{plot.plot_id}", "mine-plant")
         button.innerHTML = plant_svg(plot.plot_id)
         button.setAttribute("aria-label", f"{plot_french(plot)}: {plot_english(plot)}")
         button.title = plot_french(plot)

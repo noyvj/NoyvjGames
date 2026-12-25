@@ -1264,6 +1264,8 @@ Everything sits behind one button (`#mine-toggle-button`, panel `#mine-panel`) w
 | `champ_mine_path.py` | PN-23 path stones |
 | `champ_mine_guide.py` | PN-24 suggestion on request |
 | `champ_mine_crate.py` | PN-26 unpack the crate |
+| `champ_mine_student.py` | PN-3 visiting student |
+| `champ_mine_tree.py` | PN-19 French skill tree |
 
 **Save.** `get_state()["mine"]` is a dict of tool key to whatever that tool's `save()` returns; a tool with nothing
 saved is left out, and the key is left out when empty, so older saves load unchanged. `load(raw)` must accept anything.
@@ -1272,5 +1274,6 @@ Looks (farm look, robot, crow, fog, calm) are per-device preferences, not part o
 **Hooks added for these.** `champ_arrange.PLOT_MARKS` (extra plot class and tooltip), `champ_points.practice_listeners`,
 `champ_proficiency.test_listeners`, `champ_minigames_core.route_listeners`, `champ_mine.ROUTES`.
 
-**Not built.** PN-3 and PN-19 wait on the owner. PN-13 and PN-14 were tagged for a backend and work with codes instead.
+PN-3 (`champ_mine_student.py`, mode `student`) and PN-19 (`champ_mine_tree.py`, reads the farm only) follow the owner
+decisions La4 and La5 above. PN-13 and PN-14 were tagged for a backend and work with pasted codes instead.
 
