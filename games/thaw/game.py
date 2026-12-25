@@ -48,6 +48,7 @@ from thaw_views import BOARD_COLUMNS
 _PART_NAMES = (
     "thaw_runstate",
     "thaw_rules",
+    "thaw_fieldrules",
     "thaw_coldcase",
     "thaw_model",
     "thaw_bridge",
@@ -83,6 +84,7 @@ _PART_NAMES = (
     "thaw_loading",
     "thaw_handlers",
     "thaw_desk",
+    "thaw_more",
 )
 _PARTS = [importlib.import_module(_name) for _name in _PART_NAMES]
 _LIVE = frozenset(runstate.LIVE_NAMES)

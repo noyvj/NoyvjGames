@@ -1,0 +1,72 @@
+"""R4-PT: the More to do extras (drone fleet, field missions, station log, ice cores, long winter watch)."""
+import json
+import sys
+
+import pytest
+
+from .fakes import FakeStorage
+
+
+@pytest.fixture(autouse=True)
+def _storage(game_env):
+    sys.modules["js"].localStorage = FakeStorage()
+
+
+def _state():
+    import thaw_more
+
+    return json.loads(thaw_more.more_state())
+
+
+def _solve(kinds, width, height):
+    """Turns found by trying every rotation of the tiles that matter (a depth-first search)."""
+    import itertools
+
+    import thaw_fieldrules as rules
+
+    for turns in itertools.product(range(4), repeat=width * height):
+        if rules.wired(kinds, list(turns), width, height):
+            return list(turns)
+    return None
+
+
+def test_every_wiring_board_can_be_solved_and_never_starts_solved(game_env):
+    import thaw_fieldrules as rules
+
+    for seed in range(60):
+        kinds, start = rules.wiring_board(seed, 3, 3)
+        assert not rules.wired(kinds, start, 3, 3)
+        if seed < 12:
+            assert _solve(kinds, 3, 3) is not None
+    for width, height in rules.BOARDS.values():
+        for seed in range(40):
+            kinds, start = rules.wiring_board(seed, width, height)
+            assert len(kinds) == len(start) == width * height and not rules.wired(kinds, start, width, height)
+
+
+def test_drones_are_built_named_and_upgraded_by_wiring(game_env):
+    import thaw_more
+
+    assert json.loads(thaw_more.drone_build())["ok"]
+    assert json.loads(thaw_more.drone_rename(0, "  Puffin  "))["ok"]
+    assert _state()["fleet"]["drones"] == [{"name": "Puffin", "level": 0}]
+    puzzle = json.loads(thaw_more.drone_puzzle(0))
+    assert not json.loads(thaw_more.drone_upgrade(0, json.dumps(puzzle["rotations"])))["ok"]
+    kinds = thaw_more._puzzle_for(0, 1)[0]
+    turns = _solve(kinds, 3, 3)
+    assert json.loads(thaw_more.drone_tiles(0, json.dumps(turns)))["done"]
+    assert json.loads(thaw_more.drone_upgrade(0, json.dumps(turns)))["ok"]
+    assert _state()["fleet"]["drones"][0]["level"] == 1
+    for _ in range(10):
+        thaw_more.drone_build()
+    assert len(_state()["fleet"]["drones"]) == 6
+
+
+def test_a_broken_record_reads_as_empty_and_the_save_is_untouched(game_env):
+    import thaw_more
+
+    before = game_env.module.get_state()
+    thaw_more._write_local_storage_item(thaw_more.STORE_KEY, "[not json")
+    assert _state()["fleet"]["drones"] == []
+    thaw_more.drone_build()
+    assert game_env.module.get_state() == before

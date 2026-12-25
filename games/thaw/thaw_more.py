@@ -1,0 +1,107 @@
+"""R4-PT: the state the More to do panel (more.js) reads and the actions it can take. Everything it keeps lives in
+localStorage["thaw-more-v1"] on this device: nothing here touches a region, a save or the numbers."""
+
+import json
+
+from thaw_bridge import _read_local_storage_item, _write_local_storage_item
+from thaw_fieldrules import (
+    BOARDS, DRONE_LEVELS, DRONE_MAX, NAME_MAX, clean_store, lit_tiles, tile_sides, wired, wiring_board,
+)
+
+STORE_KEY = "thaw-more-v1"
+
+
+def _load():
+    try:
+        return clean_store(json.loads(_read_local_storage_item(STORE_KEY) or "{}"))
+    except ValueError:
+        return clean_store({})
+
+
+def _save(store):
+    _write_local_storage_item(STORE_KEY, json.dumps(store))
+
+
+def _answer(ok, text, **extra):
+    return json.dumps(dict({"ok": ok, "text": text}, **extra))
+
+
+def _puzzle_for(index, level):
+    width, height = BOARDS[level]
+    kinds, start = wiring_board(index * 37 + level * 101, width, height)
+    return kinds, start, width, height
+
+
+def drone_build():
+    store = _load()
+    if len(store["drones"]) >= DRONE_MAX:
+        return _answer(False, f"The hangar holds {DRONE_MAX} drones.")
+    number = len(store["drones"]) + 1
+    store["drones"].append({"name": f"Drone {number}", "level": 0})
+    _save(store)
+    return _answer(True, f"Drone {number} is built. Name it, then wire its first upgrade.")
+
+
+def drone_rename(index, name):
+    store = _load()
+    name = str(name).strip()[:NAME_MAX]
+    if not 0 <= index < len(store["drones"]) or not name:
+        return _answer(False, "A drone needs a name.")
+    store["drones"][index]["name"] = name
+    _save(store)
+    return _answer(True, f"Named {name}.")
+
+
+def drone_puzzle(index):
+    """The wiring puzzle for a drone's next upgrade, as JSON (empty object when there is none)."""
+    store = _load()
+    if not 0 <= index < len(store["drones"]) or store["drones"][index]["level"] >= DRONE_LEVELS:
+        return "{}"
+    level = store["drones"][index]["level"] + 1
+    kinds, start, width, height = _puzzle_for(index, level)
+    return json.dumps({"index": index, "level": level, "width": width, "height": height, "rotations": start})
+
+
+def drone_tiles(index, rotations_json):
+    """For the board as turned now: each tile's open sides and which tiles have power."""
+    puzzle = json.loads(drone_puzzle(index))
+    if not puzzle:
+        return "{}"
+    kinds, _start, width, height = _puzzle_for(index, puzzle["level"])
+    rotations = json.loads(rotations_json)
+    return json.dumps({
+        "sides": [sorted(tile_sides(kind, turn)) for kind, turn in zip(kinds, rotations)],
+        "lit": sorted(lit_tiles(kinds, rotations, width, height)),
+        "done": wired(kinds, rotations, width, height),
+    })
+
+
+def drone_upgrade(index, rotations_json):
+    puzzle = json.loads(drone_puzzle(index))
+    try:
+        rotations = [int(r) % 4 for r in json.loads(rotations_json)]
+    except (ValueError, TypeError):
+        rotations = []
+    if not puzzle or len(rotations) != puzzle["width"] * puzzle["height"]:
+        return _answer(False, "There is nothing to wire there.")
+    kinds, _start, width, height = _puzzle_for(index, puzzle["level"])
+    if not wired(kinds, rotations, width, height):
+        return _answer(False, "Power does not reach the far end yet.")
+    store = _load()
+    store["drones"][index]["level"] = puzzle["level"]
+    _save(store)
+    return _answer(True, f"{store['drones'][index]['name']} is now level {puzzle['level']}.")
+
+
+def _fleet(store):
+    done = sum(d["level"] for d in store["drones"])
+    return {
+        "drones": store["drones"], "max": DRONE_MAX, "levels": DRONE_LEVELS, "puzzles": done,
+        "percent": round(100 * done / (DRONE_MAX * DRONE_LEVELS)),
+    }
+
+
+def more_state():
+    """Everything the More to do panel shows, as one JSON string."""
+    store = _load()
+    return json.dumps({"fleet": _fleet(store)})
