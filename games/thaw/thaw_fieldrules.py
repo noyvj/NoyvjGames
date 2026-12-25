@@ -82,6 +82,68 @@ def _whole(value, top=10**7):
     return isinstance(value, int) and not isinstance(value, bool) and 0 <= value <= top
 
 
+# R4-PT-2: field team missions. Send two people with two pieces of kit. Every job needs one person with the right
+# skill and one of its two items on the sled. Nothing is timed; a team that falls short simply comes back and retries.
+TEAM = {
+    "ana": ("Ana", ("ground", "talk")), "bo": ("Bo", ("build", "power")), "cyl": ("Cyl", ("health", "ground")),
+    "dag": ("Dag", ("power", "talk")), "esi": ("Esi", ("build", "health")),
+}
+KIT = {"probe": "Ground probe", "planks": "Planks and jacks", "generator": "Spare generator",
+       "medbag": "Medical bag", "radio": "Long-range radio", "pumps": "Drain pumps"}
+SKILLS = {"ground": "ground science", "talk": "talking people through", "build": "building", "power": "power",
+          "health": "care"}
+PICKS = 2
+MISSIONS = (
+    ("Sinking schoolhouse", "A village school is leaning on thawing ground.", (
+        ("Find how deep the thaw goes", "ground", ("probe", "pumps")),
+        ("Shore up the floor", "build", ("planks", "generator")),
+        ("Calm the parents", "talk", ("radio", "planks")))),
+    ("Dark station", "A research station has lost its heating.", (
+        ("Get the heating back", "power", ("generator", "radio")),
+        ("Check the crew for cold", "health", ("medbag", "planks")),
+        ("Tell the mainland they are safe", "talk", ("radio", "pumps")))),
+    ("Broken boardwalk", "The only path to the health post has slumped.", (
+        ("Survey the ground", "ground", ("probe", "radio")),
+        ("Lay a new walkway", "build", ("planks", "pumps")),
+        ("Reach the waiting patient", "health", ("medbag", "planks")))),
+    ("Flooded cellar store", "Meltwater is filling a village food store.", (
+        ("Pump it out", "power", ("pumps", "generator")),
+        ("Stop the walls bowing", "build", ("planks", "probe")),
+        ("Find where the water comes from", "ground", ("probe", "pumps")))),
+    ("Silent sensor line", "The borehole sensors stopped reporting.", (
+        ("Restore power to the mast", "power", ("generator", "planks")),
+        ("Re-seat the probes", "ground", ("probe", "medbag")),
+        ("Report the readings", "talk", ("radio", "generator")))),
+    ("Road to the clinic", "The clinic road has a new hollow under it.", (
+        ("Map the hollow", "ground", ("probe", "radio")),
+        ("Bridge it", "build", ("planks", "generator")),
+        ("Carry a neighbour across", "health", ("medbag", "planks")))),
+    ("Cracked water tank", "The village water tank has split.", (
+        ("Drain it safely", "power", ("pumps", "generator")),
+        ("Patch the frame", "build", ("planks", "medbag")),
+        ("Explain the boil notice", "talk", ("radio", "generator")))),
+    ("Winter camp", "Researchers are stuck at a camp on soft ground.", (
+        ("Choose firm ground", "ground", ("probe", "planks")),
+        ("Look after a sprained ankle", "health", ("medbag", "generator")),
+        ("Keep the radio alive", "power", ("generator", "radio")))),
+)
+
+
+def mission_problems(index, people, items):
+    """What is still not covered by this team ([] when the mission is done)."""
+    jobs = MISSIONS[index][2]
+    missing = []
+    for text, skill, options in jobs:
+        lacks = []
+        if not any(skill in TEAM[p][1] for p in people):
+            lacks.append("someone for " + SKILLS[skill])
+        if not set(options) & set(items):
+            lacks.append(" or ".join(KIT[o].lower() for o in options))
+        if lacks:
+            missing.append(f"{text}: needs {' and '.join(lacks)}.")
+    return missing
+
+
 def clean_store(data):
     """The browser record behind the extras, with anything unexpected replaced by its empty form."""
     data = data if isinstance(data, dict) else {}
@@ -90,4 +152,8 @@ def clean_store(data):
         for d in (data.get("drones") if isinstance(data.get("drones"), list) else [])[:DRONE_MAX]
         if isinstance(d, dict) and isinstance(d.get("name"), str) and _whole(d.get("level"), DRONE_LEVELS)
     ]
-    return {"drones": drones}
+    missions = data.get("missions")
+    return {
+        "drones": drones,
+        "missions": sorted({m for m in missions if _whole(m, len(MISSIONS) - 1)}) if isinstance(missions, list) else [],
+    }

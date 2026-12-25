@@ -108,5 +108,67 @@
     },
   });
 
+  // Field team missions: two people, two pieces of kit. No clock, and a short team simply comes back.
+  let mission = null, people = [], items = [];
+  function chooser(host, legend, options, chosen, picks, prefix) {
+    host.appendChild(el("h3", "", legend + " (" + chosen.length + " of " + picks + ")"));
+    const row = el("div", "more-row");
+    options.forEach(function (option) {
+      const on = chosen.indexOf(option.id) >= 0;
+      const label = option.name + (option.skills ? ": " + option.skills.join(", ") : "");
+      const node = P.button("secondary", (on ? "✓ " : "") + label, function () {
+        if (on) chosen.splice(chosen.indexOf(option.id), 1);
+        else { if (chosen.length >= picks) chosen.shift(); chosen.push(option.id); }
+        P.say("");
+        P.draw();
+      });
+      node.setAttribute("aria-pressed", String(on));
+      node.setAttribute("data-key", prefix + option.id);
+      row.appendChild(node);
+    });
+    host.appendChild(row);
+  }
+  P.addTab({
+    id: "missions", label: "Field missions",
+    badge: function (s) { return " " + s.missions.done + "/" + s.missions.of; },
+    draw: function (host, s) {
+      const m = s.missions;
+      if (mission === null) {
+        host.appendChild(el("p", "", "Send a small team to stations and villages that need help. " + m.done + " of " + m.of + " done. No clock; retry as often as you like."));
+        const list = el("ul", "more-list");
+        m.list.forEach(function (one) {
+          const row = el("li", "");
+          row.appendChild(el("strong", "", (one.done ? "✓ " : "") + one.name));
+          row.appendChild(el("span", "", one.story));
+          const go = P.button("secondary", one.done ? "Go again" : "Plan this one", function () { mission = one.index; people = []; items = []; P.say(""); P.draw(); });
+          go.setAttribute("data-key", "mission-" + one.index);
+          row.appendChild(go);
+          list.appendChild(row);
+        });
+        host.appendChild(list);
+        return;
+      }
+      const one = m.list[mission];
+      host.appendChild(el("h3", "", one.name));
+      host.appendChild(el("p", "", one.story));
+      const jobs = el("ul", "");
+      one.jobs.forEach(function (job) { jobs.appendChild(el("li", "", job)); });
+      host.appendChild(jobs);
+      chooser(host, "Team", m.team, people, m.picks, "person-");
+      chooser(host, "Kit", m.kit, items, m.picks, "kit-");
+      const row = el("div", "more-row");
+      const send = P.button("", "Send the team", function () {
+        const result = P.act("mission_send", mission, JSON.stringify(people), JSON.stringify(items));
+        if (result && result.ok) { mission = null; P.draw(); }
+      });
+      send.disabled = people.length !== m.picks || items.length !== m.picks;
+      send.setAttribute("data-key", "mission-send");
+      const back = P.button("secondary", "Back to the list", function () { mission = null; P.say(""); P.draw(); });
+      back.setAttribute("data-key", "mission-back");
+      row.append(send, back);
+      host.appendChild(row);
+    },
+  });
+
   window.ThawMore = P;
 })();

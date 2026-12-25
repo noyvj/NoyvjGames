@@ -70,3 +70,32 @@ def test_a_broken_record_reads_as_empty_and_the_save_is_untouched(game_env):
     assert _state()["fleet"]["drones"] == []
     thaw_more.drone_build()
     assert game_env.module.get_state() == before
+
+
+def test_every_mission_can_be_done_but_not_by_any_team(game_env):
+    import itertools
+
+    import thaw_fieldrules as rules
+
+    everyone = list(itertools.combinations(rules.TEAM, rules.PICKS))
+    loads = list(itertools.combinations(rules.KIT, rules.PICKS))
+    for index in range(len(rules.MISSIONS)):
+        ways = sum(1 for p in everyone for k in loads if not rules.mission_problems(index, p, k))
+        assert 1 <= ways <= 8
+
+
+def test_a_short_team_comes_back_and_a_good_one_is_counted_once(game_env):
+    import itertools
+
+    import thaw_fieldrules as rules
+    import thaw_more
+
+    assert not json.loads(thaw_more.mission_send(0, '["ana"]', '["probe", "planks"]'))["ok"]
+    assert not json.loads(thaw_more.mission_send(99, "[]", "[]"))["ok"]
+    short = json.loads(thaw_more.mission_send(0, '["dag", "cyl"]', '["medbag", "generator"]'))
+    assert not short["ok"] and "needs" in short["text"]
+    good = next((p, k) for p in itertools.combinations(rules.TEAM, 2) for k in itertools.combinations(rules.KIT, 2)
+                if not rules.mission_problems(0, p, k))
+    for _ in range(2):
+        assert json.loads(thaw_more.mission_send(0, json.dumps(good[0]), json.dumps(good[1])))["ok"]
+    assert _state()["missions"]["done"] == 1

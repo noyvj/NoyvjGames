@@ -5,7 +5,8 @@ import json
 
 from thaw_bridge import _read_local_storage_item, _write_local_storage_item
 from thaw_fieldrules import (
-    BOARDS, DRONE_LEVELS, DRONE_MAX, NAME_MAX, clean_store, lit_tiles, tile_sides, wired, wiring_board,
+    BOARDS, DRONE_LEVELS, DRONE_MAX, KIT, MISSIONS, NAME_MAX, PICKS, SKILLS, TEAM, clean_store, lit_tiles,
+    mission_problems, tile_sides, wired, wiring_board,
 )
 
 STORE_KEY = "thaw-more-v1"
@@ -101,7 +102,39 @@ def _fleet(store):
     }
 
 
+def _missions(store):
+    return {
+        "done": len(store["missions"]), "of": len(MISSIONS), "picks": PICKS,
+        "team": [{"id": k, "name": name, "skills": [SKILLS[s] for s in skills]} for k, (name, skills) in TEAM.items()],
+        "kit": [{"id": k, "name": name} for k, name in KIT.items()],
+        "list": [{
+            "index": i, "name": name, "story": story, "done": i in store["missions"],
+            "jobs": [f"{text} ({SKILLS[skill]}; {' or '.join(KIT[o].lower() for o in options)})"
+                     for text, skill, options in jobs],
+        } for i, (name, story, jobs) in enumerate(MISSIONS)],
+    }
+
+
+def mission_send(index, people_json, items_json):
+    try:
+        people, items = json.loads(people_json), json.loads(items_json)
+        fine = (0 <= index < len(MISSIONS) and len(set(people)) == PICKS == len(set(items))
+                and set(people) <= set(TEAM) and set(items) <= set(KIT))
+    except (ValueError, TypeError):
+        fine = False
+    if not fine:
+        return _answer(False, f"Choose {PICKS} people and {PICKS} pieces of kit.")
+    missing = mission_problems(index, people, items)
+    if missing:
+        return _answer(False, "The team came back safe to try again. " + " ".join(missing))
+    store = _load()
+    if index not in store["missions"]:
+        store["missions"] = sorted(store["missions"] + [index])
+        _save(store)
+    return _answer(True, f"{MISSIONS[index][0]}: done. The team is home, and grateful people send tea.")
+
+
 def more_state():
     """Everything the More to do panel shows, as one JSON string."""
     store = _load()
-    return json.dumps({"fleet": _fleet(store)})
+    return json.dumps({"fleet": _fleet(store), "missions": _missions(store)})
