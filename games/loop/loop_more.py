@@ -4,10 +4,11 @@ localStorage["loop-more-v1"] on this device; the chain's numbers are only read."
 import copy
 import json
 
+import loop_city
 import loop_runstate as runstate
 from loop_bridge import _window
 from loop_crewrules import (
-    COUNTED_KEEP, CYCLES_PER_LEVEL, MAX_LEVEL, MAX_XP, ROBOTS, STATIONS, STRATEGIES, classify, clean_store,
+    CITY, COUNTED_KEEP, CYCLES_PER_LEVEL, MAX_LEVEL, MAX_XP, ROBOTS, STATIONS, STRATEGIES, classify, clean_store,
     level_for,
 )
 from loop_handlers import restart_chain
@@ -205,6 +206,47 @@ def station_set(on):
     return _answer(True, text)
 
 
+def _city(store):
+    built = store["city"]
+    return {
+        "built": len(built), "of": len(CITY), "percent": round(100 * len(built) / len(CITY)), "run": loop_city.view(),
+        "list": [{"index": i, "name": row[0], "story": row[1], "done": i in built} for i, row in enumerate(CITY)],
+    }
+
+
+def city_start(index):
+    if not loop_city.start(index):
+        return _answer(False, "There is no such district.")
+    return _answer(True, "")
+
+
+def city_leave():
+    loop_city.leave()
+    return _answer(True, "")
+
+
+def city_buy(kind):
+    if not loop_city.buy(kind):
+        return _answer(False, "Not enough funds for that yet.")
+    return _answer(True, "")
+
+
+def city_advance():
+    result = loop_city.advance()
+    if result is None:
+        return _answer(False, "That mission is over.")
+    if result == "short":
+        return _answer(False, "Eight cycles, and not quite. Start again whenever you like.")
+    if result == "won":
+        store = _load()
+        name = CITY[loop_city.index()][0]
+        if loop_city.index() not in store["city"]:
+            store["city"] = sorted(store["city"] + [loop_city.index()])
+            _save(store)
+        return _answer(True, f"{name} joins the city.")
+    return _answer(True, "")
+
+
 def more_state():
     """Everything the More to do panel shows, as one JSON string."""
     _previous_stop()
@@ -216,6 +258,7 @@ def more_state():
         _credit_crew(store, runstate.chain)
         _note_strategies(store, runstate.chain)
         data = {"crew": _crew(store, runstate.chain), "station": _station(runstate.chain), "strategies": _strategies(store)}
+        data["city"] = _city(store)
     if json.dumps(store, sort_keys=True) != before:
         _save(store)
     return json.dumps(data)

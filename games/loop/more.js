@@ -135,5 +135,80 @@
     note.hidden = !pickup.text;
   });
 
+  // Circular City: each finished 8-cycle mission builds a district on the map.
+  const ROOFS = ["#d99a4e", "#5bb3a0", "#8d9cf0", "#e07a6a", "#c9b35a"];
+  function cityMap(list) {
+    const picture = svg("svg", { viewBox: "0 0 300 124", "class": "more-scene", role: "img",
+      "aria-label": "City map: " + (list.filter(function (d) { return d.done; }).map(function (d) { return d.name; }).join(", ") || "no districts yet") });
+    svg("rect", { x: 0, y: 0, width: 300, height: 124, fill: "#0d1420" }, picture);
+    svg("polygon", { points: "0,60 300,58 300,66 0,68", fill: "#2a3446" }, picture);
+    list.forEach(function (d, i) {
+      const x = (i % 5) * 60 + 6, y = i < 5 ? 8 : 72;
+      if (!d.done) {
+        svg("rect", { x: x, y: y, width: 48, height: 44, fill: "none", stroke: "#4a5670", "stroke-dasharray": "3 3" }, picture);
+        return;
+      }
+      const roof = ROOFS[i % ROOFS.length];
+      const house = function (hx, hy, w, h) {
+        svg("polygon", { points: [hx, hy, hx + w, hy, hx + w, hy + h, hx, hy + h].join(" "), fill: "#3a4762" }, picture);
+        svg("polygon", { points: [hx - 2, hy, hx + w / 2, hy - 9, hx + w + 2, hy].join(" "), fill: roof }, picture);
+        svg("rect", { x: hx + w / 2 - 2, y: hy + 4, width: 4, height: 5, fill: "#ffd56a" }, picture);
+      };
+      house(x + 3, y + 22 - (i % 3) * 3, 14, 20 + (i % 3) * 3);
+      house(x + 19, y + 14 + (i % 2) * 6, 12, 28 - (i % 2) * 6);
+      house(x + 33, y + 28, 13, 14);
+    });
+    return picture;
+  }
+  P.addTab({
+    id: "city", label: "Circular City",
+    badge: function (s) { return " " + s.city.built + "/" + s.city.of; },
+    draw: function (host, s) {
+      const c = s.city, run = c.run;
+      if (!run) {
+        host.appendChild(el("p", "", "Districts built: " + c.built + " of " + c.of + " (" + c.percent + "%). Each mission is 8 cycles on a chain of its own; your game is not touched."));
+        host.appendChild(cityMap(c.list));
+        const list = el("ul", "more-grid");
+        c.list.forEach(function (one) {
+          const item = el("li", one.done ? "" : "more-empty");
+          item.appendChild(el("strong", "", (one.done ? "✓ " : "") + one.name));
+          item.appendChild(el("span", "", one.story));
+          const go = P.button("secondary", one.done ? "Play again" : "Build", function () { P.act("city_start", one.index); });
+          go.setAttribute("data-key", "city-" + one.index);
+          go.setAttribute("aria-label", (one.done ? "Play again: " : "Build ") + one.name);
+          item.appendChild(go);
+          list.appendChild(item);
+        });
+        host.appendChild(list);
+        return;
+      }
+      host.appendChild(el("h3", "", run.name + " · cycle " + run.cycle + " of " + run.of + (run.over ? " · finished" : "")));
+      host.appendChild(el("p", "", "Funds " + run.funds + " · circular " + run.share + "% · new material used " + run.extracted));
+      const goals = el("ul", "");
+      run.goals.forEach(function (goal) { goals.appendChild(el("li", "", (goal.met ? "✓ " : "○ ") + goal.words)); });
+      host.appendChild(goals);
+      const row = el("div", "more-row");
+      run.buys.forEach(function (one) {
+        const buy = P.button("secondary", "+1 " + one.name + " (" + one.cost + ") · own " + one.owned, function () { P.act("city_buy", one.kind); });
+        buy.disabled = !one.can;
+        buy.setAttribute("data-key", "city-buy-" + one.kind);
+        row.appendChild(buy);
+      });
+      host.appendChild(row);
+      const actions = el("div", "more-row");
+      if (!run.over) {
+        const next = P.button("", "Advance cycle", function () { P.act("city_advance"); });
+        next.setAttribute("data-key", "city-advance");
+        actions.appendChild(next);
+      }
+      const again = P.button("secondary", "Start again", function () { P.act("city_start", c.list.find(function (d) { return d.name === run.name; }).index); });
+      again.setAttribute("data-key", "city-again");
+      const back = P.button("secondary", "Back to the map", function () { P.act("city_leave"); });
+      back.setAttribute("data-key", "city-back");
+      actions.append(again, back);
+      host.appendChild(actions);
+    },
+  });
+
   window.LoopMore = P;
 })();

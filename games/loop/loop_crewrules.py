@@ -78,6 +78,37 @@ def classify(units, supply, imports, partners, closed_cycle, culture, focus):
     return found
 
 
+# R4-PL-5: Circular City. A mission is 8 cycles on its own small chain: (district, story, starting funds, what may be
+# bought, goals). Goals are checked after the eighth cycle: "share" (circular in the last cycle, percent, at least),
+# "extract" (new material over all 8, at most) and "funds" (at least).
+CITY_CYCLES = 8
+CITY = (
+    ("Mend Lane", "A street of cobblers and menders.", 100, ("repair",), {"share": 60}),
+    ("Jar Row", "Shops that want their bottles back.", 100, ("reuse",), {"share": 100, "funds": 1500}),
+    ("Sorting Yard", "Big bins and bigger magnets.", 60, ("recycle",), {"share": 100, "extract": 70}),
+    ("Share Sheds", "Tools lent, not sold.", 80, ("repair", "reuse"), {"share": 100, "extract": 60}),
+    ("Ferry Quay", "Barges carry other towns' offcuts.", 100, ("trade", "regional"), {"share": 100, "funds": 1700}),
+    ("Tinker Terrace", "Nothing leaves the terrace broken.", 60, ("repair", "recycle"), {"share": 100, "extract": 65}),
+    ("Swap Market", "A stall for every odd part.", 50, ("reuse", "trade"), {"share": 100, "extract": 75, "funds": 1600}),
+    ("Harbour Depot", "Deep-sea containers full of spares.", 120, ("overseas", "repair"), {"share": 100, "extract": 45, "funds": 1700}),
+    ("Old Works", "A factory learns new habits.", 40, ("repair", "reuse", "recycle"), {"share": 100, "extract": 75, "funds": 1650}),
+    ("Lantern Square", "The centre, lit by what it saved.", 60,
+     ("repair", "reuse", "recycle", "trade", "regional", "overseas"), {"share": 100, "extract": 60, "funds": 1750}),
+)
+
+
+def city_goal_lines(goals, share, extracted, funds):
+    """[(words, met)] for each goal of a mission."""
+    lines = []
+    if "share" in goals:
+        lines.append((f"Circular share at least {goals['share']}% (now {share}%)", share >= goals["share"]))
+    if "extract" in goals:
+        lines.append((f"New material at most {goals['extract']} (used {extracted})", extracted <= goals["extract"]))
+    if "funds" in goals:
+        lines.append((f"Funds at least {goals['funds']} (now {funds})", funds >= goals["funds"]))
+    return lines
+
+
 def clean_stop(raw):
     """R4-PL-4: where the player stopped last time, or None."""
     if isinstance(raw, dict) and _whole(raw.get("cycle")) and _whole(raw.get("share"), 100):
@@ -103,4 +134,7 @@ def clean_store(data):
             x for x in (data.get("counted") if isinstance(data.get("counted"), list) else []) if isinstance(x, str)
         ][-COUNTED_KEEP:],
         "stop": clean_stop(data.get("stop")),
+        "city": sorted({
+            x for x in (data.get("city") if isinstance(data.get("city"), list) else []) if _whole(x, len(CITY) - 1)
+        }),
     }

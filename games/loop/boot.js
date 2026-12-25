@@ -41,6 +41,7 @@ const LOOP_PY_MODULES = [
   "loop_slotactions.py",
   "loop_watch.py",
   "loop_ringtools.py",
+  "loop_city.py",
   "loop_more.py",
 ];
 

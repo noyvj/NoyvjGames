@@ -120,3 +120,48 @@ def test_the_pick_up_note_is_for_returning_players(game_env, storage):
     assert json.loads(storage.data["loop-more-v1"])["stop"] == {"cycle": 1, "share": 6}
     game_env.chain.funds = 0
     assert "advance a cycle" in loop_more.next_step(game_env.chain)
+
+
+# One winning plan per district, in buying order.
+CITY_PLANS = (
+    [("repair", 10)], [("reuse", 13)], [("recycle", 10)], [("reuse", 13)], [("regional", 9)], [("recycle", 10)],
+    [("trade", 13)], [("repair", 17)], [("recycle", 10), ("reuse", 1)], [("trade", 2), ("regional", 4), ("overseas", 2)],
+)
+
+
+def _play_district(index, plan):
+    import loop_more
+
+    loop_more.city_start(index)
+    left = dict(plan)
+    result = None
+    for _ in range(8):
+        for kind, _count in plan:
+            while left[kind] and json.loads(loop_more.city_buy(kind))["ok"]:
+                left[kind] -= 1
+            if left[kind]:
+                break
+        result = json.loads(loop_more.city_advance())
+    return result
+
+
+def test_every_district_can_be_built_and_the_game_chain_is_untouched(game_env):
+    import loop_more
+
+    before = game_env.module.get_state()
+    for index, plan in enumerate(CITY_PLANS):
+        assert _play_district(index, plan)["ok"], index
+    city = _state()["city"]
+    assert city["built"] == city["of"] == 10 and city["run"]["over"] and city["run"]["won"]
+    assert not json.loads(loop_more.city_advance())["ok"]
+    loop_more.city_leave()
+    assert _state()["city"]["run"] is None and game_env.module.get_state() == before
+
+
+def test_an_idle_mission_falls_short_and_builds_nothing(game_env):
+    import loop_more
+
+    loop_more.city_start(0)
+    assert not json.loads(loop_more.city_buy("recycle"))["ok"]
+    results = [json.loads(loop_more.city_advance()) for _ in range(8)]
+    assert not results[-1]["ok"] and _state()["city"]["built"] == 0
