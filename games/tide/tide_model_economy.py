@@ -107,6 +107,7 @@ class SettlementEconomyMixin:
         self.capacity[category] += 1
         self.buys_now[CATEGORIES.index(category)] += 1  # D-3
         self.season_invested.add(category)  # GD-14
+        self.check_goals()  # R4-PI-5
         if category == "adaptation":
             new_tier_index = self.current_tier_index()
             if new_tier_index > old_tier_index:

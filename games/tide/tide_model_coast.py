@@ -92,6 +92,17 @@ field("buoys", [], c_ids(_BUOY_IDS))
 field("scanned", 0, c_int(0, 10**5))
 
 
+# R4-PI-5: three standing goals, reached in any order; each unlocks a named upgrade for this run.
+GOAL_LEVEL = 5
+STANDING_GOALS = {
+    "seawall": ("Seawall level 5", "Stone Toe", "storm surges are 10% weaker"),
+    "reef": ("Reef level 5", "Living Breakwater", "the reef takes up 0.3 acidity a season"),
+    "fleet": ("Fleet level 5", "Cold Store", "output earns 10% more"),
+}
+STONE_TOE_SURGE, BREAKWATER_UPTAKE, COLD_STORE_INCOME = 0.9, 0.3, 1.1
+field("goals", [], c_ids(set(STANDING_GOALS)))
+
+
 class SettlementCoastMixin:
     """A fourth part of SettlementState; `_coast_init()` is called at the end of the town `__init__`."""
 
@@ -116,16 +127,17 @@ class SettlementCoastMixin:
         return QUOTA_LEVELS[hget(self, "quota")][1] * self.stock_factor()
 
     def coast_income_factor(self):
-        return 1.0
+        return COLD_STORE_INCOME if self.has_upgrade("fleet") else 1.0
 
     def coast_acidity_uptake(self):
-        return hget(self, "seaweed") * SEAWEED_UPTAKE
+        uptake = hget(self, "seaweed") * SEAWEED_UPTAKE
+        return uptake + BREAKWATER_UPTAKE if self.has_upgrade("reef") else uptake
 
     def coast_damage_factor(self):
         return 1.0 - ZONE_DAMAGE_CUT if hget(self, "zoning") else 1.0
 
     def coast_surge_factor(self):
-        factor = 1.0
+        factor = STONE_TOE_SURGE if self.has_upgrade("seawall") else 1.0
         wait = self.seasons_until_storm()
         if hget(self, "king") and self.extras_ok() and wait is not None and self.is_king_season(self.season + wait):
             factor *= KING_SURGE_FACTOR
@@ -341,6 +353,26 @@ class SettlementCoastMixin:
     def site_acidity(self, index):
         return self.acidity * BUOY_SITES[index][1]
 
+    # ---- R4-PI-5 standing goals ------------------------------------------------
+    def goal_level(self, goal_id):
+        if goal_id == "seawall":
+            return self.capacity["adaptation"]
+        if goal_id == "fleet":
+            return self.capacity["output"]
+        return sum(max(0, tile) for tile in self.reef)
+
+    def has_upgrade(self, goal_id):
+        return goal_id in hget(self, "goals")
+
+    def check_goals(self):
+        """Unlocks any goal that has been reached. Standard play only; nothing in Trials or the Daily Tide."""
+        if not self.extras_ok():
+            return
+        for goal_id, (label, upgrade, effect) in STANDING_GOALS.items():
+            if not self.has_upgrade(goal_id) and self.goal_level(goal_id) >= GOAL_LEVEL:
+                hset(self, "goals", hget(self, "goals") + [goal_id])
+                self._log_ticker(f"{label} reached: the {upgrade} is yours ({effect}).")
+
     def _advance_coast(self, newly_flooded):
         """Runs once per resolved season after storms; returns breakdown parts to add."""
         parts = {"funds": [], "acidity": []}
@@ -380,6 +412,7 @@ class SettlementCoastMixin:
             earned = turbines * self.turbine_income()
             self.funds += earned
             parts["funds"].append(("Tidal power", earned))
+        self.check_goals()
         return parts
 
     def _advance_stock(self):

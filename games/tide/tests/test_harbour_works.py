@@ -227,3 +227,17 @@ def test_survey_robot_places_one_buoy_a_season_up_to_twelve(game_env):
     assert state.scan_site(9) and state.harbour["buoys"] == [8, 9]
     game_env.module.render()
     assert "River mouth" in game_env.elements["hb-robot-body"].innerHTML
+
+
+def test_three_standing_goals_unlock_upgrades_in_any_order(game_env):
+    state = game_env.state
+    state.funds = 10000
+    for _ in range(5):
+        game_env.invest("output")
+    assert state.has_upgrade("fleet") and state.coast_income_factor() == 1.1
+    state.reef = [3, 2] + [0] * 10
+    for _ in range(5):
+        game_env.invest("adaptation")
+    state.check_goals()
+    assert state.has_upgrade("reef") and state.has_upgrade("seawall")
+    assert state.coast_acidity_uptake() == 0.3 and state.coast_surge_factor() == 0.9

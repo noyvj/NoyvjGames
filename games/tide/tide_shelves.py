@@ -6,7 +6,7 @@ import json
 import os
 
 from tide_harbour import DECORATORS
-from tide_model_coast import BUOY_SITES
+from tide_model_coast import BUOY_SITES, GOAL_LEVEL, STANDING_GOALS
 from tide_keep import button, has_keep, keep_add, keep_ids, note, section
 
 # (measure, threshold) for each of the 24 jars, in the data file's order. measure: acid = highest acidity this run,
@@ -132,3 +132,28 @@ def robot_act(state, name, arg):
 
 
 section("robot", "shelves", "Survey robot and buoys", "Send the little robot to one stretch of sea each season. It reports the water there and leaves a buoy.", robot_body, robot_act)
+
+
+# ---- R4-PI-5 standing goals ------------------------------------------------------
+def goals_body(state):
+    if not state.extras_ok():
+        return note("Standing goals are off in Harbor Trials and the Daily Tide.")
+    rows = []
+    for goal_id, (label, upgrade, effect) in STANDING_GOALS.items():
+        level = state.goal_level(goal_id)
+        if state.has_upgrade(goal_id):
+            rows.append(note(f"\u2713 {label}: reached. {upgrade} active: {effect}."))
+        else:
+            rows.append(note(f"\u25cb {label} ({min(level, GOAL_LEVEL)} of {GOAL_LEVEL}): unlocks {upgrade}, {effect}."))
+    ways = "Seawall level counts your Adaptation units, reef level adds up coral stages, fleet level counts your Output units."
+    return "".join(rows) + note(ways)
+
+
+section("goals", "shelves", "Three standing goals", "A charter board with no strict route: finish the three in any order.", goals_body)
+
+
+def goals_watch(state):
+    state.check_goals()
+
+
+DECORATORS.append(goals_watch)
