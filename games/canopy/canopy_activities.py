@@ -390,3 +390,45 @@ def stag_json():
     if stag_on():
         grove_add("stag_moods", mood)
     return json.dumps({"on": stag_on(), "mood": mood, "seen": len(grove_get("stag_moods", [])), "total": len(STAG_MOODS)})
+
+
+# --- R4-PC-25: the guided ramp ---------------------------------------------------------------------------------------
+# Offered only to a brand new keeper, and only used if they say yes: tools appear over the first half hour of play.
+RAMP_STAGE_SECONDS = 300
+RAMP_LAST_STAGE = 6
+
+
+def _ramp():
+    state = grove_get("ramp", {})
+    seconds = state.get("seconds") if type(state.get("seconds")) is int and state.get("seconds") > 0 else 0
+    return {"choice": state.get("choice") if state.get("choice") in ("on", "off") else "", "seconds": seconds}
+
+
+def ramp_offer():
+    """Only someone with a forest they have not touched yet, and no earlier record, is asked."""
+    untouched = not runstate.total_replants and not any(p.clear_count for p in runstate.plots) and runstate.forest_tick < 60
+    return untouched and not _ramp()["choice"] and not grove_get("explored", []) and not achievement_ledger
+
+
+def ramp_choose(on):
+    grove_set("ramp", {"choice": "on" if on else "off", "seconds": 0})
+
+
+def ramp_stage():
+    """How many steps of tools are showing (RAMP_LAST_STAGE means everything)."""
+    state = _ramp()
+    if state["choice"] != "on":
+        return RAMP_LAST_STAGE
+    return min(RAMP_LAST_STAGE, state["seconds"] // RAMP_STAGE_SECONDS)
+
+
+def ramp_second():
+    """One second of play with the page showing."""
+    state = _ramp()
+    if state["choice"] == "on" and ramp_stage() < RAMP_LAST_STAGE:
+        state["seconds"] += 1
+        grove_set("ramp", state)
+
+
+def ramp_json():
+    return json.dumps({"offer": ramp_offer(), "stage": ramp_stage(), "last": RAMP_LAST_STAGE})

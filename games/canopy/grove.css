@@ -39,3 +39,5 @@
 .stag-companion.stag-left .stag-art { transform: scaleX(-1); }
 .stag-portrait .stag-art { width: 160px; height: 144px; }
 @media (prefers-reduced-motion: reduce) { .stag-companion { transition: none; } }
+.ramp-chip { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; font-size: 0.82rem; margin-bottom: 0.5rem; }
+.ramp-chip[hidden] { display: none; }
