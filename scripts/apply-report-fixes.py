@@ -62,7 +62,7 @@ def main():
     token_file = ROOT / ".ai-admin-token"
     if args.apply and not token_file.exists():
         sys.exit("No .ai-admin-token file at the repo root.")
-    token = token_file.read_text().strip() if token_file.exists() else ""
+    token = token_file.read_text(encoding="utf-8").strip() if token_file.exists() else ""
     live = {}
     if args.apply:
         for report in call("GET", "/answer-reports?game_id=champ-de-mots", token):
