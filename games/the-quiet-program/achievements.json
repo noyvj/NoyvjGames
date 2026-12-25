@@ -1,0 +1,74 @@
+{
+  "achievements": [
+    {
+      "id": "first_evening",
+      "label": "First Evening",
+      "description": "Keep your first Evening with Wick (any result)."
+    },
+    {
+      "id": "ten_evenings",
+      "label": "Ten Evenings",
+      "description": "Keep 10 Evenings."
+    },
+    {
+      "id": "chapter_kept",
+      "label": "Chapter Kept",
+      "description": "Keep all six Evenings of one chapter."
+    },
+    {
+      "id": "whole_net",
+      "label": "Whole Net",
+      "description": "Keep all 30 Evenings."
+    },
+    {
+      "id": "delivered",
+      "label": "Delivered",
+      "description": "Deliver everything on one Evening."
+    },
+    {
+      "id": "twenty_delivered",
+      "label": "Twenty Delivered",
+      "description": "Deliver everything on 20 Evenings."
+    },
+    {
+      "id": "every_delivered",
+      "label": "Every One Delivered",
+      "description": "Deliver everything on all 30 Evenings."
+    },
+    {
+      "id": "first_fragment",
+      "label": "First Fragment",
+      "description": "Keep your first memory fragment."
+    },
+    {
+      "id": "twenty_fragments",
+      "label": "Twenty Fragments",
+      "description": "Keep 20 memory fragments."
+    },
+    {
+      "id": "everything_kept",
+      "label": "Everything Kept",
+      "description": "Keep all 40 memory fragments."
+    },
+    {
+      "id": "short_way",
+      "label": "Short Way",
+      "description": "Deliver 5 Evenings in as few advice lines as can be done."
+    },
+    {
+      "id": "remembered",
+      "label": "Remembered",
+      "description": "Deliver a forgetful Evening by saying “Remember this”."
+    },
+    {
+      "id": "quiet_company",
+      "label": "Quiet Company",
+      "description": "Sit through all three Quiet Hours."
+    },
+    {
+      "id": "three_endings",
+      "label": "Three Endings",
+      "description": "See all three endings."
+    }
+  ]
+}
