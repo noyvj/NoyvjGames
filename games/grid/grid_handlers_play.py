@@ -85,7 +85,9 @@ def on_autoplan_build(event=None):
 
 def on_cycle_scenario(event=None):
     """C13: cycle to the next starting scenario (only before any build)."""
-    next_id = SCENARIO_ORDER[(SCENARIO_ORDER.index(runstate.state.scenario) + 1) % len(SCENARIO_ORDER)]
+    current = runstate.state.scenario  # a special scenario (island, Moon base ...) is not in the button's cycle
+    at = SCENARIO_ORDER.index(current) if current in SCENARIO_ORDER else -1
+    next_id = SCENARIO_ORDER[(at + 1) % len(SCENARIO_ORDER)]
     if runstate.sandbox_active:  # Z-18: any time; the practice grid starts over on the new scenario
         runstate.state = new_sandbox_state(next_id, runstate.state.balance)
     else:

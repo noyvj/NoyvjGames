@@ -71,6 +71,7 @@ _PART_NAMES = (
     "grid_siting",
     "grid_book",
     "grid_city",
+    "grid_island",
     "grid_works",
     "grid_daily",
     "grid_state_round",
@@ -136,6 +137,7 @@ _PART_NAMES = (
     "grid_handlers_panels",
     "grid_handlers_play",
     "grid_extras_handlers",
+    "grid_scenarios_ui",
     "grid_terminal",
     "grid_watch",
 )

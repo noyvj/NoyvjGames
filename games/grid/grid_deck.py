@@ -95,6 +95,12 @@ def _listen(element):
         element.addEventListener(event_name, proxy)
 
 
+def redraw_page():
+    """Redraw the whole page from a callback that finishes later (a confirm dialog)."""
+    if "changed" in _hooks:
+        _hooks["changed"](True)
+
+
 def build(on_change):
     """Make every registered panel. on_change(changed) redraws the page after an action."""
     _hooks["changed"] = on_change
