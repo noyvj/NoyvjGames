@@ -49,6 +49,7 @@ const GRID_PY_MODULES = [
   "grid_ui.py",
   "grid_deck.py",
   "grid_city_ui.py",
+  "grid_calm.py",
   "grid_works_ui.py",
   "grid_features_ui.py",
   "grid_achievement_cards.py",

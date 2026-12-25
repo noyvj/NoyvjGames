@@ -572,6 +572,8 @@ PREF_DEFAULTS = {
     "unlock_flash": True,
     "round_animation": True,
     "ribbon_juice": True,
+    "calm_view": False,  # R4-GR-12
+    "calm_offer_done": False,
 }
 RANK_THEMES = ("default", "teal", "amber", "violet", "rose", "gold")
 # C-28: how the trend graph and the plant-mix bars are coloured. "contrast" uses brighter, thicker lines and bars;

@@ -225,7 +225,7 @@ ELEMENT_IDS += ["newplants-panel", "newplants-summary", "newplants-body"]
 ELEMENT_IDS += ["neighbours-panel", "neighbours-summary", "neighbours-body", "storm-prep"]
 ELEMENT_IDS += ["dispatch-panel", "dispatch-summary", "dispatch-body"]
 ELEMENT_IDS += [i for i in ("fleet-overview", "schematic-panel", "plan-table", "capacity-factor-panel") if i not in ELEMENT_IDS]
-ELEMENT_IDS += ["deck-notices", "deck-city", "deck-plants", "deck-goals", "deck-play"]
+ELEMENT_IDS += ["game", "deck-notices", "deck-city", "deck-plants", "deck-goals", "deck-play"]
 INITIALLY_DISABLED_IDS = (
     [f"{p}-build-button" for p in PLANT_TYPES]
     + [f"{p}-retire-button" for p in PLANT_TYPES]

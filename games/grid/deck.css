@@ -12,3 +12,7 @@
 .deck-panel table { border-collapse: collapse; font-size: 0.85rem; }
 .deck-panel td, .deck-panel th { border: 1px solid rgba(140, 160, 255, 0.3); padding: 0.2rem 0.4rem; text-align: left; }
 .deck-panel [aria-pressed="true"] { outline: 2px solid #e0c24c; }
+/* R4-GR-12 calm view: the advanced rows and panels wait until a first renewable and battery are built. */
+body:has(#game.calm-view) :is(#nuclear-row, #hydro-row, #challenge-panel, #town-panel, #storm-panel, #rnd-panel,
+  #newplants-panel, #market-panel, #autopilot-panel, #campaign-panel, #custom-panel, #replay-panel, #compare-panel,
+  #neighbours-panel, #dispatch-panel, #plan-table, #fleet-overview, #deck-city, #deck-plants, #deck-play) { display: none !important; }
