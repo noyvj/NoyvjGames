@@ -72,3 +72,17 @@ def test_mars_start_from_the_new_game_screen(base):
         assert page.locator("#mars-return-to-earth-button").is_hidden()
         assert errors == []
         browser.close()
+
+
+def test_window_seat_opens_and_sums_up(base):
+    with sync_playwright() as p:
+        browser, page = _open(p, base, 320, 640)
+        _tile(page, "window")
+        page.click("#sol-more [data-key='open-window']")
+        page.wait_for_selector("#ft-window-seat canvas")
+        page.click("#ft-window-close")
+        assert "While you were looking" in page.inner_text("#ft-window-summary")
+        page.keyboard.press("Escape")
+        assert page.locator("#ft-window-seat").is_hidden()
+        assert page.page_errors == []
+        browser.close()

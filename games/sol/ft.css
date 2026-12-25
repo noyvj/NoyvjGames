@@ -1,5 +1,5 @@
 /* The round-4 features' dialog and the small pieces they add to the page. */
-.ft-modal { position: fixed; inset: 0; z-index: 9500; background: rgba(6, 7, 12, 0.72); display: flex; align-items: center; justify-content: center; }
+.ft-modal { position: fixed; inset: 0; z-index: 10003; background: rgba(6, 7, 12, 0.72); display: flex; align-items: center; justify-content: center; }
 .ft-modal[hidden] { display: none; }
 .ft-window { width: min(46rem, 100%); max-height: 100%; overflow-y: auto; box-sizing: border-box; background: #171a29; color: #eaeaf0;
   border: 1px solid #5a6fb0; border-radius: 14px; padding: 0 0.9rem 1rem; text-align: left; overflow-wrap: anywhere; }
@@ -77,3 +77,10 @@ html[data-skin="mission"] button:focus-visible { outline: 3px solid #d8ffe2 !imp
 .ft-poly { width: 100%; max-width: 15rem; border-radius: 8px; display: block; }
 .ft-window a { color: #a9c3ff; display: inline-block; min-height: 24px; }
 .ft-log { margin: 0.3rem 0; padding-left: 1.2rem; font-size: 0.86rem; }
+#ft-window-seat { position: fixed; inset: 0; z-index: 10004; background: #04050a; color: #c8cde0; display: flex; flex-direction: column; }
+#ft-window-seat[hidden], #ft-window-summary[hidden] { display: none; }
+#ft-window-seat canvas { flex: 1; min-height: 0; width: 100%; }
+.ft-window-bar { display: flex; justify-content: flex-end; gap: 0.4rem; padding: 0.4rem; }
+.ft-window-bar button.secondary.ft-why { margin: 0; }
+#ft-window-line { margin: 0; padding: 0.6rem 1rem 1.2rem; text-align: center; font-size: 0.9rem; }
+#ft-window-summary { position: absolute; inset: auto 0 0 0; max-height: 80%; overflow-y: auto; background: #12152a; padding: 0.8rem 1rem 1.4rem; text-align: left; font-size: 0.9rem; }
