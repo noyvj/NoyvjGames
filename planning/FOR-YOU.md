@@ -565,10 +565,21 @@ Recommended: small number changes, since you like looter-style choices, with a s
 
 Recommended: yes.
 
-### NY1. 4 ideas on the next list are still marked "needs you" with no answer from you, because they change how a game plays (for example Canopy's Dome Garden on Mars). Should I build them without asking about each one, always as an optional mode or switch that is off until the player turns it on?
+### NY1. Canopy: should I add a Dome Garden level set on Mars (same forest rules with thin soil, a sealed dome and hardy wildlife)?
 
-Recommended: yes. Current saves, scores and achievements stay as they are, and you can drop any you dislike after trying it.
+Recommended: yes, as separate levels, so the main game's numbers do not change.
 
+### NY2. Canopy: should I add three ways to master the forest (Ranger, Naturalist, Planner), each with its own goals and badge?
+
+Recommended: yes, as extra goals only, with no change to scores or current achievements.
+
+### NY3. Tide: should I add a Europa dome harbour scenario under an icy moon's surface?
+
+Recommended: yes, as a separate scenario with made-up numbers labelled as fiction.
+
+### NY4. Herd: should I add three farm identities (Techie, Naturalist, Dealmaker), each with its own goals and badge?
+
+Recommended: yes, as extra goals only, with no change to scores or current achievements.
 
 ### Lb1. Loadout Lab: each job has 1,296 possible builds (the plan guessed about 38,000). Enough?
 
