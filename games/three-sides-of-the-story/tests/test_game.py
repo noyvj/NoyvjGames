@@ -136,3 +136,13 @@ def test_the_council_is_open_from_the_start_and_echoes_the_other_threads():
     assert "I owe the levy" in words and "We already share a well" in words
     assert len(view["thread"]["log"]) == 8 and STORIES["council"]["endings"][view["thread"]["ending"]["id"]]
     assert set(THREADS) == set(t["id"] for t in view["tabs"])
+
+
+def test_the_resume_note_says_where_you_are():
+    fresh()
+    assert game.resume_note() == ""
+    call("pick", i=0)
+    call("pick", i=0)
+    assert game.resume_note() == "Ilse's week, day 2"
+    play("council")
+    assert game.resume_note().startswith("The Council, finished: ")

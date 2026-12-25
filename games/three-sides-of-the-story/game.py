@@ -372,6 +372,18 @@ def get_state():
     return game.to_dict()
 
 
+def resume_note():
+    """One plain line for the hub's "Pick up where you stopped" strip (read by shared/last-played.js); "" before anything is answered."""
+    path = game.paths[game.current]
+    if not path:
+        return ""
+    state = game.states(game.current)[-1]
+    who = "The Council" if game.current == "council" else PEOPLE[game.current]["short"] + "'s week"
+    if state["ending"]:
+        return "%s, finished: %s" % (who, STORIES[game.current]["endings"][state["ending"]]["title"])
+    return "%s, day %d" % (who, STORIES[game.current]["scenes"][state["scene"]]["day"])
+
+
 def load_state(data):
     game.load(data)
     _refresh_view()
