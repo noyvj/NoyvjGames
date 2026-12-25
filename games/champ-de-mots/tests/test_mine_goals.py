@@ -47,5 +47,5 @@ def test_made_for_you_names_do_not_shadow_other_modules():
                 if not name.startswith("_"):
                     where.setdefault(name, []).append(part)
     clashes = {n: parts for n, parts in where.items()
-               if len(parts) > 1 and any(p.startswith("champ_mine") and p != "champ_mnemonic" for p in parts)}
+               if len(parts) > 1 and any(p.startswith("champ_mine") for p in parts)}
     assert clashes == {}
