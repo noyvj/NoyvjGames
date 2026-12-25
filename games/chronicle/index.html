@@ -186,6 +186,7 @@
     <div class="settings-row"><label><input type="checkbox" id="reduced-motion-checkbox"> Reduce motion (no sliding or fading; follows your system setting until you choose)</label></div>
     <div class="settings-row"><label><input type="checkbox" id="effects-checkbox" checked> Effects (the glow on a newly found entry)</label></div>
     <div class="settings-row"><label><input type="checkbox" id="reading-checkbox"> Reading mode (larger text and a quiet background for sources)</label></div>
+    <div class="settings-row"><label><input type="checkbox" id="droid-checkbox" checked> The curator droid (a silent companion)</label></div>
     <div class="settings-row"><label><input type="checkbox" id="footnotes-checkbox" checked> The archivist's dry footnotes (about paperwork)</label></div>
     <div class="settings-row"><label><input type="checkbox" id="high-contrast-checkbox"> High contrast (brighter text, thicker outlines)</label></div>
     <div class="settings-row"><button id="theme-setting-button" type="button" aria-pressed="false">Light theme</button></div>
@@ -225,7 +226,12 @@
     <p id="set-summary" class="note"></p>
     <div class="settings-row"><button id="offline-button" type="button">Save this set for offline</button></div>
     <p id="offline-message" class="note" role="status"></p>
+    <div class="curator-row">
+    <div id="droid" class="droid" aria-hidden="true" data-face="idle" hidden>
+      <svg viewBox="0 0 64 64" width="48" height="48"><path class="droid-body" d="M32 4v8M14 12h36l8 8v24l-8 8H14l-8-8V20z"/><circle class="droid-body" cx="32" cy="4" r="3"/><rect class="droid-screen" x="14" y="20" width="36" height="22" rx="5"/><g id="droid-face" class="droid-face"><circle cx="24" cy="31" r="2.5"/><circle cx="40" cy="31" r="2.5"/></g><path class="droid-body" d="M22 52v8M42 52v8M18 60h10M36 60h10"/></svg>
+    </div>
     <p id="understood-line" class="understood-line" hidden></p>
+    </div>
     <div id="meter-wrap" class="meter-wrap">
       <progress id="meter" max="100" value="0" aria-label="Archive completion"></progress>
       <span id="meter-text" class="meter-text">0 of 0 found (0%)</span>

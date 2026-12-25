@@ -99,6 +99,44 @@
     footnote();
   });
 
+  // the curator droid: no voice and no words, only what shows on its face. Decoration, so screen readers skip it.
+  var FACES = {
+    idle: '<circle cx="24" cy="31" r="2.5"/><circle cx="40" cy="31" r="2.5"/>',
+    found: '<path d="M32 22l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/>',
+    done: '<path d="M22 31l7 7 13-14" fill="none" stroke-width="4" stroke="currentColor"/>',
+    think: '<circle cx="23" cy="31" r="2.5"/><circle cx="32" cy="31" r="2.5"/><circle cx="41" cy="31" r="2.5"/>',
+    look: '<path d="M20 31q4-6 8 0M36 31q4-6 8 0" fill="none" stroke-width="3" stroke="currentColor"/>',
+  };
+  var droidOn = A.kit.recall("droid", true) !== false, seen = null, rest = null;
+  function face(name) {
+    $("droid").setAttribute("data-face", name);
+    $("droid-face").innerHTML = FACES[name];
+  }
+  A.hooks.push(function () {
+    var v = A.view, box = $("droid");
+    box.hidden = !droidOn || !v || !v.understood;
+    if (box.hidden) return;
+    var now = { total: v.understood.total, message: (v.puzzle && v.puzzle.message) || "", status: v.puzzle && v.puzzle.status, mode: v.mode };
+    var mood = null;
+    if (!seen) mood = "look";
+    else if (now.status === "solved" && seen.status === "playing") mood = "done";
+    else if (now.total > seen.total) mood = "found";
+    else if (now.message && now.message !== seen.message) mood = "think";
+    else if (now.mode !== seen.mode) mood = "look";
+    seen = now;
+    if (!mood) return;
+    face(mood);
+    clearTimeout(rest);
+    rest = setTimeout(function () { face("idle"); }, 4000);
+  });
+  $("droid-checkbox").checked = droidOn;
+  $("droid-checkbox").addEventListener("change", function (ev) {
+    droidOn = ev.target.checked;
+    A.kit.remember("droid", droidOn);
+    $("droid").hidden = !droidOn;
+    if (droidOn) face("idle");
+  });
+
   panel("gallery-toggle-button", "gallery-panel", load);
   $("gallery-toggle-button").addEventListener("click", function () { play(!$("gallery-panel").hidden && !still()); });
   $("gallery-play-button").addEventListener("click", function () { play(!playing); });

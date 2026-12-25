@@ -143,3 +143,18 @@ def test_slow_gallery(base, width, height):
         page.click("#gallery-next-button")
         assert "2 of 11" in page.inner_text("#gallery-stage") and no_sideways_scroll(page) and page.page_errors == []
         browser.close()
+
+
+@pytest.mark.parametrize("width,height", SIZES)
+def test_droid_reacts_without_words_and_can_be_switched_off(base, width, height):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_game(p, base, width, height)
+        assert page.locator("#droid").is_visible() and page.inner_text("#droid").strip() == ""
+        page.click("#mode-review-button")
+        assert page.get_attribute("#droid", "data-face") == "look"
+        page.click("#settings-toggle-button")
+        page.uncheck("#droid-checkbox")
+        page.uncheck("#footnotes-checkbox")
+        assert page.locator("#droid").is_hidden() and page.locator("#footnote").is_hidden()
+        assert no_sideways_scroll(page) and page.page_errors == []
+        browser.close()
