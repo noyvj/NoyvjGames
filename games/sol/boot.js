@@ -37,6 +37,7 @@ const SOL_PY_MODULES = [
   "sol_ui.py",
   "sol_why.py",
   "sol_tradeft.py",
+  "sol_skins.py",
   "sol_watch.py",
 ];
 

@@ -91,6 +91,7 @@ _PART_NAMES = (
     "sol_ui",
     "sol_why",
     "sol_tradeft",
+    "sol_skins",
     "sol_watch",
 )
 _PARTS = [importlib.import_module(_name) for _name in _PART_NAMES]

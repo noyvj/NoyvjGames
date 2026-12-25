@@ -36,3 +36,15 @@ button.secondary.ft-why { width: auto; min-height: 44px; min-width: 44px; margin
 .overview-card--quiet { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; padding: 0.25rem 0.6rem; opacity: 0.85; }
 .overview-card--quiet .overview-card-title { flex: 1; margin: 0; }
 .overview-preview summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+
+/* R4-SO-15: world themes. --skin is the accent; the page keeps your light or dark background, tinted. */
+html[data-skin="Earth"] { --skin: #4fae6a; } html[data-skin="Mars"] { --skin: #c1583a; }
+html[data-skin="Moon"] { --skin: #9aa0ab; } html[data-skin="Venus"] { --skin: #c98a1f; }
+html[data-skin="AsteroidBelt"] { --skin: #a9794a; } html[data-skin="Pluto"] { --skin: #7fb4c9; }
+html[data-skin="JupiterMoons"] { --skin: #c9a875; } html[data-skin="SaturnMoons"] { --skin: #c7a32c; }
+html[data-skin] body { background: color-mix(in srgb, var(--skin) 16%, #10121c) !important; }
+html[data-skin][data-theme="light"] body { background: color-mix(in srgb, var(--skin) 16%, #f6f7fb) !important; }
+html[data-skin] .section, html[data-skin] button.secondary, html[data-skin] .click-button, html[data-skin] .ft-window, html[data-skin] .overview-card {
+  border-color: var(--skin) !important; }
+html[data-skin] .meter-fill { background: var(--skin) !important; }
+html[data-skin] h1 { color: color-mix(in srgb, var(--skin) 55%, currentColor); }
