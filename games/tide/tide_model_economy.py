@@ -103,6 +103,7 @@ class SettlementEconomyMixin:
             return False
         old_tier_index = self.current_tier_index() if category == "adaptation" else None
         self.funds -= cost
+        self.note_spend({"output": "Fishing and industry", "reduction": "Acidity reduction", "adaptation": "Walls and wetlands"}[category], cost)  # R4-TI-12
         self.capacity[category] += 1
         self.buys_now[CATEGORIES.index(category)] += 1  # D-3
         self.season_invested.add(category)  # GD-14

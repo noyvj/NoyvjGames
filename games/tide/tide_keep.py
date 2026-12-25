@@ -181,3 +181,13 @@ def button(sid, name, label, arg="", off=False, title="", pressed=None, cls="sec
 
 def note(text, cls=""):
     return f'<p class="comparison-message{" " + cls if cls else ""}">{text}</p>'
+
+
+def c_amounts(limit=40):
+    """A small dict of label -> finite amount (money flow records)."""
+    def clean(v):
+        if not isinstance(v, dict):
+            return {}
+        number = c_float(-10**7, 10**7)
+        return {k[:60]: number(n) for k, n in list(v.items())[:limit] if isinstance(k, str) and number(n) != 0}
+    return clean

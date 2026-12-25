@@ -206,3 +206,28 @@ def tidal_act(state, name, arg):
 
 
 section("tidal", "works", "Tidal power", "A clean energy plant for a seaside town. Its income follows the tide cycle.", tidal_body, tidal_act)
+
+
+# ---- R4-TI-12 money flow -------------------------------------------------------
+def flow_rows(flow):
+    if not flow:
+        return note("Nothing yet.")
+    biggest = max(abs(v) for v in flow.values())
+    rows = []
+    for label, value in sorted(flow.items(), key=lambda item: item[1]):
+        word = "earned" if value > 0 else "spent"
+        rows.append(f"<li><span>{label}: {word} {abs(value):.0f}</span>"
+                    f'<div class="hb-meter" aria-hidden="true"><span style="width:{abs(value) / biggest * 100:.0f}%"></span></div></li>')
+    return f'<ul class="hb-flow">{"".join(rows)}</ul>'
+
+
+def money_body(state):
+    now = {label: -value for label, value in state.harbour.get("spend", {}).items()}
+    last = state.harbour.get("flow", {})
+    spent = {label: -v for label, v in last.items() if v < 0}
+    top = f" The biggest drain was {max(spent, key=spent.get).lower()} ({max(spent.values()):.0f})." if spent else ""
+    return (note(f"Last season: {sum(v for v in last.values() if v > 0):.0f} in, {sum(spent.values()):.0f} out.{top}")
+            + flow_rows(last) + note("Spent so far this season:") + flow_rows(now))
+
+
+section("money", "works", "Money flow", "Where each season's funds go: fishing, upkeep, walls, reduction and the rest.", money_body)

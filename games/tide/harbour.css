@@ -11,3 +11,5 @@
 #tide-harbour svg { max-width: 100%; height: auto; }
 .hb-meter { height: 0.55rem; border: 1px solid currentColor; border-radius: 0.3rem; overflow: hidden; max-width: 16rem; }
 .hb-meter > span { display: block; height: 100%; background: currentColor; opacity: 0.65; }
+.hb-flow { list-style: none; margin: 0.2rem 0; padding: 0; }
+.hb-flow li { margin: 0.25rem 0; }

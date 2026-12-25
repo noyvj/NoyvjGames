@@ -452,6 +452,7 @@ class SettlementSeasonMixin:
             self.last_breakdown[key]["parts"].extend(coast_parts[key])
         self.last_breakdown["funds"]["to"] = self.funds
         self.last_breakdown["acidity"]["to"] = self.acidity
+        self._close_money_flow()  # R4-TI-12
 
         self.season += 1
         if not self.hard_lag_mode:  # GD-24: the badge needs hard lag for the whole run

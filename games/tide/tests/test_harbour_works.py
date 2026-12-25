@@ -139,3 +139,16 @@ def test_the_pathway_note_quotes_the_ipcc_snapshot(game_env):
     game_env.state.set_sea_scenario("severe")
     game_env.module.render()
     assert "SSP5-8.5" in game_env.elements["sea-pathway-note"].innerText
+
+
+def test_money_flow_shows_where_the_season_went(game_env):
+    state = game_env.state
+    game_env.invest("adaptation")
+    state.build_seaweed()
+    state.hire("biologist")
+    state.advance_season()
+    flow = state.harbour["flow"]
+    assert flow["Walls and wetlands"] == -30 and flow["Seaweed"] == -40 and flow["Seaweed upkeep"] == -2
+    assert flow["Crew, heritage, bracing and deals"] == -60 and "spend" not in state.harbour
+    game_env.module.render()
+    assert "Walls and wetlands: spent 30" in game_env.elements["hb-money-body"].innerHTML

@@ -5,7 +5,7 @@ import math
 
 from tide_coasts import tile_row_state
 from tide_rules import COASTLINE_ROWS, FLOODED, POP_PER_ROW, POP_PER_ROW_PER_TIER, TIDE_AMPLITUDE, TIDE_PERIOD_FACTOR
-from tide_keep import c_bool, c_counts, c_float, c_int, field, hget, hset
+from tide_keep import c_amounts, c_bool, c_counts, c_float, c_int, field, hget, hset
 
 # R4-TI-1: the quota dial. level -> (name, share of the normal catch, change to the fish stock each season).
 QUOTA_LEVELS = {
@@ -63,6 +63,13 @@ TURBINE_COST, TURBINE_MAX, TURBINE_BASE, TURBINE_PER_TIDE = 80, 3, 3, 2
 field("turbines", 0, c_int(0, TURBINE_MAX))
 
 
+# R4-TI-12: where each season's money goes.
+SPEND_NAMES = {"output": "Fishing and industry", "reduction": "Acidity reduction", "adaptation": "Walls and wetlands"}
+field("spend", {}, c_amounts())
+field("flow", {}, c_amounts())
+field("opening", -1.0, c_float(-1.0, 10**7, -1.0))
+
+
 class SettlementCoastMixin:
     """A fourth part of SettlementState; `_coast_init()` is called at the end of the town `__init__`."""
 
@@ -117,6 +124,7 @@ class SettlementCoastMixin:
         if self.funds < cost:
             return False
         self.funds -= cost
+        self.note_spend(label, cost)
         return True
 
     def upkeep(self, cost, label, parts):
@@ -221,6 +229,37 @@ class SettlementCoastMixin:
         """What one turbine earns in `season` (this one by default): a strong tide, high or low, moves more water."""
         season = self.season if season is None else season
         return round(TURBINE_BASE + abs(TIDE_AMPLITUDE * math.sin(season * TIDE_PERIOD_FACTOR)) * TURBINE_PER_TIDE)
+
+    # ---- R4-TI-12 money flow -----------------------------------------------
+    def note_spend(self, label, amount):
+        spend = hget(self, "spend")
+        spend[label] = spend.get(label, 0) + amount
+        hset(self, "spend", spend)
+
+    def opening_funds(self):
+        """Funds at the start of this season (None when a save from before this view cannot say)."""
+        opening = hget(self, "opening")
+        if opening >= 0:
+            return opening
+        return float(self.workshop["funds"]) if self.season == 1 else None
+
+    def _close_money_flow(self):
+        """Called once a season has resolved: turns the season's spending and results into the last-season record."""
+        funds = self.last_breakdown["funds"]
+        flow = {}
+        for label, amount in hget(self, "spend").items():
+            flow[label] = flow.get(label, 0) - amount
+        opening = self.opening_funds()
+        if opening is not None:
+            other = funds["from"] - opening - sum(flow.values())
+            if abs(other) >= 0.5:
+                flow["Crew, heritage, bracing and deals"] = other
+        for label, amount in funds["parts"]:
+            if amount:
+                flow[label] = flow.get(label, 0) + amount
+        hset(self, "flow", {k: round(v, 1) for k, v in flow.items() if round(v, 1)})
+        hset(self, "spend", {})
+        hset(self, "opening", round(self.funds, 1))
 
     def _advance_coast(self, newly_flooded):
         """Runs once per resolved season after storms; returns breakdown parts to add."""
