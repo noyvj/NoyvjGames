@@ -11,6 +11,7 @@ from continuum_advisors import update_advisors_panel
 from continuum_archive import update_found_display, update_postmortem_panel, update_summary_panel
 from continuum_base import _notify_visual_layer, current_effects, land_health_message, season_report_message
 from continuum_beyond import update_beyond_panel
+from continuum_caretakers import update_caretakers_panel
 from continuum_challenge import update_challenge_panel
 from continuum_citizens import update_citizens_panel, update_neighbours_panel, update_spotlight_card
 from continuum_clock import render_clock
@@ -108,6 +109,7 @@ def render():
     update_geography_panel()
     update_rewind_button()
     update_sprints_panel()  # R4-PO-5
+    update_caretakers_panel()  # R4-PO-4
     render_insights(effects)
     render_hamlet(effects)
     _notify_visual_layer()
@@ -131,6 +133,7 @@ import continuum_progress
 import continuum_views
 import continuum_scenario
 import continuum_hamlet
+import continuum_caretakers
 import continuum_advance
 import continuum_advisors
 
@@ -151,6 +154,7 @@ _RENDER_USERS = (
     continuum_views,
     continuum_scenario,
     continuum_hamlet,
+    continuum_caretakers,
     continuum_advance,
     continuum_advisors,
 )

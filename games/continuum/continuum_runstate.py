@@ -164,6 +164,8 @@ sprint_era = None
 sprint_run = None
 sprints_open = False
 
+caretakers_open = False  # R4-PO-4
+
 
 # Names that other modules must reach as runstate.<name> (game.py forwards reads and writes to them).
 LIVE_NAMES = (
@@ -232,4 +234,5 @@ LIVE_NAMES = (
     "sprint_era",
     "sprint_run",
     "sprints_open",
+    "caretakers_open",
 )

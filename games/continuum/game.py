@@ -70,6 +70,7 @@ _PART_NAMES = (
     "continuum_orders",
     "continuum_scenario",
     "continuum_hamlet",
+    "continuum_caretakers",
     "continuum_advance",
     "continuum_advisors",
     "continuum_renderer",

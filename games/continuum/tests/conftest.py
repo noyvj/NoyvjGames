@@ -197,6 +197,11 @@ ELEMENT_IDS = [
     "sprint-banner",
     "sprint-banner-text",
     "sprint-leave-button",
+    # R4-PO-4 -- robot caretakers.
+    "caretakers-toggle-button",
+    "caretakers-panel",
+    "caretaker-name-input",
+    "caretakers-body",
     "challenge-run-status-display",
     "challenge-result-display",
     "challenge-abandon-button",

@@ -14,6 +14,7 @@ from continuum_advisors import on_toggle_advisors
 from continuum_archive import on_found_new_settlement, on_toggle_postmortem, on_toggle_summary_panel
 from continuum_base import _pc_layout
 from continuum_beyond import on_beyond_start, on_beyond_stop, on_toggle_beyond
+from continuum_caretakers import on_caretakers_click, on_toggle_caretakers
 from continuum_challenge import (
     _build_challenge_controls, on_challenge_abandon, on_challenge_copy_code, on_challenge_custom_start,
     on_challenge_daily_start, on_challenge_input, on_challenge_load_code, on_toggle_challenge,
@@ -157,6 +158,8 @@ def setup():
     document.getElementById("hard-mode-toggle-button").addEventListener(
         "click", create_proxy(on_toggle_hard_mode)
     )
+    document.getElementById("caretakers-toggle-button").addEventListener("click", create_proxy(on_toggle_caretakers))
+    document.getElementById("caretakers-panel").addEventListener("click", create_proxy(on_caretakers_click))
     document.getElementById("sprints-toggle-button").addEventListener("click", create_proxy(on_toggle_sprints))
     document.getElementById("sprints-panel").addEventListener("click", create_proxy(on_sprints_click))
     document.getElementById("sprint-leave-button").addEventListener("click", create_proxy(on_sprint_leave))

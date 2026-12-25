@@ -139,6 +139,7 @@
       <!-- K1/K24/K28: optional City Views (dashboard, civic map, flow diagram). -->
       <!-- K-10 / K-11: the daily challenge and the scenario editor with share codes (challengerun.py). -->
       <button id="challenge-toggle-button" class="secondary" type="button" title="The daily challenge, and a scenario editor that makes short share codes other players can try to beat.">🎯 Challenge Runs</button>
+      <button id="caretakers-toggle-button" class="secondary" type="button" aria-controls="caretakers-panel" aria-expanded="false">🤖 Robot Caretakers</button>
       <button id="sprints-toggle-button" class="secondary" type="button" aria-controls="sprints-panel" aria-expanded="false" title="Play one era on its own from a fixed start and fill its tile. No clock.">🏅 Era Sprints</button>
       <button id="timelapse-toggle-button" class="secondary" type="button" title="Scrub back through the settlement's recorded history, with the moments that mattered pinned on a timeline.">⏱ Time-lapse</button>
       <button id="advisors-toggle-button" class="secondary" type="button" title="Four invented advisors each recommend one action every season. The game checks what each would really do.">🧭 Advisors</button>
@@ -191,6 +192,7 @@
     <!-- K-14: the post-mortem report, opened from the Civilization Summary (postmortem.py). -->
     <button id="postmortem-toggle-button" type="button" hidden>Post-mortem</button>
     <div id="postmortem-panel" class="section postmortem-panel" hidden></div>
+    <div id="caretakers-panel" class="section" hidden><input id="caretaker-name-input" class="research-search-input" type="text" maxlength="24" aria-label="Name for a robot caretaker" placeholder="A name for your robot"><div id="caretakers-body"></div></div>
     <div id="sprints-panel" class="section sprints-panel" hidden><div id="sprints-grid"></div></div>
     <!-- K-10 / K-11: challenge runs. The text is written by game.py (update_challenge_panel);
          the controls are static so they have real labels. -->

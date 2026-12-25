@@ -20,6 +20,7 @@ import continuum_runstate as runstate
 from continuum_achievements import _check_new_achievements_for_toast
 from continuum_base import MAX_SEASONS_PER_TICK, _resting, current_effects
 from continuum_beyond import _beyond_after_season
+from continuum_caretakers import caretakers_after_season
 from continuum_challenge import _finish_challenge_run
 from continuum_citizens import _citizens_after_season, _neighbours_allowed, _player_era_index
 from continuum_clock import render_clock, season_length
@@ -93,6 +94,7 @@ def on_advance_season(event=None):
                 "Technical debt has passed 50%: the old shortcuts are failing more often and upkeep is "
                 "climbing. A refactor season would pay it down.",
             )
+    caretakers_after_season(effects)  # R4-PO-4
     runstate.state.record_score(sustainability.score(runstate.state, effects))
     sprint_after_season(sustainability.score(runstate.state, effects))  # R4-PO-5
     if runstate.campaign.revisiting is None:
