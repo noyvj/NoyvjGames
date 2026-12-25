@@ -3,6 +3,7 @@ parked as ordinary save states, and all of it rides the save code under "region_
 switch_slot() in drift_handlers.py, which can call get_state()/load_state()."""
 
 import copy
+from html import escape
 
 from js import document
 
@@ -61,10 +62,6 @@ def load_slots(data):
     }
 
 
-def _escape(text):
-    return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
-
-
 def render_slots():
     buttons = []
     for n in range(SLOT_COUNT):
@@ -75,9 +72,9 @@ def render_slots():
             name, detail, attrs = entry["name"], f"{entry['band']}, round {entry['round']}, {entry['played']}", ' aria-pressed="false"'
         else:
             name, detail, attrs = "", "empty: start another region", ' aria-pressed="false"'
-        label = _escape(name) or f"Region {n + 1}"
+        label = escape(name) or f"Region {n + 1}"
         buttons.append(
             f'<button type="button" class="secondary slot-button" data-act="slot:{n}"{attrs}>'
-            f"<strong>{label}</strong> <small>{_escape(detail)}</small></button>"
+            f"<strong>{label}</strong> <small>{escape(detail)}</small></button>"
         )
     document.getElementById("slot-bar").innerHTML = "".join(buttons)

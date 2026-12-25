@@ -1,5 +1,7 @@
 """The Region Report (data, text, HTML, copy, print) and the band-rise confetti."""
 
+from html import escape
+
 from js import document
 
 import drift_runstate as runstate
@@ -160,7 +162,7 @@ def region_report_html():
     if d["coda"] in CODA_LEGACY_CHOICES:
         extras.append(f"<p>Carried forward: {CODA_LEGACY_CHOICES[d['coda']]}</p>")
     return (
-        f"<h3 class=\"report-title\">Region Report: {_escape_html(d['name'])}</h3>"
+        f"<h3 class=\"report-title\">Region Report: {escape(d['name'])}</h3>"
         f"<p><strong>Difficulty:</strong> {diff}</p>"
         f"<p><strong>After {d['rounds']} rounds:</strong> {d['band']}, wellbeing {d['score']:.0f}, strain {d['strain_level']}.</p>"
         f"<p class=\"report-curve\" aria-label=\"Wellbeing curve\">Wellbeing curve: {d['curve']}</p>"
@@ -171,10 +173,6 @@ def region_report_html():
         f"<thead><tr><th>Spent on</th><th>Funds</th><th>Capacity</th><th>Return</th></tr></thead><tbody>{roi_rows}</tbody></table>"
         + "".join(extras)
     )
-
-
-def _escape_html(text):
-    return str(text).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
 
 
 def render_report():

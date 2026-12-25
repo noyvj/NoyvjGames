@@ -1,5 +1,7 @@
 """The local news line, the trend graph panel, and the tab title."""
 
+from html import escape
+
 from js import document
 
 import drift_runstate as runstate
@@ -74,10 +76,6 @@ def news_headline(region_state):
     return pool[(region_state.round_number - 1) % len(pool)]
 
 
-def _escape_text(text):
-    return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
-
-
 # ---- I-24: live tab title ----------------------------------------------------
 trend_layers = dict(TREND_LAYER_DEFAULT)
 
@@ -107,7 +105,7 @@ def render_trend_graph():
         view_rounds=TREND_RANGES[runstate.trend_range],
         rival_histories=rivals,
         ghost_values=ghost_values(len(region.wellbeing_log)),
-        ghost_note=_escape_text(ghost_note_text()),
+        ghost_note=escape(ghost_note_text()),
         whatif_history=runstate.whatif["wellbeing"] if runstate.whatif else None,
     )
     document.getElementById("trend-graph").innerHTML = trend_svg

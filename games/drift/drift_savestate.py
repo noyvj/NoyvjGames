@@ -25,9 +25,12 @@ from drift_plans import autopilot_log
 from drift_renderer import render
 from drift_report import _after_load_batch3
 from drift_rules import (
-    ATLAS_BY_ID, BASE_REGIONAL_INCOME_PER_ROUND, DECISION_LOG_MAX, DECISION_VERBS, is_week_id, start_profile, CAPACITY_TYPES, POLICIES, POLICY_MAX_LEVEL, REGION_NAME_MAX_LENGTH, SECOND_WAVE_ROUNDS, STRAIN_LEVEL_THRESHOLDS, _finite_number, _number_list, _small_int, is_custom_id,
+    ATLAS_BY_ID, BASE_REGIONAL_INCOME_PER_ROUND, DECISION_LOG_MAX, DECISION_VERBS, MAX_SAVED_ROUND, is_week_id, start_profile, CAPACITY_TYPES, POLICIES, POLICY_MAX_LEVEL, REGION_NAME_MAX_LENGTH, SECOND_WAVE_ROUNDS, STRAIN_LEVEL_THRESHOLDS, _finite_number, _number_list, _small_int, is_custom_id,
 )
 from drift_undo import _reset_undo_state
+
+
+MAX_SAVED_SEVERITY = 1_000_000
 
 
 def get_state():
@@ -115,12 +118,35 @@ def clean_decision_log(raw):
         if not (isinstance(entry, list) and len(entry) == 4):
             return []
         rnd, verb, arg, count = entry
-        if not (_small_int(rnd, 1) and rnd >= last_round and verb in DECISION_VERBS and _small_int(count, 1)):
+        if not (_small_int(rnd, 1) and last_round <= rnd <= MAX_SAVED_ROUND and verb in DECISION_VERBS
+                and _small_int(count, 1) and count <= MAX_SAVED_ROUND):
             return []
         if arg is not None and not isinstance(arg, str):
             return []
         out.append([rnd, verb, arg, count])
         last_round = rnd
+    return out
+
+
+def _saved_count(value, default):
+    return value if _small_int(value) else default
+
+
+def _saved_round(data, key, default):
+    """A "round it first happened" mark: a round number, or None for not yet."""
+    value = data.get(key, default)
+    return value if value is None or _small_int(value, 1) else default
+
+
+def clean_milestone_snapshot(raw):
+    """The last milestone card's numbers, or None when any of them is missing or not a number."""
+    if not isinstance(raw, dict):
+        return None
+    numbers = ("total_arrivals", "integrated_population", "average_strain", "wellbeing_score")
+    if not _number_list([raw.get(key) for key in numbers]):
+        return None
+    out = {key: raw[key] for key in numbers}
+    out["trend"] = raw["trend"] if isinstance(raw.get("trend"), str) else ""
     return out
 
 
@@ -130,14 +156,16 @@ def load_state(data):
         return False
 
     report = load_report(data)
-    region.round_number = int(_finite_number(data.get("round_number"), region.round_number, 1))
+    region.round_number = min(MAX_SAVED_ROUND, int(_finite_number(data.get("round_number"), region.round_number, 1)))
     region.funds = _finite_number(data.get("funds"), region.funds)
     saved_capacity = data.get("capacity")
     if isinstance(saved_capacity, dict):
         for capacity_type in CAPACITY_TYPES:
             if capacity_type in saved_capacity:
                 region.capacity[capacity_type] = _finite_number(saved_capacity[capacity_type], region.capacity[capacity_type])
-    region.background_severity = _finite_number(data.get("background_severity"), region.background_severity)
+    severity = _finite_number(data.get("background_severity"), region.background_severity)
+    if severity <= MAX_SAVED_SEVERITY:  # play never gets near it; a larger one overflows the arrival sums
+        region.background_severity = severity
     region.total_arrivals = _finite_number(data.get("total_arrivals"), region.total_arrivals)
     saved_arrivals_log = data.get("arrivals_log")
     if _number_list(saved_arrivals_log):
@@ -175,15 +203,15 @@ def load_state(data):
     region.cumulative_integration_contribution = _finite_number(
         data.get("cumulative_integration_contribution"), region.cumulative_integration_contribution
     )
-    region.net_positive_round = data.get("net_positive_round", region.net_positive_round)
-    region.current_stable_streak = data.get("current_stable_streak", region.current_stable_streak)
-    region.best_stable_streak = data.get("best_stable_streak", region.best_stable_streak)
-    region.thriving_round = data.get("thriving_round", region.thriving_round)
+    region.net_positive_round = _saved_round(data, "net_positive_round", region.net_positive_round)
+    region.current_stable_streak = _saved_count(data.get("current_stable_streak"), region.current_stable_streak)
+    region.best_stable_streak = _saved_count(data.get("best_stable_streak"), region.best_stable_streak)
+    region.thriving_round = _saved_round(data, "thriving_round", region.thriving_round)
     region.coda_ever_viewed = data.get("coda_ever_viewed", region.coda_ever_viewed)
-    region.last_milestone_round = data.get("last_milestone_round", region.last_milestone_round)
-    saved_milestone_snapshot = data.get("last_milestone_snapshot")
-    if isinstance(saved_milestone_snapshot, dict):
-        region.last_milestone_snapshot = copy.deepcopy(saved_milestone_snapshot)
+    region.last_milestone_round = _saved_count(data.get("last_milestone_round"), region.last_milestone_round)
+    saved_milestone_snapshot = clean_milestone_snapshot(data.get("last_milestone_snapshot"))
+    if saved_milestone_snapshot is not None:
+        region.last_milestone_snapshot = saved_milestone_snapshot
     region.accelerated_severity_enabled = data.get(
         "accelerated_severity_enabled", region.accelerated_severity_enabled
     )
@@ -195,12 +223,14 @@ def load_state(data):
     )
     saved_subscores = data.get("subscore_log")
     if isinstance(saved_subscores, list):
-        region.subscore_log = [e for e in copy.deepcopy(saved_subscores) if isinstance(e, dict)]
+        region.subscore_log = [
+            e for e in copy.deepcopy(saved_subscores) if isinstance(e, dict) and _number_list(list(e.values()))
+        ]
     saved_name = data.get("region_name")
     if isinstance(saved_name, str):
         region.region_name = saved_name.strip()[:REGION_NAME_MAX_LENGTH]
     saved_choice = data.get("coda_legacy_choice")
-    if saved_choice in CODA_LEGACY_CHOICES or saved_choice is None:
+    if saved_choice is None or (isinstance(saved_choice, str) and saved_choice in CODA_LEGACY_CHOICES):
         region.coda_legacy_choice = saved_choice
     region.crisis_start_enabled = bool(data.get("crisis_start_enabled", region.crisis_start_enabled))
     saved_atlas = data.get("atlas_region")  # GI-4: absent for the home region and in older saves

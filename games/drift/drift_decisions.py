@@ -150,7 +150,7 @@ def load_emergency(raw):
     if not region.emergency_enabled:
         return
     response = raw.get("response")
-    if isinstance(response, dict) and response.get("choice") in EMERGENCY_OPTIONS and _small_int(response.get("round"), 1):
+    if isinstance(response, dict) and isinstance(response.get("choice"), str) and response["choice"] in EMERGENCY_OPTIONS and _small_int(response.get("round"), 1):
         region.emergency = {"round": response["round"], "choice": response["choice"]}
 
 

@@ -96,7 +96,7 @@ def load_district():
         return data
     if not isinstance(raw, dict):
         return data
-    if raw.get("site") in DISTRICT_SITES:
+    if isinstance(raw.get("site"), str) and raw["site"] in DISTRICT_SITES:
         data["site"] = raw["site"]
     layouts, best = raw.get("layouts"), raw.get("best")
     for site in DISTRICT_SITES:

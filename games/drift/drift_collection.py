@@ -1,6 +1,7 @@
 """The region collection (titles, civic milestones), region skins, the achievement toast checks that unlock skins, star goals and the run history."""
 
 import json
+from html import escape
 
 from js import document
 
@@ -566,7 +567,7 @@ def run_history_html():
     best = sorted(run_history, key=lambda e: (-sum(e["stars"]), run_history.index(e)))[:5]
     items = []
     for entry in best:
-        label = entry["name"] or "Unnamed region"
+        label = escape(entry["name"] or "Unnamed region")
         s = entry["stars"]
         items.append(
             f"<li><strong>{stars_text(s[0])} {stars_text(s[1])} {stars_text(s[2])}</strong> "

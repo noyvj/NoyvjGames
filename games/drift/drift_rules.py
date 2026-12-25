@@ -498,30 +498,36 @@ def _to_int(value, default):
         return default
 
 
+# Ceilings for numbers read from a save: far above anything play can reach, far below the point where sums overflow
+# or a loop over rounds or decisions freezes the page.
+MAX_SAVED_NUMBER = 1e15
+MAX_SAVED_ROUND = 10_000
+
+
 def _finite_number(value, default, low=0.0):
-    """A finite non-bool number >= low, else default."""
+    """A finite non-bool number from low to MAX_SAVED_NUMBER (raised to low), else default."""
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         return default
-    if value != value or value in (float("inf"), float("-inf")):
+    if value != value or not -MAX_SAVED_NUMBER <= value <= MAX_SAVED_NUMBER:
         return default
     return max(low, float(value))
 
 
 def _small_int(value, low=0):
-    return isinstance(value, int) and not isinstance(value, bool) and value >= low
+    return isinstance(value, int) and not isinstance(value, bool) and low <= value <= MAX_SAVED_NUMBER
 
 
 def _is_number(value, low=0.0):
     return (
         isinstance(value, (int, float)) and not isinstance(value, bool)
-        and value == value and value not in (float("inf"), float("-inf")) and value >= low
+        and value == value and low <= value <= MAX_SAVED_NUMBER
     )
 
 
 def _number_list(value):
     """A list whose every entry is a finite number (no junk to silently drop)."""
     return isinstance(value, list) and all(
-        isinstance(v, (int, float)) and not isinstance(v, bool) and v == v and v not in (float("inf"), float("-inf"))
+        isinstance(v, (int, float)) and not isinstance(v, bool) and -MAX_SAVED_NUMBER <= v <= MAX_SAVED_NUMBER
         for v in value
     )
 
