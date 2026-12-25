@@ -1,0 +1,22 @@
+/* R4-PA: the goals strip and the More to do dialog. */
+.af-goals { display: flex; flex-wrap: wrap; gap: 6px; align-items: stretch; justify-content: center; margin: 0 0 10px; }
+.af-goal { display: flex; flex-direction: column; gap: 2px; min-height: 44px; min-width: 84px; flex: 1 1 84px;
+  padding: 5px 8px; text-align: left; background: #1d2430; color: #eef2f8; border: 1px solid #5a6a84; border-radius: 8px; cursor: pointer; }
+.af-goal-name { font-weight: 700; font-size: 0.85rem; }
+.af-goal-reward { font-size: 0.75rem; color: #cbd6e8; }
+.af-goal-bar { height: 4px; border-radius: 2px; background: linear-gradient(90deg, #9fd0ff var(--fill), #3a4354 var(--fill)); }
+.af-goal--done { border-color: #9fe0b0; }
+.af-goals .af-more-open { min-height: 44px; flex: 1 0 100%; margin: 0; }
+.af-more-overlay { position: fixed; inset: 0; z-index: 1200; background: rgba(6, 9, 14, 0.78); display: flex;
+  align-items: center; justify-content: center; padding: 8px; box-sizing: border-box; }
+.af-more { width: min(640px, 100%); max-height: 100%; overflow: auto; background: #151b25; color: #eef2f8;
+  border: 1px solid #5a6a84; border-radius: 12px; padding: 12px; box-sizing: border-box; text-align: left; }
+.af-more h2, .af-more h3 { margin: 4px 0; color: #eef2f8; }
+.af-more-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.af-more-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0; }
+.af-more button { min-height: 44px; }
+.af-more .af-tab[aria-selected="true"] { outline: 2px solid #9fd0ff; text-decoration: underline; }
+.af-more-say { min-height: 1.2em; margin: 4px 0; color: #ffe2a0; }
+.af-list { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 8px; }
+.af-list li { display: flex; flex-direction: column; gap: 4px; padding: 8px; border: 1px solid #3a4354; border-radius: 8px; }
+.af-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }

@@ -6,6 +6,7 @@ const AFTERMATH_PY_MODULES = [
   "aftermath_runstate.py",
   "aftermath_rules.py",
   "aftermath_variants.py",
+  "aftermath_extrasdata.py",
   "aftermath_custom.py",
   "aftermath_citizens.py",
   "aftermath_mutation.py",
@@ -42,6 +43,7 @@ const AFTERMATH_PY_MODULES = [
   "aftermath_handlers.py",
   "aftermath_watch.py",
   "aftermath_views.py",
+  "aftermath_extras.py",
 ];
 
 // Z-6: the weekly challenge card (shared/weekly.js) and its schedule, loaded while Pyodide starts; a page without them just has none.
@@ -97,6 +99,11 @@ async function main() {
   await weeklyReady;
   pyodide.runPython("import importlib; importlib.invalidate_caches()"); // files written just now must all be importable
   await pyodide.runPythonAsync(code);
+
+  // R4-PA: the "More to do" panel (goals, keepsakes and the rest), added after the game so the page is ready.
+  const extrasScript = document.createElement("script");
+  extrasScript.src = "extras.js";
+  document.body.appendChild(extrasScript);
 
   if (window.GameTutorial) {
     GameTutorial.init(window.AFTERMATH_PC_TUTORIAL_STEPS || AFTERMATH_TUTORIAL_STEPS, { gameId: "aftermath" });
