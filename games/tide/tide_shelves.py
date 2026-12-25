@@ -1,0 +1,108 @@
+"""The shelves: Specimen Jars (R4-PI-3). Creatures appear as the ocean changes, never by luck, and each jar stays on the
+shelf in this browser. Facts come from data/specimens.json (WoRMS and Wikipedia, dated); the page can read the latest
+Wikipedia summary on request (harbour.js)."""
+
+import json
+import os
+
+from tide_harbour import DECORATORS
+from tide_keep import button, has_keep, keep_add, keep_ids, note, section
+
+# (measure, threshold) for each of the 24 jars, in the data file's order. measure: acid = highest acidity this run,
+# sea = sea level, season = seasons played.
+_PLAN = (
+    ("acid", 2), ("season", 2), ("acid", 4), ("sea", 10), ("season", 4), ("acid", 6), ("sea", 20), ("season", 6),
+    ("acid", 8), ("sea", 30), ("season", 8), ("acid", 10), ("sea", 40), ("season", 10), ("acid", 12), ("sea", 50),
+    ("season", 13), ("acid", 15), ("sea", 60), ("season", 16), ("acid", 18), ("sea", 70), ("season", 20), ("acid", 24),
+)
+_ui = {"open": ""}
+
+
+def load_specimens():
+    try:
+        import js  # noqa: PLC0415
+    except ImportError:
+        js = None
+    raw = getattr(js, "SPECIMENS_JSON", None) if js is not None else None
+    try:
+        if raw is None:
+            with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "specimens.json"), encoding="utf-8") as handle:
+                raw = handle.read()
+        return json.loads(str(raw))
+    except (ValueError, OSError):
+        return {"read": "", "specimens": []}
+
+
+_data = None
+
+
+def specimens():
+    global _data
+    if _data is None:
+        _data = load_specimens()
+    return _data
+
+
+def jar_key(entry):
+    return str(entry["aphia_id"])
+
+
+def measure(state, kind):
+    return {"acid": state.max_acidity_ever, "sea": state.sea_level, "season": state.season - 1}[kind]
+
+
+def condition_words(kind, level):
+    return {"acid": f"acidity reaches {level:g}", "sea": f"the sea level reaches {level:g}",
+            "season": f"{level} seasons have passed"}[kind]
+
+
+def collect_jars(state):
+    """Called on every redraw: bottles any creature whose change has happened."""
+    for entry, (kind, level) in zip(specimens()["specimens"], _PLAN):
+        if measure(state, kind) >= level and keep_add("jars", jar_key(entry)):
+            name = (entry["english_names"] or [entry["scientific_name"]])[0]
+            state._log_ticker(f"A new specimen jar on the shelf: {name}.")
+
+
+def jar_detail(entry, read):
+    wiki = entry["wikipedia"]
+    size = entry.get("body_size") or []
+    size_line = ""
+    if size:
+        size_line = note(f"WoRMS body size entry: {size[0]['value']} {size[0].get('unit', '')} (reference: {size[0].get('reference', '')[:120]}).")
+    english = ", ".join(entry.get("english_names", [])[:2])
+    return (f'<div class="jar-card"><p class="comparison-message"><strong><em>{entry["scientific_name"]}</em></strong>'
+            f'{" (" + english + ")" if english else ""}</p>'
+            + note(wiki["extract"])
+            + note(f'From <a href="{wiki["url"]}" target="_blank" rel="noopener">Wikipedia: {wiki["title"]}</a> (CC BY-SA), '
+                   f'and <a href="{entry["worms_url"]}" target="_blank" rel="noopener">WoRMS</a>; read {read}.')
+            + size_line
+            + f'<div class="hb-row"><button type="button" class="secondary" data-wiki="{wiki["title"]}">Read the latest from Wikipedia</button></div>'
+            + '<p class="comparison-message" id="jar-live" role="status"></p></div>')
+
+
+def jars_body(state):
+    data = specimens()
+    have = keep_ids("jars")
+    jars = []
+    detail = ""
+    for number, (entry, (kind, level)) in enumerate(zip(data["specimens"], _PLAN), 1):
+        key = jar_key(entry)
+        if key in have:
+            name = (entry["english_names"] or [entry["scientific_name"]])[0]
+            jars.append(button("jars", "open", f"\U0001FAD9 {name}", arg=key, pressed=_ui["open"] == key, cls="secondary jar"))
+            if _ui["open"] == key:
+                detail = jar_detail(entry, data["read"])
+        else:
+            jars.append(f'<span class="jar jar--empty">\u25cc Jar {number}: appears when {condition_words(kind, level)}</span>')
+    return (note(f"{len([1 for e in data['specimens'] if jar_key(e) in have])} of {len(data['specimens'])} jars filled. Tap a jar to read about it.")
+            + f'<div class="jar-shelf">{"".join(jars)}</div>' + detail)
+
+
+def jars_act(state, name, arg):
+    _ui["open"] = "" if _ui["open"] == arg else arg
+    return ""
+
+
+section("jars", "shelves", "Specimen Jars", "Deep-water creatures turn up as the ocean changes. A calm, slightly eerie shelf to complete.", jars_body, jars_act)
+DECORATORS.append(collect_jars)

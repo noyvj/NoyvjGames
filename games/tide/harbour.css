@@ -30,3 +30,9 @@
 .coastline-grid--night { background: #070b16; filter: brightness(0.7) saturate(1.25); border-radius: 0.4rem; }
 @media (prefers-reduced-motion: reduce) { .night-beam { animation: none; } }
 html[data-reduced-motion="true"] .night-beam { animation: none; }
+
+/* R4-PI-3 Specimen Jars */
+.jar-shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 0.35rem; border-bottom: 3px solid currentColor; padding-bottom: 0.35rem; }
+.jar { min-width: 0; overflow-wrap: anywhere; border-radius: 0.3rem 0.3rem 0.9rem 0.9rem; }
+.jar--empty { display: block; border: 1px dashed currentColor; padding: 0.35rem; font-size: 0.75rem; opacity: 0.75; }
+.jar-card { border: 1px solid currentColor; border-radius: 0.4rem; padding: 0.4rem; margin-top: 0.4rem; }

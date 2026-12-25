@@ -203,3 +203,17 @@ def test_lighthouse_night_water_glows_bluer_with_acid(game_env):
     click(game_env, "night:toggle")
     assert "coastline-grid--night" in game_env.elements["coastline-grid"].className
     assert "night-scene" in game_env.elements["hb-night-body"].innerHTML
+
+
+def test_specimen_jars_fill_as_the_ocean_changes_not_by_luck(game_env):
+    m = game_env.module
+    assert len(m._PLAN) == len(m.specimens()["specimens"]) == 24
+    m.render()
+    assert m.keep_ids("jars") == []
+    for _ in range(4):
+        game_env.advance_season()
+    have = m.keep_ids("jars")
+    assert len(have) == 4  # seasons 2 and 4, sea level 10 and 20
+    click(game_env, "jars:open", have[0])
+    body = game_env.elements["hb-jars-body"].innerHTML
+    assert "Read the latest from Wikipedia" in body and "WoRMS" in body

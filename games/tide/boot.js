@@ -45,6 +45,7 @@ const TIDE_PY_MODULES = [
   "tide_sec_works.py",
   "tide_harbour.py",
   "tide_art.py",
+  "tide_shelves.py",
   "tide_renderer.py",
   "tide_loading.py",
   "tide_actions.py",
@@ -104,6 +105,7 @@ async function main() {
   ]);
   window.ACHIEVEMENTS_JSON = achievementsJson;
   window.CHANGELOG_JSON = changelogJson;
+  window.SPECIMENS_JSON = await fetch("data/specimens.json").then((response) => (response.ok ? response.text() : undefined));
   window.SEA_LEVEL_JSON = await fetch("data/sea_level_pathways.json").then((response) => (response.ok ? response.text() : undefined));
   await pyodide.runPythonAsync(code);
 
