@@ -4,8 +4,8 @@ default, chosen before round 1, and every roll is a fixed function of the round 
 import zlib
 
 import thaw_runstate as runstate
-from thaw_bridge import _escape
-from thaw_model import deg, region, region_b, region_c, region_d
+from thaw_bridge import _escape, _int
+from thaw_model import deg, region, region_b, region_c, region_d, run_not_started
 from thaw_rules import (
     CRISIS_CHANCE, CRISIS_FIRST_ROUND, CRISIS_KINDS, CRISIS_MAX_ACTIVE, CRISIS_NEED, CRITICAL_ACCELERATION_FACTOR,
     GRANT_CHANCE, GRANT_FIRST_ROUND, GRANT_GAMBLE, GRANT_SAFE,
@@ -33,10 +33,6 @@ def take_announcements():
     return text
 
 
-def _can_toggle():
-    return not runstate.run_over and all(r.round_number == 1 for r in (region, region_b, region_c, region_d))
-
-
 def _units(r):
     return r.capacity["preserve"] + r.capacity["monitor"]
 
@@ -52,11 +48,11 @@ def new_grants(on=False):
 
 
 def can_toggle_grants():
-    return _can_toggle()
+    return run_not_started()
 
 
 def set_grants(on):
-    if not _can_toggle():
+    if not run_not_started():
         return False
     runstate.grants = new_grants(on)
     return True
@@ -181,11 +177,11 @@ def new_crises(on=False):
 
 
 def can_toggle_crises():
-    return _can_toggle()
+    return run_not_started()
 
 
 def set_crises(on):
-    if not _can_toggle():
+    if not run_not_started():
         return False
     runstate.crises = new_crises(on)
     return True
@@ -303,10 +299,6 @@ def crises_setup_text():
 # ===========================================================================
 # Save: both blocks are written only while their mode is on, and every field is checked on load.
 # ===========================================================================
-def _int(value, low, high):
-    return isinstance(value, int) and not isinstance(value, bool) and low <= value <= high
-
-
 def _clean_grants(raw):
     if not isinstance(raw, dict) or raw.get("on") is not True:
         return None

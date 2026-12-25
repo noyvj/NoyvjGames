@@ -68,19 +68,10 @@ CROSSHAIR_MAX_POINTS = 80
 
 
 def mini_temp_graph_svg(history, name=None, dampening=None, pace=None, ghost_note=None):
-    """A compact single-line temperature trend for one region's card —
-    deliberately tiny and unlabeled beyond its axis-free shape, since the
-    point is the divergence *between* regions' graphs, not reading any
-    one of them precisely.
+    """One region's small temperature trend, with a faint melt-threshold line when it is in range.
 
-    G14: also draws a faint dashed reference line at MELT_THRESHOLD when
-    that value falls within the graph's current visible range, so the
-    moment a region's curve crosses the melt threshold is legible on the
-    mini-graph itself, not just inferable from the melt-status text next
-    to it.
-
-    G-16: a named graph is also a hover and keyboard crosshair (see the page script): it carries
-    its points as `data-pts` and a hidden cross line and dot the script moves."""
+    A named graph is also a hover and keyboard crosshair (graph-crosshair.js): it carries its points as `data-pts`
+    and a hidden cross line and dot that the script moves."""
     width = MINI_GRAPH_WIDTH * (2 if station_owns("wide-graph") else 1)  # GG-3: the Wider mini-graphs upgrade
     if len(history) < 2:
         return ""

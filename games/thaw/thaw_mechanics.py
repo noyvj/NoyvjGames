@@ -6,7 +6,7 @@ from js import document
 
 import thaw_runstate as runstate
 from thaw_station import dampening_on
-from thaw_model import deg, region, region_b, region_c, region_d
+from thaw_model import deg, before_first_round, region, region_b, region_c
 from thaw_rules import (
     CASCADE_BUMP, CASCADE_CHANCE, FORECAST_MAX, FORECAST_MIN, FORECAST_TOLERANCE, LONG_GAME_INCOME_SCALE,
     LONG_GAME_WARMING_SCALE,
@@ -335,7 +335,7 @@ def _render_framing():
 # already on screen.
 # ===========================================================================
 def can_toggle_long_game():
-    return all(r.round_number == 1 for r in (region, region_b, region_c, region_d))
+    return before_first_round()
 
 
 def set_long_game(enabled):

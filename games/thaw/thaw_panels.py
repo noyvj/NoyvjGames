@@ -139,20 +139,9 @@ def update_changelog_display():
 
 
 # ===========================================================================
-# G11 -- community "average acceleration factor" comparison
-# (planning/TODO.md, needs Z1). Follows Grid's C15 architecture exactly
-# (games/grid/game.py/index.html): a Python-side optional JS hook call,
-# guarded so it's a safe no-op outside a real browser (the pytest fake-DOM
-# harness's `js` module never provides `window` by default), and the real
-# fetch()/percentile-phrasing lives entirely in index.html's own inline
-# <script>. Region A only -- this game's Pass 3 note already scoped the
-# primary intervention lever to Region A, not the B/C comparison regions
-# or D's auto-played worst case, and that same scoping applies here.
-#
-# "region.average_acceleration_factor" is registered in app/stats.py's
-# per-game STATS_FIELDS whitelist for "thaw" (added alongside this
-# feature), so GET /stats/games/thaw/percentile?field=region.average_
-# acceleration_factor is live once the backend is deployed with it.
+# G11: community comparison of Region A's average acceleration factor. Python only calls an optional page hook (a
+# no-op outside a browser); community-compare.js does the fetch and the wording. The field
+# "region.average_acceleration_factor" is whitelisted in app/stats.py.
 # ===========================================================================
 COMMUNITY_COMPARE_FALLBACK = "Community comparison isn't available yet."
 

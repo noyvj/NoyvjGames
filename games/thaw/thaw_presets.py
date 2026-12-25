@@ -7,7 +7,7 @@ from pyodide.ffi import create_proxy
 
 import thaw_runstate as runstate
 from thaw_bridge import _read_local_storage_item, _write_local_storage_item
-from thaw_model import RegionState, deg, invest_block_reason, invest_cost, previews_hidden, region, region_b, region_c, region_d
+from thaw_model import RegionState, deg, invest_block_reason, invest_cost, previews_hidden, before_first_round, region, region_b, region_c
 from thaw_rules import (
     CATEGORIES, CATEGORY_ICON, CATEGORY_LABEL, FORECAST_TOLERANCE, PLANNER_MAX_UNITS,
 )
@@ -118,7 +118,9 @@ def _trial_run(r, weights):
 def _preview_line(r, weights):
     bought, _spent = _trial_run(r, weights)
     if not bought:
-        return "Right now: nothing can be bought."
+        if all(invest_block_reason(r, c) for c in weights):
+            return "Right now: this challenge's rules block everything in this preset."
+        return "Right now: not enough funds for anything."
     return "Right now this would buy: " + ", ".join(f"{n}x {CATEGORY_LABEL[c]}" for c, n in bought.items()) + "."
 
 
@@ -298,7 +300,7 @@ def render_confirm_threshold():
 
 
 def can_toggle_hard_mode():
-    return all(r.round_number == 1 for r in (region, region_b, region_c, region_d))
+    return before_first_round()
 
 
 def set_hard_mode(enabled):

@@ -17,7 +17,6 @@
 .more-grid { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
 .more-grid > li { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px; text-align: center;
   background: #1d2430; border: 1px solid #5a6a84; border-radius: 8px; font-size: 0.82rem; }
-.more-grid > li.more-empty { border-style: dashed; color: #b8c2d4; }
 .more-art { width: 56px; height: 56px; }
 .more-head button { flex: 0 0 auto; white-space: nowrap; }
 .more-wiring-frame { display: flex; align-items: stretch; justify-content: center; gap: 4px; margin: 8px 0; }

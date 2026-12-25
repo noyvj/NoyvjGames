@@ -12,16 +12,8 @@ from thaw_rules import CATEGORIES, MAX_FEEDBACK_DAMPENING
 
 
 # ===========================================================================
-# Achievements (ACHIEVEMENTS-SYSTEM-DESIGN.md) — following SOL's reference
-# integration, as also built out for Canopy/Grid/Continuum. Every
-# achievement's earned status is a pure function of state that already
-# exists elsewhere in this module, recomputed fresh every call — never a
-# separately hand-maintained "earned" flag. A handful of achievements
-# genuinely needed new tracked state (dampening_at_melt_start on
-# RegionState, and the module-level preset_used_ever/
-# worst_case_region_revealed flags above) because "was this true at some
-# specific past moment" or "has the player ever done X" can't be derived
-# from state that only remembers the present.
+# Achievements (planning/ACHIEVEMENTS-SYSTEM-DESIGN.md). Every earned status is recomputed from game state, never
+# stored as a flag; state is tracked only where "was it true then" cannot be derived from the present.
 # ===========================================================================
 ACHIEVEMENTS_FILENAME = "achievements.json"
 

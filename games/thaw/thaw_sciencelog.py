@@ -9,21 +9,8 @@ from thaw_model import deg, region, region_b, region_c, region_d
 from thaw_rules import CASCADE_BUMP, INVEST_COST, SECOND_WARMING_MILESTONE
 
 
-# G19: scientist's log -- a running, per-round record of key moments in the
-# three managed regions. Newest last; capped so a long session (and the
-# save payload) stays small.
-#
-# Z11 (planning/TODO.md, site-wide goal): the append-and-cap bookkeeping
-# below delegates to shared/narrative_log.py -- the shared component this
-# game's own pattern (alongside Continuum's "Chronicle") helped generalize.
-# A pure refactor, not a behavior change: narrative_log.add_entry() trims
-# exactly the way the old `del science_log[:-SCIENCE_LOG_MAX]` line always
-# trimmed. This game's own rendering (science_log_html(), an HTML-string
-# builder feeding a `<ol>`/`<li>` list inside a <details> disclosure) is
-# deliberately NOT migrated onto the shared module's DOM-based `render()` --
-# see this file's own CLAUDE.md Z11 build note for why forcing that
-# render shape onto this already-shipped, differently-structured markup
-# would be a rewrite, not a drop-in.
+# G19: the scientist's log, a running record of key moments in the three managed regions. Newest last, capped so
+# the save stays small. The append-and-cap rule is shared/narrative_log.py; the drawing is this game's own list.
 SCIENCE_LOG_MAX = 40
 science_log = []
 
@@ -235,23 +222,10 @@ def render_science_log():
 
 
 def _auto_play_worst_case_region():
-    """Called once per Advance Round: spends every affordable unit of
-    Region D's funds on Output only, then advances it — pure neglect,
-    replayed automatically every round regardless of whether the panel
-    revealing it is currently open.
+    """Once per Advance Round: Region D spends everything it can on Output, then advances, open or not.
 
-    Region D's own neglect is what makes it a worst case: every round's
-    income is `capacity["output"] * OUTPUT_INCOME_PER_UNIT`, all of which
-    gets reinvested straight back into more output at a flat per-unit
-    cost — a compounding ~30% growth in capacity every round. That
-    exponential growth is the intended story ("look how much worse doing
-    nothing gets"), but spending it one unit at a time via a `while
-    region_d.invest("output"): pass` loop meant the SIMULATION cost grew
-    exponentially with round count too — a long session's Advance Round
-    click could take seconds by round 50+. Buying the affordable unit
-    count directly is O(1) regardless of how large the region has grown,
-    with the exact same end state `invest()` would have produced one unit
-    at a time (same flat per-unit cost, no partial-unit spend)."""
+    The units are bought in one step, not one invest() at a time: its capacity grows about 30% a round, so a loop made
+    Advance Round take seconds by round 50. The end state is the same."""
     cost = INVEST_COST["output"]
     units = int(region_d.funds // cost)
     if units:
