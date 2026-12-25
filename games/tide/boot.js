@@ -56,6 +56,7 @@ const TIDE_PY_MODULES = [
   "tide_lens.py",
   "tide_routine.py",
   "tide_flags.py",
+  "tide_gears.py",
   "tide_renderer.py",
   "tide_loading.py",
   "tide_actions.py",

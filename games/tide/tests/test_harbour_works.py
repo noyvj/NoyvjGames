@@ -433,3 +433,23 @@ def test_every_flag_letter_is_distinct_and_messages_decode(game_env):
         click(game_env, "flags:letter", letter)
     assert "0" in m.keep_ids("flags")
     assert "Message read: TIDE HIGH" in game_env.elements["hb-flags-body"].innerHTML
+
+
+def test_every_gear_level_is_solvable_from_the_box(game_env):
+    import itertools
+    m = game_env.module
+    for level, (_d, _t, pegs, box, _cw) in enumerate(m.GEAR_LEVELS):
+        answers = [c for c in itertools.product(range(4), repeat=len(pegs))
+                   if all(c.count(s) <= box[s - 1] for s in (1, 2, 3)) and m.gear_check(level, c)[0]]
+        assert answers, level
+        assert not m.gear_check(level, (0,) * len(pegs))[0]
+    m._gears.update(level=0, placed=[0, 0])
+    answer = next(c for c in itertools.product(range(4), repeat=2) if m.gear_check(0, c)[0]
+                  and all(c.count(s) <= m.GEAR_LEVELS[0][3][s - 1] for s in (1, 2, 3)))
+    m._gears["placed"] = list(answer)
+    m._gears["placed"][1] = 0
+    for _ in range(4):
+        if m.gear_check(0, m._gears["placed"])[0]:
+            break
+        click(game_env, "gears:peg", "1")
+    assert "0" in m.keep_ids("gears")

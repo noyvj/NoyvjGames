@@ -92,3 +92,9 @@ html[data-reduced-motion="true"] .lapse-lines li, html[data-reduced-motion="true
 .flag-key-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(3.2rem, 1fr)); gap: 0.25rem; }
 #tide-harbour .flag-key { display: flex; flex-direction: column; align-items: center; min-width: 0; padding: 0.2rem; }
 .flag-key .flag { pointer-events: none; }
+
+/* R4-PI-30 tidal turbine gears */
+.gear-board { width: 100%; max-height: 22rem; }
+.cog { fill: #9aa9b5; fill-opacity: 0.35; }
+.cog--drive { fill: #2b8a8a; fill-opacity: 0.55; }
+.cog--turbine { fill: #c9942f; fill-opacity: 0.55; }
