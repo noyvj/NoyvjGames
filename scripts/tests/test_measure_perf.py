@@ -5,6 +5,8 @@ import importlib.util
 import json
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location("measure_perf", ROOT / "scripts" / "measure-perf.py")
 mp = importlib.util.module_from_spec(spec)
@@ -124,3 +126,22 @@ def test_rebaselining_sizes_leaves_the_timing_budgets_alone(monkeypatch, tmp_pat
     assert budgets["games"]["sol"] == dict(BUDGET, own_kb=900.0, total_kb=6500.0)
     assert failed == ["bad: boom"] and "bad" not in budgets["games"]
     assert report.read_text(encoding="utf-8") == "| sol | 1000 | 1200 | 900 | 6500 | 900 | 2400 / 0 | 1200 / 6500 |\n"
+
+
+class FakePage:
+    def __init__(self, answers):
+        self.answers, self.waits = list(answers), 0
+
+    def evaluate(self, script):
+        return self.answers.pop(0) if self.answers else False
+
+    def wait_for_timeout(self, ms):
+        self.waits += 1
+
+
+def test_the_repeat_visit_waits_until_the_worker_has_really_activated():
+    page = FakePage([False, False, True])
+    mp.wait_for_worker(page, 5)
+    assert page.waits == 2
+    with pytest.raises(TimeoutError):
+        mp.wait_for_worker(FakePage([]), 1)

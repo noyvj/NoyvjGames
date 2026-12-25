@@ -131,6 +131,17 @@ def load_one(browser_context, url, origin_host, timeout_s):
     return summary, sizes, None
 
 
+def wait_for_worker(page, timeout_s):
+    """Wait until the service worker has installed (the whole precache) and activated. Polled here because
+    wait_for_function takes a pending promise for "true" and would return at once."""
+    for _ in range(int(timeout_s * 4)):
+        if page.evaluate("async () => { const r = await navigator.serviceWorker.getRegistration();"
+                         " return !!(r && r.active && r.active.state === 'activated'); }"):
+            return
+        page.wait_for_timeout(250)
+    raise TimeoutError("the service worker did not activate in %d s" % timeout_s)
+
+
 def sw_repeat_visit(playwright, slug, base, timeout_s):
     """Repeat visit through the service worker. Load the hub (which registers sw.js), play the game once
     (the worker fetches and stores the Pyodide files), then load the game again: return
@@ -143,10 +154,7 @@ def sw_repeat_visit(playwright, slug, base, timeout_s):
         context = browser.new_context(viewport={"width": 1280, "height": 800}, service_workers="allow")
         hub = context.new_page()
         hub.goto(base + "/index.html", wait_until="domcontentloaded", timeout=timeout_s * 1000)
-        hub.wait_for_function(
-            "navigator.serviceWorker && navigator.serviceWorker.getRegistration().then(r => !!(r && r.active))",
-            timeout=timeout_s * 1000)
-        hub.wait_for_timeout(500)
+        wait_for_worker(hub, timeout_s)
         url = "%s/games/%s/index.html" % (base, slug)
         summaries = []
         for _ in range(2):
