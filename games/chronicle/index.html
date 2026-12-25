@@ -75,6 +75,7 @@
     <button id="tree-toggle-button" type="button" aria-expanded="false" aria-controls="tree-panel">Historian's Tree</button>
     <button id="mosaic-toggle-button" type="button" aria-expanded="false" aria-controls="mosaic-panel">World mosaic</button>
     <button id="archivist-toggle-button" type="button" aria-expanded="false" aria-controls="archivist-panel">Archivist</button>
+    <button id="badges-toggle-button" type="button" aria-expanded="false" aria-controls="badges-panel">Friends' badges</button>
     <button id="seat-toggle-button" type="button" aria-expanded="false" aria-controls="seat-panel">Diplomat's seat</button>
     <button id="letters-toggle-button" type="button" aria-expanded="false" aria-controls="letters-panel">Letters from a witness</button>
     <button id="drill-toggle-button" type="button" aria-expanded="false" aria-controls="drill-panel">Glitch hunt</button>
@@ -206,6 +207,13 @@
     <h2 id="archivist-heading">The archivist</h2>
     <p class="note">A lamp keeps the shelves. Help it put torn records back together. Nothing is timed and a wrong scrap just slides back.</p>
     <div id="archivist-body" aria-live="polite"></div>
+  </section>
+
+  <section id="badges-panel" class="panel" hidden aria-labelledby="badges-heading">
+    <h2 id="badges-heading">Friends' badges</h2>
+    <p class="note">Optional. Swap a code with a friend to see which sets each of you has finished. No names and no chat.</p>
+    <p id="badges-message" class="note" role="status"></p>
+    <div id="badges-body"></div>
   </section>
 
   <section id="seat-panel" class="panel" hidden aria-labelledby="seat-heading">
@@ -573,7 +581,9 @@
 <script src="app-31-mosaic.js"></script>
 <script src="app-32-archivist.js"></script>
 <script src="app-33-stories.js"></script>
+<script src="app-34-finished.js"></script>
 <script src="app.js"></script>
+<script src="badges.js"></script>
 <script src="../../shared/last-played.js" data-game-id="chronicle"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="chronicle"></script>
 <script src="../../shared/keyboard-shortcuts.js"></script>

@@ -142,3 +142,10 @@ dialog.zoom-dialog { width: 94vw; max-width: 40rem; touch-action: manipulation; 
   [data-layout="phone"] .compare-scroll { height: 55vh; font-size: 1rem; }
   [data-layout="phone"] #compare-view input { font-size: 16px; }
 }
+
+/* R4-CLP-9: friends' badges. Each badge and emblem is written in words. */
+.friend-badges { display: inline-flex; flex-wrap: wrap; gap: 0.3rem; min-width: 0; }
+.friend-emblem { display: inline-flex; align-items: center; gap: 0.3rem; }
+.friend-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.friend-code { overflow-wrap: anywhere; }
+#badges-panel input, #badges-panel select, #badges-panel .small-btn, #badges-panel button.primary { min-height: 44px; }

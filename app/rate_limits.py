@@ -85,6 +85,10 @@ GROVE_JOIN_MISS_LIMITER = FailureLimiter(max_failures=30, window_seconds=15 * 60
 BOTTLE_WRITE_LIMITER = FailureLimiter(max_failures=30, window_seconds=3600)
 BOTTLE_LOOKUP_LIMITER = FailureLimiter(max_failures=120, window_seconds=3600)
 
+# R4-CLP-9: Chronicle badge cards. Sharing per ACCOUNT, reading a friend's code per address.
+BADGE_WRITE_LIMITER = FailureLimiter(max_failures=60, window_seconds=3600)
+BADGE_LOOKUP_LIMITER = FailureLimiter(max_failures=300, window_seconds=3600)
+
 
 WRITE_LIMITERS = (
     SIGNUP_LIMITER, RATING_LIMITER, SAVE_CREATE_LIMITER, ANSWER_REPORT_LIMITER, PAGEVIEW_LIMITER, SNAPSHOT_LIMITER,
@@ -97,6 +101,7 @@ WRITE_LIMITERS = (
     COOP_WRITE_LIMITER, COOP_JOIN_LIMITER, COOP_JOIN_MISS_LIMITER,
     GROVE_WRITE_LIMITER, GROVE_JOIN_LIMITER, GROVE_JOIN_MISS_LIMITER,
     BOTTLE_WRITE_LIMITER, BOTTLE_LOOKUP_LIMITER,
+    BADGE_WRITE_LIMITER, BADGE_LOOKUP_LIMITER,
 )
 
 

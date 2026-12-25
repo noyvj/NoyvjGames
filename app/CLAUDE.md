@@ -40,6 +40,7 @@ compared byte for byte before and after).
 | `routes_coop.py`, `coop.py` | co-op forest `/users/me/coop...` (Z-16, Canopy pilot): two players by invite code, one turn each per UTC day, merged on the server; rules in `COOP-MERGE-RULES.md` | 3, 1 |
 | `routes_grove.py`, `grove.py` | shared grove `/users/me/grove...` (R4-PC-13, Canopy): two players by invite code, each owns half of 16 plots, 3 tends and 1 help across the border per UTC day | 3, 1 |
 | `routes_bottles.py`, `bottles.py` | bottle messages `/users/me/bottles...`, `/bottles/{code}` (R4-PI-21, Tide): a shell and an icon note from fixed lists under a code; names nobody | 3, 1 |
+| `routes_badges.py`, `badges.py` | Chronicle friends' badges `/users/me/badge-card`, `/badge-cards/{code}` (R4-CLP-9): an emblem and finished set ids under a code; names nobody | 3, 1 |
 | `invite_codes.py` | the 12-symbol invite codes (grove, bottles, badge cards) | 1 |
 | `catalogue.py` | the game slugs the social features accept, with each game's keepsake name (add a line per new game) | 1 |
 | `routes_friends.py` | the friends list `/users/me/friends...` (Y-4; off until switched on, mutual accept, no messages) | 3 |
@@ -204,6 +205,8 @@ Bodies list fields; `?` means optional. All bodies are JSON. Limits: a request b
 **routes_grove.py** (session): GET /users/me/grove -> `groves`, `max_groves`; POST /users/me/grove: `opt_in`; POST /users/me/grove/join: `code`, `opt_in` (one 404 for a wrong code and a full grove); POST /users/me/grove/{grove_id}/act: `action` (plant/tend), `plot` 0-15 (own half); POST .../help: `kind` (water/seedling/nest), `plot` (partner's half); DELETE /users/me/grove/{grove_id} (leave)
 
 **routes_bottles.py**: GET /users/me/bottles -> `bottles`, `max`; POST /users/me/bottles: `shell`, `note` (words from fixed lists; the newest 10 per account are kept); DELETE /users/me/bottles/{code}; session. GET /bottles/{code} -> `shell`, `note`; public, throttled per address
+
+**routes_badges.py**: GET /users/me/badge-card -> `shared`, `code`, `emblem`, `sets`; PUT same: `emblem`, `sets` (ids from a fixed list); DELETE same; session. GET /badge-cards/{code} -> `emblem`, `sets`; public, throttled per address
 
 **routes_challenges.py**: POST /challenges: `game`, `seed`, `score`, `opt_in`, `audience?` ("friends" default, or "link") -> the challenge with its `code`; session. GET /challenges -> `created` (with results), `notes` (unread "beat you"); session. POST /challenges/seen: `ids` -> `seen`; session. GET /challenges/{code} -> game, seed, score, `from` (friends only unless audience is link), `can_answer`; session?. POST /challenges/{code}/results: `score`, `opt_in` -> `recorded`, `beat`; session (friends only unless "link"). DELETE /challenges/{code}; session
 

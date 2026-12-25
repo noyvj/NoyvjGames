@@ -747,3 +747,15 @@ class Bottle(Base):
     note = Column(String, nullable=False)
     number = Column(Integer, nullable=False, default=1)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
+
+
+class BadgeCard(Base):
+    """R4-CLP-9: what one account chose to show friends in Chronicle (badges.py): an emblem and finished set ids under
+    an invite code. A new table, so create_all builds it."""
+
+    __tablename__ = "badge_cards"
+
+    user_id = Column(String, ForeignKey("users.id"), primary_key=True)
+    code = Column(String, nullable=False, unique=True, index=True)
+    emblem = Column(String, nullable=False)
+    sets_json = Column(String, nullable=False)
