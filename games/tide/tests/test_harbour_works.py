@@ -345,3 +345,13 @@ def test_drain_puzzles_are_solvable_and_boost_the_next_storm(game_env):
     state.season = 5
     state.advance_season()
     assert "drain_boost" not in state.harbour
+
+
+def test_salvage_beach_sorts_every_find_and_counts(game_env):
+    m = game_env.module
+    for item, bin_name in m.SALVAGE:
+        click(game_env, "salvage:shelve", "Cloth" if bin_name != "Cloth" else "Wood")
+        assert not m.has_keep("salvage", item)
+        click(game_env, "salvage:shelve", bin_name)
+    assert m.salvage_left() == [] and len(m.keep_ids("salvage")) == len(m.SALVAGE)
+
