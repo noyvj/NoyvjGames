@@ -1,6 +1,6 @@
 # Next TODO list (from the Round 4 ideas, started 2026-10-12)
 
-**Progress: 713/992 items checked off (71.9%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
+**Progress: 733/992 items checked off (73.9%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
 
 How it is built: one section per Round 4 section on the ideas sheet (`planning/IMPROVEMENT-IDEAS-ROUND-4.md`), in the sheet's order, ids `R4-<section code>-<number>`. Only ideas you answered "yes" to are items, with your note where you wrote one. A section that is not fully answered keeps its heading and ends with one item to add the rest once you have answered them. "No" answers are dropped (listed under the heading); "later" answers are parked in `planning/LATER.md`.
 
@@ -12,23 +12,23 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 |---|---:|---:|---|
 | GR. Grid: general ideas | 14/15 | 93% | █████████░ |
 | PG. Grid: made for you | 25/29 | 86% | █████████░ |
+| PA. Aftermath: made for you | 6/7 | 86% | █████████░ |
+| PT. Thaw: made for you | 5/6 | 83% | ████████░░ |
+| PL. Loop: made for you | 5/6 | 83% | ████████░░ |
 | PU. Signal: made for you | 5/6 | 83% | ████████░░ |
 | PC. Canopy: made for you | 24/30 | 80% | ████████░░ |
 | CHMG. Le Champ de Mots: minigame ideas by week | 4/5 | 80% | ████████░░ |
 | CA. Canopy: general ideas | 11/14 | 79% | ████████░░ |
 | PI. Tide: made for you | 23/30 | 77% | ████████░░ |
+| PH. Herd: made for you | 4/6 | 67% | ███████░░░ |
 | DP. Dream game puzzles | 0/66 | 0% | ░░░░░░░░░░ |
 | PN. Le Champ de Mots: made for you | 0/30 | 0% | ░░░░░░░░░░ |
 | PW. Whole site: made for you | 0/29 | 0% | ░░░░░░░░░░ |
 | CLP. Chronicle: made for you | 0/28 | 0% | ░░░░░░░░░░ |
 | XG. Whole site: general ideas | 0/17 | 0% | ░░░░░░░░░░ |
 | DR. Drift: general ideas | 0/10 | 0% | ░░░░░░░░░░ |
-| PA. Aftermath: made for you | 0/7 | 0% | ░░░░░░░░░░ |
 | PD. Drift: made for you | 0/7 | 0% | ░░░░░░░░░░ |
 | PE. Trade Empire: made for you | 0/7 | 0% | ░░░░░░░░░░ |
-| PH. Herd: made for you | 0/6 | 0% | ░░░░░░░░░░ |
-| PT. Thaw: made for you | 0/6 | 0% | ░░░░░░░░░░ |
-| PL. Loop: made for you | 0/6 | 0% | ░░░░░░░░░░ |
 | PO. Continuum: made for you | 0/6 | 0% | ░░░░░░░░░░ |
 | M. Five new game concepts | 0/5 | 0% | ░░░░░░░░░░ |
 | AF. Aftermath: general ideas | 0/1 | 0% | ░░░░░░░░░░ |
@@ -58,7 +58,7 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | AU. Sound | 0/1 | 0% | ░░░░░░░░░░ |
 | Y8. Carried over: site search listing | 0/1 | 0% | ░░░░░░░░░░ |
 | **Done: 56 sections at 100%** (SO, PS, SOPC, SOMO, CAPC, CAMO, GRPC, GRMO, TI, TIPC, TIMO, AFPC, AFMO, HEPC, HEMO, THPC, THMO, LOPC, LOMO, DRPC, DRMO, TEPC, TEMO, COPC, COMO, CHPC, CHMO, SIPC, SIMO, PX, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, CLPC, CLMO, UNPC, UNMO, LLPC, LLMO, OCPC, OCMO, LGPC, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 607/607 | 100% | ██████████ |
-| **All sections** | **713/992** | **71.9%** | ███████░░░ |
+| **All sections** | **733/992** | **73.9%** | ███████░░░ |
 
 <!-- PROGRESS-CHART:END -->
 
@@ -482,12 +482,12 @@ Dropped (you said no): PG-30.
 
 30 ideas on the sheet: 6 yes, 0 no, 0 later, 24 not answered yet.
 
-- [ ] R4-PA-1: (big) Add relief convoys: after an event you can send some of your resources to a neighbouring settlement run by the computer, and it sends back help in a later run. It fits your helper role and costs you only what you choose to give. [Claude: design]
-- [ ] R4-PA-2: (big) Add a field clinic puzzle after heatwaves: sort simple cases with limited supplies, nobody dies on screen, and a bad plan simply lets you retry. It is a healer role, and its result feeds your recovery so the minigame always counts. [Claude: design]
-- [ ] R4-PA-3: (small) Add a Memento Cabinet: each kind of event you survive leaves a small keepsake (a flood marker, a lantern, a stuck clock) in a low-poly cabinet. You get a collection with a clear percent complete. [local AI: yes]
-- [ ] R4-PA-4: (small) Add a Night After view: a dark low-poly settlement where every lit window is a household that came through safe, so your result looks like a glowing town. It gives you a moody picture of what your choices saved. [local AI: yes]
-- [ ] R4-PA-5: (big) Add a Marathon mode of 40 events across a long timeline, with save anywhere and no pressure, for those over-three-hours evenings. It gives you a long, optional way to play. [Claude: design]
-- [ ] R4-PA-6: (small) Add three resilience goals shown at all times, each "get this branch of the tree to level 5 to unlock that", in any order. You always know what to work on next. [local AI: yes]
+- [x] R4-PA-1: (big) Add relief convoys: after an event you can send some of your resources to a neighbouring settlement run by the computer, and it sends back help in a later run. It fits your helper role and costs you only what you choose to give. [Claude: design]
+- [x] R4-PA-2: (big) Add a field clinic puzzle after heatwaves: sort simple cases with limited supplies, nobody dies on screen, and a bad plan simply lets you retry. It is a healer role, and its result feeds your recovery so the minigame always counts. [Claude: design]
+- [x] R4-PA-3: (small) Add a Memento Cabinet: each kind of event you survive leaves a small keepsake (a flood marker, a lantern, a stuck clock) in a low-poly cabinet. You get a collection with a clear percent complete. [local AI: yes]
+- [x] R4-PA-4: (small) Add a Night After view: a dark low-poly settlement where every lit window is a household that came through safe, so your result looks like a glowing town. It gives you a moody picture of what your choices saved. [local AI: yes]
+- [x] R4-PA-5: (big) Add a Marathon mode of 40 events across a long timeline, with save anywhere and no pressure, for those over-three-hours evenings. It gives you a long, optional way to play. [Claude: design]
+- [x] R4-PA-6: (small) Add three resilience goals shown at all times, each "get this branch of the tree to level 5 to unlock that", in any order. You always know what to work on next. [local AI: yes]
 - [ ] R4-PA-add: When you have answered the rest of this section on the ideas sheet (24 ideas: 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30), read the answers from the owner note and add the yes ones here as items. [needs you]
 
 ## AFPC. Aftermath: PC view
@@ -530,10 +530,10 @@ Dropped (you said no): PG-30.
 
 30 ideas on the sheet: 5 yes, 0 no, 0 later, 25 not answered yet.
 
-- [ ] R4-PH-1: (small) Add a Field Notebook of wild animals that return as you rewild (hares, owls, bees, frogs), each ticked off the first time it appears. You get a completable collection that rewards good decisions. [local AI: yes]
-- [ ] R4-PH-2: (big) Add an Extension Officer role: you advise three computer-run farms on how to decouple, spending your effort on the lever that helps each one most. It is a helper mode where you improve other farms instead of competing. [Claude: design]
-- [ ] R4-PH-3: (small) Add a Night Pasture calm mode: a dark low-poly field under stars where the herd grazes and methane glows as a faint green haze, with only gentle controls. It suits late-night play and counts toward your totals. [local AI: yes]
-- [ ] R4-PH-4: (big) Add barn robots (milking robot, feed pusher, methane-sniffer drone) as low-poly upgrades you can collect and watch working. This brings robots and machines into the game. [Claude: art]
+- [x] R4-PH-1: (small) Add a Field Notebook of wild animals that return as you rewild (hares, owls, bees, frogs), each ticked off the first time it appears. You get a completable collection that rewards good decisions. [local AI: yes]
+- [x] R4-PH-2: (big) Add an Extension Officer role: you advise three computer-run farms on how to decouple, spending your effort on the lever that helps each one most. It is a helper mode where you improve other farms instead of competing. [Claude: design]
+- [x] R4-PH-3: (small) Add a Night Pasture calm mode: a dark low-poly field under stars where the herd grazes and methane glows as a faint green haze, with only gentle controls. It suits late-night play and counts toward your totals. [local AI: yes]
+- [x] R4-PH-4: (big) Add barn robots (milking robot, feed pusher, methane-sniffer drone) as low-poly upgrades you can collect and watch working. This brings robots and machines into the game. [Claude: art]
 - [ ] R4-PH-5: (big) Add three farm identities (Techie, Naturalist, Dealmaker), each with its own list of goals and badge so every identity can reach 100%. It gives you many ways to play inside one game. [needs you]
 - [ ] R4-PH-add: When you have answered the rest of this section on the ideas sheet (25 ideas: 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30), read the answers from the owner note and add the yes ones here as items. [needs you]
 
@@ -577,11 +577,11 @@ Dropped (you said no): PG-30.
 
 30 ideas on the sheet: 5 yes, 0 no, 0 later, 25 not answered yet.
 
-- [ ] R4-PT-1: (big) Add a drone fleet: you build, name and upgrade low-poly monitoring drones, and each upgrade is a small wiring puzzle. This brings robots and logic puzzles into the game. [Claude: design]
-- [ ] R4-PT-2: (big) Add field team missions: send a small team to help a failing research station or a village with sinking ground, with no clock and a retry if it goes wrong. It gives you a helper role. [Claude: design]
-- [ ] R4-PT-3: (small) Add the station AI's log, written in the quiet voice of a gentle program that is slowly breaking and remembers one mistake it made. You get a tragic, quiet character who comments on your run. [local AI: yes]
-- [ ] R4-PT-4: (small) Add an Ice Core Archive of thirty cores, each from a different era with a short fact read live from a named source such as NOAA's paleoclimate data. You get a collection to complete. [local AI: in steps]
-- [ ] R4-PT-5: (big) Add a Long Winter watch mode: the station runs your saved plan slowly while a one-line log scrolls past, for leaving on a second screen. It is a calm mode with a friendly summary when you return. [Claude: backend]
+- [x] R4-PT-1: (big) Add a drone fleet: you build, name and upgrade low-poly monitoring drones, and each upgrade is a small wiring puzzle. This brings robots and logic puzzles into the game. [Claude: design]
+- [x] R4-PT-2: (big) Add field team missions: send a small team to help a failing research station or a village with sinking ground, with no clock and a retry if it goes wrong. It gives you a helper role. [Claude: design]
+- [x] R4-PT-3: (small) Add the station AI's log, written in the quiet voice of a gentle program that is slowly breaking and remembers one mistake it made. You get a tragic, quiet character who comments on your run. [local AI: yes]
+- [x] R4-PT-4: (small) Add an Ice Core Archive of thirty cores, each from a different era with a short fact read live from a named source such as NOAA's paleoclimate data. You get a collection to complete. [local AI: in steps]
+- [x] R4-PT-5: (big) Add a Long Winter watch mode: the station runs your saved plan slowly while a one-line log scrolls past, for leaving on a second screen. It is a calm mode with a friendly summary when you return. [Claude: backend]
 - [ ] R4-PT-add: When you have answered the rest of this section on the ideas sheet (25 ideas: 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30), read the answers from the owner note and add the yes ones here as items. [needs you]
 
 ## THPC. Thaw: PC view
@@ -624,11 +624,11 @@ Dropped (you said no): PG-30.
 
 30 ideas on the sheet: 5 yes, 0 no, 0 later, 25 not answered yet.
 
-- [ ] R4-PL-1: (big) Robot crew: robots staff your repair, reuse and recycling stations, and each is a collectible with a quirk you can level to 5 to unlock a station perk. You get the "raise this to 5 to unlock that" goals you like, in a robot-and-workshop frame. [local AI: after split]
-- [ ] R4-PL-2: (big) Scrap station start: an alternate scenario set on a dark orbital scrap station, with the same rules but a space look. You get Loop in your favourite setting. [local AI: after split]
-- [ ] R4-PL-3: (small) Strategy catalogue: the game recognises named strategies, such as repair-first or trade-heavy, and lists each one you have closed a chain with, with a completion count. You get a collector's list that rewards trying different builds. [local AI: yes]
-- [ ] R4-PL-4: (small) Pick-up note: when you come back, a friendly line tells you where you stopped and the one cheapest step to the next milestone. You get a warm welcome back with an easy first move. [Claude: backend]
-- [ ] R4-PL-5: (big) Circular City: short 8-cycle missions that each add a district to a growing city map when you finish them. You get short wins that build into a bigger picture. [local AI: after split]
+- [x] R4-PL-1: (big) Robot crew: robots staff your repair, reuse and recycling stations, and each is a collectible with a quirk you can level to 5 to unlock a station perk. You get the "raise this to 5 to unlock that" goals you like, in a robot-and-workshop frame. [local AI: after split]
+- [x] R4-PL-2: (big) Scrap station start: an alternate scenario set on a dark orbital scrap station, with the same rules but a space look. You get Loop in your favourite setting. [local AI: after split]
+- [x] R4-PL-3: (small) Strategy catalogue: the game recognises named strategies, such as repair-first or trade-heavy, and lists each one you have closed a chain with, with a completion count. You get a collector's list that rewards trying different builds. [local AI: yes]
+- [x] R4-PL-4: (small) Pick-up note: when you come back, a friendly line tells you where you stopped and the one cheapest step to the next milestone. You get a warm welcome back with an easy first move. [Claude: backend]
+- [x] R4-PL-5: (big) Circular City: short 8-cycle missions that each add a district to a growing city map when you finish them. You get short wins that build into a bigger picture. [local AI: after split]
 - [ ] R4-PL-add: When you have answered the rest of this section on the ideas sheet (25 ideas: 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30), read the answers from the owner note and add the yes ones here as items. [needs you]
 
 ## LOPC. Loop: PC view
