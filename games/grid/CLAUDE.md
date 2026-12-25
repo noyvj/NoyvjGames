@@ -97,6 +97,7 @@ The old 347 KB `game.py`, the big `index.html` and `style.css` were cut into fil
 | `grid_replay_ui.py` | 9 KB | The replay code (FY-7: shared run code `RUN-GRID-`, mode `replay`; old `GRIDRP1:` still read) and its viewer: `play_replay(parts)` replays the actions on a fresh `GridState` of its own with the code's seed and shows the same per-round lines as the scrubber, then compares the replayed grade with the one the code claims. |
 | `grid_renderer.py` | 18 KB | render(): the one function that redraws the whole page from the grid, plus the Career panel update and tree view it calls back into (they call each other, so they stay together). |
 | `grid_ui.py`, `grid_compare.py`, `grid_newplants*.py`, `grid_neighbours*.py`, `grid_dispatch*.py` | 2-7 KB | Batch 2 (compare runs, new technology, neighbours, dispatch): engine file + `_ui` file drawing into an empty container. See NOTES "Batch 2". |
+| `grid_savecheck.py` | 3 KB | Drops wrong-typed core save values; `is_name`. |
 | `grid_loading.py` | 5 KB | load_state(): putting a saved game back, then redrawing. |
 | `grid_handlers_panels.py` | 14 KB | Click and change handlers for panels and settings: preferences, fleet sort, confirmations, rank theme, run slots, career finish, run setup, Today's run, import and export. |
 | `grid_handlers_play.py` | 13 KB | Click handlers for playing: build, retire, maintain, plant keys, advance and auto-advance, arbitrage, scenarios, policies, shadow and real-grid pickers, difficulty, and the sandbox (enter, leave, sliders). |

@@ -12,15 +12,19 @@ from grid_savegame import (
     _load_round_snapshots, _load_shadow, _merge_plant_dict, compute_load_report, load_report,
 )
 from grid_announce import _seed_achievement_toast_baseline
+from grid_savecheck import clean_core_fields, is_name
 from grid_sandbox import _sandbox_notify_page, _sandbox_restore_real
 from grid_realgrid import REAL_GRIDS
 from grid_renderer import render
 
 
 def load_state(data):
+    if not isinstance(data, dict):
+        return False
+    data = clean_core_fields(data)
     if runstate.sandbox_active:  # Z-18: loading a save always lands in the real game
         _sandbox_restore_real()
-    load_report["fields"] = compute_load_report(data) if isinstance(data, dict) else []
+    load_report["fields"] = compute_load_report(data)
     load_report["loaded"] = True
 
     # Every field is pulled with .get(..., <current live value>) rather
@@ -74,13 +78,14 @@ def load_state(data):
     )
     _load_regional_grid(data)
     saved_scenario = data.get("scenario", runstate.state.scenario)
-    runstate.state.scenario = saved_scenario if saved_scenario in SCENARIOS else "standard"
+    runstate.state.scenario = saved_scenario if is_name(saved_scenario, SCENARIOS) else "standard"
     _load_shadow(data)
     saved_real = data.get("real_grid")
     runstate.real_grid_choice = saved_real if isinstance(saved_real, str) and saved_real in REAL_GRIDS else None
     _load_round3_fields(data)
     _load_round_history_fields(data)
     _load_round_snapshots(data)
+    runstate.state.capacity_history = []  # the supply chart's figures are not saved: never pair the old run's with these
     _load_career(data)
     _load_round6_fields(data)
     runstate.state.features_load(data)

@@ -54,6 +54,7 @@ from grid_handlers_play import (
 # ---------------------------------------------------------------------------
 _PART_NAMES = (
     "grid_rules",
+    "grid_savecheck",
     "grid_runstate",
     "grid_state_features",
     "grid_challenges",

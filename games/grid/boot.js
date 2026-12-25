@@ -4,6 +4,7 @@
 // _PART_NAMES in game.py (a test checks both against the .py files on disk).
 const GRID_PY_MODULES = [
   "grid_rules.py",
+  "grid_savecheck.py",
   "grid_runstate.py",
   "grid_state_features.py",
   "grid_challenges.py",

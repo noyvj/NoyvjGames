@@ -16,6 +16,7 @@ from grid_career_data import _sync_perks, save_career_to_storage, validate_caree
 from grid_achievements import ACHIEVEMENTS, achievement_ids_earned
 from grid_shadow import SHADOW_MAX_ACTIONS
 from grid_book import merge_books
+from grid_savecheck import is_name
 
 
 def _load_arbitrage_and_emergency(data):
@@ -293,7 +294,7 @@ def _load_round_recap(raw):
         return None
     scheduled = []
     for entry in raw.get("scheduled") if isinstance(raw.get("scheduled"), list) else []:
-        if isinstance(entry, dict) and entry.get("plant") in PLANT_LABEL:
+        if isinstance(entry, dict) and is_name(entry.get("plant"), PLANT_LABEL):
             scheduled.append({"plant": entry["plant"], "cost": max(0.0, _finite_number(entry.get("cost")))})
     weather = raw.get("weather_pct")
     plant = raw.get("aging_plant")
@@ -313,7 +314,7 @@ def _load_round_recap(raw):
         "weather_pct": None if weather is None else _finite_number(weather),
         "disruption_loss": max(0.0, _finite_number(raw.get("disruption_loss"))),
         "repair_cost": max(0.0, _finite_number(raw.get("repair_cost"))),
-        "aging_plant": plant if plant in PLANT_LABEL else None,
+        "aging_plant": plant if is_name(plant, PLANT_LABEL) else None,
         "disruption_type": kind if kind in ("brownout", "damage") else None,
         "demand_growth": max(0.0, _finite_number(raw.get("demand_growth"))),
         "perfect_bonus": max(0.0, _finite_number(raw.get("perfect_bonus"))),
@@ -356,7 +357,7 @@ def _load_round_snapshots(data):
             disruption = None
 
         aging_plant = entry.get("aging_plant")
-        if aging_plant not in PLANT_LABEL:
+        if not is_name(aging_plant, PLANT_LABEL):
             aging_plant = None
 
         weather_pct = entry.get("weather_pct")
@@ -387,7 +388,7 @@ def _load_round6_fields(data):
     if saved_seed and saved_seed.split("-")[0] == seed_lib.prefix_for(SEED_GAME):
         runstate.state.seed = saved_seed
     option = data.get("start_option")
-    runstate.state.start_option = option if option in LOADOUT_NODES else None
+    runstate.state.start_option = option if is_name(option, LOADOUT_NODES) else None
     runstate.state.immunity_available = bool(data.get("immunity_available", False)) and runstate.state.start_option == "diplomatic_immunity"
     runstate.state.immunity_used = bool(data.get("immunity_used", False))
     runstate.state.peeked_round = _as_int(data.get("peeked_round"), 0, 0)
@@ -410,7 +411,7 @@ def _load_round6_fields(data):
     offer = data.get("grant_offer")
     runstate.state.grant_offer = (
         {"id": offer["id"], "round": _as_int(offer.get("round"), 1, 1)}
-        if isinstance(offer, dict) and offer.get("id") in GRANTS
+        if isinstance(offer, dict) and is_name(offer.get("id"), GRANTS)
         else None
     )
     effects = data.get("grant_effects") if isinstance(data.get("grant_effects"), dict) else {}
