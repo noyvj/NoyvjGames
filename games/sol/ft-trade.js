@@ -49,6 +49,9 @@
   }
 
   ui.ready.then(() => {
+    // R4-SO-10: finished worlds as one quiet line in the Overview (on by default).
+    ui.addSetting("sol-collapse-done", "Collapse finished worlds in the Overview", true, (on) => ui.call("ui_set_collapse", on));
+    ui.call("ui_set_collapse", ui.get("sol-collapse-done", true));
     const panel = document.getElementById("overview-panel");
     const box = ft.el("div", { id: "ft-trade-map", class: "section", hidden: "" });
     panel.parentNode.insertBefore(box, panel);

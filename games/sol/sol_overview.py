@@ -8,16 +8,45 @@ import sol_runstate as runstate
 from sol_charter import MEGAPROJECTS, STAMP_STAR, _ring, megaproject_percent, stamps_for
 from sol_codex import WORLD_NOTES
 from sol_econ import production_multiplier
+from sol_ft import prefs
 from sol_observatory import rival_pressure
 from sol_rules import (
     GAS_GIANT_BODIES, GOVERNOR_PERSONALITY_LABELS, GOVERNOR_PERSONALITY_TIPS, PLANETS, PLANET_DISPLAY_NAMES,
-    SPECIALIZATION_LABELS, SPECIALIZATION_TIPS, _specialization, planet_state, specialization_eligible,
+    SPECIALIZATION_LABELS, SPECIALIZATION_MIN_TERRAFORM, SPECIALIZATION_TIPS, TERRAFORM_MAX, _specialization, planet_state, specialization_eligible,
 )
 from sol_util import _make_button, _make_text, _overview_planets
 
 
 # --- A9: multi-planet overview dashboard (+ A7 personalities, A23 specializations) ---
 _overview_refs = {}
+
+
+THEME_NAMES = {
+    "Earth": "Earth green", "Mars": "Mars rust", "Moon": "Moon grey", "Venus": "Venus amber", "AsteroidBelt": "Belt bronze",
+    "Pluto": "Pluto frost", "JupiterMoons": "Jupiter cream", "SaturnMoons": "Saturn gold",
+}
+
+
+def finishing_unlocks(planet):
+    """R4-SO-9: what fully terraforming `planet` gives you."""
+    done = sum(1 for p in PLANETS if planet_state[p]["terraform_progress"] >= TERRAFORM_MAX)
+    finished = planet_state[planet]["terraform_progress"] >= TERRAFORM_MAX
+    if not finished:
+        done += 1
+    parts = [f"the {THEME_NAMES[planet]} colour theme"]
+    for count, label in ((1, "Terraformer"), (4, "Planetary Renaissance"), (len(PLANETS), "New Solar System (and Prestige)")):
+        if done == count:
+            parts.append(f"the {label} achievement")
+    if planet_state[planet]["terraform_progress"] < SPECIALIZATION_MIN_TERRAFORM:
+        parts.append(f"a Focus choice on the way, at {int(SPECIALIZATION_MIN_TERRAFORM)}%")
+    lead = "Finished: you have" if finished else "Finishing unlocks"
+    return f"{lead} " + "; ".join(parts) + "."
+
+
+def _collapsed(planet):
+    """R4-SO-10: a finished world shows as one quiet line until it is opened."""
+    return (prefs["collapse_done"] and planet_state[planet]["terraform_progress"] >= TERRAFORM_MAX
+            and planet not in prefs["expanded"] and planet != runstate.current_planet)
 
 
 def _overview_structure_signature():
@@ -29,6 +58,8 @@ def _overview_structure_signature():
                 planet_state[p].get("governor_personality", "default"),
                 planet_state[p].get("specialization"),
                 specialization_eligible(p),
+                planet_state[p]["terraform_progress"] >= TERRAFORM_MAX,
+                _collapsed(p),
             )
             for p in _overview_planets()
         ),
@@ -65,6 +96,15 @@ def _build_overview():
         state = planet_state[planet]
         card = document.createElement("div")
         card.className = "overview-card" + (" overview-card--current" if planet == runstate.current_planet else "")
+
+        if _collapsed(planet):
+            card.className = "overview-card overview-card--quiet"
+            card.appendChild(_make_text("overview-card-title", f"{PLANET_DISPLAY_NAMES.get(planet, planet)} · finished", "span"))
+            card.appendChild(_make_button("Travel", {"data-action": "travel", "data-planet": planet}, "Fly to this world."))
+            card.appendChild(_make_button("Expand", {"data-action": "expand", "data-planet": planet}, "Show this world's card."))
+            panel.appendChild(card)
+            continue
+        card.title = finishing_unlocks(planet)
 
         title = _make_text(
             "overview-card-title",
@@ -133,6 +173,14 @@ def _build_overview():
                                  SPECIALIZATION_TIPS[key], selected=(state.get("specialization") == key))
                 )
             card.appendChild(spec_row)
+
+        preview = document.createElement("details")
+        preview.className = "overview-preview"
+        preview.appendChild(_make_text("overview-card-note", "Preview", "summary"))
+        preview.appendChild(_make_text("overview-card-note", finishing_unlocks(planet)))
+        card.appendChild(preview)
+        if planet_state[planet]["terraform_progress"] >= TERRAFORM_MAX and prefs["collapse_done"] and planet != runstate.current_planet:
+            actions.appendChild(_make_button("Collapse", {"data-action": "collapse", "data-planet": planet}, "Shrink to one line."))
 
         panel.appendChild(card)
         _overview_refs[planet] = {"stats": stats, "eco": eco_fill, "tf": tf_fill, "extras": extras}

@@ -47,3 +47,16 @@ def test_trade_map_lists_each_route(game_env):
     game_env.earth["trade_routes"] = {"Mars": 4}
     flow = json.loads(m.ft_data("trade"))["flows"][0]
     assert flow["from"] == "Earth" and flow["to"] == "Mars" and flow["routes"] == 4 and flow["rate"] == 2.0
+
+
+def test_finished_worlds_collapse_and_preview_names_the_unlocks(game_env):
+    m = game_env.module
+    assert "Earth green" in m.finishing_unlocks("Earth") and "Terraformer" in m.finishing_unlocks("Earth")
+    m.planet_state["Mars"]["terraform_progress"] = 100.0
+    assert m._collapsed("Mars") and not m._collapsed("Earth")
+    m.prefs["expanded"].add("Mars")
+    assert not m._collapsed("Mars")
+    m.prefs["expanded"].discard("Mars")
+    m.ui_set_collapse(False)
+    assert not m._collapsed("Mars")
+    m.ui_set_collapse(True)

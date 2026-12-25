@@ -5,7 +5,7 @@ Imported late: nothing here is saved."""
 import json
 
 import sol_runstate as runstate
-from sol_ft import factor, factors
+from sol_ft import factor, factors, prefs
 from sol_actions import _travel_to
 from sol_charter import stamp_bonus
 from sol_codex import goals_list
@@ -108,6 +108,11 @@ def ui_set_compact(on):
     runstate.compact_numbers = bool(on)
     for planet in PLANETS:
         update_resource_display(planet)
+
+
+def ui_set_collapse(on):
+    prefs["collapse_done"] = bool(on)
+    update_overview_display()
 
 
 def ui_load_count():

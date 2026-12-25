@@ -8,7 +8,8 @@ import sol_runstate as runstate
 from sol_rules import PLANETS
 
 state = {}  # saved field name -> value; only ever changed in place
-prefs = {"buy_step": 1}  # per-device choices the page hands in (never saved): 1, 10 or 0 for "as many as I can"
+# Per-device choices the page hands in, and what is open on screen (never saved). buy_step: 1, 10 or 0 (as many as I can).
+prefs = {"buy_step": 1, "collapse_done": True, "expanded": set()}
 _fields = {}  # name -> (default factory, cleaner, survives a prestige)
 hooks = {}  # kind -> [(label, fn(planet) -> factor)]
 tick_hooks = []  # fn(), about once a second
