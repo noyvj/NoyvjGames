@@ -43,6 +43,13 @@ NODE_POSITIONS = {
     "deep_b": (370, 415),
     "deep_c": (490, 350),
 }
+# R4-TEMO-1: the same colonies stacked for a tall phone screen, one system under another (home, Kepler, Rift, Deep).
+PORTRAIT_POSITIONS = {
+    "aurum": (180, 40), "verdant": (300, 125), "ferrum": (255, 260), "cryo": (105, 260), "helion": (60, 125),
+    "kepler_a": (70, 380), "kepler_b": (290, 380), "kepler_c": (180, 450),
+    "rift_a": (70, 560), "rift_b": (290, 560), "rift_c": (180, 630),
+    "deep_a": (70, 740), "deep_b": (290, 740), "deep_c": (180, 810),
+}
 NODE_COLOR = "#3a5a9c"
 EDGE_COLOR = "#3a3f5c"
 LABEL_COLOR = "#e8e9f0"
@@ -100,11 +107,25 @@ MANUAL_SHIP_COLOR = "#e8e9f0"
 FLEET_PRIORITY_TARGET_COLOR = "#ff6ad0"
 
 
-def ship_map_position(ship):
+# Degrees round a colony (0 = right, 90 = below) where each docked ship's dot sits on the interactive chart, so ships
+# docked together stay separate and clickable.
+DOCKED_ANGLES = {"1": 90, "2": 125, "3": 55, "4": 160, "5": 20, "6": 200}
+
+
+def ship_view_position(ship, positions=NODE_POSITIONS):
+    """Like ship_map_position, but a docked ship sits on the rim of its colony instead of on its label."""
+    if ship.location is None:
+        return ship_map_position(ship, positions)
+    x, y = positions[ship.location]
+    angle = math.radians(DOCKED_ANGLES.get(ship.id, 90))
+    return x + math.cos(angle) * NODE_RADIUS, y + math.sin(angle) * NODE_RADIUS
+
+
+def ship_map_position(ship, positions=NODE_POSITIONS):
     if ship.location is not None:
-        return NODE_POSITIONS[ship.location]
-    origin_x, origin_y = NODE_POSITIONS[ship.origin]
-    dest_x, dest_y = NODE_POSITIONS[ship.destination]
+        return positions[ship.location]
+    origin_x, origin_y = positions[ship.origin]
+    dest_x, dest_y = positions[ship.destination]
     if ship.transit_total_ticks <= 0:
         progress = 1.0
     else:
@@ -144,13 +165,13 @@ def dock_pulse_radius(kind, age):
     return NODE_RADIUS + 4 + (1 - step) * 18
 
 
-def draw_dock_pulses(ctx):
+def draw_dock_pulses(ctx, positions=NODE_POSITIONS):
     if _reduced_motion_on() or not _effects_on():
         return
     for colony_id, kind, age in dock_pulses:
         if colony_id not in active_colony_ids():
             continue
-        x, y = NODE_POSITIONS[colony_id]
+        x, y = positions[colony_id]
         ctx.strokeStyle = LABEL_COLOR
         ctx.lineWidth = 3 if kind == "dock" else 1.5
         ctx.beginPath()

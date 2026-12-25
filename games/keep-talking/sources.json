@@ -1,0 +1,35 @@
+{
+  "game": "keep-talking",
+  "updated": "2026-12-24",
+  "research": [
+    {
+      "title": "Information gap task",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Information_gap_task",
+      "read": "2026-12-24",
+      "note": "The language-teaching technique of giving partners different missing pieces so they must talk, for the About page. The About panel also reads this article's summary live when it is opened and shows the day it was read."
+    },
+    {
+      "title": "Cooperative video game",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cooperative_video_game",
+      "read": "2026-12-24",
+      "note": "What co-op play is. Read live when the About panel is opened."
+    }
+  ],
+  "inspiration": [
+    {
+      "title": "Asymmetric co-op puzzle games",
+      "kind": "game",
+      "note": "The idea of two players who each see half of a problem comes from that family of games. The vault, Pim, the five module kinds, the art and every job here are this game's own."
+    }
+  ],
+  "other": [
+    {
+      "title": "Pyodide",
+      "by": "The Pyodide project",
+      "url": "https://pyodide.org/",
+      "note": "Runs the Python engine in the browser."
+    }
+  ]
+}

@@ -19,7 +19,7 @@ window.STATION_MEDIC_PC_TUTORIAL_STEPS = [
   {
     selector: "#bedside-actions",
     title: "Scan and treat",
-    text: "A scan answers yes or no and uses a supply. A treatment uses a supply too. Treat only when one condition fits, or when one treatment cures every one that does. Chart notes forbid some treatments.",
+    text: "A scan answers yes or no and uses a supply. A treatment uses a supply too. Treat only when one condition fits, or when one treatment cures every one that does. Chart notes forbid some treatments. You can also drag a scan or a treatment from the cabinet onto a patient's bed, or press it and then the patient.",
   },
   {
     selector: "#restore-button",
@@ -424,4 +424,213 @@ window.STATION_MEDIC_PC_TUTORIAL_STEPS = [
     pc.onRendered(draw);
     draw();
   });
+})();
+
+(function () {
+  "use strict";
+  var pc = window.StationMedicPc;
+
+  // R4-SMPC-1: every scan and treatment on this shift is a named chip in the supply cabinet. Drag one onto a patient's bed (their
+  // card, or the bedside of the one you are looking at) and it is done; the mouse-free way is to press the chip and then the
+  // patient (Esc puts it back). While a chip is in hand every card says in words whether that patient can have it now. A chip
+  // only asks the engine for what the bedside's own buttons ask for.
+  var box = null, held = null, shift = "";
+
+  function jobs(v) {
+    var out = [];
+    v.cabinet.tests.forEach(function (t) { out.push({ key: "scan" + t.t, kind: "scan", n: t.t, name: t.name, item: t.item, glyph: t.glyph, tags: [] }); });
+    v.cabinet.tx.forEach(function (x) { out.push({ key: "treat" + x.x, kind: "treat", n: x.x, name: x.name, item: x.item, glyph: x.glyph, tags: x.tags }); });
+    return out;
+  }
+  function jobByKey(key) { var v = pc.view(); return v ? jobs(v).filter(function (j) { return j.key === key; })[0] : null; }
+  function left(v, job) { var i = v.cabinet.items.filter(function (x) { return x.name === job.item; })[0]; return i ? i.count : 0; }
+  function canHave(p, job) { var a = !p.closed && p.actions[job.kind][job.n]; return Boolean(a && a.ok); }
+  function current() { var b = document.querySelector('#patients .patient[aria-pressed="true"]'); return b ? Number(b.dataset.patientId) : -1; }
+  function targetOf(node) {      // which patient a click or a drop is for: their card, or the bedside (the one being looked at)
+    if (!node || !node.closest) return -1;
+    var card = node.closest("#patients .patient");
+    if (card) return Number(card.dataset.patientId);
+    return node.closest("#bedside") ? current() : -1;
+  }
+
+  function mark() {
+    var v = pc.view(), job = held && jobByKey(held);
+    document.querySelectorAll("#patients .job-mark").forEach(function (n) { n.remove(); });
+    document.querySelectorAll("#patients .patient, #bedside").forEach(function (n) { n.classList.remove("job-ok", "job-no"); });
+    document.querySelectorAll("#job-chips .job-chip").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.job === held)); });
+    if (!v || !job) return;
+    document.querySelectorAll("#patients .patient").forEach(function (card) {
+      var p = v.patients[Number(card.dataset.patientId)];
+      if (!p) return;
+      var ok = canHave(p, job);
+      card.classList.add(ok ? "job-ok" : "job-no");
+      var note = document.createElement("span");
+      note.className = "job-mark";
+      note.textContent = ok ? "Can use it" : "Not now";
+      card.appendChild(note);
+    });
+    var sel = v.patients[current()], bed = document.getElementById("bedside");
+    if (sel && bed) bed.classList.add(canHave(sel, job) ? "job-ok" : "job-no");
+  }
+
+  function take(key) {
+    held = key;
+    window.stationMedicDropShelf();
+    mark();
+  }
+  function putBack() { if (held) { held = null; mark(); } }
+  function use(i) {
+    var v = pc.view(), job = held && jobByKey(held);
+    held = null;
+    if (!v || !job || !v.patients[i]) { mark(); return false; }
+    var request = { action: job.kind, p: i };
+    request[job.kind === "scan" ? "t" : "x"] = job.n;
+    window.stationMedicAct(i, request);        // the engine does it, or says why not, exactly as the bedside button would
+    mark();
+    return job.key;
+  }
+
+  function chip(v, job) {
+    var b = document.createElement("button");
+    var count = left(v, job);
+    b.type = "button";
+    b.className = "job-chip" + (count ? "" : " empty");
+    b.dataset.job = job.key;
+    b.dataset.testid = "station-medic-job-" + job.kind + "-" + job.n;
+    b.draggable = true;
+    var letter = document.createElement("span");
+    letter.className = "tray-letter";
+    letter.textContent = job.glyph;
+    b.appendChild(letter);
+    b.appendChild(document.createTextNode(job.name + (job.tags.length ? " [" + job.tags.join(", ") + "]" : "") + " (" + count + " left)"));
+    b.setAttribute("aria-label", (job.kind === "scan" ? "Scan: " : "Treatment: ") + job.name + ", " + count + " left. Press, then choose a patient.");
+    b.addEventListener("click", function () {
+      if (held === job.key) { putBack(); window.stationMedicSay("Put the " + job.name + " back."); return; }
+      take(job.key);
+      window.stationMedicSay("Picked up " + job.name + ". Now choose a patient's bed. Escape puts it back.");
+    });
+    b.addEventListener("dragstart", function (e) {
+      take(job.key);
+      if (e.dataTransfer) { e.dataTransfer.effectAllowed = "copy"; e.dataTransfer.setData("text/plain", job.name); }
+    });
+    b.addEventListener("dragend", putBack);
+    return b;
+  }
+
+  function draw() {
+    var v = pc.view(), list = document.getElementById("cabinet-list");
+    if (!v || !list) return;
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "job-chips";
+      list.parentNode.insertBefore(box, list);
+    }
+    if (shift !== v.shift.id) { shift = v.shift.id; held = null; }
+    box.textContent = "";
+    box.hidden = v.shift.done;
+    var note = document.createElement("p");
+    note.className = "note";
+    note.textContent = "Drag a scan or treatment onto a patient's bed, or press it and then the patient.";
+    box.appendChild(note);
+    [["scan", "Scans"], ["treat", "Treatments"]].forEach(function (pair) {
+      var mine = jobs(v).filter(function (j) { return j.kind === pair[0]; });
+      if (!mine.length) return;
+      var row = document.createElement("div");
+      row.className = "job-row";
+      row.setAttribute("role", "group");
+      row.setAttribute("aria-label", pair[1] + " to drag onto a patient");
+      mine.forEach(function (j) { row.appendChild(chip(v, j)); });
+      box.appendChild(row);
+    });
+    mark();
+  }
+
+  pc.ready(function () {
+    pc.onRendered(draw);
+    draw();
+    // press a chip, then a patient: taken before the card's own click so nothing else is used
+    document.addEventListener("click", function (e) {
+      if (!held) return;
+      if (e.target.closest && e.target.closest(".shelf-pick, .tray-item")) { putBack(); return; }
+      var card = e.target.closest && e.target.closest("#patients .patient");
+      if (!card) return;
+      e.stopPropagation();
+      var key = use(Number(card.dataset.patientId));
+      var again = key && document.querySelector('#job-chips [data-job="' + key + '"]');
+      if (again) again.focus();
+    }, true);
+    document.addEventListener("dragstart", function (e) { if (held && !(e.target.closest && e.target.closest(".job-chip"))) putBack(); }, true);
+    document.addEventListener("dragover", function (e) { if (held && targetOf(e.target) >= 0) e.preventDefault(); });
+    document.addEventListener("drop", function (e) {
+      var i = held ? targetOf(e.target) : -1;
+      if (i < 0) return;
+      e.preventDefault();
+      use(i);
+    });
+    window.addEventListener("keydown", function (e) {     // on window, so it comes before the shell's "Escape opens the Menu"
+      if (e.key !== "Escape" || !held || document.querySelector("dialog[open], #confirm-dialog-overlay:not([hidden])")) return;
+      e.stopPropagation();
+      e.preventDefault();
+      putBack();
+      window.stationMedicSay("Put it back.");
+    }, true);
+  });
+})();
+
+(function () {
+  "use strict";
+  var pc = window.StationMedicPc;
+
+  // R4-SMPC-6: every action on this shift as a list in the side column. Press an earlier step to go back to just after it; the
+  // later steps stay in the list, marked "ready to run again", until you do something different. Press one of them to run up
+  // to it. The engine holds the rule (and refuses on an Ironman shift); this only draws view.history.
+  var panel = null, list = null, note = null;
+  function add(parent, tag, text, cls) { var n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; parent.appendChild(n); return n; }
+  function ensure() {
+    if (panel && document.body.contains(panel)) return true;
+    var side = document.getElementById("pc-side"), log = document.getElementById("log-panel");
+    if (!side) return false;
+    panel = document.createElement("section");
+    panel.id = "history-panel";
+    panel.className = "panel";
+    panel.setAttribute("aria-labelledby", "history-heading");
+    add(panel, "h2", "History").id = "history-heading";
+    note = add(panel, "p", "", "note");
+    list = add(panel, "ol", "", "history-list");
+    side.insertBefore(panel, log && log.parentNode === side ? log : null);
+    return true;
+  }
+  function go(n, at) {
+    window.stationMedicSend({ action: n < at ? "rewind" : "rerun", to: n });
+    var again = list.querySelector('[data-step="' + n + '"]');     // the list was redrawn: stay on the step that was pressed
+    if (again) again.focus();
+  }
+  function row(n, text, detail, h) {
+    var li = document.createElement("li");
+    var b = add(li, "button", "", "history-step" + (n > h.at ? " ahead" : ""));
+    b.type = "button";
+    b.dataset.step = n;
+    add(b, "span", (n ? n + ". " : "") + text, "history-text");
+    if (detail) add(b, "span", detail, "history-note");
+    var state = n === h.at ? "You are here" : n > h.at ? "Ready to run again" : "";
+    if (state) add(b, "span", state, "history-state");
+    if (n === h.at) b.setAttribute("aria-current", "step");
+    else if (h.why) { b.setAttribute("aria-disabled", "true"); b.title = h.why; }
+    b.addEventListener("click", function () { if (n !== h.at) go(n, h.at); });
+    return li;
+  }
+  function draw() {
+    var v = pc.view();
+    if (!v || !v.history || !ensure()) return;
+    var h = v.history;
+    note.textContent = h.why ? h.why : h.steps.length ? "Press a step to go back to it. It is free." : "Nothing done yet on this shift.";
+    list.textContent = "";
+    list.hidden = !h.steps.length;
+    if (!h.steps.length) return;
+    list.appendChild(row(0, "Start of the shift", "", h));
+    h.steps.forEach(function (s) { list.appendChild(row(s.n, s.text, s.note, h)); });
+    var here = list.querySelector('[aria-current="step"]');
+    if (here) list.scrollTop = Math.max(0, here.offsetTop - list.offsetTop - list.clientHeight / 2);
+  }
+  pc.ready(function () { pc.onRendered(draw); window.addEventListener("load", draw); draw(); });
 })();

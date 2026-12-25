@@ -86,15 +86,21 @@
       <ul id="lb-my-scores"></ul>
     </section>
 
+    <div id="social-mount" data-parts="community"></div>
+
+    <p class="lb-note"><a href="friends.html">Board groups</a>: a private score table for people you give an invite code to.</p>
+
     <p class="lb-note">Scores are reported by each player's browser, so these are friendly boards, not anti-cheat ones. A board stays blank until at least three players have joined it, and days and weeks use UTC. The Friends tab shows you and the friends who switched sharing on, by name.</p>
   </main>
 
   <script src="shared/hub-auth.js"></script>
+  <script src="shared/offline-status.js"></script>
+  <script src="shared/social.js"></script>
   <script>
     (function () {
       const API_BASE = "https://noyvjgames.fastapicloud.dev";
       const NAMES = {
-        sol: "SOL", canopy: "Canopy", grid: "Grid", tide: "Tide", aftermath: "Aftermath", herd: "Herd",
+        sol: "SOL", "overclock": "Overclock", canopy: "Canopy", grid: "Grid", tide: "Tide", aftermath: "Aftermath", herd: "Herd",
         thaw: "Thaw", loop: "Loop", drift: "Drift", "trade-empire": "Trade Empire",
         continuum: "Continuum", "champ-de-mots": "Le Champ de Mots", signal: "Signal", lexis: "Lexis",
         "last-line": "Last Line",

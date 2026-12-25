@@ -81,6 +81,8 @@ _listening = []
 
 def sync_weekly(render_fn):
     """Called at the end of render(): shows the card and checks the challenge. Redraws once when it set the run's option."""
+    if runstate.watch_active:  # QI-56: the watched copy completes no challenge
+        return
     if not _listening:
         _listening.append(weekly_lib.listen(render_fn))
     weekly_adapter.sync()

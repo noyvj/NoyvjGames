@@ -563,6 +563,8 @@
     render();
     soundFor(request, previous);
     persist();
+    // phone.js and phone-extra.js redraw their own parts from this
+    document.dispatchEvent(new CustomEvent("lg:view", { detail: { view: result, previous: previous, request: request } }));
     return result;
   }
   function guard(id, handler) {
@@ -605,32 +607,6 @@
       if (d < bestDist) { bestDist = d; best = pins[i]; }
     }
     return best;
-  }
-
-  // ---- mobile fit (R4-LGMO-10) -----------------------------------------------------------------------------
-  // "Fit" scales the board drawing to the width of the board panel (and back). The chips are laid out by the engine, so there is nothing
-  // to snap on a grid: the idea's snap toggle is not built. The choice is per device (localStorage), applied on load, and a class on the
-  // holder, so it survives every re-render of the SVG.
-  var FIT_KEY = "logic-gates:fit-board";
-  function fitOn() { return lsGet(FIT_KEY) === "1"; }
-  function applyFit() {
-    var on = fitOn();
-    var holder = $("board-holder");
-    if (holder) holder.classList.toggle("lg-fit", on);
-    var b = $("lg-fit-btn");
-    if (b) b.setAttribute("aria-pressed", String(on));
-    var scroller = $("board-scroll");
-    if (on && scroller) scroller.scrollLeft = 0;
-  }
-  function initMobileTools() {
-    var b = $("lg-fit-btn");
-    if (!b) return;
-    b.addEventListener("click", function () {
-      lsSet(FIT_KEY, fitOn() ? "0" : "1");
-      applyFit();
-      announce(fitOn() ? "Board fitted to the screen." : "Board at full size, scroll sideways to see all of it.");
-    });
-    applyFit();
   }
 
   function wire() {
@@ -679,7 +655,7 @@
       else if (e.touches.length === 1 && tap2) tap2 = null;
     }, { passive: true });
     document.addEventListener("touchmove", function (e) {
-      if (tap2 && Math.hypot(e.touches[0].clientX - tap2.x, e.touches[0].clientY - tap2.y) > 12) tap2.moved = true;
+      if (tap2 && (Math.hypot(e.touches[0].clientX - tap2.x, e.touches[0].clientY - tap2.y) > 12 || (window.LogicGatesZoom && window.LogicGatesZoom.pinching()))) tap2.moved = true;
     }, { passive: true });
     document.addEventListener("touchend", function (e) {
       if (!tap2 || e.touches.length > 0) return;       // wait until every finger is up
@@ -689,14 +665,13 @@
     }, { passive: true });
     document.addEventListener("touchcancel", function () { tap2 = null; }, { passive: true });
 
-    initMobileTools();
     document.addEventListener("keydown", onKey);
   }
 
-  var GATE_KEYS = { a: "and", o: "or", x: "xor", "n+": "not" };
   function openWindow() { return document.querySelector("[role='dialog']:not([hidden])"); }
 
   function onKey(e) {
+    if (window.LogicGatesKeys) return;       // the Desktop page: desk-keys.js holds every key (and lets you change them)
     if (e.altKey || e.ctrlKey || e.metaKey || !view) return;
     var tag = e.target && e.target.tagName;
     if (/^(INPUT|TEXTAREA|SELECT|BUTTON|SUMMARY)$/.test(tag)) return;
@@ -704,12 +679,6 @@
     if (key === "u") { e.preventDefault(); if (view.can_undo) send({ action: "undo" }); }
     else if (key === "n") { e.preventDefault(); if (nextOpenLevel()) send({ action: "next" }); }
     else if (key === "escape" && (view.armed || view.target)) { e.preventDefault(); send({ action: "cancel" }); }
-    else if (window.NOYVJ_LAYOUT === "pc" && GATE_KEYS[key + (e.shiftKey ? "+" : "")] && !openWindow()) {
-      // R4-LGPC-7 (Desktop): A, O and X put an AND, OR or XOR chip on the board, Shift+N a NOT (plain N stays "Next level").
-      // The board is laid out by the engine, so a chip lands in its place, not under the cursor.
-      var type = GATE_KEYS[key + (e.shiftKey ? "+" : "")];
-      if (view.palette.some(function (p) { return p.type === type; })) { e.preventDefault(); send({ action: "add", type: type }); }
-    }
   }
 
   function setBusy(busy) {
@@ -739,6 +708,7 @@
     if (window.GameTutorial) window.GameTutorial.init(window.logicGatesTutorialSteps ? window.logicGatesTutorialSteps(TUTORIAL_STEPS) : TUTORIAL_STEPS, { gameId: "logic-gates" });
   }
 
+  window.LogicGatesPage = { send: send, view: function () { return view; }, announce: announce, nextLevel: nextOpenLevel, openWindow: openWindow };
   wire();
   boot().catch(function (err) {
     $("engine-status").textContent = "The workshop could not start (" + err + "). Reload to try again.";

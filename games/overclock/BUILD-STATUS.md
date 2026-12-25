@@ -13,8 +13,14 @@ Updated after every milestone. Read `planning/overclock-plan.md`, `CLAUDE.md` he
 - M7 Opening screen, 11 step tutorial, About panel, keyboard play with a ? help card, suggestions only on request (a nudge, then a move), sources.json.
 - M8 320px phone layout with the forecast and Fire docked above the ad bar, list view, screen-reader turn reports, keyboard focus kept on the next button, 8 slot ship checked; actions take under 5 ms.
 
+- M10 Opt-in leaderboard (`overclock/total_score`; reaches players once the backend redeploys). Desktop boot (`pc.html`, part of M11).
+
+- Desktop extras (R4-OCPC-1 to 10) and phone layout (R4-OCMO-1 to 10), 2026-12-25. Saves are unchanged except an optional `swapped`
+  list in an open fight (old saves load; a swap already made in one cannot be taken back).
+
 ## Next
-- Separate steps: hub registration (register.json is ready), leaderboard, Desktop boot and Pass 2.
+- Separate steps: hub registration (register.json is ready) and the rest of Pass 2 (more sectors and modules, challenge sectors, training and watch modes).
+- At registration: add `pc.html`, `pc.css`, `pc.js` to the service worker list if the script does not, and "overclock" to the game names in `leaderboards.html`.
 
 ## Open problems / notes
 - Until the game is registered, `shared/tests/test_smoke_everything.py::test_every_game_folder_is_covered` fails for it; `scripts/register_game.py overclock` adds it (register.json has the fuzzer requests).

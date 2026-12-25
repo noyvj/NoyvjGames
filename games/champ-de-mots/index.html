@@ -91,12 +91,15 @@
 <link rel="stylesheet" href="minigames.css">
 <link rel="stylesheet" href="visual-styles.css">
 <link rel="stylesheet" href="seasons.css">
+<link rel="stylesheet" href="mo.css">
+<link rel="stylesheet" href="mg.css">
 <link rel="stylesheet" href="../../ad-bar.css">
 <link rel="manifest" href="../../manifest.json">
 <script src="../../shared/tutorial.js"></script>
 <script src="../../shared/mobile-hud.js"></script>
 <script src="../../shared/mobile-dock.js"></script>
 <script src="../../shared/confirm-dialog.js"></script>
+<link rel="stylesheet" href="../../shared/difficulty.css">
 <script src="visual-style.js"></script>
 <!-- AdSense: placeholder client ID until application is approved -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
@@ -132,6 +135,10 @@
       <button id="cloze-toggle-button" class="secondary" type="button">📖 Cloze stories</button>
       <button id="matrix-toggle-button" class="secondary" type="button">🧮 Conjugation matrix</button>
       <button id="crossword-toggle-button" class="secondary" type="button">✏️ Daily mots croisés</button>
+      <button id="gg-toggle-button" class="secondary" type="button">🌷 Gender Garden</button>
+      <button id="remix-toggle-button" class="secondary" type="button">🔁 Tutorial Remix</button>
+      <button id="pinball-toggle-button" class="secondary" type="button">🎱 Pronoun Pinball</button>
+      <button id="semmap-toggle-button" class="secondary" type="button">🗺️ Semester Map</button>
       <button id="layout-toggle-button" class="secondary" type="button">🪴 Farm layout</button>
       <button id="market-toggle-button" class="secondary" type="button">🧺 Market day</button>
       <button id="village-toggle-button" class="secondary" type="button">🏘️ The village</button>
@@ -157,6 +164,7 @@
       <!-- Settings: includes the visual-style switcher (visual-style.js). -->
       <button id="settings-toggle-button" class="secondary" type="button">⚙️ Settings</button>
     </div>
+    <div id="difficulty-slot"></div>
     <!-- First-run visual-style picker (TODO V-AB-1): shown once, desktop only,
          when no style has ever been stored; see visual-style.js. -->
     <div id="visual-style-picker" class="visual-style-picker" role="dialog" aria-modal="true" aria-labelledby="visual-style-picker-title" aria-describedby="visual-style-picker-note" hidden>
@@ -816,6 +824,10 @@
     <section id="cloze-panel" hidden></section>
     <section id="matrix-panel" hidden></section>
     <section id="crossword-panel" hidden></section>
+    <section id="gg-panel" hidden></section>
+    <section id="remix-panel" hidden></section>
+    <section id="pinball-panel" hidden></section>
+    <section id="semmap-panel" hidden></section>
     <section id="layout-panel" hidden></section>
     <section id="market-panel" hidden></section>
     <section id="village-panel" hidden></section>
@@ -1038,12 +1050,15 @@
   </div>
 
   <!-- Report button network call: page-hooks.js. -->
+  <script src="../../shared/difficulty.js"></script>
+  <script src="../../shared/offline-status.js" data-game-id="champ-de-mots"></script>
   <script src="page-hooks.js"></script>
   <script src="farm-visit.js"></script>
   <!-- Achievement toast auto-hide: toast-hook.js (Python keeps no timer). -->
   <script src="toast-hook.js"></script>
   <script src="tutorial-steps.js"></script>
   <script src="boot.js"></script>
+  <script src="mo.js"></script>
   <!-- Shared save widget (planning/SAVE-BUTTON-INTEGRATION.md). -->
   <script src="../../shared/hub-auth.js"></script>
   <script src="../../shared/save-widget.js" data-game-id="champ-de-mots"></script>

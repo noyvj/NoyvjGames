@@ -62,6 +62,8 @@
     lerpColor,
     initToonGradientMap,
     setTimeOfDay,
+    isNightLook,
+    addNightLook,
   } = window.ContinuumScenes;
 
   const CONTAINER_ID = "visual3d-container";
@@ -173,7 +175,7 @@
   function zoomCamera(deltaY) {
     cameraDistance = Math.max(MIN_DISTANCE, Math.min(MAX_DISTANCE, cameraDistance * (deltaY < 0 ? 1 / 1.1 : 1.1)));
     updateCameraPosition();
-    if (renderer && scene) renderer.render(scene, camera);
+    if (renderer && scene) renderMotion();
     notifyChange();
   }
 
@@ -184,7 +186,7 @@
     targetX = Math.max(-MAX_PAN, Math.min(MAX_PAN, targetX));
     targetZ = Math.max(-MAX_PAN, Math.min(MAX_PAN, targetZ));
     updateCameraPosition();
-    if (renderer && scene) renderer.render(scene, camera);
+    if (renderer && scene) renderMotion();
     notifyChange();
   }
 
@@ -212,6 +214,7 @@
     const h = viewHeight();
     renderer.setSize(w, h);
     camera.aspect = w / h;
+    camera.zoom = w < h ? Math.max(0.55, (w / h) * 0.85) : 1; // a tall (phone portrait) view would crop the sides
     camera.updateProjectionMatrix();
     if (scene) renderer.render(scene, camera);
     notifyChange();
@@ -246,6 +249,29 @@
   // K27: keyboard access to the presets (see the shortcuts panel).
   window.ContinuumCamera = {
     preset: applyCameraPreset,
+    lookAt: function (x, z) {
+      if (!camera) return;
+      targetX = Math.max(-MAX_PAN, Math.min(MAX_PAN, x));
+      targetZ = Math.max(-MAX_PAN, Math.min(MAX_PAN, z));
+      panCamera(0, 0);
+    },
+    // R4-COMO-2: back to a remembered view ({yaw, pitch, distance, targetX, targetZ}).
+    restore: function (s) {
+      if (!camera || !s || ![s.yaw, s.pitch, s.distance, s.targetX, s.targetZ].every(Number.isFinite)) return false;
+      yaw = s.yaw;
+      pitch = s.pitch;
+      cameraDistance = Math.max(MIN_DISTANCE, Math.min(MAX_DISTANCE, s.distance));
+      targetX = Math.max(-MAX_PAN, Math.min(MAX_PAN, s.targetX));
+      targetZ = Math.max(-MAX_PAN, Math.min(MAX_PAN, s.targetZ));
+      panCamera(0, 0);
+      return true;
+    },
+    // R4-COPC-5: held-key and edge-of-scene movement (pc-camera.js): drag pixels plus a turn in radians.
+    move: function (dx, dy, turn) {
+      if (!camera) return;
+      if (turn) yaw += turn;
+      panCamera(dx, dy);
+    },
     // K-21: the screensaver, for the keyboard shortcut (index.html).
     screensaver: function () {
       if (screensaverOn) exitScreensaver(); else enterScreensaver();
@@ -367,8 +393,33 @@
     return !!(window.NoyvjLite && typeof window.NoyvjLite.on === "function" && window.NoyvjLite.on());
   }
 
+  // R4-COMO-10: a phone may cap the frame rate and pixel density (phone-quality.js writes the choice).
+  function phoneQuality() {
+    if (!window.matchMedia || !window.matchMedia("(max-width: 640px)").matches) return { fps: 0, ratio: 2 };
+    return window.ContinuumQuality ? window.ContinuumQuality.get() : { fps: 0, ratio: 2 };
+  }
+
   function canvasPixelRatio() {
-    return liteMode() ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+    return liteMode() ? 1 : Math.min(window.devicePixelRatio || 1, phoneQuality().ratio);
+  }
+
+  // A redraw that is part of movement (drag, pinch, held keys, screensaver): held to the frame cap.
+  let lastMotion = 0;
+  let motionTimer = 0;
+  function renderMotion() {
+    const fps = phoneQuality().fps;
+    const wait = fps ? 1000 / fps - (performance.now() - lastMotion) : 0;
+    if (wait <= 0) {
+      lastMotion = performance.now();
+      renderer.render(scene, camera);
+    } else if (!motionTimer) {
+      motionTimer = window.setTimeout(function () {
+        motionTimer = 0;
+        lastMotion = performance.now();
+        renderer.render(scene, camera);
+        notifyChange();
+      }, wait);
+    }
   }
 
   function reducedMotion() {
@@ -408,7 +459,7 @@
     if (reducedMotion() || !renderer || !scene) return;
     yaw += SCREENSAVER_SPEED * dt;
     updateCameraPosition();
-    renderer.render(scene, camera);
+    renderMotion();
   }
 
   function useScreensaverFallback() {
@@ -516,6 +567,12 @@
     document.addEventListener("webkitfullscreenchange", onFullscreenChange);
   }
 
+  function fingerGap() {
+    const ids = Object.keys(touchDown);
+    if (ids.length !== 2) return 0;
+    return Math.hypot(touchDown[ids[0]].cx - touchDown[ids[1]].cx, touchDown[ids[0]].cy - touchDown[ids[1]].cy);
+  }
+
   function attachDragControls(container) {
     container.style.touchAction = "none";
     container.addEventListener("wheel", function (event) { event.preventDefault(); zoomCamera(event.deltaY); }, { passive: false });
@@ -524,14 +581,14 @@
     container.addEventListener("mousedown", function (e) { if (e.button === 1) e.preventDefault(); });
     container.addEventListener("pointerdown", function (event) {
       if (event.pointerType === "touch") {
-        touchDown[event.pointerId] = { x: event.clientX, y: event.clientY };
+        touchDown[event.pointerId] = { x: event.clientX, y: event.clientY, cx: event.clientX, cy: event.clientY };
         if (Object.keys(touchDown).length === 1) {
           // One finger still orbits, as it did before the two-finger tap existed.
           dragging = true;
           panning = false;
           lastPointer = { x: event.clientX, y: event.clientY };
         } else if (Object.keys(touchDown).length === 2) {
-          twoTap = { at: event.timeStamp, moved: false };
+          twoTap = { at: event.timeStamp, moved: false, gap: fingerGap() };
           dragging = false;
           lastPointer = null;
         } else {
@@ -561,8 +618,18 @@
     });
     window.addEventListener("pointermove", function (event) {
       if (twoTap && touchDown[event.pointerId]) {
-        if (Math.hypot(event.clientX - touchDown[event.pointerId].x, event.clientY - touchDown[event.pointerId].y) > 12) {
-          twoTap.moved = true;
+        const finger = touchDown[event.pointerId];
+        finger.cx = event.clientX;
+        finger.cy = event.clientY;
+        if (Math.hypot(finger.cx - finger.x, finger.cy - finger.y) > 12) twoTap.moved = true;
+        // R4-COMO-1: pinch to zoom, on the phone layout.
+        const gap = fingerGap();
+        if (twoTap.moved && gap > 0 && twoTap.gap > 0 && window.matchMedia("(max-width: 640px)").matches) {
+          cameraDistance = Math.max(MIN_DISTANCE, Math.min(MAX_DISTANCE, cameraDistance * (twoTap.gap / gap)));
+          twoTap.gap = gap;
+          updateCameraPosition();
+          renderMotion();
+          notifyChange();
         }
         return;
       }
@@ -574,13 +641,22 @@
       yaw -= dx * 0.008;
       pitch += dy * 0.006;
       updateCameraPosition();
-      renderer.render(scene, camera);
+      renderMotion();
       notifyChange();
     });
     window.addEventListener("pointercancel", function () {
       twoTap = null;
       Object.keys(touchDown).forEach(function (k) { delete touchDown[k]; });
     });
+  }
+
+  // R4-PO-3: the "Night and fog" light choice adds lanterns, mist and distance fog, and darkens the sky behind.
+  function applyNightLook() {
+    const on = isNightLook();
+    if (on) addNightLook(sceneGroup);
+    scene.fog = on ? new THREE.Fog(0x0d1126, 6, 22) : null;
+    const container = document.getElementById(CONTAINER_ID);
+    if (container) container.classList.toggle("look-lantern", on);
   }
 
   function renderScene(vs) {
@@ -594,6 +670,7 @@
       sceneGroup = builder(vs);
       addTerrain(sceneGroup, vs.terrain);
       addHeritage(sceneGroup, vs.heritage);
+      applyNightLook();
       scene.add(sceneGroup);
       builtEra = vs.era;
     } else {
@@ -606,6 +683,7 @@
       sceneGroup = builder(vs);
       addTerrain(sceneGroup, vs.terrain);
       addHeritage(sceneGroup, vs.heritage);
+      applyNightLook();
       scene.add(sceneGroup);
     }
     renderer.render(scene, camera);
@@ -745,15 +823,7 @@
       initToonGradientMap();
 
       attachDragControls(container);
-      window.addEventListener("resize", function () {
-        const w = container.clientWidth || width;
-        const h = viewHeight();
-        renderer.setSize(w, h);
-        camera.aspect = w / h;
-        camera.updateProjectionMatrix();
-        if (scene) renderer.render(scene, camera);
-        notifyChange();
-      });
+      window.addEventListener("resize", resizeToContainer);
 
       pyodideRef = pyodide;
       ready = true;
@@ -786,7 +856,17 @@
     }
   }
 
-  window.ContinuumVisual = { init: init, capture: capture };
+  window.ContinuumVisual = {
+    init: init,
+    capture: capture,
+    // R4-COMO-10: take up a new pixel density now (the frame cap is read on every movement redraw).
+    applyQuality: function () {
+      if (!renderer) return;
+      renderer.setPixelRatio(canvasPixelRatio());
+      resizeToContainer();
+    },
+    pixelRatio: function () { return renderer ? renderer.getPixelRatio() : 0; },
+  };
 
   // U2: what hamlet.js may use. The building blocks are the same low-poly
   // helpers every era scene above is made of, so hamlet buildings match.

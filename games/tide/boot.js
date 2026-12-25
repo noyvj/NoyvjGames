@@ -9,9 +9,12 @@ const TIDE_PY_MODULES = [
   "tide_trialdata.py",
   "tide_bridge.py",
   "tide_prefs.py",
+  "tide_keep.py",
   "tide_model_town.py",
   "tide_model_economy.py",
   "tide_model_extras.py",
+  "tide_stories.py",
+  "tide_model_coast.py",
   "tide_model_season.py",
   "tide_coastline.py",
   "tide_library.py",
@@ -39,11 +42,50 @@ const TIDE_PY_MODULES = [
   "tide_workshop.py",
   "tide_events.py",
   "tide_savestate.py",
+  "tide_sec_works.py",
+  "tide_harbour.py",
+  "tide_art.py",
+  "tide_shelves.py",
+  "tide_radio.py",
+  "tide_friend.py",
+  "tide_warden.py",
+  "tide_bench.py",
+  "tide_puzzles.py",
+  "tide_beach.py",
+  "tide_residents.py",
+  "tide_lens.py",
+  "tide_routine.py",
+  "tide_flags.py",
+  "tide_gears.py",
+  "tide_section.py",
+  "tide_coast3d.py",
   "tide_renderer.py",
   "tide_loading.py",
   "tide_actions.py",
   "tide_handlers.py",
+  "tide_watch.py",
+  "tide_views.py",
 ];
+
+// AN-17: the difficulty choice (shared/difficulty.js). Page only: the settlement, scores and achievements are the same on
+// all three. Harder Lag stays its own switch, since it changes a rule.
+const TIDE_DIFFICULTY_TEXT = {
+  easy: "A tip under the readouts says what to watch next season.",
+  normal: "The game as designed.",
+  hard: "No next-season forecast, no before-you-buy funds line and no affordability list. For a longer delay too, see Harder Lag.",
+};
+
+function tideApplyDifficulty() {
+  document.documentElement.setAttribute("data-tide-difficulty", window.NoyvjDifficulty.get("tide"));
+  const render = window.pyodide && window.pyodide.globals.get("render");
+  if (render) render();
+}
+
+if (window.NoyvjDifficulty) {
+  window.NoyvjDifficulty.mount("#difficulty-slot", { game: "tide", collapsible: true, descriptions: TIDE_DIFFICULTY_TEXT });
+  window.NoyvjDifficulty.onChange(function (change) { if (change.game === "tide") tideApplyDifficulty(); });
+  document.documentElement.setAttribute("data-tide-difficulty", window.NoyvjDifficulty.get("tide"));
+}
 
 async function main() {
   const pyodide = await loadPyodide();
@@ -76,6 +118,8 @@ async function main() {
   ]);
   window.ACHIEVEMENTS_JSON = achievementsJson;
   window.CHANGELOG_JSON = changelogJson;
+  window.SPECIMENS_JSON = await fetch("data/specimens.json").then((response) => (response.ok ? response.text() : undefined));
+  window.SEA_LEVEL_JSON = await fetch("data/sea_level_pathways.json").then((response) => (response.ok ? response.text() : undefined));
   await pyodide.runPythonAsync(code);
 
   if (window.GameTutorial) {

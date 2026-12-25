@@ -67,6 +67,7 @@
 <link rel="icon" type="image/svg+xml" href="../../icons/favicon-circuit-playground.svg">
 <link rel="stylesheet" href="../../shared/theme-light-games.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../shared/difficulty.css">
 <link rel="stylesheet" href="board.css">
 <link rel="stylesheet" href="../../shared/info-page.css">
 <script src="../../shared/theme.js"></script>
@@ -167,6 +168,10 @@
     <div class="settings-row"><button id="reset-button" type="button" data-testid="circuit-playground-reset">Start the whole bench over</button> <span class="note">Erases your board, jobs, discoveries and drawer. It asks first.</span></div>
   </section>
 
+  <section id="difficulty-panel" class="panel" aria-label="Difficulty">
+    <div id="difficulty-slot"></div>
+  </section>
+
   <section id="stats" class="stat-strip" aria-label="Your progress">
     <div class="stat"><span class="stat-label">Parts met</span><span id="stat-met" class="stat-value">0</span></div>
     <div class="stat"><span class="stat-label">Jobs done</span><span id="stat-jobs" class="stat-value">0</span></div>
@@ -263,6 +268,7 @@
   // turns into icons and windows.
   window.circuitTutorialSteps = function (classicSteps) { return window.CIRCUIT_PC_TUTORIAL_STEPS || classicSteps; };
 </script>
+<script src="../../shared/difficulty.js"></script>
 <script src="app-1-core.js"></script>
 <script src="app-2-board.js"></script>
 <script src="app-3-panels.js"></script>
@@ -289,5 +295,6 @@
     ],
   });
 </script>
+  <script src="../../shared/last-played.js" data-game-id="circuit-playground"></script>
 </body>
 </html>

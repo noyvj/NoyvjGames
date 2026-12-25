@@ -11,6 +11,7 @@ from continuum_advisors import update_advisors_panel
 from continuum_archive import update_found_display, update_postmortem_panel, update_summary_panel
 from continuum_base import _notify_visual_layer, current_effects, land_health_message, season_report_message
 from continuum_beyond import update_beyond_panel
+from continuum_caretakers import update_caretakers_panel
 from continuum_challenge import update_challenge_panel
 from continuum_citizens import update_citizens_panel, update_neighbours_panel, update_spotlight_card
 from continuum_clock import render_clock
@@ -23,6 +24,7 @@ from continuum_orders import update_orders_panel
 from continuum_panels import render_log, render_research, render_sustainability
 from continuum_progress import render_buildings, render_era_progress, render_revisit, render_work
 from continuum_scenario import update_consulting_display, update_hard_mode_display, update_scenario_display
+from continuum_sprints import update_sprints_panel
 from continuum_techdebt import update_techdebt_display
 from continuum_timelapse import update_timelapse_panel
 from continuum_views import render_insights, update_views_panel
@@ -30,7 +32,7 @@ from continuum_views import render_insights, update_views_panel
 
 def render():
     effects = current_effects()
-    if runstate.sandbox_active:  # Z-18: stocks are topped up after every action too, so nothing is ever short
+    if runstate.sandbox_active and not runstate.watch_active and runstate.sprint_era is None:  # Z-18: stocks are topped up after every action too, so nothing is ever short
         sandbox.relief(runstate.state, effects)
     render_clock()
 
@@ -106,6 +108,8 @@ def render():
     update_beyond_panel()
     update_geography_panel()
     update_rewind_button()
+    update_sprints_panel()  # R4-PO-5
+    update_caretakers_panel()  # R4-PO-4
     render_insights(effects)
     render_hamlet(effects)
     _notify_visual_layer()
@@ -120,6 +124,7 @@ import continuum_beyond
 import continuum_techdebt
 import continuum_heritage
 import continuum_savestate
+import continuum_sprints
 import continuum_citizens
 import continuum_panels
 import continuum_challenge
@@ -128,6 +133,8 @@ import continuum_progress
 import continuum_views
 import continuum_scenario
 import continuum_hamlet
+import continuum_caretakers
+import continuum_lantern
 import continuum_advance
 import continuum_advisors
 
@@ -139,6 +146,7 @@ _RENDER_USERS = (
     continuum_techdebt,
     continuum_heritage,
     continuum_savestate,
+    continuum_sprints,
     continuum_citizens,
     continuum_panels,
     continuum_challenge,
@@ -147,6 +155,8 @@ _RENDER_USERS = (
     continuum_views,
     continuum_scenario,
     continuum_hamlet,
+    continuum_caretakers,
+    continuum_lantern,
     continuum_advance,
     continuum_advisors,
 )

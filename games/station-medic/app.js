@@ -2,7 +2,8 @@
    and forwards what the player does. No game logic lives here. */
 (function () {
   "use strict";
-  var ENGINE_MODULES = ["lexicon.py", "cast.py", "shift.py", "solver.py", "casekit.py", "cases_1.py", "cases_2.py", "cases_3.py", "cases_4.py", "cases_5.py", "cases_6.py", "cases_7.py", "cases_8.py", "cases.py", "progress.py", "codex.py", "achievements.py", "render.py", "hints.py", "info.py"];
+  var ENGINE_MODULES = ["lexicon.py", "cast.py", "shift.py", "solver.py", "casekit.py", "cases_1.py", "cases_index.py", "cases.py", "progress.py", "codex.py", "achievements.py", "render.py", "hints.py", "info.py"];
+  // chapters 2 to 8 (cases_2.py to cases_8.py) are lazy packs: modules.json + shared/lazy-packs.js, loaded the first time they are opened
   var STORE_KEY = "station-medic:state";
   var DIFF_GAME = "station-medic";
   var DIFF_TEXT = {
@@ -113,6 +114,39 @@
     bumpStat("stat-steady", t.steady);
     bumpStat("stat-rough", t.rough);
   }
+  // ---- Ironman (QI-53, shared/ironman.js): the page keeps the switch, the engine holds the rule and the badges ----
+  var IRON_GAME = "station-medic", ironSwitch = null;
+  function ironOn() { return Boolean(window.NoyvjIronman && window.NoyvjIronman.isOn(IRON_GAME)); }
+  function sendIronman() { return send({ action: "ironman", on: ironOn() }); }
+  // wraps every restore and step back: says why when the switch is on, and lets the engine say why on an Ironman shift
+  function unlessIron(go) {
+    function run() { if (view && view.ironman.locked && !ironOn()) send({ action: "restore" }); else go(); }
+    if (window.NoyvjIronman) window.NoyvjIronman.guard(IRON_GAME, run);
+    else run();
+  }
+  function wireIronman() {
+    if (!window.NoyvjIronman) return;
+    ironSwitch = window.NoyvjIronman.mount("#ironman-slot", {
+      game: IRON_GAME,
+      explain: "Here: no Undo, no Restore and no 'Do it for me' on a shift you start with it on. Finish that shift Clean to earn its Ironman badge. A rough finish is still a finish.",
+      canChange: function () { return !view || view.ironman.can_change; },
+      onChange: function () { sendIronman(); }
+    });
+  }
+  function renderIronman() {
+    var i = view.ironman;
+    var holder = $("iron-line");
+    holder.textContent = "";
+    if (i.badge) {
+      holder.appendChild(window.NoyvjIronman ? window.NoyvjIronman.badge(IRON_GAME, { name: "Ironman" }) : el("span", null, "Ironman"));
+      holder.appendChild(document.createTextNode(" earned on this shift. "));
+    }
+    if (i.attempt) holder.appendChild(document.createTextNode("This shift is an Ironman run: it cannot be undone. "));
+    if (i.count) holder.appendChild(document.createTextNode("Ironman badges: " + i.count + " of " + i.of + "."));
+    holder.hidden = !holder.childNodes.length;
+    if (ironSwitch) ironSwitch.refresh();
+  }
+
   function sealNode(name) {
     return el("span", "seal seal-" + name.toLowerCase(), name);
   }
@@ -277,7 +311,7 @@
     if (care.isolate) careRow.appendChild(actButton("", "Move to the cold room", "", care.isolate.ok, care.isolate.why, function () { act({ action: "isolate", p: p.i }); }, "station-medic-isolate"));
     if (care.release) careRow.appendChild(actButton("", "Back to the ward", "", care.release.ok, care.release.why, function () { act({ action: "release", p: p.i }); }, "station-medic-release"));
     careRow.appendChild(actButton("", "Comfort care", "(cost 1)", true, "", function () {
-      askThen("station-medic-comfort", "Settle " + p.first + " with comfort care now? It costs 1 on this shift's seal. You can restore the shift afterwards if you change your mind.", "Settle them", function () { act({ action: "comfort", p: p.i }); });
+      askThen("station-medic-comfort", "Settle " + p.first + " with comfort care now? It costs 1 on this shift's seal." + (view.ironman.locked ? " Ironman is on, so it cannot be undone." : " You can restore the shift afterwards if you change your mind."), "Settle them", function () { act({ action: "comfort", p: p.i }); });
     }, "station-medic-comfort"));
   }
   function shelfCount(itemName) {
@@ -384,7 +418,10 @@
     renderCabinet();
     setText($("action-line"), say);
     announce(say);
+    if (uses.length) wantActions();
   }
+  // the phone keeps Scan, Treat and Care in a bottom drawer (mobile-ward.js), which opens when they are asked for
+  function wantActions() { document.dispatchEvent(new CustomEvent("station-medic-want-actions")); }
   function renderCabinet() {
     var cab = view.cabinet;
     var list = $("cabinet-list");
@@ -536,7 +573,8 @@
     var ladder = r.difficulty === "easy" ? " on Easy" : r.difficulty === "hard" ? " on Hard" : "";
     g.appendChild(document.createTextNode(" Cost " + r.cost + ladder + (r.new_best ? ". A new best seal for this shift." : ". Your best here is " + r.best_name + ".") +
       (r.difficulty !== "normal" && r.normal_grade_name ? " On Normal this cost is a " + r.normal_grade_name + " seal." : "")));
-    setText($("result-text"), (r.note ? r.note + " " : "") + r.line);
+    var iron = r.iron === "earned" ? " Ironman badge earned." : r.iron === "missed" ? " This Ironman run was not Clean, so no badge this time." : "";
+    setText($("result-text"), (r.note ? r.note + " " : "") + r.line + iron);
     var beats = $("result-beats");
     beats.textContent = "";
     r.beats.forEach(function (b) {
@@ -581,10 +619,10 @@
         b.dataset.testid = "station-medic-shift-" + r.id;
         b.appendChild(el("span", "rname", r.number + ". " + r.name));
         var meta = el("span", "rmeta");
-        if (r.grade) { meta.appendChild(sealNode(r.grade_name)); meta.appendChild(document.createTextNode(" " + plural(r.patients, "patient", "patients"))); }
+        if (r.grade) { meta.appendChild(sealNode(r.grade_name)); meta.appendChild(document.createTextNode(" " + plural(r.patients, "patient", "patients"))); if (r.iron) meta.appendChild(document.createTextNode(", Ironman badge")); }
         else meta.textContent = r.open ? (r.started ? "Started, " : "Not done, ") + plural(r.patients, "patient", "patients") : "Locked";
         b.appendChild(meta);
-        b.setAttribute("aria-label", r.number + ", " + r.name + ". " + (r.grade ? r.grade_name + " seal" : (r.open ? "Not done" : "Locked")) + (r.current ? ". Current shift" : ""));
+        b.setAttribute("aria-label", r.number + ", " + r.name + ". " + (r.grade ? r.grade_name + " seal" : (r.open ? "Not done" : "Locked")) + (r.iron ? ". Ironman badge" : "") + (r.current ? ". Current shift" : ""));
         if (!r.open) b.setAttribute("aria-disabled", "true");
         b.addEventListener("click", function () {
           sel = 0;
@@ -612,7 +650,7 @@
       sel = first ? first.i : 0;
     }
     renderStats();
-    renderShiftHead();
+    renderShiftHead(); renderIronman();
     renderPatients();
     renderBedside();
     renderCabinet();
@@ -638,8 +676,19 @@
       lsSet(STORE_KEY, JSON.stringify(obj));
     } catch (e) { /* the save widget keeps the real copy */ }
   }
+  // the lazy packs (chapters) a request needs before the engine can answer it
+  function packsFor(request) {
+    return window.NoyvjPacks ? JSON.parse(engine.needs(JSON.stringify(request))) : [];
+  }
   function send(request) {
     if (!engine) return null;
+    var packs = packsFor(request);
+    if (!packs.length) return sendNow(request);
+    // behind the loader's own card; "Not now" or a failed download changes nothing
+    window.NoyvjPacks.requires(packs).then(function () { sendNow(request); }, function (err) { showToast(err.message); });
+    return null;
+  }
+  function sendNow(request) {
     var result = JSON.parse(engine.handle(JSON.stringify(request)));
     if (result.error) { $("engine-status").textContent = "Something went wrong: " + result.error; return null; }
     view = result;
@@ -665,9 +714,17 @@
     }
   }
 
+  // R4-SMPC-1: the Desktop boot's job chips (pc.js) look at a patient and act on them with these; a shelf picked up earlier
+  // is put back first, so one gesture never uses two things
+  window.stationMedicAct = function (i, request) { if (view && view.patients[i]) { selectPatient(i); act(request); } };
+  window.stationMedicSend = function (request) { send(request); };      // R4-SMPC-6: the history list's rewind and re-run
+  window.stationMedicDropShelf = function () { if (view && pickedItem !== null) { pickedItem = null; renderCabinet(); } };
+  window.stationMedicSay = function (text) { setText($("action-line"), text); announce(text); };
+
   // ---- keyboard ------------------------------------------------------------------------------------------
   function focusFirst(rowId) {
     if ($("bedside-actions").hidden) return false;
+    wantActions();
     var b = $(rowId).querySelector("button");
     if (b) b.focus();
     return Boolean(b);
@@ -690,7 +747,7 @@
     var key = e.key.length === 1 ? e.key.toLowerCase() : "";
     if (key === "s" && focusFirst("scan-row")) e.preventDefault();
     else if (key === "t" && focusFirst("treat-row")) e.preventDefault();
-    else if (key === "z") { e.preventDefault(); send({ action: "undo" }); }
+    else if (key === "z") { e.preventDefault(); unlessIron(function () { send({ action: "undo" }); }); }
   }
 
   function askThen(id, message, confirmLabel, go) {
@@ -783,7 +840,7 @@
     heading.addEventListener("pointerup", function (e) {
       var held = t0 !== null && !moved && e.timeStamp - t0 >= HOLD_MS;
       t0 = null;
-      if (held) askThen("station-medic-restore-hold", "Restore this shift to its start? Your seals are kept; only this shift's actions are cleared.", "Restore it", function () { send({ action: "restore" }); });
+      if (held) unlessIron(function () { askThen("station-medic-restore-hold", "Restore this shift to its start? Your seals are kept; only this shift's actions are cleared.", "Restore it", function () { send({ action: "restore" }); }); });
     });
     ["pointercancel", "pointerleave"].forEach(function (name) { heading.addEventListener(name, function () { t0 = null; }); });
     heading.addEventListener("contextmenu", function (e) { e.preventDefault(); });   // a phone's long press would open its own menu
@@ -820,6 +877,7 @@
 
   function wire() {
     wireDifficulty();
+    wireIronman();
     $("toast").addEventListener("click", function () { showToast(""); });
     wirePanelToggle("shifts-toggle-button", "shifts-panel");
     wirePanelToggle("achievements-toggle-button", "achievements-panel");
@@ -830,12 +888,12 @@
     $("hint-do-button").addEventListener("click", function () { act({ action: "hint_do" }); });
     $("next-button").addEventListener("click", function () { sel = 0; send({ action: "next" }); });
     // FY-D2: the same free single-step undo as the Z key, as a real button (the engine refuses it, with a sentence, when there is nothing to take back)
-    $("undo-button").addEventListener("click", function () { send({ action: "undo" }); });
-    $("restore-button").addEventListener("click", function () {
+    $("undo-button").addEventListener("click", function () { unlessIron(function () { send({ action: "undo" }); }); });
+    $("restore-button").addEventListener("click", function () { unlessIron(function () {
       var started = view && (view.log.length > 1 || view.shift.cost > 0 || view.result);
       if (!started) { send({ action: "restore" }); return; }
       askThen("station-medic-restore", "Restore this shift to its start? Your seals are kept; only this shift's actions are cleared.", "Restore it", function () { send({ action: "restore" }); });
-    });
+    }); });
     $("reset-button").addEventListener("click", function () {
       askThen("station-medic-reset", "Start the whole station over? Your seals, records and tally will be erased.", "Erase it", function () { shiftId = null; send({ action: "reset" }); });
     });
@@ -874,16 +932,25 @@
     }
     await pyodide.runPythonAsync(await (await fetch("game.py", { cache: "no-cache" })).text());
     window.pyodide = pyodide;   // the shared save widget looks for it
-    engine = { handle: pyodide.globals.get("handle"), getState: pyodide.globals.get("get_state"), loadState: pyodide.globals.get("load_state") };
+    engine = { handle: pyodide.globals.get("handle"), getState: pyodide.globals.get("get_state"), loadState: pyodide.globals.get("load_state"), needs: pyodide.globals.get("needs") };
+    if (window.StationMedicReplay) window.StationMedicReplay.attach(pyodide);
     var saved = lsGet(STORE_KEY);
     if (saved && saved !== "{}") {
       lsSet(BACKUP_KEY, saved);      // kept until the next good save, so a load problem can never cost the player a game
-      try { engine.loadState(pyodide.toPy(JSON.parse(saved))); } catch (e) { /* a bad save never blocks play */ }
+      try {
+        var data = JSON.parse(saved);
+        var packs = packsFor({ action: "load", save: data });   // the saved shift's chapter first, so it opens straight away
+        if (packs.length) await window.NoyvjPacks.requires(packs, { soft: true });
+        engine.loadState(pyodide.toPy(data));
+      } catch (e) { /* a bad save never blocks play */ }
     }
     $("engine-status").textContent = "";
+    sendIronman();
     sendDifficulty();
     await changelog;
-    if (isPhone()) TUTORIAL_STEPS.forEach(function (step) { if (step.selector === "#sheet-panel") step.selector = "#sheet-tab"; });   // the sheet itself sits off screen until opened
+    // on a phone the sheet and the scan and treat buttons sit off screen until opened, so the walkthrough points at their tabs
+    var PHONE_TARGETS = { "#sheet-panel": "#sheet-tab", "#bedside-actions": "#drawer-tab" };
+    if (isPhone()) TUTORIAL_STEPS.forEach(function (step) { step.selector = PHONE_TARGETS[step.selector] || step.selector; });
     if (window.GameTutorial) window.GameTutorial.init(window.stationMedicTutorialSteps ? window.stationMedicTutorialSteps(TUTORIAL_STEPS) : TUTORIAL_STEPS, { gameId: "station-medic" });
   }
 

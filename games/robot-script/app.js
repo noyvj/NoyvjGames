@@ -27,6 +27,7 @@
   // edit (so Undo takes it back), and the arrow buttons on the step remain the keyboard way.
   var REORDER_HOLD_MS = 500, REORDER_ROW_PX = 44;
   function _initReorderHandles() {
+    if (window.NOYVJ_LAYOUT === "pc") return;        // the Desktop page drags whole steps instead (pc-drag.js)
     var holder = $("program");
     var d = null;
     holder.addEventListener("pointerdown", function (e) {
@@ -111,6 +112,8 @@
     $("reset-button").addEventListener("click", function () {
       askThen("robot-script-reset", "Start the whole deck over? Your medals, lists and tally will be erased.", "Erase it", function () { send({ action: "reset" }); });
     });
+    // The Desktop tools (pc-*.js) talk to the page through events, so they need no global of their own.
+    document.addEventListener("robotScriptSend", function (e) { e.detail.result = send(e.detail.request, e.detail.edit); });
     document.addEventListener("keydown", onKey);
     document.addEventListener("robotScriptSwipeDelete", function (e) {
       send({ action: "remove", at: e.detail }, true);
@@ -132,6 +135,16 @@
     { title: "You are ready", text: "Take your time. Your lists and medals are saved as you go." }
   ];
 
+  // R4-RSMO-5: a visit reopens the room you were in with your unfinished list; say so, so it is seen.
+  function welcomeBack(saved) {
+    var data = null;
+    try { data = JSON.parse(saved || "null"); } catch (e) { return; }
+    var v = A.view;
+    if (!data || !v) return;
+    var kept = v.room.sandbox ? data.sdraft : data.draft && data.draft[v.room.id];
+    if (kept && v.program.size) A.setText($("edit-line"), "Welcome back. Your unfinished list for " + v.room.name + " is where you left it.");
+  }
+
   async function boot() {
     var changelog = loadChangelog();
     var pyodide = await window.loadPyodide();
@@ -149,6 +162,7 @@
     }
     $("engine-status").textContent = "";
     sendDifficulty();
+    welcomeBack(saved);
     await changelog;
     if (window.GameTutorial) window.GameTutorial.init(window.robotScriptTutorialSteps ? window.robotScriptTutorialSteps(TUTORIAL_STEPS) : TUTORIAL_STEPS, { gameId: "robot-script" });
   }

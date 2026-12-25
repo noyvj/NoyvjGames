@@ -171,3 +171,42 @@ The owner answered these on the ideas sheet; "yes" means the recommended answer 
 ## Challenge links (Z-2, 2026-12-24)
 
 `shared/challenge.js` (the pilot use of it). The link is `index.html?challenge=<seed>&beat=<pings>[&c=<code>]#play`; the seed is a practice code or `YYYY-MM-DD:easy|hard` (the server pattern is `register_game("signal", ...)` in `app/challenges.py`, lower is better). `app.js` exports `A.challengeNote`, which `applyResponse` calls: after every `boot` it re-opens the challenged puzzle (asking first if an unfinished practice puzzle would be dropped), and it hands each finished result to `dare.result()`. The banner is `#challenge-banner`, the offer and outcome live in `#challenge-slot` inside the result card. Only winning runs can be sent. Nothing is stored or sent unless the player ticks the box or presses "Send my result". Tests: `tests/test_challenge_browser.py`.
+
+## Timings (recorded 2026-09-27; desktop Chrome-based browser pane on the dev machine; NOT measured on a phone)
+| What | Result |
+|------|--------|
+| Static shell ready (DOMContentLoaded) | ~0.01-0.03 s |
+| First paint | not measurable in this embedded browser (no paint entries) |
+| Engine ready, **cold** (very first visit, nothing cached; one run) | ~4.4 s from navigation start (Pyodide finished at ~4.3 s) |
+| Engine ready, **warm** (Pyodide in the service-worker/HTTP cache) | ~0.82-1.0 s, five runs |
+| First ping, warm, tapped before ready (queued) | applied at ~0.82 s |
+| Pyodide files in `sw.js` cache-first cache | verified: `pyodide.js`, `pyodide-lock.json`, `pyodide.asm.js`, `pyodide.asm.wasm`, `python_stdlib.zip` all present after one visit |
+| Generation in Pyodide, avg / p95 / max | Easy 10 / 12 / 12 ms (n=30); Hard 55 / 98 / 166 ms (n=30); Wide 98 / 274 / 274 ms (n=8); Big Sky 334 / 783 / 783 ms (n=5) |
+| Generation, CPython 3.9 (pytest), 365 dailies | Easy avg 7 ms max 13 ms; Hard avg 35 ms p95 63 ms max 130 ms; Wide avg 125 ms max 680 ms (n=60); Big Sky avg 0.58 s max 5.1 s (n=25, sample 200; presets now use sample 100) |
+| UI round trip for "New puzzle", 4 runs each | Wide 68-143 ms, Big Sky 158-774 ms, Hard ~30 ms, Easy ~10 ms |
+
+The plan's reopen criterion for the JS-port decision is "warm time to first ping worse than ~3 s on a mid-range phone". Desktop warm is ~0.9 s; a phone is unmeasured, so **that check is still open**. Cold first visit is the honest weak spot (~4-5 s on desktop before the first ping works; the board is usable meanwhile and taps queue).
+
+The service worker is stale-while-revalidate, so a new `game.py` reaches a returning player one visit late.
+
+## Moved from CLAUDE.md (2026-12-25)
+
+## Replay (Z-14, 2026-12-23)
+
+A replay is the SEED plus the player's ACCEPTED REQUESTS, never state (format, caps and code: `shared/replay.py` docstring, `shared/replay.js`). For Signal: `{v:1, game:"signal", seed: "2026-10-05" (a daily or archive date) or "P-E4K7Q2" (a practice code), mode, inputs: [ping/mark {r,c}, clear_marks, commit, give_up], result}`; the share code looks like `REPLAY-SIGNAL-XXXXX-...-CCCC` (about 70 to 200 characters). The engine is deterministic for a seed, so the inputs rebuild every board step by step.
+
+- **Recording.** `app-3-engine.js` `applyResponse` calls `A.replayNote(resp, req)`; only requests with `resp.ok` are kept (a repeated ping or an outer-ring mark is refused by the engine and so never recorded). The record lives in memory; when a puzzle ends the finished run is written to the per-device slot `localStorage["signal:last-run"]` (validated again on read, never in the save). A resumed puzzle is rebuilt from the view (pings in order, then markers).
+- **Watching.** Replay panel (toolbar button, Desktop Menu > Records, or "Watch replay" on a result card): this run, the last finished run, or a pasted code. The page calls `replay_run(json)` once, gets every frame, then Play/Pause/Step/Back, 1x/2x/4x/8x, a scrubber and keys (Space, left and right arrows) only move through the frames; a plain `setTimeout` chain, cleared on pause, at the end, on close and when the tab hides. With reduced motion on, a replay never starts by itself. A replay never calls `applyResponse`, `persistState` or `send`, so it cannot change the save, stats or streak and cannot submit or report anything.
+- **Safety.** The record is validated twice (`NoyvjReplay.decode/validate`, then `shared/replay.py` inside `replay_run`); anything unknown rejects the whole record. A date in the future, a date before launch, a practice code that disagrees with its mode, and TODAY's daily until the viewer has finished it themselves are refused (a crafted code with give_up must not be a free peek at an unfinished answer).
+- **Bug reproduction (no backend).** A player who hits a problem opens Replay > "Copy code for this run" (works mid-puzzle too) and pastes the `REPLAY-SIGNAL-...` code into the bug report text. An admin opens Signal on their own device, Replay > paste > "Watch code": the same puzzle and moves play back read-only (the code carries the puzzle seed and moves, no name, account or text). A past day or practice code reproduces exactly; the admin's own save is untouched. If an engine change makes a move no longer apply, that step shows as "Skipped" and the rest still plays. Changing the generator needs the usual `SEED_VERSION` bump, which also changes what old codes show.
+- **Tests.** `tests/test_replay.py` (fixture days, practice presets, every step equals what the player saw, sandbox restore, refusals), `tests/test_replay_schema.py`, `tests/test_replay_browser.py` (recorder, panel, keyboard, pasted code, Desktop window, 360px); the shared format is in `shared/tests/test_replay.py` and `test_replay_browser.py`.
+
+## Desktop boot (PC version, 2026-10-07)
+
+`games/signal/pc.html` is the Desktop boot: the same `game.py`, `app.js`, saves and `game_id` as the Classic page, in a full-window layout for wide windows with a mouse. **Never edit it by hand**: it is generated from `index.html` plus `pc-config.json` by `scripts/generate-pc-pages.py` (a test fails if it is stale). No rule, state or save change, and `game.py` and `app.js` are untouched. The only Classic edits are the `shared/layout-pref.js` tag and `GameTutorial.init(window.SIGNAL_PC_TUTORIAL_STEPS || SIGNAL_TUTORIAL_STEPS, ...)`. The static first paint and queued early taps behave exactly as in Classic (verified live: a tap made before the engine is ready is queued and replayed).
+
+- **Layout.** Top bar: back link, title, four icon buttons (Archive, Stats, Achievements, Settings) and the Menu (also opened by Esc). Under it, readout chips mirroring `#session-line` (puzzle), `#pings-text`, `#par-text` and `#marks-text` (the originals move into a hidden holder and keep updating). The stage is the board, the largest square that fits the window height (`pc.css` uses a size container, so Easy/Hard 9x9, Wide 13x13 and Big Sky 15x15 all keep square tiles), with the mode tabs (Easy / Hard / Archive / Practice) and the "receiver warming up" line above it, the message line below it and a hotkey bar (arrows, Enter, Space, D4 jump, ?, Esc). The side column holds the practice controls (only in practice), the Ping/Mark tool toggle, the ping dots, Commit / Clear / Give up, the readings and the result panel with the share button.
+- **Windows.** How to Play, Archive, Stats, Achievements, What's New, Settings and About Signal are windows. Composite windows opened from the Menu: Community leaderboard (the shared opt-in mount) and Was Signal fun? (feedback). The tagline is hidden (it is on the opening screen).
+- **Tutorial.** `pc.js` holds `SIGNAL_PC_TUTORIAL_STEPS` (8 steps: chips, board, readings, tool toggle, commit, Menu). It also replaces `window.MobileDock` with an inert stand-in, so resizing the window below 640px never lifts the answer buttons out of the side column.
+- **Notifications.** `notify` is null: Signal has no log list. Achievement toasts use the game's own top-centre toast.
+- **Known limits.** At 1024x700 the practice controls wrap onto three lines in the narrow side column and Big Sky tiles are about 22px. Shift+click marks as in Classic. On Desktop, right-click (or P on a tile) is a pencil note, not a marker. Phones and narrow windows are meant to use Classic.

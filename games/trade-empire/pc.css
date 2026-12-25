@@ -160,3 +160,66 @@ html[data-theme="light"] #ledger-ribbon { color: #1b2033; }
 /* Market Desk and Fleet Lab rows (TODO batch 2): keep the small buttons their natural size. */
 .cartel-row { display: grid; grid-template-columns: 1fr auto auto; gap: 0.4rem; }
 .cartel-row button, .exchange-order-row button, .bp-design-row button, .lab-actions button, .chain-ship-buttons button { width: auto; flex: 0 0 auto; }
+
+/* --- the interactive chart (R4-TEPC-1): the canvas takes all the room the stage has ------------------------------ */
+html[data-layout="pc"] #map-panel > #map-canvas.te-chart { width: 100%; height: auto; aspect-ratio: auto; align-self: stretch; min-height: min(22rem, 46vh); }
+/* The chart is the stage: it keeps that height, and the strips under it scroll into view on a short screen. */
+html[data-layout="pc"] #pc-stage { overflow-y: auto; }
+html[data-layout="pc"] #pc-stage > #map-panel { flex: 1 0 auto; }
+html[data-layout="pc"] #map-panel > .te-route-hint:not([hidden]), html[data-layout="pc"] #map-panel > #te-overlay-legend:not([hidden]) { display: block; margin: 0; font-size: 0.82rem; }
+#map-panel > .te-chart-controls { margin: 0; flex: 0 0 auto; gap: 0.25rem 0.6rem; }
+html[data-layout="pc"] #map-panel .te-btn { min-height: 30px; min-width: 32px; padding: 0.15rem 0.55rem; font-size: 0.74rem; }
+html[data-layout="pc"] #map-panel.te-full { position: fixed !important; inset: 0; z-index: 90; margin: 0; border-radius: 0; background: #070914; max-height: none; }
+html[data-layout="pc"][data-theme="light"] #map-panel.te-full { background: #f4f1e8; }
+html[data-layout="pc"] .te-sheet { left: auto; right: 0.8rem; bottom: 4rem; transform: none; }
+
+/* R4-TEPC-3: the ship menu */
+.te-menu { position: fixed; z-index: 700; display: grid; gap: 0.2rem; min-width: 12rem; max-width: 18rem; max-height: 80vh; overflow-y: auto;
+  background: #141726; color: #eaeaf0; border: 1px solid rgba(140, 160, 255, 0.45); border-radius: 12px; padding: 0.4rem; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6); }
+.te-menu[hidden] { display: none; }
+.te-menu .te-btn { width: 100% !important; min-height: 32px; justify-content: flex-start; text-align: left; }
+.te-menu-title { margin: 0.1rem 0.4rem; font-weight: 700; font-size: 0.82rem; }
+html[data-theme="light"] .te-menu { background: #ffffff; color: #1b2033; }
+html[data-layout="pc"] #pc-side .te-orders-button { min-height: 28px; margin-left: auto; font-size: 0.7rem; padding: 0.1rem 0.5rem; }
+html[data-layout="pc"] #pc-side .ship-header { display: flex; align-items: center; }
+
+/* R4-TEPC-4: the fleet list above the chart and the label that follows a dragged ship */
+.te-roster { display: flex; flex-wrap: wrap; gap: 0.25rem; align-items: center; flex: 0 0 auto; }
+.te-roster-title { font-size: 0.72rem; font-weight: 700; opacity: 0.8; margin-right: 0.2rem; }
+.te-chip-wrap .te-btn { cursor: grab; touch-action: none; user-select: none; }
+.te-ghost { position: fixed; z-index: 710; pointer-events: none; max-width: 18rem; background: #141726; color: #eaeaf0; font-size: 0.78rem;
+  border: 1px solid #9fe0ff; border-radius: 10px; padding: 0.35rem 0.6rem; }
+.te-ghost[hidden] { display: none; }
+
+/* R4-TEPC-5: box selection */
+#te-box { position: fixed; z-index: 300; pointer-events: none; border: 1.5px dashed #ffffff; background: rgba(159, 224, 255, 0.18); }
+#te-box[hidden] { display: none; }
+.te-selection { display: flex; flex-wrap: wrap; gap: 0.3rem 0.5rem; align-items: center; flex: 0 0 auto; font-size: 0.78rem; }
+.te-selection[hidden] { display: none; }
+.te-selection .te-form select { min-height: 30px; font-size: 0.76rem; padding: 0.1rem 0.3rem; }
+
+/* R4-TEPC-8: the route ledger ribbon (wide monitors only) */
+.te-ribbon { display: none; }
+@media (min-width: 1200px) {
+  html[data-layout="pc"] #pc-stage > .te-ribbon { display: flex; align-items: center; gap: 0.5rem; position: sticky; bottom: 0; z-index: 20; flex: 0 0 auto; margin: 0;
+    background: #141726; color: #eaeaf0; border: 1px solid rgba(140, 160, 255, 0.35); border-radius: 10px; padding: 0.2rem 0.5rem; font-size: 0.8rem; }
+  html[data-layout="pc"][data-theme="light"] #pc-stage > .te-ribbon { background: #ffffff; color: #1b2033; }
+}
+#te-ribbon-track { display: flex; overflow-x: auto; white-space: nowrap; flex: 1 1 auto; min-width: 0; scrollbar-width: thin; }
+#te-ribbon-track > div { display: flex; flex: 0 0 auto; gap: 1.5rem; padding-right: 1.5rem; }
+
+/* R4-TEPC-9: the market row a colony's Alt-click points at */
+.market-row.te-here { outline: 2px solid #9fe0ff; outline-offset: 2px; border-radius: 10px; }
+
+/* R4-TEPC-10: the save-file window */
+#te-files { position: fixed; z-index: 650; inset: 8vh 0 auto 0; margin: 0 auto; width: min(44rem, calc(100vw - 2rem)); max-height: 80vh; overflow-y: auto; box-sizing: border-box;
+  background: #141726; color: #eaeaf0; border: 1px solid rgba(140, 160, 255, 0.45); border-radius: 14px; padding: 0.9rem 1rem; box-shadow: 0 16px 48px rgba(0, 0, 0, 0.65); text-align: left; }
+#te-files[hidden] { display: none; }
+#te-files ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+.te-files-head { display: flex; justify-content: space-between; align-items: center; }
+.te-files-head h2 { margin: 0; font-size: 1.05rem; }
+.te-file { display: flex; gap: 0.7rem; align-items: center; border: 1px solid rgba(140, 160, 255, 0.22); border-radius: 10px; padding: 0.35rem 0.5rem; font-size: 0.82rem; }
+.te-file-thumb { width: 96px; height: 60px; flex: 0 0 auto; border-radius: 6px; background: #0b0d18; }
+.te-file-text { flex: 1 1 auto; min-width: 0; }
+.te-file-actions { display: flex; gap: 0.3rem; flex: 0 0 auto; }
+html[data-theme="light"] #te-files { background: #ffffff; color: #1b2033; }

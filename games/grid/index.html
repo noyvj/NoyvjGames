@@ -74,6 +74,10 @@
 <link rel="stylesheet" href="style-5-extras.css">
 <link rel="stylesheet" href="style-6-features.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="grid-tools.css">
+<link rel="stylesheet" href="deck.css">
+<link rel="stylesheet" href="looks.css">
+<link rel="stylesheet" href="mobile.css">
   <link rel="stylesheet" href="../../shared/theme-light-games.css">
   <script src="../../shared/theme.js" data-floating-toggle></script>
   <script src="../../shared/lite-mode.js"></script>
@@ -96,14 +100,12 @@
 <script src="../../shared/mobile-dock.js"></script>
 <script src="../../shared/confirm-dialog.js"></script>
 <script src="settings.js"></script>
-<!-- GC-2b: the career upgrade tree is drawn by the shared skill-tree widget (rules in shared/skill_tree.py, loaded below). -->
 <link rel="stylesheet" href="../../shared/skill-tree.css">
 <link rel="stylesheet" href="../../shared/sandbox-mode.css">
 <script src="../../shared/skill-tree.js"></script>
 <!-- AdSense: placeholder client ID until application is approved -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<!-- C-24: printing the page prints just the Run Summary (scenario, grade, resilience, career points), plain dark-on-white. -->
 <link rel="stylesheet" href="../../shared/print-summary.css" media="print">
 <link rel="stylesheet" href="../../shared/a11y.css">
 <link rel="stylesheet" href="../../shared/touch-targets.css">
@@ -135,27 +137,26 @@
       <button id="career-toggle-button" class="secondary" type="button">🎖️ Career</button>
       <button id="settings-toggle-button" class="secondary" type="button">⚙️ Settings</button>
       <button id="sandbox-toggle-button" class="secondary" type="button" data-sandbox-toggle title="Try anything on a practice grid: no fail states, every upgrade on, nothing saved. Your real game is untouched.">🧪 Practice sandbox</button>
+      <button id="strategy-toggle-button" class="secondary" type="button" data-strategy-toggle>💡 Strategy notes</button>
+      <button id="watch-toggle-button" class="secondary" type="button" data-watch-toggle title="A copy of your grid runs itself slowly. Yours is not changed or saved over.">👁 Watch mode</button>
     </div>
-    <!-- C-10: difficulty presets -- one choice that sets steeper demand, weather variability and the starting scenario together. -->
     <div class="difficulty-preset-row">
       <label class="difficulty-preset-label">Difficulty preset:
         <select id="difficulty-preset-select" aria-label="Difficulty preset">
-          <option value="relaxed">Relaxed</option>
-          <option value="standard" selected>Standard</option>
-          <option value="operator">Operator</option>
+          <option value="relaxed">Relaxed (Easy)</option>
+          <option value="standard" selected>Standard (Normal)</option>
+          <option value="operator">Operator (Hard)</option>
           <option value="custom" disabled>Custom</option>
         </select>
       </label>
-      <p class="comparison-message difficulty-preset-help">Relaxed: greenfield start, steady demand, no weather swings. Standard: the default. Operator: steeper demand and weather variability. The starting scenario can only change before you build or advance a round.</p>
+      <p class="comparison-message difficulty-preset-help">Choose before you start. Relaxed is Easy: greenfield start with extra funds, steady demand, no weather swings. Standard is Normal, the default. Operator is Hard: steeper demand and weather variability. The starting scenario can only change before you build or advance a round.</p>
       <p id="difficulty-preset-note" class="comparison-message"></p>
-      <!-- Z-5c: "Today's run" (shared/seed.js): the UTC date's seed for a fresh run, the same for everyone that day. -->
       <div id="todays-run-slot"></div>
       <p id="todays-run-note" class="comparison-message" role="status"></p>
       <p id="daily-grid-status" class="comparison-message" hidden></p>
       <p id="daily-grid-history" class="comparison-message" hidden></p>
       <details class="run-setup-details">
         <summary>Run setup: loadout, seed, Ironman</summary>
-      <!-- GC-2b: starting loadout (bought in the Career upgrade tree), the run seed, and the opt-in Ironman toggle (GC-21). -->
       <label class="difficulty-preset-label">Starting loadout:
         <select id="start-option-select" aria-label="Starting loadout">
           <option value="none" selected>None</option>
@@ -197,7 +198,6 @@
       </label>
       <p id="rank-theme-note" class="comparison-message" role="status"></p>
       <button id="career-finish-button" class="secondary" type="button" title="Bank this run's career points and start a fresh grid. Career points, perks and achievements are kept.">Finish run &amp; bank points</button>
-      <!-- GC-2b / GC-1 / GC-11: the operator upgrade tree (Operations, Projects, Starting loadout, Meteorology). -->
       <p id="career-tree-summary" class="comparison-message"></p>
       <div id="career-tree" class="career-tree"></div>
       <!-- C-1: run history library with stacked comparison charts. -->
@@ -234,9 +234,6 @@
       </details>
     </div>
     <div id="howto-panel" class="section" hidden></div>
-    <!-- Settings panel (site-wide goal, planning/TODO.md): text-scale + reduced-motion,
-         consolidated into one panel per settings.js. A browser preference, not game
-         state -- see settings.js's own header comment. -->
     <div id="settings-panel" class="section settings-panel" hidden>
       <h2 class="settings-panel-heading">Display Settings</h2>
       <div class="settings-row">
@@ -253,7 +250,6 @@
           Reduce motion (disables animations/transitions)
         </label>
       </div>
-      <!-- Display choices kept in game.py (grid_prefs_v1); like the two above they are a browser preference, never part of a save. -->
       <div class="settings-row">
         <label class="settings-checkbox-label" for="pref-coach">
           <input type="checkbox" id="pref-coach">
@@ -326,15 +322,8 @@
       </div>
     </div>
     <div id="achievements-panel" class="section achievements-panel" hidden></div>
-    <!-- "What's New" changelog panel (site-wide goal, planning/TODO.md, origin K16):
-         newest-first highlights pulled from CLAUDE.md's own milestone table, not a
-         full duplicate of the dev logs. Same hidden-until-opened .section idiom as
-         achievements/settings above. -->
     <div id="changelog-panel" class="section changelog-panel" hidden></div>
     <div id="summary-panel" class="section summary-panel print-summary" hidden></div>
-    <!-- TODO-C17: weather-event log, narrating how Weather Variability actually
-         affected renewable output round to round -- same hidden-until-opened
-         .section idiom as changelog/achievements above. -->
     <div id="weather-log-panel" class="section changelog-panel" hidden></div>
 
     <div id="achievement-toast" class="achievement-toast" hidden>
@@ -356,11 +345,9 @@
       <div class="grid-visual-wire grid-visual-wire--mid grid-visual-wire--1"></div>
       <div class="grid-visual-wire grid-visual-wire--mid grid-visual-wire--2"></div>
       <div class="grid-visual-current"></div>
-      <!-- C-23: a short picture after Advance Round (sun arc, wind streaks, the demand curve drawing itself) laid over this scene; decoration only. -->
       <div id="round-animation" class="round-animation" hidden></div>
     </div>
 
-    <!-- GC-8: the city the grid serves: buildings light as demand is met, dim after a brownout, haze with emissions. Switch off in Settings. -->
     <p id="ribbon-note" class="callout ribbon-note" role="status" hidden></p>
     <div id="skyline-strip" class="skyline-strip">
       <div id="skyline-graphic" class="skyline-graphic"></div>
@@ -368,7 +355,6 @@
     </div>
 
     <details id="bench-panel" class="section"><summary>Power line bench</summary><label for="bench-voltage">Voltage (kV)</label><input type="range" id="bench-voltage" min="11" max="400" step="1" value="110"><label for="bench-current">Current (A)</label><input type="range" id="bench-current" min="100" max="2000" step="50" value="500"><label for="bench-distance">Distance (km)</label><input type="range" id="bench-distance" min="10" max="500" step="10" value="100"><p id="bench-readout" class="comparison-message" role="status">Move a slider to see how much power the line loses.</p></details>
-    <!-- C-13: three named run slots kept in this browser (no sign-in); each slot holds a whole run with its own scenario. -->
     <details id="slots-panel" class="slots-panel">
       <summary>Run slots (this browser)</summary>
       <div class="slots-row">
@@ -388,7 +374,6 @@
       <p id="slot-status" class="comparison-message" role="status"></p>
     </details>
 
-    <!-- C-11: the grid as a single-line schematic (generators, bus, demand block, battery tank); the button saves it as a PNG. -->
     <details id="schematic-panel" class="schematic-panel">
       <summary>Grid schematic (single line)</summary>
       <div id="schematic-graphic" class="schematic-graphic"></div>
@@ -397,7 +382,6 @@
       <p id="schematic-save-status" class="comparison-message" role="status"></p>
     </details>
 
-    <!-- C-27: sandbox balance sliders. Hidden except in the practice sandbox, where they never count for career points, achievements or community stats. -->
     <details id="sandbox-balance" class="sandbox-balance" hidden open>
       <summary>Sandbox balance (practice only)</summary>
       <div class="sandbox-balance-row">
@@ -440,12 +424,10 @@
       <p id="round-display" class="status-line">Round 1</p>
       <p id="demand-display" class="status-line">Demand: 100</p>
       <p id="electrification-display" class="callout" hidden></p>
+      <div id="deck-notices" role="status"></div>
       <!-- C27: emergency-response scenario status (only shown in that scenario) -->
       <p id="emergency-status-display" class="callout" hidden></p>
       <p id="boss-display" class="callout" hidden></p>
-      <!-- TODO-C7: demand response -- a fourth lever, trimming demand growth
-           itself instead of building capacity to meet whatever it turns out
-           to be. -->
       <p id="demand-response-level-display" class="status-line">Demand response: not yet invested</p>
       <button id="demand-response-button" class="secondary" type="button">Invest in Demand Response</button>
       <!-- GC-21: free undo of the last build this round (off in Ironman). -->
@@ -462,8 +444,6 @@
       <!-- GC-11: Peek forecast (Meteorology branch of the upgrade tree). -->
       <button id="peek-forecast-button" class="secondary" type="button" hidden>Peek forecast</button>
       <p id="peek-forecast-display" class="comparison-message"></p>
-      <!-- TODO-C19: policy lever -- an occasional opt-in choice, offered
-           periodically, shifting the build-cost curve temporarily. -->
       <p id="active-policy-display" class="comparison-message" hidden></p>
       <div id="policy-lever-banner" class="callout" hidden>
         A policy lever is on the table this round.
@@ -485,7 +465,6 @@
       <p id="capacity-display" class="status-line">Capacity: 0</p>
       <p id="emissions-display" class="status-line">Emissions: 0</p>
       <div class="meter"><div id="emissions-bar" class="meter-fill meter-fill--emissions"></div></div>
-      <!-- GC-28: supply against demand as a needle gauge; the needle overshoots and settles, spikes into the short zone after a brownout. Effects switch off in Settings. -->
       <div id="needle-gauge" class="needle-gauge needle-gauge--short">
         <svg id="needle-gauge-graphic" class="needle-gauge-svg" viewBox="0 0 200 118" role="img" aria-label="Supply against demand gauge">
           <path d="M 20.0 100.0 A 80 80 0 0 1 140.0 30.7" class="needle-zone needle-zone--short" />
@@ -533,7 +512,7 @@
       <details id="autopilot-panel" class="section"><summary id="autopilot-summary">Autopilot</summary><p id="autopilot-text" class="comparison-message" role="status"></p><button id="autopilot-rule-1-plant" class="secondary" type="button" hidden>Loading...</button><button id="autopilot-rule-1-reserve" class="secondary" type="button" hidden>Loading...</button><button id="autopilot-rule-2-plant" class="secondary" type="button" hidden>Loading...</button><button id="autopilot-rule-2-reserve" class="secondary" type="button" hidden>Loading...</button><button id="autopilot-rule-3-plant" class="secondary" type="button" hidden>Loading...</button><button id="autopilot-rule-3-reserve" class="secondary" type="button" hidden>Loading...</button><button id="autopilot-run-button" class="secondary" type="button">Loading...</button></details>
       <details id="campaign-panel" class="section"><summary id="campaign-summary">Campaign</summary><p id="campaign-text" class="comparison-message" role="status"></p><button id="campaign-level-button" class="secondary" type="button">Loading...</button><button id="campaign-leave-button" class="secondary" type="button" hidden>Leave the level (start a fresh run)</button><p id="campaign-share-text" class="comparison-message" hidden></p><button id="campaign-copy-button" class="secondary" type="button" hidden>Copy result</button></details>
       <details id="custom-panel" class="section"><summary id="custom-summary">Custom scenario</summary><p id="custom-note" class="comparison-message" role="status"></p><label for="custom-funds" id="custom-funds-out"></label><input type="range" id="custom-funds" min="100" max="1000" step="50" value="500"><label for="custom-demand" id="custom-demand-out"></label><input type="range" id="custom-demand" min="60" max="300" step="10" value="100"><label for="custom-growth" id="custom-growth-out"></label><input type="range" id="custom-growth" min="5" max="20" step="1" value="10"><label for="custom-coal" id="custom-coal-out"></label><input type="range" id="custom-coal" min="0" max="8" step="1" value="0"><label for="custom-gas" id="custom-gas-out"></label><input type="range" id="custom-gas" min="0" max="8" step="1" value="0"><label for="custom-solar" id="custom-solar-out"></label><input type="range" id="custom-solar" min="0" max="8" step="1" value="0"><label for="custom-wind" id="custom-wind-out"></label><input type="range" id="custom-wind" min="0" max="8" step="1" value="0"><label><input type="checkbox" id="custom-weather"> Weather variability</label><button id="custom-apply-button" class="secondary" type="button">Start with these settings</button><label for="custom-name">Name</label><input type="text" id="custom-name" maxlength="24"><button id="custom-save-button" class="secondary" type="button">Save by name</button><label for="custom-saved">Saved</label><select id="custom-saved"></select><button id="custom-delete-button" class="secondary" type="button">Delete</button><label for="custom-code">Share code</label><input type="text" id="custom-code" spellcheck="false"><button id="custom-copy-button" class="secondary" type="button">Copy code</button><button id="custom-load-button" class="secondary" type="button">Use pasted code</button></details>
-      <details id="replay-panel" class="section"><summary id="replay-summary">Replay code</summary><p id="replay-note" class="comparison-message" role="status"></p><label for="replay-code">Code</label><input type="text" id="replay-code" spellcheck="false"><button id="replay-make-button" class="secondary" type="button">Make a code from this run</button><button id="replay-copy-button" class="secondary" type="button">Copy code</button><button id="replay-watch-button" class="secondary" type="button">Watch this code</button><input type="range" id="replay-slider" min="1" max="1" value="1" step="1" aria-label="Replay round" hidden><p id="replay-readout" class="comparison-message" role="status" hidden></p><p id="replay-result" class="comparison-message" hidden></p></details>
+      <details id="replay-panel" class="section"><summary id="replay-summary">Replay code</summary><p id="replay-note" class="comparison-message" role="status"></p><label for="replay-code">Code</label><input type="text" id="replay-code" spellcheck="false"><button id="replay-make-button" class="secondary" type="button">Make a code from this run</button><button id="replay-copy-button" class="secondary" type="button">Copy code</button><button id="replay-watch-button" class="secondary" type="button">Watch this code</button><div id="run-share"></div><input type="range" id="replay-slider" min="1" max="1" value="1" step="1" aria-label="Replay round" hidden><p id="replay-readout" class="comparison-message" role="status" hidden></p><p id="replay-result" class="comparison-message" hidden></p></details>
       <details id="compare-panel" class="section"><summary id="compare-summary">Compare two runs</summary><div id="compare-body"></div></details>
       <details id="scrub-panel" class="section"><summary>Look back at past rounds</summary><label for="scrub-slider">Round</label><input type="range" id="scrub-slider" min="1" max="1" value="1" step="1"><p id="scrub-readout" class="comparison-message" role="status">No rounds played yet.</p></details>
       <details id="round-recap" class="round-recap">
@@ -541,7 +520,6 @@
         <p id="round-recap-body" class="round-recap-body"></p>
       </details>
       <p class="meter-label">Trend graph</p>
-      <!-- C-12: choose which lines the graph shows (the best-round diamond always stays); GC-9: the ghost of your best earlier run; C-19: a table view of every chart. -->
       <fieldset id="trend-controls" class="trend-controls">
         <legend>Lines on the graph</legend>
         <label class="trend-check"><input type="checkbox" id="trend-show-emissions"><svg class="trend-swatch" viewBox="0 0 24 6" aria-hidden="true"><line x1="0" y1="3" x2="24" y2="3" class="trend-line trend-line--emissions" /></svg> Emissions</label>
@@ -557,7 +535,6 @@
       <p id="trend-graph-message" class="comparison-message">Not enough rounds yet to show an emissions/cost trend.</p>
       <p id="trend-ghost-note" class="comparison-message" hidden></p>
       <p id="global-comparison-message" class="comparison-message">Not enough rounds yet to compare against the global average.</p>
-      <!-- C21: the shadow grid: a non-interactive twin on a different starting scenario that copies your moves. -->
       <p class="meter-label">Shadow grid (compare your choices from a different start)</p>
       <select id="shadow-select" aria-label="Shadow grid starting scenario">
         <option value="off">Off</option>
@@ -578,7 +555,7 @@
       <p id="real-grid-verdict" class="comparison-message"></p>
       <div id="real-grid-table" class="shadow-table"></div>
       <p id="real-grid-source" class="comparison-message" hidden></p>
-      <details id="capacity-factor-panel" class="info-toggle"><summary>Nameplate against what plants really deliver</summary><div id="capacity-factor-table" class="shadow-table"></div><p id="capacity-factor-source" class="comparison-message"></p></details>
+      <details id="capacity-factor-panel" class="capacity-panel"><summary>Nameplate against what plants really deliver</summary><div id="capacity-factor-table" class="shadow-table"></div><p id="capacity-factor-source" class="comparison-message"></p></details>
       <p id="renewable-blurb" class="comparison-message" hidden></p>
       <!-- C3: regional grid -- a lighter multi-grid mode, one-way like the sister-settlement pattern. -->
       <p class="meter-label">Regional grid (share your spare capacity)</p>
@@ -793,8 +770,6 @@
               <option value="8">Every 8 rounds</option>
             </select>
           </label>
-          <!-- C9: storage arbitrage -- choose each round whether the batteries bank surplus,
-               sell into a shortfall, or sit idle. Only usable once a battery is built. -->
           <div class="arbitrage-controls">
             <button id="arbitrage-mode-button" class="secondary" type="button" disabled>Storage: Idle</button>
             <details class="info-toggle"><summary>i</summary><p>Storage arbitrage: in Charge mode, batteries bank surplus generation (power above demand that would otherwise earn nothing), losing 15% in the round trip. In Discharge mode they sell stored power into a shortfall at a 1.5x peak price. Storage holds twice the battery fleet's capacity and moves at most the fleet's capacity per round. It never changes emissions or disruption risk.</p></details>
@@ -805,20 +780,13 @@
     </div>
     <p class="context-blurb battery-context-blurb">Battery storage doesn't generate power — it buffers renewable output when the weather isn't cooperating. It only matters with Weather Variability turned on above; without real intermittency to buffer, there's nothing for it to do.</p>
 
+    <details id="supplychart-panel" class="section supplychart-panel" open><summary>Supply against demand</summary><div id="supplychart-body"></div></details>
     <div id="plant-mix" class="section">
       <p class="meter-label">Plant Mix
         <details class="info-toggle"><summary>i</summary><p>Share of your grid's total generation capacity coming from each plant type, right now.</p></details>
       </p>
-      <!-- UI decluttering pass (planning/TODO.md closing task): the six
-           composition bars are supplementary monitoring info (redundant
-           with the per-plant counts already visible in #plants), not
-           something a player needs at a glance to decide this round's
-           build/retire/maintain actions -- so they're tucked behind a
-           block-level <details>, same zero-JS pattern as Tide's own
-           .ticker-history-toggle. Collapsed by default. -->
       <details class="mix-breakdown-toggle">
         <summary>Show breakdown</summary>
-        <!-- C-4: hover or focus a bar to see that plant type's share of capacity, revenue and emissions, and highlight its row. -->
         <p id="mix-hover-readout" class="comparison-message mix-hover-readout" aria-live="polite">Hover or focus a bar to see that plant type's share of capacity, revenue and emissions.</p>
         <!-- C-19: the same numbers as a plain table when "Show charts as tables" is on. -->
         <div id="mix-table" class="chart-table-wrap" hidden></div>
@@ -868,13 +836,17 @@
     </div>
 
     <!-- B-7: the game's own screen-reader live region; used only when shared/announcer.js is not on the page. -->
+    <div id="grid-view-data" hidden></div>
     <div id="sr-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
     <button id="advance-round-button" class="primary">Advance Round</button>
-    <!-- GC-17: play up to five rounds in one click, stopping at the first disruption, breakdown or policy offer. -->
     <button id="auto-advance-button" class="secondary" type="button">Auto-advance up to 5 rounds</button>
     <p id="auto-advance-status" class="comparison-message" hidden></p>
     <details id="autoplan-panel" class="section"><summary>Auto-plan (one suggested build)</summary><p id="autoplan-text" class="comparison-message"></p><button id="autoplan-build-button" class="primary" type="button">Build the suggestion</button></details>
 
+    <div id="deck-city" class="deck-mount"></div>
+    <div id="deck-plants" class="deck-mount"></div>
+    <div id="deck-goals" class="deck-mount"></div>
+    <div id="deck-play" class="deck-mount"></div>
     <div id="feedback-prompt" class="section">
       <p class="feedback-question">Did this change how you think about energy transition &amp; emissions?</p>
       <div class="feedback-buttons">
@@ -900,18 +872,28 @@
 
   <script src="tutorial-steps.js"></script>
   <script src="community-compare.js"></script>
+  <script src="grid-view.js"></script>
+  <script src="supply-chart.js"></script>
+  <script src="pc-plants.js"></script>
+  <script src="pc-keys.js"></script>
+  <script src="pc-layouts.js"></script>
+  <script src="pc-map.js"></script>
+  <script src="mobile-strip.js"></script>
+  <script src="mobile-sheet.js"></script>
+  <script src="mobile-warning.js"></script>
+  <script src="mobile-cards.js"></script>
+  <script src="mobile-home.js"></script>
+  <script src="mobile-weather.js"></script>
+  <script src="mobile-gauges.js"></script>
+  <script src="mobile-chart.js"></script>
   <script src="boot.js"></script>
-  <!--
-    SAVE-BUTTON-INTEGRATION.md: shared save widget, same drop-in used by
-    every game. game.py exposes get_state()/load_state(); the widget
-    itself is untouched per-game.
-  -->
   <script src="../../shared/seed.js"></script>
   <script src="todays-run.js"></script>
   <script src="../../shared/hub-auth.js"></script>
   <script src="../../shared/save-widget.js" data-game-id="grid"></script>
-  <!-- Z-18: the practice sandbox toggle and its banner (rules live in game.py: sandbox_enter / sandbox_leave / sandbox_is_active). -->
   <script src="../../shared/sandbox-mode.js" data-game-id="grid"></script>
+  <script src="../../shared/watch-mode.js" data-game-id="grid" data-seconds="5"></script>
+  <script src="../../shared/strategy-notes.js" data-game-id="grid"></script>
   <script src="../../shared/opening-screen.js" data-game-id="grid" data-tagline="Run a power grid through rising demand and aging infrastructure." data-game-name="Grid"></script>
   <script src="../../shared/announcer.js"></script>
   <script src="../../shared/last-played.js" data-game-id="grid"></script>
@@ -926,8 +908,6 @@
   <script src="summary-print-and-schematic-save.js"></script>
   <script src="../../shared/story-toggle.js" data-game-id="grid" data-story-selectors="#story-chapters"></script>
   <script src="../../shared/story-chapters.js" data-game-id="grid" data-story="story.json"></script>
-  <!-- Z4 (site-wide goal): "?" shows a keyboard-shortcuts help overlay,
-       Esc closes whichever panel is open. See shared/keyboard-shortcuts.js. -->
   <script src="../../shared/keyboard-shortcuts.js"></script>
   <script src="shortcuts.js"></script>
   <script>
@@ -935,6 +915,9 @@
       navigator.serviceWorker.register("../../sw.js");
     }
   </script>
+  <script src="../../shared/offline-status.js" data-game-id="grid"></script>
   <script src="feedback.js"></script>
+  <script src="../../shared/run-code.js"></script>
+  <script>window.NoyvjRunCode && NoyvjRunCode.mountShare("#run-share", { game: "grid", py: ["grid_replay_ui", "make_code"] });</script>
 </body>
 </html>

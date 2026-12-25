@@ -128,11 +128,13 @@
     { id: "camera-closeup", label: "Camera: close-up", def: "2" },
     { id: "camera-aerial", label: "Camera: aerial", def: "3" },
     { id: "camera-isometric", label: "Camera: isometric", def: "4" },
-    { id: "screensaver", label: "Screensaver on or off", def: "s" },
+    // On the Desktop page S moves the camera (pc-camera.js), so the screensaver starts on V there.
+    { id: "screensaver", label: "Screensaver on or off", def: window.NOYVJ_LAYOUT === "pc" ? "v" : "s" },
     { id: "help", label: "Show or hide the shortcut list", def: "?" },
   ];
   var keyBindings = {};
   var keyListeners = [];
+  var RESERVED = window.NOYVJ_LAYOUT === "pc" ? ["w", "a", "s", "d", "q", "e"] : [];
 
   function normaliseKey(key) {
     if (typeof key !== "string" || key.length !== 1) return null;
@@ -154,7 +156,7 @@
       var used = {};
       KEY_ACTIONS.forEach(function (a) {
         var key = normaliseKey(raw[a.id]);
-        if (key && !used[key]) { out[a.id] = key; used[key] = true; }
+        if (key && !used[key] && RESERVED.indexOf(key) < 0) { out[a.id] = key; used[key] = true; }
       });
       // A partly bad file must not leave two actions on one key: fall back whole.
       var seen = {};
@@ -194,6 +196,7 @@
     var k = normaliseKey(key);
     var known = KEY_ACTIONS.some(function (a) { return a.id === action; });
     if (!known || !k) return { ok: false, reason: "That key cannot be used for a shortcut." };
+    if (RESERVED.indexOf(k) >= 0) return { ok: false, reason: "W, A, S, D, Q and E move the camera on this page." };
     var owner = actionFor(k);
     if (owner && owner !== action) {
       var label = KEY_ACTIONS.filter(function (a) { return a.id === owner; })[0].label;
@@ -238,6 +241,12 @@
       add(["camera-overview", "camera-closeup", "camera-aerial", "camera-isometric"].map(function (id) { return labelOfKey(keyBindings[id]); }),
         "camera: overview, close-up, aerial, isometric");
       add([labelOfKey(keyBindings.screensaver)], "screensaver on or off (Esc or a click leaves it)");
+      if (RESERVED.length) {
+        add(["W", "A", "S", "D"], "move the camera (Shift is faster)");
+        add(["Q", "E"], "turn the camera");
+        add(["Ctrl", "K"], "search buildings, research, people and eras (Command+K on a Mac)");
+        add(["F1", "F2", "F3"], "window layouts: Builder, Council, Archive");
+      }
       add(["Esc"], "close this list");
     }
     var bar = document.getElementById("pc-hintbar");
@@ -436,4 +445,64 @@
     MIN_SCALE: MIN_SCALE,
     MAX_SCALE: MAX_SCALE,
   };
+})();
+
+// AN-17 (shared/difficulty.js): the start choice maps onto what Continuum already has. Hard is the existing Hard Mode
+// switch (K18), Easy adds a short method tip, Normal is neither. No number, rule or save field is new.
+(function () {
+  "use strict";
+  function watchDifficulty() {
+    const api = window.NoyvjDifficulty;
+    const button = document.getElementById("hard-mode-toggle-button");
+    if (!api || !button || !document.getElementById("difficulty-slot")) return;
+    if (!window.pyodide || !window.pyodide.globals.get("get_state") || button.textContent.indexOf("Hard Mode") === -1) {
+      setTimeout(watchDifficulty, 300);
+      return;
+    }
+    const py = function (code) { return window.pyodide.runPython(code); };
+    const hardOn = function () { return button.classList.contains("active"); };
+    const inChallenge = function () {
+      return !!py("import challengerun, continuum_runstate\nchallengerun.active(continuum_runstate.campaign.ui) is not None");
+    };
+    function tip() {
+      const line = document.getElementById("method-tip");
+      line.hidden = api.get("continuum") !== "easy";
+    }
+    let syncing = false;
+    function mirror() {   // the settings switch, a loaded save or a new settlement may say otherwise
+      syncing = true;
+      if (hardOn()) api.set("continuum", "hard", { force: true });
+      else if (api.get("continuum") === "hard") api.set("continuum", "normal", { force: true });
+      syncing = false;
+      tip();
+    }
+    // A stored Hard choice applies to a settlement that has not advanced a season yet; otherwise show what is set.
+    if (api.get("continuum") === "hard" && !hardOn() && py("import continuum_runstate\ncontinuum_runstate.state.season") <= 1) button.click();
+    mirror();
+
+    const ui = api.mount("#difficulty-slot", {
+      game: "continuum", collapsible: true,
+      descriptions: {
+        easy: "A short method tip about what to look at before you advance a season.",
+        normal: "The game as designed.",
+        hard: "Hard Mode: tighter sustainability penalties and higher score thresholds. It is the same switch as in Settings.",
+      },
+      note: "Normal is the game as designed. Every era and achievement is open there, and you can change your mind at any time.",
+    });
+    if (!ui) return;
+    if (window.NOYVJ_LAYOUT === "pc") ui.element.querySelector("details").open = false;   // the Desktop page does not scroll
+    api.setGuard("continuum", function (next) {
+      if (next && (next === "hard") !== hardOn() && inChallenge()) {
+        return { allowed: false, reason: "" };   // a challenge run fixes Hard Mode so its par stays comparable
+      }
+      return true;
+    });
+    api.onChange(function (d) {
+      if (d.game !== "continuum") return;
+      if (!syncing && (d.level === "hard") !== hardOn()) button.click();
+      tip();
+    });
+    new MutationObserver(mirror).observe(button, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+  }
+  window.addEventListener("load", watchDifficulty);
 })();

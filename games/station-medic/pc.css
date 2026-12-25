@@ -75,3 +75,22 @@ html[data-layout="pc"] .pinned-chart { position: relative; width: 18rem; height:
 html[data-layout="pc"] .pinned-chart h3 { margin: 0 0 0.25rem; font-size: 0.95rem; padding-right: 4.5rem; }
 html[data-layout="pc"] .pinned-chart p { margin: 0.2rem 0; }
 html[data-layout="pc"] .pinned-close { position: absolute; top: 0.3rem; right: 0.4rem; min-height: 32px; padding: 0.1rem 0.6rem; font-size: 0.8rem; }
+
+/* R4-SMPC-1: named scan and treatment chips to drag onto a patient's bed (words and dashed borders, not colour alone) */
+html[data-layout="pc"] .job-row { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.3rem 0; }
+html[data-layout="pc"] .job-chip { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 36px; padding: 0.2rem 0.6rem; font-size: 0.85rem; cursor: grab; }
+html[data-layout="pc"] .job-chip.empty { border-style: dashed; opacity: 0.7; }
+html[data-layout="pc"] .job-chip[aria-pressed="true"] { outline: 3px solid var(--focus); outline-offset: 1px; font-weight: 700; }
+html[data-layout="pc"] .patient.job-ok, html[data-layout="pc"] .bedside.job-ok { outline: 3px solid var(--accent); outline-offset: 2px; }
+html[data-layout="pc"] .patient.job-no { opacity: 0.6; }
+html[data-layout="pc"] .job-mark { font-size: 0.72rem; font-weight: 800; border: 1px solid currentColor; border-radius: 6px; padding: 0 0.35rem; }
+html[data-layout="pc"] .patient.job-no .job-mark { border-style: dashed; }
+
+/* R4-SMPC-6: the history list. The current step has a solid thick border and says so; waiting steps are dashed and say so. */
+html[data-layout="pc"] .history-list { list-style: none; margin: 0.3rem 0 0; padding: 0.15rem; max-height: 14rem; overflow-y: auto; display: grid; gap: 0.25rem; }
+html[data-layout="pc"] .history-step { display: flex; flex-direction: column; align-items: flex-start; text-align: left; width: 100%; min-height: 36px; padding: 0.2rem 0.6rem; }
+html[data-layout="pc"] .history-step[aria-current="step"] { border: 3px solid var(--accent); }
+html[data-layout="pc"] .history-step.ahead { border-style: dashed; }
+html[data-layout="pc"] .history-text { font-weight: 700; font-size: 0.85rem; }
+html[data-layout="pc"] .history-note { font-size: 0.75rem; color: var(--muted); }
+html[data-layout="pc"] .history-state { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; }

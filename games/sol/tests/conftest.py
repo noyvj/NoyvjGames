@@ -239,6 +239,7 @@ ELEMENT_IDS = [
     "research-bar",
     "research-status",
     "research-node-list",
+    "research-fork-list",
     # Views
     "earth-view",
     "mars-view",

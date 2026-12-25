@@ -131,6 +131,14 @@ button[aria-disabled="true"]:hover { border-color: var(--edge); }
 .settings-row input[type="checkbox"] { width: 1.25rem; height: 1.25rem; accent-color: var(--btn-primary); vertical-align: middle; }
 .text-size-control { display: inline-flex; gap: 0.3rem; }
 
+/* Planet 4's wall: a lit tile is solid-edged and dotted, an unlit one dashed, so it never rests on colour. */
+.tile-wall { display: flex; flex-wrap: wrap; gap: 0.3rem; min-height: 1.4rem; }
+.tile { width: 1.4rem; height: 1.4rem; border: 2px dashed var(--line); border-radius: 4px; box-sizing: border-box; display: inline-block; }
+.tile.lit { border: 2px solid var(--edge); background: radial-gradient(circle, var(--text) 35%, var(--surface) 40%); }
+.glyph.number { border-bottom: 3px double var(--edge); }
+.message .glyph { margin-right: 0.5rem; }
+.placed { display: inline-flex; gap: 0.3rem; align-items: center; min-width: 7rem; }
+
 /* Two columns on a wide window, one column in the Classic layout. The wrappers do nothing until pc.css styles them. */
 .planet-cols, .planet-col { display: block; }
 
@@ -379,3 +387,128 @@ html[data-sign-keyboard="off"] .sign-keyboard { display: none !important; }
 .evidence-fragment { font-style: italic; color: var(--muted); margin-bottom: 0.4rem; font-size: 0.9rem; }
 .evidence-input { width: 100%; padding: 0.35rem 0.5rem; border-radius: 6px; border: 1px solid var(--edge); background: var(--panel); color: var(--text); font: inherit; box-sizing: border-box; }
 html[data-reduced-motion="true"] .evidence-pin { transition: none; }
+.sender-cases { display: grid; gap: 0.8rem; margin: 0.5rem 0; }
+.sender-case { border: 1px dashed var(--edge); border-radius: 8px; padding: 0.6rem; background: var(--surface); overflow-wrap: anywhere; }
+.sender-case.solved { border-style: solid; }
+.sender-case h3 { margin: 0 0 0.3rem; font-size: 1rem; }
+.sender-fragments { padding-left: 1.4rem; }
+.sender-fragments li { margin: 0.4rem 0; }
+.sender-fragments .message { max-width: 100%; vertical-align: middle; }
+.sender-case fieldset { border: 0; padding: 0; margin: 0 0 0.5rem; min-width: 0; }
+.sender-choice { display: flex; gap: 0.5rem; align-items: flex-start; min-height: 44px; padding: 0.25rem 0; }
+.sender-choice input { flex: none; width: 1.1rem; height: 1.1rem; margin-top: 0.2rem; }
+
+/* R4-LEMO-7: progress card on the home (opening) screen, phones only */
+.lexis-home-card { display: none; }
+@media (max-width: 600px) {
+  #opening-screen .lexis-home-card { display: block; text-align: left; padding: 0.6rem 0.8rem; border: 1px solid rgba(140, 160, 255, 0.35); border-radius: 12px; background: rgba(140, 160, 255, 0.07); }
+  .lexis-home-card dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin: 0; }
+  .lexis-home-card dl > div:last-child { grid-column: 1 / -1; }
+  .lexis-home-card dt { font-size: 0.75rem; opacity: 0.75; }
+  .lexis-home-card dd { margin: 0; font-weight: 700; font-size: 1.1rem; overflow-wrap: anywhere; }
+  .lexis-home-card dl > div:last-child dd { font-size: 0.9rem; font-weight: 600; }
+}
+
+/* R4-PX-5: the contact goals, always in view. A met goal is worded "done", ticked and solid-edged. */
+.contact-goals { list-style: none; margin: 0.5rem 0; padding: 0; display: grid; gap: 0.35rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+.contact-goals button { width: 100%; height: 100%; text-align: left; font-size: 0.8rem; border-style: dashed; }
+.contact-goals button.goal-done { border-style: solid; }
+.contact-goals button[aria-current="true"] { border-width: 2px; }
+.contact-goals button[aria-disabled="true"] { opacity: 0.65; cursor: default; }
+
+/* R4-PX-7: the hail every world opens with. */
+.hail { margin: 0.4rem 0; font-size: 0.85rem; }
+.hail summary { cursor: pointer; min-height: 2rem; }
+.hail-signs { display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 0.4rem 0; }
+.hail-word { display: inline-flex; flex-wrap: wrap; gap: 0.15rem; padding: 0.2rem 0.35rem; border: 1px dotted currentColor; border-radius: 6px; }
+
+/* R4-PX-3: crew talks. */
+.crew-talk { border-left: 3px double currentColor; padding-left: 0.6rem; margin-bottom: 0.8rem; }
+.crew-talk .token-buttons button { text-align: left; }
+.talk-you { font-style: italic; }
+
+/* R4-PX-9: the dry line in the margin of a log entry. */
+.log-aside { margin: 0.3rem 0 0 0.8rem; font-style: italic; font-size: 0.82rem; opacity: 0.85; }
+
+/* R4-PX-21: welcome back. */
+.recap { border: 1px solid currentColor; border-radius: 8px; padding: 0.5rem 0.75rem; margin: 0.5rem 0; font-size: 0.85rem; }
+.recap[hidden] { display: none; }
+.recap p { margin: 0 0 0.35rem; }
+
+/* R4-PX-22: the completion bar. */
+.completion { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.6rem; font-size: 0.8rem; margin: 0.4rem 0; }
+.completion progress { flex: 1 1 8rem; height: 0.6rem; }
+.completion-parts { flex-basis: 100%; opacity: 0.85; }
+
+/* Side rooms (rooms.py): a list, then one room at a time. */
+.rooms-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.rooms-list li { display: grid; gap: 0.15rem; }
+.rooms-list button { text-align: left; }
+.rooms-list button[aria-disabled="true"] { opacity: 0.6; cursor: default; border-style: dashed; }
+.rooms-list[hidden], #room-view[hidden] { display: none; }
+#room-body { max-width: 100%; overflow-x: auto; }
+.shelf { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); gap: 0.5rem; }
+.specimen { display: grid; justify-items: center; text-align: center; gap: 0.15rem; border: 1px solid currentColor; border-bottom-width: 4px; border-radius: 6px; padding: 0.4rem; font-size: 0.8rem; }
+.specimen svg { width: 2.5rem; height: 2.5rem; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.specimen-empty { border-style: dashed; opacity: 0.7; }
+
+/* Cards inside a side room. A finished one is ticked and solid. */
+.room-card { border: 1px dashed currentColor; border-radius: 8px; padding: 0.5rem 0.75rem; margin: 0.6rem 0; }
+.room-card-done { border-style: solid; border-width: 2px; }
+.room-card h4 { margin: 0 0 0.4rem; }
+.tally-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin: 0.3rem 0; }
+.tally-row { display: inline-flex; flex-wrap: wrap; gap: 0.5rem; }
+.tally-group { fill: none; stroke: currentColor; stroke-width: 1.8; max-width: 100%; border-bottom: 1px solid currentColor; }
+.tally-input { width: 6rem; font: inherit; padding: 0.35rem; }
+.tally-input.crate-thing { width: auto; max-width: 100%; }
+
+/* R4-PX-17: the sign-tile board. */
+.tile-grid { display: grid; gap: 2px; max-width: 24rem; margin: 0.5rem 0; }
+.tile-cell { aspect-ratio: 1; min-width: 0; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(127, 127, 127, 0.5); border-radius: 3px; font-size: 1rem; line-height: 1; overflow: hidden; }
+.tile-wall { background: repeating-linear-gradient(45deg, currentColor 0 2px, transparent 2px 6px); opacity: 0.55; }
+.tile-sign { border-width: 2px; border-color: currentColor; font-size: clamp(0.45rem, 2vw, 0.68rem); letter-spacing: -0.04em; font-weight: 700; }
+
+/* R4-PX-18: path panels. Start is ringed, finish double-framed, a path cell shows its step number. */
+.path-grid { display: grid; gap: 3px; max-width: 22rem; margin: 0.5rem 0; }
+.path-cell { position: relative; aspect-ratio: 1; min-width: 0; min-height: 0; padding: 2px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; overflow: hidden; }
+.path-cell .glyph .part { width: 1.6rem; height: 1.6rem; }
+.path-cell .token { transform: scale(0.7); }
+.path-start { border-radius: 50%; border-width: 3px; }
+.path-end { border-style: double; border-width: 5px; }
+.path-on { outline: 3px solid currentColor; outline-offset: -5px; font-weight: 700; }
+.path-off { visibility: hidden; }
+.path-dot { position: absolute; top: 0; right: 0.25rem; font-size: 1.3rem; line-height: 1; }
+.path-step { position: absolute; bottom: 0; left: 0.25rem; font-size: 0.65rem; }
+
+/* A message drawn word by word in a side room. */
+.room-message { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; max-width: 100%; }
+.tally-line input[type="checkbox"] { width: 1.4rem; height: 1.4rem; }
+
+/* R4-PX-15: spectrum lines on a ruler (the numbers are always written out too). */
+.spectrum { display: block; width: 100%; max-width: 26rem; overflow: visible; }
+.spectrum-axis { stroke: currentColor; stroke-width: 0.8; fill: none; }
+.spectrum-line { stroke: currentColor; stroke-width: 1.6; }
+.spectrum text { font-size: 7px; fill: currentColor; text-anchor: middle; }
+.spectrum-name { margin: 0.3rem 0 0.1rem; font-size: 0.8rem; }
+.token-buttons button[aria-pressed="true"] { border-width: 3px; font-weight: 700; text-decoration: underline; }
+
+/* R4-PX-2: the guardian's log. */
+.guardian-entry { font-family: ui-monospace, monospace; margin: 0.3rem 0 0; }
+
+/* R4-PX-23: the postcard mural. */
+.mural { display: block; width: 100%; max-width: 30rem; border: 3px double currentColor; fill: none; stroke: currentColor; stroke-width: 1.4; }
+.mural .mural-fill { fill: currentColor; stroke: none; }
+.mural .mural-back { fill: var(--panel, #1b2030); stroke: rgba(127, 127, 127, 0.8); stroke-width: 1; }
+.mural .mural-line { stroke: rgba(127, 127, 127, 0.8); stroke-width: 1; }
+html[data-theme="light"] .mural .mural-back { fill: #f3efe4; }
+
+/* R4-PX-29: pencil sketches. */
+.sketch-page { grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); }
+.specimen svg.sketch { width: 100%; max-width: 9rem; height: auto; fill: none; stroke: currentColor; stroke-width: 0.7; opacity: 0.85; stroke-linecap: round; }
+
+/* R4-PX-11 and 12: rooms for two. */
+.pair-thing { width: 2.2rem; height: 2.2rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.room-copy { width: 100%; font: inherit; font-size: 0.8rem; margin-top: 0.4rem; }
+
+/* R4-PX-30: the contact setting in play is marked by weight and an underline, not colour alone. */
+.contact-choice button[aria-pressed="true"] { border-width: 3px; font-weight: 700; text-decoration: underline; }

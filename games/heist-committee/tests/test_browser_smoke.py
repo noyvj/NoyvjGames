@@ -78,11 +78,19 @@ def drive(page, width):
     placements = (("sweet_talk", 0, 0), ("lockpick", 1, 1), ("lookout", 2, 1), ("lookout", 2, 2), ("carry", 4, 3), ("drive", 3, 4))
     for action, lane, beat in placements:
         page.click("[data-testid=heist-tray-%s]" % action)
+        if width <= 640:   # a phone shows one crew row at a time
+            for _ in range(8):
+                shown = int(page.get_attribute("#timeline", "data-mobile-lane"))
+                if shown == lane:
+                    break
+                page.click("[data-testid=heist-crew-%s]" % ("next" if shown < lane else "prev"))
         page.click("[data-testid=heist-cell-%d-%d]" % (lane, beat))
         page.keyboard.press("Escape")
     assert "Lockpick" in page.get_attribute("[data-testid=heist-cell-1-1]", "aria-label")
     page.click("[data-testid=heist-start]")
     page.click("[data-testid=confirm-dialog-confirm]")
+    if width <= 640:   # a phone plays the job as story cards first; close them to use the list
+        page.click("[data-testid=heist-cards-close]")
     page.click("[data-testid=heist-next-beat]")
     assert overflow(page) <= 1, "playback overflows horizontally"
     page.click("[data-testid=heist-skip]")

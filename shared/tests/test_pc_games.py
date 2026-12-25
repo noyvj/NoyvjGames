@@ -76,10 +76,18 @@ def test_classic_page_only_gains_the_layout_script_and_tutorial_hook(slug):
     assert "pc-shell" not in classic and "pc.css" not in classic and "NOYVJ_LAYOUT" not in classic.replace("window.NOYVJ_LAYOUT", "")
 
 
+def _desktop_script_ids(slug):
+    """Ids that the game's own Desktop-only scripts (pc-*.js) give to elements they build at run time."""
+    made = set()
+    for path in (ROOT / "games" / slug).glob("pc-*.js"):
+        made |= set(re.findall(r'(?:\.id\s*=\s*|windowPanel\()"([A-Za-z0-9_-]+)"', path.read_text(encoding="utf-8")))
+    return made
+
+
 @pytest.mark.parametrize("slug", SLUGS)
 def test_config_points_only_at_things_that_exist(slug):
     cfg, classic = _cfg(slug), _read(slug, "index.html")
-    ids = _ids(classic)
+    ids = set(_ids(classic)) | _desktop_script_ids(slug)
     for panel, toggle, _title in cfg["windows"]:
         assert panel in ids, f"window panel #{panel}"
         assert toggle is None or toggle in ids, f"window toggle #{toggle}"

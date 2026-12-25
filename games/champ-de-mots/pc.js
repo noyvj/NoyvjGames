@@ -151,3 +151,19 @@ document.addEventListener("keydown", (e) => {
     });
   });
 })();
+
+// The Desktop study tools (keyboard farm, accent keys, search windows, study desk). They wait for the game
+// themselves (pc-core.js), so loading them from <head> touches nothing before it exists.
+(function () {
+  "use strict";
+  const link = document.createElement("link");
+  link.rel = "stylesheet";
+  link.href = "pc-tools.css";
+  document.head.appendChild(link);
+  ["champ-ui.js", "pc-farm.js", "pc-accents.js", "pc-card.js", "pc-menu.js", "pc-desk.js", "pc-keymap.js", "pc-palette.js", "pc-search.js", "pc-words.js", "pc-clock.js"].forEach((src) => {
+    const script = document.createElement("script");
+    script.src = src;
+    script.async = false; // keep this order
+    document.head.appendChild(script);
+  });
+})();

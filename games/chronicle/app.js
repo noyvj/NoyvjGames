@@ -275,12 +275,33 @@
       if (s && s.card && !s.locked && A.view.puzzle.status === "playing") { ev.preventDefault(); unplaceSlot(i); }
       return;
     }
+    if (mode === "timeline" && /^Arrow/.test(ev.key) && moveCard(ev)) return;
     if (ev.target.classList && ev.target.classList.contains("slot") && /^Arrow/.test(ev.key)) {
       var cur = parseInt(ev.target.getAttribute("data-slot"), 10);
       var next = (ev.key === "ArrowRight" || ev.key === "ArrowDown") ? cur + 1 : cur - 1;
       var t = document.querySelector('[data-slot="' + next + '"]');
       if (t) { ev.preventDefault(); t.focus(); }
     }
+  }
+
+  // Arrow keys carry a card along the timeline: from a card in the tray (which picks it up) or, once a card is picked
+  // up, from any slot. The focused slot shows where it would go; Enter or Space puts it there.
+  function moveCard(ev) {
+    var t = ev.target;
+    var onTray = t.classList && t.classList.contains("card") && t.hasAttribute("data-card");
+    var onSlotEl = t.classList && t.classList.contains("slot");
+    if (!(onTray || (onSlotEl && A.selected)) || A.view.puzzle.status !== "playing") return false;
+    ev.preventDefault();
+    if (onTray && !(A.selected && A.selected.id === t.getAttribute("data-card"))) onCard(t.getAttribute("data-card"));
+    var free = A.view.puzzle.slots.filter(function (s) { return !s.locked; }).map(function (s) { return s.index; });
+    if (!free.length) return true;
+    var forward = ev.key === "ArrowRight" || ev.key === "ArrowDown";
+    var from = onSlotEl ? parseInt(t.getAttribute("data-slot"), 10) : (forward ? -1 : A.view.puzzle.size);
+    var ahead = free.filter(function (i) { return forward ? i > from : i < from; });
+    var to = ahead.length ? (forward ? ahead[0] : ahead[ahead.length - 1]) : from;
+    var slot = document.querySelector('#slots .slot[data-slot="' + to + '"]');
+    if (slot) { slot.focus(); announce(slot.getAttribute("aria-label") + ". Press Enter to put the card here."); }
+    return true;
   }
 
   // Called by game.py's load_state() after the save widget loads a save.
@@ -308,8 +329,48 @@
     });
   }
 
+  var DIFF_TEXT = {
+    easy: "A short method tip for each way to play, and the earlier / later arrows are always on.",
+    normal: "The game as before. The earlier / later arrows follow your own setting.",
+    hard: "No earlier / later arrows on the timeline: a check only says which cards are in the right place.",
+  };
+  function wireDifficulty() {
+    if (!window.NoyvjDifficulty) return;
+    window.NoyvjDifficulty.mount("#difficulty-slot", {
+      game: "chronicle", collapsible: true, descriptions: DIFF_TEXT,
+      note: "Normal is the game as designed. Every puzzle and achievement is open at every level, and you can change your mind at any time.",
+    });
+    window.NoyvjDifficulty.onChange(function (d) { if (d.game === "chronicle") render(); });
+  }
+
+  // QI-54: the shared hint ladder for every puzzle mode; its answer rung is the mode's own "Show" button
+  // the one ladder sits under whichever mode board is up
+  function placeHints() {
+    var slot = $("hint-slot"), mode = currentMode();
+    var home = mode === "timeline" ? $("puzzle-panel") : $(mode + "-board");
+    if (!slot || !home || slot.parentNode === home) return;
+    if (mode === "timeline") home.insertBefore(slot, $("engine-status"));
+    else home.appendChild(slot);
+  }
+  function wireHints() {
+    if (!window.NoyvjHints) return;
+    A.hintLadder = window.NoyvjHints.mount("#hint-slot", {
+      game: "chronicle",
+      getPuzzle: function () { return A.view && !A.view.empty ? A.view.ladder : null; },
+      onReveal: function (rung) {
+        var show = { timeline: "show_answer", web: "web_show", myth: "myth_show", account: "account_show" }[currentMode()];
+        if (rung === "answer" && show) act({ action: show });   // review has no reveal: the rung only says the answer
+      }
+    });
+    var refresh = A.hintLadder.refresh;
+    A.hintLadder.refresh = function () { placeHints(); refresh(); };   // render() refreshes it
+    A.hintLadder.refresh();
+  }
+
   function init() {
     wire();
+    wireHints();
+    wireDifficulty();
     mountCopyResult();
     var cached = jsonParse(lsGet(LS_VIEW) || "null");
     if (cached && cached.puzzle && cached.set) {

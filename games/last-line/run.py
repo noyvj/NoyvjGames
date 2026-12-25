@@ -15,6 +15,21 @@ from progress import whole
 
 SELL_PERCENT = 70
 DEFAULT_SEED = "LASTLINE-START"
+# Difficulty changes the starting lives and nothing else: the same gold, enemies and hedge, so a plan that holds on one level holds on all.
+DIFFICULTIES = ("easy", "normal", "hard")
+
+
+def clean_difficulty(value):
+    return value if isinstance(value, str) and value in DIFFICULTIES else "normal"
+
+
+def lives_for(base, difficulty):
+    """Easy: half as many lives again. Hard: a quarter fewer."""
+    if difficulty == "easy":
+        return base + base // 2
+    if difficulty == "hard":
+        return base - base // 4
+    return base
 
 _MAZES = {}
 
@@ -30,7 +45,8 @@ def get_maze(seed_text, params):
 
 
 class Run:
-    def __init__(self, seed_text=DEFAULT_SEED, params=None, mode="endless", level=None, gold=waves.START_GOLD, lives=waves.START_LIVES, plan=None):
+    def __init__(self, seed_text=DEFAULT_SEED, params=None, mode="endless", level=None, gold=waves.START_GOLD, lives=waves.START_LIVES, plan=None,
+                 difficulty="normal"):
         self.seed = seed_text
         self.params = params or {}
         self.mode = mode
@@ -38,11 +54,24 @@ class Run:
         self.plan = plan                  # authored wave list for a campaign level, None for endless
         self.wave = 1                     # the wave that will be sent next
         self.gold = self.start_gold = gold
-        self.lives = self.max_lives = lives
+        self.base_lives = lives
+        self.set_difficulty(difficulty)
         self.towers = {}                  # pad cell -> [tower id, level]
         self.fresh = {}                   # pad cell -> gold spent on it since the last wave (refunded in full if sold now)
         self.over = None                  # None, "lost" or "won"
         self.types_used = set()
+
+    def set_difficulty(self, difficulty):
+        """Only for a run that has not started (and the constructor): sets the lives it begins with."""
+        self.difficulty = clean_difficulty(difficulty)
+        self.lives = self.max_lives = lives_for(self.base_lives, self.difficulty)
+
+    def untouched(self):
+        return self.wave == 1 and not self.towers and not self.over and self.gold == self.start_gold and self.lives == self.max_lives
+
+    def survived(self):
+        """The last wave this run got through (0 before the first): what an endless run posts to the leaderboard."""
+        return max(0, self.wave - 1 - (1 if self.over == "lost" else 0))
 
     @property
     def maze(self):
@@ -141,7 +170,7 @@ class Run:
         self.gold += bonus
         self.fresh = {}
         log["summary"] = {"wave": self.wave, "kills": totals["kills"], "leaked": totals["leaked"], "lost": totals["lost"], "gold": totals["gold"],
-                          "bonus": bonus, "slowed": totals["slowed"], "by_kind": totals["by_kind"], "lives": self.lives}
+                          "bonus": bonus, "hits": totals["hits"], "slowed": totals["slowed"], "by_kind": totals["by_kind"], "lives": self.lives}
         self.wave += 1
         if self.lives <= 0:
             self.over = "lost"
@@ -153,6 +182,8 @@ class Run:
     def to_dict(self):
         """Only what differs from a fresh practice run is written, so a fresh game saves as {}."""
         data = {}
+        if self.difficulty != "normal":
+            data["difficulty"] = self.difficulty
         if self.mode != "endless":
             data["mode"], data["level"] = self.mode, self.level
         if self.seed != DEFAULT_SEED and self.mode == "endless":
@@ -199,6 +230,6 @@ def code_from_save(value):
     return checked["seed"] if checked["ok"] else DEFAULT_SEED
 
 
-def level_run(level_id):
+def level_run(level_id, difficulty="normal"):
     row = campaign.BY_ID[level_id]
-    return Run(row["seed"], dict(row["params"]), "level", level_id, row["gold"], row["lives"], campaign.wave_list(row))
+    return Run(row["seed"], dict(row["params"]), "level", level_id, row["gold"], row["lives"], campaign.wave_list(row), difficulty)

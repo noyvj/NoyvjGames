@@ -1,5 +1,16 @@
 {
   "changelog": [
+    {"date": "2026-12-25", "entry": "Lots of new things, all optional, in the panels under the dashboard: city news, consultations, plant works and a Moon base; a Scenario and puzzle corner (island rescue, Brownout City, a household story, rule tiles, storm scripts, unit puzzles, a haunted substation, two operators); work orders, Incident Files, badges, your own bests and a reference plant catalogue; a terminal, a calm first view, new looks and Spark, a droid that never speaks."},
+    {"date": "2026-12-25", "entry": "Desktop layout: a live supply-against-demand chart with a dashed forecast, a what-if weather slider and a ghost of your last run's mix; hover cards and a right-click menu on plants; number keys, a bar of F-keys, saveable window layouts, a sortable Plan Table window and a drag-and-drop grid map."},
+    {"date": "2026-12-25", "entry": "Phone layout: a thin strip with round, funds and the supply gap (with one-tap fixes), an emissions line along the top, larger plant cards with price changes and card sizes, an optional swipe right to build (off until you turn it on), weather cards, press-and-hold gauge explanations, a readable chart and a home card in the installed app."},
+    {
+      "date": "2026-12-24",
+      "entry": "New: watch mode and strategy notes. Watch mode lets a copy of your grid run itself slowly, for a second screen; your own game is not changed or saved over, and Stop or Escape ends it at once. Strategy notes are short tips that stay hidden until you ask for each one."
+    },
+    {
+      "date": "2026-12-24",
+      "entry": "The difficulty preset now says which is which: Relaxed (Easy), Standard (Normal, the default) and Operator (Hard). Choose one before you start building. What each preset does is unchanged, and saves load as before."
+    },
     {
       "date": "2026-12-24",
       "entry": "Siting map (optional): turn it on before your first build and every power plant goes on a tile of a small regional map. Ridges suit wind, deserts solar, rivers hydro; far tiles need a power line; coal or nuclear next to the city costs a little each round."

@@ -76,6 +76,8 @@
       ".game-toolbar"
     ],
     "stagebar": [
+      "#difficulty-slot",
+      "#method-tip",
       "#toast",
       "#engine-status"
     ],
@@ -107,6 +109,10 @@
   ],
   "side_label": "Crew and checks",
   "hints": [
+    [
+      "J K L",
+      "Playback: back, play or pause, forward"
+    ],
     [
       "←↑↓→",
       "Move over the timeline"

@@ -1,6 +1,9 @@
 /* Last Line: the garden board. Every state has its own shape or mark, not only a colour: hedge is a leafy texture, a plinth is a lettered stone,
    budding is a dashed square with a solid middle, withering is a crossed hedge, the coming way is a dot, a raised plinth has an inner edge. */
 .board-wrap { position: relative; max-width: min(36rem, max(17rem, calc(100vh - 12rem))); margin: 0 auto; container-type: inline-size; }
+.board-view { position: relative; overflow: hidden; }
+.board-stage { position: relative; transform-origin: 0 0; }
+.board-view.zoomed { border-radius: 6px; outline: 2px solid var(--edge); outline-offset: -2px; }
 .board { display: grid; grid-template-columns: repeat(var(--n, 21), minmax(0, 1fr)); aspect-ratio: 1; grid-auto-rows: minmax(0, 1fr);
   border: 2px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--hedge); touch-action: manipulation; user-select: none; -webkit-user-select: none; }
 .cell { position: relative; min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; line-height: 1;
@@ -51,3 +54,33 @@ html[data-reduced-motion="true"] .enemy { transition: none; }
 .hp-number:empty { display: none; }
 /* The forecast key under the board uses the same two marks as the board itself. */
 .key-cell { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 1.3rem; height: 1.3rem; flex: none; }
+
+/* Marks over the board: range rings and the route cells they cover (dashed line, hatched squares: shape, not only colour). */
+.mark-ring { fill: none; stroke: var(--focus); stroke-width: 0.14; stroke-dasharray: 0.4 0.2; }
+.mark-cell { fill: var(--focus); fill-opacity: 0.28; stroke: var(--focus); stroke-width: 0.08; }
+.hover-card { position: fixed; z-index: 950; max-width: 19rem; display: flex; flex-direction: column; gap: 0.15rem; padding: 0.4rem 0.6rem;
+  background: var(--panel); color: var(--text); border: 1px solid var(--edge); border-radius: 10px; font-size: 0.82rem; pointer-events: none; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4); }
+.hover-card .card-line.shown { font-weight: 700; }
+.hover-card .card-note { color: var(--muted); font-size: 0.72rem; }
+
+/* Zoom buttons and the minimap: only on the Desktop page and on phones. */
+.zoom-row { display: none; justify-content: center; flex-wrap: wrap; gap: 0.3rem; margin: 0.3rem 0; }
+.zoom-row button { min-width: 44px; }
+html[data-layout="pc"] .zoom-row { display: flex; }
+@media (max-width: 640px) { .zoom-row { display: flex; } }
+html[data-layout="pc"] .board-view.zoomed { cursor: grab; }
+html[data-layout="pc"] .board-view.dragging { cursor: grabbing; }
+.minimap { position: absolute; right: 4px; bottom: 4px; width: 30%; max-width: 11rem; aspect-ratio: 1; border: 2px solid var(--edge);
+  border-radius: 4px; z-index: 6; cursor: pointer; touch-action: none; }
+.minimap[hidden] { display: none; }
+.mini-ground { fill: var(--path); }
+.mini-hedge { fill: var(--hedge); }
+.mini-pad { fill: var(--stone); stroke: var(--stone-ink); stroke-width: 0.15; }
+.mini-pad.built { fill: var(--focus); }
+.mini-gate { fill: var(--gate); stroke: var(--gate-ink); stroke-width: 0.25; }
+.mini-tower { fill: var(--tower-ink); stroke: var(--tower-cell); stroke-width: 0.25; }
+.mini-frame { fill: none; stroke: var(--text); stroke-width: 0.45; }
+.board-view.previewing .board { border-style: dashed; border-color: var(--focus); }
+.preview-note { text-align: center; font-weight: 700; color: var(--text); }
+/* Pieces that belong to the Desktop page only. */
+html:not([data-layout="pc"]) .pc-only { display: none !important; }

@@ -2,6 +2,10 @@
   "changelog": [
     {
       "date": "2026-12-24",
+      "entry": "A difficulty choice at the start: Easy, Normal or Hard. Normal is the game as before. Easy opens the nudge and the hint together on the first press; Hard has no answer step (the Second Opinion achievement needs all three, so earn it on Easy or Normal). Cases, marks and everything you have checked are the same, and you can change your mind at any time."
+    },
+    {
+      "date": "2026-12-24",
       "entry": "AI Mistakes now has a Desktop layout for wide windows with a mouse. The case fills the window, and a column on the right holds your goals, the verdict, the result and the suggestions. The icons open the Lab Wall, the Field Guide, the achievements and Settings. The Classic layout is unchanged, and both share the same save."
     },
     {

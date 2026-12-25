@@ -1,4 +1,4 @@
-/* Lexis, part 5 of 5 (loads last): talking to the engine, wiring, keys, tutorial steps and boot. */
+/* Lexis, the last part (loads last): talking to the engine, wiring, keys, tutorial steps and boot. */
 (function () {
   "use strict";
 
@@ -21,6 +21,45 @@
       lsSet(STORE_KEY, JSON.stringify(obj));
     } catch (e) { /* the save is a convenience until the save widget is wired */ }
   }
+  // ---- difficulty (AN-17, shared/difficulty.js). Page only: no language, scene or save differs between the levels. ----
+  var DIFF_TEXT = {
+    easy: "A short method tip under the crew's request on each planet.",
+    normal: "The game as designed.",
+    hard: "No tip, and Check needs at least three ticked entries, so one guess cannot be tested alone."
+  };
+  var METHOD_TIPS = {
+    pulse: "Tip: find two transmissions that differ in only one place and compare what the station did.",
+    compound: "Tip: hold one part of a sign still and watch what changes when the other part differs.",
+    bridge: "Tip: look for something new beside signs you already know, and see how the counter changes.",
+    tally: "Tip: learn the single signs first, then see what a second sign adds to the wall.",
+    turning: "Tip: follow one shape across the transmissions, and note which side of the sign it is on."
+  };
+  var HARD_CHECK_MIN = 3;
+  function level() { return window.NoyvjDifficulty ? window.NoyvjDifficulty.get("lexis") : "normal"; }
+  function renderTip() {
+    var tip = $("method-tip");
+    tip.hidden = level() !== "easy";
+    setText(tip, tip.hidden ? "" : METHOD_TIPS[A.currentPlanet] || "");
+  }
+  function wireDifficulty() {
+    if (!window.NoyvjDifficulty) return;
+    window.NoyvjDifficulty.mount("#difficulty-slot", { game: "lexis", collapsible: true, descriptions: DIFF_TEXT });
+    window.NoyvjDifficulty.onChange(function (d) { if (d.game === "lexis") renderTip(); });
+  }
+
+  // QI-54: the shared hint ladder, one for whichever planet is up. Free; the engine is asked only for its words.
+  var ladder = null;
+  function wireHints() {
+    if (!window.NoyvjHints) return;
+    ladder = window.NoyvjHints.mount("#hint-slot", {
+      game: "lexis",
+      getPuzzle: function () {
+        if (!A.engine || !A.view) return null;
+        return JSON.parse(A.engine.handle(JSON.stringify({ action: "hint", planet: A.currentPlanet }))).ladder || null;
+      }
+    });
+  }
+
   function send(request) {
     request.planet = request.planet || A.currentPlanet;
     var result = JSON.parse(A.engine.handle(JSON.stringify(request)));
@@ -28,8 +67,29 @@
     if (result.right !== undefined) return result;   // a confirm: not a view
     A.view = result;
     render();
+    ["gentle", "standard", "sharp"].forEach(function (setting) {
+      $("contact-" + setting + "-button").setAttribute("aria-pressed", String(result.contact_setting === setting));
+    });
+    renderTip();
+    lsSet(PLANET_KEY, A.currentPlanet);       // for "Previously on Marigold" next visit
+    if (ladder) ladder.refresh();
     persist();
+    A.refreshRooms();
     return result;
+  }
+
+  // R4-PX-21: a two-line welcome back, about the planet you were last on.
+  var PLANET_KEY = "lexis:planet";
+  function showRecap(planet) {
+    var result = JSON.parse(A.engine.handle(JSON.stringify({ action: "recap", planet: planet || "pulse" })));
+    if (result.error) result = JSON.parse(A.engine.handle(JSON.stringify({ action: "recap" })));
+    if (!result.recap || !result.recap.length) return;
+    setText($("recap-scene"), result.recap[0]);
+    setText($("recap-next"), result.recap[1]);
+    var go = $("recap-go-button");
+    go.hidden = !planet || planet === A.currentPlanet || Boolean(!A.view.planets[planet] || !A.view.planets[planet].unlocked);
+    go.onclick = function () { A.currentPlanet = planet; send({ action: "open" }); $("recap").hidden = true; };
+    $("recap").hidden = false;
   }
 
   function addMarks(marks) {
@@ -62,6 +122,7 @@
       var forms = checkedForms(listId);
       var out = $(resultId);
       if (!forms.length) { setText(out, "Tick some entries first."); return; }
+      if (level() === "hard" && forms.length < HARD_CHECK_MIN) { setText(out, "On Hard, tick at least " + HARD_CHECK_MIN + " entries before checking."); return; }
       var result = send({ action: "confirm", forms: forms });
       var text = result ? result.right + " of the " + result.chosen + " ticked entries are right." : "";
       out.textContent = "";
@@ -71,6 +132,13 @@
   }
 
   function wireCompound() {
+    ["gentle", "standard", "sharp"].forEach(function (setting) {
+      $("contact-" + setting + "-button").addEventListener("click", function () {
+        A.outgoingGlyph = "";                       // a half-built message may hold a spare sign
+        A.outgoingMessage = [];
+        send({ action: "set_setting", setting: setting });
+      });
+    });
     $("tab-pulse").addEventListener("click", function () { A.currentPlanet = "pulse"; send({ action: "open" }); });
     $("tab-compound").addEventListener("click", function () { A.currentPlanet = "compound"; send({ action: "open" }); });
     guard("c-next-scene-button", function () { send({ action: "next_scene" }); });
@@ -108,7 +176,8 @@
     { selector: "#notebook-panel", title: "Write your guesses", text: "Write what you think each group of marks means. Nothing here is marked right or wrong. Ticking entries and pressing Check tells you how many are right, never which." },
     { selector: "#transmit-panel", title: "Answer", text: "Build a signal and send it. The station answers in its own terms, and when it cannot understand you, it says why." },
     { selector: "#tab-compound", title: "Planet 2", text: "When planet 1 answers, a second world comes into range. Its signs are built from parts, so learning the parts lets you read signs nobody showed you." },
-    { selector: "#tab-bridge", title: "Planet 3", text: "The third world builds on the first two: things you learned on planet 2, numbers from planet 1, and a few new marks that change what a message does. Contact here needs a particular result on its counter, and the crew tells you which." },
+    { selector: "#tab-bridge", title: "Planet 3", text: "The third world comes into range together with the second, and you can take them in either order. It uses things named as on planet 2, numbers from planet 1, and a few new marks that change what a message does. It is the harder one, and the crew notice which you pick first." },
+    { title: "Farther worlds", text: "Past planet 3 there are two fainter worlds. Each comes into range when the one before it answers. Watch, write and answer as before, and check what you think you already know." },
     { selector: "#crew-log-toggle-button", title: "Crew log", text: "Each contact adds an entry from the crew, newest first, with the mission brief at the bottom. The story never says what a sign means. The Story button, bottom left, hides it." },
     { selector: "#settings-toggle-button", title: "Settings", text: "Text size, reduced motion, an effects switch, high contrast and the light or dark theme. The page follows your system's reduced-motion and theme choices until you pick your own. The What's New button lists every change to Lexis." },
     { selector: "#info-page-toggle-button", title: "About Lexis", text: "Real-world facts behind the game, each with its source named and the date it was read. After you reach planet 3, a Contact report also appears, telling you which of your notebook entries were right." },
@@ -128,6 +197,8 @@
     bridge: { keys: {},
               back: function () { A.outgoingMessage.pop(); renderBridge(); },
               clear: function () { A.outgoingMessage = []; renderBridge(); } },
+    tally: A.farBuilders.tally,
+    turning: A.farBuilders.turning,
   };
   function focusSibling(button, step) {
     var row = button.closest(".token-buttons, .builder");
@@ -183,6 +254,7 @@
     initResumeButton();
     wireCompound();
     wireBridge();
+    A.wireFar(wireCheck);
     wirePanelToggle("achievements-toggle-button", "achievements-panel");
     wirePanelToggle("crew-log-toggle-button", "crew-log-panel");
     initCrewLogSwipe();
@@ -240,7 +312,7 @@
   }
 
   function setBusy(busy) {
-    ["next-scene-button", "check-button", "add-0", "add-1", "back-button", "clear-button", "send-button", "c-next-scene-button", "c-check-button", "c-back-button", "c-clear-button", "c-send-button", "b-next-scene-button", "b-check-button", "b-back-button", "b-clear-button", "b-send-button"].forEach(function (id) { $(id).disabled = busy; });
+    ["next-scene-button", "check-button", "add-0", "add-1", "back-button", "clear-button", "send-button", "c-next-scene-button", "c-check-button", "c-back-button", "c-clear-button", "c-send-button", "b-next-scene-button", "b-check-button", "b-back-button", "b-clear-button", "b-send-button", "t-next-scene-button", "t-check-button", "t-back-button", "t-clear-button", "t-send-button", "u-next-scene-button", "u-check-button", "u-back-button", "u-clear-button", "u-send-button"].forEach(function (id) { $(id).disabled = busy; });
   }
 
   async function boot() {
@@ -271,7 +343,11 @@
       var toolbar = document.querySelector(".game-toolbar");
       if (toolbar) toolbar.appendChild(nightBtn);
     }
+    var lastPlanet = lsGet(PLANET_KEY);       // read before the first send overwrites it
     send({ action: "open" });
+    if (saved) showRecap(lastPlanet);
+    A.openFromLink();
+    guard("recap-close-button", function () { $("recap").hidden = true; });
     if (lsGet(BRIEF_KEY) === null) {      // the mission brief opens by itself the first time only
       $("crew-log-panel").hidden = false;
       setToggleState("crew-log-toggle-button", "crew-log-panel");
@@ -281,11 +357,13 @@
     if (window.GameTutorial) window.GameTutorial.init(window.lexisTutorialSteps ? window.lexisTutorialSteps(TUTORIAL_STEPS) : TUTORIAL_STEPS, { gameId: "lexis" });
   }
 
+  wireDifficulty();
+  wireHints();
   wire();
   boot().catch(function (err) {
     $("engine-status").textContent = "The station could not start (" + err + "). Reload to try again.";
   });
 
   // what the other parts use (see the File map in CLAUDE.md)
-  A.addMarks = addMarks; A.addPart = addPart; A.send = send;
+  A.addMarks = addMarks; A.addPart = addPart; A.send = send; A.persist = persist;
 })();

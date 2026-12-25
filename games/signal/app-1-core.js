@@ -52,7 +52,7 @@
   var SLOW_MODES = { wide: true, bigsky: true };
   // The engine files game.py imports, in dependency order (they must match _PART_NAMES in game.py; a test checks it).
   // startEngine() writes each one into Pyodide's file system before it runs game.py.
-  var SIGNAL_PY_MODULES = ["signal_runstate.py", "signal_rules.py", "signal_puzzle.py", "signal_share.py", "signal_records.py", "signal_session.py", "signal_actions.py", "signal_savestate.py", "signal_replay.py"];
+  var SIGNAL_PY_MODULES = ["signal_runstate.py", "signal_rules.py", "signal_puzzle.py", "signal_share.py", "signal_records.py", "signal_ledger.py", "signal_session.py", "signal_actions.py", "signal_savestate.py", "signal_replay.py"];
 
   var $ = function (id) { return document.getElementById(id); };
   var catalog = { ach: [], log: [] };
@@ -135,6 +135,7 @@
   // what the other parts use (see the File map in CLAUDE.md)
   A.$ = $; A.EPOCH = EPOCH; A.GAME = GAME; A.LS_CURSOR = LS_CURSOR; A.LS_STATE = LS_STATE; A.LS_TOOL = LS_TOOL;
   A.LS_VIEW = LS_VIEW; A.MONTHS = MONTHS; A.PYODIDE_URL = PYODIDE_URL; A.SIGNAL_PY_MODULES = SIGNAL_PY_MODULES;
+  A.hintLadder = null;   // set by app.js wire() (QI-54)
   A.SLOW_MODES = SLOW_MODES; A.SYMBOL = SYMBOL; A.catalog = catalog; A.catalogPromise = catalogPromise;
   A.defaultView = defaultView; A.el = el; A.isCachedValid = isCachedValid; A.jsonParse = jsonParse;
   A.label = label; A.loadCachedView = loadCachedView; A.lsGet = lsGet; A.lsRemove = lsRemove; A.lsSet = lsSet;

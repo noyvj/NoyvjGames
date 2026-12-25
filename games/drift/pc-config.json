@@ -7,8 +7,10 @@
     ["scrubber-panel", "scrubber-toggle-button", "What-if replay"],
     ["scenario-panel", "scenario-toggle-button", "Scenario Builder"],
     ["district-panel", "district-toggle-button", "District Planner"],
+    ["townview-panel", "townview-toggle-button", "Town view"],
     ["collection-panel", "collection-toggle-button", "Region Collection"],
     ["report-panel", "report-toggle-button", "Region Report"],
+    ["data-panel", "data-toggle-button", "Data"],
     ["dual-panel", "dual-toggle-button", "Side by side"],
     ["settings-panel", "settings-toggle-button", "Settings"],
     ["info-page-panel", "info-page-toggle-button", "The Real Story"],
@@ -23,7 +25,7 @@
     "menu": [
       {"heading": "Game", "ids": ["accelerated-severity-toggle-button", "crisis-start-toggle-button", "atlas-open-button", "region-week-button", "scenario-toggle-button", "district-toggle-button", "non-visual-toggle-button"]},
       {"heading": "Help", "ids": ["tutorial-restart-button", "info-page-toggle-button", "credits-link"]},
-      {"heading": "Records", "ids": ["ledger-toggle-button", "scrubber-toggle-button", "collection-toggle-button", "report-toggle-button", "dual-toggle-button", "changelog-toggle-button"]}
+      {"heading": "Records", "ids": ["ledger-toggle-button", "data-toggle-button", "scrubber-toggle-button", "collection-toggle-button", "report-toggle-button", "dual-toggle-button", "changelog-toggle-button"]}
     ]
   },
   "composites": [
@@ -46,8 +48,8 @@
   "zones": {
     "topbar": [".hub-back-link", "h1", ".game-toolbar"],
     "stagebar": [],
-    "stage": [".region-visual", "#status", "#non-visual-tables", "#pressure", "#integration", "#wellbeing"],
-    "side": ["#advance-round-button", "#decision-card", "#coda-button", "#atlas-status", "#capacity", "#round-tools", "#civic-tools", "#neighbor-panel", "#capacity-tools", "#slot-bar"],
+    "stage": [".region-visual", "#sister-map", "#status", "#non-visual-tables", "#pressure", "#integration", "#wellbeing"],
+    "side": ["#difficulty-slot", "#advance-round-button", "#decision-card", "#coda-button", "#townview-toggle-button", "#atlas-status", "#shape-picker", "#voices-box", "#goals-panel", "#capacity", "#round-tools", "#civic-tools", "#neighbor-panel", "#capacity-tools", "#slot-bar"],
     "hidden": ["#round-display", "#funds-display", "#total-capacity-display"]
   },
   "readouts": [
@@ -67,6 +69,7 @@
     ["P", "Play 5"],
     ["L", "Ledger"],
     ["C", "Collection"],
+    ["T", "Town view"],
     ["Esc", "Menu / close window"]
   ],
   "notify": null

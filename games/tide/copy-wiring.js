@@ -70,6 +70,8 @@
     CR.mountButton("#run-code-copy", { label: "Copy run code", getResult: pyFields("run_code_copy_fields") });
     CR.mountButton("#daily-copy", { label: "Copy daily result", getResult: pyFields("daily_copy_fields") });
   }
+  // FY-55: "Share with friends" for the run code above (signed-in players only).
+  if (window.NoyvjRunCode) NoyvjRunCode.mountShare("#run-share", { game: "tide", py: ["tide_runcode", "build_run_code"] });
   addCredits("howto-panel");
   addCredits("info-page-panel");
 })();

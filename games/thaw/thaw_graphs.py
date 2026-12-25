@@ -5,8 +5,9 @@ import json
 from js import document
 
 import thaw_runstate as runstate
+from thaw_station import station_owns
 from thaw_bridge import _escape
-from thaw_model import deg, invest_block_reason, invest_cost, previews_hidden, region, region_d
+from thaw_model import deg, invest_block_reason, invest_cost, previews_hidden, region, region_b, region_c, region_d
 from thaw_presets import PRESET_WEIGHTS, preset_preview_text, preset_tooltip_text, render_custom_preset
 from thaw_rules import (
     CATEGORIES, CATEGORY_ICON, CRITICAL_ACCELERATION_FACTOR, MELT_THRESHOLD, POLICY_STANCES,
@@ -80,6 +81,7 @@ def mini_temp_graph_svg(history, name=None, dampening=None, pace=None, ghost_not
 
     G-16: a named graph is also a hover and keyboard crosshair (see the page script): it carries
     its points as `data-pts` and a hidden cross line and dot the script moves."""
+    width = MINI_GRAPH_WIDTH * (2 if station_owns("wide-graph") else 1)  # GG-3: the Wider mini-graphs upgrade
     if len(history) < 2:
         return ""
     n = len(history)
@@ -90,7 +92,7 @@ def mini_temp_graph_svg(history, name=None, dampening=None, pace=None, ghost_not
         ys = [MINI_GRAPH_HEIGHT / 2 for _ in history]
     else:
         ys = [MINI_GRAPH_HEIGHT - ((v - lo) / (hi - lo)) * MINI_GRAPH_HEIGHT for v in history]
-    xs = [i * (MINI_GRAPH_WIDTH / (n - 1)) for i in range(n)]
+    xs = [i * (width / (n - 1)) for i in range(n)]
     keep = graph_indexes(history)  # G-11: long histories are drawn as summary points
     points = " ".join(f"{xs[i]:.1f},{ys[i]:.1f}" for i in keep)
 
@@ -98,7 +100,7 @@ def mini_temp_graph_svg(history, name=None, dampening=None, pace=None, ghost_not
     if hi - lo >= 1e-9 and lo <= MELT_THRESHOLD <= hi:
         threshold_y = MINI_GRAPH_HEIGHT - ((MELT_THRESHOLD - lo) / (hi - lo)) * MINI_GRAPH_HEIGHT
         threshold_line = (
-            f'<line x1="0" y1="{threshold_y:.1f}" x2="{MINI_GRAPH_WIDTH}" y2="{threshold_y:.1f}" '
+            f'<line x1="0" y1="{threshold_y:.1f}" x2="{width}" y2="{threshold_y:.1f}" '
             f'class="mini-temp-threshold-line" />'
             f'<text x="2" y="{max(threshold_y - 2, 7):.1f}" class="mini-temp-threshold-label">'
             f"{deg(MELT_THRESHOLD, 0, plus=True)}</text>"
@@ -116,7 +118,7 @@ def mini_temp_graph_svg(history, name=None, dampening=None, pace=None, ghost_not
         title = f"<title>{_escape(ghost_note)}</title>" if ghost_note else ""
         pace_line = (
             f'<g class="ghost-line" data-testid="ghost-line"><polyline points="{pace_points}" class="mini-pace-line">{title}</polyline>'
-            f'<text x="{MINI_GRAPH_WIDTH - 2}" y="7" text-anchor="end" class="mini-pace-label">Ghost: best run (dashed)</text></g>'
+            f'<text x="{width - 2}" y="7" text-anchor="end" class="mini-pace-label">Ghost: best run (dashed)</text></g>'
         )
 
     aria = ""
@@ -135,13 +137,13 @@ def mini_temp_graph_svg(history, name=None, dampening=None, pace=None, ghost_not
         key = GRAPH_REGION_KEYS.get(name, "")
         if key:
             key = f" graph-region-{key}"
-            marker = _graph_end_marker(key[-1], xs[-1], ys[-1])
+            marker = _graph_end_marker(key[-1], xs[-1], ys[-1], width)
         cross = (
             f'<line x1="0" y1="0" x2="0" y2="{MINI_GRAPH_HEIGHT}" class="mini-cross" />'
             f'<circle cx="0" cy="0" r="2.2" class="mini-dot" />'
         )
     return (
-        f'<svg viewBox="0 0 {MINI_GRAPH_WIDTH} {MINI_GRAPH_HEIGHT}" class="mini-temp-graph-svg{key}"{aria}>'
+        f'<svg viewBox="0 0 {width} {MINI_GRAPH_HEIGHT}" class="mini-temp-graph-svg{key}"{aria}>'
         f"{threshold_line}{pace_line}"
         f'<polyline points="{points}" class="mini-temp-line" />'
         f"{marker}{cross}"
@@ -155,9 +157,9 @@ def mini_temp_graph_svg(history, name=None, dampening=None, pace=None, ghost_not
 GRAPH_REGION_KEYS = {"Region A": "a", "Region B": "b", "Region C": "c", "Region D": "d"}
 
 
-def _graph_end_marker(key, x, y):
+def _graph_end_marker(key, x, y, width=MINI_GRAPH_WIDTH):
     r = 3.2
-    x = min(max(x, r), MINI_GRAPH_WIDTH - r)
+    x = min(max(x, r), width - r)
     y = min(max(y, r), MINI_GRAPH_HEIGHT - r)
     if key == "a":  # circle
         shape = f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" />'
@@ -377,4 +379,67 @@ def graph_summary_text(name, history):
     return (
         f"{name} temperature over {len(history)} rounds: from {_degrees_word(first)} to "
         f"{_degrees_word(last)}, {crossed}."
+    )
+
+
+# R4-THMO-6: two regions on one chart with the gap between them shaded (region-compare.js shows the result).
+OVERLAY_REGIONS = {"a": ("Region A", region), "b": ("Region B", region_b), "c": ("Region C", region_c),
+                   "d": ("Region D", region_d)}
+OVERLAY_WIDTH = 300
+OVERLAY_HEIGHT = 150
+
+
+def region_overlay_html(a, b):
+    """The overlay chart and its plain sentence for two different regions, or a line saying why there is none yet."""
+    a, b = str(a), str(b)
+    if a == b or a not in OVERLAY_REGIONS or b not in OVERLAY_REGIONS:
+        return "<p>Pick two different regions.</p>"
+    if "d" in (a, b) and not runstate.worst_case_region_revealed:
+        return "<p>Region D is not revealed yet.</p>"
+    (name_a, first), (name_b, second) = OVERLAY_REGIONS[a], OVERLAY_REGIONS[b]
+    n = min(len(first.temperature_history), len(second.temperature_history))
+    if n < 2:
+        return "<p>Advance two rounds first, then there is a curve to compare.</p>"
+    one, two = first.temperature_history[-n:], second.temperature_history[-n:]
+    start = len(first.temperature_history) - n + 1  # the round number of the first point drawn
+    keep = graph_indexes([max(x, y) for x, y in zip(one, two)])
+    lo, hi = min(one + two), max(one + two)
+    span = (hi - lo) or 1.0
+    top, bottom, left, right = 14, 18, 4, 4
+
+    def point(i, value):
+        x = left + i * (OVERLAY_WIDTH - left - right) / (n - 1)
+        y = top + (hi - value) / span * (OVERLAY_HEIGHT - top - bottom)
+        return f"{x:.1f},{y:.1f}"
+
+    line_one = " ".join(point(i, one[i]) for i in keep)
+    line_two = " ".join(point(i, two[i]) for i in keep)
+    gap = line_one + " " + " ".join(point(i, two[i]) for i in reversed(keep))
+    threshold = ""
+    if lo <= MELT_THRESHOLD <= hi:
+        y = point(0, MELT_THRESHOLD).split(",")[1]
+        threshold = (f'<line x1="0" y1="{y}" x2="{OVERLAY_WIDTH}" y2="{y}" class="overlay-threshold" />'
+                     f'<text x="{OVERLAY_WIDTH - 4}" y="{y}" text-anchor="end" class="overlay-text">melt {deg(MELT_THRESHOLD, 0, plus=True)}</text>')
+    widest = max(range(n), key=lambda i: abs(one[i] - two[i]))
+    difference = two[-1] - one[-1]
+    last_round = start + n - 1
+    if abs(difference) < 0.05:
+        sentence = f"After round {last_round}, {name_a} and {name_b} are level."
+    else:
+        warmer, cooler = (name_b, name_a) if difference > 0 else (name_a, name_b)
+        sentence = f"After round {last_round}, {warmer} is {deg(abs(difference))} warmer than {cooler}."
+    if abs(one[widest] - two[widest]) >= 0.05:
+        sentence += f" The widest gap was {deg(abs(one[widest] - two[widest]))} in round {start + widest}."
+    return (
+        f'<svg viewBox="0 0 {OVERLAY_WIDTH} {OVERLAY_HEIGHT}" class="overlay-svg" role="img" aria-label="{sentence}">'
+        f'<polygon points="{gap}" class="overlay-gap" />{threshold}'
+        f'<polyline points="{line_one}" class="overlay-line overlay-line--first" />'
+        f'<polyline points="{line_two}" class="overlay-line overlay-line--second" />'
+        f'<text x="{left}" y="10" class="overlay-text">{deg(hi, plus=True)}</text>'
+        f'<text x="{left}" y="{OVERLAY_HEIGHT - 5}" class="overlay-text">round {start}</text>'
+        f'<text x="{OVERLAY_WIDTH - right}" y="{OVERLAY_HEIGHT - 5}" text-anchor="end" class="overlay-text">round {last_round}</text>'
+        f"</svg>"
+        f'<p class="overlay-key"><span class="overlay-swatch"></span> {name_a} (solid) '
+        f'<span class="overlay-swatch overlay-swatch--dashed"></span> {name_b} (dashed). The gap is shaded.</p>'
+        f'<p class="overlay-sentence">{sentence}</p>'
     )

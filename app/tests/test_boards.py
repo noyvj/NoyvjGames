@@ -129,6 +129,24 @@ def test_reserved_boards_for_planned_games_exist():
         assert boards.board_config(*key) is not None
 
 
+def test_the_last_line_and_overclock_boards_are_set_up_for_their_games(fresh):
+    listed = {(b["game_id"], b["board"]): b for b in client.get("/leaderboard").json()["boards"]}
+    line = listed[("last-line", "endless_best_wave")]
+    assert line["windows"] == ["weekly", "alltime"] and line["integer"] and line["order"] == "desc" and line["unit"] == "waves"
+    clock = listed[("overclock", "total_score")]
+    assert clock["windows"] == ["alltime"] and clock["integer"] and clock["order"] == "desc" and clock["default_window"] == "alltime"
+    headers, _ = make_user("b_new_games")
+    for game, board, good, bad in (("last-line", "endless_best_wave", 25, (0, 2001, 3.5)),
+                                   ("overclock", "total_score", 9000, (0, 20001, 10.5))):
+        for score in bad:
+            body = {"game": game, "board": board, "score": score, "opt_in": True}
+            assert client.post("/scores", json=body, headers=headers).status_code == 422, (game, score)
+        body = {"game": game, "board": board, "score": good, "opt_in": True, "detail": "LASTLINE-K7F2Q, Hard"}
+        assert client.post("/scores", json=body, headers=headers).status_code == 200
+        mine = client.get(f"/leaderboard/{game}/{board}", params={"window": "alltime"}, headers=headers).json()["mine"]
+        assert mine["score"] == good
+
+
 def test_unknown_board_is_404_everywhere():
     headers, _ = make_user("b_unknown")
     assert client.get("/leaderboard/nope/x").status_code == 404

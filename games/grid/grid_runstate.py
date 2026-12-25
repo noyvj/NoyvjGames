@@ -127,6 +127,9 @@ ribbon_flip = 0
 
 sandbox_active = False
 _sandbox_real = None
+# QI-56: watch mode (grid_watch.py) sets the real grid aside the same way, without the sandbox's extras.
+watch_active = False
+watch_started_round = 1
 
 
 # Every variable above that gets reassigned. game.py forwards game.<name> to this module for exactly these names.
@@ -173,4 +176,6 @@ LIVE_NAMES = (
     "ribbon_flip",
     "sandbox_active",
     "_sandbox_real",
+    "watch_active",
+    "watch_started_round",
 )

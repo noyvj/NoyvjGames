@@ -70,7 +70,8 @@ The old 499 KB `game.py`, the 95 KB `index.html` and the 92 KB `style.css` were 
 | `canopy_labui.py` | 5 KB | The Forest Lab panel (B-5): sliders, saved variants and renders. |
 | `canopy_achievements.py` | 19 KB | Achievements (catalog, checks, progress, toast, grove wall). Ask for it to add or change an achievement or the toast. |
 | `canopy_infopanels.py` | 11 KB | The What's New changelog, the example playthrough and The Real Story info page. |
-| `canopy_ghost.py` | 7 KB | The best-session ghost (Z-3e): recording, banking and comparison. |
+| `coop.js` | - | Z-16 pilot: the Shared forest (co-op) panel, built by the script under Community plot; all rules are server-side (`app/coop.py`, `app/COOP-MERGE-RULES.md`). |
+| `canopy_ghost.py` | 7 KB | The best-session ghost (Z-3e): recording, banking and comparison. Also the site-median line (Z-3f): the save carries `best_trace` (write-only), `site-median.js` fetches `/stats/games/canopy/ghost` only when the box is ticked. |
 | `canopy_charts.py` | 12 KB | The report card and timeline charts, the forest log panels and the ghost toggle. |
 | `canopy_realworld.py` | 7 KB | The sourced real-world note, the grid-size select render and the badge source copy. |
 | `canopy_forecast.py` | 7 KB | The season indicator, the screen-reader announcer, selection announcements and the season forecast. |
@@ -114,5 +115,17 @@ Canopy has no `handle()` and no view dict: it is DOM-driven. The forest is `runs
 - **Browser tests.** `tests/browser_helpers.py` + `tests/test_example_browser.py`: copy `tests/test_example_browser.py` for a new browser test (`from browser_helpers import open_game`; the `base` fixture comes from `conftest.py`). After `open_game`, wait until `#clear-button` no longer reads "Loading...". A fresh plot holds no value until the first game tick (one second), so wait for `#standing-value-display` to change before expecting a payout. `tests/test_todays_run_browser.py` is an older example.
 - **Do not:** invent a state key, Plot attribute or element id (grep `canopy_plot.py`, `canopy_savestate.py`, `index.html` first); read a Python variable from JS by name (add a function); rebind a module variable outside `canopy_runstate.py`; add a save key that is always written (non-default only, validated on load); change payout, degradation or recovery numbers without reading the four core-number tests above; edit `pc.html`, `sw.js`, `shared/` or another game.
 
+## Phone layer (R4-CAMO, 2026-12-25)
+`phone-forest.js` (scrolling zoomable forest, row swipe, pull-down Tend All), `phone.js` (buzz, resume scroll, thumb arc, summary card, night forest, poacher banner, tab strip) and `phone.css`. All of it is built only at widths up to 640px, never on the Desktop page. Swipes: only a left-to-right swipe along a row may act (FY-D9); every other gesture changes the view or asks for a tap. The Python side: the Tend queue (`canopy_handlers_core.py`, never saved), `canopy-last-plot-v1` (`canopy_plotsheet.py`), `summary_card_json` / `night_view_json` (`canopy_sessionview.py`), `poacher_alert_json` (`canopy_levels.py`).
+
 ## Long history
 The long history, per-item build notes and audit logs are in `NOTES.md` (same folder). Read only the section you are told to: `grep -n "^## " NOTES.md` lists them.
+
+## Desktop tools (R4-CAPC, 2026-12-25)
+Desktop page only. `pc.js` loads them in order: `desktop-keys.js` (rebinding; `boot.js` asks `CanopyKeys.canonical(event)`), `desktop-core.js` (shared `CanopyDesk`: wait for the game, call Python, on-redraw), `desktop-card.js`, `desktop-map.js` (zoom, pan, minimap), `desktop-menu.js`, `desktop-spots.js`, `desktop-side.js` (contracts and seed trays), `desktop-scrub.js`, `desktop-graphs.js`, `desktop-trail.js`. Their Python is `canopy_desktop.py` (`desk_*` functions). One save key: `seed_tray`, only when a seedling is stored; a save without it has an empty tray. Per-device only: `canopy-cursor-spots-v1`, `canopy-keys-v1`. Tiles are rebuilt every redraw, so anything added to a tile is re-added by an on-redraw hook.
+
+## Activities panel and new forest rules (R4-CA / R4-PC, 2026-12-25)
+- `🌿 Activities` (`grove-panel`) is one window drawn by JS: `grove.js` (`CanopyGrove.register({id, title, icon, order, render})`, `json(fn)`, `plotPicker`) then one `grove-<name>.js` per activity, listed in `boot.js` `CANOPY_EXTRA_SCRIPTS` (with `paint.js`, `view-tools.js`); styles in `grove.css`. A new activity is one JS file plus Python; it needs no new element id.
+- Python: `canopy_journal.py` (`grove_get/set/add/count`, browser storage `canopy_grove_v1`, never in a save; night animals), `canopy_activities.py` (routine, cross-section, drone, camera, nursery, explorer achievements, stag, ramp, 3D data), `canopy_puzzles.py` (mystery, grove panels, carbon balance, anomalies), `canopy_places.py` (recipes, cabin, notebook, tree gifts), `canopy_runs.py` (Valley Map), `canopy_tales.py` (stories in `data/tales.json`). `event_listeners` / `emit_event` (`canopy_helpers.py`) carry every logged action, plot selection and tick to them.
+- Save keys, only when non-default: `quiet_grove`, and per plot `scars`, `boost_ticks`, `friendship`, `gift_season`. Looks are attributes on `<html>`: `data-quiet`, `data-night`, `data-level` (Gothic Hollow is level 16), `data-ramp` (opt-in new-player ramp).
+- Carbon, wildlife and region figures come from `data/*.json` with their sources; other sources are in `sources.json`. Forager recipes and nursery kinds are made up.

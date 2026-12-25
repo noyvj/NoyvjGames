@@ -3,6 +3,7 @@
 from js import document
 
 import sol_runstate as runstate
+from sol_ft import run_ticks
 from sol_achievements import (
     TROPHY_HISTORY_MAX, achievement_ids_earned, recent_trophies, render_trophy_shelf,
     update_achievements_display,
@@ -94,8 +95,8 @@ def _check_new_achievements_for_toast():
     snapshot, and pops a toast for anything newly earned since then. Never
     called from _full_render() itself -- see _seed_achievement_toast_baseline
     above for why a load must never diff against a stale/empty baseline."""
-    if runstate._scarcity is not None:
-        return  # a Scarcity Run never counts for achievements, the story log or the board
+    if runstate._scarcity is not None or runstate.watch_active:
+        return  # a watched copy, like a Scarcity Run never counts for achievements, the story log or the board
     _note_full_completion()
     if _note_story_beats():
         render_story_log()
@@ -150,6 +151,17 @@ def tick(*args):
     _track_close_calls()
     _scarcity_tick()
     _ghost_tick()
+    if runstate.total_ticks % 10 == 0:
+        run_ticks()
+
+    if runstate.calm_mode and runstate.total_ticks % 10 != 0:
+        # Battery-saver calm mode: the simulation and the records above and below run every tick, the screen is
+        # only redrawn once a second.
+        _check_missions()
+        _check_codex()
+        _update_comet()
+        _check_new_achievements_for_toast()
+        return
 
     for planet in PLANETS:
         update_resource_display(planet)

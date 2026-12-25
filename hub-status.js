@@ -80,7 +80,7 @@
     checkHealth();
     if (bannerText) bannerText.textContent = "You are offline. Checking which games this device can still open…";
     if (typeof caches === "undefined") {
-      if (bannerText) bannerText.textContent = "You are offline. Games that were opened before may still work, but ratings, accounts and saves need a connection.";
+      if (bannerText) bannerText.textContent = "You are offline. Games that were opened before may still work, but ratings, accounts and saves need a connection. Community stats are paused.";
       return;
     }
     let runtime = false;
@@ -91,7 +91,7 @@
     } catch (err) {
       console.error("hub-status offline check failed:", err);
       if (run === offlineRun && bannerText) {
-        bannerText.textContent = "You are offline. Games that were opened before may still work, but ratings, accounts and saves need a connection.";
+        bannerText.textContent = "You are offline. Games that were opened before may still work, but ratings, accounts and saves need a connection. Community stats are paused.";
       }
       return;
     }
@@ -108,11 +108,11 @@
       }
     });
     if (bannerText && !runtime) {
-      bannerText.textContent = "You are offline, and the Python runtime every game needs has not been downloaded on this device yet (it is fetched the first time a game opens while online), so no game can open right now.";
+      bannerText.textContent = "You are offline, and the Python runtime every game needs has not been downloaded on this device yet (it is fetched the first time a game opens while online), so no game can open right now. Community stats are paused.";
     } else if (bannerText) {
       bannerText.textContent = playable
-        ? `You are offline. ${playable} of ${cards.length} games are stored on this device and should still open; the greyed-out ones need a connection. Ratings, accounts and cloud saves wait until you are back online.`
-        : "You are offline, and no game has been stored on this device yet, so none can open. Games become available offline after you have opened them once while online.";
+        ? `You are offline. ${playable} of ${cards.length} games are stored on this device and should still open; the greyed-out ones need a connection. Ratings, accounts and cloud saves wait until you are back online. Community stats are paused.`
+        : "You are offline, and no game has been stored on this device yet, so none can open. Games become available offline after you have opened them once while online. Community stats are paused.";
     }
   }
 

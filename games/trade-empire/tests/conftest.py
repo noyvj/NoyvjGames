@@ -38,6 +38,7 @@ ALL_COLONY_IDS = COLONY_IDS + EXPANSION_COLONY_IDS + RIFT_COLONY_IDS + DEEP_COLO
 
 # Statically-declared element IDs, wired up in index.html's initial markup.
 ELEMENT_IDS = [
+    "easy-tip",  # AN-17
     "profit-display",
     "ghost-note",
     "profit-display-text",
@@ -106,7 +107,15 @@ ELEMENT_IDS = [
     "ledger-ribbon",
     "throughput-display",
     "captains-toggle-button",
+    "album-toggle-button",
+    "album-body",
+    "night-toggle-button",
+    "night-next-button",
+    "night-caption",
+    "night-view",
     "captains-panel",
+    "album-panel",
+    "night-panel",
     "captains-summary-display",
     # Blackout (J-29/J-30).
     "blackout-toggle-button",

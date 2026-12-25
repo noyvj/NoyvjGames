@@ -6,6 +6,7 @@ from pyodide.ffi import create_proxy
 import tide_runstate as runstate
 from tide_coasts import _is_seawall_row, coastline_grid, heritage_sites, row_flood_threshold, tile_row_state
 from tide_prefs import motion_reduced, pref_on
+from tide_rules import LAND
 from tide_rules import (
     COASTLINE_COLS, COASTLINE_ROWS, FLOODED, HERITAGE_COL, HERITAGE_LOST, HERITAGE_PROTECTED,
     HERITAGE_UPKEEP,
@@ -121,6 +122,10 @@ def render_coastline():
         # compared against last render's snapshot, not against "flooded
         # right now", so the flash fires exactly once, at the moment of
         # crossing, not on every subsequent re-render while still flooded.
+        sanded = not retreated and str(row_index) in view.get("sand", {})  # R4-TI-8
+        if sanded:
+            tile_state = LAND
+            current_flooded_rows.discard(row_index)
         just_flooded = live and tile_state == FLOODED and row_index not in runstate._previous_flooded_rows
         for col_index in range(COASTLINE_COLS):
             tile = document.createElement("div")
@@ -132,6 +137,8 @@ def render_coastline():
                 tile.className += f" coastline-seawall coastline-seawall--t{tier_index}"
             if retreated:
                 tile.className += " coastline-retreated"
+            if sanded:
+                tile.className += " coastline-sand"
             if just_flooded:
                 tile.className += " coastline-flash"
                 # GD-15: the tiles of a newly flooded row ripple one after another (the column sets the delay in

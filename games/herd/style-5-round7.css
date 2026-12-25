@@ -228,6 +228,12 @@ html[data-reduced-motion="true"] .mobile-strip-label, html[data-reduced-motion="
 @media (prefers-reduced-motion: reduce) { .crate-pop { animation: none; } }
 html[data-reduced-motion="true"] .crate-pop, html[data-lite="true"] .crate-pop { animation: none; }
 
+/* GF-6 Ranch of the Week: the personal history strip. */
+.week-strip { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.5rem; list-style: none; margin: 0.3rem 0; padding: 0; }
+.week-strip li { display: flex; flex-direction: column; align-items: center; min-width: 2.6rem; font-size: 0.75rem; }
+.week-bar { width: 1.1rem; background: currentColor; opacity: 0.6; border-radius: 3px 3px 0 0; }
+.week-strip-score { font-weight: 700; }
+
 /* GF-4: the rival ranches strip. */
 .rival-strip {
   width: 100%;
@@ -303,3 +309,60 @@ html[data-reduced-motion="true"] .crate-pop, html[data-lite="true"] .crate-pop {
   flex: none;
   margin: 0;
 }
+
+/* ---- Round 4 phone view, second batch (R4-HEMO-1, -5, -6, -9, -10) ----------------------------
+   The elements are made by app.js (index.html has no room for more markup), so wide screens simply
+   never show them. */
+.buy-undo-bar, .pull-confirm, .farm-flip { display: none; }
+.report-stack, .report-page { display: contents; }
+.thumb-deck, .thumb-view-toggle { display: none; }
+.report-page-title, .report-nav { display: none; }
+@media (max-width: 600px) {
+  .buy-undo-bar { position: fixed; left: 3.8rem; right: 0.5rem; bottom: 4.2rem; z-index: 60; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+    padding: 0.4rem 0.4rem 0.4rem 0.9rem; border-radius: 12px; font-size: 0.85rem; background: #232a45; color: #f2f4ff; border: 1px solid rgba(170, 190, 255, 0.45); }
+  .buy-undo-bar button { width: auto; flex: none; min-height: 44px; min-width: 5rem; margin: 0; color: #f2f4ff; background: #3a4678; border: 1px solid #aebcff; border-radius: 8px; }
+  body:has(#game.calm-barn-mode) .buy-undo-bar { display: none; }
+
+  /* HEMO-5: the flip card */
+  .farm-flip { display: flex; flex-direction: column; gap: 0.35rem; width: 100%; min-height: 6.5rem; margin: 0 0 0.6rem; padding: 0.8rem; border-radius: 14px; text-align: center; cursor: pointer;
+    font: inherit; font-size: 0.85rem; color: inherit; background: rgba(76, 156, 110, 0.18); border: 2px solid rgba(127, 214, 163, 0.6); }
+  .farm-flip[aria-pressed="true"] { background: rgba(150, 110, 90, 0.28); border: 2px dashed rgba(230, 170, 140, 0.8); }
+  .farm-flip-numbers { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .farm-flip-hint { font-size: 0.78rem; opacity: 0.85; }
+  .farm-flip.flipping { animation: farm-flip 0.45s ease; }
+  .pasture-visual.pasture-unchecked { filter: grayscale(0.85) brightness(0.75) sepia(0.4); }
+
+  /* HEMO-6: pull down on the farm, then tick */
+  .pasture-visual.pasture-pulling { outline: 3px dashed #e0c24c; outline-offset: -3px; }
+  .pull-confirm:not([hidden]) { position: fixed; left: 3.8rem; right: 0.5rem; bottom: 7.8rem; z-index: 61; display: flex; gap: 0.5rem; padding: 0.5rem; border-radius: 14px; background: #232a45; border: 1px solid #aebcff; }
+  .pull-confirm button { flex: 1; min-height: 52px; margin: 0; font-weight: 700; border-radius: 10px; border: 1px solid #aebcff; color: #f2f4ff; background: #3a4678; }
+  .pull-confirm button#pull-confirm-yes { background: #1d6b43; border-color: #7fd6a3; color: #fff; }
+
+  /* HEMO-9: the Report Card, one card per screen */
+  .report-stack { display: flex; gap: 0.6rem; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+  .report-page { display: block; flex: 0 0 100%; min-width: 0; box-sizing: border-box; scroll-snap-align: start; padding: 0.7rem; border-radius: 14px; border: 1px solid rgba(140, 160, 255, 0.4); }
+  .report-page-title { display: block; margin: 0 0 0.4rem; font-size: 1rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  .report-nav { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; margin: 0.4rem 0; font-size: 0.8rem; }
+  .report-nav button { width: auto; min-height: 44px; margin: 0; }
+
+  /* HEMO-1: the one-thumb view */
+  .thumb-view-toggle { display: block; width: 100%; min-height: 44px; margin: 0 0 0.6rem; }
+  #game.thumb-mode > :not(.calm-keep):not(#round-announcer):not(.thumb-deck):not(.hub-back-link) { display: none !important; }
+  #game.calm-barn-mode .thumb-view-toggle { display: none; }
+  #game.thumb-mode .pasture-visual { height: 15rem; }
+  #game.thumb-mode #advance-round-button { position: sticky; bottom: 4.2rem; z-index: 20; width: 100%; min-height: 56px; }
+  body:has(#buy-undo-bar:not([hidden])) #game.thumb-mode #advance-round-button { bottom: 8.2rem; }
+  #game.thumb-mode:not(.calm-barn-mode) .thumb-deck { display: flex; flex-direction: column; gap: 0.7rem; margin: 0.6rem 0; }
+  .thumb-bulk { display: flex; gap: 0.4rem; }
+  .thumb-bulk button { flex: 1; min-height: 44px; margin: 0; }
+  .thumb-bulk button[aria-pressed="true"] { outline: 3px solid #e0c24c; font-weight: 700; }
+  .thumb-swipe-choice { display: flex; align-items: center; gap: 0.4rem; min-height: 44px; font-size: 0.82rem; text-align: left; }
+  .thumb-card { touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; padding: 0.9rem; border-radius: 16px; border: 1px solid rgba(140, 160, 255, 0.4); background: rgba(20, 22, 36, 0.55); text-align: left; }
+  html[data-theme="light"] .thumb-card { background: rgba(255, 253, 246, 0.92); border-color: rgba(27, 34, 51, 0.3); }
+  .thumb-card--ready { outline: 3px solid #7fd6a3; }
+  .thumb-card h3 { margin: 0 0 0.2rem; font-size: 1.1rem; }
+  .thumb-card p { margin: 0.2rem 0; font-size: 0.82rem; }
+  .thumb-card .thumb-buy { width: 100%; min-height: 56px; margin: 0.4rem 0 0; font-weight: 700; }
+  .thumb-card .thumb-costs { width: 100%; min-height: 44px; margin: 0.35rem 0 0; }
+}
+@keyframes farm-flip { 0% { transform: rotateY(90deg); } 100% { transform: rotateY(0); } }

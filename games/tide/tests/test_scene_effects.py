@@ -220,3 +220,21 @@ def test_page_has_the_scene_id_the_boards_container_and_the_extra_settings_slot(
 
 def test_the_settings_reset_calls_the_python_reset():
     assert "on_reset_scene_prefs" in page_text()
+
+
+# ---- FY-21: fish follow the fishing yield, and the picture reads as words ----------------------------------------------
+def test_fish_in_the_scene_follow_the_fishing_yield(game_env, store):
+    count = game_env.module.fish_count
+    assert [count(y) for y in (1.0, 0.75, 0.5, 0.1, 0.0)] == [6, 5, 3, 1, 0]
+    scene(game_env)
+    assert game_env.elements["tide-fish"].innerHTML.count("tide-live-fish--") == 6
+    assert "6 of 6 fish in view" in game_env.elements["tide-scene-caption"].innerText
+
+
+def test_the_scene_is_a_labelled_picture_only_while_it_is_on(game_env, store):
+    attrs = scene(game_env)
+    assert attrs["aria-hidden"] == "false" and attrs["role"] == "img"
+    assert attrs["aria-label"].startswith("Harbour picture: Spring sky")
+    store["tide-scene-living"] = "off"
+    assert scene(game_env)["aria-hidden"] == "true"
+    assert '.tide-scene[data-living="off"] .tide-fish { display: none; }' in game_css()

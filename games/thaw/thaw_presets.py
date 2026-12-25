@@ -1,5 +1,7 @@
 """Strategy presets and the custom preset (G-20), the spend-confirmation threshold, hard mode (GG-23) and best-region messages."""
 
+import json
+
 from js import document
 from pyodide.ffi import create_proxy
 
@@ -9,6 +11,7 @@ from thaw_model import RegionState, deg, invest_cost, previews_hidden, region, r
 from thaw_rules import (
     CATEGORIES, CATEGORY_ICON, CATEGORY_LABEL, FORECAST_TOLERANCE, PLANNER_MAX_UNITS,
 )
+from thaw_station import station_view
 
 
 # G11: one-click preset strategies for Region B/C, so a player can set up
@@ -25,6 +28,33 @@ PRESET_WEIGHTS = {
 }
 
 
+# GG-3: the fourth preset, a Station upgrade. Kept apart so the three built-in buttons stay as they were.
+STATION_PRESETS = {"steady": {"output": 0.5, "preserve": 0.5}}
+
+
+def _preset_weights(preset_name):
+    return PRESET_WEIGHTS.get(preset_name) or STATION_PRESETS.get(preset_name)
+
+
+def push_station():
+    """Hands the Station upgrades to station.js (window.thawStation) after every redraw."""
+    try:
+        from js import window  # noqa: PLC0415 -- only the page has one
+    except ImportError:
+        return
+    hook = getattr(window, "thawStation", None)
+    if hook is None:
+        return
+    data = station_view()
+    data["preset"] = None
+    if "steady-preset" in data["owned"]:
+        data["preset"] = {
+            prefix: preset_tooltip_text("steady") + ("" if previews_hidden() else " " + preset_preview_text(r, "steady"))
+            for prefix, r in (("b", region_b), ("c", region_c))
+        }
+    hook(json.dumps(data))
+
+
 def preset_tooltip_text(preset_name):
     """Onboarding-tooltip audit fix: a preset button's own label ("Preset:
     Growth") names the strategy but not what clicking it actually does —
@@ -32,7 +62,7 @@ def preset_tooltip_text(preset_name):
     one go, rather than setting an ongoing policy. Built from
     PRESET_WEIGHTS directly so the tooltip text can't drift out of sync
     with the real weighting if it's ever tuned."""
-    weights = PRESET_WEIGHTS[preset_name]
+    weights = _preset_weights(preset_name)
     if len(weights) == 1:
         (only_category,) = weights.keys()
         what = f"on {CATEGORY_LABEL[only_category]}"
@@ -51,7 +81,7 @@ def apply_preset(r, preset_name):
     investment was actually made (used by the caller to decide whether
     to flip preset_used_ever, and by tests to check a no-op call did
     nothing)."""
-    weights = PRESET_WEIGHTS.get(preset_name)
+    weights = _preset_weights(preset_name)
     if not weights:
         return False
     invested_any = _run_preset(r, weights)
@@ -80,7 +110,7 @@ def preset_preview_text(r, preset_name):
     """G14: what clicking a preset would buy right now, computed on a
     scratch RegionState so nothing is committed. Used in the button's
     hover tooltip alongside the static explanation."""
-    weights = PRESET_WEIGHTS.get(preset_name)
+    weights = _preset_weights(preset_name)
     if not weights:
         return ""
     scratch = RegionState()

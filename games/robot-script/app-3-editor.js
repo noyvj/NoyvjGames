@@ -62,6 +62,14 @@
     });
     return ol;
   }
+  // FY-D7: repeat, until and if blocks carry the same hold-and-drag grip as a single step (app.js moves the whole block);
+  // the up and down buttons on the block stay the keyboard way.
+  function blockGrip(kind) {
+    var grip = el("span", "node-glyph", GLYPHS[kind]);
+    grip.title = "Hold, then drag up or down to move this whole block";
+    grip.setAttribute("aria-hidden", "true");
+    return grip;
+  }
   function buildNode(node, idx, len) {
     var name = "step " + (idx + 1);
     if (node.k.length === 1 || node.k === "call") {
@@ -79,6 +87,7 @@
     block.dataset.a = node.a;
     var head = el("div", "block-head node");
     head.dataset.a = node.a;
+    head.appendChild(blockGrip(node.k));
     if (node.k === "rep") {
       head.appendChild(el("span", null, "Repeat"));
       var count = el("span", "count");
@@ -167,15 +176,29 @@
   }
 
   // ---- keyboard ------------------------------------------------------------------------------------------
+  // R4-RSPC-10: on the Desktop page the keys for the six instructions and Run can be changed (Settings, Controls; pc-keys.js keeps the
+  // choice on this device). Returns key (lower case) -> instruction letter, or "run".
+  function keyMap() {
+    var keys = { F: "f", L: "l", R: "r", G: "g", P: "p", S: "s", run: "enter" };
+    if (window.NOYVJ_LAYOUT === "pc") {
+      try {
+        var chosen = JSON.parse(localStorage.getItem("robot-script:keys")) || {};
+        Object.keys(keys).forEach(function (k) { if (typeof chosen[k] === "string" && chosen[k]) keys[k] = chosen[k]; });
+      } catch (e) { /* the usual keys */ }
+    }
+    var map = {};
+    Object.keys(keys).forEach(function (k) { map[keys[k]] = k; });
+    return map;
+  }
   function onKey(e) {
     if (!A.view || e.ctrlKey || e.metaKey || e.altKey) return;
     var tag = e.target && e.target.tagName;
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
     if (document.querySelector("dialog[open], .confirm-dialog, [role='dialog']:not([hidden])")) return;
     var key = e.key;
-    var map = { f: "F", l: "L", r: "R", g: "G", p: "P", s: "S" };
-    if (map[key.toLowerCase()] && key.length === 1) {
-      var item = A.view.program.palette.filter(function (x) { return x.k === map[key.toLowerCase()]; })[0];
+    var bound = key.length === 1 || key === "Enter" ? keyMap()[key.toLowerCase()] : undefined;
+    if (bound && bound !== "run") {
+      var item = A.view.program.palette.filter(function (x) { return x.k === bound; })[0];
       if (!item) return;
       e.preventDefault();
       A.refocus = true;
@@ -192,7 +215,7 @@
       return;
     }
     if (key === "z" || key === "Z") { e.preventDefault(); A.refocus = true; send({ action: "undo" }, true); return; }
-    if (key === "Enter" && !(tag === "BUTTON" || tag === "A" || tag === "SUMMARY")) { e.preventDefault(); onRun(); }
+    if (bound === "run" && !(key === "Enter" && (tag === "BUTTON" || tag === "A" || tag === "SUMMARY"))) { e.preventDefault(); onRun(); }
   }
 
   // what the other parts use

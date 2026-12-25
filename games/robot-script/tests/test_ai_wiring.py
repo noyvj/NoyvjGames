@@ -14,6 +14,7 @@ PC_HTML = READ("pc.html")
 APP = app_text()
 GAME_PY = READ("game.py")
 NEW_SCRIPTS = ("haptics.js", "swipe.js", "hint-sheet.js", "zoom.js")
+PC_TOOLS = tuple(sorted(p.name for p in GAME_DIR.glob("pc-*.js")))          # the Desktop editor tools (R4-RSPC)
 # ids the scripts build themselves before they use them
 CREATED = {"undo-bar", "undo-bar-button", "hint-sheet", "hint-sheet-close", "hint-sheet-lines", "hint-sheet-reveal",
            "hint-sheet-answer", "hint-sheet-note", "zoom-fit-button", "playback-slider"}
@@ -25,7 +26,7 @@ def ids_in(html):
 
 def test_every_id_a_script_looks_up_exists_in_the_page():
     have = ids_in(HTML) | CREATED
-    for name in NEW_SCRIPTS + ("pc.js",) + tuple(app_files()):
+    for name in NEW_SCRIPTS + PC_TOOLS + ("pc.js",) + tuple(app_files()):
         text = READ(name)
         for found in re.findall(r'(?:getElementById|\$)\("([^"]+)"\)', text):
             assert found in have, "%s looks up #%s but nothing defines it" % (name, found)
@@ -47,11 +48,11 @@ def test_pc_config_windows_and_icons_point_at_real_elements():
         assert panel in have and toggle in have, (panel, toggle)
     for icon_id, _glyph in cfg["toolbar"]["icons"]:
         assert icon_id in have, icon_id
-    assert "snippets-panel" not in json.dumps(cfg) and "compare-toggle-button" not in json.dumps(cfg)
+    assert "snippets-panel" not in json.dumps(cfg)          # the snippets drawer sits in the editor, it is not a window
 
 
 def test_custom_events_are_sent_and_heard_on_document():
-    sources = {name: READ(name) for name in NEW_SCRIPTS + ("pc.js",) + tuple(app_files())}
+    sources = {name: READ(name) for name in NEW_SCRIPTS + PC_TOOLS + ("pc.js",) + tuple(app_files())}
     events = set()
     for text in sources.values():
         events |= set(re.findall(r'new CustomEvent\("(robotScript\w+)"', text))

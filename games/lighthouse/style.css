@@ -396,5 +396,50 @@ html[data-reduced-motion="true"] #off-chart .odd-light.blinking { animation: non
 @media (max-width: 600px) {
   html:not([data-reduced-motion="true"]):not([data-effects="off"]):not([data-layout="pc"]) .chip[data-stat][data-state="low"] { animation: chip-glow 3.2s ease-in-out infinite; }
 }
+@media (max-width: 600px) {
+  html[data-sheet]:not([data-reduced-motion="true"]):not([data-effects="off"]) .strip-chip[data-state="low"] { animation: chip-glow 3.2s ease-in-out infinite; }
+}
 @keyframes chip-glow { 0%, 100% { box-shadow: 0 0 3px var(--glow); } 50% { box-shadow: 0 0 12px var(--glow); } }
 .info-page-how { margin: 0.3rem 0; padding-left: 1.2rem; }
+
+/* R4-LHMO-7 (mobile-sheet.js): an upright phone has the rock on top and the panels in a bottom sheet. html[data-sheet] is
+   only ever set on a narrow upright screen outside the Desktop layout. */
+.sheet-handle { display: none; }
+@media (max-width: 600px) and (orientation: portrait) {
+  html[data-sheet] { --sheet-h: 40vh; --sheet-rest: 40vh; --ad-h: 52px; }
+  html[data-sheet="peek"] { --sheet-h: 8rem; --sheet-rest: 8rem; }
+  html[data-sheet="full"] { --sheet-h: calc(100vh - 7rem); }
+  html[data-sheet] body { padding-bottom: calc(var(--sheet-h) + var(--ad-h)); }
+  html[data-sheet] #game { padding-bottom: 0; }
+  html[data-sheet] body #mobile-hud-bar { display: none !important; }
+  html[data-sheet] body.has-mobile-hud { padding-top: 0; }
+  html[data-sheet] #game h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+  html[data-sheet] .play-main > #scene-panel { order: 0; }                 /* the lighthouse on top */
+  html[data-sheet] .toast:empty { display: none; }
+  html[data-sheet] .tagline { display: none; }
+  html[data-sheet] .game-toolbar { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin: 0.3rem 0; }
+  html[data-sheet] .game-toolbar > * { flex: 0 0 auto; }
+  html[data-sheet] #scene-panel { margin: 0.3rem 0 0; }
+  html[data-sheet] #scene-panel .scene-wrap { height: calc(100vh - var(--top-h, 12rem) - var(--sheet-rest) - var(--ad-h) - 3.2rem); min-height: 10rem; }
+  html[data-sheet] #scene { height: 100%; max-height: none; }
+  html[data-sheet] .play-side { display: block; position: fixed; left: 0; right: 0; bottom: var(--ad-h); height: var(--sheet-h); overflow-y: auto; overscroll-behavior: contain; z-index: 750; padding: 0 0.6rem 0.8rem; background: var(--bg); border-top: 2px solid var(--edge); border-radius: 16px 16px 0 0; box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.4); }
+  html[data-sheet] .sheet-handle { display: block; position: sticky; top: 0; z-index: 2; width: 100%; min-height: 2.75rem; margin: 0 0 0.2rem; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: var(--bg); color: var(--muted); font-size: 0.8rem; touch-action: none; }
+  html[data-sheet] .sheet-handle::before { content: ""; display: block; width: 2.5rem; height: 0.25rem; margin: 0 auto 0.2rem; border-radius: 99px; background: var(--edge); }
+  html[data-sheet] .play-side .panel { margin: 0.5rem 0; }
+  /* R4-LHMO-5: the night summary strip in the header; the chips and goals show only when the sheet is raised to full */
+  html[data-sheet] .night-strip { order: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.1rem 0.6rem; width: 100%; min-height: 2.75rem; margin: 0.3rem 0 0; padding: 0.3rem 0.6rem; text-align: left; font-size: 0.85rem; background: var(--surface); }
+  html[data-sheet] .night-strip::after { content: "\25BE"; margin-left: auto; }
+  html[data-sheet] .night-strip[aria-expanded="true"]::after { content: "\25B4"; }
+  html[data-sheet] .strip-chip { display: inline-flex; gap: 0.25rem; align-items: center; font-weight: 700; font-variant-numeric: tabular-nums; border: 1px solid transparent; border-radius: 8px; padding: 0 0.3rem; }
+  html[data-sheet] .strip-chip > span[aria-hidden] { font-size: 1.2rem; }
+  html[data-sheet] .strip-chip[data-state="low"] { border-color: var(--accent); box-shadow: 0 0 6px var(--glow); }
+  html[data-sheet] .strip-text { flex-basis: 100%; order: 3; color: var(--muted); }
+  html[data-sheet]:not([data-sheet="full"]) .strip-report { display: none; }
+  html[data-sheet]:has(#tutorial-overlay:not([hidden])) .strip-report { display: block !important; }   /* so the walkthrough can point at them */
+  html[data-sheet] body #story-toggle { bottom: calc(var(--sheet-h) + var(--ad-h) + 0.4rem); }
+  html[data-sheet] body #theme-toggle-floating { bottom: calc(var(--sheet-h) + var(--ad-h) + 3.2rem); }
+  html[data-sheet] .lamp-slider-wrap, html[data-sheet] .crank-wrap, html[data-sheet] .lamp-rail { bottom: calc(var(--sheet-h) + var(--ad-h) + 0.4rem) !important; }
+  html[data-sheet] .lamp-rail:not([hidden]) ~ .lamp-slider-wrap { right: 0.4rem; }
+  html[data-sheet="full"] body #story-toggle, html[data-sheet="full"] body #theme-toggle-floating { bottom: var(--ad-h); }
+  html[data-sheet="full"] .lamp-slider-wrap, html[data-sheet="full"] .crank-wrap, html[data-sheet="full"] .lamp-rail { display: none !important; }
+}

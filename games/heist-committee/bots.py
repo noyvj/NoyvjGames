@@ -1,5 +1,5 @@
 """Heist Committee -- plan builders used by the text harness, the balance tests and the bot playtests.
-Nothing here is shown to the player: the player always builds their own plan."""
+Shown to the player only when they ask the hint ladder for it (plancheck.ladder); nothing is placed for them."""
 
 from engine import LANES, empty_plan, roll
 

@@ -1228,3 +1228,15 @@ Uses the panel kit of "L-section tools" above plus `champ_quiz.render_question` 
 - **L-5 Village** (`champ_village.py`, mode `village`): four neighbours, one request per in-game day, save key `village`, story toggle pref `champ-village-story`. Does not water plots.
 - **L-3 Voyage** (`champ_voyage.py`, mode `voyage`): eleven cities covering weeks 1 to 23, four of five to move on, save key `voyage`. Right answers water plots.
 - **L-12 Farm visits** (`champ_visit.py`, mode `carepackage`, network code only in `farm-visit.js`): server rules in `app/farm_visits.py`, whose decor, skin and word-id lists `tests/test_farm_visit.py` keeps in step with the game. Share is opt-in; packages are anonymous to the owner. Without the server the panel says so and nothing else changes.
+
+---
+
+## Desktop tools, phone tools and four more minigames (2026-12-25, R4-CHPC, R4-CHMO, R4-CHMG)
+
+**Page scripts.** `champ_desk.py` is the only door from JavaScript into the farm: every function returns JSON or a plain value. `champ-ui.js` holds the shared helpers (`window.ChampUI`). Desktop: `pc.js` loads the `pc-*.js` files and `pc-tools.css` on `pc.html` only. Phone: `mo.js` (in `index.html`) loads the `mo-*.js` files; every rule in `mo.css` is scoped to `html.champ-phone`, which `mo.js` sets on a narrow or short touch screen. New files of either kind belong in the service worker's precache list.
+
+**Practice ledger.** New modes: `fiveminute`, `offlineset`, `gendergarden`, `remix`, `pinball`. The Five-minute set also waters, through the normal practice question. Offline answers wait in localStorage `champ-offline-results` until the farm is open. Best scores for the lobby are per device (`champ-best-scores`).
+
+**Minigames.** `champ_gendergarden.py`, `champ_remix.py`, `champ_pinball.py`, `champ_semmap.py` are extras-kit panels (keys `gg`, `remix`, `pinball`, `semmap`) styled by `mg.css`, which may animate (the farm stylesheets may not). Pinball sentences are written out by hand; Remix rewrites use only the regular -er verbs in its `VERBS` list. Add a sentence or verb only when its French is certain.
+
+**Save keys** (written only once used, so older saves load unchanged): `plot_answers`, `gender_garden`, `week_play` (right minigame answers per week, `champ_growth.note_week_play`).

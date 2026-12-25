@@ -160,6 +160,10 @@ charter_open = False
 _charter_signature = None
 
 megaprojects_all_ever = False  # lifetime: all four built in one run once
+# QI-56: watch mode (sol_watch.py); the real game is frozen in watch_real.
+watch_active = False
+watch_real = None
+watch_steps = 0
 
 doctrine_open = False
 
@@ -218,9 +222,18 @@ _live_ghost_run = 0  # run_start_tick the live samples belong to
 
 _splits_signature = None
 
+# Page preferences the extra views set (never saved): calm mode redraws once a second, compact numbers put the unit
+# under the figure. load_count tells the page that a save has been loaded.
+calm_mode = False
+compact_numbers = False
+load_count = 0
+
 
 # Names that other modules must reach as runstate.<name> (game.py forwards reads and writes to them).
 LIVE_NAMES = (
+    "calm_mode",
+    "compact_numbers",
+    "load_count",
     "research_progress",
     "completed_tiers",
     "unlocked_bodies",
@@ -279,6 +292,9 @@ LIVE_NAMES = (
     "charter_open",
     "_charter_signature",
     "megaprojects_all_ever",
+    "watch_active",
+    "watch_real",
+    "watch_steps",
     "doctrine_open",
     "_doctrine_fired_counts",
     "_doctrine_last_fired",

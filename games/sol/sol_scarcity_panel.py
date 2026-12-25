@@ -154,14 +154,14 @@ def _build_scarcity_panel():
         card.appendChild(_make_text("chain-card-count", _scarcity_record_text(shown)))
         if run is None:
             card.appendChild(_make_button(
-                "Today's Scarcity Run" if shown == today else f"Play {_day_label(shown)}",
+                "Today" if shown == today else f"Play {_day_label(shown)}",
                 {"data-action": "play", "data-date": shown}, None))
         else:
             status = _make_text("chain-card-count", _scarcity_status_line())
             card.appendChild(status)
             _scarcity_refs["status"] = status
-            card.appendChild(_make_button("Restart this day", {"data-action": "play", "data-date": shown}, None))
-            card.appendChild(_make_button("Leave the run (back to your campaign)", {"data-action": "leave"}, None))
+            card.appendChild(_make_button("Restart", {"data-action": "play", "data-date": shown}, None))
+            card.appendChild(_make_button("Leave", {"data-action": "leave"}, None))
     panel.appendChild(card)
     _build_scarcity_ghost_section(panel, shown, spec)
     _build_scarcity_calendar(panel, today)
@@ -182,15 +182,15 @@ def _build_scarcity_ghost_section(panel, date_text, spec):
         "A ghost is a recording of terraform progress, checked every 25 ticks. It shows how many points ahead (+) or behind (-) "
         "you are, in words as well as symbols. Chosen before the run starts."))
     best = _load_daily_ghosts().get(date_text)
-    options = [("none", "No ghost", True), ("best", "My best for this day" + ("" if best else " (none yet)"), best is not None),
-               ("par", "The Governor alone", spec is not None)]
+    options = [("none", "None", True), ("best", "Best" + ("" if best else " (none yet)"), best is not None),
+               ("par", "Governor", spec is not None)]
     row = document.createElement("div")
     row.className = "scarcity-ghost-row"
     for key, label, enabled in options:
         row.appendChild(_make_button(label, {"data-action": "ghost-choice", "data-value": key}, None,
                                      selected=(runstate._scarcity_ghost_choice == key), disabled=not enabled or runstate._scarcity is not None))
     friend_label = runstate._scarcity_friend["label"] if runstate._scarcity_friend is not None and runstate._scarcity_friend["date"] == date_text else None
-    row.appendChild(_make_button("A friend's blueprint" + (f": {friend_label}" if friend_label else ""),
+    row.appendChild(_make_button("Blueprint" + (f": {friend_label}" if friend_label else ""),
                                  {"data-action": "ghost-choice", "data-value": "friend"}, None,
                                  selected=(runstate._scarcity_ghost_choice == "friend"),
                                  disabled=friend_label is None or runstate._scarcity is not None))
@@ -208,7 +208,7 @@ def _build_scarcity_ghost_section(panel, date_text, spec):
         field.value = runstate._scarcity_friend_code
         section.appendChild(field)
         _scarcity_refs["friend"] = field
-        section.appendChild(_make_button("Make this friend's ghost", {"data-action": "friend-ghost", "data-date": date_text}, None))
+        section.appendChild(_make_button("Ghost", {"data-action": "friend-ghost", "data-date": date_text}, None))
     else:
         track = document.createElement("div")
         track.className = "ghost-track"
@@ -226,9 +226,9 @@ def _build_scarcity_calendar(panel, today):
     head.className = "scarcity-calendar-head"
     can_back = challenges.shift_month(year, month, -1) >= challenges.month_of(challenges.EPOCH)
     can_forward = challenges.shift_month(year, month, 1) <= challenges.month_of(today)
-    head.appendChild(_make_button("‹ Earlier", {"data-action": "month", "data-value": "-1"}, None, disabled=not can_back))
+    head.appendChild(_make_button("Earlier", {"data-action": "month", "data-value": "-1"}, None, disabled=not can_back))
     head.appendChild(_make_text("scarcity-month", f"{_MONTH_NAMES[month - 1]} {year}", tag="span"))
-    head.appendChild(_make_button("Later ›", {"data-action": "month", "data-value": "1"}, None, disabled=not can_forward))
+    head.appendChild(_make_button("Later", {"data-action": "month", "data-value": "1"}, None, disabled=not can_forward))
     wrap.appendChild(head)
     grid = document.createElement("div")
     grid.className = "scarcity-grid-calendar"
@@ -295,7 +295,8 @@ def update_scarcity_display(force=False):
     toggle = document.getElementById("scarcity-toggle-button")
     panel = document.getElementById("scarcity-panel")
     strip = document.getElementById("scarcity-strip")
-    toggle.innerText = ("Hide Scarcity Run" if runstate.scarcity_open else "\U0001f3af Scarcity Run") + (" (on)" if runstate._scarcity is not None else "")
+    toggle.innerText = "Scarcity" + (" (on)" if runstate._scarcity is not None else "")
+    toggle.setAttribute("aria-expanded", "true" if runstate.scarcity_open else "false")
     strip.hidden = runstate._scarcity is None
     if runstate._scarcity is not None:
         document.getElementById("scarcity-strip-text").innerText = _scarcity_status_line()

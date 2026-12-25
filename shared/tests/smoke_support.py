@@ -119,8 +119,11 @@ def walk_numbers(obj, path=""):
 # Extra paths that may legitimately be negative in one game (regex over the state path). Used by the smoke
 # tests and by scripts/generate-save-fixtures.py.
 # Lighthouse: a night's reputation change is a signed delta by design.
+# Saboteur Puzzle: a notebook cell is -1 (ruled out), 0 or 1.
 # Slingshot: a burn's pass side is a signed value (which side of the body the craft goes by).
-SIGNED_OK = {"lighthouse": r"/(night_stats|report)/rep$", "slingshot": r"/pass/[a-z]+$"}
+SIGNED_OK = {"lighthouse": r"/(night_stats|report)/rep$", "slingshot": r"/pass/[a-z]+$",
+             "saboteur-puzzle": r"/attempts/[^/]+/marks/g/",
+             "undersleep": r"/body/shift$|/history/[0-9]+/(energy|mood|rhythm|shift)$|/story/bonds/"}
 
 
 def state_problems(state, signed_ok=(), where=""):
@@ -776,6 +779,51 @@ def engine_game(slug):
             import game as module                    # noqa: PLC0415 -- resolved through that path
             module.handle(json.dumps({"action": "reset"}))
             yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, derelict_garden_request
+        elif slug == "memory-archivist":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, memory_archivist_request
+        elif slug == "anomaly-catalogue":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, anomaly_catalogue_request
+        elif slug == "food-bank":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, food_bank_request
+        elif slug == "housing-board":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, housing_board_request
+        elif slug == "shared-station":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, shared_station_request
+        elif slug == "saboteur-puzzle":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, saboteur_puzzle_request
+        elif slug == "keep-talking":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, keep_talking_request
+        elif slug == "undersleep":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, undersleep_request
+        elif slug == "terminal-logs":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, terminal_logs_request
         else:
             raise KeyError(slug)
 
@@ -895,9 +943,54 @@ def derelict_garden_request(rng, last):
     return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'book'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'difficulty', 'level': 'hard'}, {'action': 'difficulty', 'level': 'normal'}, {'action': 'section', 'id': 's1'}, {'action': 'section', 'id': 's2'}, {'action': 'section', 'id': 's5'}, {'action': 'section', 'id': 's12'}, {'action': 'place', 'item': 'soil', 'cell': 6}, {'action': 'place', 'item': 'lamp', 'cell': 10}, {'action': 'place', 'item': 'pipe', 'cell': 12}, {'action': 'place', 'item': 'pipe', 'cell': 15}, {'action': 'place', 'item': 'soil', 'cell': 1}, {'action': 'place', 'item': 'soil', 'cell': 9}, {'action': 'place', 'item': 'pipe', 'cell': 6}, {'action': 'place', 'item': 'lamp', 'cell': 13}, {'action': 'place', 'item': 'vent', 'cell': 9}, {'action': 'place', 'item': 'shade', 'cell': 10}, {'action': 'place', 'item': 'soil', 'cell': 12}, {'action': 'place', 'item': 'pipe', 'cell': 16}, {'action': 'place', 'item': 'pot:nasturtium', 'cell': 18}, {'action': 'place', 'item': 'lamp', 'cell': 0}, {'action': 'place', 'item': 'pipe', 'cell': 5}, {'action': 'move', 'from': 3, 'to': 0}, {'action': 'move', 'from': 5, 'to': 6}, {'action': 'take', 'cell': 3}, {'action': 'take', 'cell': 5}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'apply'}, {'action': 'decor', 'cell': 3, 'item': 'bench'}, {'action': 'decor', 'cell': 3, 'item': ''}]))
 
 
+def memory_archivist_request(rng, last):
+    """Memory Archivist: one of the requests listed in games/memory-archivist/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'add', 'scrap': 0}, {'action': 'add', 'scrap': 1}, {'action': 'add', 'scrap': 2}, {'action': 'add', 'scrap': 3}, {'action': 'add', 'scrap': 4}, {'action': 'place', 'scrap': 1, 'slot': 0}, {'action': 'place', 'scrap': 0, 'slot': 1}, {'action': 'move', 'slot': 0, 'by': 1}, {'action': 'lift', 'slot': 2}, {'action': 'scatter'}, {'action': 'clean', 'scrap': 0}, {'action': 'clean', 'scrap': 3}, {'action': 'clean_all'}, {'action': 'check'}, {'action': 'hint'}, {'action': 'place_answer'}, {'action': 'read', 'id': 'k1'}, {'action': 'timeline'}, {'action': 'next'}, {'action': 'step', 'by': 1}, {'action': 'step', 'by': -1}, {'action': 'memory', 'id': 'k3'}, {'action': 'memory', 'id': 'c1'}, {'action': 'memory', 'id': 'w8'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'difficulty', 'level': 'hard'}, {'action': 'difficulty', 'level': 'normal'}]))
+
+
+def anomaly_catalogue_request(rng, last):
+    """Anomaly Catalogue: one of the requests listed in games/anomaly-catalogue/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'difficulty', 'level': 'hard'}, {'action': 'difficulty', 'level': 'normal'}, {'action': 'room', 'id': 'r01'}, {'action': 'room', 'id': 'r02'}, {'action': 'room', 'id': 'r03'}, {'action': 'room', 'id': 'r04'}, {'action': 'room', 'id': 'r05'}, {'action': 'next'}, {'action': 'tap', 'x': 30.0, 'y': 100.0}, {'action': 'tap', 'x': 30.0, 'y': 217.0}, {'action': 'tap', 'x': 210.0, 'y': 100.0}, {'action': 'tap', 'x': 270.0, 'y': 227.0}, {'action': 'tap', 'x': 210.0, 'y': 27.0}, {'action': 'tap', 'x': 210.0, 'y': 233.0}, {'action': 'tap', 'x': 180, 'y': 20}, {'action': 'spot', 'key': 'clock', 'frame': 'last'}, {'action': 'file', 'kind': 'missing'}, {'action': 'file', 'kind': 'added'}, {'action': 'file', 'kind': 'moved'}, {'action': 'file', 'kind': 'changed'}, {'action': 'file', 'kind': 'light'}, {'action': 'file', 'kind': 'impossible'}, {'action': 'file', 'kind': 'sound'}, {'action': 'close'}, {'action': 'compare'}, {'action': 'lens', 'x': 90, 'y': 90}, {'action': 'hint'}, {'action': 'catalogue'}]))
+
+
+def food_bank_request(rng, last):
+    """Food Bank: one of the requests listed in games/food-bank/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'select', 'family': 'okafor'}, {'action': 'select', 'family': 'haddad'}, {'action': 'select', 'family': 'nguyen'}, {'action': 'add', 'family': 'okafor', 'item': 'rice'}, {'action': 'add', 'family': 'okafor', 'item': 'beans'}, {'action': 'add', 'family': 'okafor', 'item': 'carrots'}, {'action': 'add', 'family': 'okafor', 'item': 'apples'}, {'action': 'add', 'family': 'haddad', 'item': 'beans'}, {'action': 'add', 'family': 'haddad', 'item': 'cereal'}, {'action': 'add', 'family': 'reyes', 'item': 'babyfood'}, {'action': 'add', 'family': 'ada', 'item': 'bread'}, {'action': 'add', 'family': 'bello', 'item': 'halalchicken'}, {'action': 'add', 'family': 'rosa', 'item': 'pbutter'}, {'action': 'add', 'family': 'santos', 'item': 'soymilk'}, {'action': 'take', 'family': 'okafor', 'item': 'rice'}, {'action': 'clear', 'family': 'haddad'}, {'action': 'clearfrom', 'day': 3}, {'action': 'restart'}, {'action': 'undo'}, {'action': 'hint'}, {'action': 'use'}, {'action': 'again'}, {'action': 'next'}, {'action': 'step', 'by': 1}, {'action': 'step', 'by': -1}, {'action': 'day', 'day': 1}, {'action': 'day', 'day': 3}, {'action': 'day', 'day': 5}, {'action': 'day', 'day': 7}, {'action': 'schedule', 'family': 'okafor', 'day': 1}, {'action': 'schedule', 'family': 'okafor', 'day': 2}, {'action': 'schedule', 'family': 'okafor', 'day': 4}, {'action': 'schedule', 'family': 'okafor', 'day': 6}, {'action': 'week', 'id': 'w04'}, {'action': 'week', 'id': 'w08'}, {'action': 'week', 'id': 'w13'}, {'action': 'week', 'id': 'w19'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'difficulty', 'level': 'normal'}]))
+
+
+def housing_board_request(rng, last):
+    """Housing Board: one of the requests listed in games/housing-board/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'undo'}, {'action': 'restart'}, {'action': 'hint'}, {'action': 'use'}, {'action': 'again'}, {'action': 'next'}, {'action': 'step', 'by': 1}, {'action': 'step', 'by': -1}, {'action': 'hear', 'voice': 'tenants'}, {'action': 'hear', 'voice': 'access'}, {'action': 'hear', 'voice': 'finance'}, {'action': 'hear', 'voice': 'landlords'}, {'action': 'hear', 'voice': 'neighbour'}, {'action': 'round', 'id': 'r01'}, {'action': 'round', 'id': 'r04'}, {'action': 'round', 'id': 'r09'}, {'action': 'round', 'id': 'r16'}, {'action': 'round', 'id': 'r23'}, {'action': 'round', 'id': 'r30'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'difficulty', 'level': 'normal'}, {'action': 'place', 'household': 'castell', 'home': 'shop_studio'}, {'action': 'remove', 'home': 'shop_studio'}, {'action': 'place', 'household': 'linbram', 'home': 'flat_market'}, {'action': 'remove', 'home': 'flat_market'}, {'action': 'place', 'household': 'kerr', 'home': 'ground_rowan'}, {'action': 'remove', 'home': 'ground_rowan'}, {'action': 'place', 'household': 'marsh', 'home': 'studio_station'}, {'action': 'remove', 'home': 'studio_station'}, {'action': 'place', 'household': 'reyes', 'home': 'flat_clinic'}, {'action': 'remove', 'home': 'flat_clinic'}, {'action': 'place', 'household': 'abara', 'home': 'maisonette_orchard'}, {'action': 'remove', 'home': 'maisonette_orchard'}]))
+
+
+def shared_station_request(rng, last):
+    """Shared Station: one of the requests listed in games/shared-station/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'scan', 'sources': []}, {'action': 'scan', 'sources': [{'game': 'canopy', 'data': {'achievements_earned': ['first_clear', 'a', 'b', 'c', 'd']}}]}, {'action': 'scan', 'sources': [{'game': 'hull-repair', 'data': {'achievements_earned': ['ten_lit']}}, {'game': 'sol', 'data': {'achievements_earned': ['automated']}}]}, {'action': 'select', 'room': 'r01'}, {'action': 'select', 'room': 'r34'}, {'action': 'select', 'room': 'r60'}, {'action': 'ring', 'ring': 0}, {'action': 'ring', 'ring': 5}, {'action': 'ring', 'ring': None}, {'action': 'step', 'by': 1}, {'action': 'step', 'by': -1}, {'action': 'seen'}, {'action': 'hint'}, {'action': 'name', 'adjective': 3, 'noun': 7}, {'action': 'card', 'date': '20261224'}, {'action': 'visit_crew', 'crew': 'kettle'}, {'action': 'visit_crew', 'crew': 'otter'}, {'action': 'visit_crew', 'crew': 'moth'}, {'action': 'visit_card', 'code': 'KSTN-COPPER.FINCH-G00000000G01-20261224-9MT'}, {'action': 'visit_card', 'code': 'nonsense'}, {'action': 'wave', 'wave': 1}, {'action': 'wave', 'wave': 12}, {'action': 'leave'}, {'action': 'receive', 'code': 'KSWV-GENTLE.WILLOW-08-FF0'}, {'action': 'receive', 'code': 'KSWV-'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'difficulty', 'level': 'normal'}, {'action': 'difficulty', 'level': 'hard'}]))
+
+
+def saboteur_puzzle_request(rng, last):
+    """Saboteur Puzzle: one of the requests listed in games/saboteur-puzzle/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'dismiss_intro'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'mark_statement', 'i': 0, 'value': 'T'}, {'action': 'mark_statement', 'i': 0, 'value': 'F'}, {'action': 'mark_statement', 'i': 0, 'value': ''}, {'action': 'mark_statement', 'i': 1, 'value': 'T'}, {'action': 'mark_statement', 'i': 1, 'value': 'F'}, {'action': 'mark_statement', 'i': 1, 'value': ''}, {'action': 'mark_statement', 'i': 2, 'value': 'T'}, {'action': 'mark_statement', 'i': 2, 'value': 'F'}, {'action': 'mark_statement', 'i': 2, 'value': ''}, {'action': 'mark_crew', 'p': 0, 'value': 'H'}, {'action': 'mark_crew', 'p': 0, 'value': 'L'}, {'action': 'mark_crew', 'p': 0, 'value': 'S'}, {'action': 'mark_crew', 'p': 0, 'value': ''}, {'action': 'mark_crew', 'p': 1, 'value': 'H'}, {'action': 'mark_crew', 'p': 1, 'value': 'L'}, {'action': 'mark_crew', 'p': 1, 'value': 'S'}, {'action': 'mark_crew', 'p': 1, 'value': ''}, {'action': 'mark_cell', 'p': 0, 's': 0, 'r': 1, 'value': 1}, {'action': 'mark_cell', 'p': 0, 's': 0, 'r': 1, 'value': -1}, {'action': 'clear_marks'}, {'action': 'name', 'who': [0]}, {'action': 'name', 'who': [1]}, {'action': 'name', 'who': [2]}, {'action': 'name', 'who': [3]}, {'action': 'name', 'who': [0, 1]}, {'action': 'reopen'}, {'action': 'check', 'on': False}, {'action': 'check', 'on': True}, {'action': 'next'}, {'action': 'step', 'by': 1}, {'action': 'step', 'by': -1}, {'action': 'case', 'id': 'c2n3'}, {'action': 'case', 'id': 'c3n6'}, {'action': 'case', 'id': 'c4n8'}, {'action': 'case', 'id': 'c5n4'}, {'action': 'case', 'id': 'c1n1', 'level': 'easy'}, {'action': 'open', 'level': 'normal'}, {'action': 'practice'}, {'action': 'code', 'code': 'K7F2Q'}, {'action': 'code', 'code': 'zz'}]))
+
+
+def keep_talking_request(rng, last):
+    """Tern Locker: one of the requests listed in games/keep-talking/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'dismiss_intro'}, {'action': 'hint'}, {'action': 'next'}, {'action': 'practice'}, {'action': 'step', 'by': 1}, {'action': 'step', 'by': -1}, {'action': 'module', 'i': 0}, {'action': 'module', 'i': 1}, {'action': 'module', 'i': 2}, {'action': 'module', 'i': 3}, {'action': 'module', 'i': 4}, {'action': 'job', 'id': 'c1j1'}, {'action': 'job', 'id': 'c2j3'}, {'action': 'job', 'id': 'c4j4'}, {'action': 'job', 'id': 'c6j6'}, {'action': 'seat', 'mode': 'solo', 'seat': 'panel'}, {'action': 'seat', 'mode': 'solo', 'seat': 'manual'}, {'action': 'seat', 'mode': 'pair', 'seat': 'panel'}, {'action': 'seat', 'mode': 'pair', 'seat': 'manual'}, {'action': 'ask', 'q': 'count'}, {'action': 'ask', 'q': 'line1'}, {'action': 'ask', 'q': 'clue1'}, {'action': 'ask', 'q': 'key1'}, {'action': 'ask', 'q': 'crack'}, {'action': 'ask', 'q': 'plate'}, {'action': 'ask', 'q': 'order'}, {'action': 'ask', 'q': 'safe'}, {'action': 'ask', 'q': 'row0'}, {'action': 'ask', 'q': 'zz'}, {'action': 'answer', 'value': '1'}, {'action': 'answer', 'value': '2'}, {'action': 'answer', 'value': '3'}, {'action': 'answer', 'value': '4'}, {'action': 'answer', 'value': '5'}, {'action': 'answer', 'value': '0,1,2'}, {'action': 'answer', 'value': '123'}, {'action': 'answer', 'value': 'UURR'}, {'action': 'answer', 'value': 'anchor,bell,comet,drop'}, {'action': 'answer', 'value': 'x'}, {'action': 'join', 'code': 'C3J2', 'role': 'manual'}, {'action': 'join', 'code': 'zz', 'role': 'x'}, {'action': 'code', 'code': 'K7F2Q'}, {'action': 'code', 'code': 'zz'}]))
+
+
+def undersleep_request(rng, last):
+    """Undersleep: one of the requests listed in games/undersleep/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'dismiss_intro'}, {'action': 'run'}, {'action': 'choose', 'i': 0}, {'action': 'choose', 'i': 1}, {'action': 'add', 'kind': 'rest'}, {'action': 'add', 'kind': 'nap', 'start': 810}, {'action': 'nudge', 'i': 0, 'by': 1}, {'action': 'resize', 'i': 1, 'by': -1}, {'action': 'move', 'i': 2, 'start': 600}, {'action': 'remove', 'i': 0}, {'action': 'clear_plan'}, {'action': 'template', 'id': 'gentle'}, {'action': 'template', 'id': 'mine'}, {'action': 'save_template'}, {'action': 'preset', 'id': 'owl'}, {'action': 'set_character', 'id': 'juno'}, {'action': 'set_character', 'id': 'you'}, {'action': 'buy', 'id': 'kettle'}, {'action': 'buy', 'id': 'office'}, {'action': 'workplace', 'id': 'office'}, {'action': 'workplace', 'id': 'home'}, {'action': 'place', 'id': 'bear'}, {'action': 'season', 'id': 'winter'}, {'action': 'habit', 'id': 'nap'}, {'action': 'retire'}, {'action': 'hint'}, {'action': 'apply_hint'}, {'action': 'set_mode', 'id': 'sandbox'}, {'action': 'set_mode', 'id': 'shift'}, {'action': 'set_mode', 'id': 'jetlag'}, {'action': 'restart'}, {'action': 'set_mode', 'id': 'days'}, {'action': 'set_mode', 'id': 'story'}, {'action': 'story_begin', 'anchor': 'homebody'}, {'action': 'story_choose', 'i': 0}, {'action': 'story_choose', 'i': 2}, {'action': 'touch', 'field': 'name', 'value': 'Robin'}, {'action': 'touch', 'field': 'hair', 'value': 2}, {'action': 'touch', 'field': 'pet', 'value': 'dog'}, {'action': 'touch', 'field': 'wake', 'value': 480}, {'action': 'touch', 'field': 'comfort', 'value': 'bear'}, {'action': 'keepsake'}]))
+
+
+def terminal_logs_request(rng, last):
+    """Terminal Logs: one of the requests listed in games/terminal-logs/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'hint'}, {'action': 'dismiss_intro'}, {'action': 'rewind', 'n': 0}, {'action': 'rewind', 'n': 1}, {'action': 'rewind', 'n': 3}, {'action': 'command', 'text': 'help'}, {'action': 'command', 'text': 'list crew'}, {'action': 'command', 'text': 'list bin'}, {'action': 'command', 'text': 'read tmp/boarding-note.txt'}, {'action': 'command', 'text': 'read crew/noor-note.txt'}, {'action': 'command', 'text': 'unlock med'}, {'action': 'command', 'text': 'read med/private-notes.txt'}, {'action': 'command', 'text': 'search noor'}, {'action': 'command', 'text': 'read bin/diag.sh'}, {'action': 'command', 'text': 'run diag'}, {'action': 'command', 'text': 'read bin/garden.sh'}, {'action': 'command', 'text': 'read crew/benedek-tray.txt'}, {'action': 'command', 'text': 'run garden water'}, {'action': 'command', 'text': 'run garden rest'}, {'action': 'command', 'text': 'read bin/restore-power.sh'}, {'action': 'command', 'text': 'run restore-power lab'}, {'action': 'command', 'text': 'run restore-power bridge'}, {'action': 'command', 'text': 'read archive/sealing-procedure.txt'}, {'action': 'command', 'text': 'send seal'}, {'action': 'command', 'text': 'nonsense'}]))
+
+
 # Which games the harness drives how --------------------------------------------------------------
 
 FAKE_DOM_GAMES = ["aftermath", "canopy", "champ-de-mots", "continuum", "drift", "grid", "herd", "loop",
                   "sol", "thaw", "tide", "trade-empire"]
-ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine", "zero-g-shift", "slingshot", "radio-decode", "robot-repair-shop", "ai-mistakes", "binary-bakery", "circuit-playground", "last-line", "material-match", "orbit-maths", "overclock", "pattern-match", "query-the-archive", "repair-the-ships-code", "fog-rescue", "water-works", "derelict-garden"]
+ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine", "zero-g-shift", "slingshot", "radio-decode", "robot-repair-shop", "ai-mistakes", "binary-bakery", "circuit-playground", "last-line", "material-match", "orbit-maths", "overclock", "pattern-match", "query-the-archive", "repair-the-ships-code", "fog-rescue", "water-works", "derelict-garden", "memory-archivist", "anomaly-catalogue", "food-bank", "housing-board", "shared-station", "saboteur-puzzle", "keep-talking", "undersleep", "terminal-logs"]
 ALL_GAMES = sorted(FAKE_DOM_GAMES + ENGINE_GAMES)

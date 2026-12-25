@@ -62,6 +62,7 @@ STUB = "window.__buzz = 0; navigator.vibrate = function () { window.__buzz += 1;
 
 def _sail_once(browser, base, storage):
     ctx = browser.new_context(viewport={"width": 360, "height": 740}, service_workers="block")
+    ctx.add_init_script("localStorage.setItem('dead-reckoning:phone-view', 'page')")   # these tests drive the scrolling page, not the chart table (test_phone_table.py)
     ctx.route("**/*fastapicloud*/**", lambda route: route.abort())
     ctx.add_init_script(STUB)
     page = ctx.new_page()

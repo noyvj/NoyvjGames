@@ -297,6 +297,30 @@ for _level_index, _level in enumerate(_RESEARCH_LEVEL_ROWS):
         "final": _level["rows"][-1][0],  # the last row of a level is always its final node
     })
 RESEARCH_NODE_BY_ID = {node["id"]: node for node in RESEARCH_NODES}
+
+# R4-SO-4: research forks. At each fork the player researches one of two upgrades and may swap to the other later
+# for RESEARCH_FORK_SWAP_SHARE of its price. Fork nodes are in RESEARCH_NODE_BY_ID (effects, status, saves) but not in
+# RESEARCH_NODES, so no level's node list, Iron target or old-save migration changes; nothing requires a fork node.
+RESEARCH_FORK_SWAP_SHARE = 0.25
+RESEARCH_FORKS = [
+    {"id": "drills_or_machines", "requires": "automation_basics", "tier": 0, "cost": 120,
+     "sides": [("deep_drills", "Deep Drills", {"yield_pct": 3}),
+               ("lean_machines", "Lean Machines", {"machinery_discount": 8})]},
+    {"id": "freight_or_survey", "requires": "long_haul_logistics", "tier": 1, "cost": 400,
+     "sides": [("freight_lanes", "Freight Lanes", {"route_discount": 10}),
+               ("survey_rigs", "Survey Rigs", {"yield_pct": 3})]},
+    {"id": "fusion_paths", "requires": "fusion_research", "tier": 1, "cost": 500,
+     "sides": [("fusion_mining", "Fusion Mining", {"yield_pct": 4}),
+               ("fusion_fabrication", "Fusion Fabrication", {"machinery_discount": 10})]},
+]
+FORK_NODES = []
+for _fork in RESEARCH_FORKS:
+    for _side, (_id, _name, _effects) in enumerate(_fork["sides"]):
+        _node = {"id": _id, "name": _name, "cost": _fork["cost"], "requires": [_fork["requires"]],
+                 "effects": dict(_effects), "tier": _fork["tier"], "fork": _fork["id"],
+                 "fork_other": _fork["sides"][1 - _side][0]}
+        FORK_NODES.append(_node)
+        RESEARCH_NODE_BY_ID[_id] = _node
 RESEARCH_FUND_COST = 50  # legacy: the old flat per-click cost, kept for reference only
 
 # Bodies with no economy of their own yet — visiting any of these shows the

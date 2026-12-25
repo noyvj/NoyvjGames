@@ -1,0 +1,87 @@
+/* Grid's phone layout (index.html only, at 640px wide and below): everything the mobile-*.js scripts draw. */
+.m-only { display: none !important; }
+
+@media (max-width: 640px) {
+  html:not([data-layout="pc"]) .m-only:not([hidden]) { display: flex !important; }
+
+  /* R4-GRMO-2: the thin top strip. */
+  .m-strip { position: fixed; top: 0; left: 0; right: 0; z-index: 9998; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.35rem 0.6rem; min-height: 34px; box-sizing: border-box; background: rgba(8, 9, 16, 0.95); border-bottom: 1px solid rgba(140, 160, 255, 0.25); color: #eaeaf0; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+  .m-strip .m-field { white-space: nowrap; }
+  .m-strip--short { font-weight: 800; border-bottom: 3px solid #ffa562; }
+  .m-strip--short .m-gap { color: #ffc08f; font-size: 0.9rem; }
+  body.has-m-strip { padding-top: 40px; }
+
+  /* R4-GRMO-9: emissions along the top edge. */
+  .m-emissions { position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 9999; background: rgba(255, 255, 255, 0.14); }
+  .m-emissions-fill { display: block; height: 100%; background: #ff7a5c; }
+
+  /* R4-GRMO-4: the warning chip (it is the strip's gap) and the bottom sheet. */
+  .m-strip button.m-gap { margin: 0; width: auto; min-height: 30px; padding: 0.15rem 0.6rem; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: #ffc08f; font: inherit; font-weight: inherit; cursor: pointer; }
+  .m-strip button.m-gap[disabled] { border-color: transparent; color: inherit; opacity: 1; cursor: default; }
+  .m-strip button.m-gap::before, .m-strip button.m-gap::after { content: none; }
+  .m-sheet-wrap:not([hidden]) { display: flex; position: fixed; inset: 0; z-index: 10050; align-items: flex-end; background: rgba(4, 3, 8, 0.6); }
+  .m-sheet { width: 100%; max-height: 75vh; overflow-y: auto; box-sizing: border-box; padding: 0.8rem 0.9rem 1.2rem; border-radius: 16px 16px 0 0; background: #16151d; color: #f2f2f7; border-top: 1px solid rgba(216, 164, 92, 0.5); }
+  .m-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
+  .m-sheet-head h2 { margin: 0; font-size: 1.05rem; }
+  .m-sheet .m-sheet-head button { width: auto; margin: 0; min-height: 44px; }
+  .m-sheet-body button { display: block; width: 100%; margin: 0.45rem 0 0; min-height: 44px; text-align: left; }
+  .m-sheet-body p { margin: 0.5rem 0 0; font-size: 0.9rem; line-height: 1.4; }
+  html[data-theme="light"] .m-sheet { background: #fbf6ec; color: #1b1710; }
+
+  /* R4-GRMO-1: large plant cards. */
+  html:not([data-layout="pc"]) #plants .plant-row { display: block; margin: 0.7rem 0 0; padding: 0.8rem; border: 1px solid rgba(140, 160, 255, 0.35); border-radius: 14px; touch-action: pan-y; }
+  html:not([data-layout="pc"]) #plants .plant-row-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; }
+  html:not([data-layout="pc"]) #plants .plant-row-actions button.secondary { width: 100%; min-height: 48px; margin: 0; }
+  html:not([data-layout="pc"]) #plants .plant-row-actions button[id$="-build-button"] { grid-column: 1 / -1; min-height: 56px; font-size: 1.05rem; }
+  html:not([data-layout="pc"]) #plants .maintenance-schedule-label, html:not([data-layout="pc"]) #plants .arbitrage-controls { grid-column: 1 / -1; }
+  .m-price { margin: 0.35rem 0; font-size: 0.82rem; opacity: 0.85; }
+  .m-swipe-bar button { width: 100%; min-height: 44px; margin: 0.4rem 0 0; }
+  html:not([data-layout="pc"]) #plants.m-swipe-on .plant-row { position: relative; }
+  html:not([data-layout="pc"]) #plants.m-swipe-on .plant-row::after { content: "swipe → builds"; position: absolute; top: 0.3rem; right: 0.7rem; font-size: 0.65rem; opacity: 0.55; }
+  html:not([data-layout="pc"]) #plants .plant-row.m-swipe-ready { border-color: #7ddc8a; box-shadow: 0 0 0 2px #7ddc8a; }
+  html:not([data-layout="pc"]) #plants.m-swipe-on .plant-row.m-swipe-ready::after { content: "release to build"; opacity: 1; font-weight: 700; }
+
+  /* R4-GRMO-5: card density (Normal is the rules above). Buttons never drop below 44px. */
+  html[data-card-density="compact"]:not([data-layout="pc"]) #plants .plant-row { margin-top: 0.35rem; padding: 0.4rem 0.5rem; border-radius: 10px; }
+  html[data-card-density="compact"]:not([data-layout="pc"]) #plants .plant-row-actions { grid-template-columns: 1fr 1fr 1fr; gap: 0.25rem; }
+  html[data-card-density="compact"]:not([data-layout="pc"]) #plants .plant-row-actions button.secondary { min-height: 44px; padding: 0.2rem; font-size: 0.72rem; }
+  html[data-card-density="compact"]:not([data-layout="pc"]) #plants .plant-row-actions button[id$="-build-button"] { grid-column: auto; min-height: 44px; font-size: 0.78rem; }
+  html[data-card-density="compact"] #plants .plant-icon, html[data-card-density="compact"] #plants .plant-nicknames { display: none; }
+  html[data-card-density="compact"] #plants .m-price { margin: 0.15rem 0; font-size: 0.72rem; }
+  html[data-card-density="roomy"]:not([data-layout="pc"]) #plants .plant-row { margin-top: 1.1rem; padding: 1.1rem 0.9rem; }
+  html[data-card-density="roomy"]:not([data-layout="pc"]) #plants .plant-row-actions { grid-template-columns: 1fr; gap: 0.6rem; }
+  html[data-card-density="roomy"]:not([data-layout="pc"]) #plants .plant-row-actions button.secondary { min-height: 60px; font-size: 1.1rem; }
+  html[data-card-density="roomy"] #plants .m-price { font-size: 1rem; }
+
+  /* R4-GRMO-6: the installed app's home card, above the opening screen until dismissed. */
+  html:not([data-layout="pc"]) .m-home.m-only:not([hidden]) { position: fixed; inset: 0; z-index: 2147483000; align-items: center; justify-content: center; padding: 1rem; background: #0b0c14; color: #f2f2f7; }
+  .m-home-card { width: 100%; max-width: 22rem; box-sizing: border-box; padding: 1.2rem; border-radius: 16px; border: 1px solid rgba(216, 164, 92, 0.5); background: #16151d; }
+  .m-home-card h2 { margin: 0 0 0.5rem; }
+  .m-home-card p { margin: 0.4rem 0; }
+  .m-home-round { font-size: 1.2rem; font-weight: 700; }
+  .m-home-small { font-size: 0.75rem; opacity: 0.7; }
+  .m-home-card button { width: 100%; min-height: 48px; margin: 0.8rem 0 0; }
+
+  /* R4-GRMO-8: the weather log as cards in a row. */
+  html:not([data-layout="pc"]) #weather-log-panel.m-weather-replaced { display: none; }
+  html:not([data-layout="pc"]) .m-weather.m-only:not([hidden]) { flex-direction: column; margin: 0.6rem 0; min-width: 0; }
+  .m-weather-track { display: flex; gap: 0.6rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.4rem; -webkit-overflow-scrolling: touch; }
+  .m-weather-card { flex: 0 0 78%; box-sizing: border-box; scroll-snap-align: start; padding: 0.7rem; border-radius: 12px; border: 1px solid rgba(140, 160, 255, 0.35); text-align: left; }
+  .m-weather-card h3 { margin: 0; font-size: 0.95rem; }
+  .m-weather-card p { margin: 0.35rem 0 0; font-size: 0.85rem; }
+  .m-weather-controls { display: flex; gap: 0.5rem; }
+  .m-weather-controls button { flex: 1 1 0; min-height: 44px; margin: 0; }
+
+  /* R4-GRMO-10: gauges that can be held. No text selection or system menu under a long press. */
+  html:not([data-layout="pc"]) .m-gauge { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+  .m-emissions.m-gauge::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 12px; }
+  .m-gauge-help { width: 100%; min-height: 44px; justify-content: center; }
+  .m-gauge-values { margin: 0.3rem 0 0; padding-left: 1.2rem; font-size: 0.9rem; }
+  .m-sheet-body .m-gauge-now { font-weight: 700; }
+
+  /* R4-GRMO-3: reading the chart by touch. */
+  .m-chart-holder { position: relative; padding-top: 3rem; }
+  html:not([data-layout="pc"]) .supplychart-graphic { touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  html:not([data-layout="pc"]) .m-bubble.m-only:not([hidden]) { display: block !important; position: absolute; top: 0; max-width: 100%; box-sizing: border-box; padding: 0.3rem 0.6rem; border-radius: 10px; border: 1px solid rgba(216, 164, 92, 0.6); background: #16151d; color: #f2f2f7; font-size: 0.78rem; line-height: 1.3; pointer-events: none; width: 15rem; }
+  .sc-cursor { stroke: currentColor; stroke-width: 1.5; stroke-dasharray: 2 3; }
+}

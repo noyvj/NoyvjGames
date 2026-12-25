@@ -2,7 +2,9 @@ import json
 
 import game
 from achievements import ACHIEVEMENTS
+from answers import PLACE_KEYS, turning_truth
 from pulse import say_door, say_lamps
+from tally import DIGITS
 
 
 def call(**request):
@@ -86,7 +88,8 @@ def test_every_achievement_is_reachable():
     for f, g in (("1000", "lamp"), ("1001", "door"), ("1010", "open")):
         call(action="write", form=f, gloss=g)
     call(action="confirm", forms=["1000", "1001", "1010"])
-    assert earned() == {a[0] for a in ACHIEVEMENTS} - {"third_contact", "markers_known"}
+    far_four = {"fourth_contact", "five_signs", "fifth_contact", "both_places"}
+    assert earned() == {a[0] for a in ACHIEVEMENTS} - {"third_contact", "markers_known", "who_is_calling"} - far_four
     # planet 3 (unlocked by contact with planet 2): learn the three small signs, then meet the crew's request
     for _ in range(5):
         call(action="next_scene", planet="bridge")
@@ -94,8 +97,19 @@ def test_every_achievement_is_reachable():
         call(action="write", planet="bridge", form=letter, gloss=role)
     call(action="speak", planet="bridge", message="tu p 0101")
     call(action="speak", planet="bridge", message="tu q")
+    call(action="identify", case="compound", sender="hungry")     # the Evidence board's two senders
+    call(action="identify", case="bridge", sender="caretaker")
+    assert earned() == {a[0] for a in ACHIEVEMENTS} - far_four
+    # planets 4 and 5: the same easy shape, write what each sign means and meet the request
+    for letter, value in DIGITS.items():
+        call(action="write", planet="tally", form=letter, gloss=str(value))
+    call(action="speak", planet="tally", message="ec")
+    for key in PLACE_KEYS:
+        call(action="write", planet="turning", form=key, gloss=turning_truth(key))
+    call(action="speak", planet="turning", message="sv aa")
+    call(action="speak", planet="turning", message="vv ad")
     assert earned() == {a[0] for a in ACHIEVEMENTS}
-    assert len(ACHIEVEMENTS) == 12
+    assert len(ACHIEVEMENTS) == 17
 
 
 def test_planet_three_achievements_and_the_save_projection():

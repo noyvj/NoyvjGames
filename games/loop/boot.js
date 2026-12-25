@@ -3,6 +3,7 @@
 // offline-manifest.json) or the page cannot import it.
 const LOOP_PY_MODULES = [
   "loop_rules.py",
+  "loop_crewrules.py",
   "loop_model.py",
   "loop_runstate.py",
   "loop_bridge.py",
@@ -34,9 +35,14 @@ const LOOP_PY_MODULES = [
   "loop_juggle.py",
   "loop_savegame.py",
   "loop_renderer.py",
+  "loop_history.py",
   "loop_handlers.py",
   "loop_loading.py",
   "loop_slotactions.py",
+  "loop_watch.py",
+  "loop_ringtools.py",
+  "loop_city.py",
+  "loop_more.py",
 ];
 
 // GH-22: when the Material cards panel is first opened, read each material's summary from Wikipedia (CORS open) and
@@ -67,6 +73,25 @@ function wireMaterialCards(pyodide) {
 window.loopNextUp = function (text) {
   if (window.NoyvjNextUp) window.NoyvjNextUp.show("#next-up-chip", JSON.parse(text), { opens: "#achievements-toggle-button" });
 };
+
+// AN-17: the difficulty choice (shared/difficulty.js). Page only: the chain, scores and records are the same on all three.
+const LOOP_DIFFICULTY_TEXT = {
+  easy: "A tip under Assist says how much new material this cycle still needs and what it costs. It does not tag your chain.",
+  normal: "The game as designed.",
+  hard: "No funds-per-unit and supply lines under the investments: work out the best buy yourself.",
+};
+
+function loopApplyDifficulty() {
+  document.documentElement.setAttribute("data-loop-difficulty", window.NoyvjDifficulty.get("loop"));
+  const render = window.pyodide && window.pyodide.globals.get("render");
+  if (render) render();
+}
+
+if (window.NoyvjDifficulty) {
+  window.NoyvjDifficulty.mount("#difficulty-slot", { game: "loop", collapsible: true, descriptions: LOOP_DIFFICULTY_TEXT });
+  window.NoyvjDifficulty.onChange(function (change) { if (change.game === "loop") loopApplyDifficulty(); });
+  document.documentElement.setAttribute("data-loop-difficulty", window.NoyvjDifficulty.get("loop"));
+}
 
 async function main() {
   const pyodide = await loadPyodide();
@@ -103,6 +128,13 @@ async function main() {
   window.MATERIALS_JSON = await fetch("data/materials.json").then((response) => (response.ok ? response.text() : undefined));
   await pyodide.runPythonAsync(code);
   wireMaterialCards(pyodide);
+  // R4-PL: the More to do panel (robot crew and the rest), added after the game so the page is ready.
+  ["more-panel.js", "more.js"].forEach((src) => {
+    const script = document.createElement("script");
+    script.src = src;
+    script.async = false; // the shell before the tabs
+    document.body.appendChild(script);
+  });
   if (window.LoopDaily) window.LoopDaily.mount(pyodide); // GH-7: the "Today's run" button
 
   if (window.GameTutorial) {

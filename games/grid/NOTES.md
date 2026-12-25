@@ -863,3 +863,26 @@ switched on before the first build (`set_map`). Plants (not batteries) need a pi
 to a tile. The effect is on the round's delivered output (a `capacity_adjuster`), not on installed capacity, emissions or
 the clean score. Units lost to damage, breakdown, retire or undo drop the newest site of their type (`map_sync`).
 The daily grid and campaign levels leave the map off; the what-if replay and the replay code do not model it.
+
+## Milestone table
+| # | Milestone | Content | Status |
+|---|-----------|---------|--------|
+| 1 | Core state loop | Demand growth, budget allocation, plant build/retire, round progression. No emissions or events yet. Tests: state transitions for budget spend, plant count changes, demand growth formula | Done |
+| 2 | Emissions meter + cost curve | Emissions accumulate based on grid composition; renewable costs decrease with cumulative investment. Tests: emissions calculation, cost-curve decay formula | Done |
+| 3 | Disruption events | Brownouts/damage triggered probabilistically by emissions level, scaling in frequency/severity. Tests: event-trigger thresholds, damage application | Done |
+| 4 | Scoring + hope-angle payoff | End-of-run scoring that rewards sustained clean transition, not just final snapshot. Tests: scoring calculation across sample playthrough logs | Done |
+| 5 | In-game feedback prompt | End-of-run 1–2 question prompt, piped to Neon backend per root conventions | Done |
+| 6 | UI/visual pass + hub integration | Tier icons, meter displays, event notifications. Polish only after 1–5 are solid | Done — all 6 milestones complete |
+| 7 | Desktop boot (PC version): `pc.html` generated from `index.html`, full-window layout, Desktop tutorial, layout switch on the opening screen | Done (2026-10-06); see "Desktop boot" below |
+
+## R4 idea panels (GR and PG, 2026-12-25)
+
+Framework: `grid_deck.py` (panels, notices, event handling), `deck.css`, `grid_book.py` (record book in `career["book"]`).
+Engine or story modules (no page code): `grid_city`, `grid_works`, `grid_coop`, `grid_island`, `grid_moon`,
+`grid_brownout`, `grid_family`, `grid_tiles`, `grid_script`. Panel modules: `grid_city_ui`, `grid_works_ui`,
+`grid_coop_ui`, `grid_scenarios_ui`, `grid_brownout_ui`, `grid_family_ui`, `grid_tiles_ui`, `grid_script_ui`,
+`grid_haunt`, `grid_calm`, `grid_looks` (with `looks.css`), `grid_spark`, `grid_note`, `grid_orders`, `grid_restore`,
+`grid_help`, `grid_crew`, `grid_gift`, `grid_units`, `grid_priority`, `grid_files`, `grid_styles`, `grid_clever`,
+`grid_bests`, `grid_curve`, `grid_timeline`, `grid_catalogue`, `grid_terminal`. Runs that used robots, gifts, unit
+bonuses or eased demand give no replay code (`grid_replay_ui.make_code`). Modules are separate namespaces, but
+`game.<name>` takes the last module that defines a name: keep new top-level names that tests reach unique.

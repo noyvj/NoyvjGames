@@ -113,3 +113,15 @@ Milestone 10 belongs to the owner of the hub files: title card and tags, thumbna
 ## Stall seed (Z-1c) and shared daily record (Z-5b), 2026-10-12
 - **Stall seed.** The standard stall (everyone's default and every older save) uses `DEFAULT_SEED` (0xBA2AA2) and shows `POCKETBAZAAR-STAND`. `reset {seed, seed_text}` starts a stall from another shared seed text (`NoyvjSeed.rng(text).below(2**32)` made by the page); `Stall.seed` / `Stall.seed_text` feed `open_day`'s `Rng(mix(number, seed))`, so only which customers come and what they order changes (festivals, crates, shop and the Daily Market do not). Saved as `seed_text` + `seed` only when not standard, validated on load (`clean_seed_text`); a bad text or number falls back to the standard stall. UI: Settings "Stall seed" (copy line and start-from-seed field with the same confirm as "Start the whole stall over"). Tests: `tests/test_stall_seed.py`, `tests/test_market_browser.py`.
 - **Shared daily record (Z-5b).** Finishing TODAY's Daily Market calls `NoyvjSeed.daily.markCompleted("pocket-bazaar", {text})` (once per day, never for an archive date). It only feeds the hub's Today strip; nothing in the game shows a streak and no reward depends on it (the pledge tests still pass).
+
+## Stall scene (R4-PBPC-4)
+Desktop page only (`pc.js`, `pc.css`): the closed card draws the stall in SVG with the decorations that are out. Move one by drag, by click then click on the scene, or by focus and arrow keys (Shift for bigger steps). Engine actions `place_decor {slot, x, y}` (integer percent) and `reset_layout`; view key `decor_layout`; save key `layout`, written only for moved slots, so old saves load unchanged. Test: `tests/test_stall_scene.py`.
+
+## Saved stalls (R4-PBPC-10)
+Desktop page only (`pc.js`): a "Saved stalls" window lists six files (`localStorage["pocket-bazaar:slots"]`, this computer only, separate from the account save) with coins, day, date and a small picture of the stall. Load, Save here and Delete, with arrow keys, Enter, Delete and double-click. Loading keeps the Daily Market results already recorded. The button is in `index.html` but hidden; only `pc.js` shows it. Test: `tests/test_save_files.py`.
+
+## Double-tap (R4-PBMO-8)
+Phones (600px and under): a second tap on the same piece within 400ms keeps it picked up; a double-tap on a customer hands over a good on the counter that their order asks for. Single taps, D and the Hand over button work as before. Test: `tests/test_double_tap.py`.
+
+## Night market (R4-PBMO-10)
+Settings > "Night market" (per device, `localStorage["pocket-bazaar-night"]`, `html[data-night-market]`; `data-night` belongs to the shared night mode): on phones, a dim lantern-lit palette that overrides the light theme too, with larger pieces. Test: `tests/test_night_market.py`.

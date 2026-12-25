@@ -20,6 +20,7 @@
       A.selected = null;
       A.knownEarned = null;
       send({ action: "open" });
+      A.sendDifficulty();
     };
   }
 
@@ -48,6 +49,7 @@
     }
     $("engine-status").textContent = "";
     send({ action: "open" });
+    A.sendDifficulty();
     await changelog;
     A.initTutorial();
     if (window.MobileDock) window.MobileDock.init("#send-dock");

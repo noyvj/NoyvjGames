@@ -22,15 +22,23 @@
     meter($("enemy-fill"), run.enemy.hp, run.enemy.hp_max);
     setText($("enemy-num"), run.enemy.hp + "/" + run.enemy.hp_max);
     var list = $("intents");
-    A.rebuild(list, run.intents.map(function (i) { return i.text; }).join("|"), function () {
+    var pressable = A.intentsPressable();
+    A.rebuild(list, pressable + run.intents.map(function (i) { return i.text; }).join("|"), function () {
       run.intents.forEach(function (intent, k) {
         var li = el("li", "intent intent-" + intent.kind);
-        li.appendChild(el("span", "intent-when", WHEN[k]));
+        var holder = li;
+        if (pressable) {
+          holder = A.button("intent-card");
+          holder.setAttribute("data-key", "intent-" + k);
+          holder.setAttribute("data-intent", String(k));
+          holder.setAttribute("aria-label", WHEN[k] + ": " + intent.text + ". " + intent.long);
+          li.appendChild(holder);
+        } else li.title = intent.long;
+        holder.appendChild(el("span", "intent-when", WHEN[k]));
         var mark = el("span", "intent-mark", INTENT_MARKS[intent.kind]);
         mark.setAttribute("aria-hidden", "true");
-        li.appendChild(mark);
-        li.appendChild(el("strong", "intent-text", intent.text));
-        li.title = intent.long;
+        holder.appendChild(mark);
+        holder.appendChild(el("strong", "intent-text", intent.text));
         list.appendChild(li);
       });
     });
@@ -79,7 +87,7 @@
         oc.appendChild(el("span", null, "Overclock: " + (A.ui.overclock ? "on" : "off")));
         oc.appendChild(el("span", "button-extra", cost));        // left off on a phone: the forecast line says where heat ends
       });
-      $("reset-turn-button").setAttribute("aria-disabled", String(v.run.swaps_left === v.run.swaps_max));
+      $("reset-turn-button").setAttribute("aria-disabled", String(!v.run.can_undo));
       var swap = $("swap-button");
       var sel = A.ui.selected, n = v.run.slots.length;
       setText(swap, sel === null ? "Swap ↻" : "Swap " + (sel + 1) + " ↔ " + ((sel + 1) % n + 1));
@@ -106,8 +114,35 @@
     var lines = v.run ? v.run.log : [];
     $("log-panel").hidden = !lines.length || v.phase === "cleared";
     var list = $("log-list");
-    A.rebuild(list, lines.join("|"), function () { lines.forEach(function (t) { list.appendChild(el("li", null, t)); }); });
+    var pressable = window.NOYVJ_LAYOUT === "pc";          // Desktop: pressing a line points at what it is about
+    A.rebuild(list, lines.join("|"), function () {
+      lines.forEach(function (t, k) {
+        var li = el("li", null, pressable ? undefined : t);
+        if (pressable) {
+          var b = A.button("log-line", t);
+          b.setAttribute("data-key", "log-" + k);
+          b.setAttribute("aria-pressed", "false");
+          b.addEventListener("click", function () { A.lightLog(b, v.run.log_targets[k]); });
+          li.appendChild(b);
+        }
+        list.appendChild(li);
+      });
+    });
   }
+
+  // Ring a line's subject: the enemy, your hull, the heat, the shield line, the enemy's next moves or the module that did it.
+  var LOG_PLACES = { enemy: [".enemy-card"], hull: [".meter-hull"], heat: [".meter-heat", "#heat-gauge"], status: ["#status-line"], intent: ["#intents"] };
+  A.lightLog = function (button, target) {
+    var was = button.getAttribute("aria-pressed") === "true";
+    Array.prototype.forEach.call(document.querySelectorAll(".log-lit"), function (n) { n.classList.remove("log-lit"); });
+    Array.prototype.forEach.call($("log-list").querySelectorAll("button"), function (n) { n.setAttribute("aria-pressed", "false"); });
+    if (was || !target) return;
+    button.setAttribute("aria-pressed", "true");
+    var places = target.on === "ring" ? ['#ring [data-module="' + target.module + '"]', '#next-three [data-module="' + target.module + '"]'] : LOG_PLACES[target.on];
+    places.forEach(function (selector) {
+      Array.prototype.forEach.call(document.querySelectorAll(selector), function (n) { n.classList.add("log-lit"); });
+    });
+  };
 
   function renderResult(v) {
     var result = v.phase === "cleared" ? v.result : null;
@@ -144,6 +179,7 @@
 
   A.fire = function () {
     if (!A.view || A.view.phase !== "fight") return;
+    if (A.holdFire && A.holdFire()) return;            // a phone waits for swaps to be locked in
     var overclock = A.ui.overclock && A.view.run.can_overclock;
     A.ui.overclock = false;
     A.ui.selected = null;
@@ -151,6 +187,7 @@
     var next = A.send({ action: "fire", overclock: overclock });
     if (!next) return;
     var after = next.run;
+    if (A.onFired) A.onFired(before, next);
     A.sound(next.phase === "cleared" ? "success" : overclock ? "confirm" : "tap");
     if (window.OverclockFx && after) window.OverclockFx.turned(before, after, next.phase);
     // The Fire button may have gone: keep a keyboard or screen reader player on the next thing to press.

@@ -72,6 +72,8 @@ def get_state():
         state["funds_history"] = list(runstate.farm.funds_history)
     if len(runstate.farm.round_records) > 1:
         state["round_records"] = [list(r) if r else None for r in runstate.farm.round_records]
+    if len(runstate.farm.baseline_records) > 1:
+        state["baseline_records"] = [list(r) if r else None for r in runstate.farm.baseline_records]
     if runstate.farm.lever_log:
         state["lever_log"] = [list(entry) for entry in runstate.farm.lever_log]
     if runstate.farm.perfect_streak > 0:
@@ -224,6 +226,21 @@ def _clean_round_records(records):
     return [None] * (length - 1) + [[runstate.farm.herd_size, runstate.farm.coupling_ratio(), runstate.farm.pressure_fraction()]]
 
 
+def _clean_baseline_records(records):
+    """R4-HEPC-5: one [funds, methane] of the unchecked farm per round, padded like round_records for older saves."""
+    farm = runstate.farm
+    length = len(farm.methane_history)
+    if isinstance(records, list) and len(records) == length:
+        return [
+            [float(rec[0]), float(rec[1])]
+            if isinstance(rec, (list, tuple)) and len(rec) == 2
+            and all(_is_finite_number(v) and not isinstance(v, bool) for v in rec) and rec[1] >= 0
+            else None
+            for rec in records
+        ]
+    return [None] * (length - 1) + [[farm.counterfactual_funds, farm.counterfactual_methane]]
+
+
 def _load_progress_fields(data):
     """Validated load of the highlights/log/streak/collection fields; every one
     defaults safely so older saves and hand-edited payloads cannot crash."""
@@ -245,6 +262,7 @@ def _load_progress_fields(data):
         cleaned = [None] * (len(runstate.farm.methane_history) - 1) + [runstate.farm.funds]
     runstate.farm.funds_history = cleaned
     runstate.farm.round_records = _clean_round_records(data.get("round_records"))
+    runstate.farm.baseline_records = _clean_baseline_records(data.get("baseline_records"))
     log = data.get("lever_log")
     runstate.farm.lever_log = []
     if isinstance(log, list):

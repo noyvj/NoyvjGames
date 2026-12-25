@@ -373,11 +373,37 @@ def forecast_chips():
     return chips
 
 
+def difficulty_level():
+    """AN-17: "easy", "normal" or "hard" (shared/difficulty.js, page only; no rule reads it)."""
+    try:
+        from js import window  # noqa: PLC0415 -- Pyodide-only
+
+        return str(window.NoyvjDifficulty.get("tide"))
+    except (ImportError, AttributeError):
+        return "normal"
+
+
+def easy_tip_text():
+    """Easy only: what the projection says to watch. Nothing in Tidal Chess, which hides the acidity on purpose."""
+    if difficulty_level() != "easy" or runstate.state.chess_mode:
+        return ""
+    data = season_forecast()
+    now, after = data["now"], data["next"]
+    if after["acidity"] > now["acidity"]:
+        return plain("Tip: acidity rises next season if you do nothing. The catch only feels it seasons later, so Acidity Reduction helps most before you see harm.")
+    if after["damage"] > now["damage"]:
+        return plain("Tip: the sea does more damage next season if you do nothing. Adaptation cuts how much gets through.")
+    return "Tip: nothing gets worse next season if you do nothing. A good time to build ahead."
+
+
 def render_forecast():
+    tip = document.getElementById("easy-tip")
+    tip.innerText = easy_tip_text()
+    tip.hidden = tip.innerText == ""
     line = document.getElementById("forecast-line")
     if line is None:
         return
-    if not forecast_on():
+    if not forecast_on() or difficulty_level() == "hard":
         line.hidden = True
         line.innerHTML = ""
         return

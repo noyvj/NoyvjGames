@@ -3,12 +3,17 @@
 from js import document
 
 import canopy_runstate as runstate
-from canopy_forestlog import WILDLIFE_SPECIES, _rare_entry, forest_log_lines, species_seen
-from canopy_ghost import GHOST_PREF_KEY, ghost_chart_points, ghost_enabled, ghost_note_text
+from canopy_journal import night_log_line
+from canopy_forestlog import WILDLIFE_SPECIES, _rare_entry, forest_log_lines, species_seen, wildlife_fact_cards
+from canopy_ghost import (
+    GHOST_PREF_KEY, ghost_chart_points, ghost_enabled, ghost_note_text, site_median_note_text, site_median_points,
+    store_site_median,
+)
 from canopy_helpers import (
     SPARKLINE_HEIGHT, SPARKLINE_WIDTH, _el, _sparkline_points, _svg_text, _write_local_storage_item,
     plot_coordinate_label,
 )
+from canopy_regions import biome_state
 from canopy_rules import SEASONS, SEASON_CYCLE_TICKS, SEASON_LABEL
 from canopy_valuation import BADGE_ICON, playstyle_badge
 from canopy_worldvars import RARE_WILDLIFE, _report_history, request_history
@@ -119,6 +124,13 @@ def _marker_shape_svg(shape, x, y, title):
     return f'<g class="timeline-marker" tabindex="0">{body}<title>{safe}</title></g>'
 
 
+def set_site_median(text):
+    """Z-3f: called by site-median.js with the fetched line, or "" to switch it off."""
+    kept = store_site_median(text)
+    render_timeline_chart()
+    return kept
+
+
 def timeline_chart_svg(metric="standing"):
     """The chart as an SVG string, or "" before there is any history."""
     model = timeline_model(metric)
@@ -131,7 +143,8 @@ def timeline_chart_svg(metric="standing"):
     first_tick, last_tick = points[0][0], points[-1][0]
     span = max(1, last_tick - first_tick)
     ghost_points = ghost_chart_points(len(points)) if model["metric"] == "standing" else []   # Z-3e
-    top = max(max(v for _t, v in points), max((v for _i, v in ghost_points), default=0.0), 1e-9)
+    median_points = site_median_points(len(points)) if model["metric"] == "standing" else []   # Z-3f
+    top = max(max(v for _t, v in points), max((v for _i, v in ghost_points + median_points), default=0.0), 1e-9)
 
     def x_of(tick):
         return TIMELINE_PAD_LEFT + (tick - first_tick) / span * plot_w
@@ -155,6 +168,11 @@ def timeline_chart_svg(metric="standing"):
         parts.append(f'<g class="ghost-line" data-testid="ghost-line"><polyline points="{ghost_line}" fill="none" stroke="currentColor" '
                      f'stroke-width="2" stroke-dasharray="6 4" opacity="0.55"><title>{_svg_text(ghost_note_text())}</title></polyline>'
                      f'<text x="{width - 4}" y="12" font-size="10" text-anchor="end" fill="currentColor" opacity="0.8">Ghost: best session (dashed)</text></g>')
+    if median_points:   # Z-3f: dotted and labelled, different from the dashed ghost
+        median_line = " ".join(f"{x_of(points[i][0]):.1f},{y_of(v):.1f}" for i, v in median_points)
+        parts.append(f'<g class="median-line" data-testid="median-line"><polyline points="{median_line}" fill="none" stroke="currentColor" '
+                     f'stroke-width="2" stroke-dasharray="2 4" opacity="0.7"><title>{_svg_text(site_median_note_text())}</title></polyline>'
+                     f'<text x="{width - 4}" y="24" font-size="10" text-anchor="end" fill="currentColor" opacity="0.8">Site median (dotted)</text></g>')
     parts.append(f'<polyline points="{line}" fill="none" stroke="{color}" stroke-width="2"/>')
     for t, v in points:  # invisible hover targets giving each tick's exact value
         parts.append(f'<circle cx="{x_of(t):.1f}" cy="{y_of(v):.1f}" r="3" fill="{color}" opacity="0"><title>Tick {t}: {v:.1f}</title></circle>')
@@ -193,6 +211,11 @@ def render_timeline_chart():
         text = ghost_note_text() if ghost_enabled() and metric == "standing" else ""
         note.innerText = text
         note.hidden = not text
+    median_note = _el("site-median-note")   # Z-3f
+    if median_note is not None:
+        text = site_median_note_text() if metric == "standing" else ""
+        median_note.innerText = text
+        median_note.hidden = not text
     legend = _el("timeline-legend")
     if legend is not None:
         lines = timeline_marker_lines(metric)
@@ -212,12 +235,18 @@ def render_forest_log_panels():
             "Species seen ({}/{}): ".format(len(seen), len(WILDLIFE_SPECIES))
             + (" ".join(f"{icon} {name}" for icon, name in seen) if seen else "none yet")
         )
+        head += night_log_line()  # R4-PC-2
         rare_head = "\nRare sightings ({}/{}): ".format(len(runstate.rare_wildlife_found), len(RARE_WILDLIFE)) + (
             " ".join(f"{_rare_entry(r)[1]} {_rare_entry(r)[2]}" for r in runstate.rare_wildlife_found)
             if runstate.rare_wildlife_found else "none yet"
         )
         lines = forest_log_lines(kinds={"wildlife", "rare", "discovery"})  # GB-20/GB-8: rare finds live here too
         wildlife_el.innerText = head + rare_head + ("\n" + "\n".join(lines) if lines else "")
+    facts_el = document.getElementById("wildlife-facts-list")  # R4-CA-14
+    source_el = document.getElementById("wildlife-facts-source")
+    if facts_el is not None and source_el is not None:
+        region_seen = [n for biome in biome_state.values() for n in sorted(biome["wildlife"])]
+        facts_el.innerText, source_el.innerText = wildlife_fact_cards(seen, region_seen)
     history_el = document.getElementById("forest-history-list")
     if history_el is not None:
         lines = forest_log_lines()

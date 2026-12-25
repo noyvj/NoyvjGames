@@ -1,0 +1,106 @@
+/* Drift on a phone (R4-DRMO, phone.js). Nothing here is built above 600px wide or on the Desktop page. */
+
+/* R4-DRMO-1: the portrait map replaces the flat skyline, and a bottom sheet holds Invest and the details. */
+html.drift-phone #region-visual { display: none; }
+.region-map { margin: 0.8rem 0; }
+.region-map-title { margin: 0 0 0.4rem; font-size: 0.8rem; opacity: 0.8; }
+.region-map-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+.map-building {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 0.15rem;
+  min-height: 8.5rem; margin: 0; padding: 0.4rem; border-radius: 10px;
+  border: 1px solid rgba(140, 160, 255, 0.35); background: rgba(20, 22, 40, 0.75); color: #eaeaf0;
+  font-size: 0.78rem; line-height: 1.25; white-space: normal; text-align: center;
+}
+.map-lot { display: flex; align-items: flex-end; height: 64px; }
+.map-block {
+  display: block; width: 52px; height: 14px; border-radius: 4px 4px 0 0;
+  background: repeating-linear-gradient(to top, #6f86d6 0 9px, #3d4d88 9px 12px);
+}
+.map-building--policy .map-block { width: 40px; border-radius: 20px 20px 0 0; background: repeating-linear-gradient(to top, #b08ad0 0 9px, #5f477a 9px 12px); }
+.map-name { font-weight: 600; }
+.map-count { opacity: 0.8; }
+html[data-theme="light"] .map-building { background: #ffffff; color: #1b2033; border-color: #9aa6d8; }
+
+.region-sheet:not([hidden]) {
+  position: fixed; left: 0; right: 0; bottom: 50px; z-index: 9999; box-sizing: border-box;
+  display: flex; flex-direction: column; gap: 0.35rem; max-height: 70vh; overflow-y: auto;
+  padding: 0.4rem 0.9rem 0.8rem; border-radius: 16px 16px 0 0;
+  border: 1px solid rgba(140, 160, 255, 0.45); border-bottom: 0; background: #14162a; color: #eaeaf0;
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.5);
+}
+.region-sheet h2, .region-sheet p { margin: 0; color: inherit; }
+.region-sheet-title { font-size: 1.1rem; }
+.region-sheet-count, .region-sheet-effect, .region-sheet-more { font-size: 0.85rem; line-height: 1.4; }
+.region-sheet-more { white-space: pre-line; opacity: 0.85; }
+.region-sheet[data-size="peek"] .region-sheet-more { display: none; }
+.region-sheet[data-size="full"] { min-height: 60vh; }
+.region-sheet button { min-height: 44px; margin: 0; }
+.region-sheet-handle { align-self: center; min-width: 8rem; }
+html[data-theme="light"] .region-sheet:not([hidden]) { background: #ffffff; color: #1b2033; }
+
+/* R4-DRMO-4: folding investment groups. The header is moved down as you scroll (phone.js) so it stays in view. */
+.invest-group-header {
+  position: relative; z-index: 3; display: block; width: 100%; min-height: 44px; margin: 0.6rem 0 0.3rem;
+  text-align: left; font-weight: 700; white-space: normal; background: #232845; color: #eaeaf0;
+}
+.invest-group-body[hidden] { display: none; }
+.invest-group-body > .meter-label:first-child { display: none; }
+html[data-theme="light"] .invest-group-header { background: #dfe4fb; color: #1b2033; }
+
+/* R4-DRMO-5: three-sided gauge cards. A sideways swipe or the turn button changes the side; nothing else. */
+html.drift-phone .wellbeing-gauge { touch-action: pan-y; }
+.gauge-face { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; width: 100%; min-height: 6.5rem; text-align: center; }
+.gauge-face[hidden] { display: none; }
+.gauge-bars { display: flex; align-items: flex-end; gap: 3px; width: 100%; height: 5rem; justify-content: center; }
+.gauge-bar { display: block; flex: 0 1 1.2rem; background: #7f95e0; border-radius: 3px 3px 0 0; }
+.gauge-caption { margin: 0; font-size: 0.8rem; line-height: 1.35; }
+.gauge-turn { min-height: 44px; min-width: 6rem; margin: 0; }
+/* One card per row: three across did not fit a phone (the third was cut off). */
+html.drift-phone .wellbeing-trio { display: flex; flex-direction: column; align-items: stretch; gap: 0.8rem; }
+html.drift-phone .wellbeing-trio::before { display: none; }
+html.drift-phone .wellbeing-trio .wellbeing-gauge { width: 100%; min-width: 0; box-sizing: border-box; }
+
+/* R4-DRMO-6: the phone text size picker. */
+.text-picker { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 0.8rem; }
+.text-picker-choices { display: flex; gap: 0.4rem; }
+.text-picker-choices button { flex: 1 1 0; min-width: 0; min-height: 44px; margin: 0; }
+.text-picker-choices button[aria-pressed="true"] { font-weight: 700; text-decoration: underline; }
+.text-picker-preview { margin: 0; font-size: 0.9rem; line-height: 1.45; }
+
+/* R4-DRMO-7: investment rows as cards. Vertical scrolling stays the browser's; a sideways drag is the card's. */
+html.drift-phone #capacity .invest-card {
+  flex-wrap: wrap; touch-action: pan-y; margin: 0.5rem 0; padding: 0.7rem; border-radius: 12px;
+  border: 1px solid rgba(140, 160, 255, 0.4); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+.invest-swipe-hint { flex: 1 1 100%; margin: 0.2rem 0 0; font-size: 0.75rem; opacity: 0.75; text-align: right; }
+@media (prefers-reduced-motion: no-preference) { .invest-card { transition: transform 0.12s ease-out; } }
+
+/* R4-DRMO-8: the arrivals bar, fixed under the stat bar. The arrow always comes with its word. */
+.arrivals-bar {
+  position: fixed; left: 0; right: 0; top: 44px; z-index: 150; box-sizing: border-box; height: 32px;
+  display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden;
+  font-size: 13px; font-weight: 600; background: #232845; color: #eaeaf0; border-bottom: 1px solid #5566a8;
+}
+html.drift-phone body { padding-top: 78px; }
+/* The floating save pill moves under the arrivals bar instead of covering it. */
+html.drift-phone #save-widget { --save-widget-top: 74px !important; top: 74px !important; }
+
+/* R4-DRMO-10: dusk mode: a dim region, one word, two buttons. Nothing moves. */
+.dusk-open { display: block; width: 100%; min-height: 44px; margin: 0.6rem 0 0; }
+.dusk-view:not([hidden]) {
+  position: fixed; inset: 0; z-index: 10001; box-sizing: border-box; padding: 1rem;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2rem;
+  background: linear-gradient(#0c0d1c, #24182b 70%, #3a2430); color: #c9bfd0; text-align: center;
+}
+.dusk-word { margin: 0; font-size: 2.2rem; font-weight: 600; color: #e3d5df; }
+.dusk-skyline { display: flex; align-items: flex-end; gap: 0.5rem; height: 120px; border-bottom: 2px solid #5a4250; }
+.dusk-block { display: block; width: 2.2rem; height: 55px; background: #171325; border-radius: 3px 3px 0 0; }
+.dusk-block:nth-child(2) { height: 100px; }
+.dusk-block:nth-child(3) { height: 75px; }
+.dusk-block:nth-child(4) { height: 115px; }
+.dusk-block:nth-child(5) { height: 65px; }
+.dusk-block:nth-child(6) { height: 90px; }
+.dusk-view .dusk-button {
+  min-height: 48px; min-width: 12rem; margin: 0; border-radius: 10px; font-size: 1rem;
+  border: 1px solid #6a5566; background: #1d1828; color: #e3d5df;
+}

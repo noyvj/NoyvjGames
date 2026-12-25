@@ -83,6 +83,7 @@ _PART_NAMES = (
     "signal_puzzle",
     "signal_share",
     "signal_records",
+    "signal_ledger",
     "signal_session",
     "signal_actions",
     "signal_savestate",

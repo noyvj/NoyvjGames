@@ -81,6 +81,7 @@
 <script src="../../shared/site-settings.js" data-game-id="signal"></script>
 <script src="../../shared/night-mode.js"></script>
 <script src="../../shared/calm-mode.js"></script>
+<link rel="stylesheet" href="../../shared/hint-ladder.css">
 <link rel="stylesheet" href="../../ad-bar.css">
 <link rel="manifest" href="../../manifest.json">
 <script src="../../shared/tutorial.js"></script>
@@ -115,6 +116,9 @@
       <button id="settings-toggle-button" class="secondary" type="button">⚙️ Settings</button>
       <button id="info-page-toggle-button" class="secondary" type="button">ℹ️ About Signal</button>
       <button id="replay-toggle-button" class="secondary" type="button">📼 Replay</button>
+      <button id="album-toggle-button" class="secondary" type="button" aria-expanded="false" aria-controls="album-panel">📒 Pattern album</button>
+      <button id="listen-toggle-button" class="secondary" type="button" aria-expanded="false" aria-controls="listen-panel">🎧 Two listeners</button>
+      <button id="distress-toggle-button" class="secondary" type="button" aria-expanded="false" aria-controls="distress-panel">🛰️ Distress calls</button>
     </div>
 
     <div id="howto-panel" class="section" hidden></div>
@@ -148,6 +152,7 @@
       <div class="settings-row"><label><input type="checkbox" id="high-contrast-checkbox"> High contrast</label></div>
       <div class="settings-row"><label><input type="checkbox" id="oled-checkbox"> OLED pure-black dark mode (mobile only)</label></div>
       <div class="settings-row"><label><input type="checkbox" id="magnifier-checkbox" checked> Show a bubble above my finger when I hold a tile (phones)</label></div>
+      <div class="settings-row"><label><input type="checkbox" id="hold-mark-checkbox"> Tap pings, hold a tile to mark it (touch screens)</label></div>
       <div class="settings-row"><button id="theme-setting-button" class="secondary" type="button">Toggle light / dark theme</button></div>
       <div class="settings-row"><label><input type="checkbox" id="assist-checkbox" checked> Easy mode: hatch tiles the readings have ruled out</label></div>
       <div class="settings-row"><label><input type="checkbox" id="ascii-checkbox"> Share as plain text (. : + #) instead of block glyphs</label></div>
@@ -174,6 +179,50 @@
     </div>
 
     <div id="replay-panel" class="section" hidden></div>
+
+    <div id="album-panel" class="section" hidden>
+      <h2 class="panel-heading">Pattern album</h2>
+      <p class="panel-note">Every shape the transmitters make on a finished puzzle is filed here. Nothing is timed and nothing is ever lost.</p>
+      <p id="album-summary" class="album-summary" role="status"></p>
+      <ul id="album-pages" class="album-pages"></ul>
+    </div>
+
+    <div id="distress-panel" class="section" hidden>
+      <h2 class="panel-heading">Distress calls</h2>
+      <p class="panel-note">Every puzzle you solve locates one lost probe. Find all five in a sector and the next sector opens. No deadline: they will wait.</p>
+      <p id="distress-summary" class="album-summary" role="status"></p>
+      <div id="sector-buttons" class="sector-buttons" role="group" aria-label="Sectors"></div>
+      <div id="sector-map" class="sector-map" role="img"></div>
+      <ul id="probe-list" class="probe-list"></ul>
+    </div>
+
+    <div id="listen-panel" class="section" hidden>
+      <h2 class="panel-heading">Two listeners</h2>
+      <p class="panel-note">Two people, one hidden board. Each has half the pings and sees only their own readings. Tell each other what you hear, by voice or any app you like, then each mark and commit your own answer. Solo stats and streaks are not touched.</p>
+      <div class="listen-row">
+        <label for="listen-preset">Preset</label>
+        <select id="listen-preset">
+          <option value="easy">Easy 9x9 (4 pings each)</option>
+          <option value="hard">Hard 9x9 (5 and 4 pings)</option>
+          <option value="wide">Wide 13x13 (6 each)</option>
+          <option value="bigsky">Big Sky 15x15 (7 each)</option>
+        </select>
+        <button id="listen-start-button" class="secondary" type="button">Start as listener A</button>
+      </div>
+      <div class="listen-row">
+        <input id="listen-code" type="text" maxlength="12" placeholder="P-XXXXXX" aria-label="Code from your partner" autocomplete="off" spellcheck="false">
+        <select id="listen-seat" aria-label="Which listener you are"><option value="b">Listener B</option><option value="a">Listener A</option></select>
+        <button id="listen-join-button" class="secondary" type="button">Join</button>
+      </div>
+      <div id="listen-live" hidden>
+        <p id="listen-you" class="album-summary" role="status"></p>
+        <div class="listen-row">
+          <button id="listen-invite-button" class="secondary" type="button">Copy invite link for your partner</button>
+          <button id="listen-readings-button" class="secondary" type="button">Copy my readings</button>
+        </div>
+        <textarea id="listen-text" rows="3" readonly aria-label="Text to send to your partner"></textarea>
+      </div>
+    </div>
 
     <div id="achievement-toast" class="achievement-toast" hidden role="status"><p id="achievement-toast-text"></p></div>
 
@@ -212,6 +261,7 @@
     <div id="challenge-banner" hidden></div>
     <div class="board-wrap"><div id="board" class="board" role="group" aria-label="Signal board"></div></div>
     <p id="message-line" class="message-line" role="status" aria-live="polite">Tap a tile to ping it.</p>
+    <div id="hint-slot"></div>
 
     <div id="waterfall-section">
       <p class="panel-note" style="margin:0">Readings, in the order pinged:</p>
@@ -242,12 +292,18 @@
       <button id="mobile-mark-button" class="tool-btn" type="button" aria-pressed="false">Mark</button>
     </div>
 
+    <section id="goals-panel" class="section goals-panel" aria-labelledby="goals-heading" hidden>
+      <h2 id="goals-heading" class="panel-heading">Three goals</h2>
+      <ul id="goals-list" class="goals-list"></ul>
+    </section>
+
     <div id="result-panel" class="section result-panel" hidden>
       <p id="result-title" class="result-title"></p>
       <p id="result-detail" class="panel-note"></p>
       <pre id="share-preview" class="share-preview" hidden></pre>
       <button id="share-button" class="primary" type="button">Copy result</button>
       <p id="next-line" class="next-line"></p>
+      <p id="distress-line" class="panel-note" hidden></p>
       <div id="challenge-slot" hidden></div>
     </div>
 
@@ -300,10 +356,15 @@
     if (window.GameTutorial) GameTutorial.init(window.SIGNAL_PC_TUTORIAL_STEPS || SIGNAL_TUTORIAL_STEPS, { gameId: "signal" });
     if (window.MobileDock) MobileDock.init("#action-bar");
   </script>
+  <script src="../../shared/offline-status.js" data-game-id="signal"></script>
+  <script src="../../shared/hint-ladder.js"></script>
   <script src="app-1-core.js"></script>
   <script src="app-2-render.js"></script>
   <script src="app-3-engine.js"></script>
   <script src="app-4-replay.js"></script>
+  <script src="app-5-phone.js"></script>
+  <script src="app-6-collection.js"></script>
+  <script src="app-7-listeners.js"></script>
   <script src="app.js"></script>
   <script src="../../shared/last-played.js" data-game-id="signal"></script>
   <script src="../../shared/whats-new-banner.js" data-game-id="signal"></script>

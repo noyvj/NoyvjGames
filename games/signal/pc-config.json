@@ -7,7 +7,10 @@
     ["changelog-panel", "changelog-toggle-button", "What's New"],
     ["settings-panel", "settings-toggle-button", "Settings"],
     ["info-page-panel", "info-page-toggle-button", "About Signal"],
-    ["replay-panel", "replay-toggle-button", "Replay"]
+    ["replay-panel", "replay-toggle-button", "Replay"],
+    ["album-panel", "album-toggle-button", "Pattern album"],
+    ["distress-panel", "distress-toggle-button", "Distress calls"],
+    ["listen-panel", "listen-toggle-button", "Two listeners"]
   ],
   "toolbar": {
     "icons": [
@@ -19,7 +22,7 @@
     "menu": [
       {"heading": "Game", "ids": []},
       {"heading": "Help", "ids": ["tutorial-restart-button", "howto-toggle-button", "info-page-toggle-button", "credits-link"]},
-      {"heading": "Records", "ids": ["replay-toggle-button", "changelog-toggle-button"]}
+      {"heading": "Records", "ids": ["replay-toggle-button", "album-toggle-button", "distress-toggle-button", "listen-toggle-button", "changelog-toggle-button"]}
     ]
   },
   "composites": [
@@ -43,7 +46,7 @@
     "topbar": [".hub-back-link", "h1", ".game-toolbar"],
     "stagebar": ["#mode-tabs", "#warm-line", "#challenge-banner"],
     "stage": [".board-wrap", "#message-line"],
-    "side": ["#practice-controls", "#tool-toggle-button", "#pings-display", "#action-bar", "#waterfall-section", "#readings-sheet", "#result-panel"],
+    "side": ["#practice-controls", "#tool-toggle-button", "#pings-display", "#action-bar", "#waterfall-section", "#readings-sheet", "#result-panel", "#goals-panel"],
     "hidden": ["#session-line", "#pings-text", "#par-text", "#marks-text", ".tagline", "#session-bar"]
   },
   "readouts": [
@@ -57,6 +60,9 @@
     ["←↑↓→", "Move cursor"],
     ["Enter", "Use tool (ping or mark)"],
     ["Space", "Mark / unmark"],
+    ["Hold Space", "Reach rings"],
+    ["P", "Pencil note"],
+    ["Ctrl+Z/Y", "Undo / redo"],
     ["D4", "Jump to a tile"],
     ["?", "All shortcuts"],
     ["Esc", "Menu / close window"]

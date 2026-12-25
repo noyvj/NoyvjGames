@@ -17,7 +17,8 @@ def test_the_first_view_draws_a_whole_garden():
     assert board["budding"] == board["cells"].count("b") and board["withering"] == board["cells"].count("w")
     assert board["routes"] and board["gates"][0]["length"] == len(board["routes"][0]) - 1
     assert len({p["letter"] for p in view["pads"]}) == len(view["pads"])
-    assert view["run"] == {"mode": "endless", "seed": "LASTLINE-START", "wave": 1, "gold": 150, "lives": 20, "max_lives": 20, "over": None, "built": 0}
+    assert view["run"] == {"mode": "endless", "seed": "LASTLINE-START", "wave": 1, "gold": 150, "lives": 20, "max_lives": 20, "over": None, "built": 0,
+                           "survived": 0, "difficulty": "normal"}
     assert any("Plinth A" in line for line in view["words"]) and view["wave"]["number"] == 1
 
 
@@ -108,3 +109,43 @@ def test_the_forecast_words_match_the_engine():
     assert fore["now"] == hedge.state(g.run.maze, 0)
     assert any("%d hedge cells will grow" % len(fore["budding"]) in line for line in view["words"])
     assert set(content.TOWERS) == {s["id"] for s in view["shop"]}
+
+
+def test_peek_reads_one_plinth_without_changing_the_run():
+    g = fresh()
+    view = ask(g, action="open")
+    pad = best_pad(view)
+    before = g.to_dict()
+    look = ask(g, action="peek", pad=pad["cell"], kind="thorn")["peek"]
+    assert len(look["cells"]) == pad["cover"]["thorn"] and look["hits"] > 0 and look["reach"] == pad["reach"]["thorn"]
+    assert g.to_dict() == before and ask(g, action="open") == view
+    assert ask(g, action="peek", pad=-1, kind="thorn")["peek"] is None and ask(g, action="peek", pad=pad["cell"], kind="cannon")["peek"] is None
+    built = ask(g, action="build", pad=pad["cell"], kind="sling")
+    assert next(p for p in built["pads"] if p["cell"] == pad["cell"])["tower"]["reach"] > 0
+    assert ask(g, action="peek", pad=pad["cell"], kind="thorn")["peek"]["kind"] == "sling"
+
+
+def test_upgrade_many_goes_as_far_as_the_gold_does_cheapest_first():
+    g = fresh()
+    view = ask(g, action="open")
+    pads = sorted(view["pads"], key=lambda p: -p["cover"]["thorn"])[:2]
+    for p in pads:
+        ask(g, action="build", pad=p["cell"], kind="thorn")
+    cells = [p["cell"] for p in pads]
+    g.run.gold = g.run.upgrade_cost(cells[0])
+    out = ask(g, action="upgrade_many", pads=cells + ["x", -4])
+    assert out["ok"] and "1 of 2" in out["message"] and sorted(t[1] for t in g.run.towers.values()) == [1, 2]
+    assert not ask(g, action="upgrade_many", pads=cells)["ok"] and g.meta.counts["upgraded"] == 1
+    assert not ask(g, action="upgrade_many", pads=None)["ok"] and not ask(g, action="upgrade_many", pads=[])["ok"]
+
+
+def test_wave_notes_hold_what_walked_and_what_is_coming():
+    g = fresh()
+    assert [r["wave"] for r in ask(g, action="open")["notes"]] == [1]
+    ask(g, action="send")
+    ask(g, action="send")
+    notes = ask(g, action="open")["notes"]
+    assert [r["wave"] for r in notes] == [3, 2, 1] and notes[0]["coming"]
+    assert all(k["count"] is None for k in notes[0]["kinds"]) and all(k["count"] > 0 for r in notes[1:] for k in r["kinds"])
+    level = ask(g, action="level", level="first-bed")["notes"]
+    assert all(k["count"] > 0 for k in level[0]["kinds"])

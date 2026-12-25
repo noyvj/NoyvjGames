@@ -85,7 +85,9 @@ def on_autoplan_build(event=None):
 
 def on_cycle_scenario(event=None):
     """C13: cycle to the next starting scenario (only before any build)."""
-    next_id = SCENARIO_ORDER[(SCENARIO_ORDER.index(runstate.state.scenario) + 1) % len(SCENARIO_ORDER)]
+    current = runstate.state.scenario  # a special scenario (island, Moon base ...) is not in the button's cycle
+    at = SCENARIO_ORDER.index(current) if current in SCENARIO_ORDER else -1
+    next_id = SCENARIO_ORDER[(at + 1) % len(SCENARIO_ORDER)]
     if runstate.sandbox_active:  # Z-18: any time; the practice grid starts over on the new scenario
         runstate.state = new_sandbox_state(next_id, runstate.state.balance)
     else:
@@ -195,6 +197,7 @@ def _make_maintain_handler(plant_type):
         if succeeded and not runstate.state.seen_maintain_callout:
             runstate.state.seen_maintain_callout = True
             runstate.maintain_callout_visible = True
+        after_action()
         render()
         _check_new_achievements_for_toast()
     return handler
@@ -247,6 +250,7 @@ def on_invest_demand_response(event=None):
         )
     else:
         announce(f"Cannot invest in demand response: it costs {cost:.0f} and you have {runstate.state.funds:.0f}")
+    after_action()
     render()
 
 
@@ -365,6 +369,8 @@ def on_sandbox_balance_reset(event=None):
 
 def sandbox_enter():
     """Sets the real game aside and starts a practice grid. True when the sandbox is on."""
+    if runstate.watch_active:  # QI-56: stop watching first; the sandbox then sets the real game aside itself
+        _sandbox_restore_real()
     if runstate.sandbox_active:
         return True
     snapshot = get_state()

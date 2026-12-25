@@ -81,13 +81,14 @@ def _sandbox_notify_page():
 
 
 def sandbox_is_active():
-    return runstate.sandbox_active
+    return runstate.sandbox_active and not runstate.watch_active
 
 
 def _sandbox_restore_real():
     """Puts the real farm and every stashed value back exactly as it was (no render; callers do that)."""
     real = runstate._sandbox_real
     runstate.sandbox_active = False
+    runstate.watch_active = False
     runstate._sandbox_real = None
     if real is None:
         return
@@ -136,8 +137,8 @@ def set_sandbox_value(name, value):
 
 def render_sandbox():
     panel = document.getElementById("sandbox-panel")
-    panel.hidden = not runstate.sandbox_active
-    if not runstate.sandbox_active:
+    panel.hidden = not sandbox_is_active()
+    if not sandbox_is_active():
         return
     for name in SANDBOX_CONTROLS:
         value = sandbox_current_value(name)

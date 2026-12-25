@@ -1,0 +1,41 @@
+/* Shared Station, Desktop boot only (loaded by pc.html). Everything is scoped to the pc layout, so the Classic page is untouched. The station is the stage,
+   with its picture beside the room card; the side column holds the nearest lights and suggestions; the stats sit above. The frame, windows and Menu come
+   from shared/pc-shell.css. */
+
+html[data-layout="pc"] #game { padding-bottom: 0.4rem; max-width: none; }
+#pc-topbar { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "title tools"; padding-right: 9rem; }
+#pc-topbar > .game-toolbar { justify-content: flex-end; }
+#pc-topbar > h1 { font-size: 1.3rem; letter-spacing: 0.12em; }
+
+#pc-stagebar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.6rem; align-items: start; }
+#pc-stagebar #stats { margin: 0; }
+#pc-stagebar #toast { margin: 0; align-self: center; }
+
+#pc-stage > #station-panel { flex: 1 1 0; min-height: 0; overflow-y: auto; margin: 0; }
+/* The picture on the left, the camera buttons, room list and room card beside it, so a room can be read without scrolling. */
+html[data-layout="pc"] #station-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 1rem; align-content: start; align-items: start; }
+html[data-layout="pc"] #station-panel > * { grid-column: 2; }
+html[data-layout="pc"] #station-panel > h2, html[data-layout="pc"] #station-panel > .progress-row { grid-column: 1 / -1; }
+html[data-layout="pc"] #station-panel > #station-holder { grid-column: 1; grid-row: 3 / span 5; }
+html[data-layout="pc"] #station-holder .ss-station { max-width: 100%; max-height: calc(100vh - 15rem); }
+html[data-layout="pc"] #station-panel .ring-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+html[data-layout="pc"] #station-panel .room-row { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+#pc-body.pc-has-side { grid-template-columns: minmax(0, 1fr) clamp(17rem, 27vw, 24rem); }
+#pc-side { min-width: 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; padding-right: 0.2rem; }
+#pc-side > * { margin-top: 0; margin-bottom: 0; flex: 0 0 auto; }
+html[data-layout="pc"] #pc-side { position: relative; }
+
+/* A window too narrow for the Desktop frame (someone opened pc.html on a phone): let the page scroll and stack everything in one column. */
+@media (max-width: 959px) {
+  html[data-layout="pc"], html[data-layout="pc"] body { height: auto; overflow: auto; }
+  html[data-layout="pc"] #game { height: auto; overflow: visible; }
+  html[data-layout="pc"] #pc-topbar { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "tools"; padding-right: 0; }
+  html[data-layout="pc"] #pc-topbar > .game-toolbar { justify-content: flex-start; }
+  html[data-layout="pc"] #pc-stagebar { grid-template-columns: minmax(0, 1fr); }
+  html[data-layout="pc"] #pc-body { display: flex; flex-direction: column; }
+  html[data-layout="pc"] #pc-stage > #station-panel { flex: 0 0 auto; overflow: visible; display: block; }
+  html[data-layout="pc"] #station-panel .ring-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  html[data-layout="pc"] #pc-side { overflow: visible; }
+  html[data-layout="pc"] #pc-hintbar { display: none; }
+}

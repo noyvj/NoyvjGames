@@ -1,6 +1,7 @@
 """Heist Committee -- the planning screen's live checks: which requirements the plan covers, which actions are
 missing what they need, which cells are long shots, which crew clash. Plain text, never blocks the player."""
 
+import bots
 import engine
 from engine import LANES
 
@@ -112,3 +113,110 @@ def check(content, target_id, crew_ids, plan, gear_ids=(), relations=None, hidde
             messages.append({"level": "info", "text": "Beat %d: %s (a small bonus)." % (pair["beat"] + 1, pair["text"]),
                              "lane": pair["lane"], "beat": pair["beat"]})
     return messages, preview, pairs
+
+
+_WHEN = {"same_beat": "working the same beat", "neighbour_lane": "in neighbouring lanes in the same beat",
+         "adjacent_beat": "in beats next to each other"}
+
+
+def ties(content, crew_ids, relations, known_quirks):
+    """R4-HCPC-10: every clash, friendship and coaching pair among these crew, for seating them. A pair that only
+    exists because of a quirk nobody has seen yet is left out, so nothing hidden is given away."""
+    out = []
+
+    def seen(cid, selector):
+        kind, _, value = selector.partition(":")
+        member = content.crew[cid]
+        return kind != "trait" or value == member.get("trait") or (value == member.get("quirk") and cid in known_quirks)
+
+    def add(a, b, kind, text):
+        out.append({"a": a, "b": b, "kind": kind, "text": text})
+
+    ids = list(crew_ids)
+    for i, a in enumerate(ids):
+        for b in ids[i + 1:]:
+            first, second = content.crew[a], content.crew[b]
+            names = (first["short"], second["short"])
+            relation = relations.get("|".join(sorted((a, b))))
+            if relation == "friends":
+                add(a, b, "friends", "%s and %s are friends: a little better working the same beat." % names)
+            elif relation == "feud" or b in first.get("rival_of", []) or a in second.get("rival_of", []):
+                add(a, b, "clash", "%s and %s do not get along: worse, and noisy, working the same beat." % names)
+            for x, y in ((a, b), (b, a)):
+                member, other = content.crew[x], content.crew[y]
+                if y in member.get("mentor_of", []):
+                    add(x, y, "mentor", "%s coaches %s: a little better working the same or the next beat."
+                        % (member["short"], other["short"]))
+                for rule in content.pair_rules:
+                    if engine._matches(content, member, rule["a"]) and engine._matches(content, other, rule["b"]) \
+                            and seen(x, rule["a"]) and seen(y, rule["b"]):
+                        effect = rule["effect"]
+                        bad = effect.get("margin", 0) < 0 or "noise" in effect.get("emits", [])
+                        line = rule["line"].replace("{a}", member["short"]).replace("{b}", other["short"])
+                        add(x, y, "clash" if bad else "friends", "%s Only when %s." % (line, _WHEN[rule["geometry"]]))
+    return out
+
+
+def chain_notes(content, action, start, span, known_ids):
+    """R4-HCPC-1: what this action could set off, as plain sentences. Only trouble the player already knows about
+    (scouted or met before) is named, so the card never gives away more than the case file."""
+    good = list(action.get("emits_success", []))
+    bad = list(action.get("emits_fail", []))
+    noise = int(action.get("noise", 0))
+    if noise >= 2 and "noise" not in good:
+        good.append("noise")
+    if noise >= 1 and "noise" not in bad:
+        bad.append("noise")
+    out = []
+    for when, tags in (("Doing it", good), ("If it goes badly", [t for t in bad if t not in good])):
+        for tag in tags:
+            names = []
+            for cid in known_ids:
+                comp = content.complications[cid]
+                wanted = list(comp.get("requires", [])) + list(comp.get("requires_any", []))
+                lo, hi = comp["beats"]
+                if tag in wanted and hi >= start + 1 and lo <= start + span + 1:
+                    names.append(comp["name"])
+            if names:
+                out.append("%s raises %s, which could set off: %s." % (when, content.tag_label(tag).lower(), ", ".join(names)))
+    return out
+
+
+def _sketch(content, crew_ids, plan):
+    """A plan in words, one sentence per crew member with anything to do."""
+    out = []
+    for lane in range(LANES):
+        cells = plan["lanes"][lane]
+        steps = ["beat %d %s" % (b + 1, content.actions[c]["name"]) for b, c in enumerate(cells)
+                 if c and (b == 0 or cells[b - 1] != c or c == "lookout")]
+        if steps:
+            out.append("%s: %s." % (content.crew[crew_ids[lane]]["short"], ", ".join(steps)))
+    return " ".join(out)
+
+
+def ladder(content, target_id, crew_ids, plan, messages, seed):
+    """QI-54: the graded hint (shared/hint-ladder.js) for the plan on screen: a nudge, a hint, then one full plan
+    that covers the job. Built from the crew's skills and the job's steps only, never from hidden trouble or quirks."""
+    example = bots.greedy_plan(content, target_id, crew_ids, standby=False)
+    mine = planned_requirements(content, target_id, crew_ids, plan)
+    theirs = {r["id"]: r for r in planned_requirements(content, target_id, crew_ids, example)}
+    missing = [r for r in mine if not r["met"] and not r["optional"]]
+    if missing:
+        first = missing[0]
+        nudge = "Start with a step nobody is planned for yet: %s. The checklist says when it has to begin." % first["label"].lower()
+        slot = theirs[first["id"]]["slot"]
+        if slot:
+            action = content.actions[slot["action"]]
+            hint = "%s could do %s in beat %d%s." % (content.crew[crew_ids[slot["lane"]]]["short"], action["name"],
+                                                    slot["start"] + 1, ", with a Lookout beside them" if action.get("needs") else "")
+        else:
+            hint = "This crew finds that step hard: try %s in the beats the checklist names." % _names(content, first["actions"])
+    else:
+        nudge = "Every step of the job is covered. Now look for warnings: a missing Lookout or a long shot is where it goes wrong."
+        warns = [m["text"] for m in messages if m["level"] == "warn"]
+        hint = warns[0] if warns else "Give anyone standing idle a Standby for a kind of trouble you scouted."
+    short = [r["label"] for r in theirs.values() if not r["met"] and not r["optional"]]
+    answer = "One plan that works, among others. %s %s" % (
+        _sketch(content, crew_ids, example),
+        "It still leaves out: %s." % ", ".join(short) if short else "Anyone left idle can stand by for scouted trouble.")
+    return {"id": "heist:%s:%s:%s" % (target_id, seed, "-".join(crew_ids)), "nudge": nudge, "hint": hint, "answer": answer}

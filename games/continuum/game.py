@@ -57,6 +57,7 @@ _PART_NAMES = (
     "continuum_heritage",
     "continuum_infopanels",
     "continuum_savestate",
+    "continuum_sprints",
     "continuum_timelapse",
     "continuum_citizens",
     "continuum_panels",
@@ -69,9 +70,13 @@ _PART_NAMES = (
     "continuum_orders",
     "continuum_scenario",
     "continuum_hamlet",
+    "continuum_caretakers",
+    "continuum_lantern",
     "continuum_advance",
     "continuum_advisors",
     "continuum_renderer",
+    "continuum_watch",
+    "continuum_inspect",
     "continuum_setup",
 )
 _PARTS = [importlib.import_module(_name) for _name in _PART_NAMES]

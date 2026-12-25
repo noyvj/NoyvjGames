@@ -85,7 +85,7 @@ def maybe_update_best_ghost():
     on screen does not change until the next page load)."""
     chain = runstate.chain
     log = chain.circular_fraction_log
-    if not best_ghost_eligible() or len(log) < BEST_GHOST_MIN_CYCLES:
+    if runstate.watch_active or not best_ghost_eligible() or len(log) < BEST_GHOST_MIN_CYCLES:
         return False
     score = ghost_lib.clean_number(chain.score())
     if score is None or score <= 0 or (runstate.best_ghost is not None and score <= runstate.best_ghost["result"]):

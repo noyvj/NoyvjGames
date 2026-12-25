@@ -1,6 +1,26 @@
 {
   "changelog": [
     {
+      "date": "2026-12-25",
+      "entry": "New in the forest: Two new regions, the Boreal Forest and the Tropical Rainforest, each with its own growth rhythm, wildlife and a sourced main cause of forest loss. A carbon readout turns your standing forest into tonnes of CO2, with sourced figures. The wildlife log has a fact card for each species, with its conservation status. Tending a fully grown plot turns up forest floor finds, thirty for the shelf. A meadow strip is a new, quick way to replant: more wildlife, little timber. A paint tool clears, replants or adopts across many plots. Every community request now shows what accepting it does over ten seasons. The Undo chip now takes back a replant or a declined request too. A Tree ages view tints each plot by age and prints it. Select a grown plot to read its tree rings, with a notch for each clearing next door. Planting in the right season establishes faster, and the season strip says when. A payback line shows how many seasons until replanting beats the quick income. An Activities panel arrives, starting with the Quiet Grove calm mode: no requests, hazards or clearing. A routine card: pick three chores and watch them tick off. A new mystery: find why a plot is dying from soil, camera and water. Twelve stone grove panels to solve with a tree line. Carbon balance puzzles earn a plot a growth boost. Forest anomalies: spot the one change between two pictures. Look under any plot: roots, soil layers and burrows. A small drone can survey your plots and keep a log. Camera traps: frame each animal for your photo album. A seed nursery merges three matching seedlings into rarer kinds. The forager hands you a book of recipes to make from your finds. A cabin in the woods to furnish with what you find, make and solve. Ten explorer achievements for trying everything. A silent stag can walk with you and shows how it feels by its posture. New keepers can start simple and see tools appear over the first half hour. A field notebook sketches itself as you discover things. Your adopted tree now hints at gifts it likes, and friendship brings perks. Night Forest: a moody after-dark look with eight new animals to meet. A new level, Gothic Hollow: twisted woods, ravens and lantern light. A Valley Map: each short forest you finish restores a patch of the painting. A story, The Long Stand: a ranger must decide how to face an old mistake. Three voices: short branching days as logger, ranger and landowner. A low-poly 3D view of your forest that you can turn."
+    },
+    {
+      "date": "2026-12-25",
+      "entry": "On phones: thumb-sized plots with pinch zoom, a swipe or pull to queue Tend, a thumb arc, bottom tabs, a poacher banner, a night forest view, an optional buzz, and Canopy reopens on your last plot. On the Desktop layout: plot hover cards, wheel zoom with a minimap, a right-click menu, cursor spots, pinned contracts, a seasons time-lapse, your own keys, a seedling tray, wide-screen graphs and a cursor trail."
+    },
+    {
+      "date": "2026-12-24",
+      "entry": "A pilot: Shared forest (co-op). Signed in, start a small forest, give one person the code, and each of you sends one turn a day (tend, replant or clear). It is separate from your own forest. You will find it in the session summary, under Community plot."
+    },
+    {
+      "date": "2026-12-24",
+      "entry": "Under the Timeline chart you can now tick Compare with the site median: a dotted line showing the middle of other players' best normal-settings sessions, tick by tick. It appears only once at least three saved sessions reach that far."
+    },
+    {
+      "date": "2026-12-24",
+      "entry": "A difficulty choice: Easy, Normal or Hard. Normal is the game as before. Easy switches the Coach hints on; Hard is the Forest ranger rule you already had in the menu, which starts a new forest and asks first if yours has been played."
+    },
+    {
       "date": "2026-10-12",
       "entry": "New: a Today's run button at the top of the Expedition panel. It starts an Expedition on the UTC date's seed, so everyone who plays it that day gets the same map of rich soil, thin soil and bare plots. Starting it asks first if you would give up a forest, and pressing it while that very run is under way changes nothing. Finishing the twelve seasons counts once for the day in the hub's Today strip. A day you skip costs nothing."
     },

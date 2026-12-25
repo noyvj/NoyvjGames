@@ -74,12 +74,12 @@ def stats(state):
             "kinds_total": len(bestiary.KINDS), "runs": state["tally"]["runs"]}
 
 
-def build(state, result, stale, message, ok):
+def build(state, result, stale, message, ok, difficulty="normal"):
     lid = state["current"]
     lv = levels.BY_ID[lid]
     facts = achievements.facts(state)
     rung = state["attempt"].get(lid, {}).get("rung", 0)
     return {"ok": ok, "message": message, "ship": ship(state), "level": level_view(state, result, stale),
-            "hint": hints.view(lv, rung, state["code"].get(lid) == lv["fix"]), "stats": stats(state), "tally": dict(state["tally"]),
+            "hint": hints.view(lv, rung, state["code"].get(lid) == lv["fix"], hints.TOP_RUNG[difficulty]), "difficulty": difficulty, "stats": stats(state), "tally": dict(state["tally"]),
             "bestiary": bestiary.view(state["fixed"], levels.BY_ID), "goals": achievements.goals(facts), "achievements": achievements.view(facts),
             "achievements_summary": achievements.summary(facts), "info": info.view()}

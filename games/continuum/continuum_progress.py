@@ -183,6 +183,12 @@ def render_era_progress(effects):
     status = document.getElementById("era-progress-status-display")
     reasons_el = document.getElementById("era-progress-reasons-display")
 
+    if runstate.sprint_era is not None:  # R4-PO-5
+        status.innerText = "An era sprint stays in its own era."
+        reasons_el.innerText = ""
+        button.disabled = True
+        return
+
     if next_era is None:
         status.innerText = "Nothing more to reach from here yet."
         reasons_el.innerText = ""
@@ -228,6 +234,8 @@ def _log_heritage_left_behind():
 
 
 def on_advance_era(event=None):
+    if runstate.sprint_era is not None:  # R4-PO-5: a sprint stays in its own era
+        return
     if transition.attempt_transition(runstate.campaign):
         _rewind_clear()
         runstate.chronicle.log_challenge(

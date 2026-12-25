@@ -80,6 +80,9 @@ _achievement_strip_signature = None
 
 
 chronicle_open = False
+# QI-56: watch mode (aftermath_watch.py) plays a copy of the run; the real one waits in watch_real.
+watch_active = False
+watch_real = None
 
 reel_started = None  # GE-29: (run number, clock seconds) when the recap reel first showed for a finished run
 reel_skipped = None  # GE-29: the run number whose recap reel the player skipped
@@ -154,4 +157,6 @@ LIVE_NAMES = (
     "_timer_chain_pending",
     "_achievement_strip_signature",
     "chronicle_open",
+    "watch_active",
+    "watch_real",
 )

@@ -1,6 +1,26 @@
 {
   "changelog": [
     {
+      "date": "2026-12-25",
+      "entry": "Two listeners: share a practice board with a friend by link. You each get half the pings, see only your own readings and talk it out however you like."
+    },
+    {
+      "date": "2026-12-25",
+      "entry": "Distress calls: every puzzle you solve now locates a lost probe on a sector map, and finding all five in a sector opens the next."
+    },
+    {
+      "date": "2026-12-25",
+      "entry": "Three goals sit under the board, to finish in any order: ten Hard solves at par, six filled album pages and three archive weeks."
+    },
+    {
+      "date": "2026-12-25",
+      "entry": "A pattern album: the shapes the transmitters make on every finished puzzle (pairs, corners, lines and more) are filed on twelve pages, with how many boards showed each one."
+    },
+    {
+      "date": "2026-12-24",
+      "entry": "Stuck? A new hint ladder under the board gives a nudge, then a hint, then the answer, only when you ask. On today's puzzle the answer names one transmitter."
+    },
+    {
       "date": "2026-12-24",
       "entry": "New: challenge links. After a finished board you can send a friend a link to the same puzzle with your score to beat."
     },

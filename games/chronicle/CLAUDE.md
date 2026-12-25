@@ -4,12 +4,14 @@ Seed: `planning/chronicle-plan.md` (decisions at the top are binding) and `plann
 
 ## File map (read this first)
 Python engine (no DOM, in `ENGINE_MODULES` in `app-1-core.js`): `setdata.py` set format and validation; `core.py` constants, loaded sets and the state `S`; `views.py` per-mode views; `actions.py` one `_act_*` per page message; `game.py` entry point (`handle`, `get_state`, `load_state`); `puzzle.py`, `web.py`, `myth.py`, `account.py`, `decision.py`, `review.py` the seeded puzzle makers; `achievements.py`; `report.py`.
-Page script, cut from the old `app.js` into classic scripts that share ONE object, `window.ChronicleApp` (called `A` inside each part, every part is its own function so no new globals). They load in this order from `index.html`, next to each other, and `app.js` always loads last:
+Page script, cut from the old `app.js` into classic scripts that share ONE object, `window.ChronicleApp` (called `A` inside each part, every part is its own function so no new globals). They load in this order from `index.html`, next to each other, and `app.js` loads after all the parts:
 - `app-1-core.js` (creates the object): constants, `$`/`el`/`clear` helpers, catalogs, toasts, engine boot (`startEngine`), `act()`, `slimView`.
 - `app-2-render.js`: `render()`, mode tabs, chapter cards, the timeline board, `claimBlock`/`sourcesDetails`/`eventBlock`, glyphs, result panel, nuance strip.
 - `app-3-modes.js`: the cause web, myth or record, whose account?, decision points and review boards (`renderWeb`, `renderMyth`, ... and their answer handlers).
 - `app-4-panels.js`: `switchMode`, placing cards (tap and drag), report a problem, archive, Info page.
 - `app.js`: `wire()` (clicks), `onKey`, `chronicleOnStateLoaded`, copy result, `init()`.
+- `app-5-kit.js` to `app-22-pins.js`: the Desktop and phone extras (below), one feature per file, styled by `extras.css`; `app.js` still loads last.
+- `study.py`: the engine side of the extras (lanes, one card's evidence, jump list, notes, highlights, bookmarks).
 - `settings.js`: per-device display settings. `style.css`, `index.html` (markup only), `review.html` (owner page).
 Rule for the page parts: state used by more than one part lives on the object (`A.view`, `A.selected`, `A.webPick`, `A.engineReady`, `A.currentReport`); a function another part calls is exported with `A.name = name` at the end of its own part and copied to a local `var name = A.name` at the top of the parts that load later (a call to a LATER part is written `A.name(...)`). A new cross-part function needs both lines. `tests/pagefiles.py` (`app_text()`) reads all parts together; `tests/test_script_parts.py` and `tests/test_file_sizes.py` guard order, exports and size (14,000 tokens per file).
 
@@ -30,6 +32,13 @@ Rule for the page parts: state used by more than one part lives on the object (`
 - **New browser test**: copy `tests/test_example_browser.py` (uses `tests/browser_helpers.py`: `open_game(p, base)`; page errors are in `page.page_errors`).
 - **Tests that pin things a task may change**: `test_script_parts.py` (part order, `A.name = name` exports and aliases), `test_file_sizes.py` (14,000 tokens per file), `test_modes_ui_ch9_ch10.py` and `test_modes_ui.py` and `test_assets_and_shell.py` (read this CLAUDE.md: milestone rows, "27 achievements", "schema: 3"), `tests/fixtures/*.json` (puzzle fixtures: change a generator only with a `SEED_VERSION` bump), `test_state_and_achievements.py`.
 - **Do not**: invent a view key or an action name (copy it from the lists above); look up an element id in JS that `index.html` or a JS builder does not create; rebind `S`, `SETS`, `SET_ORDER` or `LOAD_PROBLEMS` (change them in place); use `random`, a clock or the network in the engine; reveal an answer or `confidence` in a puzzle view before it is finished.
+
+## Desktop and phone extras (R4-CLPC and R4-CLMO, 2026-12-25)
+No `pc.html`: `app-5-kit.js` sets `html[data-layout]` to `pc` (900px+ with a mouse), `phone` (640px or narrower, or touch) or `plain`; `A.kit.isPC()` / `isPhone()`. A part redraws by adding a function to `A.hooks` (run after every `render()` and `renderWeb()`). Ids used with `$()` must be static in `index.html`. No `Date.now` in page parts (`performance.now()`).
+- Computer: `app-6-timeline` (Timeline so far lanes; on a phone a column with a century ruler), `-7-hover` (I key), `-8-canvas` (cause web pinboard, List view toggle), `-9-menu` (claim right-click, note box), `-10-compare` (also a sideways phone; H highlights), `-11-notes`, `-12-palette` (Ctrl+K), `-13-shelf`, `-14-poster` (Ctrl+P); arrow keys carry a card (`moveCard` in `app.js`).
+- Phone: `-15-sheet` (bottom sheet, card tray; `A.openSheet`), `-16-link`, `-17-swipe` (fills a bin only; Check still decides), `-18-press` (long press; `A.onLongPress`), `-19-reading`, `-20-zoom` (double-tap, Z), `-21-offline` (fills the service worker's caches), `-22-pins` (long press or B).
+- Engine: read-only `lanes`, `card`, `index`; `note_add`, `note_delete`, `mark_add`, `mark_remove`, `pin`. View keys `notes marks pins`; save keys the same, only when non-empty. **Never give out an unfound moment's date or source titles** (`study.card` gives publishers only).
+- Tests: `tests/test_study.py`, `tests/test_extras_browser.py`.
 
 ## One-line pitch
 A history game built from sets. A set is a folder of JSON (events, people, places, claims); the same engine plays every set, so a new topic is new data, not new code. The first set is a small SAMPLE about American presidents, marked "sample, draft until reviewed".
@@ -97,6 +106,4 @@ Hub card and thumbnail, `icons/favicon-chronicle.svg` (the page uses an inline S
 ## Working conventions
 Commit and tag per milestone (`git tag chronicle-milestone-0N`); update the Status column as work happens. Run the tests with `python3 -m pytest -q games/chronicle/tests` (433 at the end of milestone 7; the account, decision and review fixtures are regenerated with `python3 tests/make_fixture.py` only after bumping the matching `SEED_VERSION`).
 
-- **Oct 8 wiring (Z-20, Z-27, Y-29):** `mountCopyResult()` in `app.js` (the last page part) mounts the shared `NoyvjCopyResult` button under the Archive (`#archive-copy-result`: percent of the set's archive found, found of total, achievements). Chronicle has no end screen, so the Archive is the nearest summary. Achievement rows carry `data-achievement-id` / `data-achievement-label` so `shared/achievement-share.js` can add Share to earned ones; a `#credits-link` anchor sits above the ad bar. NOT done: Open Graph / JSON-LD (Y-7, Y-8) because Chronicle is not hub-registered yet and has no `share/meta` or `share/jsonld` file, and the Desktop boot does not exist. Tests: `tests/test_wiring_oct8.py`.
-
-- **Seed system (Z-1e, 2026-10-12).** Chronicle keeps its own seeding as the accepted seed system (not `shared/seed.py`): every puzzle is a pure function of its set id, version and round through a small splitmix64 (never `random`), pinned by the fixtures in `tests/fixtures/`; there is no player-typed seed because the sets are authored, and nothing in the game uses `random` at all.
+- Oct 8 wiring, the seed system (splitmix64, never `random`) and the QI-54 hint ladder: see `NOTES.md`.

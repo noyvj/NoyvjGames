@@ -80,6 +80,8 @@
     if (A.challengeNote) A.challengeNote(resp, req);   // challenge links (app.js, shared/challenge.js)
     if (resp.dirty) persistState();
     if (A.view) { render(); cacheView(); }
+    if (A.collectionNote) A.collectionNote(resp, req);   // the collector's panels (app-6-collection.js)
+    if (A.listenNote) A.listenNote(resp, req);   // two listeners (app-7-listeners.js)
     if (req.action === "ping" && A.view.pings && A.view.pings.length > 0) {
       var lastPing = A.view.pings[A.view.pings.length - 1];
       triggerHaptic(lastPing.v || 0, A.view.board.top || 5);

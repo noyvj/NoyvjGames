@@ -1,0 +1,116 @@
+{
+  "windows": [
+    [
+      "casebook-panel",
+      "casebook-toggle-button",
+      "Case Book"
+    ],
+    [
+      "achievements-panel",
+      "achievements-toggle-button",
+      "Achievements"
+    ],
+    [
+      "changelog-panel",
+      "changelog-toggle-button",
+      "What's New"
+    ],
+    [
+      "settings-panel",
+      "settings-toggle-button",
+      "Settings"
+    ],
+    [
+      "info-page-panel",
+      "info-page-toggle-button",
+      "About Housing Board"
+    ]
+  ],
+  "toolbar": {
+    "icons": [
+      [
+        "casebook-toggle-button",
+        "📓"
+      ],
+      [
+        "achievements-toggle-button",
+        "🏆"
+      ],
+      [
+        "settings-toggle-button",
+        "⚙️"
+      ]
+    ],
+    "menu": [
+      {
+        "heading": "Help",
+        "ids": [
+          "tutorial-restart-button",
+          "info-page-toggle-button",
+          "credits-link"
+        ]
+      },
+      {
+        "heading": "Records",
+        "ids": [
+          "changelog-toggle-button"
+        ]
+      }
+    ]
+  },
+  "composites": [],
+  "adopt": [],
+  "zones": {
+    "topbar": [
+      ".hub-back-link",
+      "h1",
+      ".game-toolbar"
+    ],
+    "stagebar": [
+      "#stats",
+      "#toast"
+    ],
+    "stage": [
+      "#table-panel"
+    ],
+    "side": [
+      "#voices-panel",
+      "#hint-box",
+      "#goals",
+      "#difficulty-panel",
+      "#tally-line"
+    ],
+    "hidden": [
+      ".tagline"
+    ]
+  },
+  "readouts": [],
+  "side_label": "The board, suggestions and goals",
+  "hints": [
+    [
+      "1-8",
+      "Choose household"
+    ],
+    [
+      "A-E",
+      "Give a home"
+    ],
+    [
+      "U",
+      "Undo"
+    ],
+    [
+      "H",
+      "Suggestion"
+    ],
+    [
+      "Esc",
+      "Menu"
+    ],
+    [
+      "?",
+      "All shortcuts"
+    ]
+  ],
+  "notify": null
+}

@@ -2,6 +2,30 @@
   "changelog": [
     {
       "date": "2026-12-24",
+      "entry": "Desktop layout: a History list of every action on the shift. Press an earlier step to go back to it; the later steps wait there to be run again until you do something different. It is free, and an Ironman shift does not allow it."
+    },
+    {
+      "date": "2026-12-24",
+      "entry": "Desktop layout: drag a named scan or treatment from the supply cabinet onto a patient's bed to use it. Pressing the chip and then the patient does the same without dragging."
+    },
+    {
+      "date": "2026-12-24",
+      "entry": "A phone ward that shows one patient per screen: swipe left or right between beds (or tap Prev and Next, or a name), and open Scan and treat as a drawer at the bottom."
+    },
+    {
+      "date": "2026-12-24",
+      "entry": "On a phone, pull down to open the Condition Sheet: from the top of the page, or from the strip above the ward (tapping the strip works too, and so does the tab at the bottom)."
+    },
+    {
+      "date": "2026-12-24",
+      "entry": "An optional Ironman switch, off unless you turn it on: no Undo and no Restore on a shift you start with it on, and a Clean finish earns that shift its own Ironman badge."
+    },
+    {
+      "date": "2026-12-24",
+      "entry": "A new Replay panel: watch any shift play back action by action, or copy a short code that shows someone else the same shift and moves. Replays are read-only and never change your seals, Record or save."
+    },
+    {
+      "date": "2026-12-24",
       "entry": "An Undo last action button now sits next to Restore the shift, so a phone can step back one action too. It is free, works exactly like the Z key on a keyboard, and does nothing (with a short sentence) when there is nothing to take back or the shift is finished."
     },
     {

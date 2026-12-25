@@ -2,15 +2,53 @@
 player can take any shift in any order. A shift is done at any grade, a Rough seal included, and counts toward every total;
 the best grade is kept and only rises (3 clean, 2 steady, 1 rough)."""
 
+from collections.abc import Mapping
+
 import cases
+import cases_index
 
 OPEN_AT = 0      # shifts of the previous chapter that must be done to open a chapter: none (every chapter is open from the start)
 
-CHAPTERS = [{"index": i, "id": cid, "name": name, "blurb": blurb, "shifts": [d["id"] for d in shifts]}
-            for i, (cid, name, blurb, shifts) in enumerate(cases.CHAPTER_DATA)]
+CHAPTERS = [{"index": i, "id": cid, "name": name, "blurb": blurb, "shifts": [row[0] for row in cases_index.CHAPTERS[i]]}
+            for i, (cid, name, blurb) in enumerate(cases.CHAPTER_META)]
 ORDER = [sid for c in CHAPTERS for sid in c["shifts"]]
 CHAPTER_OF = {sid: c["index"] for c in CHAPTERS for sid in c["shifts"]}
-DATA = {d["id"]: d for d in cases.ALL}
+# what is known about every shift whether or not its chapter has loaded
+META = {sid: {"title": title, "crew": crew, "beds": beds, "robots": robots}
+        for rows in cases_index.CHAPTERS for sid, title, crew, beds, robots in rows}
+
+
+def loaded(sid):
+    """True when the file holding shift `sid` is on the page."""
+    return sid in CHAPTER_OF and cases.shifts_of(CHAPTER_OF[sid]) is not None
+
+
+def pack_of(sid):
+    """The lazy pack that holds shift `sid` (modules.json), or "" for chapter 1, which loads with the page."""
+    index = CHAPTER_OF.get(sid, 0)
+    return "chapter-%d" % (index + 1) if index else ""
+
+
+class _Shifts(Mapping):
+    """The authored shifts by id. Reading one needs its chapter loaded; `in`, len and iteration do not."""
+
+    def __getitem__(self, sid):
+        for d in cases.shifts_of(CHAPTER_OF[sid]) or ():
+            if d["id"] == sid:
+                return d
+        raise KeyError(sid)
+
+    def __contains__(self, sid):
+        return sid in CHAPTER_OF
+
+    def __iter__(self):
+        return iter(ORDER)
+
+    def __len__(self):
+        return len(ORDER)
+
+
+DATA = _Shifts()
 
 
 def done_in(best, chapter):
@@ -55,7 +93,7 @@ def tier_totals(best, tiers, difficulty):
 def totals(best):
     grades = [best.get(sid, 0) for sid in ORDER]
     chapters_done = sum(1 for c in CHAPTERS if done_in(best, c) == len(c["shifts"]))
-    patients = sum(len(DATA[sid]["patients"]) for sid in ORDER if best.get(sid, 0) > 0)
+    patients = sum(len(META[sid]["crew"]) for sid in ORDER if best.get(sid, 0) > 0)
     return {"shifts": len(ORDER), "done": sum(1 for g in grades if g), "clean": sum(1 for g in grades if g == 3),
             "steady": sum(1 for g in grades if g == 2), "rough": sum(1 for g in grades if g == 1),
             "chapters": len(CHAPTERS), "chapters_done": chapters_done, "patients": patients}

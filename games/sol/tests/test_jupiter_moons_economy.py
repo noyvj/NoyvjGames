@@ -27,7 +27,7 @@ def test_jupiter_moons_resource_label_names_helium3_in_html():
 
 def test_jupiter_moons_click_button_configured(game_env):
     button = game_env.elements["jupitermoons-click-button"]
-    assert button.innerText == "Skim Helium-3"
+    assert button.innerText == "Skim"
     assert button.disabled is False
 
 

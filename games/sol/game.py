@@ -59,6 +59,7 @@ from sol_savestate import serialize_state
 _PART_NAMES = (
     "sol_runstate",
     "sol_rules",
+    "sol_ft",
     "sol_util",
     "sol_story",
     "sol_runmods",
@@ -71,7 +72,11 @@ _PART_NAMES = (
     "sol_doctrines",
     "sol_sim",
     "sol_headless",
+    "sol_riddles",
     "sol_achievements",
+    "sol_mastery",
+    "sol_voices",
+    "sol_tales",
     "sol_panels",
     "sol_statsview",
     "sol_planner",
@@ -87,6 +92,31 @@ _PART_NAMES = (
     "sol_run",
     "sol_session",
     "sol_handlers",
+    "sol_ui",
+    "sol_why",
+    "sol_tradeft",
+    "sol_skins",
+    "sol_signatures",
+    "sol_depot",
+    "sol_album",
+    "sol_rescue",
+    "sol_openings",
+    "sol_relief",
+    "sol_wonders",
+    "sol_styles",
+    "sol_robots",
+    "sol_coach",
+    "sol_shelf",
+    "sol_recipes",
+    "sol_signals",
+    "sol_sums",
+    "sol_windows",
+    "sol_tidy",
+    "sol_breakit",
+    "sol_penpal",
+    "sol_coop",
+    "sol_stars",
+    "sol_watch",
 )
 _PARTS = [importlib.import_module(_name) for _name in _PART_NAMES]
 _LIVE = frozenset(runstate.LIVE_NAMES)
@@ -149,7 +179,7 @@ def _start_tick_loop():
 
 def setup():
     earth_click = document.getElementById("click-button")
-    earth_click.innerText = "Mine Iron"
+    earth_click.innerText = "Mine"
     earth_click.disabled = False
     earth_click.addEventListener("click", create_proxy(on_earth_click))
 
@@ -166,12 +196,12 @@ def setup():
     earth_buy_trade_route.addEventListener("click", create_proxy(on_earth_buy_trade_route))
 
     earth_cycle_trade_destination = document.getElementById("cycle-trade-destination-button")
-    earth_cycle_trade_destination.innerText = "Change Destination"
+    earth_cycle_trade_destination.innerText = "Destination"
     earth_cycle_trade_destination.disabled = False
     earth_cycle_trade_destination.addEventListener("click", create_proxy(on_earth_cycle_trade_destination))
 
     mars_click = document.getElementById("mars-click-button")
-    mars_click.innerText = "Extract Ice"
+    mars_click.innerText = "Extract"
     mars_click.disabled = False
     mars_click.addEventListener("click", create_proxy(on_mars_click))
 
@@ -188,7 +218,7 @@ def setup():
     mars_buy_trade_route.addEventListener("click", create_proxy(on_mars_buy_trade_route))
 
     mars_cycle_trade_destination = document.getElementById("mars-cycle-trade-destination-button")
-    mars_cycle_trade_destination.innerText = "Change Destination"
+    mars_cycle_trade_destination.innerText = "Destination"
     mars_cycle_trade_destination.disabled = False
     mars_cycle_trade_destination.addEventListener("click", create_proxy(on_mars_cycle_trade_destination))
 
@@ -197,7 +227,7 @@ def setup():
     )
 
     moon_click = document.getElementById("moon-click-button")
-    moon_click.innerText = "Mine Regolith"
+    moon_click.innerText = "Mine"
     moon_click.disabled = False
     moon_click.addEventListener("click", create_proxy(on_moon_click))
 
@@ -214,7 +244,7 @@ def setup():
     moon_buy_trade_route.addEventListener("click", create_proxy(on_moon_buy_trade_route))
 
     moon_cycle_trade_destination = document.getElementById("moon-cycle-trade-destination-button")
-    moon_cycle_trade_destination.innerText = "Change Destination"
+    moon_cycle_trade_destination.innerText = "Destination"
     moon_cycle_trade_destination.disabled = False
     moon_cycle_trade_destination.addEventListener("click", create_proxy(on_moon_cycle_trade_destination))
 
@@ -223,7 +253,7 @@ def setup():
     )
 
     venus_click = document.getElementById("venus-click-button")
-    venus_click.innerText = "Collect Sulfur"
+    venus_click.innerText = "Collect"
     venus_click.disabled = False
     venus_click.addEventListener("click", create_proxy(on_venus_click))
 
@@ -240,7 +270,7 @@ def setup():
     venus_buy_trade_route.addEventListener("click", create_proxy(on_venus_buy_trade_route))
 
     venus_cycle_trade_destination = document.getElementById("venus-cycle-trade-destination-button")
-    venus_cycle_trade_destination.innerText = "Change Destination"
+    venus_cycle_trade_destination.innerText = "Destination"
     venus_cycle_trade_destination.disabled = False
     venus_cycle_trade_destination.addEventListener("click", create_proxy(on_venus_cycle_trade_destination))
 
@@ -249,7 +279,7 @@ def setup():
     )
 
     asteroid_belt_click = document.getElementById("asteroidbelt-click-button")
-    asteroid_belt_click.innerText = "Prospect Platinum"
+    asteroid_belt_click.innerText = "Prospect"
     asteroid_belt_click.disabled = False
     asteroid_belt_click.addEventListener("click", create_proxy(on_asteroid_belt_click))
 
@@ -266,7 +296,7 @@ def setup():
     asteroid_belt_buy_trade_route.addEventListener("click", create_proxy(on_asteroid_belt_buy_trade_route))
 
     asteroid_belt_cycle_trade_destination = document.getElementById("asteroidbelt-cycle-trade-destination-button")
-    asteroid_belt_cycle_trade_destination.innerText = "Change Destination"
+    asteroid_belt_cycle_trade_destination.innerText = "Destination"
     asteroid_belt_cycle_trade_destination.disabled = False
     asteroid_belt_cycle_trade_destination.addEventListener(
         "click", create_proxy(on_asteroid_belt_cycle_trade_destination)
@@ -277,7 +307,7 @@ def setup():
     )
 
     pluto_click = document.getElementById("pluto-click-button")
-    pluto_click.innerText = "Collect Tholins"
+    pluto_click.innerText = "Collect"
     pluto_click.disabled = False
     pluto_click.addEventListener("click", create_proxy(on_pluto_click))
 
@@ -294,7 +324,7 @@ def setup():
     pluto_buy_trade_route.addEventListener("click", create_proxy(on_pluto_buy_trade_route))
 
     pluto_cycle_trade_destination = document.getElementById("pluto-cycle-trade-destination-button")
-    pluto_cycle_trade_destination.innerText = "Change Destination"
+    pluto_cycle_trade_destination.innerText = "Destination"
     pluto_cycle_trade_destination.disabled = False
     pluto_cycle_trade_destination.addEventListener("click", create_proxy(on_pluto_cycle_trade_destination))
 
@@ -303,7 +333,7 @@ def setup():
     )
 
     jupiter_moons_click = document.getElementById("jupitermoons-click-button")
-    jupiter_moons_click.innerText = "Skim Helium-3"
+    jupiter_moons_click.innerText = "Skim"
     jupiter_moons_click.disabled = False
     jupiter_moons_click.addEventListener("click", create_proxy(on_jupiter_moons_click))
 
@@ -320,7 +350,7 @@ def setup():
     jupiter_moons_buy_trade_route.addEventListener("click", create_proxy(on_jupiter_moons_buy_trade_route))
 
     jupiter_moons_cycle_trade_destination = document.getElementById("jupitermoons-cycle-trade-destination-button")
-    jupiter_moons_cycle_trade_destination.innerText = "Change Destination"
+    jupiter_moons_cycle_trade_destination.innerText = "Destination"
     jupiter_moons_cycle_trade_destination.disabled = False
     jupiter_moons_cycle_trade_destination.addEventListener(
         "click", create_proxy(on_jupiter_moons_cycle_trade_destination)
@@ -335,7 +365,7 @@ def setup():
     )
 
     saturn_moons_click = document.getElementById("saturnmoons-click-button")
-    saturn_moons_click.innerText = "Condense Methane"
+    saturn_moons_click.innerText = "Condense"
     saturn_moons_click.disabled = False
     saturn_moons_click.addEventListener("click", create_proxy(on_saturn_moons_click))
 
@@ -352,7 +382,7 @@ def setup():
     saturn_moons_buy_trade_route.addEventListener("click", create_proxy(on_saturn_moons_buy_trade_route))
 
     saturn_moons_cycle_trade_destination = document.getElementById("saturnmoons-cycle-trade-destination-button")
-    saturn_moons_cycle_trade_destination.innerText = "Change Destination"
+    saturn_moons_cycle_trade_destination.innerText = "Destination"
     saturn_moons_cycle_trade_destination.disabled = False
     saturn_moons_cycle_trade_destination.addEventListener(
         "click", create_proxy(on_saturn_moons_cycle_trade_destination)
@@ -367,6 +397,7 @@ def setup():
     )
 
     document.getElementById("research-node-list").addEventListener("click", create_proxy(on_research_node_click))
+    document.getElementById("research-fork-list").addEventListener("click", create_proxy(on_research_node_click))
 
     document.getElementById("priority-growth-button").addEventListener(
         "click", create_proxy(on_priority_growth)

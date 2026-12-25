@@ -16,10 +16,12 @@ def _reduced_motion_on():
 def _effects_on():
     """J-31 -- the Settings "Effects" toggle (settings.js adds `.effects-off`
     to <html>). Effects are the optional flourishes: sale sparks, dock pulses
-    and the ribbon unlock flourish. Reduced motion also turns them off."""
+    and the ribbon unlock flourish. Reduced motion and the phone's battery
+    saver also turn them off."""
     try:
         classes = document.documentElement.classList
-        return not (classes.contains("effects-off") or classes.contains("reduce-motion"))
+        return not (classes.contains("effects-off") or classes.contains("reduce-motion")
+                    or classes.contains("battery-saver"))
     except Exception:
         return True
 

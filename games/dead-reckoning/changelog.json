@@ -1,6 +1,22 @@
 {
   "changelog": [
     {
+      "date": "2026-12-25",
+      "entry": "On a phone the chart now fills the screen, with your plan in a sheet that peeks up from below: pinch and drag the chart, hold a finger on it to pencil a fix mark, set speed and time with two wheels, and turn the phone for a full-screen chart table. \"Page view\" brings the old page back. The Charts panel can also save everything so the game opens with no signal."
+    },
+    {
+      "date": "2026-12-25",
+      "entry": "On the Desktop page: zoom and pan the chart, read the stream and tide under the cursor, right click for fix marks and waypoints, hide chart layers, edit the plan as a table, dock the tide table beside the chart and keep up to six plans as files."
+    },
+    {
+      "date": "2026-12-24",
+      "entry": "A hint ladder under the planner: a nudge about what is pushing you, then the shape of a good route, then (after your first sail on a chart) the route itself. Nothing shows until you ask."
+    },
+    {
+      "date": "2026-12-24",
+      "entry": "A difficulty choice: Easy, Normal or Hard. Normal is the game as before. Easy gives you the helper that allows for the charted currents from your first chart, with a short method tip; Hard switches both steering helpers off. Charts, stars and achievements are the same, and you can change your mind at any time."
+    },
+    {
       "date": "2026-12-24",
       "entry": "Replay: after you sail a chart, open Replay to watch the passage play back move by move, with Play, Pause, Step, Back, three speeds and a slider. \"Copy code for this run\" makes a short REPLAY code that anyone can paste into their own Replay panel to see the same chart and moves (a daily chart that is not yet over for them stays hidden). A replay is read-only: it never changes your save, stars or achievements, sends nothing anywhere, and does not play by itself when reduced motion is on. Runs that used the par plan, and a plan or Watch-by-watch passage resumed after a reload, cannot be coded and the panel says so."
     },

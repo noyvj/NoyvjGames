@@ -205,7 +205,7 @@ ELEMENT_IDS += ["plan-table", "plan-body"] + [f"plan-sort-{k}" for k in ("plant"
 # C-14 fleet overview.
 ELEMENT_IDS += ["fleet-body"] + [f"fleet-sort-{k}" for k in ("plant", "count", "wear", "risk", "next", "revenue")]
 
-ELEMENT_IDS += ["electrification-display"]
+ELEMENT_IDS += ["electrification-display", "grid-view-data"]
 ELEMENT_IDS += ["bench-panel", "bench-voltage", "bench-current", "bench-distance", "bench-readout"]
 ELEMENT_IDS += ["autoplan-panel", "autoplan-text", "autoplan-build-button"]
 ELEMENT_IDS += ["scrub-panel", "scrub-slider", "scrub-readout"]
@@ -225,6 +225,7 @@ ELEMENT_IDS += ["newplants-panel", "newplants-summary", "newplants-body"]
 ELEMENT_IDS += ["neighbours-panel", "neighbours-summary", "neighbours-body", "storm-prep"]
 ELEMENT_IDS += ["dispatch-panel", "dispatch-summary", "dispatch-body"]
 ELEMENT_IDS += [i for i in ("fleet-overview", "schematic-panel", "plan-table", "capacity-factor-panel") if i not in ELEMENT_IDS]
+ELEMENT_IDS += ["game", "deck-notices", "deck-city", "deck-plants", "deck-goals", "deck-play"]
 INITIALLY_DISABLED_IDS = (
     [f"{p}-build-button" for p in PLANT_TYPES]
     + [f"{p}-retire-button" for p in PLANT_TYPES]

@@ -2,11 +2,11 @@
 
 import canopy_runstate as runstate
 from canopy_effects import expedition_tend_cooldown
-from canopy_helpers import _el, _gb_hash, _gb_toast, _log_event, _neighbour_indices, _plot_ref
+from canopy_helpers import _buzz, _el, _gb_hash, _gb_toast, _log_event, _neighbour_indices, _plot_ref
 from canopy_rules import ACCRUING_STATES, BARE, DIFFICULTY_RANGER, REPLANTING, STAKEHOLDER_KIND_CLEAR
 from canopy_worldvars import (
     GOLDEN_SEEDLING_GAP_SPREAD, GOLDEN_SEEDLING_MIN_GAP, GOLDEN_SEEDLING_RECOVERY_TICKS,
-    GOLDEN_SEEDLING_TICKS, HEART_TREE_MIN_MATURE_NEIGHBOURS, UNDO_WINDOW_TICKS, _pending_golden_bursts,
+    GOLDEN_SEEDLING_TICKS, HEART_TREE_MIN_MATURE_NEIGHBOURS, UNDO_WINDOW_TICKS, _pending_golden_bursts, tend_queue,
 )
 
 
@@ -54,6 +54,7 @@ def collect_golden_seedling(index=None):
                 _log_event("recovered", f"{_plot_ref(plot.index)} finished recovering", plot.index)
                 break
     _pending_golden_bursts.add(plot.index)
+    _buzz()  # R4-CAMO-3
     _log_event("golden", f"Caught a golden seedling on {_plot_ref(plot.index)}", plot.index)
     return True
 
@@ -71,12 +72,16 @@ def _tendable(plot):
     return plot.state in ACCRUING_STATES or plot.state == REPLANTING
 
 
+def _queued_note():
+    return f" Queued next: {len(tend_queue)}." if tend_queue else ""
+
+
 def tend_status_text():
     tended = _tended_plot()
     if tended is not None:
-        return f"Tending {_plot_ref(tended.index)}: {tended.tend_ticks_left} more ticks of faster growth."
+        return f"Tending {_plot_ref(tended.index)}: {tended.tend_ticks_left} more ticks of faster growth." + _queued_note()
     if runstate.tend_cooldown_ticks > 0:
-        return f"Tend is recharging: {runstate.tend_cooldown_ticks} ticks."
+        return f"Tend is recharging: {runstate.tend_cooldown_ticks} ticks." + _queued_note()
     return runstate._tend_message or "Tend is ready: hover a plot and press T, or select one and press Tend."
 
 
@@ -203,6 +208,14 @@ def _arm_undo(plot_index, before_fields, payout, log_entry, season_cleared_befor
     }
 
 
+def _arm_action_undo(kind, plot_index, **snapshot):
+    """R4-CA-9: the same short window for a replant or a declined request (not in Forest ranger difficulty)."""
+    if runstate.current_difficulty == DIFFICULTY_RANGER:
+        runstate._undo_snapshot = None
+        return
+    runstate._undo_snapshot = dict(snapshot, kind=kind, plot=plot_index, ticks_left=UNDO_WINDOW_TICKS)
+
+
 def _advance_undo():
     """Counts the undo window down one tick; the chip is gone the tick after it hits 0."""
     if runstate._undo_snapshot is None:
@@ -223,5 +236,9 @@ def render_undo_chip():
     label = _plot_ref(runstate._undo_snapshot["plot"])
     chip.hidden = False
     seconds = max(1, runstate._undo_snapshot["ticks_left"])
-    chip.innerText = f"\u21a9 Undo clear ({label}, {seconds}s)"
-    chip.setAttribute("aria-label", f"Undo {'clear-cutting' if runstate._undo_snapshot.get('cut') else 'clearing'} {label}. About {seconds} seconds left.")
+    kind = runstate._undo_snapshot.get("kind", "clear")  # R4-CA-9
+    word = {"clear": "clear", "replant": "replant", "preserve": "decline"}[kind]
+    doing = {"clear": "clear-cutting" if runstate._undo_snapshot.get("cut") else "clearing", "replant": "replanting",
+             "preserve": "declining the request for"}[kind]
+    chip.innerText = f"\u21a9 Undo {word} ({label}, {seconds}s)"
+    chip.setAttribute("aria-label", f"Undo {doing} {label}. About {seconds} seconds left.")

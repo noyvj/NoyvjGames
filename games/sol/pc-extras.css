@@ -1,0 +1,111 @@
+/* SOL Desktop tools (pc.html only; loaded by extras.js). */
+.sol-tabs { display: flex; gap: 0.4rem; margin: 0.3rem 0 0.6rem; }
+#settings-panel .sol-tabs button { width: auto; margin: 0; padding: 0.35rem 0.9rem; }
+.sol-tabs button[aria-selected="true"] { outline: 2px solid currentColor; font-weight: 700; }
+#sol-controls-tab { display: none; }
+#settings-panel.sol-show-controls > .settings-row { display: none; }
+#settings-panel.sol-show-controls > #sol-controls-tab { display: block; }
+.sol-key-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.3rem 1rem; margin: 0.5rem 0; }
+.sol-key-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 0.5rem; font-size: 0.85rem; }
+#settings-panel .sol-key-button { width: auto; min-width: 6rem; margin: 0; padding: 0.25rem 0.6rem; font-family: monospace; }
+.sol-key-row--clash .sol-key-button { outline: 2px dashed currentColor; }
+.sol-key-clash { grid-column: 1 / -1; font-size: 0.75rem; }
+#settings-panel #sol-controls-tab > button { width: auto; padding: 0.4rem 1rem; }
+.sol-key-help { font-size: 0.8rem; opacity: 0.85; margin: 0; }
+#sol-toast { position: fixed; left: 50%; bottom: 4rem; transform: translateX(-50%); z-index: 10005; background: #171a29; color: #eaeaf0;
+  border: 1px solid #5a6fb0; border-radius: 10px; padding: 0.5rem 0.9rem; font-size: 0.85rem; max-width: 90vw; }
+#sol-toast[hidden] { display: none; }
+#sol-toast button { margin-left: 0.5rem; cursor: pointer; }
+
+/* Docked windows (pc-docks.js). */
+.sol-dock-buttons { display: inline-flex; gap: 0.2rem; margin-left: auto; margin-right: 0.5rem; }
+.sol-dock-button { border: 1px solid var(--pc-window-line, rgba(216, 164, 92, 0.35)); background: transparent; color: inherit;
+  border-radius: 6px; width: 1.9rem; height: 1.9rem; cursor: pointer; }
+.sol-dock-button[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: -3px; }
+.pc-window-frame.sol-docked { transform: none !important; animation: none !important; max-height: none; border-radius: 0; z-index: 850 !important; }
+html.sol-has-docks #pc-backdrop { z-index: 880 !important; }
+html.sol-only-docked #pc-backdrop { display: none !important; }
+.sol-dock-handle { position: fixed; top: 0; bottom: 50px; width: 8px; z-index: 860; cursor: ew-resize; touch-action: none; background: transparent; }
+.sol-dock-handle[hidden] { display: none; }
+.sol-dock-handle:hover, .sol-dock-handle:focus-visible { background: rgba(120, 150, 255, 0.6); }
+html.sol-stage-narrow #pc-stage > [id$="-view"] { grid-template-columns: minmax(10rem, 0.7fr) minmax(0, 1fr);
+  grid-template-rows: repeat(9, auto); grid-template-areas: "hero gen" "hero trade" "hero eco" "hero terra" "hero travel" "hero sky" "hero cross" "hero reset" "hero ret"; }
+html.sol-has-docks .sol-key-list { grid-template-columns: minmax(0, 1fr); }
+html.sol-stage-narrow #pc-stage { overflow-y: auto; }
+html.sol-stage-narrow #pc-stage > [id$="-view"] { flex: 0 0 auto; overflow: visible; }
+
+/* Hover card and right-click menu (pc-tools.js). */
+#sol-hover-card, #sol-context-menu { position: fixed; z-index: 10004; background: #171a29; color: #eaeaf0; border: 1px solid #5a6fb0;
+  border-radius: 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); font-size: 0.82rem; }
+#sol-hover-card { width: 16rem; padding: 0.6rem 0.8rem; pointer-events: none; }
+#sol-hover-card p { margin: 0.2rem 0; }
+#sol-hover-card ul { margin: 0.3rem 0; padding-left: 1.1rem; }
+#sol-hover-card svg { display: block; width: 100%; height: 40px; }
+#sol-context-menu { display: grid; padding: 0.3rem; min-width: 13rem; }
+#sol-context-menu button { background: transparent; color: inherit; border: 0; text-align: left; padding: 0.5rem 0.7rem; border-radius: 6px; cursor: pointer; font: inherit; }
+#sol-context-menu button:hover, #sol-context-menu button:focus-visible { background: #2a3a6c; }
+#sol-hover-card[hidden], #sol-context-menu[hidden] { display: none; }
+.chain-card.sol-chain-hit { outline: 3px solid #6fb3ff; outline-offset: 2px; }
+
+/* Command palette (pc-palette.js). */
+#sol-palette { position: fixed; inset: 0; z-index: 10003; background: rgba(6, 7, 12, 0.6); display: flex; justify-content: center; align-items: flex-start; padding-top: 14vh; }
+#sol-palette[hidden] { display: none; }
+.sol-palette-card { width: min(34rem, 92vw); background: #171a29; color: #eaeaf0; border: 1px solid #5a6fb0; border-radius: 14px; padding: 0.6rem; }
+#sol-palette-input { width: 100%; box-sizing: border-box; font: inherit; padding: 0.6rem 0.8rem; border-radius: 8px; border: 1px solid #5a6fb0; background: #0f1220; color: inherit; }
+#sol-palette-list { list-style: none; margin: 0.4rem 0 0; padding: 0; max-height: 50vh; overflow-y: auto; }
+#sol-palette-list li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.45rem 0.7rem; border-radius: 6px; cursor: pointer; }
+#sol-palette-list li[aria-selected="true"] { background: #2a3a6c; }
+#sol-palette-list small { opacity: 0.75; }
+
+/* The Overview star chart (pc-map.js). */
+.pc-window-frame.sol-map-on:not(.sol-docked) { width: min(1100px, 94vw); }
+.pc-window-frame.sol-map-on > #overview-panel { display: none !important; }
+.sol-map { padding: 0.5rem 0.8rem 0.8rem; }
+.sol-map-tabs button { width: auto; margin: 0; padding: 0.35rem 0.9rem; }
+.pc-window-frame:not(.sol-map-on) .sol-map-body, .pc-window-frame:not(.sol-map-on) .sol-map-tool { display: none; }
+.sol-map-body { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+#sol-map-svg { flex: 3 1 260px; height: min(62vh, 620px); background: #090b16; border-radius: 10px; touch-action: none; cursor: grab; }
+#sol-map-detail { flex: 1 1 12rem; text-align: left; }
+#sol-map-detail p { margin: 0.3rem 0; font-size: 0.9rem; }
+.sol-map-sun { fill: #ffcf4a; }
+.sol-map-orbit { fill: none; stroke: #2c3458; stroke-width: 1.5; }
+.sol-map-belt { fill: none; stroke: #6d6456; stroke-width: 10; stroke-dasharray: 3 9; opacity: 0.6; }
+.sol-map-progress { fill: none; stroke: #5ad18a; stroke-width: 3; }
+.sol-map-here { fill: none; stroke: #ffffff; stroke-width: 2; stroke-dasharray: 5 4; }
+.sol-map-rings { fill: none; stroke: #d9c27a; stroke-width: 2; }
+.sol-map-label { fill: #eaeaf0; font-size: 20px; text-anchor: middle; }
+.sol-map-world { cursor: pointer; }
+.sol-map-locked { opacity: 0.45; }
+.sol-map-selected circle[fill] { stroke: #9fc0ff; stroke-width: 4; }
+.sol-map-world:focus-visible circle[fill] { stroke: #ffffff; stroke-width: 5; }
+
+/* The captain's log side strip on very wide screens (pc-log.js). */
+#sol-log-strip { position: fixed; right: 0; top: 3.2rem; bottom: 50px; width: 300px; box-sizing: border-box; padding: 0.6rem 0.9rem; overflow-y: auto;
+  border-left: 1px solid rgba(140, 160, 255, 0.3); background: rgba(18, 20, 31, 0.92); color: #eaeaf0; text-align: left; font-size: 0.82rem; }
+#sol-log-strip[hidden] { display: none; }
+#sol-log-strip h2 { font-size: 0.95rem; margin: 0 0 0.5rem; }
+#sol-log-strip ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.4rem; }
+#sol-log-strip li { line-height: 1.35; border-bottom: 1px solid rgba(140, 160, 255, 0.15); padding-bottom: 0.3rem; }
+html[data-theme="light"] #sol-log-strip { background: #fbf6ec; color: #1b1710; border-color: rgba(122, 74, 18, 0.35); }
+html.sol-log-open #captains-log-latest { display: none; }
+
+/* The file-style Load game screen (pc-files.js). */
+#sol-files { position: fixed; inset: 0; z-index: 9990; background: rgba(6, 7, 12, 0.75); display: flex; align-items: center; justify-content: center; }
+#sol-files[hidden] { display: none; }
+#save-widget { z-index: 9980 !important; }
+.sol-files-card { width: min(60rem, 94vw); max-height: 84vh; overflow-y: auto; background: #171a29; color: #eaeaf0; border: 1px solid #5a6fb0; border-radius: 14px; padding: 1rem 1.2rem; }
+.sol-files-card header { display: flex; justify-content: space-between; align-items: center; }
+.sol-files-card header h2 { margin: 0; }
+.sol-files-card header button, .sol-file button, .sol-rename button { width: auto; margin: 0; padding: 0.35rem 0.7rem; font-size: 0.82rem; }
+.sol-files-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.7rem; }
+.sol-files-list > .sol-files-heading, .sol-files-list > p { grid-column: 1 / -1; margin: 0.6rem 0 0; }
+.sol-file { border: 1px solid #3a4470; border-radius: 10px; padding: 0.6rem 0.8rem; text-align: left; }
+.sol-file h3 { margin: 0 0 0.3rem; font-size: 0.95rem; overflow-wrap: anywhere; }
+.sol-file p { margin: 0.3rem 0; font-size: 0.82rem; }
+.sol-file-date { opacity: 0.75; }
+.sol-file-actions { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.4rem; }
+.sol-rename { display: flex; gap: 0.3rem; }
+.sol-rename input { min-width: 0; flex: 1; font: inherit; }
+.sol-skyline { width: 100%; height: 2.4rem; background: #0b0d18; border-radius: 6px; }
+.sol-skyline rect { fill: #5a86d8; }
+.sol-skyline rect.done { fill: #5ad18a; }

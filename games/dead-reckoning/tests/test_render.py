@@ -113,3 +113,17 @@ def test_notes_mention_fog_and_compass_error_when_present():
     chart = dict(GOLDEN_A, fog=True, compass={"range": [3, 5], "true": 4}, landmarks=[{"id": "l", "name": "L", "kind": "buoy", "x": 1, "y": 1, "visible": 5}])
     notes = " ".join(chart_notes(chart))
     assert "Fog" in notes and "Compass error: 3 to 5 degrees east" in notes and "not in fog" in notes
+
+
+def test_sea_data_carries_only_the_printed_streams():
+    import charts
+    from render import sea_data
+    for cid in charts.ORDER:
+        chart = charts.get_chart(cid)
+        if chart is None:
+            continue
+        data = sea_data(chart)
+        assert "true" not in str(data)
+        for zone, entry in zip(chart.get("currents", ()), data["zones"]):
+            assert entry["set"] == zone["set"] and entry["drift"] == list(zone["drift_range"])
+            assert bool(zone.get("tide")) == ("rows" in entry)

@@ -28,8 +28,18 @@
     else fn();
   }
 
+  // QI-54: the shared graded hint ladder. The engine writes the three rungs for the puzzle on screen (signal_actions._ladder).
+  function wireHints() {
+    if (!window.NoyvjHints) return;
+    A.hintLadder = window.NoyvjHints.mount("#hint-slot", {
+      game: "signal",
+      getPuzzle: function () { return A.engineReady && A.view ? send({ action: "ladder" }).ladder : null; }
+    });
+  }
+
   function wire() {
     var boardEl = $("board");
+    wireHints();
 
     // ---- radial menu (mobile long-press) ------------------------------
     var rMenu = null, rTimer = null, rTarget = null, rPos = { x: 0, y: 0 };
@@ -53,7 +63,7 @@
       function hideRMenu() { rMenu.style.display = "none"; rTimer = null; rTarget = null; }
 
       boardEl.addEventListener("pointerdown", function (ev) {
-        if (ev.pointerType !== "touch") return;
+        if (ev.pointerType !== "touch" || (A.holdMarks && A.holdMarks())) return;   // R4-SIMO-3: a hold marks instead
         var btn = ev.target.closest(".cell");
         if (!btn || !A.view || A.view.status !== "inprogress") return;
         rTarget = btn;
@@ -244,12 +254,18 @@
       var comment = $("feedback-comment").value.trim();
       $("feedback-submit-button").disabled = true;
       try {
-        var res = await fetch("https://noyvjgames.fastapicloud.dev/ratings", {
-          method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ game_slug: GAME, response: comment ? answer + " — " + comment : answer }),
-        });
-        if (!res.ok) throw new Error("status " + res.status);
-        $("feedback-status").textContent = "Thanks for the feedback!";
+        // F-12: shared/offline-status.js keeps it on this device when there is no network and sends it later.
+        var url = "https://noyvjgames.fastapicloud.dev/ratings";
+        var payload = { game_slug: GAME, response: comment ? answer + " — " + comment : answer };
+        var outcome = "sent";
+        if (window.NoyvjOffline) {
+          outcome = await window.NoyvjOffline.submit(url, payload);
+        } else {
+          var res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+          if (!res.ok) throw new Error("status " + res.status);
+        }
+        $("feedback-status").textContent = outcome === "queued"
+          ? "Saved on this device. It will be sent when you're back online." : "Thanks for the feedback!";
       } catch (e) {
         $("feedback-status").textContent = "Feedback submission failed, try again.";
         $("feedback-submit-button").disabled = false;
@@ -368,7 +384,7 @@
       setTimeout(function () { openChallengePuzzle(dare.challenge.seed); }, 0);
     }
     var res = resp.view.result;
-    dare.result(res ? { seed: seedOfView(resp.view), won: !!res.won, score: res.pings_used } : null);
+    dare.result(res && !resp.view.session.seat ? { seed: seedOfView(resp.view), won: !!res.won, score: res.pings_used } : null);
   }
 
   function init() {

@@ -40,6 +40,7 @@ forecast_miss_total = 0.0  # the sum of how far each scored forecast was from th
 info_page_open = False
 
 carbon_bank = 0
+carbon_ledger = []         # R4-THPC-5: [round, region letter, credits, dampening then]; grants are negative
 
 crates_delivered = 0
 crates_opened = 0
@@ -102,6 +103,7 @@ pace_best = None  # thaw_pace sets the stored best pace here when it is imported
 
 # Names that other modules must reach as runstate.<name> (game.py forwards reads and writes to them).
 LIVE_NAMES = (
+    "station_run",
     "long_game",
     "hold_the_line",
     "difficulty",
@@ -127,6 +129,7 @@ LIVE_NAMES = (
     "forecast_miss_total",
     "info_page_open",
     "carbon_bank",
+    "carbon_ledger",
     "crates_delivered",
     "crates_opened",
     "_crate_just_opened",
@@ -159,3 +162,6 @@ LIVE_NAMES = (
     "pace_best",
     "_roll_token",
 )
+
+# GG-3: True when the run being played started with the Station upgrades' starter dampening.
+station_run = False

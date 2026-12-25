@@ -129,3 +129,106 @@ html[data-theme="light"] #pc-stage > #population-display { color: #1b2233; opaci
 #pc-stagebar > #forecast-line { margin: 0; font-size: 0.8rem; flex: 1 1 24rem; }
 #pc-tools-panel .workshop-panel label { display: block; margin-top: 0.4rem; }
 #pc-tools-panel .workshop-panel input[type="range"] { width: 100%; max-width: 28rem; }
+
+/* R4-TIPC-1: the harbour map is the stage's wide scene: tools above, stretches and the note below. */
+#pc-stage { overflow-y: auto; }
+#pc-stage > .coastline-scene { min-height: 330px; }
+#pc-stage > .coastline-scene > .tide-map-tools,
+#pc-stage > .coastline-scene > .tide-stretches,
+#pc-stage > .coastline-scene > .tide-map-info { flex: 0 0 auto; }
+#pc-stage > .coastline-scene .coastline-grid { min-height: 170px; }
+#pc-stage > .tide-scene { height: 44px; }
+
+/* R4-TIPC-2: the graphs window. */
+.pc-window-frame:has(> .tide-graphs-panel) { width: min(680px, 92vw); }
+.tide-graph-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-top: 0.6rem; }
+.tide-graph-title { margin: 0; font-size: 0.85rem; font-weight: 600; }
+.tide-graph .acidity-fish-sparkline { height: 96px; }
+.tide-graph .graph-readout { position: static; max-width: none; margin-top: 0.25rem; }
+
+/* R4-TIPC-5: pinned graphs, above the shell's windows. */
+.tide-float { position: fixed; z-index: 1500; width: 280px; min-width: 190px; min-height: 90px; resize: both; overflow: auto;
+  background: #11152a; border: 1px solid rgba(160, 180, 255, 0.55); border-radius: 10px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45); }
+.tide-float-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; padding: 0.15rem 0.3rem 0.15rem 0.6rem;
+  font-size: 0.8rem; cursor: grab; touch-action: none; user-select: none; }
+.tide-float-close { margin: 0; padding: 0.15rem 0.5rem; min-height: 28px; }
+.tide-float-body { padding: 0.2rem 0.5rem 0.5rem; margin: 0; }
+.tide-float .acidity-fish-sparkline { height: 72px; }
+.tide-float .graph-readout { font-size: 0.7rem; }
+.tide-pin { margin: 0; padding: 0.15rem 0.5rem; font-size: 0.75rem; }
+html[data-theme="light"] .tide-float { background: #fbfcff; }
+
+/* R4-TIPC-6: the wipe. "Then" lies under "now"; the now layer is clipped from the divider rightwards. */
+.pc-window-frame:has(> .tide-wipe-panel) { width: min(720px, 92vw); }
+.tide-wipe-pick { display: flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; }
+.tide-wipe-stage { position: relative; margin: 0.5rem 0; height: 260px; cursor: ew-resize; touch-action: none; user-select: none; }
+.tide-wipe-grid { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-rows: repeat(6, minmax(0, 1fr)); }
+.tide-wipe-grid .coastline-tile { aspect-ratio: auto; min-height: 0; }
+.tide-wipe-grid--now { clip-path: inset(0 0 0 var(--tide-wipe, 50%)); }
+.tide-wipe-line { position: absolute; top: 0; bottom: 0; left: var(--tide-wipe, 50%); width: 3px; margin-left: -1.5px;
+  background: #ffd166; pointer-events: none; }
+.tide-wipe-line span { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #ffd166;
+  color: #1b2233; border-radius: 999px; padding: 0.1rem 0.35rem; font-weight: 700; }
+#tide-wipe-slider { width: 100%; }
+
+/* R4-TIPC-8: the filmstrip. */
+#pc-stage > .coastline-scene > .tide-film { flex: 0 0 auto; }
+.tide-film { display: flex; gap: 4px; overflow-x: auto; padding: 4px 0.5rem; }
+.tide-frame { flex: 0 0 46px; display: flex; flex-direction: column; align-items: stretch; gap: 2px; margin: 0; padding: 3px; min-height: 56px; }
+.tide-frame[aria-pressed="true"] { border: 2px solid #ffd166; }
+.tide-frame-picture { display: flex; flex-direction: column; gap: 1px; }
+.tide-frame-row { height: 4px; background: #4c9c6e; }
+.tide-frame-row--wet { background: repeating-linear-gradient(90deg, #2f6f9e 0 4px, #8fc4e8 4px 6px); }
+.tide-frame-name { font-size: 0.68rem; line-height: 1; }
+#pc-stage #scrub-section { padding-top: 0; }
+
+/* R4-TIPC-4: the planner window resizes, and pins to the right edge with the game making room for it. */
+.pc-window-frame:has(> #planner-panel) { resize: both; min-width: 280px; min-height: 240px; }
+.tide-planner-bar { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0 0 0.5rem; }
+.tide-planner-bar button { margin: 0; padding: 0.25rem 0.6rem; font-size: 0.8rem; }
+.tide-planner-grip { display: none; }
+.pc-window-frame.tide-pinned-frame { top: 108px !important; right: 6px !important; bottom: 30px !important; left: auto !important;
+  width: var(--tide-dock-w, 360px) !important; height: auto !important; max-height: none; transform: none !important;
+  animation: none !important; resize: none; }
+.tide-pinned-frame .tide-planner-grip { display: block; position: fixed; top: 140px; bottom: 60px;
+  right: calc(var(--tide-dock-w, 360px) + 2px); width: 8px; cursor: col-resize; touch-action: none;
+  border-radius: 4px; background: rgba(160, 180, 255, 0.45); }
+.tide-pinned-frame .tide-planner-grip:focus-visible { outline: 3px solid #ffd166; }
+html.tide-planner-docked #pc-body { margin-right: var(--tide-dock-w, 360px); }
+html.tide-planner-docked.tide-no-backdrop #pc-backdrop { display: none !important; }
+html.tide-planner-docked #pc-side { padding-right: 0; }
+
+/* The scene grows to fit its tools and filmstrip (the stage scrolls if the window is short). The filmstrip stands in
+   for the Classic look-back slider, so only that section's note and "Back to live" button stay. */
+#pc-stage > .coastline-scene { flex: 1 0 auto; }
+#pc-stage > .coastline-scene .coastline-scene-sky { display: none; }
+#pc-stage > .coastline-scene .coastline-grid { min-height: 156px; }
+#pc-stage #scrub-section .scrub-label { display: none; }
+.tide-pinned-frame .planner-input-table .planner-input { width: 2.9rem; min-width: 0; }
+.tide-pinned-frame #planner-panel th, .tide-pinned-frame #planner-panel td { padding: 0.2rem 0.25rem; font-size: 0.75rem; }
+.tide-pinned-frame #planner-panel th { white-space: normal; }
+.tide-pinned-frame #planner-panel > h2 { display: none; }
+#pc-stage #scrub-section:has(#scrub-live-button[hidden]) .scrub-readout { display: none; }
+
+/* R4-TIPC-9: named plans and the split view (two columns, one under the other when the planner is narrow). */
+.tide-plans { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.7rem; }
+.tide-plans button, .tide-plans input, .tide-plans select { margin: 0; padding: 0.25rem 0.5rem; font-size: 0.8rem; min-width: 0; }
+.tide-plan-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 0.6rem; }
+.tide-plan-split[hidden] { display: none; }
+.tide-plan-column { min-width: 0; overflow-x: auto; }
+.tide-plan-column h3 { margin: 0.2rem 0; font-size: 0.85rem; }
+
+/* R4-TIPC-10: the ledger column, on wide screens only (the planner takes its place when pinned). */
+.tide-ledger-column, #tide-ledger-toggle { display: none; }
+@media (min-width: 1400px) {
+  #tide-ledger-toggle { display: inline-flex; }
+  html.tide-ledger-on:not(.tide-planner-docked) #pc-body.pc-has-side { grid-template-columns: minmax(0, 1fr) clamp(19rem, 24vw, 27rem) 21rem; }
+  html.tide-ledger-on:not(.tide-planner-docked) .tide-ledger-column { display: flex; flex-direction: column; min-height: 0; }
+  .tide-ledger-column h2 { margin: 0 0 0.4rem; font-size: 0.95rem; }
+  .tide-ledger-scroll { flex: 1 1 auto; min-height: 0; overflow: auto; }
+  .tide-ledger-column .ledger-table { width: 100%; font-size: 0.75rem; }
+  .tide-ledger-column .ledger-table th, .tide-ledger-column .ledger-table td { padding: 0.18rem 0.3rem; text-align: right; }
+  .tide-ledger-column thead th { position: sticky; top: 0; background: #11152a; }
+  html[data-theme="light"] .tide-ledger-column thead th { background: #eef2f8; }
+}

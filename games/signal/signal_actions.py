@@ -3,13 +3,15 @@
 import json
 
 import signal_runstate as runstate
+from signal_ledger import album, backfill, distress, file_finished, solves
 from signal_puzzle import board_for, daily_puzzle, reading_at
 from signal_records import (
     _finished, _practice_stats, achievements_summary, compute_stats, evaluate_achievements,
     overall_best_streak, reset_engine,
 )
 from signal_rules import (
-    CHANGELOG, GAME_ID, PRESETS, PRESET_ORDER, _is_int, cell_label, fnv1a32, puzzle_number, utc_today,
+    CHANGELOG, GAME_ID, PRESETS, PRESET_ORDER, _is_int, cell_label, fnv1a32, puzzle_number, seat_budget,
+    utc_today,
 )
 from signal_session import (
     _boot, _current_record, _ensure_record, _marks, _open_daily, _open_practice, _response, _today,
@@ -30,14 +32,14 @@ def _cell_from(req, board):
 
 def _action_ping(req, today_text):
     board = board_for(runstate._cur["mode"])
-    preset = PRESETS[runstate._cur["mode"]]
+    budget = seat_budget(runstate._cur["mode"], runstate._cur.get("seat"))
     cell_rc = _cell_from(req, board)
     if cell_rc is None:
         return _response(False, "That tile is not on the board.")
     rec = _current_record()
     if rec is not None and _finished(rec):
         return _response(False, "This puzzle is finished.")
-    if rec is not None and len(rec["pings"]) >= preset["budget"]:
+    if rec is not None and len(rec["pings"]) >= budget:
         return _response(False, "Out of pings. Mark your answer and commit.")
     r, c = cell_rc
     if rec is not None and any(p[0] == r and p[1] == c for p in rec["pings"]):
@@ -90,7 +92,7 @@ def _finish(rec, won, today_text, gave_up=False):
     rec["pings_used"] = len(rec["pings"])
     rec["par"] = puzzle.par
     events = []
-    if rec["kind"] == "practice":
+    if rec["kind"] == "practice" and not rec.get("seat"):     # two-listener runs stay out of the solo counts
         stats = runstate.S["practice_stats"][rec["mode"]]
         stats["played"] += 1
         if won:
@@ -99,11 +101,12 @@ def _finish(rec, won, today_text, gave_up=False):
     board = board_for(rec["mode"])
     preset = PRESETS[rec["mode"]]
     n = board.n
+    file_finished(rec, runstate._cur["date"], puzzle.transmitters)
     truth = set(puzzle.transmitters)
     right = len([1 for r, c in rec["guess"] if r * n + c in truth])
     salt = fnv1a32(puzzle.seed)
     if won:
-        if rec["pings_used"] == preset["budget"]:
+        if rec["pings_used"] == seat_budget(rec["mode"], rec.get("seat")):
             line = _pick("win_last", salt)
         elif rec["pings_used"] <= puzzle.par:
             line = _pick("win_par", salt)
@@ -155,6 +158,8 @@ def _action_share(req):
     rec = _current_record()
     if rec is None or not _finished(rec):
         return _response(False, "Finish the puzzle before sharing.")
+    if rec.get("seat"):
+        return _response(False, "A two-listener run has no share text: your partner already knows.")
     if "ascii" in req and isinstance(req["ascii"], bool):
         runstate.S["settings"]["ascii_share"] = req["ascii"]
     number = puzzle_number(runstate._cur["date"]) if runstate._cur["date"] else 0
@@ -190,19 +195,55 @@ def _action_settings(req, today_text=None):
 
 def _action_stats(today_text):
     modes = {}
-    total_solved = 0
     for m in PRESET_ORDER:
         entry = {"label": PRESETS[m]["label"], "daily_mode": PRESETS[m]["daily"], "practice": _practice_stats(m)}
         if PRESETS[m]["daily"]:
             entry["daily"] = compute_stats(m, "daily", today_text)
             entry["archive"] = compute_stats(m, "archive", today_text)
         modes[m] = entry
-    for key, rec in runstate.S["days"].items():
-        if rec["result"] == "won":
-            total_solved += 1
-    for m in PRESET_ORDER:
-        total_solved += runstate.S["practice_stats"][m]["won"]
-    return _response(extra={"stats": modes, "best_streak": overall_best_streak(today_text) if runstate.S["settings"].get("show_streaks") else None, "total_solved": total_solved})
+    return _response(extra={"stats": modes, "best_streak": overall_best_streak(today_text) if runstate.S["settings"].get("show_streaks") else None, "total_solved": solves()})
+
+
+def _ladder():
+    """QI-54: the nudge, hint and answer for the puzzle on screen (shared/hint-ladder.js), or None once it is finished.
+    Reads only. Today's daily, which counts for the streak, is only ever given one transmitter as its answer."""
+    mode = runstate._cur["mode"]
+    board = board_for(mode)
+    rec = _current_record()
+    if rec is not None and _finished(rec):
+        return None
+    pings = rec["pings"] if rec is not None else []
+    n = board.n
+    hidden = sorted(runstate._cur["puzzle"].transmitters)
+    best = max(pings, key=lambda p: p[2]) if pings else None
+    if best is not None and best[2] > 0:
+        cell = best[0] * n + best[1]
+        target = min(hidden, key=lambda t: (board.dist[cell][t], t))
+        where, steps = cell_label(best[0], best[1]), board.dist[cell][target]
+        nudge = "Start from your strongest reading, %d at %s. Which tiles near it could add up to that?" % (best[2], where)
+        if any(p[2] == 0 for p in pings):
+            nudge += " Your 0 readings show where not to look."
+        hint = "One transmitter is %d step%s (rows plus columns) from %s." % (steps, "" if steps == 1 else "s", where)
+    else:
+        target = hidden[0]
+        nudge = ("Every reading so far is 0. Each 0 clears the tiles near it, so ping well away from those." if pings
+                 else "Nothing to reason from yet. A ping near the middle of the grid hears the most tiles.")
+        hint = "One transmitter is in the %s half of the grid, on the %s side." % (
+            "top" if target // n < n / 2 else "bottom", "left" if target % n < n / 2 else "right")
+    daily = runstate._cur["type"] == "daily"
+    shown = [target] if daily else hidden
+    names = ", ".join(cell_label(t // n, t % n) for t in shown)
+    if daily:
+        answer = "There is a transmitter at %s. On today's puzzle the ladder names one; the rest are yours to find." % names
+    else:
+        answer = "The transmitters are at %s. Mark them and commit." % names
+    label = "%s:%s:%s" % (runstate._cur["type"], runstate._cur.get("code") or runstate._cur["date"], mode)
+    return {"id": "%s:%d" % (label, len(pings)), "nudge": nudge, "hint": hint, "answer": answer}
+
+
+def _collection(today_text):
+    """What the collector's panels draw (signal_ledger.py)."""
+    return {"album": album(), "distress": distress()}
 
 
 def handle_dict(req):
@@ -217,17 +258,20 @@ def handle_dict(req):
         return _response(err is None, err, dirty=True)
     if action == "boot":
         err = _boot(today_text)
+        backfill()
         newly = evaluate_achievements()
         return _response(err is None, err, newly=newly, dirty=bool(newly), extra={"changelog": CHANGELOG})
     if runstate._cur is None:
         return _response(False, "Engine not started: send boot first.")
     if action == "view":
         return _response()
+    if action == "ladder":
+        return {"ok": True, "ladder": _ladder()}
     if action == "open":
         err = _open_daily(req.get("date"), req.get("mode"), today_text)
         return _response(err is None, err, dirty=err is None)
     if action == "practice":
-        err = _open_practice(req.get("mode"), req.get("code"), today_text)
+        err = _open_practice(req.get("mode"), req.get("code"), today_text, req.get("seat"))
         return _response(err is None, err, dirty=err is None)
     if action == "ping":
         return _action_ping(req, today_text)
@@ -245,6 +289,8 @@ def handle_dict(req):
         return _action_settings(req, today_text)
     if action == "stats":
         return _action_stats(today_text)
+    if action == "collection":          # read only: the collector's pages
+        return {"ok": True, "collection": _collection(today_text)}
     if action == "achievements":
         return _response(extra={"achievements": achievements_summary()})
     if action == "ack_onboarding":

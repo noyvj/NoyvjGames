@@ -18,6 +18,7 @@ Requests carry `"action"`:
   confirm_crew | place {lane, beat, cell} | clear {lane, beat} | move_lane {lane, dir} | clear_plan
   undo | redo | move_cell {lane, beat, to_lane, to_beat} | abandon | back_to_board
   start_heist | step | skip | finish | retry
+  replay {index}               (a past job's events, to watch again; changes nothing, see pastjobs.py)
   daily_open {date}            (the Daily Job: a standalone night per UTC date, see daily.py)
 
 Every request may carry "today" ("YYYY-MM-DD", UTC). The engine never reads the clock: the view passes the date in.
@@ -30,6 +31,7 @@ import content as content_mod
 import achievements
 import daily
 import engine
+import pastjobs
 import info
 import plancheck
 import planops
@@ -66,6 +68,7 @@ class Career:
         self.jobs_started = 0
         self.meta = _default_meta()
         self._job = None
+        self.history = []          # R4-HCMO-10: finished jobs that can be watched again, newest first
         self.daily_job = None      # a Daily Job in progress (only ever opened from the board, so _job is None then)
         self.daily_days = {}       # {"YYYY-MM-DD": {"tier", "net", "tries"}}, kept across careers
 
@@ -338,6 +341,7 @@ def _plan_view(job):
     messages, preview, pairs = plancheck.check(C, job["target"], crew_ids, plan, job.get("gear", []), _relations(),
                                                _hidden_quirks(job))
     slots_by_lane, _ = engine.build_slots(C, plan, n)
+    known = _known_complications(job)
     lanes = []
     for lane in range(LANES):
         cells = [{"cell": None, "role": "empty", "span": 1} for _ in range(n)]
@@ -350,18 +354,19 @@ def _plan_view(job):
                      "arg": arg, "arg_label": C.kinds[arg]["label"] if arg in C.kinds else "",
                      "arg_icon": C.kinds[arg]["icon"] if arg in C.kinds else "",
                      "odds": ({"word": odds["word"], "label": C.lines["odds_words"][odds["word"]], "margin": odds["margin"],
-                               "parts": [[p[0], p[1]] for p in odds["parts"]]} if odds else None)}
+                               "parts": [[p[0], p[1]] for p in odds["parts"]]} if odds else None),
+                     "chains": plancheck.chain_notes(C, slot["action"], slot["start"], slot["dur"], known)}
             cells[slot["start"]] = entry
             for b in range(slot["start"] + 1, slot["end"] + 1):
                 cells[b] = {"cell": None, "role": "cont", "span": 1, "of": slot["start"]}
         lanes.append(cells)
-    known = _known_complications(job)
     scouted_kinds = set()
     for cid in known:
         scouted_kinds.update(C.complications[cid].get("kinds", []))
     return {
         "lanes": lanes,
         "messages": messages,
+        "ladder": plancheck.ladder(C, job["target"], crew_ids, plan, messages, job["seed"]),
         "pairs": pairs,
         "cover": [{"id": k, "label": C.kinds[k]["label"], "icon": C.kinds[k]["icon"], "scouted": k in scouted_kinds}
                   for k in target.get("cover_options", []) if k in C.kinds],
@@ -390,7 +395,7 @@ def _playback_view(job):
         if e["type"] in ("action", "support") and e.get("start") is not None and e["lane"] is not None:
             outcome = e["outcome"] or "success"
             results["%d:%d" % (e["lane"], e["start"])] = {
-                "outcome": outcome, "icon": icons.get(outcome, "·"), "label": words.get(outcome, outcome),
+                "beat": e["beat"], "outcome": outcome, "icon": icons.get(outcome, "·"), "label": words.get(outcome, outcome),
                 "shake": outcome == "fail" and e["beat"] == cursor - 1}
     heat = result["heat_by_beat"][cursor - 1] if cursor else 0
     return {"cursor": cursor, "n": n, "done": cursor >= n, "events": events, "results": results, "heat": min(10, heat),
@@ -486,13 +491,17 @@ def _view(note=None):
         view["next_unlock"] = _next_unlock()
         view["relationships"] = _relationship_list()
         view["daily_board"] = _daily_board()
+        view["history"] = [{"name": C.targets[e["target"]]["name"], "title": e["title"], "cls": e["cls"],
+                            "net": e["net"], "attempt": e["attempt"]} for e in career.history]
         return view
     target = C.targets[job["target"]]
     view["target"] = _target_card(job["target"])
     view["beats"] = [{"name": b["name"], "tags": [{"id": t, "label": C.tag_label(t), "icon": C.tags[t]["icon"]}
                                                   for t in b.get("tags", [])], "note": b.get("note", "")}
                      for b in target["beats"]]
-    view["requirements"] = [{"id": r["id"], "label": r["label"], "optional": bool(r.get("optional"))} for r in target["requirements"]]
+    view["requirements"] = [{"id": r["id"], "label": r["label"], "optional": bool(r.get("optional")),
+                             "window": list(r["window"]), "value": r.get("value", 0),
+                             "actions": [C.actions[a]["name"] for a in r["actions"]]} for r in target["requirements"]]
     view["scout"] = _scout_view(job)
     view["seed"] = job["seed"]
     if is_daily:
@@ -510,6 +519,8 @@ def _view(note=None):
                          "locked": False if is_daily else C.gear[gid].get("min_reputation", 0) > _rep(),
                          "unlock": C.gear[gid].get("min_reputation", 0)} for gid in van]
         view["background_fee"] = BACKGROUND_FEE
+        everyone = list(job["offer"]) + [c for c in job["crew"] if c not in job["offer"]]
+        view["ties"] = plancheck.ties(C, everyone, _relations(), known)
     if phase in ("plan", "playback", "payout"):
         view["crew"] = [_crew_card(cid, known) for cid in job["crew"]]
         view["tray"] = _tray()
@@ -567,6 +578,8 @@ def _dispatch(request):
             career.job = _new_job(tid)
         else:
             note = "Finish or abandon the current job first."
+    elif action == "replay":
+        return {"view": _view(), "replay": _replay(request.get("index"))}
     elif action == "daily_open":
         note = _open_daily(str(request.get("date", "")))
     elif job is None:
@@ -686,6 +699,7 @@ def _do_playback(job, action):
 
 
 def _finish(job):
+    relations = _relations()   # as they were during this night, before the night changes them
     result = _run(job)
     out = result["outcome"]
     net = out["net"]
@@ -724,6 +738,22 @@ def _finish(job):
     job["cursor"] = len(C.targets[job["target"]]["beats"])
     _learn(job)
     job["phase"] = "payout"
+    wr = writeup.build(C, job["target"], result, job["crew"], job["seed"])
+    career.history = pastjobs.record(career.history, json.loads(json.dumps(
+        {"target": job["target"], "seed": job["seed"], "crew": job["crew"], "gear": job["gear"], "plan": job["plan"],
+         "fees": _fees(job), "relations": relations, "attempt": job["attempt"], "net": net,
+         "cls": wr["cls"], "title": wr["title"]})))
+
+
+def _replay(index):
+    """A past job watched again: its beats and events. Nothing about the career changes."""
+    if type(index) is not int or not 0 <= index < len(career.history):
+        return None
+    entry = career.history[index]
+    target = C.targets[entry["target"]]
+    return {"name": target["name"], "title": entry["title"], "net": entry["net"],
+            "beats": [b["name"] for b in target["beats"]],
+            "events": [_event_view(e) for e in pastjobs.run(C, entry)["events"]]}
 
 
 def _update_relationships(job, result):
@@ -919,6 +949,8 @@ def get_state():
         data["meta"] = meta
     if career._job:
         data["job"] = json.loads(json.dumps(career._job))
+    if career.history:
+        data["history"] = json.loads(json.dumps(career.history))
     if career.daily_days:
         data["daily_days"] = json.loads(json.dumps(career.daily_days))
     if career.daily_job:
@@ -1039,6 +1071,7 @@ def load_state(data):
                           "absorbed": _int(best.get("absorbed"), 0, 99, 0)}
     fresh.job = _clean_job(data.get("job"))
     fresh.daily_days = daily.clean_days(data.get("daily_days"))
+    fresh.history = pastjobs.clean(C, data.get("history"), MAX_GEAR)
     if fresh.job is None:
         fresh.daily_job = _clean_daily_job(data.get("daily_job"))
     career = fresh

@@ -1,5 +1,7 @@
 """Click handlers for the panels (reset, difficulty, stakeholder requests, notes, sheet, carbon, layout, lab, specialist, adopt, pace, scenario, challenge)."""
 
+import copy
+
 import canopy_runstate as runstate
 from canopy_almanac import _check_rare_wildlife
 from canopy_carbon import CARBON_CREDIT_CAP, CARBON_OFFER_CREDITS, sale_preview
@@ -21,10 +23,11 @@ from canopy_rules import (
 from canopy_session import RESET_CONFIRM_ID, _confirm_dialog_ask, reset_confirm_message
 from canopy_stakeholders import (
     _note_community_relations_change, _record_request_choice, _stakeholder_target_is_still_standing,
-    counter_offer_plan,
+    counter_offer_plan, stakeholder_faces,
 )
-from canopy_tend import _sync_name_inputs
+from canopy_tend import _arm_action_undo, _sync_name_inputs
 from canopy_valuation import standing_forest_value
+from canopy_worldvars import request_history
 
 
 def on_reset_session(event=None):
@@ -148,6 +151,11 @@ def decline_stakeholder_request(event=None):
         return False
     kind = runstate.pending_stakeholder_request.get("kind", STAKEHOLDER_KIND_CLEAR)
     request_snapshot = _request_snapshot(runstate.pending_stakeholder_request, kind)
+    asked = runstate.plots[runstate.pending_stakeholder_request["plot_index"]]
+    before = {"request": dict(runstate.pending_stakeholder_request), "requests_survived": asked.requests_survived,
+              "relations": runstate.community_relations, "relations_min": runstate.community_relations_min_ever,
+              "history": copy.deepcopy(request_history), "faces": copy.deepcopy(dict(stakeholder_faces))}
+    log_length = len(runstate.forest_log)
     if kind not in (STAKEHOLDER_KIND_INCENTIVE, STAKEHOLDER_KIND_REPLANT_GRANT):
         runstate.community_relations = max(0, runstate.community_relations + STAKEHOLDER_DECLINE_RELATIONS_DELTA)
         # B22/B3: declining a clear-request is a real preserve decision, and
@@ -170,6 +178,7 @@ def decline_stakeholder_request(event=None):
     runstate.stakeholder_declines_count += 1
     _record_request_choice("declined", request_snapshot)
     runstate.pending_stakeholder_request = None
+    _arm_action_undo("preserve", asked.index, log_entries=runstate.forest_log[log_length:], **before)  # R4-CA-9
     _check_rare_wildlife()  # GB-20: the wary fox turns up after three refusals
     render()
     return True

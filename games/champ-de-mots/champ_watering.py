@@ -3,7 +3,7 @@ tally, and the coins and plot skins that watering earns.
 Part of the split of the old single-file game.py: see "File map" in games/champ-de-mots/CLAUDE.md.
 """
 
-from champ_model import state
+from champ_model import note_answer, state
 from champ_util import _element
 
 
@@ -284,6 +284,7 @@ def water_plot(plot, combo=0, confidence=None):
         for listener in water_listeners:
             listener(plot, WATER_FULL)
         return WATER_FULL
+    note_answer(plot.plot_id, True)
     if plot.nudged_day != day:
         nudge_review_correct(plot, day)
         plot.nudged_day = day

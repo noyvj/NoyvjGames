@@ -196,9 +196,10 @@ def _notify_visual_layer():
         from js import window
     except ImportError:
         return
-    hook = getattr(window, "continuumOnRender", None)
-    if hook is not None:
-        hook()
+    for name in ("continuumOnRender", "continuumAfterRender"):   # the 3D scene, then the pointer/touch views
+        hook = getattr(window, name, None)
+        if hook is not None:
+            hook()
 
 
 def _js_window():

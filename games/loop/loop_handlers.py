@@ -5,6 +5,7 @@ from js import document
 import loop_runstate as runstate
 from loop_achievements import _check_new_achievements_for_toast, _seed_achievement_toast_baseline
 from loop_bridge import _confirm_dialog_ask, _copy_to_clipboard, _haptic, _setting_number, _window
+from loop_history import history_begin, history_end
 from loop_career import _update_career, career_franchise, new_chain, secret_unlocked
 from loop_effects import (
     LOOP_CLOSED_BANNER_DURATION_MS, _invest_juice, _milestone_step, _show_loop_closed_banner,
@@ -192,6 +193,18 @@ def _make_relabel_handler(category):
     return handler
 
 
+def restart_chain():
+    """Files the chain in play and starts a new one (also used by the scrap station start, R4-PL-2)."""
+    def _start():
+        runstate.chain = new_chain()  # GH-10: starts at the career franchise level
+        plan_clear()  # H-3: a what-if for the old chain means nothing on the new one
+
+    if not runstate.chain.tuning:  # H-2: a custom chain does not count as a finished chain
+        runstate.chains_completed_count += 1
+    archive_chain()  # H-1: the chain that is ending is filed in Past Chains first
+    _run_action(_start)
+
+
 def on_reset_chain(event=None):
     """H7: an in-game "Start New Chain" reset control. Wipes the current
     chain back to a fresh ChainState() (funds, cycle number, every
@@ -207,15 +220,8 @@ def on_reset_chain(event=None):
     if runstate.chain.puzzle:
         return
 
-    def _do_reset():
-        runstate.chain = new_chain()  # GH-10: starts at the career franchise level
-        plan_clear()  # H-3: a what-if for the old chain means nothing on the new one
-
     def _confirmed():
-        if not runstate.chain.tuning:  # H-2: a custom chain does not count as a finished chain
-            runstate.chains_completed_count += 1
-        archive_chain()  # H-1: the chain that is ending is filed in Past Chains first
-        _run_action(_do_reset)
+        restart_chain()
         message = document.getElementById("reset-chain-message")
         message.innerText = reset_chain_message()
         message.hidden = False
@@ -450,11 +456,13 @@ def _run_action(mutate_fn):
     step_before = _milestone_step(runstate.chain.circular_fraction_this_cycle())
     supply_before = runstate.chain.imported_supply() + runstate.chain.exportable_surplus()
 
+    token = history_begin()
     mutate_fn()
     # GH-20: the chain's first close is noted BEFORE the render, so the career panel and
     # the achievements count the render shows already include it.
     loop_just_closed = runstate.chain.is_loop_closed() and not was_closed
     first_close = runstate.chain.note_loop_closed() if loop_just_closed else False
+    history_end(token)
     _update_career()
     render()
 

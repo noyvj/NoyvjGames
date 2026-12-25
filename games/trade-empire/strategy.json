@@ -1,0 +1,44 @@
+{
+  "notes": [
+    {
+      "id": "where",
+      "title": "Where to sell",
+      "text": "A load fetches the same market price wherever you take it, but only the colony that needs it gets fed by it. Take it there: a fed colony hands you bigger loads, up to half again as big, and a starved one only half a load."
+    },
+    {
+      "id": "prices",
+      "title": "Why the price keeps falling",
+      "text": "Every unit sold knocks 1% off that good's price (never below 30%), and the price climbs back 1% a second. One ship on a route recovers between sales; several ships carrying the same good do not. Spread them over different goods."
+    },
+    {
+      "id": "triangle",
+      "title": "What to automate first",
+      "text": "Aurum, Verdant and Ferrum feed each other in a ring, so one automated ship on that ring keeps all three supplied. Cryo and Helion feed each other, so put the second automated ship on that pair."
+    },
+    {
+      "id": "slots",
+      "title": "Reaching the endgame",
+      "text": "You need the Kepler Cluster researched, Fleet Priority switched on and every automation slot you own filled. You do not need every ship automated, but each extra slot you research is one more to fill."
+    },
+    {
+      "id": "fork",
+      "title": "The research fork",
+      "text": "After Automation Expansion II you pick a path for this charter and the other one closes. Automation: +10% on automated sales, then one more slot. Market: sold-down prices recover half as fast again, then each sale pushes the price down 30% less."
+    },
+    {
+      "id": "hulls",
+      "title": "Which hull to buy",
+      "text": "For ships 5 and 6, Cargo-heavy moves the most per second on the normal five-second trip and after Fast Ships, even though each trip takes a second longer. Fast is for when you want a load delivered soon, not the most moved."
+    },
+    {
+      "id": "posts",
+      "title": "Are trade posts worth it?",
+      "text": "A post costs 400 and pays 2 a second, so it has paid for itself after 200 seconds. They open once every automation slot is filled, one for each star system you can reach."
+    },
+    {
+      "id": "develop",
+      "title": "Growing a colony",
+      "text": "After 100 units of what it needs, a colony reaches Level 2: it gains its speciality and more output, its needs fade faster, and it starts to need a second good too. Keep that second good coming or its output slips."
+    }
+  ]
+}

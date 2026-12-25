@@ -4,6 +4,7 @@ from js import document
 
 import trade_runstate as runstate
 from trade_achievements import _sync_earned_and_toast, update_achievements_display
+from trade_album_ui import render_album
 from trade_blackout import render_blackout
 from trade_blueprints import render_blueprint_options
 from trade_cartel import render_desk
@@ -17,6 +18,7 @@ from trade_ghost import render_ghost
 from trade_guild import render_guild
 from trade_mapview import render_map
 from trade_modes import render_modes
+from trade_night import render_night
 from trade_panels_fleet import render_colony, render_needs_strip, render_ship
 from trade_panels_systems import render_endgame, render_fleet_priority, render_market, render_research
 from trade_research import max_automated_ships
@@ -24,6 +26,18 @@ from trade_sandbox import _sandbox_top_up
 from trade_ships import automated_ship_count, ships
 from trade_summary import throughput_text, update_summary_display
 from trade_weather import render_weather
+
+
+def _notify_ui():
+    """Tells orders-ui.js (chart cards, phone and Desktop tools) that the page was redrawn."""
+    try:
+        from js import window  # noqa: PLC0415 -- Pyodide-only
+
+        ui = getattr(window, "TradeUI", None)
+    except ImportError:
+        return
+    if ui is not None:
+        ui.rendered()
 
 
 def render():
@@ -35,7 +49,7 @@ def render():
     _sandbox_top_up()
     document.getElementById("profit-display-text").innerText = (
         "Chain Builder: your corporation is set aside" if runstate.chain_active is not None
-        else "Credits: unlimited (sandbox)" if runstate.sandbox_active and runstate.crisis_active is None else f"Total profit: {runstate.total_profit} credits"
+        else "Credits: unlimited (sandbox)" if runstate.sandbox_active and not runstate.watch_active and runstate.crisis_active is None else f"Total profit: {runstate.total_profit} credits"
     )
     document.getElementById("sale-log").innerText = runstate.sale_log[-1] if runstate.sale_log else "No sales yet."
     document.getElementById("automation-slots-display").innerText = (
@@ -86,6 +100,9 @@ def render():
     render_desk()
     render_chain()  # J-5
     render_modes()  # GN-17
+    render_album()  # R4-PE
+    render_night()  # R4-PE-4
     throughput_el = document.getElementById("throughput-display")
     if throughput_el is not None:
         throughput_el.innerText = throughput_text()
+    _notify_ui()

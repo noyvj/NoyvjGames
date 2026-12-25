@@ -40,3 +40,6 @@ html[data-layout="pc"] #story-toggle { top: 0.6rem !important; bottom: auto !imp
   html[data-layout="pc"] #pc-side { overflow: visible; }
   html[data-layout="pc"] #pc-hintbar { display: none; }
 }
+
+/* AN-17: keep the side column's hidden labels inside its own scroll area (the Difficulty panel makes it taller). */
+html[data-layout="pc"] #pc-side { position: relative; }

@@ -34,7 +34,7 @@ def test_build_returns_none_without_bridge_contact():
 
 def test_build_handles_zero_scenes_and_entries():
     """build should correctly compute totals when everything is zero."""
-    state = MockState(contact={"bridge": True}, scenes_seen=0, compound_scenes_seen=0, bridge_scenes_seen=0,
+    state = MockState(contact={"compound": True, "bridge": True}, scenes_seen=0, compound_scenes_seen=0, bridge_scenes_seen=0,
                       spoken=[], compound_spoken=[], bridge_spoken=[])
     result = build(state, [], {"pulse": 0, "compound": 0, "bridge": 0})
     assert result is not None
@@ -46,7 +46,7 @@ def test_build_handles_zero_scenes_and_entries():
 
 def test_build_handles_max_scenes():
     """build should correctly sum large scene counts."""
-    state = MockState(contact={"bridge": True}, scenes_seen=10, compound_scenes_seen=20, bridge_scenes_seen=30,
+    state = MockState(contact={"compound": True, "bridge": True}, scenes_seen=10, compound_scenes_seen=20, bridge_scenes_seen=30,
                       spoken=[1] * 5, compound_spoken=[1] * 15, bridge_spoken=[1] * 25)
     result = build(state, [], {"pulse": 10, "compound": 20, "bridge": 30})
     assert result["totals"]["transmissions"] == 60
@@ -55,7 +55,7 @@ def test_build_handles_max_scenes():
 
 def test_build_handles_empty_achievements():
     """build should return empty achievements list and zero total when none are earned."""
-    state = MockState(contact={"bridge": True})
+    state = MockState(contact={"compound": True, "bridge": True})
     result = build(state, [], {"pulse": 1, "compound": 1, "bridge": 1})
     assert result["achievements"] == []
     assert result["achievements_total"] == 0
@@ -63,7 +63,7 @@ def test_build_handles_empty_achievements():
 
 def test_build_handles_mixed_achievements():
     """build should only include earned achievements and report the correct total."""
-    state = MockState(contact={"bridge": True})
+    state = MockState(contact={"compound": True, "bridge": True})
     achievements_view = [
         {"label": "A", "description": "Desc A", "earned": True},
         {"label": "B", "description": "Desc B", "earned": False},
@@ -78,7 +78,7 @@ def test_build_handles_mixed_achievements():
 
 def test_build_propagates_notebook_counts():
     """build should correctly pass through written and right counts from notebooks."""
-    state = MockState(contact={"bridge": True}, scenes_seen=1, compound_scenes_seen=1, bridge_scenes_seen=1,
+    state = MockState(contact={"compound": True, "bridge": True}, scenes_seen=1, compound_scenes_seen=1, bridge_scenes_seen=1,
                       spoken=[1], compound_spoken=[1], bridge_spoken=[1])
     state.notebook.entries = ["a", "b"]
     state.notebook.confirm_result = 2

@@ -199,3 +199,20 @@ html[data-reduced-motion="true"] .lexis-pinned-scene { transition: none; }
   #print-glossary ol { column-break-inside: avoid; padding-left: 1.2rem; }
   #print-glossary li { margin-bottom: 0.4rem; break-inside: avoid; }
 }
+
+/* AN-17: the Difficulty choice is open until made; on the Desktop its three levels sit side by side so the planet keeps its room. */
+html[data-layout="pc"] #difficulty-slot .noyvj-diff-body { max-height: 26vh; overflow: auto; }
+html[data-layout="pc"] #difficulty-slot fieldset.noyvj-diff-set { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+html[data-layout="pc"] #difficulty-slot .noyvj-diff-legend { grid-column: 1 / -1; }
+html[data-layout="pc"] #difficulty-slot .noyvj-diff-opt { margin: 0; }
+
+/* R4-PX-5, 7 and 22: the goals, completion bar and hail stay compact so the planet keeps its room. */
+html[data-layout="pc"] .contact-goals { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.25rem; margin: 0.15rem 0; }
+html[data-layout="pc"] .contact-goals button { font-size: 0.68rem; line-height: 1.25; padding: 0.15rem 0.4rem; min-height: 0; }
+html[data-layout="pc"] .completion { flex-wrap: nowrap; font-size: 0.72rem; margin: 0.15rem 0; }
+html[data-layout="pc"] .completion-parts { flex: 0 0 auto; }
+html[data-layout="pc"] .hail { margin: 0; font-size: 0.75rem; }
+html[data-layout="pc"] .hail summary { min-height: 0; }
+html[data-layout="pc"] .recap { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.75rem; margin: 0.15rem 0; padding: 0.2rem 0.6rem; font-size: 0.75rem; }
+html[data-layout="pc"] .recap[hidden] { display: none; }
+html[data-layout="pc"] .recap p { margin: 0; }

@@ -2,6 +2,10 @@
   "changelog": [
     {
       "date": "2026-12-24",
+      "entry": "A difficulty choice at the start: Easy, Normal or Hard. Normal is the game as before. Easy opens the nudge and the hint together on the first press; Hard has no answer step. The slips, marks and achievements are the same on all three, and you can change your mind at any time."
+    },
+    {
+      "date": "2026-12-24",
       "entry": "Query the Archive now has a front door and a manual: an opening screen with a short tutorial you can skip, an About page with what is real and where it was read, this What's New list, a keyboard help card (press ?), optional soft sounds, and a light theme."
     },
     {

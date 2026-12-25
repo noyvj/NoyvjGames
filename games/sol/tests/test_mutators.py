@@ -142,7 +142,7 @@ def test_panel_lists_every_mutator_with_a_text_button(game_env):
     joined = "\n".join(texts)
     for entry in m.MUTATORS:
         assert entry["label"] in joined
-    assert "Pick for next run" in joined
+    assert "Pick" in joined
 
 
 def test_save_round_trip_and_validation(game_env):

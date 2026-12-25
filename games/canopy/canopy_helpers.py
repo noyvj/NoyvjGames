@@ -113,7 +113,16 @@ def _svg_text(text):
     return str(text).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
 
 
+event_listeners = []  # called with (kind, plot index) for every logged action and every plot selection
+
+
+def emit_event(kind, plot_index=None):
+    for listener in event_listeners:
+        listener(kind, plot_index)
+
+
 def _log_event(kind, text, plot_index=None):
+    emit_event(kind, plot_index)
     runstate.forest_log.append({"tick": runstate.forest_tick, "kind": kind, "plot": plot_index, "text": text})
     del runstate.forest_log[:-FOREST_LOG_MAX_ENTRIES]
     if kind not in ("wildlife", "mature"):  # B-7: everything else is worth saying aloud
@@ -390,3 +399,14 @@ def read_data_json(window_name, filename):
         return json.loads(str(raw))
     except (ValueError, OSError):
         return None
+
+
+def _buzz():
+    """R4-CAMO-3: a light phone buzz for a good action. phone.js decides whether the player turned it on."""
+    try:
+        from js import window  # noqa: PLC0415 -- Pyodide-only, deliberately lazy
+        hook = getattr(window, "canopyBuzz", None)
+        if hook is not None:
+            hook()
+    except Exception:  # noqa: BLE001 -- a buzz is never worth an error
+        pass

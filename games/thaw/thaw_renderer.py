@@ -23,6 +23,7 @@ from thaw_panels import (
     render_climate_scientist, render_info_page, update_changelog_display, update_community_compare_panel,
 )
 from thaw_presets import (
+    push_station,
     _render_hard_mode, best_region_identifier, best_region_message, render_confirm_threshold,
 )
 from thaw_readouts import (
@@ -37,6 +38,7 @@ from thaw_rules import (
     CATEGORIES, CATEGORY_ICON, CATEGORY_LABEL, DAMPENING_PER_MONITOR_UNIT, DAMPENING_PER_PRESERVE_UNIT,
     SECOND_WARMING_MILESTONE, TEMPERATURE_METER_MAX,
 )
+from thaw_station import sync_station
 from thaw_runs import render_field_notes, render_hold_line
 from thaw_challenge import render_blind_stretch
 from thaw_setup import render_run_setup
@@ -50,8 +52,21 @@ from thaw_timeline import outlook_lines, render_planner, render_replay, render_u
 from thaw_views import render_board, render_focus
 
 
+def _render_easy_preview(tooltip):
+    """AN-17: on Easy the next-round preview in the Advance Round tooltip is also written out on the page."""
+    try:
+        from js import window  # noqa: PLC0415 -- Pyodide-only
+
+        level = str(window.NoyvjDifficulty.get("thaw"))
+    except (ImportError, AttributeError):
+        level = "normal"
+    lines = tooltip.split("\n")
+    document.getElementById("easy-preview").innerText = f"{lines[0]}: {'; '.join(lines[1:])}" if level == "easy" else ""
+
+
 def render():
     runstate._roll_token += 1  # GG-19: whatever is written below is final; a roll in flight must not overwrite it
+    sync_station()  # GG-3: before any dampening is read
     render_info_page()
     document.getElementById("round-display").innerText = f"Round {region.round_number}"
     document.getElementById("session-note").innerText = session_note_text()
@@ -89,6 +104,7 @@ def render():
     render_highlights()
     render_hold_line()
     render_run_setup()
+    push_station()  # GG-3: the upgrade tree and fourth preset (station.js)
     render_share()
     render_blind_stretch()  # GG-9 / GG-25
     render_station_crew()  # GG-11
@@ -279,6 +295,7 @@ def render():
     # with its projected temperature after the coming round.
     if previews_hidden():  # GG-23 (or a ladder challenge's blind stretch): no preview at all
         document.getElementById("advance-round-button").title = "Hard mode: no preview of the next round."
+        document.getElementById("easy-preview").innerText = ""
     else:
         document.getElementById("advance-round-button").title = "\n".join(
             ["Next round preview"]
@@ -289,6 +306,7 @@ def render():
             ]
             + [outlook_lines()]  # G-5: the 10-round outlook beside the next-round numbers
         )
+        _render_easy_preview(document.getElementById("advance-round-button").title)
 
     _maybe_update_personal_best()
     _maybe_update_climate_archive()

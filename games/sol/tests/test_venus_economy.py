@@ -24,7 +24,7 @@ def test_venus_resource_label_names_sulfur_in_html():
 
 def test_venus_click_button_configured(game_env):
     button = game_env.elements["venus-click-button"]
-    assert button.innerText == "Collect Sulfur"
+    assert button.innerText == "Collect"
     assert button.disabled is False
 
 

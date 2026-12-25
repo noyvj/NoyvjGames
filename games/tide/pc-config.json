@@ -54,6 +54,16 @@
       "info-page-panel",
       "info-page-toggle-button",
       "The Real Story"
+    ],
+    [
+      "tide-graphs-panel",
+      null,
+      "Sea level and acidity graphs"
+    ],
+    [
+      "tide-wipe-panel",
+      null,
+      "Coastline: then and now"
     ]
   ],
   "toolbar": {
@@ -78,7 +88,9 @@
           "planner-toggle-button",
           "sister-enable-button",
           "hard-lag-toggle-button",
-          "daily-toggle-button"
+          "daily-toggle-button",
+          "watch-toggle-button",
+          "strategy-toggle-button"
         ]
       },
       {
@@ -124,6 +136,15 @@
       ],
       "group": "Game",
       "label": "🏝️ Harbour boards"
+    },
+    {
+      "id": "pc-harbour-panel",
+      "title": "Harbour works, life, puzzles and views",
+      "members": [
+        "#tide-harbour"
+      ],
+      "group": "Game",
+      "label": "⚓ Harbour works and puzzles"
     },
     {
       "id": "pc-status-panel",
@@ -182,13 +203,16 @@
     ],
     "stagebar": [
       ".sea-scenario-label",
-      "#forecast-line"
+      "#sea-pathway-note",
+      "#forecast-line",
+      "#easy-tip"
     ],
     "stage": [
       "#fish-warning-banner",
       "#fish-recovery-banner",
       ".tide-scene",
       ".coastline-scene",
+      "#critter-row",
       "#ticker-log",
       "#harbor-quip",
       ".ticker-live-filter",
@@ -198,7 +222,9 @@
       "#sister-display"
     ],
     "side": [
+      "#difficulty-slot",
       "#actions-dock",
+      "#market-panel",
       "#adaptation-tier-progress",
       "#programmes-section",
       "#settlement-section"

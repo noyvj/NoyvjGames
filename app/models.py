@@ -564,3 +564,140 @@ class ActivitySetting(Base):
     user_id = Column(String, ForeignKey("users.id"), primary_key=True)
     show_name = Column(Boolean, nullable=False, default=False)
     updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+
+
+class BoardGroup(Base):
+    """QI-46: a private leaderboard group, joined with an invite code (groups.py). `name` is two words the server
+    picks from fixed lists (players type no text). A new table, so create_all builds it and patch_schema() needs no
+    statement."""
+
+    __tablename__ = "board_groups"
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    owner_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    code = Column(String, nullable=False, unique=True, index=True)
+    name = Column(String, nullable=False)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+
+
+class BoardGroupMember(Base):
+    """QI-46: one account in one group. `hide_score` keeps this account's scores out of what the others are sent.
+    Removed with either the group or the account. A new table, so create_all builds it."""
+
+    __tablename__ = "board_group_members"
+    __table_args__ = (UniqueConstraint("group_id", "user_id", name="uq_board_group_member"),)
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    group_id = Column(String, ForeignKey("board_groups.id"), nullable=False, index=True)
+    user_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    hide_score = Column(Boolean, nullable=False, default=False, server_default=false())
+    joined_at = Column(DateTime(timezone=True), server_default=func.now())
+
+
+class HintWish(Base):
+    """QI-47: "I am stuck on this game", posted by the player so friends may send a nudge (nudges.py). One per
+    (account, game); ignored and pruned after a week. A new table, so create_all builds it."""
+
+    __tablename__ = "hint_wishes"
+    __table_args__ = (UniqueConstraint("user_id", "game_id", name="uq_hint_wish"),)
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    user_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    game_id = Column(String, nullable=False)
+    day = Column(String, nullable=False)  # "YYYY-MM-DD" (UTC)
+
+
+class HintNudge(Base):
+    """QI-47: one friend's nudge for one wish. No text of any kind. A new table, so create_all builds it."""
+
+    __tablename__ = "hint_nudges"
+    __table_args__ = (UniqueConstraint("wish_id", "sender_id", name="uq_hint_nudge"),)
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    wish_id = Column(String, ForeignKey("hint_wishes.id"), nullable=False, index=True)
+    sender_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    day = Column(String, nullable=False)
+
+
+class GiftSetting(Base):
+    """QI-48: whether this account accepts keepsake gifts from friends (off unless switched on). A new table, so
+    create_all builds it."""
+
+    __tablename__ = "gift_settings"
+
+    user_id = Column(String, ForeignKey("users.id"), primary_key=True)
+    accept_gifts = Column(Boolean, nullable=False, default=False, server_default=false())
+
+
+class KeepsakeGift(Base):
+    """QI-48: one keepsake (a game slug, see catalogue.py) from one friend to another. One per sender per UTC day.
+    `dismissed` keeps the row, so putting a gift away does not give the sender a second one that day. A new table,
+    so create_all builds it."""
+
+    __tablename__ = "keepsake_gifts"
+    __table_args__ = (UniqueConstraint("sender_id", "day", name="uq_gift_per_day"),)
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    sender_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    recipient_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    game_id = Column(String, nullable=False)
+    day = Column(String, nullable=False)  # "YYYY-MM-DD" (UTC)
+    dismissed = Column(Boolean, nullable=False, default=False, server_default=false())
+
+
+class CommunityMember(Base):
+    """QI-49: the accounts that chose to add their play days to the community bar (community.py). No row means no.
+    A new table, so create_all builds it."""
+
+    __tablename__ = "community_members"
+
+    user_id = Column(String, ForeignKey("users.id"), primary_key=True)
+    joined_at = Column(DateTime(timezone=True), server_default=func.now())
+
+
+class CommunityDeed(Base):
+    """QI-49: one "this account played this game on this day" light on the bar, kept for members only. Deleted on
+    leaving, with the account, and once it is older than the bar it counts for. A new table, so create_all builds
+    it."""
+
+    __tablename__ = "community_deeds"
+    __table_args__ = (UniqueConstraint("user_id", "game_id", "day", name="uq_community_deed"),)
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    user_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    game_id = Column(String, nullable=False)
+    day = Column(String, nullable=False, index=True)  # "YYYY-MM-DD" (UTC)
+
+
+class CoopWorld(Base):
+    """Z-16: one shared co-op forest (rules: COOP-MERGE-RULES.md and coop.py). `state` holds only the forest, the
+    day and a short log by seat number: no names or account ids. New tables, so create_all builds them."""
+
+    __tablename__ = "coop_worlds"
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    game_id = Column(String, nullable=False, default="canopy")
+    code = Column(String, nullable=False, unique=True, index=True)
+    state = Column(JSON, nullable=False)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+    updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+
+
+class CoopMember(Base):
+    """Z-16: one of the (at most two) players of a co-op world, with their waiting turn. Removed when they leave
+    or delete the account."""
+
+    __tablename__ = "coop_members"
+    __table_args__ = (
+        UniqueConstraint("world_id", "user_id", name="uq_coop_member"),
+        UniqueConstraint("world_id", "seat", name="uq_coop_seat"),
+    )
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    world_id = Column(String, ForeignKey("coop_worlds.id"), nullable=False, index=True)
+    user_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    seat = Column(Integer, nullable=False)
+    turn_day = Column(String, nullable=True)
+    turn_action = Column(String, nullable=True)
+    turn_plot = Column(Integer, nullable=True)
+    joined_at = Column(DateTime(timezone=True), server_default=func.now())

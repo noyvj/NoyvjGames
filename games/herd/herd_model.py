@@ -113,6 +113,8 @@ class FarmState:
         # of its own cost, not just "what if you'd grown the same herd."
         self.counterfactual_funds = rule("starting_funds")
         self.counterfactual_methane = 0.0
+        # R4-HEPC-5: [funds, methane] of that farm after each round, aligned with methane_history.
+        self.baseline_records = [[self.counterfactual_funds, 0.0]]
 
         # F5/F11/F17 — one-time nudge callouts. seen_* flags persist (so a
         # reload doesn't replay a nudge already shown); just_* flags are
@@ -830,6 +832,7 @@ class FarmState:
         )
         self.methane_history.append(self.methane)
         self.round_records.append([self.herd_size, self.coupling_ratio(), self.pressure_fraction()])
+        self.baseline_records.append([self.counterfactual_funds, self.counterfactual_methane])
         # F16 — curve flattening: this round added less than the last.
         self.just_flattened = (
             prev_increment > 0 and (self.methane_history[-1] - self.methane_history[-2]) < prev_increment - 1e-9
@@ -896,7 +899,7 @@ def clone_farm(source):
     twin = copy.copy(source)
     twin.decoupling_investment = dict(source.decoupling_investment)
     twin.poultry_investment = dict(source.poultry_investment)
-    for name in ("genetics_pending", "methane_history", "funds_history", "policy_offer", "policy_seen", "audit_perks", "round_records"):
+    for name in ("genetics_pending", "methane_history", "funds_history", "policy_offer", "policy_seen", "audit_perks", "round_records", "baseline_records"):
         setattr(twin, name, list(getattr(source, name)))
     twin.lever_log = [list(entry) for entry in source.lever_log]
     twin.audit_log = [list(entry) for entry in source.audit_log]

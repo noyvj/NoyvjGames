@@ -58,7 +58,7 @@ def update_win_display():
 
     sandbox_button = document.getElementById("sandbox-toggle-button")
     sandbox_button.hidden = not complete
-    sandbox_button.innerText = "🧪 Sandbox: On" if runstate.sandbox_mode else "🧪 Sandbox: Off"
+    sandbox_button.innerText = "Sandbox: On" if runstate.sandbox_mode else "Sandbox: Off"
     document.getElementById("epilogue-button").hidden = not complete
     update_prestige_tree_display(rebuild=False)
 
@@ -89,8 +89,9 @@ def update_build_plan_display():
     toggle = document.getElementById("build-plan-toggle-button")
     panel = document.getElementById("build-plan-panel")
     done = sum(1 for step in build_plan if step["done"])
-    label = f"📝 Build Plan ({done}/{len(build_plan)})" if build_plan else "📝 Build Plan"
-    toggle.innerText = "Hide Build Plan" if runstate.build_plan_open else label
+    label = f"Plan ({done}/{len(build_plan)})" if build_plan else "Plan"
+    toggle.innerText = label
+    toggle.setAttribute("aria-expanded", "true" if runstate.build_plan_open else "false")
     panel.hidden = not runstate.build_plan_open
     if not runstate.build_plan_open:
         return
@@ -102,12 +103,12 @@ def update_build_plan_display():
         row = document.createElement("div")
         row.className = "build-plan-row" + (" build-plan-row--done" if step["done"] else "")
         row.appendChild(
-            _make_button("☑" if step["done"] else "☐", {"data-action": "toggle", "data-step": str(index)},
+            _make_button("Undo" if step["done"] else "Tick", {"data-action": "toggle", "data-step": str(index)},
                          "Tick this step off")
         )
         row.appendChild(_make_text("build-plan-text", step["text"], "span"))
         row.appendChild(
-            _make_button("✕", {"data-action": "remove", "data-step": str(index)}, "Remove this step")
+            _make_button("Remove", {"data-action": "remove", "data-step": str(index)}, "Remove this step")
         )
         listing.appendChild(row)
 
@@ -129,7 +130,8 @@ def update_prestige_tree_display(rebuild=True):
     # A-3: the mutator picks are made here, so the panel is also open to a player who is about to prestige.
     toggle.hidden = runstate.prestige_level <= 0 and not _prestige_available()
     available = prestige_points_available()
-    toggle.innerText = "Hide Prestige Tree" if runstate.prestige_tree_open else f"🌳 Prestige Tree ({available})"
+    toggle.innerText = f"Legacy ({available})"
+    toggle.setAttribute("aria-expanded", "true" if runstate.prestige_tree_open else "false")
     panel.hidden = not (runstate.prestige_tree_open and not toggle.hidden)
     if panel.hidden or not rebuild:
         return

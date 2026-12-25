@@ -67,6 +67,7 @@
 <link rel="icon" type="image/svg+xml" href="../../icons/favicon-logic-gates.svg">
 <link rel="stylesheet" href="../../shared/theme-light-games.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="phone.css">
 <link rel="stylesheet" href="../../shared/info-page.css">
 <link rel="stylesheet" href="../../shared/personal-best.css">
 <link rel="stylesheet" href="../../shared/difficulty.css">
@@ -128,6 +129,12 @@
     <h2 id="sandbox-heading">Sandbox</h2>
     <p class="note">A free board with every chip you own. Any truth table a lamp makes for the first time is logged here. The Sixteen are all the ways two switches can decide a lamp.</p>
     <button id="sandbox-open-button" type="button" class="primary">Open the sandbox board</button>
+    <div id="sandbox-file-tools" hidden>
+      <p class="note">Circuits are small text files. Drop one anywhere on the page, or choose it here.</p>
+      <label for="sandbox-file-input">Load a circuit file</label> <input id="sandbox-file-input" type="file" accept=".txt,text/plain">
+      <button id="sandbox-file-save" type="button">Save the board on screen as a file</button>
+      <p id="sandbox-file-status" class="note" role="status"></p>
+    </div>
     <p id="sandbox-progress" class="note" aria-live="polite"></p>
     <ul id="sixteen-list" class="sixteen"></ul>
   </section>
@@ -151,6 +158,11 @@
   </section>
   <section id="settings-panel" class="panel" hidden aria-labelledby="settings-heading">
     <h2 id="settings-heading">Settings</h2>
+    <div id="settings-tabs" class="settings-tabs" role="tablist" aria-label="Settings sections" hidden>
+      <button id="settings-tab-display" type="button" role="tab" aria-selected="true" aria-controls="settings-display">Display and sound</button>
+      <button id="settings-tab-controls" type="button" role="tab" aria-selected="false" aria-controls="settings-controls">Controls</button>
+    </div>
+    <div id="settings-display">
     <p class="note">Display choices stay on this device. They never change a level or a save.</p>
     <div class="settings-row">
       <span id="text-size-label">Text size</span>
@@ -163,10 +175,30 @@
     <div class="settings-row"><label><input type="checkbox" id="reduced-motion-checkbox"> Reduce motion (follows your system setting until you choose)</label></div>
     <div class="settings-row"><label><input type="checkbox" id="effects-checkbox" checked> Effects (the glow on a solved level and on lit lamps)</label></div>
     <div class="settings-row"><label><input type="checkbox" id="high-contrast-checkbox"> High contrast (brighter text, thicker wires and outlines)</label></div>
+    <div id="haptics-row" class="settings-row" hidden><label><input type="checkbox" id="haptics-checkbox" aria-label="Vibration" checked> Vibration (a tick when a switch flips, a longer buzz when a level solves)</label></div>
     <div class="settings-row"><button id="theme-setting-button" type="button" aria-pressed="false">Light theme</button></div>
     <div class="settings-row"><button id="display-reset-button" type="button">Reset display settings</button></div>
     <h3 class="settings-sub">Sound</h3>
     <div id="sfx-setting-slot" class="sfx-setting-slot"></div>
+    </div>
+    <div id="settings-controls" role="tabpanel" aria-labelledby="settings-tab-controls" hidden>
+      <p class="note">Press Change, then the key you want. Escape, Tab and ? stay as they are. These stay on this device.</p>
+      <ul id="lg-keys-list" class="lg-keys-list"></ul>
+      <p id="lg-keys-status" class="note" role="status"></p>
+      <button id="lg-keys-reset" type="button">Put every key back</button>
+    </div>
+  </section>
+  <section id="timing-panel" class="panel" hidden aria-labelledby="timing-heading">
+    <h2 id="timing-heading">Timing diagram</h2>
+    <p id="timing-note" class="note"></p>
+    <div id="timing-table" class="lg-timing-scroll" tabindex="0" role="group" aria-label="Timing diagram table"></div>
+  </section>
+  <section id="inside-panel" class="panel" hidden aria-labelledby="inside-heading">
+    <h2 id="inside-heading">Inside a chip</h2>
+    <p id="inside-note" class="note"></p>
+    <div id="inside-board" class="lg-inside-board" tabindex="0" role="group" aria-label="The circuit inside"></div>
+    <ul id="inside-words"></ul>
+    <button id="inside-close-button" type="button" aria-expanded="false" aria-controls="inside-panel">Close this chip</button>
   </section>
   <p id="toast" class="note toast" role="status" aria-live="polite"></p>
 
@@ -201,7 +233,19 @@
     <section id="board-panel" class="panel" aria-labelledby="board-heading">
       <h2 id="board-heading">Board</h2>
       <p id="wiring-status" class="note" aria-live="polite"></p>
-      <div class="lg-mobile-tools"><button type="button" id="lg-fit-btn" aria-pressed="false" title="Scale the whole circuit to the width of the screen">Fit board to screen</button></div>
+      <div class="lg-mobile-tools">
+        <button type="button" id="zoom-out-button" aria-label="Zoom out">&minus;</button><span id="zoom-level" class="lg-zoom-level" aria-live="polite">100%</span><button type="button" id="zoom-in-button" aria-label="Zoom in">+</button>
+        <button type="button" id="lg-fit-btn" aria-pressed="false" title="Scale the whole circuit to the screen and centre it (or double-tap the board)">Fit and centre</button>
+        <button type="button" id="lg-move-btn" aria-pressed="false" aria-controls="lg-move-panel">Move chips</button>
+        <button type="button" id="lg-sheet-btn" aria-expanded="false" aria-controls="lg-sheet">Result</button>
+      </div>
+      <div id="lg-move-panel" class="lg-move-panel" role="group" aria-label="Move chips" hidden>
+        <p class="note">Tap a chip, then tap the spot it should go. Or pick a chip here and use the arrows (the arrow keys work too). This only changes the drawing.</p>
+        <label for="lg-move-chip">Chip</label> <select id="lg-move-chip"></select>
+        <button type="button" id="lg-move-left" aria-label="Move chip left">&larr;</button><button type="button" id="lg-move-up" aria-label="Move chip up">&uarr;</button><button type="button" id="lg-move-down" aria-label="Move chip down">&darr;</button><button type="button" id="lg-move-right" aria-label="Move chip right">&rarr;</button>
+        <button type="button" id="lg-snap-toggle" aria-pressed="true">Snap to grid</button>
+        <button type="button" id="lg-move-reset">Put chips back</button>
+      </div>
       <div id="board-scroll" class="board-scroll" tabindex="0" role="group" aria-label="Circuit drawing (scrolls sideways when it is wide)">
         <div id="board-holder"></div>
       </div>
@@ -218,6 +262,7 @@
           <span id="script-status" class="note" aria-live="polite"></span>
           <button id="script-next-button" type="button">Next step</button>
           <button id="script-manual-button" type="button">Power-cycle and flip by hand</button>
+          <button id="timing-toggle-button" type="button" aria-expanded="false" aria-controls="timing-panel" hidden>Timing diagram</button>
         </div>
       </div>
       <details id="words" class="notes">
@@ -284,12 +329,30 @@
   // buttons the Desktop layout turns into icons and windows. app.js asks this function which steps to run.
   window.logicGatesTutorialSteps = function (classicSteps) { return window.LOGIC_GATES_PC_TUTORIAL_STEPS || classicSteps; };
 </script>
+<div id="lg-sheet" class="lg-sheet" role="region" aria-label="Result table" hidden>
+  <div class="lg-sheet-head"><p id="lg-sheet-summary"></p><button type="button" id="lg-sheet-close">Close</button></div>
+  <div id="lg-sheet-table" class="lg-sheet-table"></div>
+</div>
 <div id="chip-drawer" class="chip-drawer">
   <button type="button" id="chip-drawer-handle" class="chip-drawer-handle" aria-expanded="false" aria-controls="chip-drawer-content">Chips</button>
   <div id="chip-drawer-content" class="chip-drawer-content" role="group" aria-label="Chips you can add"></div>
 </div>
 <script src="chip-drawer.js"></script>
 <script src="app.js"></script>
+<script src="phone.js"></script>
+<script src="phone-move.js"></script>
+<script src="phone-haptics.js"></script>
+<script src="phone-visit.js"></script>
+<script src="phone-sheet.js"></script>
+<script src="desk-keys.js"></script>
+<script src="desk-board.js"></script>
+<script src="desk-wire.js"></script>
+<script src="desk-select.js"></script>
+<script src="desk-menu.js"></script>
+<script src="desk-gates.js"></script>
+<script src="desk-timing.js"></script>
+<script src="desk-file.js"></script>
+<script src="desk-controls.js"></script>
 <script src="../../shared/last-played.js" data-game-id="logic-gates"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="logic-gates"></script>
 <script src="../../shared/keyboard-shortcuts.js"></script>
@@ -308,8 +371,15 @@
     extra: [
       "Tab and Shift+Tab: move between controls; every connection can be chosen from a list, so nothing needs a mouse",
       "On the board (focus not in a field): U undoes the last edit, N goes to the next level",
-      "Desktop layout: A, O and X add an AND, OR or XOR chip, Shift+N adds a NOT (a gate you have not earned yet is ignored)",
+      "Desktop layout: A, O, N and X put an AND, OR, NOT or XOR chip under the mouse (N means next level when the mouse is off the board; Shift+N is always NOT)",
       "Click a row of the truth table, or press Enter on it, to set the switches to that row",
+      "Board zoom: + and - zoom in and out, 0 fits the whole board (mouse: wheel zooms, drag empty space to move; touch: pinch, two-finger drag, double-tap)",
+      "Desktop layout: drag from a pin to a pin to draw a wire",
+      "Desktop layout: right-click a chip (or M on a picked one, or the button on its card) to open it up, duplicate or delete it",
+      "Desktop layout: click a chip or Shift+drag a box to pick chips (Ctrl+A picks all); drag or arrow keys move them; Ctrl+C, Ctrl+V and Delete copy, paste and remove",
+      "Desktop layout: T opens the timing diagram on a sequence level",
+      "Desktop layout: drop a circuit text file on the page to load it into the sandbox (the Sandbox window has a file button too)",
+      "Desktop layout: Settings, Controls changes any of these keys",
       "Round pins on the drawing are for mouse and touch; the lists in Parts do the same job from the keyboard",
     ],
   });

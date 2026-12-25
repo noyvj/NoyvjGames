@@ -73,3 +73,12 @@ window.CANOPY_PC_TUTORIAL_STEPS = [
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => setTimeout(unfold, 0));
   else setTimeout(unfold, 0);
 })();
+
+/* The Desktop tools (hover card, map zoom, menus, trays, keys) live in their own files so none grows too
+   big to read. They load here, in order, and wait for the game before touching the page. */
+["desktop-keys.js", "desktop-core.js", "desktop-card.js", "desktop-map.js", "desktop-menu.js", "desktop-spots.js", "desktop-side.js", "desktop-scrub.js", "desktop-graphs.js", "desktop-trail.js"].forEach(function (src) {
+  const script = document.createElement("script");
+  script.src = src;
+  script.async = false;
+  document.head.appendChild(script);
+});

@@ -76,7 +76,7 @@
       $("result-card").scrollIntoView({ block: "nearest" });
       $("result-next-button").focus({ preventScroll: true });
     }
-    persist();
+    if (request.action !== "difficulty") persist();
     return view;
   }
   A.send = send;
@@ -196,12 +196,28 @@
         getPuzzle: function () {
           if (!view) return null;
           var c = view.case;
-          return { id: c.id + "@" + attemptSerial, nudge: c.hints.nudge, hint: c.hints.hint, answer: c.hints.answer };
+          // AN-17: on Easy the first press shows the nudge and the hint together; on Hard there is no answer step.
+          var easy = view.difficulty === "easy";
+          return { id: c.id + "@" + attemptSerial + "@" + view.difficulty, nudge: easy ? c.hints.nudge + " " + c.hints.hint : c.hints.nudge,
+            hint: easy ? "" : c.hints.hint, answer: view.difficulty === "hard" ? "" : c.hints.answer };
         },
         onReveal: function (rung) { send({ action: "hint", rung: rung }); },
       });
       if (ladder) window.NoyvjHints.bindCheckbox(ladder, "#hints-checkbox");
     }
+  }
+
+  // ---- difficulty (shared/difficulty.js keeps the choice; the engine is told and only changes the suggestion ladder) ----
+  var DIFF_TEXT = {
+    easy: "The first suggestion opens the nudge and the hint together.",
+    normal: "The game as designed: nudge, then hint, then the answer.",
+    hard: "Suggestions stop at the hint; there is no answer step."
+  };
+  function wireDifficulty() {
+    if (!window.NoyvjDifficulty) return;
+    window.NoyvjDifficulty.mount("#difficulty-slot", { game: "ai-mistakes", collapsible: true, descriptions: DIFF_TEXT });
+    window.NoyvjDifficulty.onChange(function (d) { if (d.game === "ai-mistakes") send({ action: "difficulty", level: d.level }); });
+    send({ action: "difficulty", level: window.NoyvjDifficulty.get("ai-mistakes") });
   }
 
   async function boot() {
@@ -228,6 +244,7 @@
     }
     $("engine-status").textContent = "";
     send({ action: "open" });
+    wireDifficulty();
     await changelog;
     if (window.GameTutorial) window.GameTutorial.init(window.aiMistakesTutorialSteps ? window.aiMistakesTutorialSteps(TUTORIAL_STEPS) : TUTORIAL_STEPS, { gameId: "ai-mistakes" });
   }

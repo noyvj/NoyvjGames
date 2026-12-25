@@ -15,6 +15,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from auth import get_current_user, get_current_user_optional, require_admin
 from database import get_db, init_schema, retry_schema_until_ready
 import ghosts
+import herd_ranch_week  # noqa: F401  (registers Herd's weekly board in boards.py, GF-6)
 from rate_limits import _client_key
 from routes_core import router as routes_core_router
 from routes_answer_reports import router as routes_answer_reports_router
@@ -40,6 +41,11 @@ from routes_friend_runs import router as routes_friend_runs_router
 from routes_claim_reports import router as routes_claim_reports_router
 from routes_activity import router as routes_activity_router
 from routes_farm_visits import router as routes_farm_visits_router
+from routes_groups import router as routes_groups_router
+from routes_nudges import router as routes_nudges_router
+from routes_gifts import router as routes_gifts_router
+from routes_community import router as routes_community_router
+from routes_coop import router as routes_coop_router
 
 
 logger = logging.getLogger(__name__)
@@ -128,6 +134,11 @@ app.include_router(routes_friend_runs_router)
 app.include_router(routes_claim_reports_router)
 app.include_router(routes_activity_router)
 app.include_router(routes_farm_visits_router)
+app.include_router(routes_groups_router)
+app.include_router(routes_nudges_router)
+app.include_router(routes_gifts_router)
+app.include_router(routes_community_router)
+app.include_router(routes_coop_router)
 
 
 # --- Compatibility names. The old single-file main.py exposed all of these, and tests and scripts use

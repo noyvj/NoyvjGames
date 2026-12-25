@@ -1,6 +1,7 @@
 """load_state(): restores a save into the live game, then redraws."""
 
 import canopy_runstate as runstate
+from canopy_desktop import desk_load_seeds
 from canopy_achievements import ACHIEVEMENTS, _earned_snapshot, _story_reach_all, achievement_ledger
 from canopy_carbon import CARBON_CREDIT_CAP, CARBON_SLUMP_MAX_TICKS
 from canopy_challenge import SCENARIO_SPECS
@@ -12,14 +13,16 @@ from canopy_helpers import _index_or_none, _number_or
 from canopy_labui import set_lab_values
 from canopy_layout import clean_layout_cells
 from canopy_plot import Plot
-from canopy_plotsheet import set_plot_note
+from canopy_plotsheet import apply_last_plot, set_plot_note
 from canopy_regions import wetland_wildlife_found
 from canopy_renderer import render, reset_session
 from canopy_rules import (
     DEGRADE_PER_CLEAR_BY_DIFFICULTY, DIFFICULTY_NORMAL, DIFFICULTY_RIVAL, GRID_SIZE_PRESETS, SCENARIO_NONE,
     SPECIES, SPECIES_STANDARD, carbon, species_planted,
 )
-from canopy_savestate import _apply_plot_dict, _clean_stakeholder_request
+from canopy_savestate import (
+    _apply_plot_dict, _clean_stakeholder_request, _load_biome_state,
+)
 from canopy_stakeholders import FACES, FACE_TRUST_GAIN, FACE_TRUST_MAX, REQUEST_KIND_LABELS, stakeholder_faces
 from canopy_worldvars import (
     FOREST_LOG_MAX_ENTRIES, REQUEST_HISTORY_MAX, RIVAL_CLAIM_TICKS, RIVAL_FIRST_BID_TICKS,
@@ -240,10 +243,14 @@ def load_state(data):
             if isinstance(plot_data, dict):
                 _apply_plot_dict(plot, plot_data)
 
+    runstate.quiet_grove = data.get("quiet_grove") is True  # R4-PC-3
+    _load_biome_state(data)  # R4-CA-4: the boreal and tropical regions (validated)
+
     # achievements_earned itself is never read back (write-only, §1) — but
     # the toast-diffing baseline must be reset here, before render() below
     # calls _sync_earned_and_toast(), so a loaded save's already-earned
     # achievements don't all fire toasts on load.
+    desk_load_seeds(data)  # R4-CAPC-8
     _load_gb_state(data)  # GB batch 1: names, discoveries, tiers, tend, streak (validated)
     # GN-1: the saved list of earned ids seeds the ledger (known ids only), so earlier levels' achievements come back.
     saved_earned = data.get("achievements_earned")
@@ -254,6 +261,7 @@ def load_state(data):
         achievement_ledger.update(item for item in saved_earned if isinstance(item, str) and item in known_ids)
     runstate._previously_earned_ids = _earned_snapshot()
     _story_reach_all(runstate._previously_earned_ids)  # W1: a loaded save's earned chapters come back too
+    apply_last_plot()  # R4-CAMO-4: a phone comes back to the plot it was looking at
 
     render()
     return True

@@ -9,6 +9,7 @@ from loop_ledger import ledger_from_save, past_chains, past_chains_from_save
 from loop_planner import plan_clear
 from loop_puzzles import leave_puzzle
 from loop_renderer import render
+from loop_history import history_clear
 from loop_rules import (
     ALL_GOODS, ASSIST_MODES, AUTOPILOT_TIERS, CHAIN_SIZES, CIRCULARITY_INVESTMENTS, CULTURE_MAX_LEVEL, DEFAULT_CHAIN_SIZE,
     DEFAULT_GOODS_CATEGORY, DEFAULT_GOODS_TIER, FRANCHISE_MAX_LEVEL, GOODS_TIERS, LAB_BAY, LAB_FUND_STEPS, LAB_VARIANTS,
@@ -18,6 +19,9 @@ from loop_rules import (
 )
 from loop_savegame import buy_log_from_save, buys_now_from_save, integrity_report, load_report
 from loop_slots import load_slots, slot_report
+
+
+stop_watching = None  # set by loop_watch.py, which is imported after this module
 
 
 def load_state(data):
@@ -41,8 +45,11 @@ def load_state(data):
     `.get(..., <safe default>)` so a save from before that field existed
     loads cleanly instead of raising KeyError."""
 
+    if runstate.watch_active and stop_watching is not None:  # QI-56
+        stop_watching()
     leave_puzzle()  # GH-6: a load always lands on the player's own chain
 
+    history_clear()  # a loaded chain has no steps to undo
     runstate.chain.cycle_number = data["cycle_number"]
     runstate.chain.funds = data["funds"]
     runstate.chain.total_extracted = data["total_extracted"]
@@ -175,6 +182,7 @@ def load_state(data):
     runstate.chain.lifetime_investment_spend = data.get("lifetime_investment_spend", 0.0)
     runstate.chain.lifetime_export_revenue = data.get("lifetime_export_revenue", 0.0)
     runstate.chain.donate_surplus = data.get("donate_surplus") is True
+    runstate.chain.station = data.get("scrap_station") is True  # R4-PL-2
     donated = data.get("lifetime_pool_donated")
     runstate.chain.lifetime_pool_donated = (
         float(donated)

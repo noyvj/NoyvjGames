@@ -20,6 +20,7 @@
     noon: { wave: 1.0, brightness: 1.08 },
     dusk: { wave: 0.3, brightness: 0.85 },
     night: { wave: 0.0, brightness: 0.62 },
+    lantern: { wave: 0.0, brightness: 0.4 }, // R4-PO-3: night and fog, with lanterns (see addNightLook)
   };
   let timeOfDay = "auto";
 
@@ -273,11 +274,55 @@
       hemiBoost = LIGHT_THEME_HEMI_BOOST;
       sunBoost = LIGHT_THEME_SUN_BOOST;
     }
+    if (timeOfDay === "lantern") { // the night look stays a night in either theme
+      tintedSky = lerpColor(skyHex, seasonalTint, SEASONAL_TINT_PULL);
+      hemiBoost = sunBoost = 1.0;
+    }
 
     const hemi = new THREE.HemisphereLight(tintedSky, groundHex, 0.9 * brightnessFactor * hemiBoost);
     const sun = new THREE.DirectionalLight(0xffffff, 0.75 * brightnessFactor * sunBoost);
     sun.position.set(4, 6, 3);
     target.add(hemi, sun);
+  }
+
+  // --- R4-PO-3: night and fog ---------------------------------------------
+  // Lantern posts with a warm halo in two rings, a few real lights so nearby walls catch the glow, and thin
+  // sheets of mist lying close to the ground. Still no animation: it is rebuilt with the scene like everything else.
+  const LANTERN_RINGS = [{ count: 8, radius: 1.95 }, { count: 11, radius: 3.45 }];
+
+  function addNightLook(target) {
+    const flame = new THREE.MeshBasicMaterial({ color: 0xffd28a });
+    const halo = new THREE.MeshBasicMaterial({
+      color: 0xffa84a, transparent: true, opacity: 0.2, depthWrite: false, blending: THREE.AdditiveBlending,
+    });
+    LANTERN_RINGS.forEach(function (ringSpec, ringIndex) {
+      for (let i = 0; i < ringSpec.count; i++) {
+        const angle = ((i + ringIndex * 0.5) / ringSpec.count) * Math.PI * 2;
+        const x = Math.cos(angle) * ringSpec.radius;
+        const z = Math.sin(angle) * ringSpec.radius;
+        const post = box(0.035, 0.36, 0.035, 0x3a3128);
+        post.position.set(x, 0.18, z);
+        const light = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 6), flame);
+        light.position.set(x, 0.41, z);
+        const glow = new THREE.Mesh(new THREE.SphereGeometry(0.2, 10, 8), halo);
+        glow.position.copy(light.position);
+        target.add(post, light, glow);
+      }
+    });
+    [[1.6, 0.9], [-1.8, 0.6], [0.2, -2.1]].forEach(function (spot) {
+      const lamp = new THREE.PointLight(0xffb060, 0.9, 3.2, 2);
+      lamp.position.set(spot[0], 0.75, spot[1]);
+      target.add(lamp);
+    });
+    [0.09, 0.19, 0.3].forEach(function (height, i) {
+      const mist = new THREE.Mesh(
+        new THREE.CircleGeometry(4.4 - i * 0.25, 28),
+        new THREE.MeshBasicMaterial({ color: 0x8b98c4, transparent: true, opacity: 0.075 - i * 0.015, depthWrite: false })
+      );
+      mist.rotation.x = -Math.PI / 2;
+      mist.position.y = height;
+      target.add(mist);
+    });
   }
 
   // --- era scene recipes -------------------------------------------------
@@ -715,5 +760,7 @@
     lerpColor: lerpColor,
     initToonGradientMap: function () { toonGradientMap = makeToonGradientMap(); },
     setTimeOfDay: function (value) { timeOfDay = value; },
+    isNightLook: function () { return timeOfDay === "lantern"; },
+    addNightLook: addNightLook,
   };
 })();

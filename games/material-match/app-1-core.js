@@ -103,7 +103,7 @@
     A.showToast("");
     A.render();
     if (request.action !== "open" && result.message) A.announce(result.message);
-    if (request.action !== "open" && request.action !== "about") A.persist();
+    if (request.action !== "open" && request.action !== "about" && request.action !== "difficulty") A.persist();
     return result;
   };
 })();

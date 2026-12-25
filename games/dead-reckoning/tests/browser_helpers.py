@@ -62,6 +62,7 @@ def base(request):
 def open_game(p, base, width=1280, height=800):
     browser = p.chromium.launch()
     ctx = browser.new_context(viewport={"width": width, "height": height}, service_workers="block")
+    ctx.add_init_script("localStorage.setItem('dead-reckoning:phone-view', 'page')")   # these tests drive the scrolling page, not the chart table (test_phone_table.py)
     ctx.route("**/*fastapicloud*/**", lambda route: route.abort())
     page = ctx.new_page()
     page.page_errors = []

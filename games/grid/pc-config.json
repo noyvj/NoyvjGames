@@ -65,7 +65,9 @@
           "boss-toggle-button",
           "scenario-toggle-button",
           "career-toggle-button",
-          "sandbox-toggle-button"
+          "sandbox-toggle-button",
+          "watch-toggle-button",
+          "strategy-toggle-button"
         ]
       },
       {
@@ -86,6 +88,19 @@
     ]
   },
   "composites": [
+    {"id": "pc-deckcity-panel", "title": "City and people", "members": ["#deck-city"], "group": "Game", "label": "🏙️ City and people"},
+    {"id": "pc-deckplants-panel", "title": "Plants and crews", "members": ["#deck-plants"], "group": "Game", "label": "🛠️ Plants and crews"},
+    {"id": "pc-deckgoals-panel", "title": "Goals and collections", "members": ["#deck-goals"], "group": "Game", "label": "🎯 Goals and collections"},
+    {"id": "pc-deckplay-panel", "title": "Stories and puzzles", "members": ["#deck-play"], "group": "Game", "label": "🧩 Stories and puzzles"},
+    {
+      "id": "pc-plantable-panel",
+      "title": "Plan Table",
+      "members": [
+        "#plan-table"
+      ],
+      "group": "Game",
+      "label": "📋 Plan table"
+    },
     {
       "id": "pc-compare-panel",
       "title": "Compare and connect",
@@ -324,6 +339,9 @@
       ".grid-visual",
       "#ribbon-note",
       "#skyline-strip",
+      "#supplychart-panel",
+      "#pc-view-switch",
+      "#pc-buildmap",
       "#plants",
       "#plant-mix"
     ],
@@ -337,6 +355,7 @@
       "#boss-display",
       "#policy-lever-banner",
       "#electrification-display",
+      "#deck-notices",
       "#active-policy-display",
       "#demand-response-level-display",
       "#demand-response-button",

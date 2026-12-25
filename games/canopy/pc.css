@@ -17,8 +17,9 @@ html[data-layout="pc"] #action-dock-more { display: none !important; }
 #pc-stagebar #season-indicator > span:empty { display: none; }
 
 /* The grid keeps its tiles square and scales with the window. The shape comes from the preset
-   (data-cols is set by the game): Small 4x4, Normal 6x6, Large 8 columns x 9 rows. */
-#pc-stage > #plot-grid {
+   (data-cols is set by the game): Small 4x4, Normal 6x6, Large 8 columns x 9 rows. It sits in a
+   viewport (desktop-map.js) that clips it when zoomed. */
+#pc-stage #plot-grid {
   --pc-cols: 6;
   --pc-rows: 6;
   flex: 1 1 0;
@@ -31,10 +32,32 @@ html[data-layout="pc"] #action-dock-more { display: none !important; }
   gap: clamp(2px, 0.4vh, 5px);
   grid-auto-rows: 1fr;
 }
-#pc-stage > #plot-grid[data-cols="4"] { --pc-cols: 4; --pc-rows: 4; }
-#pc-stage > #plot-grid[data-cols="6"] { --pc-cols: 6; --pc-rows: 6; }
-#pc-stage > #plot-grid[data-cols="8"] { --pc-cols: 8; --pc-rows: 9; }
-#pc-stage > #plot-grid .plot-tile { aspect-ratio: auto; min-width: 0; min-height: 0; font-size: clamp(0.8rem, 2.4vh, 1.5rem); }
+#pc-stage #plot-grid[data-cols="4"] { --pc-cols: 4; --pc-rows: 4; }
+#pc-stage #plot-grid[data-cols="6"] { --pc-cols: 6; --pc-rows: 6; }
+#pc-stage #plot-grid[data-cols="8"] { --pc-cols: 8; --pc-rows: 9; }
+#pc-stage #plot-grid .plot-tile { aspect-ratio: auto; min-width: 0; min-height: 0; font-size: clamp(0.8rem, 2.4vh, 1.5rem); }
+#desk-viewport { position: relative; flex: 1 1 0; min-height: 10rem; overflow: hidden; display: flex; align-items: center;
+  justify-content: center; container-type: size; }
+#pc-stage #desk-viewport > #plot-grid { flex: none; margin: 0; max-width: none; transform-origin: 0 0;
+  width: min(100cqw, calc(100cqh * var(--pc-cols) / var(--pc-rows))); }
+#desk-viewport.desk-zoomed { cursor: grab; }
+#desk-viewport.desk-panning, #desk-viewport.desk-panning .plot-tile { cursor: grabbing; }
+#desk-zoom { position: absolute; top: 0.3rem; right: 0.3rem; display: flex; gap: 0.2rem; z-index: 5; }
+#desk-zoom button { min-width: 2rem; margin: 0; padding: 0.2rem 0.5rem; }
+#desk-minimap { position: absolute; right: 0.3rem; bottom: 0.3rem; z-index: 5; margin: 0; padding: 4px; width: 8rem; cursor: pointer;
+  background: rgba(16, 14, 20, 0.85); border: 1px solid var(--pc-window-line, rgba(216, 164, 92, 0.6)); border-radius: 6px; }
+#desk-minimap[hidden] { display: none; }
+#desk-minimap .desk-mini-cells { display: grid; gap: 1px; position: relative; }
+#desk-minimap i { display: block; aspect-ratio: 1; font: 700 0.55rem/1.6 system-ui, sans-serif; font-style: normal; color: #fff; overflow: hidden; }
+#desk-minimap .desk-mini-open { background: transparent; }
+#desk-minimap .desk-mini-bare { background: #6d4c31; }
+#desk-minimap .desk-mini-replanting { background: #9c7a3c; }
+#desk-minimap .desk-mini-standing { background: #7cb342; color: #0d1f05; }
+#desk-minimap .desk-mini-mature { background: #2e7d32; }
+#desk-minimap .desk-mini-burning { background: #c2410c; }
+#desk-minimap .desk-mini-poor { outline: 1px solid #ffd666; outline-offset: -1px; }
+#desk-minimap .desk-mini-frame { position: absolute; border: 2px solid #fff; border-radius: 2px; pointer-events: none; box-sizing: border-box; }
+#desk-minimap .desk-mini-cells { pointer-events: none; }
 #pc-stage > #legend-panel { margin: 0; padding: 0.4rem 0.8rem; justify-content: center; }
 
 /* --- side column --------------------------------------------------------------------------- */
@@ -89,3 +112,124 @@ html[data-layout="pc"] .stakeholder-badge { top: 4rem; right: 1.2rem; }
 /* GB batch 2: the season forecast and the challenge status share the stage bar with the season line. */
 #pc-stagebar > #season-forecast { margin: 0; font-size: 0.78rem; }
 #pc-stagebar > #challenge-status { margin: 0; padding: 0.15rem 0.55rem; font-size: 0.78rem; }
+
+/* --- Desktop tools (desktop-*.js) ----------------------------------------------------------- */
+/* R4-CAPC-1: the hover card replaces the one-line plot tooltip. */
+html[data-layout="pc"] #plot-tooltip { display: none !important; }
+#desk-card { position: fixed; z-index: 700; width: 17rem; padding: 0.55rem 0.75rem; border-radius: 10px; pointer-events: none;
+  background: var(--pc-window-bg, #16151d); border: 1px solid var(--pc-window-line, rgba(216, 164, 92, 0.35));
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45); font-size: 0.8rem; line-height: 1.35; text-align: left; }
+#desk-card h3 { margin: 0 0 0.3rem; font-size: 0.9rem; }
+#desk-card dl { display: grid; grid-template-columns: auto 1fr; gap: 0.1rem 0.6rem; margin: 0; }
+#desk-card dt { opacity: 0.7; }
+#desk-card dd { margin: 0; }
+#desk-card p { margin: 0.35rem 0 0; }
+#desk-card .desk-card-click { font-weight: 600; }
+html[data-theme="light"] #desk-card { background: #fbf6ec; color: #1b1710; }
+#desk-minimap .desk-mini-board { display: block; position: relative; }
+
+/* R4-CAPC-3: the right-click menu and the Inspect card. */
+#desk-menu, #desk-inspect { position: fixed; z-index: 800; border-radius: 10px; background: var(--pc-window-bg, #16151d);
+  border: 1px solid var(--pc-window-line, rgba(216, 164, 92, 0.35)); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45); text-align: left; }
+#desk-menu[hidden], #desk-inspect[hidden] { display: none; }
+#desk-menu { display: flex; flex-direction: column; min-width: 13rem; padding: 0.3rem; font-size: 0.85rem; }
+#desk-menu .desk-menu-title { margin: 0.1rem 0.5rem 0.25rem; opacity: 0.7; font-size: 0.75rem; }
+#desk-menu button { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin: 0; padding: 0.3rem 0.5rem;
+  border: 0; border-radius: 6px; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+#desk-menu button:hover:not(:disabled), #desk-menu button:focus-visible { background: rgba(127, 127, 127, 0.25); outline: 2px solid #ffb020; outline-offset: -2px; }
+#desk-menu button:disabled { opacity: 0.4; cursor: default; }
+#desk-menu kbd { border: 1px solid currentColor; border-radius: 4px; padding: 0 0.35rem; font: 600 0.72rem system-ui, sans-serif; opacity: 0.8; }
+#desk-inspect { top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(24rem, 90vw); max-height: 80vh; overflow-y: auto; padding: 0.8rem 1rem; font-size: 0.85rem; }
+#desk-inspect h3 { margin: 0 0 0.4rem; }
+#desk-inspect ul { margin: 0 0 0.6rem; padding-left: 1.1rem; }
+#desk-inspect .desk-inspect-buttons { display: flex; gap: 0.5rem; justify-content: flex-end; }
+html[data-theme="light"] #desk-menu, html[data-theme="light"] #desk-inspect { background: #fbf6ec; color: #1b1710; }
+
+/* R4-CAPC-4: the row under the forest (cursor spots, then the seasons scrub bar). */
+#desk-underbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1rem; flex: 0 0 auto; font-size: 0.78rem; }
+#desk-spots { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+.desk-spots-title { opacity: 0.7; }
+.desk-spot { display: inline-flex; align-items: center; gap: 1px; }
+#desk-spots button { margin: 0; padding: 0.15rem 0.45rem; font-size: 0.78rem; cursor: pointer; }
+#desk-spots button:disabled { opacity: 0.55; cursor: default; }
+#desk-spots kbd { font: 700 0.72rem system-ui, sans-serif; margin-right: 0.3rem; }
+#desk-spots input { width: 10rem; font-size: 0.78rem; padding: 0.15rem 0.3rem; }
+.desk-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* R4-CAPC-5 and later: trays in the side column. */
+#pc-side > .desk-tray { order: 3; margin: 0; padding: 0.5rem 0.7rem; }
+.desk-tray h3 { margin: 0 0 0.35rem; font-size: 0.85rem; }
+.desk-tray p { margin: 0; font-size: 0.78rem; }
+#desk-contracts .desk-contract { display: grid; grid-template-columns: 1fr auto; gap: 0 0.5rem; width: 100%; margin: 0 0 0.3rem; padding: 0.3rem 0.45rem;
+  text-align: left; font: inherit; font-size: 0.78rem; color: inherit; background: rgba(127, 127, 127, 0.12); border: 1px solid rgba(127, 127, 127, 0.4); border-radius: 7px; cursor: pointer; }
+#desk-contracts .desk-contract:hover { border-color: #ffb020; }
+#desk-contracts .desk-contract[aria-disabled="true"] { cursor: default; }
+#desk-contracts .desk-contract-count { font-weight: 700; }
+#desk-contracts .desk-contract-where { grid-column: 1 / -1; opacity: 0.7; font-size: 0.72rem; }
+/* The notes, the species picker and its description take a full row, so the action tiles are never squeezed. */
+#pc-side .action-buttons { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+#pc-side .action-buttons > :not(button), #pc-side #survey-toggle-button { grid-column: 1 / -1; }
+#pc-side .action-buttons > :not(button) { min-width: 0; margin: 0; font-size: 0.78rem; }
+
+/* The controls above the forest share rows instead of stacking, so the map keeps its height. */
+html[data-layout="pc"] #pc-stagebar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.6rem; }
+html[data-layout="pc"] #pc-stagebar > :not([hidden]) { margin: 0; flex: 0 1 auto; min-width: 0; }
+html[data-layout="pc"] #pc-stagebar > #difficulty-slot > * { margin: 0; }
+html[data-layout="pc"] #pc-stagebar > :empty { display: none; }
+
+/* R4-CAPC-6: the seasons scrub bar and the past painted onto the grid. */
+#desk-scrub { display: flex; flex: 1 1 22rem; align-items: center; gap: 0.35rem; min-width: 0; }
+#desk-scrub button { margin: 0; padding: 0.15rem 0.45rem; font-size: 0.78rem; cursor: pointer; }
+#desk-scrub button:disabled { opacity: 0.55; cursor: default; }
+#desk-scrub input { flex: 0 1 12rem; min-width: 6rem; }
+#desk-scrub-label { min-width: 0; font-size: 0.75rem; line-height: 1.2; }
+#pc-stage #plot-grid > .plot-tile.desk-past { position: relative; background: #2e7d32 !important; background-image: none !important; color: transparent !important; }
+#pc-stage #plot-grid > .plot-tile.desk-past > * { visibility: hidden; }
+#pc-stage #plot-grid > .plot-tile.desk-past-B { background: #6d4c31 !important; }
+#pc-stage #plot-grid > .plot-tile.desk-past-R { background: #9c7a3c !important; }
+#pc-stage #plot-grid > .plot-tile.desk-past-C { background: #7cb342 !important; }
+#pc-stage #plot-grid > .plot-tile.desk-past-X { background: transparent !important; }
+#pc-stage #plot-grid > .plot-tile.desk-past::after { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-size: clamp(0.8rem, 2.4vh, 1.5rem); content: "🌲"; }
+#pc-stage #plot-grid > .plot-tile.desk-past-B::after { content: "🪓"; }
+#pc-stage #plot-grid > .plot-tile.desk-past-R::after { content: "🌱"; }
+#pc-stage #plot-grid > .plot-tile.desk-past-C::after { content: "🌳"; }
+#pc-stage #plot-grid > .plot-tile.desk-past-X::after { content: ""; }
+#pc-stage #plot-grid.desk-in-past { filter: sepia(0.45); }
+
+/* R4-CAPC-7: the Settings tabs and the Controls list. */
+#desk-tabs { display: flex; gap: 0.35rem; margin-bottom: 0.6rem; }
+#desk-tabs [aria-selected="true"] { outline: 2px solid #ffb020; font-weight: 700; }
+#desk-tab-controls[hidden], #desk-tab-display[hidden] { display: none; }
+.desk-key-row { display: grid; grid-template-columns: minmax(0, 1fr) 4rem 14rem; align-items: center; gap: 0.6rem; margin: 0 0 0.2rem; text-align: left; font-size: 0.85rem; }
+.desk-key-row button { margin: 0; padding: 0.15rem 0.5rem; }
+.desk-key-row kbd { border: 1px solid currentColor; border-radius: 5px; text-align: center; font: 700 0.8rem system-ui, sans-serif; padding: 0.05rem 0.2rem; }
+
+/* R4-CAPC-8: the Seed Vault tray and carrying a seedling. */
+.desk-seed-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.3rem; margin-bottom: 0.35rem; }
+#desk-seeds .desk-seed { display: flex; flex-direction: column; align-items: center; margin: 0; padding: 0.25rem; font: inherit; font-size: 0.72rem;
+  color: inherit; background: rgba(127, 127, 127, 0.12); border: 1px dashed rgba(127, 127, 127, 0.7); border-radius: 8px; cursor: grab; touch-action: none; }
+#desk-seeds .desk-seed:disabled { opacity: 0.55; cursor: default; }
+#desk-seed-store { width: 100%; margin: 0; padding: 0.25rem; font-size: 0.78rem; }
+.desk-seed-say:empty { display: none; }
+#desk-seed-ghost { position: fixed; z-index: 950; transform: translate(-50%, -50%); font-size: 1.8rem; pointer-events: none; }
+#pc-stage #plot-grid .plot-tile, .desk-seed { user-select: none; -webkit-user-select: none; }
+body.desk-carrying, body.desk-carrying * { cursor: grabbing !important; }
+body.desk-carrying-plot #desk-seeds { outline: 3px dashed #ffb020; }
+body.desk-carrying-seed #plot-grid .plot-bare { outline: 3px dashed #ffb020; outline-offset: -3px; }
+
+/* R4-CAPC-9: the stacked trend graphs, only on very wide windows. */
+#pc-side > #desk-graphs { display: none; }
+@media (min-width: 1701px) { #pc-side > #desk-graphs { display: block; } }
+#desk-graphs .desk-graph-title { display: flex; justify-content: space-between; font-size: 0.8rem; }
+#desk-graphs svg { display: block; width: 100%; height: 3.5rem; margin-bottom: 0.4rem; background: rgba(127, 127, 127, 0.1); border-radius: 6px; }
+#desk-graphs polyline { fill: none; stroke: #2e9e5b; stroke-width: 2; vector-effect: non-scaling-stroke; }
+#desk-graphs .desk-graph-note { font-size: 0.7rem; opacity: 0.7; }
+
+/* R4-CAPC-10: the cursor's ring and its trail of the last minute. */
+#pc-stage #plot-grid > .plot-tile { position: relative; }
+.desk-ring, .desk-trail { position: absolute; pointer-events: none; }
+.desk-ring { inset: 6%; border: 2px solid rgba(255, 255, 255, 0.75); border-radius: 50%; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35); }
+.desk-trail { left: 8%; bottom: 8%; width: 16%; aspect-ratio: 1; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45); }
+.desk-trail-1 { opacity: 0.85; }
+.desk-trail-2 { opacity: 0.55; }
+.desk-trail-3 { opacity: 0.3; }

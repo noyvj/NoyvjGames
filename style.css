@@ -31,6 +31,11 @@ body {
   text-shadow: 0 0 40px rgba(120, 150, 255, 0.25);
 }
 
+/* long one-word page titles (Achievements, Leaderboards) must fit a 320px screen */
+@media (max-width: 420px) {
+  #hub-header h1 { font-size: 1.75rem; letter-spacing: 0.12em; overflow-wrap: anywhere; }
+}
+
 #hub-tagline {
   opacity: 0.65;
   font-size: 0.95rem;
@@ -2911,4 +2916,121 @@ html[data-hub-reduced-motion="true"] .game-row-track, html[data-lite="true"] .ga
   transform: translate(-50%, -50%);
   font: 700 44px/1 system-ui, sans-serif;
   color: #9fe0c0;
+}
+
+/* Memory Archivist: registered by scripts/register_game.py; colours from games/memory-archivist/register.json. */
+.title-card-thumb--memory-archivist {
+  --thumb-glow: #7fe3d4;
+  background: radial-gradient(circle at 50% 45%, #7fe3d433 0 30%, transparent 31%), linear-gradient(160deg, #141a36 0%, #05060c 100%);
+}
+.title-card-thumb--memory-archivist::before {
+  content: "M";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #7fe3d4;
+}
+
+/* Anomaly Catalogue: registered by scripts/register_game.py; colours from games/anomaly-catalogue/register.json. */
+.title-card-thumb--anomaly-catalogue {
+  --thumb-glow: #a9c8ff;
+  background: radial-gradient(circle at 50% 45%, #a9c8ff33 0 30%, transparent 31%), linear-gradient(160deg, #1b2030 0%, #0b0d12 100%);
+}
+.title-card-thumb--anomaly-catalogue::before {
+  content: "A";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #a9c8ff;
+}
+
+/* Food Bank: registered by scripts/register_game.py; colours from games/food-bank/register.json. */
+.title-card-thumb--food-bank {
+  --thumb-glow: #ffcf7a;
+  background: radial-gradient(circle at 50% 45%, #ffcf7a33 0 30%, transparent 31%), linear-gradient(160deg, #2a1f17 0%, #120e0b 100%);
+}
+.title-card-thumb--food-bank::before {
+  content: "F";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #ffcf7a;
+}
+
+/* Housing Board: registered by scripts/register_game.py; colours from games/housing-board/register.json. */
+.title-card-thumb--housing-board {
+  --thumb-glow: #f0c580;
+  background: radial-gradient(circle at 50% 45%, #f0c58033 0 30%, transparent 31%), linear-gradient(160deg, #2c241d 0%, #14110f 100%);
+}
+.title-card-thumb--housing-board::before {
+  content: "H";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #f0c580;
+}
+
+/* Shared Station: registered by scripts/register_game.py; colours from games/shared-station/register.json. */
+.title-card-thumb--shared-station {
+  --thumb-glow: #ffc86b;
+  background: radial-gradient(circle at 50% 45%, #ffc86b33 0 30%, transparent 31%), linear-gradient(160deg, #151a33 0%, #070912 100%);
+}
+.title-card-thumb--shared-station::before {
+  content: "S";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #ffc86b;
+}
+
+/* Saboteur Puzzle: registered by scripts/register_game.py; colours from games/saboteur-puzzle/register.json. */
+.title-card-thumb--saboteur-puzzle {
+  --thumb-glow: #7f9bd1;
+  background: radial-gradient(circle at 50% 45%, #7f9bd133 0 30%, transparent 31%), linear-gradient(160deg, #1a2233 0%, #080a14 100%);
+}
+.title-card-thumb--saboteur-puzzle::before {
+  content: "S";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #7f9bd1;
+}
+
+/* Tern Locker: registered by scripts/register_game.py; colours from games/keep-talking/register.json. */
+.title-card-thumb--keep-talking {
+  --thumb-glow: #8d9cf0;
+  background: radial-gradient(circle at 50% 45%, #8d9cf033 0 30%, transparent 31%), linear-gradient(160deg, #1c2448 0%, #0a0d1c 100%);
+}
+.title-card-thumb--keep-talking::before {
+  content: "T";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #8d9cf0;
+}
+
+/* Undersleep: registered by scripts/register_game.py; colours from games/undersleep/register.json. */
+.title-card-thumb--undersleep {
+  --thumb-glow: #f2c078;
+  background: radial-gradient(circle at 50% 45%, #f2c07833 0 30%, transparent 31%), linear-gradient(160deg, #2c2545 0%, #17131f 100%);
+}
+.title-card-thumb--undersleep::before {
+  content: "U";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #f2c078;
+}
+
+/* Terminal Logs: registered by scripts/register_game.py; colours from games/terminal-logs/register.json. */
+.title-card-thumb--terminal-logs {
+  --thumb-glow: #7ee8b2;
+  background: radial-gradient(circle at 50% 45%, #7ee8b233 0 30%, transparent 31%), linear-gradient(160deg, #0d211b 0%, #050b09 100%);
+}
+.title-card-thumb--terminal-logs::before {
+  content: "T";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #7ee8b2;
 }

@@ -98,6 +98,8 @@ def _build_state():
         state["first_close_trade_free"] = runstate.chain.first_close_trade_free
     if runstate.chain.rewind_used:
         state["rewind_used"] = True
+    if runstate.chain.station:  # R4-PL-2
+        state["scrap_station"] = True
     if runstate.chain.landfill:  # GH-26
         state["landfill"] = {"rigs": runstate.chain.landfill_rigs, "dug": runstate.chain.landfill_dug}
     if runstate.chain.ledger:
@@ -195,6 +197,7 @@ LOAD_CHECKS = (
     ("lab_bay", "Remanufacturing Bay", 0),
     ("autopilot", "Autopilot", None),
     ("landfill", "Landfill mining", None),
+    ("scrap_station", "Scrap station", False),
     ("juggle", "Two-chain juggling", None),
 )
 load_report = []  # [(name, "reset" | "repaired")] from the most recent load

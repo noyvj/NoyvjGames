@@ -72,10 +72,6 @@ I wrote them from fetched page summaries, not whole pages, so a skim by you is t
 
 I cannot hear audio, so only you can judge it. Say "yes" if the tones are fine as they are. Otherwise say what to change in a comment: too loud or too quiet, too sharp or too dull, which cue (gate click, patch tone, bell, hum) or which game, and whether the Lighthouse hum should stay on by default.
 
-### Se1. Google Search Console token (TODO Y-8, action for you)
-
-The sitemap, robots file and per-game JSON-LD are done; the last step needs a verification token only you can get. Sign in to Google Search Console with your own account, add `https://noyvj.github.io/NoyvjGames/` as a property, choose the HTML-tag or HTML-file method and paste the token (or the file name) here. Say "later" to leave it parked.
-
 ### La8. Chronicle: three new draft sets (History of Computing with 8 claims, Ancient Greece with 7, History of Food with 3) have three sources per claim. Once they are built, will you skim them on `games/chronicle/review.html` and say which count as reviewed?
 
 Recommended: yes. Mark Computing and Greece reviewed if the wording looks fair, and keep Food as a draft until it has more than 3 events. Say "later" to leave all three as drafts.
@@ -292,10 +288,6 @@ Recommended: yes, perk runs are tagged as assisted and would otherwise earn noth
 
 Recommended: yes, adjust after playtesting.
 
-### Dr8. GI-27 is on hold because it overlaps the new Legacy Points. Drop it?
-
-Recommended: yes, unless you can say what it should add.
-
 ### LL1. Last Line: play it (not on the hub yet, open games/last-line/ on a local server). Does the difficulty feel right? Bows alone stop being enough around gardens 6 to 9.
 
 Recommended: fine as it is unless it feels unfair to you.
@@ -377,10 +369,6 @@ Recommended: yes.
 
 Recommended: yes.
 
-### Th10. May Thaw's research item GG-3 come off hold, with 1 credit per finished ladder run or Cold Case and upgrades costing 1, 2, 2 and 3?
-
-Recommended: yes.
-
 ### Au1. Thirteen games had promised "no sound". They now have the optional chimes too, off by default, and the wording says no sound unless you turn it on. Keep them?
 
 Recommended: yes.
@@ -416,3 +404,168 @@ Recommended: yes.
 ### Dg1. Derelict Garden: the "Moss Approves" achievement needs 1,000 fixture placements, far more than finishing the game takes. Lower it to 200?
 
 Recommended: yes.
+
+### Mr1. Memory Archivist: after you have played a bank or two, should later banks give fewer direct "after:" clues if it feels too easy?
+
+Recommended: yes, but only after playing.
+
+### An1. Anomaly Catalogue: floors open at 3 of 4 rooms, as the plan says (your usual rule is everything open). Keep that?
+
+Recommended: yes.
+
+### Fb1. Food Bank: should trying a food a household cannot eat keep counting against "Allergy Safe" until that week is restarted?
+
+Recommended: yes.
+
+### Fb2. Food Bank: seasons stay locked until four weeks of the one before are covered. Keep that?
+
+Recommended: yes.
+
+### Hb1. Housing Board: should a fillable empty home always block acceptance unless marked "may be held"?
+
+Recommended: yes, otherwise doing little often passes.
+
+### Hb2. Housing Board: the chapter facts mix England, EU and US figures. Keep that until country settings exist?
+
+Recommended: yes.
+
+### TL1. The two-player game listed as Keep Talking is called Tern Locker (not on the hub yet). Keep the name?
+
+Recommended: yes.
+
+### TL2. Tern Locker: the "Together" achievements can be earned alone by using two screens. OK?
+
+Recommended: yes, so nobody needs a second person to reach 100%.
+
+### US1. Undersleep (not on the hub yet): you can retire a character after 14 days, not the 30 the plan said. Keep 14?
+
+Recommended: yes, 30 days is a long grind for one badge.
+
+### US2. Undersleep: a story hands over to the next person only after two of your own days. Keep that?
+
+Recommended: yes.
+
+### DS1. Dream game: open the building spike (planning/dg-spike/) on your iPhone, tap Measure and tell me the numbers. Done?
+
+Recommended: do it when you have a minute; only simulated timing exists so far.
+
+### DK1. Dream game: keep the keeper names Bram, Sorrel, Odile, Teasel, Fitch and Wenna, and Tend for the caretaker?
+
+Recommended: yes.
+
+### DK2. Dream game: the settlers left because they asked too much of the caretaker. Is that the reason you want?
+
+Recommended: yes; it ties the leaving to the character you bring back.
+
+### DK3. Dream game: at the end, should the caretaker get its own choice (tend again, join the town or rest) instead of simply mending?
+
+Recommended: yes.
+
+### DK4. Dream game: Fitch opens the caretaker without asking, which touches consent. Swap it for a gentler mistake (losing one of its parts)?
+
+Recommended: yes.
+
+### DH1. Dream game: keep fight medals on a separate optional shelf, so 100% never needs a fight?
+
+Recommended: yes.
+
+### DH2. Dream game: in a fight, do the keepers help you (rather than you going alone with tools they make)?
+
+Recommended: yes.
+
+### DH3. Dream game: is switching a machine off enough of a fight (no breaking machines for extra parts)?
+
+Recommended: yes.
+
+### DM1. Dream game: mines keep producing for 72 hours while you are away. Generous enough?
+
+Recommended: yes.
+
+### DM2. Dream game: you can swap a building specialisation later for a small cost. OK?
+
+Recommended: yes.
+
+### DM3. Dream game: Insight does not come from endless practice, so the skill tree stays finite and completable. OK?
+
+Recommended: yes.
+
+### PY1. Offline play: the site now downloads about 14 MB of Python the first time anyone visits, even if they only look at the hub (skipped when the browser asks to save data). Keep that?
+
+Recommended: no, fetch it only once someone opens a game, which is lighter for visitors.
+
+### LX9. Lexis: planets 4 and 5 accept synonyms as answers. Should planets 1 to 3 do the same?
+
+Recommended: yes, so all five worlds judge answers the same way.
+
+### TG1. Terminal Logs (not on the hub yet): the story has one gentle loss off screen, where the navigator's tether parts during a repair. Keep it?
+
+Recommended: yes.
+
+### FR1. Friends: a "hint nudge" from a friend only tells you they are cheering you on; it does not open a hint inside the game. Should it open the next in-game hint instead?
+
+Recommended: no, keep it as a plain nudge.
+
+### FR2. Friends: the items you can give are one "keepsake" per game, unlocked by your own achievements there. Are those the right items?
+
+Recommended: yes.
+
+### FR3. Friends: the shared community bar aims for 300 play days a month. Keep 300?
+
+Recommended: yes, and lower it later if it never fills.
+
+### FR4. Friends: the Terms page gained paragraphs describing board groups, nudges, keepsakes and the community bar. Have you read them and are you happy for them to go live on your next push?
+
+Recommended: read them before pushing.
+
+### LX10. Lexis: the sender descriptions on the Evidence board for planets 2 and 3 are a draft. Happy with them as written?
+
+Recommended: yes, unless one reads oddly when you play it.
+
+### SG5. Signal now has a hint ladder. Should using a hint affect your daily streak?
+
+Recommended: no, hints stay free; the site's rule is that nothing is lost.
+
+### QA9. The main list is down to the QA section, which you said to leave until closing time. Is it closing time, so I should start the code review, bug check, cleanup and load-time passes?
+
+Recommended: yes.
+
+### CO1. Canopy co-op: partners do not see each other's usernames. Keep them hidden?
+
+Recommended: yes.
+
+### CO2. Canopy saves now count towards the site median with no separate opt-in (only the combined figure is shown, and the Terms page says so). Is that acceptable?
+
+Recommended: yes, it works like the existing community comparisons; say no if you want an opt-in switch.
+
+### HE1. Herd on phones: swiping a lever card to buy it is built but switched off until you turn it on in the game. Should it stay that way?
+
+Recommended: yes, so nothing is bought by an accidental swipe.
+
+### TD1. Tide on phones: you can now drag either a seawall or a wetland onto the coast, and both count the same as one Adaptation unit. Is that all right?
+
+Recommended: yes, they differ only in how they look, so no balance changes.
+
+### CN1. Continuum's new low-power flat map on phones uses simple placeholder drawings. Is that good enough for now, or do you want them restyled?
+
+Recommended: good enough for now; say restyle if the look matters for the assessment.
+
+### GD1. Grid: splitting every round into a winter and a summer half (idea GR-4) would change the balance of the whole game. Should I build it, and only as an optional mode?
+
+Recommended: yes, as an optional mode, so current saves and scores are unaffected.
+
+### GD2. Grid: fault tracing (idea PG-17) adds a small "something flickered, check three instruments, name the cause" puzzle. Should it be optional, with a bonus and no penalty for skipping?
+
+Recommended: yes.
+
+### GD3. Grid: equippable parts for each plant, three slots, unlocked at fixed milestones (idea PG-20). Should the parts change the numbers, or only the look?
+
+Recommended: small number changes, since you like looter-style choices, with a switch to turn the effects off.
+
+### GD4. Grid: a Continental Grid endgame where several regions run together and numbers reach billions (idea PG-22). Build it as a separate mode that unlocks after finishing a normal game?
+
+Recommended: yes.
+
+### NY1. Many ideas on the next list are marked "needs you" because they change how a game plays (for example Canopy's river, roads, regrowth and Mars level). Should I build them without asking about each one, always as an optional mode or switch that is off until the player turns it on?
+
+Recommended: yes. Current saves, scores and achievements stay as they are, and you can drop any you dislike after trying it.
+

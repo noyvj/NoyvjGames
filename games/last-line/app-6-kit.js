@@ -93,11 +93,34 @@
   ];
   A.TUTORIAL_STEPS = TUTORIAL_STEPS;
   A.initTutorial = function () {
+    // On a phone the plinth list lives in the bottom sheet, so the step about plinths points there.
+    if (A.isPhone()) TUTORIAL_STEPS.forEach(function (s) { if (s.selector === "#pad-panel") s.selector = "#pad-sheet"; });
     if (window.GameTutorial) window.GameTutorial.init(TUTORIAL_STEPS, { gameId: "last-line" });
+  };
+
+  // ---- difficulty (shared/difficulty.js): the page remembers the choice, the engine applies it ----
+  var DIFF_GAME = "last-line";
+  var DIFF_TEXT = {
+    easy: "Half as many lives again, so more can slip past before the line falls or a star is lost.",
+    normal: "The game as designed.",
+    hard: "A quarter fewer lives, so the second star leaves less room."
+  };
+  var DIFF_NOTE = "A run that has not started changes at once; otherwise it applies from the next run or garden. Gold, enemies and the hedge never change, " +
+    "so every garden can be held with three stars on every level.";
+  A.sendDifficulty = function () {
+    if (!window.NoyvjDifficulty || !A.engine || !A.view) return;
+    var level = window.NoyvjDifficulty.get(DIFF_GAME);
+    if (level !== A.view.difficulty || (A.view.run.wave === 1 && !A.view.run.built && level !== A.view.run.difficulty)) {
+      A.send({ action: "difficulty", level: level });
+    }
   };
 
   A.wireKit = function () {
     ["achievements", "changelog", "info-page"].forEach(function (name) { A.wirePanelToggle(name + "-toggle-button", name + "-panel"); });
+    if (window.NoyvjDifficulty) {
+      window.NoyvjDifficulty.mount("#difficulty-slot", { game: DIFF_GAME, collapsible: true, descriptions: DIFF_TEXT, note: DIFF_NOTE });
+      window.NoyvjDifficulty.onChange(function (d) { if (d.game === DIFF_GAME) A.sendDifficulty(); });
+    }
   };
   A.renderers.push(renderInfo, renderAchievements);
 })();

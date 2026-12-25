@@ -5,6 +5,7 @@
 const DRIFT_PY_MODULES = [
   "drift_runstate.py",
   "drift_rules.py",
+  "drift_civics.py",
   "drift_model_region.py",
   "drift_regional.py",
   "drift_trendgraph.py",
@@ -13,6 +14,7 @@ const DRIFT_PY_MODULES = [
   "drift_achievements.py",
   "drift_pages.py",
   "drift_ledger.py",
+  "drift_desktop.py",
   "drift_calendar.py",
   "drift_collection.py",
   "drift_undo.py",
@@ -31,6 +33,7 @@ const DRIFT_PY_MODULES = [
   "drift_grants.py",
   "drift_advisors.py",
   "drift_decisions.py",
+  "drift_community.py",
   "drift_legacy.py",
   "drift_mentor.py",
   "drift_dual.py",
@@ -52,6 +55,31 @@ const weeklyReady = new Promise((resolve) => {
   tag.onerror = () => resolve();
   document.head.appendChild(tag);
 });
+
+// AN-17 (shared/difficulty.js): Easy adds a capacity tip (drift_assist.py), Hard leaves out the forecast and ROI boxes
+// (style-3-panels.css). Page only: no number, medal or save field changes. Legacy's Hard Mode is a separate rules option.
+function driftWatchDifficulty() {
+  const api = window.NoyvjDifficulty;
+  if (!api) return;
+  const ui = api.mount("#difficulty-slot", {
+    game: "drift", collapsible: true,
+    descriptions: {
+      easy: "A tip says how much more capacity would cover everyone expected. It does not tag your run.",
+      normal: "The game as designed.",
+      hard: "No capacity planning forecast and no investment return box: judge the next rounds yourself.",
+    },
+    note: "Easy and Hard change only the help you see: no number, best or achievement changes. " +
+      "Difficulty tiers and Legacy's Hard Mode are separate and do change the rules.",
+  });
+  if (window.NOYVJ_LAYOUT === "pc" && ui) ui.element.querySelector("details").open = false; // the Desktop page does not scroll
+  function mark() { document.documentElement.setAttribute("data-drift-difficulty", api.get("drift")); }
+  api.onChange(function (d) {
+    if (d.game !== "drift") return;
+    mark();
+    window.pyodide.globals.get("render")();
+  });
+  mark();
+}
 
 async function main() {
   const pyodide = await loadPyodide();
@@ -88,6 +116,7 @@ async function main() {
   window.CHANGELOG_JSON = changelogJson;
   await weeklyReady;
   await pyodide.runPythonAsync(code);
+  driftWatchDifficulty();
 
   if (window.GameTutorial) {
     GameTutorial.init(window.DRIFT_PC_TUTORIAL_STEPS || DRIFT_TUTORIAL_STEPS, { gameId: "drift" });

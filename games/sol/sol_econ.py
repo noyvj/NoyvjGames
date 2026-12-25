@@ -5,9 +5,10 @@ import math
 from js import document
 
 import sol_runstate as runstate
+from sol_ft import EXPRESS_RESEARCH_SHARE, factor, home_world, prefs, state as ft_state
 from sol_rules import (
     CLOSE_CALL_FLOOR, CLOSE_CALL_RECOVERY, LOW_ECOLOGY_PENALTY_MULTIPLIER, LOW_ECOLOGY_THRESHOLD, PLANETS,
-    PLANET_DISPLAY_NAMES, RESEARCH_FUND_COST, RESEARCH_NODES, RESEARCH_NODE_BY_ID, RESEARCH_TIERS,
+    PLANET_DISPLAY_NAMES, FORK_NODES, RESEARCH_FORKS, RESEARCH_FORK_SWAP_SHARE, RESEARCH_FUND_COST, RESEARCH_NODES, RESEARCH_NODE_BY_ID, RESEARCH_TIERS,
     TERRAFORM_BASE_RATE_PER_SEC, TERRAFORM_ECOLOGY_THRESHOLD, TRADE_ROUTE_RESTORE_PER_SEC, TRAVEL_BUTTON_ID,
     _cost_growth, _ecology_low_seen, _ecology_zero_seen, _sandbox_active, planet_state, prestige_has,
     prestige_multiplier, researched_nodes,
@@ -42,9 +43,19 @@ def _yield_multiplier():
 def research_node_cost(node):
     if _sandbox_active():
         return 0
+    cost = node["cost"]
+    if ft_state["opening"] == "express" and node["tier"] == 0:
+        cost = math.ceil(cost * EXPRESS_RESEARCH_SHARE)  # R4-PS-9
     if prestige_has("deep_research"):
-        return math.ceil(node["cost"] / 1.5)
-    return node["cost"]
+        return math.ceil(cost / 1.5)
+    return cost
+
+
+def fork_swap_cost(node):
+    """R4-SO-4: the fee to swap a fork to this side (free in the sandbox)."""
+    if _sandbox_active():
+        return 0
+    return math.ceil(node["cost"] * RESEARCH_FORK_SWAP_SHARE)
 
 
 def research_node_status(node):
@@ -87,6 +98,10 @@ def _clean_researched_nodes(candidates):
             if any(req not in wanted for req in node["requires"]) or (prior_final and prior_final not in wanted):
                 wanted.discard(node_id)
                 changed = True
+    for node_id in [n for n in wanted if RESEARCH_NODE_BY_ID[n].get("fork_other") in wanted]:
+        fork = next(f for f in RESEARCH_FORKS if f["id"] == RESEARCH_NODE_BY_ID[node_id]["fork"])
+        if node_id != fork["sides"][0][0]:
+            wanted.discard(node_id)  # R4-SO-4: a tampered save with both sides keeps side A only
     return wanted
 
 
@@ -146,23 +161,27 @@ def _machinery_discount():
     return base * (1.0 - research_effect("machinery_discount")) * scarcity_cost()
 
 
-def generator_cost(planet):
+def generator_cost(planet, extra=0):
+    """The price of the next one (`extra`: of the one after that many more)."""
     if _sandbox_active():
         return 0
     cfg = PLANETS[planet]
-    count = planet_state[planet]["generator_count"]
+    count = planet_state[planet]["generator_count"] + extra
     return math.ceil(
         cfg["generator_base_cost"] * (_cost_growth(cfg, "generator_cost_growth") ** count) * _machinery_discount()
+        * factor("generator_cost", planet)
     )
 
 
-def recycler_cost(planet):
+def recycler_cost(planet, extra=0):
+    """The price of the next one (`extra`: of the one after that many more)."""
     if _sandbox_active():
         return 0
     cfg = PLANETS[planet]
-    count = planet_state[planet]["recycler_count"]
+    count = planet_state[planet]["recycler_count"] + extra
     return math.ceil(
         cfg["recycler_base_cost"] * (_cost_growth(cfg, "recycler_cost_growth") ** count) * _machinery_discount()
+        * factor("recycler_cost", planet)
     )
 
 
@@ -173,24 +192,49 @@ def trade_route_cost(planet, destination):
     count = planet_state[planet]["trade_routes"].get(destination, 0)
     return math.ceil(
         cfg["trade_route_base_cost"] * (cfg["trade_route_cost_growth"] ** count)
-        * (1.0 - research_effect("route_discount"))
+        * (1.0 - research_effect("route_discount")) * factor("route_cost", planet)
     )
 
 
-def sky_city_local_cost(planet):
+def sky_city_local_cost(planet, extra=0):
     if _sandbox_active():
         return 0
     cfg = PLANETS[planet]
-    count = planet_state[planet]["sky_city_count"]
+    count = planet_state[planet]["sky_city_count"] + extra
     return math.ceil(cfg["sky_city_local_base_cost"] * (cfg["sky_city_local_cost_growth"] ** count))
 
 
-def sky_city_mars_cost(planet):
+def sky_city_mars_cost(planet, extra=0):
     if _sandbox_active():
         return 0
     cfg = PLANETS[planet]
-    count = planet_state[planet]["sky_city_count"]
+    count = planet_state[planet]["sky_city_count"] + extra
     return math.ceil(cfg["sky_city_mars_base_cost"] * (cfg["sky_city_mars_cost_growth"] ** count))
+
+
+PURCHASE_CAP = 200  # the most "Max" buys in one press
+
+
+def purchase_plan(planet, kind):
+    """(how many, total local cost) for one press of a building's Buy button, by the amount chosen (R4-SO-14).
+    One and Ten are all or nothing; Max is as many as can be paid for now (at least the price of one is shown)."""
+    price = {"generator": generator_cost, "recycler": recycler_cost, "sky": sky_city_local_cost}[kind]
+    step = prefs["buy_step"]
+    if step == 1:
+        return 1, price(planet)
+    if step > 1:
+        return step, sum(price(planet, i) for i in range(step))
+    have = planet_state[planet]["resource_count"]
+    mars = planet_state["Mars"]["resource_count"]
+    count = total = mars_total = 0
+    while count < PURCHASE_CAP:
+        next_total = total + price(planet, count)
+        if kind == "sky":
+            mars_total += sky_city_mars_cost(planet, count)
+        if next_total > have or (kind == "sky" and mars_total > mars):
+            break
+        total, count = next_total, count + 1
+    return (count, total) if count else (1, price(planet))
 
 
 def research_fund_cost():
@@ -224,7 +268,7 @@ def terraform_rate(planet):
     if health < TERRAFORM_ECOLOGY_THRESHOLD:
         return 0.0
     return (TERRAFORM_BASE_RATE_PER_SEC * (health / 100) * anomaly_factor("terraform") * megaproject_factor("terraform")
-            * scarcity_terraform())
+            * scarcity_terraform() * factor("terraform", planet))
 
 
 def update_resource_display(planet):
@@ -233,9 +277,27 @@ def update_resource_display(planet):
     # the floored display lag a whole unit behind the real total. A tiny
     # epsilon nudge keeps the display honest without affecting real progress.
     state = planet_state[planet]
-    document.getElementById(_dom_id(planet, "resource-count")).innerText = str(
-        math.floor(state["resource_count"] + 1e-9)
-    )
+    value = math.floor(state["resource_count"] + 1e-9)
+    element = document.getElementById(_dom_id(planet, "resource-count"))
+    if runstate.compact_numbers and value >= 1000:
+        number, word = compact_parts(value)
+        element.innerText = number + " "
+        unit = document.createElement("span")
+        unit.className = "num-unit"
+        unit.innerText = word
+        element.appendChild(unit)
+    else:
+        element.innerText = str(value)
+
+
+def compact_parts(value):
+    """4200000 -> ("4.2", "million"). Rounds down, so it never shows more than you have."""
+    for size, word in ((10 ** 15, "quadrillion"), (10 ** 12, "trillion"), (10 ** 9, "billion"), (10 ** 6, "million"),
+                       (10 ** 3, "thousand")):
+        if value >= size:
+            tenths = int(value) * 10 // size
+            return f"{tenths // 10}.{tenths % 10}", word
+    return str(value), ""
 
 
 def update_generator_display(planet):
@@ -245,8 +307,10 @@ def update_generator_display(planet):
     document.getElementById(_dom_id(planet, "generator-rate")).innerText = str(
         state["generator_count"] * cfg["generator_rate"]
     )
+    count, total = purchase_plan(planet, "generator")
+    what = cfg["generator_singular"] if count == 1 else f"{count} {cfg['generator_plural']}"
     document.getElementById(_dom_id(planet, "buy-generator-button")).innerText = (
-        f"Buy {cfg['generator_singular']} ({generator_cost(planet)} {cfg['resource_name']})"
+        f"{what} ({total} {cfg['resource_name']})"
     )
 
 
@@ -261,8 +325,10 @@ def update_ecology_display(planet):
     document.getElementById(_dom_id(planet, "recycler-rate")).innerText = str(
         round(state["recycler_count"] * cfg["recycler_restore_per_sec"], 2)
     )
+    count, total = purchase_plan(planet, "recycler")
+    what = "Recycler" if count == 1 else f"{count} Recyclers"
     document.getElementById(_dom_id(planet, "buy-recycler-button")).innerText = (
-        f"Build Recycler ({recycler_cost(planet)} {cfg['resource_name']})"
+        f"{what} ({total} {cfg['resource_name']})"
     )
 
     status = document.getElementById(_dom_id(planet, "ecology-status"))
@@ -299,9 +365,9 @@ def update_trade_display(planet):
 
     button = document.getElementById(_dom_id(planet, "buy-trade-route-button"))
     if destination:
-        button.innerText = f"Build Trade Route ({trade_route_cost(planet, destination)} {cfg['resource_name']})"
+        button.innerText = f"Route ({trade_route_cost(planet, destination)} {cfg['resource_name']})"
     else:
-        button.innerText = "No destination available"
+        button.innerText = "Unavailable"
 
 
 def update_sky_city_display(planet):
@@ -314,9 +380,11 @@ def update_sky_city_display(planet):
 
     document.getElementById(_dom_id(planet, "sky-city-count")).innerText = str(state["sky_city_count"])
     document.getElementById(_dom_id(planet, "sky-city-bonus")).innerText = str(bonus_pct)
+    count, total = purchase_plan(planet, "sky")
+    what = "City" if count == 1 else f"{count} Cities"
+    mars = sum(sky_city_mars_cost(planet, i) for i in range(count))
     document.getElementById(_dom_id(planet, "buy-sky-city-button")).innerText = (
-        f"Build Sky City ({sky_city_local_cost(planet)} {cfg['resource_name']} "
-        f"+ {sky_city_mars_cost(planet)} {PLANETS['Mars']['resource_name']})"
+        f"{what} ({total} {cfg['resource_name']} + {mars} {PLANETS['Mars']['resource_name']})"
     )
 
 
@@ -403,24 +471,64 @@ _research_node_buttons = []
 def update_research_node_flags():
     """PC-17: refresh only the `disabled` flag of each available research
     node's button from the current Iron, never the rows themselves."""
+    if runstate.total_ticks % 10 == 0:
+        update_research_fork_list()  # fork prices are checked once a second
     if not _research_node_buttons:
         return
-    earth_iron = planet_state["Earth"]["resource_count"]
+    earth_iron = planet_state[home_world()]["resource_count"]
     for button, node in _research_node_buttons:
         want = earth_iron < research_node_cost(node)
         if bool(button.disabled) != want:
             button.disabled = want
 
 
+def update_research_fork_list():
+    """R4-SO-4: every fork whose branch is researched, with Choose / Swap buttons (shown after its level too)."""
+    container = document.getElementById("research-fork-list")
+    container.innerHTML = ""
+    earth_iron = planet_state[home_world()]["resource_count"]
+    currency = PLANETS[home_world()]["resource_name"]
+    shown = 0
+    for node in FORK_NODES:
+        if node["requires"][0] not in researched_nodes:
+            continue
+        shown += 1
+        owned = node["id"] in researched_nodes
+        swap = node["fork_other"] in researched_nodes
+        row = document.createElement("div")
+        row.className = "research-node research-fork " + ("research-node--researched" if owned else "research-node--available")
+        title = document.createElement("p")
+        title.className = "research-node-name"
+        title.innerText = node["name"] + (" (chosen)" if owned else "")
+        row.appendChild(title)
+        detail = document.createElement("p")
+        detail.className = "research-node-detail"
+        other = RESEARCH_NODE_BY_ID[node["fork_other"]]["name"]
+        detail.innerText = _research_effect_text(node) + ("" if owned else f" (instead of {other})")
+        row.appendChild(detail)
+        if not owned:
+            cost = fork_swap_cost(node) if swap else research_node_cost(node)
+            button = document.createElement("button")
+            button.type = "button"
+            button.className = "secondary research-node-button"
+            button.innerText = f"{'Swap' if swap else 'Choose'} ({cost} {currency})"
+            button.setAttribute("data-node", node["id"])
+            button.disabled = earth_iron < cost
+            row.appendChild(button)
+        container.appendChild(row)
+    container.hidden = shown == 0
+
+
 def update_research_node_list():
     """U10: the current level's nodes, one row each, in tree order."""
+    update_research_fork_list()  # R4-SO-4
     container = document.getElementById("research-node-list")
     container.innerHTML = ""
     del _research_node_buttons[:]
     tier_index = runstate.completed_tiers
     if tier_index >= len(RESEARCH_TIERS):
         return
-    earth_iron = planet_state["Earth"]["resource_count"]
+    earth_iron = planet_state[home_world()]["resource_count"]
     for node in RESEARCH_NODES:
         if node["tier"] != tier_index:
             continue
@@ -446,7 +554,7 @@ def update_research_node_list():
             button = document.createElement("button")
             button.type = "button"
             button.className = "secondary research-node-button"
-            button.innerText = f"Research ({cost} Iron)"
+            button.innerText = f"Research ({cost} {PLANETS[home_world()]['resource_name']})"
             button.setAttribute("data-node", node["id"])
             button.disabled = status == "locked" or earth_iron < cost
             if status == "available":
@@ -489,7 +597,7 @@ def update_research_tree_display():
         name = document.createElement("button")
         name.type = "button"
         name.className = "research-tree-node-name research-tree-node-toggle"
-        name.innerText = ("▸ " if collapsed else "▾ ") + tier["name"]
+        name.innerText = ("▸ " if collapsed else "▾ ") + tier["name"].split()[0]
         name.setAttribute("data-tier", str(index))
         name.title = "Click to expand or collapse this tier"
         node.appendChild(name)

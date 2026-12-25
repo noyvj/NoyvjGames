@@ -1,0 +1,68 @@
+/* Last Line, phone layout only (a narrow window of the Classic page; the Desktop page never matches). */
+.pad-sheet { display: none; }
+@media (max-width: 640px) {
+  /* The Send wave bar: the whole bottom edge above the ad strip, under the thumb. */
+  html:not([data-layout="pc"]) { --send-bar: 4.4rem; }
+  html:not([data-layout="pc"]) #send-dock { position: fixed; left: 0; right: 0; bottom: 50px; height: var(--send-bar); z-index: 900; margin: 0;
+    padding: 0.35rem 0.5rem; background: var(--panel); border-top: 1px solid var(--line); }
+  html:not([data-layout="pc"]) #send-button { width: 100%; min-width: 0; min-height: 56px; font-size: 1.2rem; letter-spacing: 0.04em; border-radius: 14px; }
+
+  /* The sheet: a peek of plinths, the whole build panel once opened. */
+  html:not([data-layout="pc"]) .pad-sheet:not([hidden]) { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.2rem 0.4rem;
+    align-content: start; position: fixed; left: 0; right: 0; bottom: calc(50px + var(--send-bar)); z-index: 890; background: var(--panel);
+    border: 1px solid var(--edge); border-bottom: 0; border-radius: 14px 14px 0 0; box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.35); padding: 0.3rem 0.5rem; }
+  html:not([data-layout="pc"]) .pad-sheet .sheet-head { grid-column: 1; display: flex; align-items: center; gap: 0.5rem; }
+  html:not([data-layout="pc"]) .pad-sheet #sheet-chips { grid-column: 2; min-width: 0; }
+  .pad-sheet .pad-chips { display: flex; overflow-x: auto; margin: 0; padding-bottom: 0.2rem; }
+  .pad-sheet .pad-chip { flex: 0 0 3.6rem; min-height: 48px; }
+  .pad-sheet:not(.expanded) #sheet-title, .pad-sheet:not(.expanded) .sheet-body, .pad-sheet:not(.expanded) .sheet-range,
+    .pad-sheet:not(.expanded) .quick-chips { display: none !important; }
+  html:not([data-layout="pc"]) .pad-sheet.expanded:not([hidden]) { display: flex; flex-direction: column; max-height: 48vh; }
+  html:not([data-layout="pc"]) .pad-sheet.expanded .sheet-head { justify-content: space-between; flex-direction: row-reverse; }
+  .pad-sheet.expanded #sheet-chips { flex: none; }
+  .sheet-body { overflow-y: auto; min-height: 0; }
+  .sheet-body .pad-detail h3 { display: none; }
+  .sheet-body .pad-detail button { min-height: 48px; }
+  .sheet-body .shop-row button { width: 100%; }
+  html:not([data-layout="pc"]) .board-view { touch-action: pan-y; }
+  html:not([data-layout="pc"]) .minimap { top: 4px; bottom: auto; width: 34%; }    /* the sheet covers the foot of a tall view */
+
+  /* The garden takes the whole width, with little above it. */
+  html:not([data-layout="pc"]) #pad-panel { display: none; }
+  html:not([data-layout="pc"]) #game { padding-bottom: 12rem; }
+  html:not([data-layout="pc"]) .game-toolbar { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin: 0.2rem 0; padding: 3px; }
+  html:not([data-layout="pc"]) .game-toolbar > * { flex: 0 0 auto; }
+  html:not([data-layout="pc"]) #board-panel { padding: 0.2rem 0; border-left: 0; border-right: 0; border-radius: 0; margin: 0.3rem -0.4rem; }
+  html:not([data-layout="pc"]) #board-panel > :not(.board-wrap) { margin-left: 0.5rem; margin-right: 0.5rem; }
+  html:not([data-layout="pc"]) #board-heading, html:not([data-layout="pc"]) #board-sub { position: absolute; width: 1px; height: 1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+  html:not([data-layout="pc"]) .board-wrap { max-width: none; }
+  html:not([data-layout="pc"]) .board { border-left: 0; border-right: 0; border-radius: 0; }
+}
+@media (max-width: 640px) and (orientation: portrait) {
+  /* Zoomed in, the garden uses the height of the screen as well. */
+  html:not([data-layout="pc"]) .board-view.zoomed { height: max(100vw, calc(100vh - 17rem)); }
+}
+.wave-card { display: none; }
+@media (max-width: 640px) {
+  html:not([data-layout="pc"]) .wave-card:not([hidden]) { display: block; position: fixed; left: 0.5rem; right: 0.5rem; bottom: calc(50px + var(--send-bar) + 0.5rem);
+    z-index: 895; background: var(--panel); border: 3px double var(--ok); border-radius: 14px; padding: 0.5rem 0.7rem; touch-action: none;
+    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.35); }
+  .wave-card ul { margin: 0.2rem 0; padding-left: 1.1rem; }
+  .wave-card .note { margin: 0.1rem 0; font-size: 0.75rem; }
+  .wave-card button { width: 100%; }
+}
+@media (max-width: 640px) {
+  html:not([data-layout="pc"]) .quick-chips:not([hidden]) { display: flex; gap: 0.3rem; overflow-x: auto; padding: 0.3rem 0; flex: none; }
+  .quick-chip { flex: 1 0 auto; border-radius: 999px; font-size: 0.82rem; padding: 0.3rem 0.6rem; }
+}
+.ff-chip { display: none; }
+@media (max-width: 640px) {
+  html:not([data-layout="pc"]) .ff-chip:not([hidden]) { display: block; position: fixed; right: 0.5rem; bottom: calc(50px + var(--send-bar) + 0.5rem); z-index: 896;
+    min-width: 4.5rem; min-height: 48px; border-radius: 999px; font-weight: 800; border: 2px solid var(--focus); }
+}
+.sheet-range { display: none; }
+@media (max-width: 640px) {
+  html:not([data-layout="pc"]) .sheet-range { display: block; flex: none; margin: 0.3rem 0 0; font-size: 0.85rem; }
+  html:not([data-layout="pc"]) .board-view { -webkit-touch-callout: none; }
+}

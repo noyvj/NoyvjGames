@@ -1,0 +1,159 @@
+/* Dead Reckoning: the chart tools, the Desktop extras and the phone chart table. Colours come from style.css's variables. */
+
+/* ---- zoom and pan (chart-view.js) --------------------------------------------------------------- */
+.chart-tools { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.4rem; }
+.chart-tools button { min-width: 2.75rem; min-height: 2.75rem; padding: 0.2rem 0.6rem; }
+#chart-holder { position: relative; }
+#chart-holder.view-on { overflow: hidden; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+#chart-holder.view-on.zoomed { touch-action: none; cursor: grab; }
+.view-scale { position: absolute; left: 0.4rem; bottom: 0.4rem; display: flex; align-items: center; gap: 0.4rem; padding: 0.1rem 0.4rem;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 6px; font-size: 0.75rem; line-height: 1.4; pointer-events: none; }
+.view-scale i { display: block; height: 0.5rem; border: 2px solid var(--text); border-top: 0; }
+html[data-layout="pc"] #pc-stage > #chart-panel .chart-tools { flex: 0 0 auto; }
+
+/* ---- the chart menu and pencil fix marks -------------------------------------------------------- */
+.chart-menu { position: fixed; z-index: 1200; display: flex; flex-direction: column; gap: 0.2rem; min-width: 14rem; max-width: min(20rem, 92vw); padding: 0.4rem;
+  background: var(--panel); color: var(--text); border: 2px solid var(--edge); border-radius: 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); }
+.chart-menu p { margin: 0 0.3rem 0.2rem; font-size: 0.8rem; color: var(--muted); }
+.chart-menu button { text-align: left; min-height: 2.75rem; }
+.dr-pencil-cross { stroke: var(--text); stroke-width: 2.4; fill: none; stroke-linecap: round; }
+.dr-pencil-label { font-weight: 700; }
+
+/* ---- the readout under the cursor (chart-tools.js) ---------------------------------------------- */
+.hover-readout { min-height: 3em; margin: 0.3rem 0 0; font-variant-numeric: tabular-nums; }
+html[data-layout="pc"] #pc-stage > #chart-panel .hover-readout { flex: 0 0 auto; }
+
+/* ---- layers ------------------------------------------------------------------------------------- */
+.layers { margin-top: 0.4rem; }
+.layers summary { cursor: pointer; color: var(--accent); }
+.layer-list { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; padding: 0.3rem 0; }
+.layer-list label { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2rem; }
+html[data-layout="pc"] #pc-stage > #chart-panel .layers { flex: 0 0 auto; }
+#chart-holder.no-currents .dr-current, #chart-holder.no-wind .dr-wind, #chart-holder.no-hazards .dr-hazard,
+#chart-holder.no-grid .dr-grid, #chart-holder.no-labels .dr-chart .dr-label:not(.dr-pencil-label) { display: none; }
+
+/* ---- plan files --------------------------------------------------------------------------------- */
+.files-list { list-style: none; margin: 0.4rem 0; padding: 0; display: grid; gap: 0.3rem; }
+.file-row { display: flex; gap: 0.3rem; align-items: stretch; }
+.file-row .file-open { flex: 1 1 auto; display: flex; gap: 0.6rem; align-items: center; text-align: left; min-height: 3.6rem; }
+.file-thumb { width: 3.2rem; height: 3.2rem; flex: 0 0 auto; }
+.file-words { display: flex; flex-direction: column; font-size: 0.85rem; }
+.file-track { fill: none; stroke: var(--est); stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+.file-track-b { stroke: var(--est-b); stroke-dasharray: 30 20; }
+
+/* ---- the plan table ----------------------------------------------------------------------------- */
+#plan-table-button { margin: 0.2rem 0; }
+.plan-table { width: 100%; border-collapse: collapse; margin: 0.3rem 0; font-variant-numeric: tabular-nums; }
+.plan-table th { font-size: 0.8rem; color: var(--muted); text-align: left; padding: 0.15rem 0.2rem; }
+.plan-table td { padding: 0.15rem 0.2rem; }
+.plan-table input { width: 100%; min-width: 0; max-width: 6rem; min-height: 2.2rem; text-align: center; }
+.plan-table td button { min-width: 2.2rem; min-height: 2.2rem; padding: 0; }
+.plan-table tr.selected th { text-decoration: underline; font-weight: 800; color: var(--text); }
+
+/* ---- the tide table docked beside the chart ----------------------------------------------------- */
+html[data-layout="pc"] #pc-stage > #chart-panel.tide-open { position: relative; padding-right: 18.5rem; }
+.tide-dock { position: absolute; top: 0.6rem; right: 0.6rem; bottom: 0.6rem; width: 17rem; overflow-y: auto; z-index: 3; padding: 0.4rem 0.6rem;
+  background: var(--panel); border: 2px solid var(--edge); border-radius: 10px; font-size: 0.85rem; }
+.tide-dock-bar { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+.tide-dock h3 { margin: 0; font-size: 0.95rem; }
+.tide-dock table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+.tide-dock caption { text-align: left; font-weight: 700; }
+.tide-dock th, .tide-dock td { text-align: left; vertical-align: top; padding: 0.2rem 0.3rem; border-bottom: 1px solid var(--line); }
+.tide-dock th { white-space: nowrap; }
+.tide-dock tr.now { outline: 2px solid var(--accent); outline-offset: -2px; font-weight: 700; }
+
+@media print {
+  .tide-dock { display: none !important; }
+  html[data-layout="pc"] #pc-stage > #chart-panel.tide-open { padding-right: 0; } .chart-tools, .view-scale, .hover-readout { display: none !important; } }
+
+/* ---- the leg editor with its two wheels (leg-card.js), phone layout only ------------------------- */
+.leg-card { position: fixed; left: 0.4rem; right: 0.4rem; bottom: var(--leg-card-bottom, 50px); z-index: 160; max-width: 30rem; margin: 0 auto;
+  display: flex; flex-direction: column; gap: 0.3rem; padding: 0.4rem 0.6rem 0.5rem; background: var(--panel); color: var(--text);
+  border: 2px solid var(--edge); border-radius: 14px; box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.35); }
+.leg-card[hidden] { display: none; }
+.leg-card-bar, .leg-card-turn { display: flex; align-items: center; gap: 0.4rem; }
+.leg-card-bar h3 { flex: 1 1 auto; margin: 0; font-size: 1rem; text-align: center; }
+.leg-card button { min-width: 2.75rem; min-height: 2.75rem; }
+.leg-card-turn { justify-content: center; }
+.leg-card-turn input { width: 6rem; min-height: 2.75rem; font-size: 1.2rem; text-align: center; }
+.wheels { display: flex; gap: 0.6rem; }
+.wheel-col { flex: 1 1 0; min-width: 0; text-align: center; font-size: 0.8rem; color: var(--muted); }
+.wheel { position: relative; height: 132px; overflow-y: auto; overscroll-behavior: contain; scroll-snap-type: y mandatory; scrollbar-width: none;
+  border: 1px solid var(--line); border-radius: 10px; background: linear-gradient(transparent 44px, var(--surface) 44px, var(--surface) 88px, transparent 88px); }
+.wheel::-webkit-scrollbar { display: none; }
+.wheel::before, .wheel::after { content: ""; display: block; height: 44px; }
+.wheel-item { height: 44px; line-height: 44px; scroll-snap-align: center; font-size: 1.15rem; color: var(--muted); cursor: pointer; font-variant-numeric: tabular-nums; }
+.wheel-item.on { font-size: 1.6rem; font-weight: 800; color: var(--text); }
+html.leg-card-open body { padding-bottom: 420px; }      /* room to scroll anything out from behind the card */
+html.leg-card-open #story-toggle, html.leg-card-open #theme-toggle-floating { display: none !important; }
+@media print { .leg-card { display: none !important; } }
+
+/* ---- the chart table: a portrait phone's chart fills the screen and the plan is a bottom sheet (phone-view.js) ---- */
+html.chart-table #game { display: flex; flex-direction: column; padding-top: 0.4rem; }
+html.chart-table #game > .game-toolbar { order: -3; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin: 0; }
+html.chart-table #game > .game-toolbar > * { flex: 0 0 auto; }
+html.chart-table #game > .panel { order: -2; }
+html.chart-table #game > .play { order: -1; display: block; }
+html.chart-table #chart-panel { margin: 0.3rem -0.5rem 0.6rem; padding: 0.3rem 0.4rem; }
+html.chart-table #chart-holder { height: var(--table-chart, 55vh); }
+html.chart-table #chart-holder svg.dr-chart { width: 100%; height: 100%; max-height: none; }
+html.chart-table #chart-tools { flex-wrap: nowrap; overflow-x: auto; }
+html.chart-table #chart-tools > * { flex: 0 0 auto; }
+html.chart-table body { padding-bottom: calc(var(--sheet-bottom, 114px) + 72px); }
+.plan-sheet { position: fixed; left: 0; right: 0; bottom: var(--sheet-bottom, 50px); z-index: 145; background: var(--panel); color: var(--text);
+  border-top: 2px solid var(--edge); border-radius: 16px 16px 0 0; box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.3); }
+.plan-sheet > button { display: block; width: 100%; min-height: 3.25rem; border: 0; border-radius: 16px 16px 0 0; background: transparent; font-weight: 700; touch-action: none; }
+.plan-sheet > button::before { content: ""; display: block; width: 3rem; height: 4px; margin: 0 auto 0.35rem; border-radius: 2px; background: var(--edge); }
+.plan-sheet-body { max-height: 55vh; overflow-y: auto; overscroll-behavior: contain; padding: 0 0.5rem; }
+.plan-sheet-body[hidden] { display: none; }
+.plan-sheet-body .panel { margin: 0 0 0.6rem; }
+.plan-sheet-body .leg-undo-bar { bottom: 0; padding-left: 0.7rem; }
+html.chart-table #story-toggle, html.chart-table #theme-toggle-floating { display: none !important; }      /* they would sit on the chart */
+@media print { .plan-sheet { position: static; box-shadow: none; } .plan-sheet > button { display: none; } .plan-sheet-body, .plan-sheet-body[hidden] { display: block; max-height: none; } }
+.leg-card-bar { touch-action: none; cursor: grab; }
+.leg-card.at-start { top: 5rem; bottom: auto; }              /* R4-DEMO-8: slid to the top, under the floating save button */
+
+/* ---- R4-DEMO-9: a phone turned sideways. The chart takes the screen, the leg editor floats at one side. ---- */
+.leg-card-actions { display: flex; gap: 0.4rem; }
+.leg-card-actions button { flex: 1 1 0; }
+.land-only { display: none; }
+html.chart-table-land body { overflow: hidden; }
+html.chart-table-land #chart-panel { position: fixed; top: 0; left: 0; right: 0; bottom: 50px; z-index: 140; margin: 0; border-radius: 0; display: flex; flex-direction: column;
+  background: var(--bg); padding: 0.2rem 0.4rem; }
+html.chart-table-land #chart-holder { flex: 1 1 0; min-height: 0; height: auto; }
+html.chart-table-land #chart-panel > :not(#chart-holder):not(#chart-tools):not(#playback) { display: none; }
+html.chart-table-land #chart-tools { flex: 0 0 auto; justify-content: flex-start; margin: 0.2rem 0 0; padding-right: 0; }
+html.chart-table-land .plan-sheet { left: auto; width: min(20.4rem, 52vw); bottom: var(--sheet-bottom, 50px); }
+html.chart-table-land .plan-sheet.open { width: min(24rem, 70vw); z-index: 165; }
+html.chart-table-land .plan-sheet > button { min-height: 2.75rem; font-size: 0.8rem; }
+html.chart-table-land .plan-sheet > button::before { display: none; }
+html.chart-table-land .plan-sheet-body { max-height: calc(100vh - var(--sheet-bottom, 50px) - 3rem); }
+html.chart-table-land .leg-card { left: auto; right: 0.2rem; top: 0.2rem; bottom: auto; width: 20rem; max-width: 52vw; max-height: calc(100vh - var(--sheet-bottom, 50px) - 3.2rem); overflow-y: auto;
+  display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: 0.15rem 0.4rem; padding: 0.15rem 0.35rem; }
+html.chart-table-land .leg-card .wheel-col { line-height: 1.1; }
+html.chart-table-land .leg-card-actions button { white-space: nowrap; padding: 0.3rem 0.2rem; font-size: 0.85rem; }
+/* the chart moves over so that the floating editor does not hide it */
+html.chart-table-land.leg-card-open #chart-panel { padding-right: min(20.4rem, calc(52vw + 0.4rem)); }
+html.chart-table-land.leg-card-open.leg-card-at-start #chart-panel { padding-right: 0.4rem; padding-left: min(20.4rem, calc(52vw + 0.4rem)); }
+html.chart-table-land .leg-card[hidden] { display: none; }
+html.chart-table-land .leg-card.at-start { right: auto; left: 0.2rem; top: 0.2rem; }
+html.chart-table-land .leg-card-bar, html.chart-table-land .leg-card-actions { grid-column: 1 / -1; }
+html.chart-table-land .leg-card-turn { flex-direction: column; justify-content: flex-end; }
+html.chart-table-land .leg-card-turn input { width: 100%; }
+html.chart-table-land .land-only { display: block; }
+html.chart-table-land #save-widget, html.chart-table-land #mobile-hud-bar { display: none; }  /* both are back in "Page view" and in portrait */
+html.chart-table-land body.has-mobile-hud { padding-top: 0; }
+html.chart-table-land.leg-card-open #sail-dock { display: none; }                          /* the floating editor has its own Undo and Sail */
+@media print { html.chart-table-land #chart-panel { position: static; } }
+/* a very short sideways screen: the wheels show the chosen line and half of its neighbours */
+@media (orientation: landscape) and (max-height: 340px) {
+  html.chart-table-land .wheel { height: 88px; background: linear-gradient(transparent 22px, var(--surface) 22px, var(--surface) 66px, transparent 66px); }
+  html.chart-table-land .wheel::before, html.chart-table-land .wheel::after { height: 22px; }
+  html.chart-table-land .leg-card-turn button, html.chart-table-land .leg-card-turn input { min-height: 2rem; height: 2rem; padding: 0; }
+}
+
+/* ---- R4-DEMO-10: what is saved for offline ---- */
+.offline-list { list-style: none; margin: 0.4rem 0; padding: 0; display: grid; gap: 0.3rem; }
+.offline-list li { display: flex; align-items: center; gap: 0.5rem; padding: 0.3rem 0.5rem; border: 1px solid var(--line); border-radius: 8px; }
+.offline-list li span { flex: 1 1 auto; }
+.offline-list button, #offline-all-button { min-height: 2.75rem; }

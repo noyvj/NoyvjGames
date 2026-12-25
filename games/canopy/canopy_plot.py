@@ -1,5 +1,7 @@
 """The Plot class (one forest plot: state, value, growth, degradation) and the plot grids built from it."""
 
+import copy
+
 import canopy_runstate as runstate
 from canopy_clearcut import CLEAR_CUT_BONUS
 from canopy_effects import (
@@ -9,17 +11,22 @@ from canopy_effects import (
 )
 from canopy_rules import (
     ACCRUING_STATES, BARE, BASE_ACCRUAL, BIODIVERSITY_ACCRUAL_PER_TICK, BIODIVERSITY_WILDLIFE_THRESHOLD,
-    CLEAR_CUT_HEAL_TICKS, MATURITY_TICKS, MIN_PRODUCTIVITY_MULTIPLIER, PARTNER_RECOVERY_TICKS,
-    PARTNER_SHARE_RATIO, PRESERVED, RECOVERED, RECOVERY_TICKS, REPLANTING,
+    CLEAR_CUT_HEAL_TICKS, IN_SEASON_RECOVERY_FACTOR, in_planting_season, MATURITY_TICKS, MIN_PRODUCTIVITY_MULTIPLIER, PARTNER_RECOVERY_TICKS,
+    PARTNER_SHARE_RATIO, PRESERVED, RECOVERED, RECOVERY_TICKS, REPLANTING, SEASON_CYCLE_TICKS,
     SPECIALIST_BIODIVERSITY_MULTIPLIER, SPECIALIST_ECONOMIC_VALUE_MULTIPLIER, SPECIALIST_MIN_TICKS_INTACT,
     SPECIALIZATION_BIODIVERSITY, SPECIALIZATION_ECONOMIC, SPECIES, SPECIES_STANDARD, SYNERGY_REPLANT_FACTOR,
-    VALID_ACTIONS, VETERAN_REQUESTS_SURVIVED, current_season_multiplier, growth_per_tick,
+    VALID_ACTIONS, _edge_neighbours, VETERAN_REQUESTS_SURVIVED, current_season_multiplier, growth_per_tick,
     mature_neighbour_count, species_recovery_ticks, synergy_multiplier,
 )
 from canopy_worldvars import (
-    HIGHLAND_COLS, HIGHLAND_DEGRADE_MULTIPLIER, HIGHLAND_GROWTH_MULTIPLIER, HIGHLAND_ROWS,
-    TEND_GROWTH_MULTIPLIER, WETLAND_COLS, WETLAND_GROWTH_MULTIPLIER, WETLAND_ROWS, rival_claims,
+    HIGHLAND_COLS, HIGHLAND_DEGRADE_MULTIPLIER, HIGHLAND_GROWTH_MULTIPLIER, HIGHLAND_ROWS, TEND_GROWTH_MULTIPLIER, WETLAND_COLS, WETLAND_GROWTH_MULTIPLIER, WETLAND_ROWS, rival_claims, BIOMES,
 )
+
+
+BALANCE_GROWTH_MULTIPLIER = 1.5
+BALANCE_BOOST_TICKS = 40
+FRIENDSHIP_MAX = 10
+FRIENDSHIP_BONUS_PER_LEVEL = 0.01
 
 
 class Plot:
@@ -62,6 +69,25 @@ class Plot:
         self.tend_ticks_left = 0
         # GB-21: ticks left of the clear-cut soil dip (0 = none). Healing, not permanent: see CLEAR_CUT_* below.
         self.soil_dip_ticks = 0
+        # R4-CA-11: a ring number (season of this tree's life) for each clearing next door. Replaced, never mutated.
+        self.scars = []
+        self.boost_ticks = 0  # R4-PC-21: a solved carbon balance speeds growth for a while
+        # R4-PC-27: friendship with an adopted tree (0 to FRIENDSHIP_MAX) and the season of its last gift
+        self.friendship = 0
+        self.gift_season = -1
+
+    def rings(self):
+        """One ring per season this tree has stood."""
+        return self.ticks_intact // SEASON_CYCLE_TICKS
+
+    def scar_neighbours(self):
+        """R4-CA-11: clearing a plot leaves a notch in each standing neighbour (the real forest only, not a copy)."""
+        if self.region != "main" or self.index >= len(runstate.plots) or runstate.plots[self.index] is not self:
+            return
+        for index in _edge_neighbours(self.index):
+            if index < len(runstate.plots) and runstate.plots[index].state in ACCRUING_STATES and not runstate.plots[index].blocked:
+                neighbour = runstate.plots[index]
+                neighbour.scars = (neighbour.scars + [neighbour.rings()])[-64:]
 
     def can_specialize(self):
         return (
@@ -111,6 +137,8 @@ class Plot:
             delta *= HIGHLAND_GROWTH_MULTIPLIER
         elif self.region == "wetland":  # B1: lush, fast-growing, but floods
             delta *= WETLAND_GROWTH_MULTIPLIER
+        elif self.region in BIOMES:  # R4-CA-4: the boreal grows slower, the tropics faster
+            delta *= BIOMES[self.region]["growth"]
         delta *= current_season_multiplier()  # B17
         delta *= current_legacy_multiplier()  # B15
         delta *= current_weather_multiplier()  # GB-23: rain / drought episodes
@@ -120,6 +148,11 @@ class Plot:
         delta *= expedition_growth_multiplier(self)  # GB-3: the Expedition's map terrain and Growth upgrades (1.0 outside one)
         if self.tend_ticks_left > 0:  # GB-4: a Tended plot grows faster for a few ticks
             delta *= TEND_GROWTH_MULTIPLIER
+        if self.friendship:  # R4-PC-27: at most +10%
+            delta *= 1 + FRIENDSHIP_BONUS_PER_LEVEL * self.friendship
+        if self.boost_ticks > 0:  # R4-PC-21
+            delta *= BALANCE_GROWTH_MULTIPLIER
+            self.boost_ticks -= 1
         if self.specialization == SPECIALIZATION_ECONOMIC:
             delta *= SPECIALIST_ECONOMIC_VALUE_MULTIPLIER
         if self.partner_share:  # B11: partner's cut comes off the top, permanently
@@ -142,10 +175,15 @@ class Plot:
             return None
         payout = self.value
         self.clear_count += 1
+        self.scars = []
+        self.scar_neighbours()
         self.state = BARE
         self.value = 0.0
         self.ticks_intact = 0
         self.biodiversity = 0.0
+        self.boost_ticks = 0
+        self.friendship = 0  # R4-PC-27: a new tree starts as a stranger
+        self.gift_season = -1
         self.specialization = None
         self.partner_share = 0.0  # B11: a partnership is only good for one planting
         self.tend_ticks_left = 0  # GB-4: a cleared plot is no longer being tended
@@ -166,6 +204,7 @@ class Plot:
         """GB-7: killed back to bare by blight. Unlike clear() nothing is harvested and the soil is not harmed."""
         if self.state not in ACCRUING_STATES:
             return False
+        self.scars = []
         self.state = BARE
         self.value = 0.0
         self.ticks_intact = 0
@@ -192,6 +231,8 @@ class Plot:
         if self.region == "main" and mature_neighbour_count(self):  # GB-5: a mature neighbour shelters the seedling
             base_ticks = max(1, int(round(base_ticks * SYNERGY_REPLANT_FACTOR)))
         self.replant_ticks_remaining = species_recovery_ticks(self.species or SPECIES_STANDARD, base_ticks)
+        if self.region == "main" and in_planting_season(self.species):  # R4-CA-12
+            self.replant_ticks_remaining = max(1, int(round(self.replant_ticks_remaining * IN_SEASON_RECOVERY_FACTOR)))
         self.replant_ticks_total = max(RECOVERY_TICKS, self.replant_ticks_remaining)
         self.partner_share = PARTNER_SHARE_RATIO if partner else 0.0
         return True
@@ -227,6 +268,50 @@ class Plot:
         if self.replant_ticks_remaining <= 0:
             return self.finish_recovery()
         return False
+
+
+PROJECTION_SEASONS = 10
+
+
+def projected_value(plot, ticks, clear_first=False):
+    """What this plot would be worth `ticks` from now (cleared and replanted at once when clear_first), at today's
+    growth rates. A copy is stepped, so nothing in the forest changes."""
+    clone = copy.copy(plot)
+    if clear_first:
+        clone.clear()
+        clone.replant()
+    for _ in range(ticks):
+        clone.accrue_tick()
+        clone.advance_recovery()
+    return clone.value
+
+
+_payback_cache = {}
+
+
+def payback_seasons(plot):
+    """R4-CA-13: seasons until a plot cleared and replanted at once is worth more again than clearing it banks now.
+    None when it would take over a hundred seasons. Worked out once per plot and age."""
+    key = (plot.index, plot.region, plot.species, plot.clear_count, plot.ticks_intact // SEASON_CYCLE_TICKS)
+    if key not in _payback_cache:
+        if len(_payback_cache) > 400:
+            _payback_cache.clear()
+        clone, ticks = copy.copy(plot), 0
+        clone.clear()
+        clone.replant()
+        while clone.value <= plot.value and ticks < 100 * SEASON_CYCLE_TICKS:
+            clone.accrue_tick()
+            clone.advance_recovery()
+            ticks += 1
+        _payback_cache[key] = None if clone.value <= plot.value else max(1, -(-ticks // SEASON_CYCLE_TICKS))
+    return _payback_cache[key]
+
+
+def payback_line(banked, seasons):
+    if seasons is None:
+        return f"Payback: the {banked:,.0f} you bank would take a replant over 100 seasons to match."
+    return (f"Payback: clearing banks {banked:,.0f}. A tree replanted at once is worth more than that after about "
+            f"{seasons} season{'s' if seasons != 1 else ''}.")
 
 
 runstate.plots = [Plot(i) for i in range(runstate.GRID_ROWS * runstate.GRID_COLS)]

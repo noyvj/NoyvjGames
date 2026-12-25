@@ -202,7 +202,7 @@ def _render_event_breakdown_lines(container, event_log, show_category=False):
         container.appendChild(line)
 
 
-_CHANGED_RULES_KEYS = ("neighbour_aid", "boss", "districts", "tuning", "citizens", "mutation")
+_CHANGED_RULES_KEYS = ("neighbour_aid", "convoy", "boss", "districts", "tuning", "citizens", "mutation")
 
 
 def _changed_rules(entry):

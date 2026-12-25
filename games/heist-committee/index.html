@@ -88,6 +88,8 @@
 <script src="../../shared/copy-result.js" data-game-id="heist-committee"></script>
 <script src="../../shared/achievement-share.js" data-game-id="heist-committee" data-game-name="Heist Committee"></script>
 <!-- Pyodide is loaded by app.js after first paint, so this shell is readable before the engine is warm. -->
+<link rel="stylesheet" href="../../shared/difficulty.css">
+<link rel="stylesheet" href="../../shared/hint-ladder.css">
 <link rel="stylesheet" href="../../shared/a11y.css">
 <link rel="stylesheet" href="../../shared/touch-targets.css">
 <link rel="stylesheet" href="../../shared/lite-mode.css">
@@ -145,6 +147,9 @@
   </section>
   <p id="toast" class="note toast" role="status" aria-live="polite"></p>
 
+  <div id="difficulty-slot"></div>
+  <p id="method-tip" class="note" hidden></p>
+
   <div id="hud" class="hud" aria-label="The committee's purse">
     <span class="hud-item"><span class="hud-label">Cash</span> <b id="hud-cash" data-testid="heist-cash">0</b></span>
     <span class="hud-item"><span class="hud-label">Reputation</span> <b id="hud-rep" data-testid="heist-rep">0</b></span>
@@ -178,6 +183,11 @@
     </section>
     <div id="board-cards" class="card-row"></div>
     <div id="board-standing" class="panel"></div>
+    <section id="past-jobs" class="panel past-jobs" aria-labelledby="past-jobs-heading" hidden>
+      <h3 id="past-jobs-heading">Past jobs</h3>
+      <p class="note">Swipe a job sideways, or press Replay, to watch it again.</p>
+      <ul id="past-jobs-list"></ul>
+    </section>
   </section>
 
   <section id="phase-scout" class="phase" hidden aria-labelledby="scout-heading">
@@ -221,6 +231,7 @@
         <section class="panel" aria-labelledby="check-heading">
           <h3 id="check-heading">Does the plan hold up?</h3>
           <ul id="check-list" class="check-list" aria-live="polite"></ul>
+          <div id="hint-slot"></div>
         </section>
         <section class="panel" aria-labelledby="sidebar-scout-heading">
           <h3 id="sidebar-scout-heading">Scouted</h3>
@@ -272,9 +283,14 @@
   // at the cash strip, which the Desktop layout shows as readout chips. app.js asks this function which steps to run.
   window.heistTutorialSteps = function (classicSteps) { return window.HEIST_COMMITTEE_PC_TUTORIAL_STEPS || classicSteps; };
 </script>
+<script src="../../shared/difficulty.js"></script>
+<script src="../../shared/hint-ladder.js"></script>
 <script src="app.js"></script>
 <script src="plan.js"></script>
 <script src="play.js"></script>
+<script src="mobile-plan.js"></script>
+<script src="story-cards.js"></script>
+<script src="past-jobs.js"></script>
 <script src="daily.js"></script>
 <script src="timeline-zoom.js"></script>
 <script src="../../shared/last-played.js" data-game-id="heist-committee"></script>
@@ -293,6 +309,7 @@
       "Plan: arrow keys move over the timeline, Enter places the armed action, Delete clears a cell, S puts a crew member on Standby",
       "Plan: 1 to 9 pick an action from the tray, Escape puts it down, Ctrl+Z undoes and Ctrl+Shift+Z redoes",
       "Playback: Next beat reveals one beat at a time, Play only auto-advances if you want it to",
+      "Desktop playback: J looks back a beat, K plays or pauses, L goes forward, S changes the speed",
     ],
   });
 </script>

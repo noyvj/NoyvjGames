@@ -38,3 +38,6 @@ html[data-layout="pc"] #tests-heading { margin-top: 0; }
   html[data-layout="pc"] #pc-side { overflow: visible; }
   html[data-layout="pc"] #pc-hintbar { display: none; }
 }
+
+/* AN-17: keep the side column's hidden labels inside its own scroll area (the Difficulty panel makes it taller). */
+html[data-layout="pc"] #pc-side { position: relative; }

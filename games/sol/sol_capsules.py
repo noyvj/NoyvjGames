@@ -56,7 +56,7 @@ def _live_metrics():
 
 def freeze_capsule(name=""):
     """Freezes every world as a new capsule. Returns the capsule, or None when three are already kept."""
-    if len(capsules) >= CAPSULE_MAX or runstate._scarcity is not None:
+    if len(capsules) >= CAPSULE_MAX or runstate._scarcity is not None or runstate.watch_active:
         return None
     clean = " ".join(str(name).split())[:CAPSULE_NAME_MAX] or f"Capsule {runstate._capsule_next_id} at {_mmss(_run_ticks())}"
     capsule = {
@@ -258,10 +258,10 @@ def _build_capsules():
     field.className = "build-plan-input capsule-name"
     panel.appendChild(field)
     _capsule_refs["name"] = field
-    freeze = _make_button("Freeze a capsule", {"data-action": "freeze"}, None)
+    freeze = _make_button("Freeze", {"data-action": "freeze"}, None)
     freeze.disabled = len(capsules) >= CAPSULE_MAX
     if freeze.disabled:
-        freeze.innerText = f"Freeze a capsule (all {CAPSULE_MAX} are kept: delete one first)"
+        freeze.innerText = f"Full: all {CAPSULE_MAX} kept"
     panel.appendChild(freeze)
     if not capsules:
         panel.appendChild(_make_text("chain-card-detail", "No capsules yet."))
@@ -274,7 +274,7 @@ def _build_capsules():
             "chain-card-detail",
             f"Frozen at game time {_mmss(capsule['tick'])}, prestige {capsule['prestige']}: {metrics['worlds']} worlds, "
             f"terraform {metrics['terraform']:g}%, ecology {metrics['ecology']:g}%, {metrics['machines']} machines, {metrics['banked']:,} banked."))
-        for label, action in (("Replay 3 minutes without you", "replay"), ("Compare with now", "diff"), ("Delete", "delete")):
+        for label, action in (("Replay", "replay"), ("Compare", "diff"), ("Delete", "delete")):
             card.appendChild(_make_button(label, {"data-action": action, "data-capsule": str(capsule["id"])}, None))
         notes = _capsule_notes.get(capsule["id"], {})
         for key in ("replay", "diff"):
@@ -286,7 +286,8 @@ def _build_capsules():
 def update_capsules_display():
     toggle = document.getElementById("capsules-toggle-button")
     panel = document.getElementById("capsules-panel")
-    toggle.innerText = ("Hide Time Capsules" if runstate.capsules_open else "⏳ Time Capsules") + f" ({len(capsules)}/{CAPSULE_MAX})"
+    toggle.innerText = "Capsules" + f" ({len(capsules)}/{CAPSULE_MAX})"
+    toggle.setAttribute("aria-expanded", "true" if runstate.capsules_open else "false")
     panel.hidden = not runstate.capsules_open
     if not runstate.capsules_open:
         runstate._capsules_signature = None

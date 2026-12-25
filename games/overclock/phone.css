@@ -1,0 +1,72 @@
+/* Overclock on a phone (the Classic page no wider than 600px). A fight fits one portrait screen: the enemy and its next moves on top, the ring as wide as
+   the height allows, and the actions in a bar at thumb height. app-12-phone.js sizes the ring to the room that is left. */
+@media (max-width: 600px) {
+  html:not([data-layout="pc"]) #game[data-phase="fight"] .panel { padding: 0.35rem 0.45rem; margin: 0.3rem 0; }
+  html:not([data-layout="pc"]) #game[data-phase="fight"] #mission-panel { scroll-margin-top: 52px; }
+  html:not([data-layout="pc"]) #game[data-phase="fight"] #mission-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; margin: -1px; }
+  html:not([data-layout="pc"]) #game[data-phase="fight"] .enemy-card { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.5rem; }
+  html:not([data-layout="pc"]) #game[data-phase="fight"] .enemy-card .enemy-name { font-size: 0.85rem; }
+  html:not([data-layout="pc"]) #game[data-phase="fight"] .meter-enemy { flex: 1 1 8rem; grid-template-columns: minmax(0, 1fr) 3rem; }
+  html:not([data-layout="pc"]) #game[data-phase="fight"] .meter-enemy .meter-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; margin: -1px; }
+  html:not([data-layout="pc"]) #game[data-phase="fight"] .intents { margin: 0.25rem 0; }
+  html:not([data-layout="pc"]) #game[data-phase="fight"] .meter { margin: 0.1rem 0; font-size: 0.78rem; }
+  html:not([data-layout="pc"]) #game[data-phase="fight"] #status-line { margin: 0; font-size: 0.74rem; }
+  html:not([data-layout="pc"]) #game[data-phase="fight"] #ring-panel { background: transparent; border: 0; padding: 0; margin: 0; }
+  html:not([data-layout="pc"]) #game[data-phase="fight"] .ring { margin: 0.15rem auto; max-width: 100%; }
+  html:not([data-layout="pc"]) #game[data-phase="fight"] #slot-info { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; margin: -1px; }
+
+  html:not([data-layout="pc"]) .intents { overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; gap: 0.3rem; }
+  html:not([data-layout="pc"]) .intent { flex: 0 0 calc((100% - 0.6rem) / 3); scroll-snap-align: start; }
+  html:not([data-layout="pc"]) .intent-card { min-height: 52px; }
+  html:not([data-layout="pc"]) .intent:has([aria-expanded="true"]) { border: 3px solid var(--accent); }
+  html:not([data-layout="pc"]) #mission-panel { position: relative; }
+  html:not([data-layout="pc"]) .intent-preview { position: absolute; left: 0; right: 0; top: 100%; z-index: 30; background: var(--bg); border: 2px solid var(--accent); border-radius: 12px;
+    padding: 0.5rem 0.7rem; font-size: 0.86rem; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); }
+  html:not([data-layout="pc"]) .intent-close { width: 100%; }
+
+  /* Heat is a thick bar down the right edge, from the top of the screen to the thumb bar. */
+  html:not([data-layout="pc"]) .heat-gauge { position: fixed; right: 2px; top: 56px; bottom: calc(var(--dock-h, 81px) + 56px); width: 1.15rem; z-index: 85; pointer-events: none; }
+  html:not([data-layout="pc"]) .heat-gauge .gauge-title, html:not([data-layout="pc"]) .heat-gauge .gauge-after { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+  html:not([data-layout="pc"]) .heat-gauge .gauge-cells { width: 100%; }
+  html:not([data-layout="pc"]) .heat-gauge .gauge-num { font-size: 0.6rem; background: var(--bg); border-radius: 3px; }
+  html:not([data-layout="pc"]) .heat-gauge.danger .gauge-cells { outline: 2px solid var(--warn); outline-offset: 1px; }
+  html:not([data-layout="pc"]) #game[data-phase="fight"] { padding-right: 1.6rem; }
+  html:not([data-layout="pc"]) #game[data-phase="fight"] .meter-heat { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; margin: -1px; }
+
+  /* One extra row in the thumb bar; it keeps its height so the ring never moves in the middle of a turn. */
+  body > #action-main .dock-row { min-height: 46px; margin-bottom: 0.25rem; }
+  body > #action-main .lockin-bar { display: flex; align-items: center; gap: 0.35rem; }
+  body > #action-main .lockin-bar span { flex: 1 1 auto; font-size: 0.85rem; font-weight: 700; color: var(--accent); }
+  body > #action-main .lockin-bar button { min-width: 5.5rem; }
+  html:not([data-layout="pc"]) body { padding-bottom: calc(var(--dock-h, 81px) + 70px); }
+
+  /* Overclock is a slide on a phone, so its button is put away. */
+  body > #action-main #overclock-button { display: none; }
+  body > #action-main .slide-track { --knob: 3.4rem; position: relative; height: 46px; border: 2px solid var(--hot); border-radius: 999px; background: var(--surface); }
+  body > #action-main .slide-label { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding-left: 3rem; font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+  body > #action-main .slide-knob { position: absolute; top: -1px; left: 0; width: var(--knob); min-height: 44px; height: 44px; padding: 0; border-radius: 999px; background: var(--hot); border-color: var(--hot);
+    color: #1b0b05; font-weight: 800; touch-action: none; user-select: none; -webkit-user-select: none; }
+  body > #action-main .slide-row { display: flex; align-items: center; justify-content: space-between; gap: 0.35rem; }
+  body > #action-main .slide-row span { font-weight: 800; color: var(--warn); }
+  body > #action-main .slide-row button { min-width: 7rem; }
+
+  /* Fast fights: nothing moves, and the turn's list gives way to one line in the thumb bar. */
+  html:not([data-layout="pc"])[data-fast="on"] *, html:not([data-layout="pc"])[data-fast="on"] *::before { animation: none !important; transition: none !important; }
+  html:not([data-layout="pc"]) #game.fast-fights #log-panel { display: none; }
+  body > #action-main .fast-result { margin: 0 0 0.2rem; font-size: 0.85rem; font-weight: 800; color: var(--accent); }
+
+  /* Dim cockpit: low light for late nights, whatever the theme, with larger modules. */
+  html:not([data-layout="pc"])[data-cockpit="on"] { --bg: #050409; --panel: rgba(10, 8, 17, 0.96); --surface: #100d1b; --btn: #15111f; --btn-primary: #5c3200; --on-primary: #e8d6b8;
+    --line: #2a2342; --edge: #5f5688; --text: #c4bdd8; --muted: #938bad; --accent: #c9893c; --focus: #57b8c6; --hover-edge: #c9893c; --ok: #5cae7e; --warn: #d5806f;
+    --attack: #c87d58; --defence: #62a0c4; --support: #a48cc9; --heat: #5fb894; --hot: #b9532f; --enemy: #a94f73; color-scheme: dark; background: var(--bg); }
+  html:not([data-layout="pc"])[data-cockpit="on"] .space-bg { display: none; }
+  html:not([data-layout="pc"])[data-cockpit="on"] body { background: var(--bg); color: var(--text); }
+  html:not([data-layout="pc"])[data-cockpit="on"] #game { background: transparent; border: 0; box-shadow: none; }
+  html:not([data-layout="pc"])[data-cockpit="on"] h1 { background: none; color: var(--text); -webkit-text-fill-color: currentColor; text-shadow: none; }
+  html:not([data-layout="pc"])[data-cockpit="on"][data-glow="on"] .slot.top { box-shadow: 0 0 8px var(--accent); }
+  html:not([data-layout="pc"])[data-cockpit="on"]:not([data-list-view="on"]) .ring .slot { width: 29%; }
+  html:not([data-layout="pc"])[data-cockpit="on"]:not([data-list-view="on"]) .ring[data-slots="8"] .slot { width: 24%; }
+  html:not([data-layout="pc"])[data-cockpit="on"] .ring .glyph { width: 2.1rem; height: 2.1rem; }
+  html:not([data-layout="pc"])[data-cockpit="on"] .slot-name { font-size: clamp(0.72rem, 3.4vw, 0.95rem); }
+  html:not([data-layout="pc"])[data-cockpit="on"] .ring-centre-label, html:not([data-layout="pc"])[data-cockpit="on"] .ring-centre-arrow { display: none; }
+}

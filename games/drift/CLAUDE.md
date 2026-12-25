@@ -125,3 +125,15 @@ Grep the NOTES.md heading `## Systems reference` and read only the bullet you ne
 - **I-2 Scenario Builder** (`drift_scenario.py`, `scenario.js`, `SCENARIO_FIELDS` / `encode_scenario()` in `drift_rules.py`): start id `custom:SC-......-X` in `region.atlas_region`; changing a field list breaks old codes. Anything new that records or awards must skip `is_custom_id(region.atlas_region)`.
 - **I-6 Region slots** (`drift_slots.py`, `drift_slotswitch.py`, `#slot-bar`, save key `region_slots`): parked regions are ordinary save states. A new run variable in `drift_runstate.py` that belongs to one region also goes in `_REGION_RUN_DEFAULTS`.
 - **GI-8 District Planner** (`drift_district.py`, `#district-panel`, `data-act="district:..."`): a separate tile puzzle that must never touch `region` or the save; three lots, layouts and bests in `drift-district-v1`; `tests/test_district.py` holds a full solution per lot.
+
+## Phone view (R4-DRMO, 2026-12-25)
+`phone.js` and `phone.css` (linked before `style.css`), built only at 600px and under, never on the Desktop page: region map with a bottom sheet (stands in for the skyline), folding investment groups, three-sided gauges, text size picker, swipeable investment cards, arrivals bar, dusk mode. `phone_view_json()` (`drift_visuals.py`) is the only new Python. Purchases go through the real Invest and Fund buttons; a swipe never spends without a tap on Buy (FY-D9). Tests: `tests/test_phone_view_browser.py`.
+
+## Desktop tools (R4-DRPC, 2026-12-25)
+Desktop page only. `pc.js` loads in order: `townview.js` (exposes `DriftTownView.api`; announces `townview-ready`, `townview-drawn`, `drift-redraw`), `desktop-core.js` (shared `DriftDesk`), `desktop-town.js` (building details, right-click menu, Shift compare, Ctrl+F, Enter), `desktop-gauges.js`, `desktop-timeline.js` (sticky bar, timeline strip), `desktop-windows.js` (tile and resize), `desktop-data.js` (Data window). Python: `drift_desktop.py` (`desk_json()`). One save key, `town_log` (what stood after each round), only once a round has resolved; older saves start the timeline at the next round. Per-device only: `drift-desk-windows-v1`.
+
+## Next-list ideas (R4-DR / R4-PD, 2026-12-25)
+Engine and save: `drift_civics.py` (pure; `region.civics`, saved under `civics` with only the non-default parts; old saves have none). Panels: `drift_community.py` (`render_community()`); festival and volunteer cards live in `drift_decisions.py`. Tests: `tests/test_next_ideas.py`.
+- Arrival shapes (before round 1; a shaped region keeps no bests or records, see `is_shaped`), community partners, festivals and volunteer hours (toggles in Optional systems), sister region code `SR-......-X` (numbers only, no text). Partners, festivals, hours and a sister tag the run.
+- Voices, opportunity line, groups split, three goals (`GOALS`), Night watch (`#night-watch`, runs only on a press; no timer).
+- Reset this round restores only `ROUND_KEYS`, never a system toggle or the shape. New decision verbs: `partner`, `festival`, `volunteer`.

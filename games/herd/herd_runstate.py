@@ -27,6 +27,7 @@ info_page_open = False
 
 
 report_card_open = False
+buy_undo = None  # R4-HEMO-10: the last lever bought (herd_buyundo), never saved
 
 
 achievements_open = False
@@ -142,6 +143,9 @@ rivals_beaten = []
 
 sandbox_active = False
 _sandbox_real = None
+# QI-56: watch mode (herd_watch.py) sets the real farm aside the same way, without the sandbox's extras.
+watch_active = False
+watch_started_round = 1
 
 
 # Every variable above that gets reassigned. game.py forwards game.<name> to this module for exactly these names.
@@ -197,4 +201,6 @@ LIVE_NAMES = (
     "rivals_beaten",
     "sandbox_active",
     "_sandbox_real",
+    "watch_active",
+    "watch_started_round",
 )

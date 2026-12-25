@@ -13,6 +13,7 @@ from grid_rules import (
     CAREER_GRADE_POINTS, CAREER_HISTORY_MAX, CAREER_SERIES_POINTS, CAREER_STORAGE_KEY, CAREER_TREE,
     CHALLENGES, LOADOUT_NODES, PLANT_TYPES, SCENARIOS, SEED_GAME,
 )
+from grid_book import set_store, validate_book
 from grid_campaign import CAMPAIGN_LEVELS
 from grid_sandbox_state import SANDBOX_ALL_PERKS
 from grid_whatif import WHATIF_STRATEGIES
@@ -109,7 +110,9 @@ def _validate_run_record(raw):
         return None
     built = raw.get("built") if isinstance(raw.get("built"), dict) else {}
     r90 = raw.get("r90")
+    mix = raw.get("mix") if isinstance(raw.get("mix"), dict) else None
     return {
+        **({"mix": {t: int(_career_number(mix.get(t), 0, 0, 100000)) for t in PLANT_TYPES}} if mix else {}),
         "scenario": scenario,
         "grade": grade,
         "points": int(_career_number(raw.get("points"), 0, 0, 100)),
@@ -278,6 +281,9 @@ def validate_career(raw):
     campaign_stars = _validate_campaign_stars(raw.get("campaign"))
     if campaign_stars:  # GC-12: written only once a level is won
         out["campaign"] = campaign_stars
+    book = validate_book(raw.get("book"))
+    if book:  # the cross-run record book (grid_book.py)
+        out["book"] = book
     if challenge_records:  # GC-27: written only once a challenge was won, so older careers stay as they were
         out["challenges"] = challenge_records
     # Z-3c: the shared best-run ghost. A save from before it existed has none, so it is migrated from the
@@ -328,6 +334,9 @@ def save_career_to_storage():
         storage.setItem(CAREER_STORAGE_KEY, json.dumps(runstate.career))
     except Exception:  # noqa: BLE001 -- a refused write must never break play
         pass
+
+
+set_store(save_career_to_storage)
 
 
 def _sync_perks():

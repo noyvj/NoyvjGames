@@ -273,6 +273,8 @@ def _sync_earned_and_toast():
     newly present gets a toast (batched into one message if several land
     in the same render pass, e.g. an Advance Season click that both
     unlocks a tier and crashes fish yield)."""
+    if runstate.watch_active:  # QI-56: the watched copy earns nothing
+        return
     current = _earned_snapshot()
     newly_earned_ids = current - runstate._previously_earned_ids
     runstate._previously_earned_ids = current
@@ -334,11 +336,18 @@ def update_achievements_display():
         glyph.setAttribute("aria-hidden", "true")
         glyph.innerText = ACHIEVEMENT_GLYPH_EARNED if entry["earned"] else ACHIEVEMENT_GLYPH_LOCKED
         card.appendChild(glyph)
+        # FY-23: the glyph is drawn as a medal (stylesheet); its shape says the rank, and the words below say the state.
+        glyph.className += f" achievement-medal achievement-medal--{entry['rank'] or 'plain'}"
 
         label = document.createElement("p")
         label.className = "achievement-card-label"
         label.innerText = f"\U0001F3C6 {entry['label']}" if entry["earned"] else entry["label"]
         card.appendChild(label)
+
+        status = document.createElement("p")
+        status.className = "achievement-card-state"
+        status.innerText = "\u2713 Earned" if entry["earned"] else "Locked"
+        card.appendChild(status)
 
         description = document.createElement("p")
         description.className = "achievement-card-description"

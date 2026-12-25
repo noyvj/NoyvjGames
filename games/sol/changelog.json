@@ -1,5 +1,18 @@
 {
   "changelog": [
+    {"date": "2026-12-25", "entry": "A More button with many new things: a Why view and bottleneck hints, buy One, Ten or Max, pause on big moments, a trade map and orbital depot, quiet finished worlds, research forks, signature buildings, world themes and resource colours, Wonders, Album, Numbers, Recipes and Mastery collections, relief requests, robots, tales, the Warden, riddle achievements, rescues, signals, sums, transfer windows, tidy plots, a break-it lab, Other Stars, a pen pal and a two-player split by link, three play styles, sitting goals, a Window Seat view, Mars and Quick starts on New Game, and one-word buttons everywhere."},
+    {
+      "date": "2026-12-25",
+      "entry": "Desktop: rebindable keys, number keys and Tab to move between worlds, dockable windows with saved Mining and Research layouts, a star chart Overview, Ctrl+K search, resource hover cards, a right-click menu on buildings, a Load game screen and a captain's log strip on very wide screens. Phone: swipe between worlds, a bottom buy bar, long-press building details, pull down for the Governor Report, swipe research onto the Build Plan, back where you were, a summary card in the installed app, calm mode, compact numbers and an optional buzz."
+    },
+    {
+      "date": "2026-12-24",
+      "entry": "New: watch mode and strategy notes. Watch mode lets a copy of your game play itself for a second screen; your own game is kept as it was and comes back when you press Stop or Escape. Strategy notes are short tips that stay hidden until you ask for each one."
+    },
+    {
+      "date": "2026-12-24",
+      "entry": "A difficulty choice at the start: Easy, Normal or Hard. Normal is the game as before. Easy writes a suggested opening under the goals; Hard shows one goal at a time and leaves out the suggested opening button and the clue hint buttons. Nothing in the simulation, your save or the achievements changes, and you can switch at any time."
+    },
     {
       "date": "2026-12-23",
       "entry": "New: the weekly challenge. In weeks when the hub picks SOL, a small card in the corner sets a goal for Earth (a lean, clean Earth, or a green economy) and lists every condition with its current number. Tap Take it on and it is checked about once a second; it says when all of them hold at once. It changes nothing in the game, nothing is timed and you can step back at any time."

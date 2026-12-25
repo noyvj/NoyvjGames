@@ -6,6 +6,7 @@ const AFTERMATH_PY_MODULES = [
   "aftermath_runstate.py",
   "aftermath_rules.py",
   "aftermath_variants.py",
+  "aftermath_extrasdata.py",
   "aftermath_custom.py",
   "aftermath_citizens.py",
   "aftermath_mutation.py",
@@ -40,6 +41,9 @@ const AFTERMATH_PY_MODULES = [
   "aftermath_actions.py",
   "aftermath_savestate.py",
   "aftermath_handlers.py",
+  "aftermath_watch.py",
+  "aftermath_views.py",
+  "aftermath_extras.py",
 ];
 
 // Z-6: the weekly challenge card (shared/weekly.js) and its schedule, loaded while Pyodide starts; a page without them just has none.
@@ -96,16 +100,15 @@ async function main() {
   pyodide.runPython("import importlib; importlib.invalidate_caches()"); // files written just now must all be importable
   await pyodide.runPythonAsync(code);
 
+  // R4-PA: the "More to do" panel (goals, keepsakes and the rest), added after the game so the page is ready.
+  const extrasScript = document.createElement("script");
+  extrasScript.src = "extras.js";
+  document.body.appendChild(extrasScript);
+
   if (window.GameTutorial) {
     GameTutorial.init(window.AFTERMATH_PC_TUTORIAL_STEPS || AFTERMATH_TUTORIAL_STEPS, { gameId: "aftermath" });
   }
-  if (window.MobileHud) {
-    MobileHud.init([
-      { selector: "#resources-display", label: "" },
-      { selector: "#resilience-display", label: "" },
-      { selector: "#growth-display", label: "" },
-    ]);
-  }
+  // The phone page's own thin top strip (knowledge, resilience, resources) is view-phone.js (R4-AFMO-9).
   if (window.MobileDock) {
     // E1 (planning/TODO.md's mobile-dock rollout): docks the whole
     // Resilience/Growth/Face-Next-Event/Start-New-Run cluster as one

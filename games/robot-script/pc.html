@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>window.NOYVJ_LAYOUT = "pc"; window.NOYVJ_PC_WINDOWS = [{"panel": "rooms-panel", "toggle": "rooms-toggle-button", "title": "Rooms"}, {"panel": "achievements-panel", "toggle": "achievements-toggle-button", "title": "Achievements"}, {"panel": "workshop-panel", "toggle": "workshop-toggle-button", "title": "Workshop"}, {"panel": "changelog-panel", "toggle": "changelog-toggle-button", "title": "What's New"}, {"panel": "settings-panel", "toggle": "settings-toggle-button", "title": "Settings"}, {"panel": "info-page-panel", "toggle": "info-page-toggle-button", "title": "About Robot Script"}, {"panel": "medals-panel", "toggle": "medals-toggle-button", "title": "Medals Table"}]; window.NOYVJ_PC_ZONES = {"topbar": [".hub-back-link", "h1", ".game-toolbar"], "stagebar": ["#stats", "#goals"], "stage": ["#room-panel"], "side": ["#difficulty-panel", "#editor-panel", "#tally"], "hidden": [".tagline"]}; window.NOYVJ_PC_HINTS = [["F L R", "Move and turn"], ["G P S", "Pick up, place, switch"], ["Bksp", "Remove the step before the gap"], ["Z", "Undo"], ["Enter", "Run"], ["Esc", "Menu / close window"], ["?", "All shortcuts"]]; window.NOYVJ_PC_NOTIFY = null; window.NOYVJ_PC_TOOLBAR = {"icons": [["rooms-toggle-button", "🚪"], ["workshop-toggle-button", "🔧"], ["achievements-toggle-button", "🏆"], ["settings-toggle-button", "⚙️"], ["medals-toggle-button", "🏅"]], "menu": [{"heading": "Help", "ids": ["tutorial-restart-button", "info-page-toggle-button", "credits-link", "noyvj-report-menu-button"]}, {"heading": "Records", "ids": ["changelog-toggle-button"]}]}; window.NOYVJ_PC_COMPOSITES = []; window.NOYVJ_PC_ADOPT = []; window.NOYVJ_PC_READOUTS = []; window.NOYVJ_PC_SIDE_LABEL = "Your list and tally";</script>
+<script>window.NOYVJ_LAYOUT = "pc"; window.NOYVJ_PC_WINDOWS = [{"panel": "rooms-panel", "toggle": "rooms-toggle-button", "title": "Rooms"}, {"panel": "achievements-panel", "toggle": "achievements-toggle-button", "title": "Achievements"}, {"panel": "workshop-panel", "toggle": "workshop-toggle-button", "title": "Workshop"}, {"panel": "changelog-panel", "toggle": "changelog-toggle-button", "title": "What's New"}, {"panel": "compare-panel", "toggle": "compare-toggle-button", "title": "Compare two lists"}, {"panel": "settings-panel", "toggle": "settings-toggle-button", "title": "Settings"}, {"panel": "info-page-panel", "toggle": "info-page-toggle-button", "title": "About Robot Script"}, {"panel": "medals-panel", "toggle": "medals-toggle-button", "title": "Medals Table"}]; window.NOYVJ_PC_ZONES = {"topbar": [".hub-back-link", "h1", ".game-toolbar"], "stagebar": ["#stats", "#goals"], "stage": ["#room-panel"], "side": ["#difficulty-panel", "#debug-panel", "#editor-panel", "#tally"], "hidden": [".tagline"]}; window.NOYVJ_PC_HINTS = [["F L R", "Move and turn"], ["G P S", "Pick up, place, switch"], ["Bksp", "Remove the step before the gap"], ["Z", "Undo"], ["Enter", "Run"], ["F10", "Step"], ["Esc", "Menu / close window"], ["?", "All shortcuts"]]; window.NOYVJ_PC_NOTIFY = null; window.NOYVJ_PC_TOOLBAR = {"icons": [["rooms-toggle-button", "🚪"], ["workshop-toggle-button", "🔧"], ["achievements-toggle-button", "🏆"], ["compare-toggle-button", "⚖️"], ["settings-toggle-button", "⚙️"], ["medals-toggle-button", "🏅"]], "menu": [{"heading": "Help", "ids": ["tutorial-restart-button", "info-page-toggle-button", "credits-link", "noyvj-report-menu-button"]}, {"heading": "Records", "ids": ["changelog-toggle-button"]}]}; window.NOYVJ_PC_COMPOSITES = []; window.NOYVJ_PC_ADOPT = []; window.NOYVJ_PC_READOUTS = []; window.NOYVJ_PC_SIDE_LABEL = "Your list and tally";</script>
 <script src="pc.js"></script>
 <script src="../../shared/layout-pref.js" data-game-id="robot-script" data-pc-page="pc.html" data-classic-page="index.html"></script>
 <title>Robot Script - NoyvjGames (Desktop)</title>
@@ -111,6 +111,7 @@
     <button id="achievements-toggle-button" type="button" aria-expanded="false" aria-controls="achievements-panel">Achievements</button>
     <button id="workshop-toggle-button" type="button" aria-expanded="false" aria-controls="workshop-panel">Workshop</button>
     <button id="changelog-toggle-button" type="button" aria-expanded="false" aria-controls="changelog-panel"><span class="btn-long">What's New</span><span class="btn-short" aria-hidden="true">News</span></button>
+    <button id="compare-toggle-button" type="button" aria-expanded="false" aria-controls="compare-panel" hidden>Compare</button>
     <button id="settings-toggle-button" type="button" aria-expanded="false" aria-controls="settings-panel">Settings</button>
     <button id="info-page-toggle-button" type="button" aria-expanded="false" aria-controls="info-page-panel">About</button>
   </div>
@@ -155,8 +156,36 @@
     <h2 id="changelog-heading">What's New</h2>
     <div id="changelog-entries"></div>
   </section>
+  <section id="compare-panel" class="panel" hidden aria-labelledby="compare-heading">
+    <h2 id="compare-heading">Compare two lists</h2>
+    <p class="note">Both run on this room. Comparing records nothing: no medal, best or tally changes.</p>
+    <div class="compare-sides">
+      <div class="compare-side">
+        <label for="compare-a">Version A</label>
+        <textarea id="compare-a" rows="7" wrap="off" spellcheck="false" autocapitalize="off"></textarea>
+        <button id="compare-a-current" type="button">Use the list in the editor</button>
+        <div id="compare-a-room" class="compare-room"></div>
+        <p id="compare-a-result" class="note" role="status"></p>
+      </div>
+      <div class="compare-side">
+        <label for="compare-b">Version B</label>
+        <textarea id="compare-b" rows="7" wrap="off" spellcheck="false" autocapitalize="off"></textarea>
+        <button id="compare-b-current" type="button">Use the list in the editor</button>
+        <div id="compare-b-room" class="compare-room"></div>
+        <p id="compare-b-result" class="note" role="status"></p>
+      </div>
+    </div>
+    <button id="compare-run-button" type="button" class="primary">Compare the two</button>
+    <p id="compare-summary" class="note" role="status" aria-live="polite"></p>
+    <div id="compare-diff" class="compare-diff"></div>
+  </section>
   <section id="settings-panel" class="panel" hidden aria-labelledby="settings-heading">
     <h2 id="settings-heading">Settings</h2>
+    <div id="settings-tabs" class="settings-tabs" role="tablist" aria-label="Settings sections" hidden>
+      <button id="settings-tab-display" type="button" role="tab" aria-selected="true" aria-controls="settings-display">Display</button>
+      <button id="settings-tab-controls" type="button" role="tab" aria-selected="false" aria-controls="settings-controls" tabindex="-1">Controls</button>
+    </div>
+    <div id="settings-display">
     <p class="note">Display choices stay on this device. They never change a room or a save.</p>
     <div class="settings-row">
       <span id="text-size-label">Text size</span>
@@ -174,6 +203,13 @@
     <div class="settings-row"><button id="theme-setting-button" type="button" aria-pressed="false">Light theme</button></div>
     <div class="settings-row"><button id="display-reset-button" type="button">Reset display settings</button></div>
     <div class="settings-row"><button id="reset-button" type="button" data-testid="robot-script-reset">Start the whole deck over</button> <span class="note">Erases your medals and lists. It asks first.</span></div>
+    </div>
+    <div id="settings-controls" role="tabpanel" aria-labelledby="settings-tab-controls" hidden>
+      <p class="note">Desktop keys, kept on this device. Press a key button, then the new key. Escape cancels. If another action uses that key, the two swap.</p>
+      <ul id="keys-list" class="keys-list"></ul>
+      <p id="keys-message" class="note" role="status" aria-live="polite"></p>
+      <button id="keys-reset-button" type="button">Reset the keys</button>
+    </div>
   </section>
   <p id="toast" class="note toast" role="status" aria-live="polite" title="Tap to dismiss"></p>
 
@@ -258,10 +294,45 @@
     </ul>
   </section>
 
+  <section id="debug-panel" class="panel" aria-labelledby="debug-heading" hidden>
+    <h2 id="debug-heading">Debugger</h2>
+    <div class="debug-buttons">
+      <button id="debug-step-button" type="button">Step (F10)</button>
+      <button id="debug-restart-button" type="button">Back to start</button>
+    </div>
+    <dl class="debug-list" aria-live="polite">
+      <dt>Position</dt><dd id="debug-position">not running</dd>
+      <dt>Holding</dt><dd id="debug-holding">nothing</dd>
+      <dt>Line</dt><dd id="debug-line">press F10 to run one instruction</dd>
+      <dt>Room</dt><dd id="debug-room"></dd>
+    </dl>
+  </section>
+
   <section id="editor-panel" class="panel" aria-labelledby="editor-heading">
     <h2 id="editor-heading">Your list</h2>
     <p id="size-line" class="size-line" aria-live="polite"></p>
     <div id="routine-tabs" class="routine-tabs" role="group" aria-label="Which list you are editing"></div>
+    <details id="snippets-drawer" class="snippets" hidden>
+      <summary>Snippets</summary>
+      <p class="note">Save the list you are editing (a routine or Main) and use it again in any room. Drag a snippet onto a gap, or press Insert to put it at the marked gap.</p>
+      <ul id="snippet-list" class="snippet-list"></ul>
+      <div class="snippet-save">
+        <label for="snippet-name">Name</label>
+        <input id="snippet-name" type="text" maxlength="30" autocomplete="off">
+        <button id="snippet-save-button" type="button">Save this list</button>
+      </div>
+      <p id="snippet-message" class="note" role="status" aria-live="polite"></p>
+    </details>
+    <button id="text-view-button" type="button" aria-pressed="false" hidden>Text view</button>
+    <div id="text-view" class="text-view" hidden>
+      <div class="text-wrap">
+        <pre id="text-gutter" aria-hidden="true"></pre>
+        <textarea id="text-program" aria-label="Your list as numbered lines you can edit" spellcheck="false" autocapitalize="off" autocomplete="off" rows="14" wrap="off"></textarea>
+      </div>
+      <p class="note">One instruction a line: F L R G P S, rep 3 { }, until blocked { }, if part { } else { }, call A. Ctrl+Enter applies and runs.</p>
+      <p id="text-message" class="note" role="status" aria-live="polite"></p>
+      <button id="text-apply-button" type="button">Apply to the list</button>
+    </div>
     <div id="program" class="program"></div>
     <div id="palette" class="palette" role="group" aria-label="Instructions to add"></div>
     <p id="edit-line" class="note" role="status" aria-live="polite"></p>
@@ -328,6 +399,13 @@
 <script src="swipe.js"></script>
 <script src="hint-sheet.js"></script>
 <script src="zoom.js"></script>
+<script src="split.js"></script>
+<script src="pc-drag.js"></script>
+<script src="pc-debug.js"></script>
+<script src="pc-text.js"></script>
+<script src="pc-snippets.js"></script>
+<script src="pc-compare.js"></script>
+<script src="pc-keys.js"></script>
 <script src="../../shared/last-played.js" data-game-id="robot-script"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="robot-script"></script>
 <script src="../../shared/keyboard-shortcuts.js"></script>
@@ -339,6 +417,7 @@
       { toggle: "achievements-toggle-button", panel: "achievements-panel" },
       { toggle: "workshop-toggle-button", panel: "workshop-panel" },
       { toggle: "changelog-toggle-button", panel: "changelog-panel" },
+      { toggle: "compare-toggle-button", panel: "compare-panel" },
       { toggle: "settings-toggle-button", panel: "settings-panel" },
       { toggle: "info-page-toggle-button", panel: "info-page-panel" },
     ],
@@ -347,6 +426,9 @@
       "Backspace: remove the step before the gap; Z: undo",
       "Enter: run the list; Esc: close the open panel",
       "Tab to a gap and press Enter to choose where the next step goes",
+      "Desktop page: Settings, Controls changes the keys for F, L, R, G, P, S and Run",
+      "Desktop page, text view: type the list as lines; Ctrl+Enter runs it",
+      "Desktop page: F10 runs one instruction; point at (or Tab into) a step to see the tiles it visited",
     ],
   });
 </script>

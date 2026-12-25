@@ -33,6 +33,7 @@ CATEGORIES = ["output", "preserve", "monitor"]
 PRESET_NAMES = ["growth", "preservation", "balanced"]
 
 ELEMENT_IDS = [
+    "easy-preview",
     "game",
     "round-display",
     "funds-display",
@@ -71,6 +72,7 @@ ELEMENT_IDS = [
     "preemptive-callout",
     "tipping-streak-display",
     "science-log-count",
+    "science-log-unread",
     "science-log-list",
     "d-intro-note",
     "worst-case-toggle-button",

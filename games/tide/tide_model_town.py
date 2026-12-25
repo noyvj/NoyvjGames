@@ -111,6 +111,7 @@ class SettlementTownMixin:
         # D-3: purchases per resolved season ([output, reduction, adaptation]) and the running season's counts, so a
         # finished run can be shared as a run code.
         self.season_buys = []
+        self.income_log = []  # [season, income] per resolved season, for the phone's season strip
         self.buys_now = [0, 0, 0]
         # D29: a light diegetic layer -- an optional player-chosen name
         # plus a short chronicle of the settlement's notable moments.
@@ -186,6 +187,7 @@ class SettlementTownMixin:
         self.last_breakdown = None
         # GD-27: the site most recently saved at the last second (transient, shown once, never saved).
         self.last_rescue = None
+        self._coast_init()  # harbour works (tide_model_coast.py)
         self._extras_init()  # GD-7 reef plot, GD-13 lucky catch (tide_model_extras.py)
 
     # ---- GD-25 quiet seasons -----------------------------------------
@@ -203,7 +205,9 @@ class SettlementTownMixin:
     # ---- D1 managed retreat ------------------------------------------
     def row_lost(self, row):
         """True for a flooded row and for one given up by managed retreat."""
-        return row in self.retreat_rows or tile_row_state(row, self.sea_level, self.coastline) == FLOODED
+        if row in self.retreat_rows:
+            return True
+        return not self.sanded(row) and tile_row_state(row, self.sea_level, self.coastline) == FLOODED
 
     def next_retreat_row(self):
         for row in range(COASTLINE_ROWS - 1, -1, -1):
@@ -222,6 +226,7 @@ class SettlementTownMixin:
         if not self.can_retreat():
             return False
         row = self.next_retreat_row()
+        voices = self.retreat_voices(row)  # R4-TI-2: said before the funds are spent
         if flooded_row_count(self.sea_level, self.coastline) <= RETREAT_EARLY_MAX_FLOODED:  # D-10
             self.early_retreats += 1
         self.funds -= RETREAT_COST
@@ -233,6 +238,8 @@ class SettlementTownMixin:
         self._chronicle_event(f"The council chose an orderly retreat from row {row + 1}.")
         self._update_heritage()
         self._update_population(orderly=True)
+        for voice in voices:
+            self._log_ticker(voice)
         return True
 
     # ---- D5 / D15 population -----------------------------------------
@@ -259,11 +266,12 @@ class SettlementTownMixin:
             )
             self._chronicle_event(f"{displaced} residents relocated inland.")
         elif (
-            self.population < capacity
+            self.population < self.growth_room()[0]
             and self.fish_yield_multiplier() >= POP_GROWTH_MIN_FISH_YIELD
         ):
-            growth = max(1, round(self.population * POP_GROWTH_RATE))
-            self.population = min(capacity, self.population + growth)
+            room, rate = self.growth_room()  # R4-TI-7 zoning slows growth and caps it below the lowest row
+            growth = max(1, round(self.population * POP_GROWTH_RATE * rate))
+            self.population = min(room, self.population + growth)
         self.peak_population = max(self.peak_population, self.population)
 
     def population_text(self):
@@ -341,6 +349,7 @@ class SettlementTownMixin:
             self.last_rescue = site_id
             self._log_ticker(f"\U0001F6DF SAVED! The {site['name'].lower()} was protected with its row about to flood.")
             self._chronicle_event(f"The {site['name'].lower()} was saved at the last second, just before its row flooded.")
+        self.reveal_story(site_id)  # R4-TI-14
         return True
 
     def protected_heritage_count(self):
@@ -413,7 +422,9 @@ class SettlementTownMixin:
         weight = COASTLINES[self.coastline]["surge"]
         base = base * weight if weight != 1.0 else base
         cut = self.reef_surge_cut()  # GD-7: a healthy reef softens the surge
-        return base * (1 - cut) if cut > 0 else base
+        base = base * (1 - cut) if cut > 0 else base
+        factor = self.coast_surge_factor()  # harbour works (king tides and the like); 1.0 by default
+        return base * factor if factor != 1.0 else base
 
     # ---- GD-3 bracing ------------------------------------------------------
     def can_brace_storm(self):

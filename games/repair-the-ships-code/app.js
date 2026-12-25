@@ -37,6 +37,19 @@
     });
   }
 
+  // ---- difficulty (shared/difficulty.js keeps the choice; the engine is told and only changes the suggestion ladder) ----
+  var DIFF_TEXT = {
+    easy: "The first suggestion opens the nudge and the hint together.",
+    normal: "The game as designed: nudge, then hint, then the answer.",
+    hard: "Suggestions stop at the hint; there is no answer step."
+  };
+  function wireDifficulty() {
+    if (!window.NoyvjDifficulty) return;
+    window.NoyvjDifficulty.mount("#difficulty-slot", { game: "repair-the-ships-code", collapsible: true, descriptions: DIFF_TEXT });
+    window.NoyvjDifficulty.onChange(function (d) { if (d.game === "repair-the-ships-code") send({ action: "difficulty", level: d.level }); });
+    send({ action: "difficulty", level: window.NoyvjDifficulty.get("repair-the-ships-code") });
+  }
+
   async function boot() {
     var changelog = A.loadChangelog ? A.loadChangelog() : null;
     var pyodide = await window.loadPyodide();
@@ -61,6 +74,7 @@
       try { A.engine.loadState(pyodide.toPy(JSON.parse(saved))); } catch (e) { /* a bad save never blocks play */ }
     }
     send({ action: "open" });
+    wireDifficulty();
     if (choice === "new" && fixed) offerFreshShip(saved, fixed);
     await changelog;
     if (A.initTutorial) A.initTutorial();

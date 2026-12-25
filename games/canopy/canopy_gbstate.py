@@ -18,7 +18,7 @@ from canopy_weather import _note_season_relations
 from canopy_worldvars import (
     FOREST_NAME_MAX, GOLDEN_SEEDLING_MIN_GAP, NICKNAME_MAX, RARE_WILDLIFE, SEASON_FRAMES_MAX, STANDING_TIERS,
     TEND_COOLDOWN_TICKS, TEND_DURATION_TICKS, _gb_toast_queue, _pending_bloom, _pending_golden_bursts,
-    season_frames,
+    season_frames, tend_queue,
 )
 
 
@@ -64,6 +64,7 @@ def _reset_gb_state():
     runstate._recent_matures = []
     _pending_bloom.clear()
     _pending_golden_bursts.clear()
+    del tend_queue[:]  # R4-CAMO-2
     _reset_gb2_state()  # GB batch 2: challenge result, contract board
     _reset_level_run()  # GB batch 3: the running level's own state and the crew counters
     _sync_name_inputs()

@@ -1,0 +1,163 @@
+/* Ring tools (loop-ring.js and the Desktop and phone tools built on it). Scoped to .loop-ring--live, which only those
+   scripts add, so the Classic wide page is unchanged. */
+.loop-ring.loop-ring--live { width: 220px; height: 220px; margin: 1.5rem auto 2.6rem; }
+.loop-ring--live .loop-ring-node { width: 44px; height: 44px; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.loop-ring--live .loop-ring-node:focus-visible { outline: 3px solid #a9c3ff; outline-offset: 3px; }
+.loop-flow-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.loop-flow { stroke: #7fd6a3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.loop-flow--reuse { stroke-dasharray: 1 0; }
+.loop-flow--plan { stroke: #ffd479; stroke-dasharray: 4 3; opacity: 0.85; }
+.loop-ring-label { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 0.72rem;
+  font-weight: 700; font-style: normal; line-height: 1.3; padding: 0 0.3rem; border-radius: 5px; background: rgba(8, 9, 16, 0.85); color: #e8e9f0; }
+.loop-ring-node--repair .loop-ring-label { top: 50%; left: calc(100% + 6px); transform: translateY(-50%); }
+.loop-grip { position: absolute; z-index: 6; width: 2rem; height: 2rem; min-width: 0; min-height: 0; margin: 0; padding: 0; border-radius: 8px;
+  border: 1px solid #ffd479; background: rgba(8, 9, 16, 0.92); color: #ffd479; font: inherit; font-size: 0.75rem; font-weight: 700;
+  cursor: ns-resize; touch-action: none; transform: translate(-50%, -50%); }
+.loop-grip--repair { top: 4%; left: 22%; }
+.loop-grip--reuse { top: 96%; left: 88%; }
+.loop-grip--recycle { top: 96%; left: 12%; }
+.loop-plan-bar { border: 1px dashed rgba(255, 212, 121, 0.55); border-radius: 10px; padding: 0.5rem; margin: 0 0 0.6rem; }
+.loop-plan-rows { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem 0.8rem; }
+.loop-plan-row { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.85rem; }
+.loop-plan-row button { min-width: 2rem; margin: 0; padding: 0.2rem 0.4rem; }
+.loop-plan-summary { margin: 0.4rem 0; font-size: 0.82rem; text-align: center; }
+.loop-plan-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; }
+.loop-plan-actions button { margin: 0; }
+html[data-theme="light"] .loop-ring-label { background: rgba(255, 255, 255, 0.9); color: #1b2140; }
+html[data-theme="light"] .loop-grip { background: #fff8e6; color: #6b4a00; border-color: #8a6a1a; }
+html[data-theme="light"] .loop-flow { stroke: #1f7a4d; }
+html[data-theme="light"] .loop-flow--plan { stroke: #8a5a00; }
+
+/* Phone tools (loop-phone*.js): everything below shows only with body.loop-phone. */
+.loop-sheet { display: none; }
+body.loop-phone .loop-sheet:not([hidden]) { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000; max-height: 78vh; overflow-y: auto;
+  padding: 0.8rem 1rem 1.2rem; border-radius: 16px 16px 0 0; border: 1px solid rgba(169, 195, 255, 0.45); background: #12131d; color: #eaeaf0;
+  box-shadow: 0 -10px 34px rgba(0, 0, 0, 0.55); }
+.loop-sheet h2 { margin: 0 0 0.4rem; font-size: 1.1rem; }
+.loop-sheet input[type="range"] { width: 100%; height: 44px; margin: 0.2rem 0; }
+.loop-sheet-budgets, .loop-sheet-actions { display: flex; gap: 0.4rem; }
+.loop-sheet-budgets button, .loop-sheet-actions button { flex: 1 1 0; min-width: 0; min-height: 44px; margin: 0; }
+.loop-sheet-budgets [aria-pressed="true"] { border-width: 3px; font-weight: 700; }
+.loop-sheet-result { font-size: 0.9rem; }
+html[data-theme="light"] body.loop-phone .loop-sheet:not([hidden]) { background: #f4f6ff; color: #1b2140; }
+body.loop-phone .loop-ring-view { position: relative; touch-action: pan-y; }
+@media (max-width: 640px) {
+  #loop-dock.mobile-docked { flex-wrap: wrap; }
+  #loop-dock #loop-dock-advance { position: relative; order: 2; flex: 1 1 100%; min-height: 52px; border: 0; border-radius: 14px; }
+  .loop-bar-ring { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .loop-bar-ring rect { width: calc(100% - 4px); height: calc(100% - 4px); fill: none; stroke-width: 3; }
+  .loop-bar-track { stroke: rgba(255, 255, 255, 0.28); }
+  .loop-bar-fill { stroke: #7ff0ae; }
+  .loop-bar-label { position: relative; }
+  body.loop-tabs { padding-bottom: 176px; }
+  body.loop-tabs #story-toggle { bottom: calc(176px + 0.4rem); }
+  body.loop-tabs #theme-toggle-floating { bottom: calc(176px + 3.2rem) !important; }
+  body.loop-tabs .achievement-toast { bottom: 184px; }
+}
+.loop-pin { display: none; }
+@media (max-width: 640px) {
+  body.loop-phone { padding-top: 92px !important; }
+  body.loop-phone .loop-pin { display: flex; position: fixed; top: 44px; left: 0; right: 0; height: 48px; z-index: 60; align-items: center; justify-content: center; }
+}
+.loop-pin-plate { display: flex; align-items: baseline; gap: 0.5rem; padding: 0 0.8rem; border-radius: 8px; background: rgba(8, 9, 16, 0.92); color: #fff; line-height: 1.2; }
+.loop-pin-number { font-size: 2rem; font-variant-numeric: tabular-nums; }
+.loop-pin-word { font-size: 0.85rem; }
+.loop-pin[data-band="line"] { background: repeating-linear-gradient(90deg, #6d3b34 0 2px, #4a2a26 2px 18px); }
+.loop-pin[data-band="start"] { background: repeating-linear-gradient(45deg, #9a6a12 0 4px, #6d4a0c 4px 14px); }
+.loop-pin[data-band="half"] { background: repeating-linear-gradient(-45deg, #2c6b8a 0 6px, #1c475c 6px 12px); }
+.loop-pin[data-band="near"] { background: repeating-radial-gradient(circle at 8px 8px, #3f8f5c 0 4px, #24573a 4px 16px); }
+.loop-pin[data-band="closed"] { background: repeating-linear-gradient(0deg, #2fa36b 0 8px, #248254 8px 16px); }
+/* The save pill steps down below the pinned number. */
+@media (max-width: 640px) { html body.loop-phone #save-widget { --save-widget-top: 96px; top: 96px; } }
+.loop-compare, #loop-compare-button { display: none; }
+body.loop-phone #loop-compare-button { display: block; margin: 0.3rem auto; min-height: 44px; }
+body.loop-phone .loop-ring-view--compare .loop-ring { display: none; }
+body.loop-phone .loop-compare:not([hidden]) { display: flex; gap: 0.4rem; align-items: center; justify-content: center; }
+.loop-compare figure { flex: 1 1 0; min-width: 0; max-width: 220px; margin: 0; text-align: center; }
+.loop-compare svg { width: 100%; height: auto; }
+.loop-compare figcaption { font-size: 0.85rem; font-weight: 700; }
+.loop-mini-empty { flex: 1 1 0; font-size: 0.85rem; }
+.loop-mini-track { fill: none; stroke: #7fd6a3; stroke-opacity: 0.45; stroke-width: 1; stroke-dasharray: 3 3; }
+.loop-mini-node { fill: #20222f; stroke: #8f94b8; stroke-width: 0.8; }
+.loop-mini-icon { font-size: 10px; text-anchor: middle; }
+.loop-mini-units { font-size: 9px; font-weight: 700; text-anchor: middle; fill: #fff; }
+.loop-mini-percent { font-size: 13px; font-weight: 700; text-anchor: middle; fill: currentColor; }
+.loop-goods-cards { display: none; }
+body.loop-phone .loop-goods-cards { display: block; }
+.loop-goods-cards h2 { margin: 0 0 0.2rem; font-size: 1rem; }
+.loop-goods-hint { margin: 0 0 0.4rem; font-size: 0.82rem; }
+.loop-goods-card { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; min-height: 56px; margin: 0.35rem 0; padding: 0.3rem 0.6rem;
+  border: 1px solid rgba(169, 195, 255, 0.4); border-radius: 12px; touch-action: pan-y; }
+.loop-goods-card--current { border-width: 3px; font-weight: 700; }
+.loop-goods-name { flex: 1 1 auto; }
+.loop-goods-card button { min-height: 44px; min-width: 44px; margin: 0; }
+.loop-goods-ask { flex: 1 1 100%; order: 2; font-weight: 700; }
+.loop-goods-ask ~ button { order: 3; flex: 1 1 0; }
+.loop-print-row { display: none; }
+body.loop-phone .loop-print-row { display: flex; }
+/* Large print: names and numbers about twice the size, in two lines so the ring still fits a 320px screen. */
+body.loop-phone.loop-large-print .loop-ring.loop-ring--live { width: 236px; height: 236px; margin: 3.6rem auto 4rem; }
+body.loop-phone.loop-large-print .loop-ring--live .loop-ring-node { width: 56px; height: 56px; font-size: 1.6rem; }
+body.loop-phone.loop-large-print .loop-ring-label { font-size: 1.15rem; line-height: 1.2; white-space: pre; text-align: center; }
+body.loop-phone.loop-large-print .loop-ring-label::before { content: attr(data-name) "\A"; }
+body.loop-phone.loop-large-print .loop-ring-node--repair .loop-ring-label { top: auto; bottom: calc(100% + 2px); left: 50%; transform: translateX(-50%); }
+body.loop-phone.loop-large-print .loop-mini-units { font-size: 12px; }
+body.loop-phone.loop-large-print .loop-mini-percent { font-size: 18px; }
+body.loop-phone.loop-large-print .loop-compare figcaption { font-size: 1.1rem; }
+body.loop-phone.loop-large-print #chain-flow-section { font-size: 1.15rem; }
+body.loop-phone.loop-large-print #chain-flow .chain-label { font-size: 1.2rem; }
+body.loop-phone.loop-large-print #chain-flow-message,
+body.loop-phone.loop-large-print #trade-network-display { font-size: 1.15rem; }
+/* The four stages go two by two, so the bigger words are not broken. */
+body.loop-phone.loop-large-print #chain-flow { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 0.4rem 0.2rem; }
+body.loop-phone.loop-large-print #chain-flow > .chain-stage { min-width: 0; }
+body.loop-phone.loop-large-print #chain-flow > :nth-child(4) { display: none; }
+/* Sideways: the workshop. The bench is the left half, the page (investments only) the right. */
+#loop-bench, #loop-bench-back { display: none; }
+body.loop-workshop #loop-bench { display: flex; flex-direction: column; align-items: center; position: fixed; top: 0; bottom: 50px; left: 0; width: 45%; z-index: 50;
+  overflow-y: auto; box-sizing: border-box; padding: 0.3rem 0.5rem; background: #12131d; color: #eaeaf0; border-right: 1px solid rgba(169, 195, 255, 0.4); }
+html[data-theme="light"] body.loop-workshop #loop-bench { background: #f4f6ff; color: #1b2140; }
+.loop-bench-numbers { margin: 0; font-size: 0.82rem; font-weight: 700; text-align: center; }
+body.loop-workshop #loop-bench .loop-ring-view { width: 100%; }
+body.loop-workshop.loop-phone #loop-bench .loop-ring.loop-ring--live { width: clamp(110px, calc(100vh - 220px), 230px); height: clamp(110px, calc(100vh - 220px), 230px); margin: 1.1rem auto 1.5rem; }
+body.loop-workshop.loop-phone.loop-large-print #loop-bench .loop-ring.loop-ring--live { margin: 3.4rem auto 3.4rem; }
+.loop-bench-actions { display: flex; gap: 0.4rem; width: 100%; margin-top: auto; position: sticky; bottom: 0; }
+.loop-bench-actions button { min-height: 44px; margin: 0; }
+.loop-bench-actions .primary { flex: 1 1 auto; }
+body.loop-workshop #loop-compare-button { margin-top: 0; }
+body.loop-workshop { padding: 0 !important; display: block; }
+body.loop-workshop #game { margin: 0 0 0 45% !important; width: 55% !important; max-width: none !important; box-sizing: border-box; padding-bottom: 60px; }
+body.loop-workshop:not(:has(#tutorial-overlay:not([hidden]))) #game [data-loop-tab]:not([data-loop-tab="invest"]) { display: none !important; }
+body.loop-workshop #loop-dock, body.loop-workshop #loop-pin, body.loop-workshop #mobile-hud-bar,
+body.loop-workshop #theme-toggle-floating, body.loop-workshop #story-toggle { display: none !important; }
+body.loop-workshop.loop-phone #save-widget { --save-widget-top: 6px; top: 6px; }
+body.loop-workshop.loop-phone .loop-sheet:not([hidden]) { left: 45%; max-height: calc(100vh - 56px); bottom: 50px; border-radius: 16px 0 0 0; }
+body.loop-phone #loop-bench-back:not([hidden]) { display: block; position: fixed; right: 8px; top: 56px; z-index: 60; min-height: 44px; margin: 0; }
+/* The three-column investment rows do not fit half a small screen. */
+@media (max-width: 700px) { body.loop-workshop #game .invest-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; } }
+body.loop-workshop #game .section { padding-left: 0.5rem; padding-right: 0.5rem; }
+.loop-zoom-bar { display: none; }
+body.loop-phone .loop-zoom { overflow: hidden; touch-action: pan-y; }
+body.loop-phone .loop-zoom-inner { display: flow-root; transform-origin: 0 0; }
+body.loop-phone .loop-zoom--in { touch-action: none; outline: 2px dashed rgba(169, 195, 255, 0.6); outline-offset: -2px; }
+body.loop-phone .loop-ring-view--compare .loop-zoom, body.loop-phone .loop-ring-view--compare .loop-zoom-bar { display: none; }
+body.loop-phone .loop-zoom-bar { display: flex; justify-content: center; gap: 0.4rem; margin: 0.3rem 0; }
+.loop-zoom-bar button { min-width: 48px; min-height: 44px; margin: 0; }
+body.loop-phone .loop-ring-view--fit .loop-ring.loop-ring--live { width: var(--loop-fit); height: var(--loop-fit); }
+body.loop-workshop #loop-bench .loop-zoom { width: 100%; }
+body.loop-workshop #loop-bench .loop-zoom-bar { margin: 0; }
+body.loop-phone .loop-ring--live .loop-ring-node { -webkit-touch-callout: none; touch-action: manipulation; }
+#loop-flows-card ul { margin: 0.3rem 0 0.8rem; padding-left: 1.1rem; }
+#loop-flows-card li { margin: 0.25rem 0; }
+#loop-flows-card button { display: block; width: 100%; min-height: 44px; }
+#loop-sleep-button { display: none; }
+body.loop-phone #loop-sleep-button { display: block; margin: 0.3rem auto; min-height: 44px; }
+.loop-sleep { display: none; }
+body.loop-phone .loop-sleep:not([hidden]) { display: flex; flex-direction: column; gap: 0.6rem; position: fixed; top: 0; left: 0; right: 0; bottom: 50px; z-index: 1100;
+  overflow-y: auto; box-sizing: border-box; padding: 1rem; background: #0b0c14; color: #e8e9f0; text-align: center; }
+.loop-sleep p { margin: 0; }
+.loop-sleep-percent { margin-top: auto !important; font-size: 2.2rem; font-weight: 700; }
+.loop-sleep-go { width: 100%; min-height: 40vh; margin: 0; font-size: 1.35rem; line-height: 1.35; white-space: normal; }
+.loop-sleep-said { font-size: 0.85rem; min-height: 2.4em; }
+.loop-sleep-wake { align-self: center; margin: 0 0 auto; min-height: 44px; min-width: 140px; }
+html[data-theme="light"] body.loop-phone .loop-sleep:not([hidden]) { background: #f4f6ff; color: #1b2140; }

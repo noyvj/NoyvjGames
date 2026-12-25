@@ -7,6 +7,7 @@ Part of the split of the old single-file game.py: see "File map" in games/champ-
 
 import random
 
+from champ_growth import note_week_play
 from champ_extras import register_extra, ui_button, ui_text
 from champ_grading import check_question_answer
 from champ_model import state
@@ -90,7 +91,10 @@ def answer_city(given):
         return False
     record_practice("voyage", correct)
     if correct:
-        water_plot(state.plots_by_id.get(leg["plot_id"]))
+        sailed = state.plots_by_id.get(leg["plot_id"])
+        water_plot(sailed)
+        if sailed is not None:
+            note_week_play(sailed.sequence, "voyage")
         leg["right"] += 1
         leg["note"] = "Right."
     else:

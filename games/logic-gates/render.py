@@ -49,8 +49,9 @@ def chip_height(d):
     return HEAD + PIN_PITCH * max(len(d["ins"]), len(d["outs"])) + 6
 
 
-def layout(level, circuit):
-    """-> (positions, width, height). positions: key -> (x, y, w, h); keys: ("in", name), ("out", name), ("const", "0"), ("chip", id)."""
+def layout(level, circuit, placed=None):
+    """placed: {chip id: (x, y)} moved by hand on a phone; the rest keep their automatic spot.
+    -> (positions, width, height). positions: key -> (x, y, w, h); keys: ("in", name), ("out", name), ("const", "0"), ("chip", id)."""
     dep = depths(circuit)
     chips = [c for c in circuit["chips"] if c["id"] in dep]
     ncols = (max(dep.values()) + 1) if dep else 0
@@ -85,7 +86,14 @@ def layout(level, circuit):
         pos[("out", name)] = (x, y, NODE_W, NODE_H)
         y += NODE_H + ROW_GAP
     height = max(height, y)
-    return pos, x + NODE_W + MARGIN, height + MARGIN - ROW_GAP
+    width, height = x + NODE_W + MARGIN, height + MARGIN - ROW_GAP
+    for cid, (px, py) in (placed or {}).items():
+        key = ("chip", cid)
+        if key in pos:
+            w, h = pos[key][2:]
+            pos[key] = (px, py, w, h)
+            width, height = max(width, px + w + MARGIN), max(height, py + h + MARGIN)
+    return pos, width, height
 
 
 def source_point(src, pos):
@@ -125,12 +133,12 @@ def dest_point(dest, pos, circuit):
     return x, y + HEAD + PIN_PITCH * REGISTRY[chip["type"]]["ins"].index(pin) + PIN_PITCH / 2
 
 
-def draw(level, circuit, values, inputs, armed=None, target=None, rows_high=None):
+def draw(level, circuit, values, inputs, armed=None, target=None, rows_high=None, placed=None):
     """values(src) -> 0/1 for a source string. inputs: the probe switch positions. rows_high: optional {src: [row labels]} for the
     hover card on a wire (R4-LGPC-3). -> (svg string, natural width)."""
     _CIRCUIT.clear()
     _CIRCUIT.update({c["id"]: c for c in circuit["chips"] if c["type"] in REGISTRY})
-    pos, width, height = layout(level, circuit)
+    pos, width, height = layout(level, circuit, placed)
     out = [f'<svg id="lg-board" class="lg-board" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width:.0f} {height:.0f}" '
            f'width="{width:.0f}" height="{height:.0f}" role="img" aria-labelledby="lg-board-title"><title id="lg-board-title">The circuit board</title>']
     wires, nodes = [], []

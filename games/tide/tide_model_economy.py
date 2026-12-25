@@ -90,6 +90,8 @@ class SettlementEconomyMixin:
             factor *= 1 - DOMINO_DISCOUNT
         if category == "adaptation" and "engineer" in self.crew:  # GD-11
             factor *= 1 - ENGINEER_DISCOUNT
+        if category == "adaptation" and self.has_perk("bram"):  # R4-PI-23
+            factor *= 0.9
         return int(math.ceil(base * factor)) if factor != 1.0 else base
 
     def balance_multiplier(self):
@@ -103,9 +105,11 @@ class SettlementEconomyMixin:
             return False
         old_tier_index = self.current_tier_index() if category == "adaptation" else None
         self.funds -= cost
+        self.note_spend({"output": "Fishing and industry", "reduction": "Acidity reduction", "adaptation": "Walls and wetlands"}[category], cost)  # R4-TI-12
         self.capacity[category] += 1
         self.buys_now[CATEGORIES.index(category)] += 1  # D-3
         self.season_invested.add(category)  # GD-14
+        self.check_goals()  # R4-PI-5
         if category == "adaptation":
             new_tier_index = self.current_tier_index()
             if new_tier_index > old_tier_index:

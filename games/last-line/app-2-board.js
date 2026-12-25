@@ -26,11 +26,13 @@
     }
     builtSize = size;
     $("shot-layer").setAttribute("viewBox", "0 0 " + size + " " + size);
+    $("mark-layer").setAttribute("viewBox", "0 0 " + size + " " + size);
   }
 
   /* `codes` and `routes` are passed in so the replay can show the maze the wave is actually walking. */
   A.drawBoard = function (codes, routes, forReplay) {
     var v = A.view, board = v.board, size = board.size;
+    A.shownCodes = codes;
     if (builtSize !== size) build(size);
     var showRoute = !forReplay && A.settings().route || forReplay;
     var showForecast = !forReplay && A.settings().forecast;
@@ -121,7 +123,42 @@
     });
   };
 
+  // The maze as it will stand once the wave is sent: budding squares are hedge, withering ones are open. Looking only.
+  var held = false, pinned = false;
+  A.previewing = function () { return (held || pinned) && !A.replay && Boolean(A.view) && !A.view.run.over; };
+  function redraw() {
+    var on = A.previewing();
+    var codes = A.view.board.cells;
+    if (on) codes = codes.replace(/b/g, "#").replace(/w/g, ".");
+    if (!A.replay) A.drawBoard(codes, A.view.board.routes, false);
+    $("preview-note").hidden = !on;
+    $("preview-button").setAttribute("aria-pressed", String(pinned));
+    document.getElementById("board-view").classList.toggle("previewing", on);
+  }
+  A.setPreview = function (on, holding) {
+    if (!A.view) return;
+    var before = A.previewing();
+    if (holding) held = on;
+    else {
+      pinned = on;
+      if (!on) held = false;
+    }
+    redraw();
+    if (A.previewing() !== before) A.announce(A.previewing() ? "Showing next wave's maze." : "Showing the garden as it stands.");
+  };
   A.renderers.push(function () {
-    A.drawBoard(A.view.board.cells, A.view.board.routes, false);
+    if (A.replay) held = pinned = false;
+    redraw();
   });
+
+  $("preview-button").addEventListener("click", function () { A.setPreview(!pinned); });
+  if (A.isPc) {
+    document.addEventListener("keydown", function (e) {
+      if (e.key.toLowerCase() !== "f" || e.repeat || A.keysBusy(e) || A.replay) return;
+      e.preventDefault();
+      A.setPreview(true, true);
+    });
+    document.addEventListener("keyup", function (e) { if (e.key.toLowerCase() === "f" && held) A.setPreview(false, true); });
+    window.addEventListener("blur", function () { if (held) A.setPreview(false, true); });
+  }
 })();

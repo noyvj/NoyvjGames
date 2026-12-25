@@ -113,7 +113,10 @@
   <section id="rooms-panel" class="panel" hidden aria-labelledby="rooms-heading">
     <h2 id="rooms-heading">Station</h2>
     <p class="note">Every room you patch lights up on the map. Every deck and room is open from the start: play any room in any order. Patched means every line is joined; restored means every cell is covered too. Tap a room on the map, or pick it from the lists below.</p>
+    <button id="map-show-button" type="button" class="map-show" aria-pressed="false">Show the cutaway map</button>
     <div id="map-holder" class="map-holder"></div>
+    <p id="map-readout" class="note map-readout">Point at a room to read its state. Drag to move around a zoomed map.</p>
+    <div class="zoom-bar map-zoom-bar" role="group" aria-label="Zoom the station map"><button id="map-zoom-out-button" type="button" aria-label="Zoom the map out">&minus;</button><button id="map-zoom-in-button" type="button" aria-label="Zoom the map in">+</button><button id="map-fit-button" type="button" disabled>Whole station</button></div>
     <div id="rooms-body" class="rooms-body"></div>
   </section>
   <section id="log-panel" class="panel" hidden aria-labelledby="log-heading">
@@ -185,6 +188,7 @@
     <p id="board-new" class="note new-part" hidden></p>
     <ul id="line-chips" class="line-chips" aria-label="The lines on this board"></ul>
     <div id="board-holder" class="board-holder" tabindex="0" aria-label="The board. Arrow keys move the cursor, Enter or Space picks a line up and puts it down, Backspace takes a cell back, Escape lets go."></div>
+    <div id="board-zoom-bar" class="board-zoom-bar zoom-bar" role="group" aria-label="Zoom the board"><button id="board-zoom-out-button" type="button" aria-label="Zoom the board out">&minus;</button><button id="board-zoom-in-button" type="button" aria-label="Zoom the board in">+</button><button id="board-fit-button" type="button" hidden>Whole board</button></div>
     <p id="board-line" class="note board-line" role="status" aria-live="polite"></p>
     <div class="edit-buttons">
       <button id="undo-button" type="button" data-testid="hull-repair-undo">Undo</button>
@@ -282,7 +286,12 @@
     extra: [
       "Board: arrow keys move the cursor; Enter or Space picks a line up and puts it down",
       "Board: Backspace takes a cell back; Escape lets go; Z undoes",
+      "Desktop layout: Ctrl+K finds a room by name",
+      "Desktop layout: Ctrl+Z undoes, Ctrl+Y redoes, and the history list jumps to any earlier change",
+      "Desktop layout: L or right-click locks a finished line so nothing can cut it",
       "Drag from a port with a finger or the mouse; tap the end of a line to take one cell back",
+      "Board: + and - zoom, 0 shows the whole board; on a phone pinch with two fingers",
+      "Station map: + and - zoom, 0 shows the whole station; Ctrl+wheel and drag with the mouse",
       "Esc: close the open panel",
     ],
   });

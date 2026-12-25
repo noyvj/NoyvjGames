@@ -18,15 +18,17 @@
     render();
     if (i !== null) announce((cellAt(i) ? cellAt(i).label : "") + " picked up");
   }
+  // R4-PBMO-8 (phones): a quick second tap on the same piece is a double-tap, so it stays picked up (not put back).
   function onCell(i) {
     var g = cellAt(i);
+    var twice = Boolean(A.secondTap("cell:" + i));
     A.cursor = i < A.cellEls.length ? i : A.cursor;
     if (A.broomArmed) {
       if (g) send({ action: "broom", at: i }); else showMessage("There is nothing there to sweep.", false);
       return;
     }
     if (A.selected === null) { if (g) select(i); return; }
-    if (A.selected === i) { select(null); return; }
+    if (A.selected === i) { if (!twice) select(null); return; }
     var partners = A.view.partners[String(A.selected)] || [];
     if (!g || partners.indexOf(i) !== -1) { send({ action: "drop", from: A.selected, to: i }); return; }
     select(i);                                   // a different good: change the pick instead of swapping by accident

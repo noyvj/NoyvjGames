@@ -10,8 +10,9 @@ from herd_rules import (
     DECOUPLING_MEASURES, GENETICS_COST, LEVER_LABELS, PLANT_PIVOT_COST, POULTRY_MEASURES, SUPPLY_CHAIN_COST,
     UNDO_PENALTY_FUNDS,
 )
+from herd_buyundo import take_back, tracked
 from herd_purchases import (
-    _confirm_dialog_ask, _guarded_purchase, big_purchase_message, purchase_needs_confirm,
+    _buy_bar_changed, _confirm_dialog_ask, _guarded_purchase, big_purchase_message, purchase_needs_confirm,
 )
 from herd_messages import plant_pivot_confirm_message
 from herd_achievements import (
@@ -245,7 +246,7 @@ def on_invest_plant_pivot(event=None):
     # confirmation before committing funds to it. Pre-action confirm
     # only, per the shared pattern's own shape (no undo window); a player
     # who invests repeatedly can check "don't ask again" once.
-    def do_invest():
+    def invest():
         ratio_before = runstate.farm.coupling_ratio()
         if runstate.farm.invest_plant_pivot():
             _pulse("plant-pivot-count")
@@ -253,6 +254,10 @@ def on_invest_plant_pivot(event=None):
                 _pulse("gauge-range-display")  # F22 — new session-best
         render()
         _check_new_achievements_for_toast()
+
+    def do_invest():
+        tracked(invest)
+        _buy_bar_changed()
 
     if purchase_needs_confirm(PLANT_PIVOT_COST):
         # F-18: the setting says this is a big purchase, so ask every time (no "don't ask again").
@@ -272,7 +277,16 @@ def on_invest_plant_pivot(event=None):
     )
 
 
+def on_undo_buy(event=None):
+    """R4-HEMO-10: the undo bar."""
+    if take_back():
+        document.getElementById("round-announcer").innerText = "Purchase taken back."
+        render()
+        _buy_bar_changed()
+
+
 def on_advance_round(event=None):
+    runstate.buy_undo = None
     income_this_round = runstate.farm.income_breakdown()["total"]
     funds_before, methane_before = runstate.farm.funds, runstate.farm.methane
     welfare_before, pressure_before = runstate.farm.welfare(), runstate.farm.pressure_fraction()

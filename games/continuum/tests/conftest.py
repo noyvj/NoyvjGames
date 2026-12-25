@@ -190,6 +190,18 @@ ELEMENT_IDS = [
     # K-10 / K-11 -- challenge runs.
     "challenge-toggle-button",
     "challenge-panel",
+    # R4-PO-5 -- era sprints.
+    "sprints-toggle-button",
+    "sprints-panel",
+    "sprints-grid",
+    "sprint-banner",
+    "sprint-banner-text",
+    "sprint-leave-button",
+    # R4-PO-4 -- robot caretakers.
+    "caretakers-toggle-button",
+    "caretakers-panel",
+    "caretaker-name-input",
+    "caretakers-body",
     "challenge-run-status-display",
     "challenge-result-display",
     "challenge-abandon-button",

@@ -14,6 +14,8 @@ from grid_rules import (
     STEEP_DEMAND_GROWTH_MULTIPLIER, WEAR_TIER_GLYPH,
 )
 from grid_weekly import sync_weekly
+from grid_deck import render_deck
+from grid_viewdata import render_viewdata
 from grid_ui import panel_open
 from grid_whatif import render_career_whatif
 from grid_career_data import career_points_available
@@ -104,7 +106,7 @@ def render():
         f"(best {runstate.state.best_clean_streak})"
     )
     document.getElementById("funds-display").innerText = (
-        "Funds: unlimited (sandbox)" if runstate.sandbox_active else f"Funds: {format_amount(runstate.state.funds)}"
+        "Funds: unlimited (sandbox)" if runstate.sandbox_active and not runstate.watch_active else f"Funds: {format_amount(runstate.state.funds)}"
     )
     document.getElementById("capacity-display").innerText = (
         f"Capacity: {format_demand(runstate.state.total_capacity())}{unit_suffix()}"
@@ -343,7 +345,9 @@ def render():
         mix_pct = runstate.state.capacity_share(plant_type) * 100
         document.getElementById(f"{plant_type}-mix-bar").style.width = f"{mix_pct:.0f}%"
         document.getElementById(f"{plant_type}-mix-pct").innerText = f"{mix_pct:.0f}%"
+    render_deck()
     sync_weekly(render)  # Z-6: the weekly challenge card, when this is Grid's week
+    render_viewdata()  # the numbers the Desktop tools and the phone layout draw with
 
 
 def update_career_panel():

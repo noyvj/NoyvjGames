@@ -158,6 +158,7 @@ html[data-reduced-motion="true"] .stat-value.bump, html[data-effects="off"] .sta
 .borrow { margin-top: 0.4rem; font-size: 0.9rem; color: var(--muted); }
 .sheet { list-style: none; margin: 0.3rem 0; padding: 0; display: grid; gap: 0.35rem; }
 .sheet-tab, .sheet-close, .notes-banner, .notes-tab { display: none; }
+.sheet-pull, .bed-pager, .bed-last, .drawer-head, .drawer-tab { display: none; }
 .sheet li { border: 1px solid var(--line); border-radius: 10px; padding: 0.3rem 0.6rem; background: var(--surface); }
 .sheet li.ruled-out { opacity: 0.55; border-style: dashed; }
 html[data-narrow="on"] .sheet li.ruled-out .cname { text-decoration: line-through; }
@@ -213,7 +214,7 @@ html[data-narrow="off"] .sheet li.ruled-out { opacity: 1; border-style: solid; }
   /* R4-SMMO-4: Condition Sheet as a bottom sheet (phone layout only; the Desktop layout keeps the ordinary panel) */
   html:not([data-layout="pc"]) #game { padding-bottom: 8rem; }
   html:not([data-layout="pc"]) .sheet-tab {
-    display: block; position: fixed; bottom: 50px; left: 50%; transform: translateX(-50%); z-index: 89; min-height: 44px; padding: 0.4rem 1.4rem;
+    display: block; position: fixed; bottom: 50px; left: calc(50% + 0.2rem); right: 0.4rem; z-index: 89; min-height: 44px; padding: 0.4rem 0.3rem;
     border-radius: 14px 14px 0 0; border-bottom: 0; background: var(--btn-primary); color: var(--on-primary); font-weight: 700; touch-action: none;
   }
   html:not([data-layout="pc"]) .sheet-tab[aria-expanded="true"] { display: none; }
@@ -226,6 +227,42 @@ html[data-narrow="off"] .sheet li.ruled-out { opacity: 1; border-style: solid; }
   }
   html:not([data-layout="pc"]) #sheet-panel[data-open="true"] { transform: translateY(0); visibility: visible; transition: transform 0.2s ease-out; }
   html[data-reduced-motion="true"]:not([data-layout="pc"]) #sheet-panel, html[data-effects="off"]:not([data-layout="pc"]) #sheet-panel { transition: none; }
+
+  /* R4-SMMO-4 (pull down): the strip above the ward, and no browser pull-to-refresh under the pull from the top */
+  html:not([data-layout="pc"]), html:not([data-layout="pc"]) body { overscroll-behavior-y: contain; }
+  html:not([data-layout="pc"]) .sheet-pull { display: block; width: 100%; min-height: 44px; margin: 0 0 0.3rem; border-style: dashed; font-size: 0.85rem; color: var(--muted); touch-action: none; }
+  html:not([data-layout="pc"]) #sheet-panel { overscroll-behavior: contain; }
+
+  /* R4-SMMO-1: one patient per screen. The ward cards become a row of bed tabs, the bedside is the patient's screen (swipe it,
+     or use Prev and Next), and Scan, Treat and Care sit in a bottom drawer beside the sheet's tab. */
+  html:not([data-layout="pc"]) .patients { display: flex; gap: 0.3rem; }
+  html:not([data-layout="pc"]) .patient { flex: 1 1 0; min-width: 0; min-height: 44px; justify-content: center; padding: 0.25rem 0.15rem; }
+  html:not([data-layout="pc"]) .patient > span:first-child { display: none; }
+  html:not([data-layout="pc"]) .patient .pname, html:not([data-layout="pc"]) .patient .pstatus { max-width: 100%; overflow-wrap: anywhere; line-height: 1.2; }
+  html:not([data-layout="pc"]) .bedside { touch-action: pan-y; padding: 0.4rem 0.6rem; scroll-margin-top: 3.5rem; }   /* clear of the fixed save button */
+  html:not([data-layout="pc"]) .bed-pager { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; margin-bottom: 0.3rem; }
+  html:not([data-layout="pc"]) .bed-pager button { min-height: 44px; min-width: 5.5rem; }
+  html:not([data-layout="pc"]) .bed-last { display: block; font-weight: 600; }
+  html:not([data-layout="pc"]) .bed-last:empty { display: none; }
+  html:not([data-layout="pc"]) #bedside-actions {
+    position: fixed; bottom: 50px; left: 0; right: 0; max-height: calc(62vh - 50px); overflow-y: auto; overscroll-behavior: contain; margin: 0; z-index: 91;
+    padding: 0.3rem 0.7rem 0.8rem; background: var(--panel); border-top: 2px solid var(--edge); border-radius: 16px 16px 0 0; box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.3);
+    align-content: start; transform: translateY(110%); visibility: hidden; transition: transform 0.2s ease-out, visibility 0s linear 0.2s;
+  }
+  html:not([data-layout="pc"]) #bedside-actions[data-open="true"] { transform: translateY(0); visibility: visible; transition: transform 0.2s ease-out; }
+  html[data-reduced-motion="true"]:not([data-layout="pc"]) #bedside-actions, html[data-effects="off"]:not([data-layout="pc"]) #bedside-actions { transition: none; }
+  html:not([data-layout="pc"]) .drawer-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; touch-action: none; }
+  html:not([data-layout="pc"]) .drawer-head button { min-height: 44px; flex: 0 0 auto; }
+  .drawer-who { margin: 0; font-weight: 700; }
+  html:not([data-layout="pc"]) #drawer-line { margin: 0; }
+  html:not([data-layout="pc"]) .act-row button { min-height: 44px; }
+  html[data-drawer="open"]:not([data-layout="pc"]) #game { padding-bottom: 70vh; }
+  html[data-drawer="open"]:not([data-layout="pc"]) #story-toggle { display: none; }   /* it would sit on the drawer's buttons */
+  html:not([data-layout="pc"]) .drawer-tab {
+    display: block; position: fixed; bottom: 50px; left: 0.4rem; right: calc(50% + 0.2rem); z-index: 89; min-height: 44px; padding: 0.4rem 0.3rem;
+    border-radius: 14px 14px 0 0; border-bottom: 0; background: var(--btn-primary); color: var(--on-primary); font-weight: 700; touch-action: none;
+  }
+  html:not([data-layout="pc"]) .drawer-tab[aria-expanded="true"] { display: none; }
 
   /* R4-SMMO-9: bigger buttons in the dim infirmary night mode */
   html[data-dim-night="on"] button, html[data-dim-night="on"] select { min-height: 48px; padding: 0.6rem 1rem; font-size: 1.05rem; }
@@ -275,3 +312,12 @@ html[data-theme="light"] ul.shift-grid, html[data-theme="light"] ul.result-beats
 .ach-list li.earned .tick { border-style: double; border-width: 3px; }
 html[data-theme="light"] ul.ach-list { list-style: none; padding-left: 0; margin-left: 0; }
 #undo-button { min-height: 44px; }   /* FY-D2: 44px on every layout, not only under the phone touch rule */
+
+/* FY-D4: the Replay panel (replay-panel.js) */
+.replay-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0.5rem 0; }
+.replay-row button, .replay-row input[type="text"], #replay-scrub { min-height: 44px; }
+.replay-row input[type="text"] { flex: 1 1 14rem; min-width: 0; padding: 0 0.6rem; font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.replay-speeds { display: inline-flex; gap: 0.3rem; }
+.replay-speeds button[aria-pressed="true"] { outline: 2px solid var(--focus); }
+.replay-patients { margin: 0.4rem 0; padding-left: 1.3rem; font-size: 0.9rem; }
+#replay-scrub { width: 100%; }

@@ -7,6 +7,7 @@ from js import document
 
 import tide_runstate as runstate
 from tide_achievements import achievement_ids_earned
+from tide_keep import keepsakes, save_harbour
 from tide_rules import ADAPTATION_TIERS, COASTLINE_ROWS, DEFAULT_COASTLINE, DEFAULT_SEA_SCENARIO
 
 
@@ -103,22 +104,31 @@ def render_coastline_community():
 
 def resume_note():
     """QI-58: one plain line for the hub's "Pick up where you stopped" strip (read by shared/last-played.js)."""
-    return f"Season {runstate.state.season}, funds {round(runstate.state.funds)}"
+    state = _real_state()
+    return f"Season {state.season}, funds {round(state.funds)}"
 
 
 # B-23: a few honest, already-computed numbers for the hub's Climate Steward page. Written into the save as a
 # read-only `summary` list ({label, value, unit, note?}); never read back by load_state().
 def steward_summary():
-    dry = sum(1 for row in range(COASTLINE_ROWS) if not runstate.state.row_lost(row))
+    state = _real_state()
+    dry = sum(1 for row in range(COASTLINE_ROWS) if not state.row_lost(row))
     return [
         {"label": "Coastline rows still dry", "value": dry, "unit": f"of {COASTLINE_ROWS}"},
-        {"label": "Settlers housed", "value": int(runstate.state.population), "unit": ""},
-        {"label": "Seawall tier", "value": runstate.state.current_tier_index(), "unit": f"of {len(ADAPTATION_TIERS) - 1}",
-         "note": runstate.state.current_tier()["name"]},
+        {"label": "Settlers housed", "value": int(state.population), "unit": ""},
+        {"label": "Seawall tier", "value": state.current_tier_index(), "unit": f"of {len(ADAPTATION_TIERS) - 1}",
+         "note": state.current_tier()["name"]},
     ]
 
 
+def _real_state():
+    """The player's settlement, even while watch mode is playing a copy (QI-56)."""
+    return runstate._watch_real["state"] if runstate.watch_active else runstate.state
+
+
 def get_state():
+    if runstate.watch_active:  # QI-56: a save or autosave while watching is the real settlement
+        return copy.deepcopy(runstate._watch_real["snapshot"])
     return {
         "season": runstate.state.season,
         "funds": runstate.state.funds,
@@ -193,7 +203,11 @@ def get_state():
         }} if (runstate.state.rewind_used or runstate.state.ironman_earned or runstate.state.actions_count or not runstate.state.hard_lag_all_run) else {}),  # GD-20/23/24
         **({"sightings": list(runstate.state.sightings)} if runstate.state.sightings else {}),  # GD-18
         **({"crew": list(runstate.state.crew)} if runstate.state.crew else {}),  # GD-11
+        **({"harbour": save_harbour(runstate.state)} if runstate.state.harbour else {}),
+        **({"keep": keepsakes()} if keepsakes() else {}),
         **({"reef": list(runstate.state.reef)} if any(runstate.state.reef) else {}),  # GD-7 (written only once a coral is planted)
+        **({"coast_plan": [list(u) for u in runstate.state.coast_units]} if runstate.state.coast_units else {}),
+        **({"income_log": [list(r) for r in runstate.state.income_log]} if runstate.state.income_log else {}),
         **({"catch": list(runstate.state.catch_species)} if runstate.state.catch_species else {}),  # GD-13 (one species id per net cast)
         **({"chess": {"on": runstate.state.chess_mode, "runoff": list(runstate.state.runoff_queue), "dips": runstate.state.chess_dips}} if runstate.state.chess_mode else {}),  # GD-4
         **({"brace": dict(runstate.state.brace), "storm_result": runstate.state.last_storm_result}

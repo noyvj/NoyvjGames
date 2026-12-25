@@ -34,7 +34,7 @@ from canopy_layout import (
 )
 from canopy_levels import _note_vault_progress
 from canopy_lifetime import on_forest_frame_change, on_forest_palette_change, on_my_forests_change
-from canopy_plotsheet import close_plot_sheet
+from canopy_plotsheet import apply_last_plot, close_plot_sheet, read_last_plot
 from canopy_renderer import _setup_levels_bridge, render
 from canopy_rules import LAB_KEYS
 from canopy_sessionview import on_save_playstyle_run_a, on_save_playstyle_run_b, on_toggle_session_summary
@@ -246,6 +246,8 @@ def setup():
     _load_expedition_meta()  # GB-3: this browser's Expedition bests
     _note_vault_progress(silent=True)
     _setup_levels_bridge()
+    read_last_plot()  # R4-CAMO-4
+    apply_last_plot()
     _start_tick_loop()
     render()
 

@@ -29,7 +29,7 @@ def test_saturn_moons_resource_label_names_methane_in_html():
 
 def test_saturn_moons_click_button_configured(game_env):
     button = game_env.elements["saturnmoons-click-button"]
-    assert button.innerText == "Condense Methane"
+    assert button.innerText == "Condense"
     assert button.disabled is False
 
 

@@ -1,0 +1,52 @@
+{
+ "checked": [
+  "k1"
+ ],
+ "current": "k7",
+ "rungs": {
+  "k3": 1
+ },
+ "schema": 1,
+ "slots": {
+  "k2": [
+   2,
+   null,
+   null,
+   null,
+   null
+  ],
+  "k3": [
+   4,
+   2,
+   null,
+   null,
+   null
+  ],
+  "k4": [
+   null,
+   1,
+   null,
+   null,
+   null
+  ],
+  "k6": [
+   2,
+   0,
+   null,
+   null,
+   null
+  ],
+  "k8": [
+   0,
+   2,
+   4,
+   null,
+   null
+  ]
+ },
+ "tally": {
+  "checks": 1,
+  "cleans": 0,
+  "placed": 11
+ }
+}

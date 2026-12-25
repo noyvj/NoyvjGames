@@ -60,3 +60,45 @@ Same ratings as 2026-09-26 for the twelve games already in the table (every game
 | Loop | 2 | 25 |
 | Le Champ de Mots | 2 | 25 |
 
+
+## Rated 2026-12-24 (for Round 5: the quick-idea games)
+
+First rating for every quick-idea game that is built and on the hub (TODO C-2). All have their planned milestones done and no open TODO items of their own, so none is below 3; a 3 means the game is complete but has a real gap (thin content for its own goal, or a core promise only partly met). "General" is the requested size of the general list; each game also gets 10 made-for-you ideas on top, and ideas shared by more than four games sit in the sheet's own shared section (the owner's rule in `PLAYER-PROFILE.md`). Glitch Hunter and Loadout Lab are built but not yet on the hub, so they are not rated here.
+
+| Game | Rating | General ideas requested | Why |
+|---|---|---|---|
+| Logic Gates | 4 | 15 | 40 levels, sandbox, chips; the finished computer has little to do afterwards |
+| Hull Repair | 4 | 15 | 44 boards with bridges, valves and mixers; no endless or extra mode |
+| Robot Script | 4 | 15 | 42 rooms, sandbox, companion; deepening only |
+| Reaction Bench | 3 | 20 | Only 15 periodic-table tiles can light, short of the "fill a periodic table" idea |
+| Rule Finder | 4 | 15 | 48 cases with fairness proofs; no make-your-own or endless |
+| Slingshot | 4 | 15 | 36 missions and a Moon Atlas; no free flight |
+| Teach the Machine | 4 | 15 | 40 lessons on five shelves with a Failure Notebook; no open play with your own examples |
+| Constellations | 4 | 15 | 40 charts of the 88 constellations, atlas and notes; room to collect the rest |
+| Zero-G Shift | 4 | 15 | 48 proved bays with manifest and medals; polish and extras only |
+| Mirror Lab | 4 | 15 | 40 proved benches, five piece types beyond mirrors; no free bench |
+| Radio Decode | 4 | 15 | 50 messages, eight decoders; story is short entries only |
+| Picture Grid | 4 | 15 | 60 pictures in six galleries with full assists; extras only |
+| Station Medic | 4 | 15 | 60 shifts, Record and crew stories; polish and extras only |
+| Robot Repair Shop | 4 | 15 | 36 robots with friends and gifts; gifts and friends could do more |
+| Fog Rescue | 4 | 15 | 40 proved woods with three boards; extras only |
+| Water Works | 4 | 15 | 36 valleys, atlas and voices; no free valley |
+| Derelict Garden | 4 | 15 | 12 sections, 60 plant cards and decorate mode |
+| Memory Archivist | 4 | 15 | 40 memories and a timeline; story could answer back more |
+| Food Bank | 4 | 15 | 36 weeks, wall and neighbours; extras only |
+| Housing Board | 4 | 15 | 30 rounds, case book and town map; extras only |
+| Anomaly Catalogue | 4 | 15 | 24 rooms, 105 anomalies, binder; extras only |
+| Stranded | 4 | 15 | 12 days, ten endings, branch map and archive; extras only |
+| Evidence Hunt | 4 | 15 | 40 cases and practice mode; co-op parked |
+| Terminal Logs | 4 | 15 | 140 files, five endings; extras only |
+| Keep Talking | 3 | 20 | Complete, but never tried by two real people and the two-player side is its whole point |
+| Shared Station | 3 | 20 | 60 rooms and visitor mode; little to do inside the station and friend ties are link-only |
+| Saboteur Puzzle | 4 | 15 | 40 proved cases and endless; extras only |
+| Repair the Ship's Code | 4 | 15 | 36 repairs and Bug Bestiary; no write-from-scratch or free desk |
+| Query the Archive | 4 | 15 | 36 slips and a free desk; extras only |
+| Pattern Match | 4 | 15 | 36 tapes, practice and toolbox; extras only |
+| Binary Bakery | 4 | 15 | 42 slips, 48 bakes and practice; extras only |
+| Orbit Maths | 4 | 15 | 40 sheets, practice and real figures; extras only |
+| Circuit Playground | 4 | 15 | Sandbox, 30 jobs, 20 discoveries; DC only |
+| AI Mistakes | 4 | 15 | 36 cases and field guide; extras only |
+| Material Match | 4 | 15 | 30 materials, 40 briefs; extras only |

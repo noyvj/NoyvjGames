@@ -64,7 +64,7 @@
     if (c.role === "empty") return base + "empty";
     if (c.role === "cont") return base + "continues " + cellOf(view, lane, c.of).name;
     var s = c.name + (c.arg_label ? " for " + c.arg_label : "") + (c.span > 1 ? ", " + c.span + " beats" : "");
-    if (c.odds) s += ", " + c.odds.label;
+    if (c.odds && HC.showOdds()) s += ", " + c.odds.label;
     return base + s;
   }
 
@@ -77,7 +77,7 @@
       inner.push(el("span", { "class": "cell-name", text: c.name }));
       if (c.arg) inner.push(el("span", { "class": "cell-sub", text: c.arg_icon + " " + c.arg_label }));
       else if (c.span > 1) inner.push(el("span", { "class": "cell-sub", text: c.span + " beats" }));
-      if (c.odds && mode === "plan") inner.push(HC.oddsChip(c.odds));
+      if (c.odds && mode === "plan" && HC.showOdds()) inner.push(HC.oddsChip(c.odds));
     } else if (c.role === "cont") {
       inner.push(el("span", { "class": "cell-sub", text: "↳ " + cellOf(view, lane, c.of).name }));
     } else if (mode === "plan") {
@@ -106,7 +106,8 @@
       if (armed) node.classList.add("armed-target");
       node.addEventListener("click", function () { onCell(lane, beat); });
       node.addEventListener("focus", function () { cursor = { lane: lane, beat: beat }; });
-      if (c.role !== "empty") node.addEventListener("pointerdown", function (e) { startDrag(e, { cell: { lane: lane, beat: ownerBeat(view, lane, beat) } }); });
+      // on a phone one crew row shows at a time (mobile-plan.js): its sheet moves actions, so a swipe is never a drag
+      if (c.role !== "empty") node.addEventListener("pointerdown", function (e) { if (!(HC.phoneRows && HC.phoneRows())) startDrag(e, { cell: { lane: lane, beat: ownerBeat(view, lane, beat) } }); });
     }
     return node;
   }
@@ -267,7 +268,9 @@
       parts.push(chips);
       if (c.role === "start") {
         parts.push(el("h4", { text: c.icon + " " + c.name + (c.arg_label ? " (" + c.arg_label + ")" : "") }));
-        if (c.odds) {
+        if (c.odds && !HC.showOdds()) {
+          parts.push(el("p", { "class": "note", text: "Hard: the odds are hidden. Judge it from the skills above and the trouble you scouted." }));
+        } else if (c.odds) {
           parts.push(el("p", {}, ["Odds: ", HC.oddsChip(c.odds), " (score " + (c.odds.margin > 0 ? "+" : "") + c.odds.margin + ")"]));
           var ul = el("ul", {});
           c.odds.parts.forEach(function (p) { ul.appendChild(el("li", { text: p[0] + ": " + (p[1] > 0 ? "+" : "") + p[1] })); });
@@ -289,7 +292,7 @@
         el("button", { type: "button", "data-testid": "heist-inspector-down", text: "Move " + crew.short + " down a lane", disabled: lane === view.crew.length - 1 ? true : null,
           onclick: function () { selected = null; HC.send({ action: "move_lane", lane: lane, dir: 1 }); } })]));
     }
-    var sig = JSON.stringify([selected, parts.length, view.plan.lanes]) + JSON.stringify(view.crew.map(function (c) { return c.quirk_known; }));
+    var sig = JSON.stringify([selected, parts.length, view.plan.lanes, HC.level()]) + JSON.stringify(view.crew.map(function (c) { return c.quirk_known; }));
     HC.fillOnce(box, sig, function (b) { parts.forEach(function (p) { b.appendChild(p); }); });
   }
 
@@ -323,6 +326,13 @@
     }
   }
   HC.renderers.plan = renderPlan;
+
+  // QI-54: the shared hint ladder for the plan (free; nothing is placed for the player)
+  var ladder = window.NoyvjHints ? window.NoyvjHints.mount("#hint-slot", {
+    game: "heist-committee",
+    getPuzzle: function () { return HC.view && HC.view.phase === "plan" ? HC.view.plan.ladder : null; }
+  }) : null;
+  HC.onRender.push(function () { if (ladder) ladder.refresh(); });
   HC.onRender.push(function (view) {
     var planning = view.phase === "plan";
     $("tray-panel").hidden = !planning;       // after docking it lives under <body>, outside the hidden plan section
@@ -413,7 +423,7 @@
     var view = HC.view;
     if (!view || view.phase !== "plan") return;
     var c = cellOf(view, lane, beat);
-    if (!c.odds) return;
+    if (!c.odds || !HC.showOdds()) return;
 
     var partsText = c.odds.parts.map(function (p) { return p[0] + ": " + (p[1] > 0 ? "+" : "") + p[1]; }).join("\n");
     var scoreText = "Score: " + (c.odds.margin > 0 ? "+" : "") + c.odds.margin;
@@ -434,7 +444,7 @@
 
   document.addEventListener("pointerdown", function (e) {
     var cell = e.target.closest(".cell[data-lane]");
-    if (!cell || !HC.view || HC.view.phase !== "plan") return;
+    if (!cell || !HC.view || HC.view.phase !== "plan" || (HC.phoneRows && HC.phoneRows())) return;
     if (_oddsSheet) closeOddsSheet();
 
     var lane = +cell.dataset.lane;

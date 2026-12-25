@@ -1,0 +1,167 @@
+{
+  "name": "Shared Station",
+  "working_title": true,
+  "blurb": "A dark orbital station whose sixty rooms light up as you finish things in the other games, with a read-only visitor link for friends. Nothing is timed. Working title.",
+  "tags": [
+    "quick"
+  ],
+  "tag_labels": [
+    "Quick"
+  ],
+  "glow": "#ffc86b",
+  "bg": [
+    "#151a33",
+    "#070912"
+  ],
+  "status": "All 7 folder milestones complete: Lantern Ring is a space station of 60 rooms in six rings, each tied to one achievement deed in one of 52 games and lit from your saves (read-only, never dimmed), with a next-lights list, a hint ladder, a Station Card link and read-only visitor mode, three sample crews, 12 fixed waves and a guest shelf, 14 achievements, Easy/Normal/Hard, Desktop boot. Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "scan",
+      "sources": []
+    },
+    {
+      "action": "scan",
+      "sources": [
+        {
+          "game": "canopy",
+          "data": {
+            "achievements_earned": [
+              "first_clear",
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "action": "scan",
+      "sources": [
+        {
+          "game": "hull-repair",
+          "data": {
+            "achievements_earned": [
+              "ten_lit"
+            ]
+          }
+        },
+        {
+          "game": "sol",
+          "data": {
+            "achievements_earned": [
+              "automated"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "action": "select",
+      "room": "r01"
+    },
+    {
+      "action": "select",
+      "room": "r34"
+    },
+    {
+      "action": "select",
+      "room": "r60"
+    },
+    {
+      "action": "ring",
+      "ring": 0
+    },
+    {
+      "action": "ring",
+      "ring": 5
+    },
+    {
+      "action": "ring",
+      "ring": null
+    },
+    {
+      "action": "step",
+      "by": 1
+    },
+    {
+      "action": "step",
+      "by": -1
+    },
+    {
+      "action": "seen"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "name",
+      "adjective": 3,
+      "noun": 7
+    },
+    {
+      "action": "card",
+      "date": "20261224"
+    },
+    {
+      "action": "visit_crew",
+      "crew": "kettle"
+    },
+    {
+      "action": "visit_crew",
+      "crew": "otter"
+    },
+    {
+      "action": "visit_crew",
+      "crew": "moth"
+    },
+    {
+      "action": "visit_card",
+      "code": "KSTN-COPPER.FINCH-G00000000G01-20261224-9MT"
+    },
+    {
+      "action": "visit_card",
+      "code": "nonsense"
+    },
+    {
+      "action": "wave",
+      "wave": 1
+    },
+    {
+      "action": "wave",
+      "wave": 12
+    },
+    {
+      "action": "leave"
+    },
+    {
+      "action": "receive",
+      "code": "KSWV-GENTLE.WILLOW-08-FF0"
+    },
+    {
+      "action": "receive",
+      "code": "KSWV-"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    },
+    {
+      "action": "difficulty",
+      "level": "normal"
+    },
+    {
+      "action": "difficulty",
+      "level": "hard"
+    }
+  ],
+  "smoke_steps": 300
+}

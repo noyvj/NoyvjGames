@@ -243,6 +243,57 @@ html[data-effects="off"] *, html[data-effects="off"] *::before, html[data-effect
   #plan-intro { display: none; }
 }
 
+/* R4-HCMO-1: on a phone the planning timeline shows one crew row at a time (mobile-plan.js). */
+.crew-switch { display: none; }
+.cell-sheet { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: flex-end; background: rgba(0, 0, 0, 0.55); }
+.cell-sheet-panel { width: 100%; max-height: 80vh; overflow-y: auto; box-sizing: border-box; padding: 0.7rem 0.8rem 1rem; background: var(--panel); color: var(--text); border-top: 2px solid var(--edge); border-radius: 14px 14px 0 0; }
+.cell-sheet h3 { margin: 0 0 0.3rem; font-size: 1rem; }
+.cell-sheet p { margin: 0.2rem 0; font-size: 0.85rem; }
+.cell-sheet-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem; margin: 0.5rem 0; }
+.cell-sheet button { min-height: 44px; }
+.cell-sheet-actions button small { display: block; font-size: 0.72rem; color: var(--muted); }
+@media (max-width: 640px) {
+  html:not([data-layout="pc"]) .crew-switch { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; margin: 0.3rem 0; }
+  html:not([data-layout="pc"]) .crew-switch button { min-width: 44px; min-height: 44px; }
+  .crew-switch-name { text-align: center; font-weight: 700; }
+  html:not([data-layout="pc"]) #timeline[data-mobile-lane] { --cell-w: 6.4rem; }
+  html:not([data-layout="pc"]) #timeline[data-mobile-lane] .cell { min-height: 5.6rem; }
+  html:not([data-layout="pc"]) #timeline[data-mobile-lane] .cell .cell-sub { display: block; }
+  html:not([data-layout="pc"]) #timeline[data-mobile-lane="0"] > [role="row"]:not(:nth-child(1)):not(:nth-child(2)),
+  html:not([data-layout="pc"]) #timeline[data-mobile-lane="1"] > [role="row"]:not(:nth-child(1)):not(:nth-child(3)),
+  html:not([data-layout="pc"]) #timeline[data-mobile-lane="2"] > [role="row"]:not(:nth-child(1)):not(:nth-child(4)),
+  html:not([data-layout="pc"]) #timeline[data-mobile-lane="3"] > [role="row"]:not(:nth-child(1)):not(:nth-child(5)),
+  html:not([data-layout="pc"]) #timeline[data-mobile-lane="4"] > [role="row"]:not(:nth-child(1)):not(:nth-child(6)) { display: none; }
+  /* sideways drags scroll the beats; up and down ones change crew member */
+  html:not([data-layout="pc"]) .timeline-wrap.crew-swipe, html:not([data-layout="pc"]) .timeline-wrap.crew-swipe .cell { touch-action: pan-x; }
+}
+
+/* R4-HCMO-4: on a phone the job plays as full-screen story cards (story-cards.js). */
+.story-cards, .story-cards-open { display: none; }
+@media (max-width: 640px) {
+  html:not([data-layout="pc"]) .story-cards-open { display: inline-block; }
+  html:not([data-layout="pc"]) .story-cards:not([hidden]) { display: flex; flex-direction: column; gap: 0.5rem; position: fixed; inset: 0; z-index: 9999; box-sizing: border-box; padding: 0.7rem 0.8rem 0.9rem; background: var(--bg); color: var(--text); touch-action: pan-y; }
+}
+.story-cards-row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.story-cards button { min-height: 44px; min-width: 44px; }
+.story-card { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 0.8rem; border: 2px solid var(--edge); border-radius: 16px; background: var(--panel); }
+.story-card h3 { margin: 0 0 0.4rem; font-size: 1.25rem; }
+.story-card ul { margin: 0; padding: 0; list-style: none; }
+.story-card li { margin: 0.6rem 0; font-size: 1.02rem; line-height: 1.35; }
+.story-hint { text-align: center; color: var(--muted); font-size: 0.85rem; margin: 0; }
+.story-cards-row > .primary { flex: 1 1 auto; }
+
+/* R4-HCMO-10: past jobs on a phone, swiped or tapped to watch again (past-jobs.js). */
+.past-jobs { display: none; }
+@media (max-width: 640px) {
+  html:not([data-layout="pc"]) .past-jobs:not([hidden]) { display: block; }
+}
+.past-jobs ul { list-style: none; margin: 0; padding: 0; }
+.past-jobs li { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.4rem 0; border-top: 1px solid var(--line); touch-action: pan-y; }
+.past-jobs li > span { min-width: 0; }
+.past-jobs li small { display: block; color: var(--muted); }
+.past-jobs button { min-height: 44px; min-width: 44px; flex: none; }
+
 /* Daily Job (board panel, calendar, tally grid). Marks are letters and symbols as well as shading: nothing is colour-only. */
 .daily-panel { margin: 0 0 1rem; }
 .daily-panel .daily-line { margin: 0 0 .4rem; }

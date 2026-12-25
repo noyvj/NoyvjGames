@@ -21,6 +21,8 @@ from grid_rules import (
 from grid_state_round import GridStateRound
 from grid_state_extras import GridStateExtras
 from grid_state_features import GridStateFeatures
+from grid_moon import MOON_COST_MULTIPLIER, MOON_SCENARIO
+from grid_works import GridStateWorks
 from grid_daily import GridStateDaily
 from grid_siting import GridStateSiting
 from grid_challenges import GridStateChallenges
@@ -38,7 +40,7 @@ from grid_dispatch import GridStateDispatch
 
 
 class GridState(GridStateRound, GridStateExtras, GridStateFeatures, GridStateChallenges, GridStateTown, GridStateStorm, GridStateRnd, GridStateMarket, GridStateAutopilot, GridStateCampaign, GridStateCustom, GridStateReplay, GridStateNewPlants,
-                GridStateNeighbours, GridStateDispatch, GridStateDaily, GridStateSiting):
+                GridStateNeighbours, GridStateDispatch, GridStateDaily, GridStateSiting, GridStateWorks):
     """The grid being played: plants, funds, demand, emissions, wear. Part 1 of 3 (setup, costs, capacity, build, retire,
     maintain); GridStateRound and GridStateExtras hold the rest of the methods."""
     # C-27: the numbers the practice sandbox's balance sliders can move. A real run always uses the defaults
@@ -331,6 +333,8 @@ class GridState(GridStateRound, GridStateExtras, GridStateFeatures, GridStateCha
         _learning_curve_cost() instead when computing a Retire refund --
         see that method's docstring."""
         cost = self._learning_curve_cost(plant_type)
+        if self.scenario == MOON_SCENARIO:
+            cost *= MOON_COST_MULTIPLIER.get(plant_type, 1.0)  # R4-PG-11: flown up from Earth
         if self.active_policy is not None:
             policy_type = self.active_policy["type"]
             if policy_type == "carbon_pricing" and plant_type in FOSSIL_TYPES:
@@ -353,7 +357,7 @@ class GridState(GridStateRound, GridStateExtras, GridStateFeatures, GridStateCha
     def total_capacity(self):
         # Generation only -- battery is storage, not generation (see
         # GENERATION_TYPES' comment above PLANT_TYPES).
-        return sum(self.plant_counts[t] * PLANT_CAPACITY[t] for t in GENERATION_TYPES) + self.new_capacity()
+        return sum(self.plant_counts[t] * PLANT_CAPACITY[t] for t in GENERATION_TYPES) + self.new_capacity() + self.works_capacity()
 
     def battery_capacity(self):
         """C2: total storage-buffer capacity, in the same units as
@@ -383,7 +387,7 @@ class GridState(GridStateRound, GridStateExtras, GridStateFeatures, GridStateCha
         return sum(
             self.plant_counts[t] * PLANT_CAPACITY[t] * EMISSIONS_FACTOR[t]
             for t in PLANT_TYPES
-        ) + self.new_emissions()
+        ) + self.new_emissions() + self.works_emissions()
 
     def disruption_probability(self):
         if self.campaign_level:  # GC-12: a campaign level is a calm planning puzzle (no random disruptions)
@@ -438,6 +442,7 @@ class GridState(GridStateRound, GridStateExtras, GridStateFeatures, GridStateCha
         # GC-21: remember this build so it can be taken back free this round (not in Ironman).
         self.undo_record = None if self.ironman else previous
         self.replay_note("B", plant_type)
+        self.features_after_build(plant_type)
         return True
 
     # ---- GC-21 undo last build ---------------------------------------------------------

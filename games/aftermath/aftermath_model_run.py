@@ -1,9 +1,11 @@
 """RunState (one run: resources, events, damage, payout, scoring) and the creation of the first live run."""
 
 import copy
+import time
 import math
 
 import aftermath_runstate as runstate
+from aftermath_extrasdata import MARATHON_KNOWLEDGE_CAP
 from aftermath_achievements import _note_achievement_progress, _season_run_finished
 from aftermath_boss import (
     BOSS_PHASES, BOSS_REUSES_EMERGENCY_ACTIONS, BOSS_SEVERITY_FACTOR, boss_knowledge,
@@ -12,6 +14,7 @@ from aftermath_bonuses import (
     DEFAULT_LOOK, TIMER_MAX_STEP, adaptive_growth_bonus, category_memory_bonus, category_mitigation_bonus,
     category_skill_bonus, early_warning_mitigation_bonus, entry_aid, founding_owned,
     founding_star_resources, look_for_skill_count, mutual_aid_mitigation_bonus, neighbour_aid_due,
+    convoy_arrive, convoy_given, extra_rules, note_marathon,
     record_societal_memory, run_timer_enabled, starting_resilience_bonus, starting_resources_bonus,
 )
 from aftermath_challenges import _note_challenge_result, _note_gauntlet_result, _record_shared_daily, file_run_ghost
@@ -46,6 +49,8 @@ from aftermath_variants import (
 
 
 class RunState:
+    marathon = False  # R4-PA-5: set on a marathon run only
+
     def __init__(self, run_number=1, extended=False, scenario=DEFAULT_SCENARIO,
                  normalised=False, draw=None, custom_events=None, custom_name=None, challenge=None, gauntlet=None):
         """Reads current skill-tree bonuses at creation time — a new run
@@ -153,7 +158,7 @@ class RunState:
     def off_records(self):
         """A boss (GE-4), districts (GE-8), custom-rules (E-6), citizens (GE-9) or mutation (GE-19) run plays by different
         numbers, so it is kept off records, ghosts, codes and the leaderboard."""
-        return bool(self.boss or self.layout is not None or self.tuning or self.citizens or self.mutation)
+        return bool(self.boss or self.layout is not None or self.tuning or self.citizens or self.mutation) or extra_rules(self)
 
     def _scenario_schedule(self):
         """The scenario's own list of events (twice over for an Extended Run)."""
@@ -776,7 +781,8 @@ class RunState:
         income = self.growth_income(event_type)  # GE-24: a twist can make the first units pay nothing; GE-8: hit districts pay half
         self.resources += income * 2 if "windfall" in hits else income
         aid = neighbour_aid_due(self)  # R-31: planned, shown beforehand, a fixed function of the run number
-        self.resources += aid
+        convoy = convoy_arrive(self)  # R4-PA-1
+        self.resources += aid + convoy
 
         severity = self.severity_at(self.event_index)
         damage = EVENT_BASE_DAMAGE[event_type] * severity * (1 - self.mitigation_for(event_type))
@@ -791,7 +797,7 @@ class RunState:
         insight = self.insight_at(self.event_index)  # GE-28
         self.event_log.append({
             "type": event_type, "damage": damage, "severity": severity,
-            **({"aid": aid} if aid else {}), **({"omen": omen} if omen else {}), **({"mystery": hits} if hits else {}),
+            **({"aid": aid} if aid else {}), **({"convoy": convoy} if convoy else {}), **({"omen": omen} if omen else {}), **({"mystery": hits} if hits else {}),
             **({"hit": list(DISTRICT_HITS[event_type])} if self.layout is not None else {}), **extras,
         })
         if self.tuning and self.tuning["damage"] < 100:
@@ -820,6 +826,8 @@ class RunState:
         elif self.is_complete() and self.normalised:
             _note_challenge_result(self)  # E-4: a friend's challenge earns nothing for the tree
             _record_shared_daily(self)  # Z-5c: Today's run on today's seed counts once in the shared daily record
+        elif self.is_complete() and self.marathon:
+            note_marathon(self)  # R4-PA-5
         elif self.is_complete():
             if self.run_number > runstate.highest_awarded_run:
                 runstate.skill_tree.add_knowledge(self.knowledge_points_earned())
@@ -855,11 +863,14 @@ class RunState:
                         # E-1: the skill-tree strength this run was played at
                         # (older logs lack it and are left out of the band stat).
                         "skill_strength": skill_tree_strength(),
+                        "skills": sorted(s for s in self._unlocked() if s in SKILLS),  # which runs used a skill
+                        "date": time.strftime("%Y-%m-%d", time.localtime(_now())),
                         "event_log": copy.deepcopy(self.event_log),
                         # E-13: runs on a player-built schedule are tagged (older logs lack the field).
                         **({"custom_schedule": self.custom_name or "Unnamed"} if self.custom_events else {}),
                         # R-31: a run that received neighbour aid is tagged and kept off every comparison.
                         **({"neighbour_aid": self.aid_given} if self.aid_given else {}),
+                        **({"convoy": convoy_given(self)} if convoy_given(self) else {}),
                         # GE-25: the settlement's look this run, only written when it is not the default.
                         **({"look": self.look} if self.look != DEFAULT_LOOK else {}),
                         # GE-24 / GE-27: the options this run was played with, only when they were on.
@@ -974,7 +985,7 @@ class RunState:
             "boss_bonus": boss_bonus,
             "boss_held": boss_held,
             "insight_bonus": insights * INSIGHT_BONUS_KNOWLEDGE,
-            "total": total,
+            "total": min(total, MARATHON_KNOWLEDGE_CAP) if self.marathon else total,
             "schedule_factor": factor,
         }
 

@@ -1518,3 +1518,18 @@ Added readability and feedback features to Thaw without adding screen clutter: t
 **Game:** chronicle
 **Did:** Split the 2,313-line `game.py` (about 28k tokens) into `core.py` (constants, sets, state, derived facts), `views.py`, `actions.py` and a slim `game.py` (handle, save and load), each under 10k tokens, so the local AI can work on every file. Whole functions were moved by a script; the only logic change is that the shared state is refilled in place instead of replaced, so all four files see the same state. No player-visible change.
 **Result:** 437 tests pass, as before; the page boots and switches modes in the browser with no errors. It was the warm-up for splitting the big games (Loop next); Chronicle was the easy case, with one state object and almost no `global` statements.
+
+### 2026-12-24 (Continuum, watch mode and strategy notes)
+**Game:** continuum
+**Did:** Added watch mode (a plain caretaker in `watch.py` plays a throwaway copy of the settlement, built on the practice sandbox's set-aside so nothing can be saved over) and a hidden-until-asked strategy notes window. Every note is checked against the engine by `tests/test_strategy_notes.py`; writing them turned up how small the land's lasting carrying capacity is before the Digital Age.
+**Result:** both are on the toolbar; the caretaker reaches the Relay Age from a new game in about 700 seasons on ordinary rules.
+
+### 2026-12-25 (Continuum, Desktop and phone ways to play)
+**Game:** continuum
+**Did:** Built the eighteen remaining Desktop and phone layout items. Desktop: building hover card and right-click menu, WASD and Q/E camera, Ctrl+K search, docked log, local load menu, mission control with F1 to F3 layouts and a sortable Data window. Phone: full-screen 3D scene with tap sheet and pinch zoom, four bottom tabs, camera buttons, era cards, pull-then-tick season, half-asleep mode, first-run text and detail picker, frame and pixel caps and a flat low-power map (its drawings are simple placeholders the owner may want to restyle).
+**Result:** saves are unchanged. New boot files for `sw.js` and `offline-manifest.json` (all in `games/continuum/`): `buildingfacts.py`, `continuum_inspect.py`, `ui-bridge.js`, `ui-extra.css`, `phone.css`, `pc-cards.js`, `pc-menu.js`, `pc-camera.js`, `pc-palette.js`, `pc-logdock.js`, `pc-slots.js`, `pc-panes.js`, `pc-data.js`, `phone-tabs.js`, `phone-sheet.js`, `phone-scene.js`, `phone-views.js`, `phone-eras.js`, `phone-pull.js`, `phone-sleep.js`, `phone-firstrun.js`, `phone-quality.js`, `phone-flat.js`.
+
+### 2026-12-25 (Continuum, four new ways to see the city)
+**Game:** continuum
+**Did:** Added a night and fog look for the 3D town, era sprints (one era from a fixed start, a medal per era on a grid of eight), robot caretakers to commission and name in the last three eras, and the Lantern Keeper, a street-level walk where you carry supplies to residents. Sprint medal thresholds were set by running a plain caretaker bot and an idle player in every era, so gold is reachable and idling earns nothing.
+**Result:** saves load unchanged and nothing is timed. New boot files for `sw.js` and `offline-manifest.json` (in `games/continuum/`): `sprints.py`, `continuum_sprints.py`, `caretakers.py`, `continuum_caretakers.py`, `lantern.py`, `continuum_lantern.py`, `lantern.js`. Caretaker costs and delivery rewards have not been playtested by a person.

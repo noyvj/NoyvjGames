@@ -22,7 +22,7 @@ from tide_flavour import CRITTERS, _make_critter_handler
 from tide_graphs import _load_graph_prefs
 from tide_handlers import (
     _make_diversify_handler, _make_heritage_handler, _make_invest_handler, on_advance_season, on_advance_x5,
-    _make_scene_pref_handler, on_afford_pin_change, on_autosave_click, on_boards_click, on_brace, on_brace_button, on_coastline_change, on_copy_text,
+    _make_scene_pref_handler, on_afford_pin_change, on_harbour_change, on_harbour_click, on_harbour_input, on_autosave_click, on_boards_click, on_brace, on_brace_button, on_coastline_change, on_copy_text,
     on_crew_button, on_daily_date_change, on_daily_start, on_enable_sister, on_goal_change, on_library_save,
     on_live_search, on_make_postcard, on_market_answer, on_monitor, on_output_mix_change, on_planner_clear,
     on_planner_commit, on_planner_length, on_replay, on_retreat, on_rewind, on_roll_name, on_run_code_clear,
@@ -58,9 +58,12 @@ _PART_NAMES = (
     "tide_trialdata",
     "tide_bridge",
     "tide_prefs",
+    "tide_keep",
     "tide_model_town",
     "tide_model_economy",
     "tide_model_extras",
+    "tide_stories",
+    "tide_model_coast",
     "tide_model_season",
     "tide_coastline",
     "tide_library",
@@ -88,10 +91,29 @@ _PART_NAMES = (
     "tide_workshop",
     "tide_events",
     "tide_savestate",
+    "tide_sec_works",
+    "tide_harbour",
+    "tide_art",
+    "tide_shelves",
+    "tide_radio",
+    "tide_friend",
+    "tide_warden",
+    "tide_bench",
+    "tide_puzzles",
+    "tide_beach",
+    "tide_residents",
+    "tide_lens",
+    "tide_routine",
+    "tide_flags",
+    "tide_gears",
+    "tide_section",
+    "tide_coast3d",
     "tide_renderer",
     "tide_loading",
     "tide_actions",
     "tide_handlers",
+    "tide_watch",
+    "tide_views",
 )
 _PARTS = [importlib.import_module(_name) for _name in _PART_NAMES]
 _LIVE = frozenset(runstate.LIVE_NAMES)
@@ -134,6 +156,10 @@ except TypeError:  # a host without module subclassing: plain names still work, 
 
 
 def setup():
+    harbour = document.getElementById("tide-harbour")
+    if harbour is not None:
+        for event_name, handler in (("click", on_harbour_click), ("change", on_harbour_change), ("input", on_harbour_input)):
+            harbour.addEventListener(event_name, create_proxy(handler))
     set_start_handler(on_level_start)  # GD-10: Play in the shared level select
     set_tree_handlers(on_charter_buy, on_charter_refund, on_charter_refund_all)  # GD-2: the shared skill tree's callbacks
     for category in CATEGORIES:

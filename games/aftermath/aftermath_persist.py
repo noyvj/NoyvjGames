@@ -7,6 +7,7 @@ import ghost as ghost_lib
 from js import document, localStorage
 
 import aftermath_runstate as runstate
+from aftermath_extrasdata import clean_extras
 from aftermath_gauntlet import GAUNTLET_ORDER
 from aftermath_mystery import clean_mystery_owned
 from aftermath_citizens import sanitize_records
@@ -33,6 +34,8 @@ def _now():
 
 def _storage_write(key, value):
     """localStorage.setItem that never raises: returns True when the write went through."""
+    if runstate.watch_active:  # QI-56: nothing from the watched copy is stored
+        return True
     try:
         localStorage.setItem(key, value)
     except Exception as error:  # a JsException (quota or blocked) in Pyodide; any error here means "not saved"
@@ -674,6 +677,9 @@ def _sanitize_meta(data):
     gauntlet = _sanitize_gauntlet(data.get("gauntlet"))  # GE-11: the key exists only once a gauntlet is finished
     if gauntlet:
         meta["gauntlet"] = gauntlet
+    extras = clean_extras(data.get("extras"))  # R4-PA: the key exists only once an extra has been used
+    if extras:
+        meta["extras"] = extras
     return meta
 
 

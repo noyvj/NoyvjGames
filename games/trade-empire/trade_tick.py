@@ -5,6 +5,7 @@ from pyodide.ffi import create_proxy
 
 import trade_runstate as runstate
 from trade_blackout import blackout_note_endgame
+from trade_keepsakes import album_note_delivery, album_sync, minds_note_delivery, minds_sync, relief_tick
 from trade_cartel import cartel_tick
 from trade_charter import (
     LAB_AUTOMATION_RESEARCH_MULTIPLIER, LEDGER_MAX, background_revenue_this_tick, charter_perk,
@@ -24,6 +25,7 @@ from trade_market import (
     good_profit_total, good_trip_count, market_multiplier, need_history, price_history, recover_market,
 )
 from trade_meridian import meridian_tick
+from trade_orders import orders_note_income, orders_note_trip
 from trade_panels_fleet import sell_summary
 from trade_renderer import render
 from trade_research import RESEARCH_PER_TICK
@@ -96,10 +98,14 @@ def tick(event=None):
     meridian_tick()
     cartel_tick()
     expedition_tick()
+    income = 0  # R4-TEMO-5: credits earned this tick, for "profit per minute"
     for ship in ships.values():
+        origin, destination = ship.origin, ship.destination
         result = ship.advance_transit()
         if result is not None:
             good, qty, profit = result
+            income += profit
+            orders_note_trip(ship.id, origin, destination, good, qty, profit)
             if qty == 0:
                 # J11 -- a disrupted trip: only an insurance payout (if any)
                 # counts; no sale, no market impact, no delivery.
@@ -120,6 +126,8 @@ def tick(event=None):
             guild_record_delivery(good, ship.location, qty)
             ledger_record_sale(qty, ship.route_key)
             apply_market_sale(good, qty)
+            for line in album_note_delivery(ship, ship.location, good, qty) + minds_note_delivery(ship):
+                show_notice_toast(line)
             if profit >= SALE_SPARK_THRESHOLD:
                 _spark_burst_high_value_sale()
             # J8 — a lightweight arrival toast, manual ships only: once a
@@ -131,6 +139,8 @@ def tick(event=None):
                 show_notice_toast(
                     f"🚚 {ship.name} arrived at {ALL_COLONIES[ship.location]['name']}."
                 )
+    for line in relief_tick() + album_sync() + minds_sync(ships.values()):
+        show_notice_toast(line)
     age_dock_pulses()
     guild_tick()
     if runstate.route_hazards_enabled and runstate.route_insurance_enabled:
@@ -144,6 +154,7 @@ def tick(event=None):
         colony_state.update_loyalty()
     recover_market()
     exchange_tick()  # J-27
+    income += trade_post_income_per_tick()
     runstate.total_profit += trade_post_income_per_tick()
 
     # J15 — idle-ticks bookkeeping: counts up only while a ship is
@@ -174,11 +185,14 @@ def tick(event=None):
         blackout_note_endgame()  # J-30
     if runstate.endgame_reached:
         runstate.ticks_since_endgame += 1
-        runstate.total_profit += background_revenue_this_tick()
+        background = background_revenue_this_tick()
+        income += background
+        runstate.total_profit += background
 
     runstate.max_profit_ever = max(runstate.max_profit_ever, runstate.total_profit)
     _ghost_record_tick()  # Z-3e5
 
+    orders_note_income(income)
     crisis_tick()  # J-9
     render()
 

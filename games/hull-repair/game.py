@@ -13,9 +13,13 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
   begin {x, y}                 put a finger on a cell (pick up a line, or start one from a port)
   move {cells: [[x, y], ...]}  the finger passed over these neighbouring cells, in order
   end                          the finger came up (a tap on a line's end takes one cell back); may carry a `result`
+  cancel_touch                 a second finger came down: the touch in progress is put back exactly (no undo step)
   undo | clear | clear_line {line}   take back the last touch | empty the board | empty one line
+  redo | jump {step}           put back an undone change | go to a place in the view's `history` list (not saved)
+  lock {line}                  protect a finished line so nothing can cut it, or unlock it again (never saved)
   hint                         climb one more rung of the hint ladder (nudge, hint, answer) for this board
   load_answer                  lay the stored layout on the board (after the answer rung; never on Hard)
+  thumbs                       {"ok", "thumbs": {board id: svg}} only: small room pictures for the phone deck list
   cell {x, y}                  words for one cell (the keyboard cursor): the view plus `cell_text`
   reset                        start over (everything)
 """
@@ -59,8 +63,10 @@ class Game:
         self.flags = []
         self.rungs = {}                # board id -> hint rungs climbed (1 to 3)
         self.draw = None
+        self.locks = {}                # board id -> locked line letters, for this visit only (never saved)
         self.svg_due = True
         self.result = None
+        self.touch_tally = None        # (laid, erased) when the current touch began, for cancel_touch (never saved)
         self._enter(self.current)
 
     # ---- the current board -----------------------------------------------------------------------------------------
@@ -74,6 +80,8 @@ class Game:
         if paths is None:
             paths = self.best.get(bid, {})
         self.draw = play.Drawing(boards.BY_ID[bid], paths)
+        self.draw.locked = self.locks.setdefault(bid, set())
+        self.draw.release_locks()
         self.svg_due = True
         self.result = None
 
@@ -112,7 +120,7 @@ class Game:
         """Take a saved dict, checking every field on its own; a bad field falls back to its default. A saved best is
         re-judged by the rules, so it only counts if it really patches its board."""
         data = data if isinstance(data, dict) else {}
-        self.best, self.st, self.drafts = {}, {}, {}
+        self.best, self.st, self.drafts, self.locks = {}, {}, {}, {}
         raw = data.get("best") if isinstance(data.get("best"), dict) else {}
         for bid in boards.ORDER:
             paths = rules.decode(boards.BY_ID[bid], raw.get(bid))
@@ -151,7 +159,8 @@ class Game:
         out = []
         for c in b.lines:
             out.append({"c": c, "name": rules.LINE_NAMES[c], "shape": rules.LINE_SHAPES[c], "state": self.draw.line_state(c),
-                        "src": list(b.src[c]), "dst": list(b.dst[c]), "mixer": b.dst[c] in b.mixers})
+                        "src": list(b.src[c]), "dst": list(b.dst[c]), "mixer": b.dst[c] in b.mixers,
+                        "locked": c in self.draw.locked})
         return out
 
     def _rooms_view(self):
@@ -182,7 +191,7 @@ class Game:
                       "status": status, "status_name": rules.STATUS_NAMES[status], "best_status": self.st.get(b.id, 0),
                       "empty": len(missing), "cells": len(b.need), "words": render.describe(b),
                       "paths": {c: [list(p) for p in cells] for c, cells in paths.items()}},
-            "layer": render.lines_svg(b, paths, ghosts=hints.ghosts(b, self.rungs.get(b.id, 0), _rung_cap(), difficulty == "easy")),
+            "layer": render.lines_svg(b, paths, ghosts=hints.ghosts(b, self.rungs.get(b.id, 0), _rung_cap(), difficulty == "easy"), locked=self.draw.locked),
             "hint": hints.view(b, self.rungs.get(b.id, 0), _rung_cap(), difficulty == "easy"),
             "difficulty": difficulty,
             "log": logbook.entries(self.st),
@@ -195,6 +204,8 @@ class Game:
             "tally": dict(self.tally),
             "result": self.result,
             "can_undo": bool(self.draw.history),
+            "can_redo": bool(self.draw.future),
+            "history": self.draw.steps(),
         }
         if with_svg or self.svg_due:
             view["board"]["svg"] = render.board_svg(b)
@@ -252,6 +263,10 @@ def handle(request_json):
     if action == "reset":
         g.__init__()
         return json.dumps(g.view("Starting over.", with_svg=True))
+    if action == "thumbs":                       # not a view: nothing here may consume the board drawing (svg_due)
+        return json.dumps({"ok": True, "thumbs": {
+            bid: render.thumb_svg(boards.BY_ID[bid], g.draw.paths if bid == g.current else g.drafts.get(bid, g.best.get(bid, {})))
+            for bid in boards.ORDER}})
     if action == "difficulty":
         if request.get("level") not in DIFFICULTIES:
             return json.dumps(g.view("That is not a difficulty.", ok=False))
@@ -279,6 +294,7 @@ def handle(request_json):
             ok, message = False, "That is not a cell."
         else:
             g.result = None
+            g.touch_tally = (g.tally["laid"], g.tally["erased"])
             ok, message = d.begin(cell)
     elif action == "move":
         cells = request.get("cells")
@@ -298,21 +314,46 @@ def handle(request_json):
         g._count()
         g._record()
         return json.dumps(g.view())
+    elif action == "cancel_touch":
+        if d.cancel() and g.touch_tally is not None:
+            g.tally["laid"], g.tally["erased"] = g.touch_tally
+        g.touch_tally = None
     elif action == "undo":
         if d.undo():
             g.tally["undos"] += 1
             g.result = None
         else:
             ok, message = False, "Nothing to undo."
+    elif action == "redo":
+        if d.redo():
+            g.result = None
+        else:
+            ok, message = False, "Nothing to redo."
+    elif action == "jump":
+        step = request.get("step")
+        back = isinstance(step, int) and step < len(d.history)
+        if not isinstance(step, int) or isinstance(step, bool) or not d.jump(step):
+            ok, message = False, "The board is already there."
+        else:
+            g.result = None
+            if back:
+                g.tally["undos"] += 1
     elif action == "clear":
         if not d.clear():
-            ok, message = False, "The board is already empty."
+            ok, message = False, ("Only locked lines are left. Unlock one to clear it." if d.paths else "The board is already empty.")
         g.result = None
     elif action == "clear_line":
         line = request.get("line")
         if not isinstance(line, str) or not d.clear_line(line):
-            ok, message = False, "That line is already empty."
+            ok, message = False, ("That line is locked. Unlock it to clear it." if line in d.locked else "That line is already empty.")
         g.result = None
+    elif action == "lock":
+        line = request.get("line")
+        locked = d.toggle_lock(line) if isinstance(line, str) else None
+        if locked is None:
+            ok, message = False, "Only a finished line can be locked."
+        else:
+            message = "%s line %s." % (rules.LINE_NAMES[line], "locked: nothing can cut it" if locked else "unlocked")
     elif action == "hint":
         rung = g.rungs.get(g.current, 0)
         if rung >= _rung_cap():
@@ -340,7 +381,7 @@ def handle(request_json):
     else:
         return json.dumps({"error": "unknown action " + repr(action)})
     g._count()
-    if action in ("undo", "clear", "clear_line"):
+    if action in ("undo", "redo", "jump", "clear", "clear_line"):
         g._record()
     return json.dumps(g.view(message, ok))
 

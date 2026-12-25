@@ -4,6 +4,9 @@ delegated listener (see drift_extras). Also the vote's text, actions and save fr
 
 from js import document
 
+from drift_civics import (
+    FESTIVAL_COST, FESTIVALS, PROGRAMMES, festival_due, hold_festival, hours_per_round, programme_running, run_programme,
+)
 from drift_grants import grant_card_text
 from drift_model_region import region
 from drift_rules import (
@@ -159,6 +162,60 @@ def emergency_action(choice):
     return f"{option['label']}: {option['text']}."
 
 
+# ---- R4-DR-7: cohesion festivals ----
+def festival_card_html():
+    """The theme buttons in a festival round, the one held this round, else ""."""
+    if festival_due(region):
+        short = region.funds < FESTIVAL_COST
+        buttons = "".join(
+            f'<button type="button" class="secondary" data-act="festival:{key}"{" disabled" if short else ""}>{spec["label"]}</button>'
+            for key, spec in FESTIVALS.items()
+        )
+        helps = " ".join(f"{spec['label']} helps {spec['helps']}." for spec in FESTIVALS.values())
+        return (
+            f'<p class="decision-line decision-festival">🎪 Cohesion festival this round ({FESTIVAL_COST:.0f} funds). '
+            f"Pick one theme, or just advance without one. {helps}</p>"
+            f'<div class="decision-buttons" role="group" aria-label="Festival theme">{buttons}</div>'
+        )
+    held = region.civics["festival"]
+    if region.civics["festivals"] and held is not None and held["round"] == region.round_number:
+        spec = FESTIVALS[held["choice"]]
+        return f'<p class="decision-line decision-festival">🎪 {spec["label"]} festival held: it helped {spec["helps"]}.</p>'
+    return ""
+
+
+def festival_action(theme):
+    if not hold_festival(region, theme):
+        return ""
+    return f"{FESTIVALS[theme]['label']} festival held."
+
+
+# ---- R4-DR-9: volunteer hours ----
+def volunteer_card_html():
+    if not region.civics["volunteers"]:
+        return ""
+    hours = region.civics["hours"]
+    buttons = "".join(
+        f'<button type="button" class="secondary" data-act="volunteer:{key}"'
+        f'{" disabled" if hours < spec["hours"] or programme_running(region, key) or (key == "buddy" and region.pending_population() <= 0) else ""}>'
+        f'{spec["label"]}{" (running)" if programme_running(region, key) else ""} ({spec["hours"]} h)</button>'
+        for key, spec in PROGRAMMES.items()
+    )
+    does = " ".join(f"{spec['label']}: {spec['does']}." for spec in PROGRAMMES.values())
+    return (
+        f'<p class="decision-line decision-volunteers">🙋 Volunteer hours: {hours} (+{hours_per_round(region)} a round; '
+        f"more as social cohesion grows). {does}</p>"
+        f'<div class="decision-buttons" role="group" aria-label="Volunteer programmes">{buttons}</div>'
+    )
+
+
+def volunteer_action(programme):
+    if not run_programme(region, programme):
+        return ""
+    spec = PROGRAMMES[programme]
+    return f"{spec['label']}: {spec['does']}."
+
+
 def decision_card_parts():
     """The card's paragraphs as HTML strings, in the order they show."""
     parts = []
@@ -171,6 +228,12 @@ def decision_card_parts():
     emergency = emergency_card_html()
     if emergency:
         parts.append(emergency)
+    festival = festival_card_html()
+    if festival:
+        parts.append(festival)
+    volunteers = volunteer_card_html()
+    if volunteers:
+        parts.append(volunteers)
     return parts
 
 

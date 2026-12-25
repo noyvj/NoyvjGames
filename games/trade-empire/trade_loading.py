@@ -16,10 +16,12 @@ from trade_colony import (
 )
 from trade_crises import _crisis_clear
 from trade_founding import LEGACY_MAX_LEVEL
+from trade_keepsakes import load_album
 from trade_loadparts import (
     _load_blackout, _load_blueprints, _load_captains, _load_cartel, _load_charter, _load_exchange,
     _load_expedition, _load_ghost, _load_guild, _load_hub, _load_meridian, _load_records, _load_weather,
 )
+from trade_orders import orders_reset
 from trade_market import (
     SEED_GAME, STOCKPILE_CAPACITY, good_profit_recent, good_profit_total, good_trip_count,
     market_crash_ever, market_multiplier, need_history, price_history, price_memory, stockpile,
@@ -244,6 +246,7 @@ def _apply_state(data):
     _load_cartel(data.get("cartel"))
     _load_blackout(data.get("blackout"))
     _load_weather(data.get("weather"))
+    load_album(data.get("album"))
     price_memory.clear()
     memory_raw = data.get("price_memory")
     if isinstance(memory_raw, dict):
@@ -286,12 +289,15 @@ def _apply_state(data):
     # achievements don't all fire toasts on load.
     runstate._previously_earned_ids = _earned_snapshot()
 
+    orders_reset()  # the session's trip history belongs to the game that was just replaced
     render()
     return True
 
 
 def sandbox_enter():
     """Sets the real corporation aside and starts a practice one. True when the sandbox is on."""
+    if runstate.watch_active:  # QI-56: stop watching first; the sandbox then sets the real game aside itself
+        sandbox_leave()
     if runstate.sandbox_active and (runstate.crisis_active is not None or runstate.chain_active is not None):
         sandbox_leave()  # J-9, J-5: leave a crisis or a chain puzzle first, then start the sandbox from the real game
     if runstate.sandbox_active:
@@ -308,6 +314,7 @@ def _sandbox_restore_real(apply_snapshot=True):
     """Puts the real corporation back exactly as it was. With apply_snapshot False the caller loads a save instead."""
     real = runstate._sandbox_real
     runstate.sandbox_active = False
+    runstate.watch_active = False
     runstate._sandbox_real = None
     _crisis_clear()
     _chain_clear()

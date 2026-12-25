@@ -1,0 +1,37 @@
+/* The interactive chart and the ship-order pieces (orders-ui.js). Phone rules are in phone.css, Desktop ones in pc.css. */
+#map-canvas.te-chart { width: 100%; max-width: none; height: auto; aspect-ratio: 620 / 450; cursor: grab; }
+#map-canvas.te-chart:focus-visible { outline: 3px solid #9fe0ff; outline-offset: 2px; }
+.te-chart-controls { display: flex; flex-wrap: wrap; gap: 0.35rem 0.7rem; align-items: center; justify-content: center; margin: 0.4rem 0; }
+.te-zoom, .te-colonies, .te-tools { display: flex; flex-wrap: wrap; gap: 0.3rem; justify-content: center; }
+#game .te-btn, .te-sheet .te-btn, body > div .te-btn {
+  width: auto; min-width: 44px; min-height: 44px; margin: 0; padding: 0.3rem 0.65rem; font-size: 0.8rem; border-radius: 10px;
+  flex: 0 0 auto; flex-direction: row; justify-content: center; }
+.te-btn[aria-pressed="true"] { outline: 2px solid #9fe0ff; }
+.te-btn::before, .te-btn::after { content: none !important; }
+.te-route-hint { font-weight: 600; }
+.te-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+
+.te-sheet { position: fixed; z-index: 260; box-sizing: border-box; left: 50%; transform: translateX(-50%); bottom: 58px;
+  width: min(30rem, calc(100vw - 12px)); max-height: min(70vh, 34rem); overflow-y: auto; margin: 0; text-align: left;
+  background: #141726; color: #eaeaf0; border: 1px solid rgba(140, 160, 255, 0.4); border-radius: 14px;
+  padding: 0.8rem 0.9rem; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6); }
+.te-sheet h2 { font-size: 1rem; margin: 0 3rem 0.5rem 0; }
+.te-sheet h3 { font-size: 0.85rem; margin: 0.6rem 0 0.3rem; }
+.te-sheet p { margin: 0.35rem 0; font-size: 0.85rem; }
+.te-sheet-close { position: absolute; top: 0.4rem; right: 0.4rem; width: 44px !important; min-height: 44px; margin: 0; padding: 0; }
+.te-list { list-style: none; padding: 0; margin: 0.3rem 0; display: grid; gap: 0.35rem; font-size: 0.85rem; }
+.te-list li { line-height: 1.4; }
+.te-preview { font-weight: 600; }
+html[data-theme="light"] .te-sheet { background: #ffffff; color: #1b2033; border-color: rgba(70, 95, 170, 0.45); }
+
+/* R4-TEPC-2: the colony hover card */
+.te-card { position: fixed; z-index: 255; pointer-events: none; box-sizing: border-box; width: min(17rem, calc(100vw - 12px)); text-align: left;
+  background: #141726; color: #eaeaf0; border: 1px solid rgba(140, 160, 255, 0.45); border-radius: 12px; padding: 0.55rem 0.7rem;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55); font-size: 0.78rem; }
+.te-card[hidden] { display: none; }
+.te-card h3 { margin: 0 0 0.25rem; font-size: 0.86rem; }
+.te-card p { margin: 0.15rem 0; line-height: 1.35; }
+html[data-theme="light"] .te-card { background: #ffffff; color: #1b2033; }
+
+.te-form { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: end; font-size: 0.85rem; }
+.te-form input, .te-form select { font: inherit; padding: 0.35rem 0.5rem; border-radius: 8px; min-height: 44px; box-sizing: border-box; max-width: 100%; }

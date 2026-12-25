@@ -51,6 +51,15 @@
     "fog-rescue": "Fog Rescue",
     "water-works": "Water Works",
     "derelict-garden": "Derelict Garden",
+    "memory-archivist": "Memory Archivist",
+    "anomaly-catalogue": "Anomaly Catalogue",
+    "food-bank": "Food Bank",
+    "housing-board": "Housing Board",
+    "shared-station": "Shared Station",
+    "saboteur-puzzle": "Saboteur Puzzle",
+    "keep-talking": "Tern Locker",
+    "undersleep": "Undersleep",
+    "terminal-logs": "Terminal Logs",
   };
   let games = [];                       // [{slug, name, href}] from the lobby page
   let ownData = null;                   // the owner's own profile data, when viewing it

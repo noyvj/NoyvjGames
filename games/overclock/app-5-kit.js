@@ -37,6 +37,14 @@
     $("difficulty-panel").hidden = A.view.phase !== "map";
   }
 
+  // ---- the opt-in leaderboard (shared/leaderboard.js): the best score of each sector added up ----
+  // report() keeps the best in this browser and sends nothing unless the player is signed in and ticked the box.
+  function renderLeaderboard() {
+    var map = A.view.map;
+    if (!window.NoyvjLeaderboard || !map.total_score) return;
+    window.NoyvjLeaderboard.report("overclock", "total_score", map.total_score, map.medals + " of " + map.medals_total + " medals");
+  }
+
   // ---- achievements and the collection ----
   A.knownEarned = null;        // ids earned in the last view (null until the first view, so loading never toasts)
   function renderAchievements() {
@@ -136,5 +144,5 @@
       }, false);
     });
   };
-  A.renderers.push(renderDifficulty, renderAchievements, renderCollection);
+  A.renderers.push(renderDifficulty, renderLeaderboard, renderAchievements, renderCollection);
 })();

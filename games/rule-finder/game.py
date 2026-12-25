@@ -14,6 +14,7 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
   hint                    climb one more rung of the hint ladder (nudge, hint, answer) for this case; free, on request only
   restart                 clear this named case's test log to try for a better count (the best is kept)
   page {case}             open a case's Codex page (it must be named); a page opened counts as read
+  difficulty {level}      easy | normal | hard (told by the page, never saved; only changes the suggestion ladder)
   reset                   start over (everything)
 A rule is {"lits": [[clause id, negated 0/1], ...], "ops": ["and" | "or", ...]}.
 """
@@ -32,6 +33,7 @@ import render
 TALLY_KEYS = ("tests", "near", "hints")
 MAX_COUNT = 10 ** 9
 MAX_LOG = 6000
+difficulty = "normal"            # told by the page; a per-browser choice that is never saved, so reset and load leave it alone
 
 
 def _int(value, low=0, high=MAX_COUNT, default=0):
@@ -200,7 +202,8 @@ class Game:
         view = {"ok": ok, "message": message, "case": self._case_view(), "last": self.last, "verdict": self.verdict,
                 "cases": picker, "map": render.wall_svg(picker), "codex": codex.summary(self.named, self.read),
                 "page": codex.page(page, self.named, self.read) if page else None,
-                "about": info.view(), "hint": hints.view(self.case, self.rungs.get(self.current, 0), {k for k, _s in self._seen_entries()}),
+                "about": info.view(), "hint": hints.view(self.case, self.rungs.get(self.current, 0), {k for k, _s in self._seen_entries()}, hints.TOP_RUNG[difficulty]),
+                "difficulty": difficulty, "hint_top": hints.TOP_RUNG[difficulty],
                 "goals": achievements.goals(self.facts()), "achievements": achievements.view(self.facts()),
                 "totals": totals, "tally": dict(self.tally), "draft": draft}
         if self.menu_due:
@@ -285,9 +288,10 @@ class Game:
 
     def hint(self):
         rung = self.rungs.get(self.current, 0)
-        if rung >= 3:
-            return self.view("That is every rung: the answer is showing.", ok=False)
-        self.rungs[self.current] = rung + 1
+        if rung >= hints.TOP_RUNG[difficulty]:
+            return self.view("Hard has no answer step: the nudge and the hint are all there is." if difficulty == "hard" else
+                             "That is every rung: the answer is showing.", ok=False)
+        self.rungs[self.current] = 2 if difficulty == "easy" and rung == 0 else rung + 1
         self.tally["hints"] += 1
         return self.view()
 
@@ -312,6 +316,14 @@ class Game:
 
 
 game = Game()
+
+
+def set_difficulty(level):
+    global difficulty
+    if level not in hints.TOP_RUNG:
+        return game.view("That is not a difficulty.", ok=False)
+    difficulty = level
+    return game.view("")
 
 
 def handle(request_json):
@@ -347,6 +359,8 @@ def handle(request_json):
         return json.dumps(g.name(request.get("rule")))
     if action == "restart":
         return json.dumps(g.restart())
+    if action == "difficulty":
+        return json.dumps(set_difficulty(request.get("level")))
     if action == "hint":
         return json.dumps(g.hint())
     if action == "page":

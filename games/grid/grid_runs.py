@@ -134,6 +134,7 @@ def run_record(points, grade):
         "aging": runstate.state.aging_breakdown_count,
         "r90": runstate.state.first_90_clean_round,
         "built": {t: runstate.state.cumulative_built.get(t, 0) for t in PLANT_TYPES},
+        "mix": {t: runstate.state.plant_counts.get(t, 0) for t in PLANT_TYPES},  # R4-GRPC-10: what stood at the end
         "clean": _thin(runstate.state.clean_fraction_log, 100.0),
         "funds_series": _thin([max(0, v) for v in runstate.state.funds_history]),
         "demand_series": _thin(runstate.state.demand_history),

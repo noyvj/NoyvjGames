@@ -28,9 +28,11 @@ from thaw_handlers import (
     on_temp_unit_change, on_toggle_achievements, on_toggle_archive, on_toggle_changelog,
     on_climate_scientist_click, on_toggle_climate_scientist, on_toggle_community_compare, on_toggle_framing, on_toggle_hard_mode,
     on_toggle_hold_the_line, on_toggle_info_page, on_toggle_long_game, on_toggle_worst_case_region, on_undo,
-    on_desk_keydown, on_ladder_start, on_run_setup_click, on_share_copy, on_share_leave, on_share_make, on_share_take,
+    on_desk_keydown, skip_ahead, skip_plan_text, on_ladder_start, on_run_setup_click, on_share_copy, on_share_leave, on_share_make, on_share_take,
 )
 from thaw_challenge import set_start_hook
+from thaw_desk import desk_data  # noqa: F401  (the Desktop windows, pc-desk.js, call it)
+from thaw_graphs import region_overlay_html  # noqa: F401  (region-compare.js calls it)
 from thaw_model import SECONDARY_REGIONS
 from thaw_presets import PRESET_WEIGHTS, load_confirm_threshold, preset_tooltip_text
 from thaw_renderer import render
@@ -46,9 +48,11 @@ from thaw_views import BOARD_COLUMNS
 _PART_NAMES = (
     "thaw_runstate",
     "thaw_rules",
+    "thaw_fieldrules",
     "thaw_coldcase",
     "thaw_model",
     "thaw_bridge",
+    "thaw_station",
     "thaw_sciencelog",
     "thaw_presets",
     "thaw_graphs",
@@ -79,6 +83,8 @@ _PART_NAMES = (
     "thaw_renderer",
     "thaw_loading",
     "thaw_handlers",
+    "thaw_desk",
+    "thaw_more",
 )
 _PARTS = [importlib.import_module(_name) for _name in _PART_NAMES]
 _LIVE = frozenset(runstate.LIVE_NAMES)

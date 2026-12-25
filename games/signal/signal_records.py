@@ -3,8 +3,8 @@
 import signal_runstate as runstate
 from signal_puzzle import board_for, parse_practice_code, reading_at
 from signal_rules import (
-    ACHIEVEMENTS, ACHIEVEMENT_IDS, DAILY_MODES, PRESETS, PRESET_ORDER, _is_int, parse_date, puzzle_number,
-    utc_today,
+    ACHIEVEMENTS, ACHIEVEMENT_IDS, DAILY_MODES, PRESETS, PRESET_ORDER, SEATS, _is_int, parse_date, puzzle_number,
+    seat_budget, utc_today,
 )
 
 
@@ -23,6 +23,7 @@ def _fresh_state():
         "earned": {},
         "flags": {"shared": False},
         "onboarding_seen": False,
+        "ledger": {},
         "session": {"type": "daily", "date": None, "mode": "easy", "marks": []},
     }
 
@@ -52,13 +53,15 @@ def _parse_day_key(key):
     return parts[0], parts[1]
 
 
-def _new_record(kind, mode, code=None):
+def _new_record(kind, mode, code=None, seat=None):
     rec = {
         "mode": mode, "kind": kind, "pings": [], "marks": [], "guess": [],
         "result": "inprogress", "pings_used": 0, "par": None,
     }
     if code is not None:
         rec["code"] = code
+    if seat is not None:
+        rec["seat"] = seat
     return rec
 
 
@@ -98,8 +101,11 @@ def _clean_record(raw, expected_kinds, expected_mode=None):
         return None
     preset = PRESETS[mode]
     board = board_for(mode)
+    seat = raw.get("seat") if kind == "practice" else None
+    if seat is not None and seat not in SEATS:
+        return None
     pings = raw.get("pings")
-    if not isinstance(pings, list) or len(pings) > preset["budget"]:
+    if not isinstance(pings, list) or len(pings) > seat_budget(mode, seat):
         return None
     clean_pings = []
     seen = set()
@@ -139,6 +145,8 @@ def _clean_record(raw, expected_kinds, expected_mode=None):
         if parsed is None or parsed[0] != mode:
             return None
         rec["code"] = parsed[1]
+        if seat is not None:
+            rec["seat"] = seat
     return rec
 
 
@@ -254,6 +262,10 @@ def evaluate_achievements():
 
     for rec in records:
         budget, radius = _rec_meta(rec)
+        if rec.get("seat"):                  # half a budget each: no badge for using few pings
+            if _finished(rec):
+                _earn("first_contact", newly)
+            continue
         zeros = sum(1 for p in rec["pings"] if p[2] == 0)
         if zeros >= 3:
             _earn("silent_night", newly)

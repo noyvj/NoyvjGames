@@ -77,6 +77,8 @@ def live_state():
     # G3: the carbon bank is written only when it holds credits.
     if runstate.carbon_bank > 0:
         state["carbon_bank"] = runstate.carbon_bank
+    if runstate.carbon_ledger:  # R4-THPC-5: written only once a credit has moved
+        state["carbon_ledger"] = [list(entry) for entry in runstate.carbon_ledger]
     # G29: only the non-default framing is written.
     if runstate.framing != "regional":
         state["framing"] = runstate.framing

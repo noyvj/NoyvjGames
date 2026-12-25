@@ -32,6 +32,25 @@ DECORATIONS = (
 BY_ID = {d[0]: d for d in DECORATIONS}
 SLOT_IDS = tuple(s[0] for s in SLOTS)
 
+# Where each slot's decoration stands in the stall scene until the player moves it: the centre, in percent of the
+# scene's width and height (R4-PBPC-4).
+DEFAULT_SPOTS = {"awning": (50, 17), "sign": (50, 40), "cat": (18, 80), "banner": (78, 17), "plant": (86, 78),
+                 "lantern": (16, 38)}
+
+
+def spot(value):
+    """A saved or asked-for place as [x, y] in percent, or None when it is not one."""
+    if not isinstance(value, (list, tuple)) or len(value) != 2:
+        return None
+    if not all(isinstance(n, int) and not isinstance(n, bool) and 0 <= n <= 100 for n in value):
+        return None
+    return [value[0], value[1]]
+
+
+def spots(moved):
+    """Every slot's place: the player's where they moved it, else the default."""
+    return {slot: list(moved.get(slot) or DEFAULT_SPOTS[slot]) for slot in SLOT_IDS}
+
 
 def ids():
     return [d[0] for d in DECORATIONS]

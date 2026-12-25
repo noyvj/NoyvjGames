@@ -132,6 +132,7 @@ def page(game):
 
   <script type="application/json" id="game-data">{data}</script>
   <script src="../../shared/hub-auth.js"></script>
+  <script src="../../shared/offline-status.js"></script>
   <script src="../../game-page.js"></script>
 </body>
 </html>

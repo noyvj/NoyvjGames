@@ -13,6 +13,7 @@ from trade_colony import (
 )
 from trade_effects import legacy_sale_multiplier
 from trade_hub import hub_trip_ticks
+from trade_keepsakes import goodwill_multiplier
 from trade_mapdraw import add_dock_pulse
 from trade_market import (
     INSURANCE_COVERAGE, ROUTE_HAZARD_CHANCE, current_sell_price, diplomacy_multiplier, hazard_roll,
@@ -119,15 +120,35 @@ class Ship:
         if not self.purchased or not self.docked or self.loaded:
             return False
         self.cargo_good = ALL_COLONIES[self.location]["produces"]
-        self.cargo_qty = max(
+        self.cargo_qty = self.cargo_for(self.location)
+        return True
+
+    def cargo_for(self, colony_id):
+        """The units this ship would load at a colony right now (also used by the trip previews)."""
+        return max(
             1,
             round(
-                colony_states[self.location].cargo_capacity() * fleet_cargo_multiplier() * archetype_for(self)["cargo"]
+                colony_states[colony_id].cargo_capacity() * fleet_cargo_multiplier() * archetype_for(self)["cargo"]
                 * captain_cargo_multiplier(self)
             )
             + (CHARTER_CARGO_BONUS if charter_perk("surveyed_lanes") else 0),
         )
-        return True
+
+    def proceeds_for(self, good, qty, destination):
+        """Credits a delivery of `qty` of `good` to `destination` would sell for right now."""
+        efficiency = 1.0 + (AUTO_EFFICIENCY_BONUS if self.automated and "auto_efficiency" in runstate.unlocked_research else 0.0)
+        return int(round(
+            qty * current_sell_price(good) * diplomacy_multiplier() * legacy_sale_multiplier() * efficiency
+            * captain_proceeds_multiplier(self, destination, good) * colony_premium_multiplier(destination)
+            * goodwill_multiplier(destination)
+            * archetype_for(self).get("proceeds", 1.0)
+        ))
+
+    def trip_ticks_for(self, origin, destination):
+        """How many ticks a trip would take (J-21: the Distribution Hub halves trips to its neighbours)."""
+        return max(1, hub_trip_ticks(
+            origin, destination, max(1, captain_adjusted_ticks(self, travel_ticks() + archetype_for(self)["ticks"]))
+        ))
 
     def other_colonies(self):
         """Every colony this ship could plausibly be sent to right now —
@@ -141,9 +162,7 @@ class Ship:
         self.origin = self.location
         self.destination = destination
         self.location = None
-        self.transit_total_ticks = max(1, hub_trip_ticks(  # J-21: the Distribution Hub halves trips to its neighbours
-            self.origin, destination, max(1, captain_adjusted_ticks(self, travel_ticks() + archetype_for(self)["ticks"]))
-        ))
+        self.transit_total_ticks = self.trip_ticks_for(self.origin, destination)
         self.transit_ticks_remaining = self.transit_total_ticks
 
     def depart(self, destination):
@@ -183,12 +202,7 @@ class Ship:
         if good is not None:
             # Milestone 12's empty reposition() trips have no cargo, so
             # there's nothing to sell or deliver on arrival -- just dock.
-            efficiency = 1.0 + (AUTO_EFFICIENCY_BONUS if self.automated and "auto_efficiency" in runstate.unlocked_research else 0.0)
-            profit = int(round(
-                qty * current_sell_price(good) * diplomacy_multiplier() * legacy_sale_multiplier() * efficiency
-                * captain_proceeds_multiplier(self, destination, good) * colony_premium_multiplier(destination)
-                * archetype_for(self).get("proceeds", 1.0)
-            ))
+            profit = self.proceeds_for(good, qty, destination)
             if runstate.route_hazards_enabled and hazard_roll() < ROUTE_HAZARD_CHANCE:
                 # J11 -- a route disruption: the cargo is lost, nothing is
                 # delivered or sold. Insurance pays a share of what the

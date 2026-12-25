@@ -11,7 +11,7 @@
     STORE_KEY: "overclock:state",
     BACKUP_KEY: "overclock:state-backup",
     BEFORE_NEW_KEY: "overclock:before-new",
-    ENGINE_MODULES: ["content.py", "engine.py", "run.py", "search.py", "progress.py", "words.py", "view.py", "goals.py", "achievements.py", "hints.py"],
+    ENGINE_MODULES: ["content.py", "engine.py", "run.py", "search.py", "progress.py", "words.py", "view.py", "goals.py", "achievements.py", "hints.py", "look.py"],
     CONTENT_FILES: ["modules", "ships", "enemies", "sectors", "tree"]
   };
 
@@ -67,6 +67,9 @@
     return true;
   };
 
+  // Phone and Desktop layouts make the enemy's intents something to point at or press (app-9-card.js).
+  A.intentsPressable = function () { return window.NOYVJ_LAYOUT === "pc" || (A.isPhone ? A.isPhone() : false); };
+
   A.render = function () { A.renderers.forEach(function (fn) { fn(); }); };
 
   A.persist = function () {
@@ -76,6 +79,12 @@
       if (proxy.destroy) proxy.destroy();
       A.lsSet(A.STORE_KEY, JSON.stringify(obj));
     } catch (e) { /* the save widget keeps the real copy */ }
+  };
+
+  // A read-only question (look.py): what would happen if ... It changes nothing, so it never saves or redraws.
+  A.peek = function (request) {
+    if (!A.engine) return null;
+    return JSON.parse(A.engine.peek(JSON.stringify(request)));
   };
 
   A.send = function (request) {

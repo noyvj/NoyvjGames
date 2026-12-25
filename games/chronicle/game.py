@@ -17,6 +17,9 @@ Requests: {"action": ..., ...}. Actions
   archive {set?}                the collectible archive (events, elsewhere, people, places, readings)
   entry {set?, id}              one found entry in full, with its claims and sources
   year {year}                   the moments found from one year, across every set
+  lanes {set?}                  the found moments of a set in date order, each with its lane (Timeline so far)
+  index                         every set, found moment and found person (the jump list)
+  card {set?, event}            one moment's evidence: date and sources if found, only publishers if not
   view_claim {set?, claim}      record that a claim's sources were opened; returns the claim with its sources
   info {set?}                   the About page data: legend, counts, every found claim with its sources
   report {set?, claim, reason, note}   build a report payload (UI only: NOTHING is sent anywhere)
@@ -43,12 +46,18 @@ Requests: {"action": ..., ...}. Actions
   review_day                    let a day pass (the review schedule's own day counter; there is no real clock)
   ack                           the player has seen the introduction
   reset                         erase all progress
+  note_add {set?, text, claim?}   keep a note (500 characters) under a set
+  note_delete {set?, n}           delete note number n of a set
+  mark_add {set?, passage, start, end}   highlight characters of a whose-account passage ("account/passage")
+  mark_remove {set?, passage, n}  remove highlight number n of a passage
+  pin {set?, id}                bookmark a moment, statement or "account/passage", or remove that bookmark
 Every response: {"ok", "error", "view", "new" (achievements just earned), "dirty" (state changed)}.
 """
 
 import json
 import account as ac
 import myth as mq
+import study
 import puzzle as pz
 import review as rv
 import web as wb
@@ -61,13 +70,14 @@ from views import (REVIEW_LABELS, _review_explainer, _account_unlocked, _decisio
 from actions import (_Bad, _act_account_answer, _act_account_check, _act_account_next, _act_account_show,
                      _act_account_start, _act_ack, _act_bookmark, _act_check, _act_choose_set, _act_decision_pick,
                      _act_decision_start, _act_entry, _act_info, _act_mode, _act_myth_check, _act_myth_next,
-                     _act_myth_show, _act_myth_sort, _act_myth_start, _act_next, _act_place, _act_report, _act_reset,
+                     _act_myth_show, _act_myth_sort, _act_note_add, _act_note_delete,
+                     _act_mark_add, _act_mark_remove, _act_pin, _act_myth_start, _act_next, _act_place, _act_report, _act_reset,
                      _act_review_answer, _act_review_day, _act_review_next, _act_settings, _act_show_answer,
                      _act_start, _act_unbookmark, _act_unplace, _act_view_claim, _act_web_link, _act_web_next, _act_web_show,
                      _act_web_start, _act_year, _archive, _set_for)
 
 
-READ_ONLY = {"boot", "archive", "info", "report", "entry", "year"}
+READ_ONLY = {"boot", "archive", "info", "report", "entry", "year", "lanes", "card", "index"}
 
 
 def handle_dict(req):
@@ -90,6 +100,14 @@ def handle_dict(req):
             _act_entry(req, out)
         elif action == "year":
             _act_year(req, out)
+        elif action == "lanes":
+            out["lanes"] = study.lanes(_set_for(req))
+        elif action == "index":
+            out["index"] = study.index()
+        elif action == "card":
+            out["card"] = study.card(_set_for(req), req.get("event"))
+            if out["card"] is None:
+                raise _Bad("Unknown moment.")
         elif action == "view_claim":
             dirty = _act_view_claim(req, out)
         elif action in _MUTATORS:
@@ -117,6 +135,8 @@ _MUTATORS = {
     "mode": _act_mode, "web_start": _act_web_start, "web_link": _act_web_link, "web_show": _act_web_show, "web_next": _act_web_next,
     "myth_start": _act_myth_start, "myth_sort": _act_myth_sort, "myth_check": _act_myth_check, "myth_show": _act_myth_show,
     "myth_next": _act_myth_next,
+    "note_add": _act_note_add, "note_delete": _act_note_delete,
+    "mark_add": _act_mark_add, "mark_remove": _act_mark_remove, "pin": _act_pin,
     "account_start": _act_account_start, "account_answer": _act_account_answer, "account_check": _act_account_check,
     "account_show": _act_account_show, "account_next": _act_account_next,
     "decision_start": _act_decision_start, "decision_pick": _act_decision_pick,
@@ -159,7 +179,7 @@ def get_state():
     for set_id, raw in S["unknown"].items():
         sets.setdefault(set_id, raw)
     sess = S["session"]
-    return {
+    return dict(study.saved(), **{
         "schema": SCHEMA, "sets": sets, "viewed": sorted(S["viewed"]),
         "settings": dict(S["settings"]), "flags": dict(S["flags"]),
         "session": json.loads(json.dumps(sess)) if sess else None,
@@ -169,7 +189,7 @@ def get_state():
         "decision_session": dict(S["dsession"]) if S["dsession"] else None,
         "day": S["day"],
         "achievements_earned": _earned_now(),
-    }
+    })
 
 
 def _clean_session(raw):
@@ -479,6 +499,7 @@ def load_state(data):
     dsession = _clean_dsession(data.get("decision_session"))
     if dsession is not None:
         S["dsession"] = dsession
+    study.merge(data)
     S["rfeedback"] = None
     _refresh_view()
     return True

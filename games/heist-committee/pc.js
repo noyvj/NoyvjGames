@@ -167,7 +167,7 @@ window.HEIST_COMMITTEE_PC_TUTORIAL_STEPS = [
     else if (e.key === "ArrowRight") delta = 1;
     else {
       var controls = window.HeistCommitteePC && window.HeistCommitteePC.getControls ? window.HeistCommitteePC.getControls() : null;
-      if (controls) {
+      if (controls && controls.arm) {
         var isControlKey = controls.arm.indexOf(e.key) !== -1 ||
                            controls.standby.indexOf(e.key) !== -1 ||
                            controls.delete.indexOf(e.key) !== -1;
@@ -348,84 +348,130 @@ window.HEIST_COMMITTEE_PC_TUTORIAL_STEPS = [
     window.HeistCommitteePC.togglePlaybackLog = toggleLog;
   })();
 
-  /* R4-HCPC-8: Client brief panel */
+  /* R4-HCPC-8: the client brief, popped out to a second window (or shown on the page if pop-ups are blocked), with
+     the target's rules and every complication the case file knows about. It follows the job as it changes. */
   (function () {
     "use strict";
-    var _briefPanel = null;
-    var _briefContent = null;
+    document.addEventListener("DOMContentLoaded", function () {
+      var HC = window.HC;
+      var bar = document.querySelector(".game-toolbar");
+      if (!HC || !bar) return;
+      var button = document.createElement("button");
+      button.type = "button";
+      button.id = "client-brief-button";
+      button.textContent = "\ud83d\udccb Client brief";
+      button.setAttribute("aria-expanded", "false");
+      button.hidden = true;
+      bar.appendChild(button);
+      var win = null, panel = null;
 
-    function initBriefPanel() {
-      if (_briefPanel) return;
-      _briefPanel = document.createElement("div");
-      _briefPanel.id = "pc-brief-panel";
-      _briefPanel.className = "pc-brief-panel";
-      _briefPanel.innerHTML = '<h3>Client Brief</h3><div id="pc-brief-content"></div>';
-      document.body.appendChild(_briefPanel);
-      _briefContent = document.getElementById("pc-brief-content");
-
-      var toggleBtn = document.getElementById("brief-toggle-button");
-      if (toggleBtn) {
-        toggleBtn.addEventListener("click", function () {
-          _briefPanel.classList.toggle("visible");
-          if (_briefPanel.classList.contains("visible")) {
-            _updateBrief();
-          }
-        });
-      }
-    }
-
-    function _updateBrief() {
-      if (!_briefContent) return;
-      var hc = window.HeistCommittee;
-      if (!hc || !hc.content || !hc.view) return;
-      
-      var targetId = hc.view.target_id;
-      var target = hc.content.targets ? hc.content.targets[targetId] : null;
-      if (!target) {
-        _briefContent.innerHTML = "<p>No target selected.</p>";
-        return;
+      function node(doc, tag, text, className) {
+        var n = doc.createElement(tag);
+        if (text) n.textContent = text;
+        if (className) n.className = className;
+        return n;
       }
 
-      var html = '<div class="brief-section"><h4>Target: ' + (target.name || targetId) + '</h4></div>';
-      
-      if (target.rules && target.rules.length) {
-        html += '<div class="brief-section"><h4>Rules</h4><ul>';
-        target.rules.forEach(function(r) { html += '<li>' + (r.text || r) + '</li>'; });
-        html += '</ul></div>';
-      }
-      
-      if (target.complications && target.complications.length) {
-        html += '<div class="brief-section"><h4>Complications</h4><ul>';
-        target.complications.forEach(function(c) { html += '<li>' + (c.text || c) + '</li>'; });
-        html += '</ul></div>';
-      }
-
-      _briefContent.innerHTML = html;
-    }
-
-    var _briefPhaseObs = new MutationObserver(function (mutations) {
-      for (var m of mutations) {
-        if (m.attributeName === "hidden") {
-          var phase = m.target;
-          if ((phase.id === "phase-scout" || phase.id === "phase-plan") && !phase.hidden) {
-            initBriefPanel();
-            if (_briefPanel.classList.contains("visible")) {
-              _updateBrief();
-            }
-          }
+      function write(doc, host) {
+        var view = HC.view;
+        host.textContent = "";
+        function add(tag, text, className) { return host.appendChild(node(doc, tag, text, className)); }
+        function list(lines) {
+          var ul = add("ul");
+          lines.forEach(function (line) { ul.appendChild(node(doc, "li", line)); });
+        }
+        if (!view || !view.target) { add("p", "No job is open. Take one from the board."); return; }
+        add("h3", view.target.name);
+        add("p", view.target.blurb);
+        add("p", "Budget " + view.target.budget + ", prize " + view.target.prize + ".");
+        add("h4", "Rules");
+        list(view.requirements.map(function (r) {
+          return r.label + ": " + r.actions.join(" or ") + ", between beats " + r.window[0] + " and " + r.window[1] +
+            (r.value ? ", worth " + r.value : "") + (r.optional ? " (optional)" : "");
+        }));
+        add("h4", "Beats");
+        list(view.beats.map(function (b, i) {
+          return (i + 1) + ". " + b.name + (b.tags.length ? ": " + b.tags.map(function (t) { return t.label; }).join(", ") : "") +
+            (b.note ? ". " + b.note : "");
+        }));
+        add("h4", "Complications");
+        var scout = view.scout;
+        if (scout.complications.length) {
+          list(scout.complications.map(function (c) {
+            return c.name + ": beats " + c.beats[0] + " to " + c.beats[1] + (c.kinds.length ? "; " + c.kinds.map(function (k) {
+              return k.label;
+            }).join(", ") + " helps" : "");
+          }));
+        } else {
+          add("p", "None known yet.");
+        }
+        if (scout.unknown_count) add("p", scout.unknown_count + " more possible that nobody has scouted.");
+        if (scout.details.length) {
+          add("h4", "Scouting notes");
+          list(scout.details);
         }
       }
-    });
-    var mainStage = document.getElementById("main-stage");
-    if (mainStage) _briefPhaseObs.observe(mainStage, { attributes: true, subtree: true, attributeFilter: ["hidden"] });
 
-    window.HeistCommitteePC = window.HeistCommitteePC || {};
-    window.HeistCommitteePC.toggleBrief = function(show) {
-      initBriefPanel();
-      if (show !== undefined) _briefPanel.classList.toggle("visible", show);
-      else _briefPanel.classList.toggle("visible");
-      if (_briefPanel.classList.contains("visible")) _updateBrief();
-    };
+      function popped() { return win && !win.closed; }
+
+      function update() {
+        button.hidden = !(HC.view && HC.view.target);
+        if (popped()) write(win.document, win.document.body);
+        else if (win) { win = null; button.setAttribute("aria-expanded", "false"); }
+        if (panel && !panel.hidden) write(document, panel.lastChild);
+      }
+
+      function shutPanel() {
+        if (!panel || panel.hidden) return;
+        panel.hidden = true;
+        button.setAttribute("aria-expanded", "false");
+        button.focus({ preventScroll: true });
+      }
+
+      function onPage() {
+        if (!panel) {
+          panel = node(document, "div", "", "pc-brief-panel");
+          panel.id = "pc-brief-panel";
+          panel.setAttribute("role", "dialog");
+          panel.setAttribute("aria-label", "Client brief");
+          var close = node(document, "button", "Close");
+          close.type = "button";
+          close.id = "pc-brief-close";
+          close.addEventListener("click", shutPanel);
+          panel.appendChild(close);
+          panel.appendChild(node(document, "div"));
+          panel.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") { e.stopPropagation(); shutPanel(); }
+          });
+          document.body.appendChild(panel);
+        }
+        panel.hidden = false;
+        write(document, panel.lastChild);
+        panel.firstChild.focus({ preventScroll: true });
+      }
+
+      button.addEventListener("click", function () {
+        if (panel && !panel.hidden) { shutPanel(); return; }
+        if (popped()) { win.focus(); return; }
+        win = window.open("", "heist-brief", "width=420,height=640");
+        button.setAttribute("aria-expanded", "true");
+        if (!win) { onPage(); return; }
+        win.document.title = "Client brief";
+        if (!win.document.getElementById("brief-style")) {
+          var style = node(win.document, "style",
+            "body{margin:0;padding:1rem;font:14px/1.4 system-ui,sans-serif;background:#10131f;color:#e8e9f0}" +
+            "h3{margin:0 0 .4rem;font-size:1.2rem}h4{margin:1rem 0 .2rem}ul{margin:0;padding-left:1.1rem}");
+          style.id = "brief-style";
+          if (document.documentElement.getAttribute("data-theme") === "light") style.textContent += "body{background:#fbf6ec;color:#1b1710}";
+          win.document.head.appendChild(style);
+        }
+        update();
+        win.focus();
+      });
+      window.addEventListener("pagehide", function () { if (popped()) win.close(); });
+      HC.onRender.push(update);
+      update();
+    });
   })();
 
   /* R4-HCPC-9: Controls tab for key rebinding */
@@ -522,4 +568,319 @@ window.HEIST_COMMITTEE_PC_TUTORIAL_STEPS = [
       }
     });
   })();
+})();
+
+/* R4-HCPC-1: a hover card on every timeline cell: the odds in words, who clashes there and what it could set off.
+   Hovering or focusing a cell shows it; Escape or moving away hides it. It only reads the view the engine sent.
+   This file runs in the head, so everything waits for the page (and for app.js's HC). */
+(function () {
+  "use strict";
+  document.addEventListener("DOMContentLoaded", function () {
+    var HC = window.HC;
+    if (!HC) return;
+    var card = document.createElement("div");
+    card.id = "pc-cell-card";
+    card.className = "pc-cell-card";
+    card.setAttribute("role", "tooltip");
+    card.hidden = true;
+    document.body.appendChild(card);
+    var shownFor = null;
+
+    function add(tag, text, className) {
+      var node = document.createElement(tag);
+      node.textContent = text;
+      if (className) node.className = className;
+      card.appendChild(node);
+      return node;
+    }
+
+    function fill(view, lane, beat) {
+      var c = view.plan.lanes[lane][beat];
+      if (c.role === "cont") { beat = c.of; c = view.plan.lanes[lane][beat]; }
+      var crew = view.crew[lane];
+      card.textContent = "";
+      add("h4", crew.short + ", beat " + (beat + 1) + ": " + view.beats[beat].name);
+      if (c.role !== "start") {
+        add("p", "Nothing planned here.");
+      } else {
+        add("p", c.icon + " " + c.name + (c.arg_label ? " for " + c.arg_label : "") + (c.span > 1 ? ", " + c.span + " beats" : ""));
+        if (c.odds) {
+          add("p", HC.showOdds() ? "Odds: " + c.odds.label + " (score " + (c.odds.margin > 0 ? "+" : "") + c.odds.margin + ")"
+            : "Odds: hidden on Hard.", "pc-cell-odds");
+        } else {
+          add("p", c.kind === "standby" ? "No odds: it absorbs the first matching trouble." : "No odds: it is a gamble when trouble lands.", "pc-cell-odds");
+        }
+      }
+      var last = beat + Math.max(1, c.span || 1) - 1;
+      var pairs = view.plan.pairs.filter(function (p) {
+        return p.beat >= beat && p.beat <= last && (p.lane === lane || p.partner === lane);
+      });
+      add("h5", "Between the crew here");
+      if (!pairs.length) add("p", "Nobody clashes or helps.");
+      pairs.forEach(function (p) {
+        add("p", (p.value < 0 ? "\u26a1 Clash: " : p.value > 0 ? "\u2665 Helps: " : "\u2022 ") + p.text);
+      });
+      add("h5", "Could set off");
+      if (c.role === "start") {
+        if (!c.chains.length) add("p", "No trouble you know of.");
+        c.chains.forEach(function (line) { add("p", line); });
+      } else {
+        var due = view.scout.complications.filter(function (x) { return x.beats[0] <= beat + 1 && x.beats[1] >= beat + 1; });
+        add("p", due.length ? "Known trouble that can land in this beat: " + due.map(function (x) { return x.name; }).join(", ") + "."
+          : "No trouble you know of.");
+      }
+    }
+
+    function show(cell) {
+      var view = HC.view;
+      if (!view || view.phase !== "plan" || !cell.closest("#timeline")) return;
+      fill(view, +cell.dataset.lane, +cell.dataset.beat);
+      card.hidden = false;
+      shownFor = cell;
+      cell.setAttribute("aria-describedby", "pc-cell-card");
+      var r = cell.getBoundingClientRect();
+      var width = card.offsetWidth, height = card.offsetHeight;
+      var left = r.right + 8;
+      if (left + width > window.innerWidth - 4) left = Math.max(4, r.left - width - 8);
+      card.style.left = left + "px";
+      card.style.top = Math.max(4, Math.min(r.top, window.innerHeight - height - 4)) + "px";
+    }
+
+    function hide() {
+      card.hidden = true;
+      if (shownFor) shownFor.removeAttribute("aria-describedby");
+      shownFor = null;
+    }
+
+    function cellOf(target) {
+      return target && target.closest ? target.closest("#timeline .cell[data-lane]") : null;
+    }
+    document.addEventListener("mouseover", function (e) {
+      var cell = cellOf(e.target);
+      if (cell && cell !== shownFor && !e.buttons) show(cell);
+      else if (!cell && shownFor && shownFor !== document.activeElement) hide();
+    });
+    document.addEventListener("focusin", function (e) {
+      var cell = cellOf(e.target);
+      if (cell) show(cell); else hide();
+    });
+    document.addEventListener("pointerdown", hide, true);
+    document.addEventListener("scroll", hide, true);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); }, true);
+    HC.onRender.push(hide);
+    new MutationObserver(function () { if (shownFor && !shownFor.isConnected) hide(); })
+      .observe(document.getElementById("timeline"), { childList: true });
+  });
+})();
+
+/* R4-HCPC-5: a film strip under the playback timeline: one frame per beat, a draggable playhead, J back, K play or
+   pause, L forward, S speed, and the chain that led to each piece of trouble in the beat on show. Unrevealed beats
+   stay blank: looking back never spoils what has not happened yet. */
+(function () {
+  "use strict";
+  document.addEventListener("DOMContentLoaded", function () {
+    var HC = window.HC;
+    if (!HC || !HC.playback) return;
+    var el = HC.el;
+    var box = null, frames, head, speed, play, chain, dragging = false;
+
+    function build() {
+      var body = document.getElementById("playback-body");
+      var after = body && body.querySelector(".timeline-wrap");
+      if (!after) return false;
+      frames = el("div", { "class": "pc-frames", role: "group", "aria-label": "Beats of the job" });
+      head = el("input", { type: "range", id: "pc-playhead", min: "0", step: "1", "aria-label": "Playhead: beats shown" });
+      play = el("button", { type: "button", id: "pc-strip-play", "aria-keyshortcuts": "k", onclick: function () { HC.playback.toggle(); } });
+      speed = el("button", { type: "button", id: "pc-strip-speed", "aria-keyshortcuts": "s", onclick: function () { HC.playback.cycleSpeed(); } });
+      chain = el("ul", { "class": "pc-chain", "aria-live": "polite" });
+      box = el("div", { "class": "pc-filmstrip", id: "pc-filmstrip" }, [
+        frames, head,
+        el("div", { "class": "pc-strip-controls" }, [
+          el("button", { type: "button", id: "pc-strip-back", text: "J Back", "aria-keyshortcuts": "j", onclick: function () { HC.playback.back(); } }),
+          play,
+          el("button", { type: "button", id: "pc-strip-forward", text: "L Forward", "aria-keyshortcuts": "l", onclick: function () { HC.playback.forward(); } }),
+          speed,
+        ]),
+        chain,
+      ]);
+      after.parentNode.insertBefore(box, after.nextSibling);
+      head.addEventListener("input", function () { HC.playback.seek(+head.value); });
+      // dragging across the frames moves the playhead too
+      frames.addEventListener("pointerdown", function (e) { dragging = true; seekAt(e); });
+      document.addEventListener("pointermove", function (e) { if (dragging) seekAt(e); });
+      document.addEventListener("pointerup", function () { dragging = false; });
+      return true;
+    }
+
+    function seekAt(e) {
+      var node = document.elementFromPoint(e.clientX, e.clientY);
+      var frame = node && node.closest ? node.closest(".pc-frame") : null;
+      if (frame && !frame.disabled) HC.playback.seek(+frame.dataset.beat);
+    }
+
+    function marks(events, beat) {
+      var trouble = 0, failed = 0, done = 0, absorbed = 0;
+      events.forEach(function (ev) {
+        if (ev.beat !== beat) return;
+        if (ev.type === "complication") trouble++;
+        else if (ev.type === "absorb") absorbed++;
+        else if (ev.type === "goal") done++;
+        else if ((ev.type === "action" || ev.type === "support") && ev.outcome === "fail") failed++;
+      });
+      var out = [];
+      if (trouble) out.push("\u26a1" + trouble + " trouble");
+      if (absorbed) out.push("\ud83d\udee1" + absorbed + " absorbed");
+      if (failed) out.push("\u2717" + failed + " failed");
+      if (done) out.push("\u2605" + done + " done");
+      return out.join(" ") || "quiet";
+    }
+
+    function chainLines(events, beat) {
+      var byIndex = {};
+      events.forEach(function (ev) { byIndex[ev.i] = ev; });
+      return events.filter(function (ev) {
+        return ev.beat === beat && ev.cause !== null && ev.cause !== undefined && byIndex[ev.cause];
+      }).map(function (ev) {
+        var parts = [ev.text], cause = byIndex[ev.cause], guard = 0;
+        while (cause && guard++ < 8) {
+          parts.push("set off by (beat " + (cause.beat + 1) + "): " + cause.text);
+          cause = byIndex[cause.cause];
+        }
+        return parts.join(" \u2190 ");
+      });
+    }
+
+    HC.playback.onChange.push(function (view, shown) {
+      if (!box || !box.isConnected) { if (!build()) return; }
+      var pb = view.playback;
+      var sig = view.beats.length + ":" + pb.cursor;
+      if (frames.dataset.signature !== sig) {
+        frames.textContent = "";
+        view.beats.forEach(function (beat, i) {
+          var revealed = i < pb.cursor;
+          frames.appendChild(el("button", { type: "button", "class": "pc-frame", "data-beat": i + 1, disabled: revealed ? null : true,
+            onclick: function () { HC.playback.seek(i + 1); } },
+          [el("b", { text: (i + 1) + ". " + beat.name }), el("span", { text: revealed ? marks(pb.events, i) : "not yet" })]));
+        });
+        frames.dataset.signature = sig;
+      }
+      Array.prototype.forEach.call(frames.children, function (frame, i) {
+        if (i + 1 === shown) frame.setAttribute("aria-current", "true"); else frame.removeAttribute("aria-current");
+      });
+      head.max = String(pb.cursor);
+      head.value = String(shown);
+      head.setAttribute("aria-valuetext", shown ? "Beat " + shown + " of " + pb.cursor + " revealed" : "Before the first beat");
+      play.textContent = HC.playback.playing() ? "K Pause" : "K Play";
+      speed.textContent = "S Speed " + HC.playback.speed() + "\u00d7";
+      chain.textContent = "";
+      var lines = shown ? chainLines(pb.events, shown - 1) : [];
+      lines.forEach(function (line) { chain.appendChild(el("li", { text: line })); });
+      if (shown && !lines.length) chain.appendChild(el("li", { text: "Nothing chained in this beat." }));
+    });
+
+    document.addEventListener("keydown", function (e) {
+      var view = HC.view;
+      if (!view || view.phase !== "playback" || e.ctrlKey || e.metaKey || e.altKey) return;
+      var t = e.target;
+      if (t && (t.tagName === "TEXTAREA" || t.tagName === "SELECT" || (t.tagName === "INPUT" && t.type !== "range"))) return;
+      var run = { j: HC.playback.back, k: HC.playback.toggle, l: HC.playback.forward, s: HC.playback.cycleSpeed }[String(e.key).toLowerCase()];
+      if (!run) return;
+      e.preventDefault();
+      run();
+    });
+  });
+})();
+
+/* R4-HCPC-10: hover or focus a crew portrait and the side panel shows who they clash with, get on with or coach,
+   and whether that person is hired and in which lane. The pairs come from the engine (plancheck.ties). */
+(function () {
+  "use strict";
+  document.addEventListener("DOMContentLoaded", function () {
+    var HC = window.HC;
+    if (!HC) return;
+    var el = HC.el, shown = null;
+    var ICONS = { clash: "\u26a1", friends: "\u2665", mentor: "\u2605" };
+    var WORDS = { clash: "Clash", friends: "Gets on", mentor: "Coaching" };
+    var boxes = {};
+
+    function box(phase) {
+      if (boxes[phase] && boxes[phase].isConnected) return boxes[phase];
+      var home = phase === "plan" ? document.querySelector(".plan-side") : document.getElementById("recruit-summary");
+      if (!home) return null;
+      var node = el("section", { "class": "panel pc-ties", id: "pc-ties-" + phase, "aria-live": "polite", "aria-label": "Crew pairs" });
+      if (phase === "plan") home.insertBefore(node, home.firstChild);
+      else home.parentNode.insertBefore(node, home);
+      boxes[phase] = node;
+      return node;
+    }
+
+    function crewById(view, id) {
+      return (view.offer || []).concat(view.crew || []).filter(function (c) { return c.id === id; })[0];
+    }
+
+    function paint() {
+      var view = HC.view;
+      if (!view || (view.phase !== "plan" && view.phase !== "recruit")) return;
+      var node = box(view.phase);
+      if (!node) return;
+      node.textContent = "";
+      var who = shown && crewById(view, shown);
+      if (!who) {
+        node.appendChild(el("p", { "class": "note", text: "Point at a crew portrait to see clashes and friendships." }));
+        return;
+      }
+      node.appendChild(el("h3", { text: who.short + "'s pairs" }));
+      var list = el("ul");
+      view.ties.forEach(function (tie) {
+        if (tie.a !== shown && tie.b !== shown) return;
+        var other = crewById(view, tie.a === shown ? tie.b : tie.a);
+        if (!other) return;
+        var lane = view.crew_ids.indexOf(other.id);
+        list.appendChild(el("li", { "data-kind": tie.kind }, [
+          el("span", { "class": "pc-tie-icon", role: "img", "aria-label": WORDS[tie.kind], title: WORDS[tie.kind], text: ICONS[tie.kind] }),
+          HC.glyph(other),
+          el("span", {}, [el("b", { text: other.short + (lane < 0 ? " (not hired)" : " (lane " + (lane + 1) + ")") }), " " + tie.text])]));
+      });
+      if (!list.firstChild) list.appendChild(el("li", { text: "No clashes or friendships that you know of." }));
+      node.appendChild(list);
+    }
+
+    // the portrait in a timeline row, or anywhere on a recruit card
+    function idFor(target) {
+      var view = HC.view;
+      if (!view || !target || !target.closest) return null;
+      if (view.phase === "recruit") {
+        var card = target.closest("#recruit-cards article[data-testid^='heist-crew-']");
+        return card ? card.getAttribute("data-testid").slice("heist-crew-".length) : null;
+      }
+      var head = view.phase === "plan" && target.closest("#timeline .lane-head");
+      if (!head) return null;
+      var row = Array.prototype.indexOf.call(document.getElementById("timeline").children, head.parentNode) - 1;
+      return view.crew[row] ? view.crew[row].id : null;
+    }
+
+    function point(e) {
+      var id = idFor(e.target);
+      if (id && id !== shown) { shown = id; paint(); }
+    }
+    document.addEventListener("mouseover", point);
+    document.addEventListener("focusin", point);
+
+    function focusable() {
+      var view = HC.view;
+      if (!view || view.phase !== "plan") return;
+      Array.prototype.forEach.call(document.querySelectorAll("#timeline .lane-head"), function (head, lane) {
+        var glyph = head.firstChild;
+        if (!glyph || !view.crew[lane] || glyph.hasAttribute("tabindex")) return;
+        glyph.setAttribute("tabindex", "0");
+        glyph.setAttribute("aria-label", view.crew[lane].short + ": show clashes and friendships");
+        glyph.removeAttribute("aria-hidden");
+      });
+    }
+    var timeline = document.getElementById("timeline");
+    if (timeline) new MutationObserver(focusable).observe(timeline, { childList: true });
+    HC.onRender.push(function () { focusable(); paint(); });
+    focusable();
+    paint();
+  });
 })();

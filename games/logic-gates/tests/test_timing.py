@@ -65,3 +65,13 @@ def test_timing_does_not_affect_state():
     call("timing", on=True)
     state_after = json.dumps(game.get_state(), sort_keys=True)
     assert state_before == state_after
+
+
+def test_timing_has_a_trace_for_every_chip_output():
+    """R4-LGPC-8: the diagram window draws the wires between the switches and the lamps too."""
+    solve_all()
+    solve("latch-up")
+    t = call("timing", on=True)["timing"]
+    assert t["wires"] and all(len(w["bits"]) == t["steps"] and w["kind"] == "chip" for w in t["wires"])
+    q = [r["bits"] for r in t["rows"] if r["name"] == "Q"][0]
+    assert q in [w["bits"] for w in t["wires"]], "the wire that feeds lamp Q carries the same trace"

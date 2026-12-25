@@ -18,6 +18,10 @@ from loop_rules import ALL_GOODS, DEFAULT_GOODS_CATEGORY, GOODS_CATEGORIES
 
 chain = ChainState()  # the chain in play: Start New Chain and load_state() replace it
 parked_chain = None  # GH-6: the player's own chain while a puzzle is being played (else None)
+# QI-56: watch mode (loop_watch.py) plays a copy; the player's own chain waits in parked_chain.
+watch_active = False
+watch_previous = None  # (chain, parked_chain, narrator history) from before watching
+watch_started_cycle = 1
 
 
 @contextmanager
@@ -83,6 +87,9 @@ active_slot = 0  # H-5: which of the three chain slots the chain in play belongs
 LIVE_NAMES = (
     "chain",
     "parked_chain",
+    "watch_active",
+    "watch_previous",
+    "watch_started_cycle",
     "chains_completed_count",
     "goods_categories_tried",
     "regional_hint_seen",

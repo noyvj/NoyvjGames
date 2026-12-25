@@ -14,6 +14,7 @@ from loop_best_ghost import maybe_update_best_ghost, render_best_ghost
 from loop_ghost_codes import render_ghost
 from loop_info_panel import render_info_page
 from loop_autopilot import render_autopilot
+from loop_bridge import _notify_rendered
 from loop_lab import render_lab
 from loop_puzzles import render_puzzle, unlock_puzzle_controls
 from loop_ledger import render_ledger_and_past
@@ -405,3 +406,4 @@ def render():
     maybe_update_best_ghost()  # Z-3d1
     render_best_ghost()
     render_puzzle()  # GH-6: last, so it can switch off what a puzzle does not offer
+    _notify_rendered()

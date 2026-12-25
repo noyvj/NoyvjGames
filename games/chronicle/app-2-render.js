@@ -38,8 +38,29 @@
     A.renderReview();
     renderAchievements();
     var hints = $("hints-checkbox");
-    if (hints) hints.checked = !!A.view.settings.hints;
+    if (hints) {
+      hints.checked = A.hintsOn(A.view.settings.hints);
+      hints.disabled = A.level() !== "normal";     // Easy and Hard decide this one; the saved setting is left alone
+    }
+    renderMethodTip();
+    if (A.hintLadder) A.hintLadder.refresh();
+    A.afterRender();
     restoreFocus();
+  }
+
+  var METHOD_TIPS = {
+    timeline: "Method: put the two moments you are surest about near the ends first, then fit the rest between them. Cards that are right lock after a check.",
+    web: "Method: a cause comes before its effect, so settle the order first, then ask whether a source would really link the two.",
+    myth: "Method: ask who first recorded a statement and how long afterwards. Disputed means the sources disagree; doubtful means they support something else.",
+    account: "Method: before answering, ask what each writer could have seen and what they wanted a reader to think.",
+    decision: "Method: there is no wrong pick here. Choose using only what the person could have known at the time.",
+    review: "Method: answer from memory before reading the choices. A miss only brings the question back sooner.",
+  };
+  function renderMethodTip() {
+    var tip = $("method-tip");
+    if (!tip) return;
+    tip.hidden = A.level() !== "easy";
+    tip.textContent = tip.hidden ? "" : METHOD_TIPS[currentMode()] || "";
   }
 
   function renderMeterAndPicker() {
@@ -149,7 +170,7 @@
     if (!s.card) return base + ", empty";
     var t = p.cards[s.card].title;
     if (s.locked) return base + ", " + t + ", right place, locked";
-    if (s.status === "wrong") return base + ", " + t + ", not here yet" + (s.direction && p.hints ? ", move " + s.direction : "");
+    if (s.status === "wrong") return base + ", " + t + ", not here yet" + (s.direction && A.hintsOn(p.hints) ? ", move " + s.direction : "");
     return base + ", " + t;
   }
 
@@ -173,7 +194,7 @@
       b.appendChild(el("span", "slot-card", s.card ? p.cards[s.card].title : "Empty"));
       var state = "";
       if (s.locked) state = "✔ Right place (locked)";
-      else if (s.status === "wrong") state = "✖ Not here yet" + (p.hints && s.direction ? ": try " + (s.direction === "earlier" ? "◀ earlier" : "later ▶") : "");
+      else if (s.status === "wrong") state = "✖ Not here yet" + (A.hintsOn(p.hints) && s.direction ? ": try " + (s.direction === "earlier" ? "◀ earlier" : "later ▶") : "");
       else if (s.card) state = "Placed";
       else state = "Tap to place the picked-up card here";
       b.appendChild(el("span", "slot-state", state));
@@ -241,6 +262,7 @@
 
   function claimBlock(claim, showText) {
     var box = el("div", "claim");
+    box.chronicleClaim = claim;      // read by the right-click menu and the long-press sheet
     var conf = el("span", "conf " + claim.confidence, claim.symbol + " " + claim.confidence_label);
     conf.setAttribute("title", "How sure the sources are");
     box.appendChild(conf);

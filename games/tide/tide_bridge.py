@@ -1,5 +1,7 @@
 """Small browser helpers: localStorage read and write."""
 
+import tide_runstate as runstate
+
 
 def _read_local_storage_item(key):
     """Lazy `import js` (same convention as _read_achievements_json())
@@ -23,6 +25,8 @@ def _read_local_storage_item(key):
 
 
 def _write_local_storage_item(key, value):
+    if runstate.watch_active:  # QI-56: the watched copy leaves no records on this device
+        return
     try:
         import js  # noqa: PLC0415
     except ImportError:

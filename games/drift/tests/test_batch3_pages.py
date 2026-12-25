@@ -69,6 +69,6 @@ def test_the_report_has_a_keyboard_panel_entry():
 
 def test_changelog_mentions_each_new_feature():
     entries = json.loads((GAME_DIR / "changelog.json").read_text(encoding="utf-8"))
-    text = " ".join(e["entry"] for e in entries[:10])
+    text = " ".join(e["entry"] for e in entries[:20])
     for word in ("Region Report", "confetti", "glossary", "save reminder", "Confirm large moves", "planner assist", "difficulty tiers"):
         assert word.lower() in text.lower(), word

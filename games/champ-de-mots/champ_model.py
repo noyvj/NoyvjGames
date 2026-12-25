@@ -13,6 +13,24 @@ from champ_rules import (
 from champ_catalog import CATALOG, CHAPTER_TITLES
 
 
+# The last few right/wrong answers of each plot (newest last), e.g. "101"; shown on a plot's hover card.
+ANSWER_LOG_SIZE = 3
+answer_log = {}  # plot_id -> str of "1"/"0"; changed in place only
+
+
+def note_answer(plot_id, correct):
+    answer_log[plot_id] = (answer_log.get(plot_id, "") + ("1" if correct else "0"))[-ANSWER_LOG_SIZE:]
+
+
+def _validated_answer_log(raw, known):
+    if not isinstance(raw, dict):
+        return {}
+    return {
+        plot_id: marks[-ANSWER_LOG_SIZE:] for plot_id, marks in raw.items()
+        if plot_id in known and isinstance(marks, str) and marks and set(marks) <= {"0", "1"}
+    }
+
+
 class Plot:
     """One plot of the farm: a single fact you are trying to grow.
 
@@ -286,6 +304,7 @@ class FarmState:
             combo=combo,
             confidence=confidence,
         )
+        note_answer(plot_id, correct)
         for listener in self.on_review_listeners:
             listener(plot_id, correct)
         return result

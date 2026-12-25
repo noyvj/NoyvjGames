@@ -1,0 +1,34 @@
+{
+  "game": "loadout-lab",
+  "updated": "2026-12-24",
+  "research": [
+    {
+      "title": "Synergy",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Synergy",
+      "read": "2026-12-24",
+      "note": "The About page note on combined effects being greater than separate ones, which suggested the pair bonuses. The bonus numbers are game rules."
+    },
+    {
+      "title": "Dynamic frequency scaling",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Dynamic_frequency_scaling",
+      "read": "2026-12-24",
+      "note": "The About page note on chips slowing themselves to make less heat, which suggested the Heat limit. The limit of 20 and the halved Speed are game rules."
+    }
+  ],
+  "inspiration": [],
+  "other": [
+    {
+      "title": "Pyodide",
+      "by": "The Pyodide project",
+      "url": "https://pyodide.org/",
+      "note": "Runs the game's Python rules in the browser through WebAssembly (version 0.26.4, loaded from a CDN), so the game needs no server of its own and no build step."
+    },
+    {
+      "title": "Generated sound (Web Audio)",
+      "by": "this project",
+      "note": "The optional chimes for achievements and finished levels are generated in code with the browser's Web Audio API, from plain sine tones. Sound is off unless you turn it on; there are no audio files and nothing is downloaded."
+    }
+  ]
+}

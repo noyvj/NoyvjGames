@@ -1,4 +1,4 @@
-"""D-13 living harbour scene and GD-16 boat traffic: the decorative surf scene at the top of the page reads the live
+"""D-13 living harbour scene, FY-21 fish and GD-16 boat traffic: the decorative surf scene at the top of the page reads the live
 state (season of the year, acidity, a storm season, fishing yield, population) and the Settings switches for the scene
 effects. Nothing here changes a number; every effect has a Settings switch and stands still under Reduce motion."""
 
@@ -10,7 +10,8 @@ from tide_rules import FISH_CRASH_LEVEL, FISH_DAMAGE_SCALE
 
 SKIES = ("spring", "summer", "autumn", "winter")  # one per season of the year; the game's seasons cycle through them
 MAX_BOATS = 4
-_scene_sig = {"boats": None}
+MAX_FISH = 6
+_scene_sig = {"boats": None, "fish": None}
 
 
 def sky_for_season(season):
@@ -37,7 +38,14 @@ def hull_left_behind(min_fish_yield_ever):
     return min_fish_yield_ever <= FISH_CRASH_LEVEL
 
 
-def scene_caption(season, water, storm, boats, hull):
+def fish_count(fish_yield):
+    """Fish drawn in the harbour: the fishing yield out of MAX_FISH, never none while any yield is left."""
+    if fish_yield <= 0:
+        return 0
+    return max(1, min(MAX_FISH, int(fish_yield * MAX_FISH + 0.5)))
+
+
+def scene_caption(season, water, storm, boats, hull, fish):
     """The visible words for what the scene shows (colour and pattern are never the only signal)."""
     parts = [f"{sky_for_season(season).capitalize()} sky", f"{water} water"]
     if storm:
@@ -48,11 +56,12 @@ def scene_caption(season, water, storm, boats, hull):
         parts.append("no boats out")
     if hull:
         parts.append("one abandoned hull")
+    parts.append(f"{fish} of {MAX_FISH} fish in view")
     return " · ".join(parts)
 
 
 def _ensure_parts(scene):
-    """The caption and the boats layer are added to the scene once."""
+    """The caption, the boats layer and the fish layer are added to the scene once."""
     if document.getElementById("tide-scene-caption") is None:
         caption = document.createElement("span")
         caption.id = "tide-scene-caption"
@@ -63,6 +72,11 @@ def _ensure_parts(scene):
         layer.id = "tide-boats"
         layer.className = "tide-boats"
         scene.appendChild(layer)
+    if document.getElementById("tide-fish") is None:
+        fish_layer = document.createElement("div")
+        fish_layer.id = "tide-fish"
+        fish_layer.className = "tide-fish"
+        scene.appendChild(fish_layer)
 
 
 def render_living_scene():
@@ -78,14 +92,20 @@ def render_living_scene():
     crashed = bool(state.fish_crash_open)
     boats = boat_count(state.fish_yield_multiplier(), state.population, crashed) if boats_on else 0
     hull = boats_on and hull_left_behind(state.min_fish_yield_ever)
+    fish = fish_count(state.fish_yield_multiplier())
     scene.setAttribute("data-living", "on" if living else "off")
     scene.setAttribute("data-sky", sky_for_season(state.season))
     scene.setAttribute("data-water", water)
     scene.setAttribute("data-storm", "true" if storm else "false")
     caption = document.getElementById("tide-scene-caption")
+    words = scene_caption(state.season, water, storm, boats, hull, fish)
     if caption is not None:
         caption.hidden = not living
-        caption.innerText = scene_caption(state.season, water, storm, boats, hull)
+        caption.innerText = words
+    # A screen reader gets the living picture as one image with the caption's words; switched off, it is decoration.
+    scene.setAttribute("aria-hidden", "false" if living else "true")
+    scene.setAttribute("role", "img")
+    scene.setAttribute("aria-label", f"Harbour picture: {words}")
     # The boats are rebuilt only when their number changes, so a redraw never restarts the drifting.
     signature = (boats, bool(hull))
     layer = document.getElementById("tide-boats")
@@ -93,6 +113,11 @@ def render_living_scene():
         _scene_sig["boats"] = signature
         layer.innerHTML = "".join(f'<span class="tide-boat tide-boat--{i}"></span>' for i in range(1, boats + 1)) + (
             '<span class="tide-hull"></span>' if hull else "")
+    fish_layer = document.getElementById("tide-fish")
+    if fish_layer is not None and _scene_sig["fish"] != fish:
+        _scene_sig["fish"] = fish
+        fish_layer.innerHTML = "".join(
+            f'<span class="tide-scene-fish tide-live-fish tide-live-fish--{i}"></span>' for i in range(1, fish + 1))
 
 
 def build_scene_settings():

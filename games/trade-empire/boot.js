@@ -10,6 +10,8 @@ const TRADE_PY_MODULES = [
   "trade_uikit.py",
   "trade_colony.py",
   "trade_research.py",
+  "trade_album_data.py",
+  "trade_keepsakes.py",
   "trade_mapdraw.py",
   "trade_effects.py",
   "trade_market.py",
@@ -28,10 +30,13 @@ const TRADE_PY_MODULES = [
   "trade_exchange.py",
   "trade_cartel.py",
   "trade_ghost.py",
+  "trade_orders.py",
   "trade_chain_rules.py",
   "trade_chain_logic.py",
   "trade_panels_fleet.py",
   "trade_panels_systems.py",
+  "trade_album_ui.py",
+  "trade_night.py",
   "trade_mapview.py",
   "trade_achievements.py",
   "trade_summary.py",
@@ -43,12 +48,56 @@ const TRADE_PY_MODULES = [
   "trade_sandbox.py",
   "trade_renderer.py",
   "trade_loading.py",
+  "trade_bridge.py",
   "trade_handlers_core.py",
   "trade_handlers_features.py",
   "trade_handlers_modes.py",
   "trade_tick.py",
+  "trade_watch.py",
   "trade_setup.py",
 ];
+
+// AN-17: the difficulty choice (shared/difficulty.js). Easy adds a tip, Hard is the existing Blackout mode, so the
+// choice and the Blackout switch are kept in step (Blackout, saved with the game, is the truth once a game is loaded).
+const TE_DIFFICULTY_TEXT = {
+  easy: "A tip under Needs at a glance names the colony that is worst supplied and what its good sells for.",
+  normal: "The game as designed.",
+  hard: "Turns on Blackout: the map goes dark, sparklines hide and prices show as ranges until you buy the information back. The economy does not change. Kept on from the first sale to the endgame, it is a Dark Run.",
+};
+
+function teSetupDifficulty(pyodide) {
+  const api = window.NoyvjDifficulty;
+  const button = document.getElementById("blackout-toggle-button");
+  if (!api || !button) return;
+  pyodide.runPython("from trade_blackout import set_blackout, blackout_lock_reason\nfrom trade_renderer import render");
+  const level = () => api.get("trade-empire");
+  const blackoutOn = () => button.getAttribute("aria-pressed") === "true";
+  const apply = () => pyodide.runPython(`set_blackout(${level() === "hard" ? "True" : "False"})\nrender()`);
+  let ui = null;
+  function follow() {
+    if (blackoutOn() && level() !== "hard") api.set("trade-empire", "hard", { force: true });
+    else if (!blackoutOn() && level() === "hard") api.set("trade-empire", "normal", { force: true });
+    if (ui) ui.refresh();
+  }
+  if (level() === "hard") apply();
+  else pyodide.runPython("render()");
+  follow();
+  ui = api.mount("#difficulty-slot", {
+    game: "trade-empire",
+    collapsible: true,
+    descriptions: TE_DIFFICULTY_TEXT,
+    canChange: () => {
+      const reason = pyodide.runPython("blackout_lock_reason()");
+      return reason ? { allowed: false, reason: reason } : true;
+    },
+  });
+  api.onChange((change) => {
+    if (change.game !== "trade-empire") return;
+    if ((change.level === "hard") !== blackoutOn()) apply();
+    else pyodide.runPython("render()");
+  });
+  new MutationObserver(follow).observe(button, { attributes: true, attributeFilter: ["aria-pressed", "disabled"] });
+}
 
 async function main() {
   const pyodide = await loadPyodide();
@@ -75,6 +124,7 @@ async function main() {
   window.ACHIEVEMENTS_JSON = achievementsJson;
   window.CHANGELOG_JSON = changelogJson;
   await pyodide.runPythonAsync(code);
+  teSetupDifficulty(pyodide);
 
   if (window.GameTutorial) {
     GameTutorial.init(window.TRADE_EMPIRE_PC_TUTORIAL_STEPS || TRADE_EMPIRE_TUTORIAL_STEPS, { gameId: "trade-empire" });

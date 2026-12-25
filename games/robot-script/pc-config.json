@@ -4,6 +4,7 @@
     ["achievements-panel", "achievements-toggle-button", "Achievements"],
     ["workshop-panel", "workshop-toggle-button", "Workshop"],
     ["changelog-panel", "changelog-toggle-button", "What's New"],
+    ["compare-panel", "compare-toggle-button", "Compare two lists"],
     ["settings-panel", "settings-toggle-button", "Settings"],
     ["info-page-panel", "info-page-toggle-button", "About Robot Script"],
     ["medals-panel", "medals-toggle-button", "Medals Table"]
@@ -13,6 +14,7 @@
       ["rooms-toggle-button", "🚪"],
       ["workshop-toggle-button", "🔧"],
       ["achievements-toggle-button", "🏆"],
+      ["compare-toggle-button", "⚖️"],
       ["settings-toggle-button", "⚙️"],
       ["medals-toggle-button", "🏅"]
     ],
@@ -27,7 +29,7 @@
     "topbar": [".hub-back-link", "h1", ".game-toolbar"],
     "stagebar": ["#stats", "#goals"],
     "stage": ["#room-panel"],
-    "side": ["#difficulty-panel", "#editor-panel", "#tally"],
+    "side": ["#difficulty-panel", "#debug-panel", "#editor-panel", "#tally"],
     "hidden": [".tagline"]
   },
   "readouts": [],
@@ -38,6 +40,7 @@
     ["Bksp", "Remove the step before the gap"],
     ["Z", "Undo"],
     ["Enter", "Run"],
+    ["F10", "Step"],
     ["Esc", "Menu / close window"],
     ["?", "All shortcuts"]
   ],

@@ -179,6 +179,36 @@
       "id": "seven_scarce_days",
       "label": "Seven Scarce Days",
       "description": "Finish the Scarcity Run on seven different days, in any order; there is no streak to keep."
+    },
+    {
+      "id": "riddle_long_day",
+      "label": "The Long Day",
+      "description": "Where a day outlasts its year, dig and still let the air forgive you."
+    },
+    {
+      "id": "riddle_cold_heart",
+      "label": "The Cold Heart",
+      "description": "Far out, a pale heart of ice keeps eight of your machines company."
+    },
+    {
+      "id": "riddle_great_mountain",
+      "label": "The Great Mountain",
+      "description": "In the shadow of the tallest mountain, turn half the red to green."
+    },
+    {
+      "id": "riddle_footprints",
+      "label": "Undisturbed",
+      "description": "Where no wind troubles a footprint, keep more healers than diggers."
+    },
+    {
+      "id": "riddle_shepherds",
+      "label": "Among Shepherds",
+      "description": "Past the shepherd moons, hang a town where there is no floor."
+    },
+    {
+      "id": "riddle_rubble",
+      "label": "Word From Rubble",
+      "description": "The pieces of a world that never was send something home."
     }
   ]
 }

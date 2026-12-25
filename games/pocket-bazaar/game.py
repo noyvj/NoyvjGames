@@ -35,7 +35,7 @@ import regulars
 import renown
 import shop
 from board import Board
-from day import Day
+from day import STAR_BARS, Day
 from days import CAMPAIGN_DAYS, WINDOW, spec
 from goods import FAMILY_INFO, good_label
 from orders import ARCHETYPES, make_queue
@@ -88,6 +88,7 @@ class Stall:
         self.best = {key: 0 for key in BEST_KEYS}
         self.decor_owned = []
         self.decor_put = {}
+        self.layout = {}            # slot -> [x, y] for decorations the player moved in the stall scene
         self.visits = {}            # regular id -> times served
         self.flags = []             # achievement facts that cannot be recomputed: perfect, showpiece, bargain, quiet, twin5
         self.festivals_seen = []
@@ -149,6 +150,8 @@ class Stall:
             data["decor"] = list(self.decor_owned)
         if self.decor_put:
             data["put"] = dict(self.decor_put)
+        if self.layout:
+            data["layout"] = {slot: list(at) for slot, at in self.layout.items()}
         visits = {k: v for k, v in self.visits.items() if v}
         if visits:
             data["reg"] = visits
@@ -190,6 +193,8 @@ class Stall:
         put = data.get("put") if isinstance(data.get("put"), dict) else {}
         self.decor_put = {slot: put[slot] for slot in decorations.SLOT_IDS
                           if put.get(slot) in self.decor_owned and decorations.BY_ID[put[slot]][1] == slot}
+        layout = data.get("layout") if isinstance(data.get("layout"), dict) else {}
+        self.layout = {slot: decorations.spot(layout[slot]) for slot in decorations.SLOT_IDS if decorations.spot(layout.get(slot))}
         reg = data.get("reg") if isinstance(data.get("reg"), dict) else {}
         self.visits = {r: _int(reg.get(r), high=10 ** 4) for r in regulars.IDS if _int(reg.get(r), high=10 ** 4)}
         flags = data.get("flags")
@@ -289,8 +294,8 @@ class Stall:
         day = self.day
         if day.board.has_shelf:
             self.shelf = day.board.cells[day.board.shelf_index]
-        self.last = day.summary()
-        gain = renown.gain(day.served, self.last["stars"])
+        self.last = day.summary(_level)
+        gain = renown.gain(day.served, day.summary()["stars"])      # AN-17: renown is the same on every level
         unlocks = renown.newly_unlocked(self.renown, self.renown + gain)
         self.renown += gain
         self.last["renown_gain"] = gain
@@ -352,6 +357,7 @@ def _festival_view(number):
 
 
 _today = None     # the view's UTC date, runtime only (never saved, never read from a clock)
+_level = "normal"  # AN-17: the view's difficulty choice, runtime only; it moves the day's star bars and nothing else
 
 
 def _market_view():
@@ -388,6 +394,7 @@ def _view(message="", ok=True, event=None):
         "about": info.view(),
         "achievements": achievements.view(stall.facts()), "goals": achievements.goals(stall.facts()),
         "decor": decorations.view(stall.decor_owned, stall.decor_put, stall.coins),
+        "decor_layout": decorations.spots(stall.layout),
         "regulars": regulars.view(stall.visits), "regulars_met": len(stall.visits),
         "renown": stall.renown, "next_unlock": renown.next_unlock(stall.renown), "unlock_names": dict(renown.UNLOCK_NAMES), "best": dict(stall.best),
         "unlocked_families": list(stall.families()), "upgrades": shop.view(stall.upgrades, stall.coins),
@@ -482,7 +489,9 @@ def handle(request_json):
         action = request.get("action")
     except (ValueError, AttributeError):
         return json.dumps({"error": "bad request"})
-    global _today
+    global _today, _level
+    if request.get("difficulty") in STAR_BARS:
+        _level = request["difficulty"]
     if "today" in request:
         _today = request["today"] if market.valid_date(request["today"]) else None
     if action == "open":
@@ -545,6 +554,15 @@ def handle(request_json):
             return json.dumps(_view("You do not own that yet.", ok=False))
         stall.decor_put[decorations.BY_ID[decor_id][1]] = decor_id
         return json.dumps(_view(f"{decorations.BY_ID[decor_id][2]} is out on the stall.", event={"kind": "decor", "id": decor_id}))
+    if action == "place_decor":
+        slot, at = request.get("slot"), decorations.spot([request.get("x"), request.get("y")])
+        if slot not in decorations.SLOT_IDS or slot not in stall.decor_put or at is None:
+            return json.dumps(_view("There is nothing to move there.", ok=False))
+        stall.layout[slot] = at
+        return json.dumps(_view())
+    if action == "reset_layout":
+        stall.layout = {}
+        return json.dumps(_view("Every decoration is back where it started."))
     if action not in ("crate", "drop", "deliver", "sell", "broom"):
         return json.dumps({"error": f"unknown action {action!r}"})
     day = stall.day

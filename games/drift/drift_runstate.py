@@ -96,6 +96,10 @@ whatif = None
 scrubber_open = False
 district_open = False  # GI-8
 
+# R4-PD-3: the Night watch screen and how many of its windows were lit when it was last drawn (never saved).
+night_open = False
+night_lit = 0
+
 # Names that other modules must reach as runstate.<name> (game.py forwards reads and writes to them).
 LIVE_NAMES = (
     "cross_region_learning",
@@ -145,4 +149,6 @@ LIVE_NAMES = (
     "whatif",
     "scrubber_open",
     "district_open",
+    "night_open",
+    "night_lit",
 )

@@ -107,7 +107,7 @@ html[data-theme="light"] #pc-side .practice-controls { background: #fbf9f3; }
   content: "✏️";
   position: absolute;
   font-size: 0.75em;
-  top: 1px;
+  bottom: 1px;
   right: 3px;
   pointer-events: none;
   opacity: 0.6;
@@ -251,3 +251,34 @@ html[data-theme="light"] #readings-sheet { background: #f4f1e8; }
 #readings-sheet th[aria-sort="descending"] button::after { content: " \25BC"; }
 #readings-sheet .sheet-empty { margin: 0.3rem 0 0; color: var(--ink-dim); }
 #pc-stage .cell.sheet-highlight { outline: 3px solid var(--amber); outline-offset: -3px; box-shadow: 0 0 0 2px var(--bg, #000) inset; }
+
+/* R4-SIPC-4: move history in the side column */
+#pc-side > #move-history { order: 6; padding: 0.5rem 0.7rem; border: 1px solid var(--panel-edge); border-radius: 10px; background: rgba(10, 18, 15, 0.55); font-size: 0.85rem; }
+html[data-theme="light"] #pc-side > #move-history { background: #f4f1e8; }
+#move-history h3 { margin: 0 0 0.3rem; font-size: 0.9rem; }
+#move-history .move-buttons { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+#move-history .move-buttons button { flex: 1 1 7rem; margin: 0; }
+#move-history .move-empty { margin: 0.3rem 0 0; color: var(--ink-dim); }
+#move-history ol { margin: 0.3rem 0 0; padding-left: 1.6rem; max-height: 9rem; overflow-y: auto; }
+#move-history li button { font: inherit; color: inherit; background: none; border: 1px solid transparent; border-radius: 4px; padding: 0.1rem 0.35rem; cursor: pointer; text-align: left; }
+#move-history li button:hover, #move-history li button:focus-visible { border-color: var(--amber); }
+#move-history li button[aria-current="step"] { border-color: var(--amber); font-weight: 700; }
+#move-history li.undone { color: var(--ink-dim); font-style: italic; }
+
+/* R4-SIPC-5: reach rings */
+#pc-side > #reach-button { order: 2; margin: 0; width: 100%; }
+#pc-side > #reach-button[aria-pressed="true"] { border-color: var(--amber); font-weight: 700; }
+#pc-side > #reach-legend { order: 2; font-size: 0.75rem; color: var(--ink-dim); }
+#pc-side > #reach-summary { order: 2; font-size: 0.8rem; }
+#pc-side > #reach-summary:empty { display: none; }
+#pc-stage #board { position: relative; }
+#board .reach-ring-layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; z-index: 4; }
+#board .reach-ring-layer polygon { fill: none; stroke: var(--amber, #f0a030); stroke-linejoin: round; }
+#board .reach-edge { stroke-width: 1; stroke-dasharray: 6 5; opacity: 0.45; }
+#board .reach-zero { stroke: var(--ink-dim, #999) !important; stroke-dasharray: 2 4 !important; }
+#board .reach-exact { stroke-width: 2; opacity: 0.8; }
+#pc-stage .reach-badge { position: absolute; right: 3px; bottom: 1px; z-index: 1; font-size: 0.6em; font-weight: 700; pointer-events: none; color: var(--ink); }
+#pc-stage .cell.maybe .reach-badge { right: auto; left: 3px; }
+#pc-stage .cell.reach-some { box-shadow: inset 0 0 0 1px var(--amber); }
+#pc-stage .cell.reach-best { box-shadow: inset 0 0 0 3px var(--amber); }
+#pc-stage .cell.reach-none { opacity: 0.55; }

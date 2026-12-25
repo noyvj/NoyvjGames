@@ -137,8 +137,32 @@ def board_svg(board, label=""):
     return "".join(out)
 
 
+def thumb_svg(board, paths):
+    """A small picture of a room for the phone's deck list (R4-HRMO-4): holes, ports by shape and whatever is drawn."""
+    w, h = board.w * T, board.h * T
+    out = ['<svg class="hr-thumb" xmlns="http://www.w3.org/2000/svg" viewBox="%s" aria-hidden="true" focusable="false">' % view_box(board),
+           '<rect class="hr-frame" x="%d" y="%d" width="%d" height="%d" rx="6"/>' % (-PAD, -PAD, w + 2 * PAD, h + 2 * PAD),
+           '<rect class="hr-thumb-floor" x="0" y="0" width="%d" height="%d"/>' % (w, h)]
+    for cell in sorted(board.holes, key=lambda p: (p[1], p[0])):
+        out.append(_hole(*cell))
+    for cell in sorted(board.bridges, key=lambda p: (p[1], p[0])):
+        out.append(_bridge(*cell))
+    out.append(lines_svg(board, paths, dots=False))
+    for cell, d in sorted(board.valves.items(), key=lambda kv: (kv[0][1], kv[0][0])):
+        out.append(_valve(cell[0], cell[1], d))
+    for cell in sorted(board.mixers, key=lambda p: (p[1], p[0])):
+        cx, cy = _center(cell)
+        out.append(_poly(_regular(cx, cy, 21, 6, 0), "hr-mixer-body"))
+    for c in board.lines:
+        for cell, role in ((board.src[c], "src"), (board.dst[c], "dst")):
+            if cell not in board.mixers:
+                out.append('<g class="hr-port hr-%s hr-c-%s">%s</g>' % (role, c, _shape(rules.LINE_SHAPES[c], *_center(cell), 17, "hr-shape")))
+    out.append("</svg>")
+    return "".join(out)
+
+
 # ---- the lines layer -------------------------------------------------------------------------------------------------
-def lines_svg(board, paths, ghosts=None, dots=True):
+def lines_svg(board, paths, ghosts=None, dots=True, locked=()):
     """The lines layer: a dot on every open cell no line touches, ghost lines (a hint), then the lines. A line drawn through
     a bridge in the up-and-down lane is drawn last with a dark edge so it reads as passing over the other."""
     out = []
@@ -169,6 +193,13 @@ def lines_svg(board, paths, ghosts=None, dots=True):
         cx, cy = _center(cell)
         out.append('<g class="hr-over hr-c-%s"><path class="hr-over-edge" d="M%g,%g V%g"/><path class="hr-over-pipe" d="M%g,%g V%g"/></g>' % (
             c, cx, cy - T / 2, cy + T / 2, cx, cy - T / 2, cy + T / 2))
+    for c in sorted(locked):                               # a padlock shape on a protected line (R4-HRPC-3)
+        path = paths.get(c, [])
+        if len(path) > 1:
+            cx, cy = _center(path[len(path) // 2])
+            out.append('<g class="hr-lock hr-c-%s"><title>%s line locked</title><path class="hr-lock-bow" d="M%g,%g v-4 a5,5 0 0 1 10,0 v4"/>'
+                       '<rect class="hr-lock-body" x="%g" y="%g" width="18" height="13" rx="3"/></g>' % (
+                           c, rules.LINE_NAMES[c], cx - 5, cy - 2, cx - 9, cy - 2))
     return "".join(out)
 
 

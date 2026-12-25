@@ -30,16 +30,7 @@ You manage a regional power grid across a series of rounds. Demand grows every r
 - No file the AI may edit may pass about 14,000 estimated tokens (`tests/test_file_sizes.py`); `index.html` is capped at 18,000. `pc.html` is generated, never edited by hand.
 
 ## Milestones
-
-| # | Milestone | Content | Status |
-|---|-----------|---------|--------|
-| 1 | Core state loop | Demand growth, budget allocation, plant build/retire, round progression. No emissions or events yet. Tests: state transitions for budget spend, plant count changes, demand growth formula | Done |
-| 2 | Emissions meter + cost curve | Emissions accumulate based on grid composition; renewable costs decrease with cumulative investment. Tests: emissions calculation, cost-curve decay formula | Done |
-| 3 | Disruption events | Brownouts/damage triggered probabilistically by emissions level, scaling in frequency/severity. Tests: event-trigger thresholds, damage application | Done |
-| 4 | Scoring + hope-angle payoff | End-of-run scoring that rewards sustained clean transition, not just final snapshot. Tests: scoring calculation across sample playthrough logs | Done |
-| 5 | In-game feedback prompt | End-of-run 1–2 question prompt, piped to Neon backend per root conventions | Done |
-| 6 | UI/visual pass + hub integration | Tier icons, meter displays, event notifications. Polish only after 1–5 are solid | Done — all 6 milestones complete |
-| 7 | Desktop boot (PC version): `pc.html` generated from `index.html`, full-window layout, Desktop tutorial, layout switch on the opening screen | Done (2026-10-06); see "Desktop boot" below |
+All six built, plus later passes; the milestone table is in NOTES.md ("Milestone table").
 
 ## File map (read this before editing; the game is split into small files, 2026-10-17)
 
@@ -49,6 +40,7 @@ The old 347 KB `game.py`, the big `index.html` and `style.css` were cut into fil
 
 | File | Size | What it holds, and when to ask for it |
 |------|------|---------------------------------------|
+| `grid_viewdata.py` | 4 KB | The JSON the page scripts draw with (R4-GRPC / R4-GRMO), written into `#grid-view-data` on each redraw. Read only. |
 | `grid_rules.py` | 24 KB | Grid's numbers and tables: costs, capacities, emissions factors, wear tiers, scenarios, grants, the career tree, default settings. Data only. Ask for this file to change a price, a rate, a threshold or a table. |
 | `grid_runstate.py` | 4 KB | The live state: every module variable that gets REPLACED while playing (`state`, `career`, `prefs`, the panel-open flags and message strings ...) plus `LIVE_NAMES`. Ask for it to add a new rebound variable. |
 | `grid_state_round.py` | 20 KB | GridState, part 2 of 3 (a mixin): the round itself. advance_round and what it runs: arbitrage, the regional grid, the emergency, scheduled maintenance, revenue-capacity and weather maths. |
@@ -109,6 +101,7 @@ The old 347 KB `game.py`, the big `index.html` and `style.css` were cut into fil
 | `grid_handlers_panels.py` | 14 KB | Click and change handlers for panels and settings: preferences, fleet sort, confirmations, rank theme, run slots, career finish, run setup, Today's run, import and export. |
 | `grid_handlers_play.py` | 13 KB | Click handlers for playing: build, retire, maintain, plant keys, advance and auto-advance, arbitrage, scenarios, policies, shadow and real-grid pickers, difficulty, and the sandbox (enter, leave, sliders). |
 | `grid_extras_handlers.py` | 2 KB | Click handlers of the newer features and `wire_extras_listeners()` (called once from `setup()`); a new feature's listeners go there, not into `setup()`. |
+| `grid_watch.py` | 6 KB | Watch mode (QI-56): `watch_start`/`watch_step`/`watch_stop` for `shared/watch-mode.js` and the caretaker that plays a copy (set aside like the sandbox; `runstate.watch_active` switches the sandbox extras off). Strategy notes are `strategy.json`, each checked by `tests/test_strategy_notes.py`: a rules change that breaks one means editing the note. |
 | `game.py` | 14 KB | Entry point: `_PART_NAMES`, the re-export loop, `_GameModule`, the start-up steps and `setup()` (every `addEventListener`). Ask for it to wire a new button. |
 
 **State rule.** A module variable that some function REPLACES (`state = ...`, `career = ...`, `prefs = ...`) lives only in `grid_runstate.py`; every other module reads and writes it as `runstate.<name>` (each starts with `import grid_runstate as runstate`). Never `from grid_runstate import state` (that copy goes stale; a test checks). Lists, dicts and sets only changed in place stay in the module that owns them. A new rebound variable goes into `grid_runstate.py` AND its `LIVE_NAMES`; `game.<name>` reads and writes of those names are forwarded to it, and the practice sandbox swaps them with `vars(runstate)`. `state` and `career` start as `None` there (their first value needs later modules); `game.py` fills them at start-up. Tests that patch a name (`game_env.module.some_function = fake`) work: the new value is copied into every module that holds that name.
@@ -153,7 +146,16 @@ Grid has no `handle()` and no view dict: it is DOM-driven. `runstate.state` is t
 
 ## The 2026-12-23 feature batch
 How its pieces plug in (modules, hooks, save keys) is in `NOTES.md`, section "The 2026-12-23 feature batch".
+- **The R4 idea panels (2026-12-25, GR and PG).** Every new panel registers with `grid_deck.panel(id, mount, title, body, ...)` (mounts `deck-city`, `deck-plants`, `deck-goals`, `deck-play`; notices via `@notice`); saved fields use `feature_field`, cross-run collections go in the record book (`grid_book.py`, never rolled back by a load), after-action work uses `on_after_action`. Rules that change the engine are opt-in or their own scenario (`grid_moon.py`, `grid_island.py`). Module list: NOTES "R4 idea panels".
 
 ## Long history
 The long history, per-item build notes and audit logs are in `NOTES.md` (same folder). Read only the section you are told to: `grep -n "^## " NOTES.md` lists them.
 - **Z-6 Weekly challenge.** `grid_weekly.py` (a `weekly_lib.Adapter` over `shared/weekly.py`, wired in `game.py`, `boot.js` and the renderer): the corner card shows only in this game's hub-picked week, checks only once the player takes it on (`noyvj-weekly-v1`, per device), never touches a save and never says missed. Details in `NOTES.md`; tests `tests/test_weekly.py`.
+
+## Page scripts for the Desktop and phone layouts (R4-GRPC, R4-GRMO, 2026-12-25)
+
+All draw from `grid_viewdata.py` through `grid-view.js` (`GridView.data`, `GridView.press(buttonId)`); they never change the grid except by pressing the page's own buttons. Both pages load them; each returns early on the wrong layout.
+- Shared: `supply-chart.js`, `grid-tools.css`.
+- Desktop only (`pc.css`): `pc-plants.js` (hover card, plant menu, number keys), `pc-keys.js` (F-key bar, Plan Table window), `pc-layouts.js` (F1/F2 layouts), `pc-map.js` (parts bin and grid map).
+- Phone only, 640px and below (`mobile.css`): `mobile-strip.js`, `mobile-sheet.js`, `mobile-warning.js`, `mobile-cards.js` (swipe to build is opt-in), `mobile-home.js`, `mobile-weather.js`, `mobile-gauges.js`, `mobile-chart.js`.
+- `index.html` is near its 18,000-token cap: build new pieces in a script, not in the markup.

@@ -1,6 +1,10 @@
 {
   "changelog": [
     {
+      "date": "2026-12-25",
+      "entry": "Big-screen extras: the station cutaway now zooms and pans and reads a room when you point at it, a finished line can be locked (right-click, L or its button), Ctrl+Z and Ctrl+Y walk a clickable history, and Ctrl+K finds a room by name. On a phone the station is a scroll of decks with a small picture of every room, two fingers zoom the board, and dragging back from the end of a line now trims it instead of wiping it."
+    },
+    {
       "date": "2026-10-11",
       "entry": "A difficulty choice at the top of the page: Easy, Normal or Hard, Normal by default and remembered on this device. Easy opens the nudge and the hint together on the first press and the hint draws twice as much of the starting line. Hard has no answer step. Boards, rules and what counts as restored are the same on all three, nothing is locked by any choice, and every achievement can be earned on Normal."
     },

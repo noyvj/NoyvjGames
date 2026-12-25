@@ -44,7 +44,7 @@
     "menu": [
       {
         "heading": "Game",
-        "ids": []
+        "ids": ["watch-toggle-button", "strategy-toggle-button"]
       },
       {
         "heading": "Help",
@@ -136,6 +136,7 @@
       "#trade-network"
     ],
     "side": [
+      "#difficulty-slot",
       "#advance-cycle-button",
       "#cycle-note-row",
       "#goods-category-picker",
@@ -206,6 +207,18 @@
     [
       "T",
       "Trade Link"
+    ],
+    [
+      "Shift 1-3",
+      "Saved split"
+    ],
+    [
+      "Ctrl Z / Y",
+      "Undo, redo"
+    ],
+    [
+      "F1 / F2",
+      "Layouts"
     ],
     [
       "Esc",

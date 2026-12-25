@@ -6,6 +6,9 @@
     ["summary-panel", "summary-toggle-button", "Summary"],
     ["charter-panel", "charter-toggle-button", "Charter"],
     ["captains-panel", "captains-toggle-button", "Fleet Captains"],
+    ["album-panel", "album-toggle-button", "Colony album"],
+    ["night-panel", "night-toggle-button", "Night freight"],
+    ["galaxy-panel", "galaxy-toggle-button", "Galaxy view"],
     ["lab-panel", "lab-toggle-button", "Fleet Lab"],
     ["desk-panel", "desk-toggle-button", "Market Desk"],
     ["chain-panel", "chain-toggle-button", "Chain Builder"],
@@ -19,9 +22,9 @@
       ["settings-toggle-button", "⚙️"]
     ],
     "menu": [
-      {"heading": "Empire", "ids": ["modes-open-button", "captains-toggle-button", "lab-toggle-button", "desk-toggle-button", "chain-toggle-button", "sandbox-toggle-button"]},
+      {"heading": "Empire", "ids": ["modes-open-button", "captains-toggle-button", "album-toggle-button", "night-toggle-button", "galaxy-toggle-button", "lab-toggle-button", "desk-toggle-button", "chain-toggle-button", "sandbox-toggle-button", "watch-toggle-button", "strategy-toggle-button"]},
       {"heading": "Help", "ids": ["tutorial-restart-button", "howto-toggle-button", "credits-link"]},
-      {"heading": "Records", "ids": ["changelog-toggle-button"]}
+      {"heading": "Records", "ids": ["changelog-toggle-button", "te-save-files-button"]}
     ]
   },
   "composites": [
@@ -59,7 +62,7 @@
     "topbar": [".hub-back-link", "h1", ".game-toolbar"],
     "stagebar": ["#time-controls", "#fleet-priority-panel", "#guild-panel"],
     "stage": ["#map-panel", "#mobile-needs-strip", "#ledger-ribbon", "#ledger"],
-    "side": ["#ship-1-panel", "#ship-2-panel", "#ship-3-panel", "#ship-4-panel", "#ship-5-panel", "#ship-6-panel", "#endgame-panel"],
+    "side": ["#difficulty-slot", "#ship-1-panel", "#ship-2-panel", "#ship-3-panel", "#ship-4-panel", "#ship-5-panel", "#ship-6-panel", "#endgame-panel"],
     "hidden": ["#profit-display", "#automation-slots-display"]
   },
   "readouts": [

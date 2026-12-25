@@ -98,7 +98,7 @@
     "topbar": [".hub-back-link", "h1", ".game-toolbar"],
     "stagebar": [],
     "stage": [".permafrost-scene", "#status", "#region-comparison"],
-    "side": ["#advance-round-button", "#undo", "#load-notice", "#station-desk", "#investments", "#carbon-bank", "#supply-crate", "#routing", "#forecast", "#policy-stance"],
+    "side": ["#difficulty-slot", "#advance-round-button", "#easy-preview", "#undo", "#load-notice", "#station-desk", "#investments", "#carbon-bank", "#supply-crate", "#routing", "#forecast", "#policy-stance"],
     "hidden": ["#round-display", "#funds-display"]
   },
   "readouts": [
@@ -111,6 +111,8 @@
   "side_label": "Investments and decisions",
   "hints": [
     ["?", "All shortcuts"],
+    ["F1", "Forecasting layout"],
+    ["F2", "Review layout"],
     ["Esc", "Menu / close window"]
   ],
   "notify": {"list": "#science-log-list"}

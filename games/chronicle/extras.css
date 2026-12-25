@@ -1,0 +1,144 @@
+/* Chronicle: the Desktop and phone extras. Colours are the variables from style.css, so both themes follow. */
+
+/* Timeline so far: lanes */
+.lanes { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; max-width: 100%; }
+.lane { display: grid; gap: 0.4rem; padding: 0.35rem; border-top: 1px solid var(--line); width: max-content; min-width: 100%; align-items: stretch; }
+.lane:first-child { border-top: 0; }
+.lane-main { border-top: 3px double var(--accent-ink); border-bottom: 3px double var(--accent-ink); background: var(--surface); }
+.lane-label { grid-column: 1; grid-row: 1; position: sticky; left: 0; z-index: 1; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 0.3rem; display: flex; flex-wrap: wrap; gap: 0.25rem; align-content: flex-start; }
+.lane-label[draggable="true"] { cursor: grab; }
+.lane-label strong { flex: 1 0 100%; font-size: 0.85rem; overflow-wrap: anywhere; }
+.lane-card { grid-row: 1; border: 2px solid var(--edge); border-radius: 8px; background: var(--btn); padding: 0.3rem 0.4rem; font-size: 0.82rem; }
+.lane-date { display: block; font-weight: 800; color: var(--accent-ink); }
+.lane-title { display: block; }
+[data-layout="pc"] .wide-panel:not([hidden]) { width: min(76rem, calc(100vw - 2rem)); margin-left: 50%; transform: translateX(-50%); }
+[data-layout="pc"] body.notes-docked .wide-panel:not([hidden]) { width: min(76rem, calc(100vw - 22rem)); }
+
+/* the hover card on an event */
+.hover-card { position: fixed; z-index: 900; width: min(22rem, calc(100vw - 16px)); max-height: 60vh; overflow: auto; background: var(--panel); border: 2px solid var(--edge); border-radius: 10px; padding: 0.6rem 0.8rem; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); font-size: 0.85rem; }
+.hover-card p { margin: 0.2rem 0; }
+
+/* cause web canvas */
+.web-cards.web-canvas { display: block; position: relative; height: 28rem; overflow: auto; border: 1px solid var(--line); border-radius: 10px; background: radial-gradient(var(--line) 1px, transparent 1px) 0 0 / 24px 24px var(--surface); padding: 0; cursor: grab; touch-action: none; }
+.web-canvas .web-item { position: absolute; width: 190px; z-index: 1; }
+.web-canvas .web-card { width: 100%; min-height: 112px; cursor: move; background: var(--btn); }
+.web-canvas .canvas-layer { list-style: none; margin: 0; padding: 0; position: absolute; left: 0; top: 0; pointer-events: none; }
+.thread-handle { position: absolute; right: -10px; top: 40%; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--accent-ink); background: var(--panel); color: var(--accent-ink); display: flex; align-items: center; justify-content: center; font-weight: 800; cursor: crosshair; user-select: none; }
+.canvas-threads .thread-line { stroke: var(--accent-ink); stroke-width: 3; }
+.canvas-threads .thread-line.contributing { stroke-dasharray: 9 6; }
+.canvas-threads .thread-line.tried { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 2 5; }
+.canvas-threads .thread-line.drawing { stroke-dasharray: 4 4; }
+.canvas-on #web-diagram { display: none; }
+
+/* right-click menu on a claim */
+.context-menu { position: fixed; z-index: 950; display: flex; flex-direction: column; min-width: 12rem; background: var(--panel); border: 2px solid var(--edge); border-radius: 10px; padding: 0.3rem; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); }
+.context-menu button { text-align: left; border-color: transparent; background: transparent; }
+.context-menu button:hover, .context-menu button:focus-visible { background: var(--btn); border-color: var(--hover-edge); }
+dialog textarea { width: 100%; }
+
+/* two passages side by side */
+.compare-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; margin: 0.5rem 0; }
+.compare-col { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+.compare-scroll { height: 9.5rem; overflow: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); padding: 0 0.7rem; font-size: 1.1rem; }
+.compare-col input { flex: 1 1 8rem; min-width: 0; }
+mark.hl { background: transparent; color: inherit; border-bottom: 3px solid var(--accent-ink); box-shadow: inset 0 -0.55em 0 var(--glow); cursor: pointer; }
+
+/* a picked-up card carried by the arrow keys */
+.slot.target:focus::after { content: "\25B6  Enter puts it here"; font-weight: 700; font-size: 0.8rem; color: var(--accent-ink); }
+
+/* notes window, docked beside the game on a wide screen */
+#notes-panel textarea { width: 100%; }
+#notes-panel.docked { position: fixed; right: 0; top: 0; bottom: 0; width: 20rem; margin: 0; padding-top: 3.6rem; overflow: auto; z-index: 800; border-radius: 0; background: var(--panel); }
+body.notes-docked { padding-right: 20rem; }
+.note-list { list-style: none; padding: 0; margin: 0.3rem 0; display: grid; gap: 0.5rem; }
+.note-list li { border: 1px solid var(--line); border-radius: 8px; padding: 0.4rem 0.6rem; overflow-wrap: anywhere; }
+.note-list p { margin: 0.2rem 0; }
+
+/* jump list */
+dialog.palette { width: min(32rem, 94vw); margin-top: 8vh; }
+#palette-input { width: 100%; }
+#palette-list { list-style: none; margin: 0.5rem 0; padding: 0; max-height: 50vh; overflow: auto; }
+.palette-item { padding: 0.35rem 0.6rem; border: 2px solid transparent; border-radius: 8px; cursor: pointer; }
+.palette-item.chosen { border-color: var(--hover-edge); background: var(--btn); }
+
+/* the shelf of sets */
+.set-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 0.6rem; margin: 0.6rem 0; }
+.shelf-card { display: grid; justify-items: center; gap: 0.15rem; border-width: 2px; border-radius: 12px; border-left-width: 8px; padding: 0.6rem; }
+.shelf-card[aria-pressed="true"] { border-color: var(--accent-ink); border-style: double; border-width: 5px; }
+.ring { width: 3.5rem; height: 3.5rem; fill: none; stroke-width: 6; }
+.ring-back { stroke: var(--line); }
+.ring-fill { stroke: var(--accent-ink); }
+.shelf-title { font-weight: 700; }
+.shelf-percent { font-size: 0.82rem; }
+.shelf-counts { font-size: 0.8rem; color: var(--muted); visibility: hidden; }
+.shelf-card:hover .shelf-counts, .shelf-card:focus-visible .shelf-counts { visibility: visible; }
+
+/* the printed poster */
+#poster { display: none; }
+@media print {
+  body.printing-poster { background: #fff; color: #000; padding: 0; }
+  body.printing-poster > * { display: none !important; }
+  body.printing-poster > #poster { display: block !important; font-family: Georgia, serif; color: #000; }
+  #poster h1 { color: #000; text-align: center; margin: 0; }
+  .poster-sub { text-align: center; margin: 0.2rem 0 1rem; }
+  .poster-line { list-style: none; margin: 0; padding: 0 0 0 1rem; border-left: 3px solid #000; }
+  .poster-line li { position: relative; padding: 0.35rem 0 0.35rem 0.8rem; break-inside: avoid; }
+  .poster-line li::before { content: ""; position: absolute; left: -1.45rem; top: 0.7rem; width: 0.55rem; height: 0.55rem; border: 2px solid #000; border-radius: 50%; background: #000; }
+  .poster-line li.else::before { background: #fff; border-radius: 0; transform: rotate(45deg); }
+  .poster-line strong { display: block; }
+  .poster-line small { display: block; font-size: 0.75rem; }
+}
+
+/* bottom sheet */
+dialog.sheet { width: 100%; max-width: 40rem; max-height: 75vh; margin: auto auto 0; border-radius: 16px 16px 0 0; overflow: auto; }
+dialog.sheet h2 { margin-top: 0; font-size: 1rem; }
+.sheet-list { display: grid; gap: 0.5rem; margin-bottom: 0.7rem; }
+.sheet button { min-height: 44px; }
+
+/* the phone timeline: one column running down through time */
+[data-layout="phone"] .slots { grid-template-columns: minmax(0, 1fr); border-left: 4px solid var(--accent-ink); padding-left: 0.6rem; margin-left: 0.3rem; }
+[data-layout="phone"] .slot { min-height: 4.2rem; position: relative; }
+[data-layout="phone"] .slot::before { content: ""; position: absolute; left: -0.95rem; top: 0.8rem; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--accent-ink); }
+[data-layout="phone"] .axis { display: none; }
+
+/* the phone bar while linking two moments */
+.link-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 700; display: flex; gap: 0.6rem; align-items: center; justify-content: space-between; background: var(--panel); border-top: 3px solid var(--accent-ink); padding: 0.5rem 0.8rem; font-weight: 600; }
+.link-bar button { flex: none; min-height: 44px; }
+
+/* sorting by swipe */
+.swipe-card { touch-action: none; user-select: none; border: 3px solid var(--edge); border-radius: 14px; background: var(--surface); padding: 1rem; margin: 0.5rem 0; font-size: 1.1rem; cursor: grab; }
+.swipe-bins { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: 0.4rem; margin-bottom: 0.6rem; }
+
+/* long press: no system callout on the things that answer to it */
+[data-layout="phone"] .claim, [data-layout="phone"] .card, [data-layout="phone"] .slot, [data-layout="phone"] .tile, [data-layout="phone"] .lane-card { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+
+/* phone timeline with a ruler of centuries */
+.scroll-time { display: flex; gap: 0.4rem; height: 65vh; }
+.time-column { flex: 1 1 auto; min-width: 0; overflow: auto; list-style: none; margin: 0; padding: 0 0 0 0.6rem; border-left: 3px solid var(--accent-ink); position: relative; }
+.time-column li { padding: 0.25rem 0; }
+.time-column .century { margin: 0.4rem 0; color: var(--accent-ink); }
+.time-column li.else .lane-card { border-style: dashed; }
+.ruler { flex: none; width: 2rem; position: relative; border-left: 2px solid var(--edge); touch-action: none; }
+.ruler-mark { position: absolute; left: 0; width: 100%; transform: translateY(-50%); padding: 0; font-size: 0.75rem; min-height: 1.6rem; }
+.ruler-thumb { position: absolute; right: -2px; transform: translateY(-50%); z-index: 1; background: var(--btn-primary); color: var(--on-primary); border: 2px solid var(--hover-edge); border-radius: 8px; padding: 0.5rem 0.3rem; font-size: 0.75rem; font-weight: 700; cursor: grab; white-space: nowrap; }
+
+/* reading mode */
+html[data-reading="true"] body { background: var(--bg); }
+html[data-reading="true"] .claim, html[data-reading="true"] .reading, html[data-reading="true"] .passages, html[data-reading="true"] .compare-scroll, html[data-reading="true"] .source-list, html[data-reading="true"] dialog.sheet { font-size: 1.25rem; line-height: 1.7; }
+html[data-reading="true"] .source-meta, html[data-reading="true"] .alts { font-size: 1.05rem; }
+html[data-reading="true"] .reveal, html[data-reading="true"] .reading { background: var(--bg); box-shadow: none; animation: none; }
+
+/* large reading size */
+[data-layout="phone"] .card, [data-layout="phone"] .slot, [data-layout="phone"] .web-card, [data-layout="phone"] .myth-text, [data-layout="phone"] .passage, [data-layout="phone"] .claim p { touch-action: manipulation; }
+dialog.zoom-dialog { width: 94vw; max-width: 40rem; touch-action: manipulation; }
+#zoom-text { font-size: 2rem; line-height: 1.35; font-weight: 600; overflow-wrap: anywhere; }
+
+/* bookmarked cards carry a mark in words for the eye as well as a border */
+.bookmarked::after { content: " \2605"; color: var(--accent-ink); font-weight: 700; }
+
+/* a phone held sideways: the two passages stay side by side */
+@media (orientation: landscape) {
+  [data-layout="phone"] .compare-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-layout="phone"] .compare-scroll { height: 55vh; font-size: 1rem; }
+  [data-layout="phone"] #compare-view input { font-size: 16px; }
+}

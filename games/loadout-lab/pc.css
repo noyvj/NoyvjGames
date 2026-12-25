@@ -1,0 +1,46 @@
+/* Loadout Lab, Desktop boot only (loaded by pc.html). Everything is scoped to the pc layout, so the Classic page is untouched. The bench is the stage:
+   the job card and its numbers on the left, the shelf of parts beside them; difficulty, goals and hints sit in the side column. The frame, windows and
+   Menu come from shared/pc-shell.css. */
+
+html[data-layout="pc"] #game { padding-bottom: 0.4rem; max-width: none; }
+#pc-topbar { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "title tools"; padding-right: 9rem; }
+#pc-topbar > .game-toolbar { justify-content: flex-end; }
+#pc-topbar > h1 { font-size: 1.4rem; letter-spacing: 0.12em; }
+
+#pc-stagebar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.6rem; align-items: start; }
+#pc-stagebar #stats { margin: 0; }
+#pc-stagebar #toast { margin: 0; align-self: center; }
+
+#pc-stage > #bench-panel { flex: 1 1 0; min-height: 0; overflow-y: auto; margin: 0; }
+html[data-layout="pc"] #bench-panel { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: auto auto 1fr; column-gap: 1rem; align-content: start; align-items: start; }
+html[data-layout="pc"] #job-card { grid-column: 1; grid-row: 1; }
+html[data-layout="pc"] #readout { grid-column: 1; grid-row: 2; }
+html[data-layout="pc"] #slots { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; }
+html[data-layout="pc"] #chooser { grid-column: 1; grid-row: 3; }
+/* The numbers, Run and its answer come first so they are in view without scrolling; the little rover drawing follows them. */
+html[data-layout="pc"] #readout { display: flex; flex-direction: column; }
+html[data-layout="pc"] #art-holder { order: 2; }
+html[data-layout="pc"] #why-box { order: 3; }
+html[data-layout="pc"] #readout .status, html[data-layout="pc"] #readout .remark { margin-bottom: 0; }
+html[data-layout="pc"] #job-card .req-list li { padding-top: 0.1rem; padding-bottom: 0.1rem; }
+html[data-layout="pc"] .rover-art { max-width: min(12rem, 22vh); }
+html[data-layout="pc"] .part-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+html[data-layout="pc"] .job-row { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+
+#pc-body.pc-has-side { grid-template-columns: minmax(0, 1fr) clamp(16rem, 24vw, 22rem); }
+#pc-side { min-width: 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; padding-right: 0.2rem; }
+#pc-side > * { margin-top: 0; margin-bottom: 0; flex: 0 0 auto; }
+
+/* A window too narrow for the Desktop frame (someone opened pc.html on a phone): let the page scroll and stack everything in one column. */
+@media (max-width: 959px) {
+  html[data-layout="pc"], html[data-layout="pc"] body { height: auto; overflow: auto; }
+  html[data-layout="pc"] #game { height: auto; overflow: visible; }
+  html[data-layout="pc"] #pc-topbar { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "tools"; padding-right: 0; }
+  html[data-layout="pc"] #pc-topbar > .game-toolbar { justify-content: flex-start; }
+  html[data-layout="pc"] #pc-stagebar { grid-template-columns: minmax(0, 1fr); }
+  html[data-layout="pc"] #pc-body { display: flex; flex-direction: column; }
+  html[data-layout="pc"] #pc-stage > #bench-panel { flex: 0 0 auto; overflow: visible; }
+  html[data-layout="pc"] #bench-panel { display: block; }
+  html[data-layout="pc"] #pc-side { overflow: visible; }
+  html[data-layout="pc"] #pc-hintbar { display: none; }
+}

@@ -6,12 +6,15 @@ import math
 from js import localStorage
 
 import aftermath_runstate as runstate
+from aftermath_extrasdata import convoy_return
 from aftermath_persist import (
     FOUNDING_CATEGORY_BONUS, FOUNDING_SILENCES, FOUNDING_START_GROWTH, FOUNDING_START_RESOURCES,
     FOUNDING_STAR_RESOURCES, SOCIETAL_MEMORY_BONUS, VERY_BAD_RUN_SCORE, _el, _now, run_log_history,
-    save_societal_memory, societal_memory,
+    save_highest_awarded_run, save_meta, save_societal_memory, societal_memory,
 )
-from aftermath_rules import EVENT_CATEGORY, EVENT_LABEL, GROWTH_COST, GROWTH_INCOME_PER_UNIT, SKILLS
+from aftermath_rules import (
+    EVENT_CATEGORY, EVENT_LABEL, GROWTH_COST, GROWTH_INCOME_PER_UNIT, MARATHON_STORAGE_KEY, SKILLS,
+)
 
 
 # E-4: every helper below reads the skill tree through an optional `unlocked`
@@ -381,3 +384,50 @@ def fastest_run_number():
         if seconds is not None and isinstance(entry, dict) and (best is None or seconds < best):
             best, best_number = seconds, entry.get("run_number")
     return best_number
+
+
+# R4-PA-1: help coming back from a relief convoy, with the first event of a run after the one that sent it.
+def _convoys_due(run_state):
+    if run_state.normalised or run_state.custom_events or run_state.event_index:
+        return []
+    return [c for c in runstate.meta.get("extras", {}).get("convoys", [])
+            if c["run"] < run_state.run_number and c["arrived"] in (None, run_state.run_number)]
+
+
+def convoy_due(run_state):
+    return sum(convoy_return(c["sent"]) for c in _convoys_due(run_state))
+
+
+def convoy_arrive(run_state):
+    """The amount arriving now; marks those convoys as arrived with this run (so a reloaded save gets them again,
+    and no other run does)."""
+    due = _convoys_due(run_state)
+    if due and not runstate.watch_active:
+        for convoy in due:
+            convoy["arrived"] = run_state.run_number
+        save_meta()
+    return sum(convoy_return(c["sent"]) for c in due)
+
+
+def convoy_given(run_state):
+    return sum(e.get("convoy", 0) for e in run_state.event_log if isinstance(e, dict))
+
+
+def extra_rules(run_state):
+    """R4-PA: a run that received convoy help plays by different numbers, so it is off the records."""
+    return bool(convoy_given(run_state)) or run_state.marathon
+
+
+def note_marathon(run_state):
+    """A finished marathon: capped knowledge (once) and its own record; nothing else is compared with it."""
+    if run_state.run_number <= runstate.highest_awarded_run:
+        return
+    runstate.skill_tree.add_knowledge(run_state.knowledge_points_earned())
+    runstate.skill_tree.save()
+    runstate.highest_awarded_run = run_state.run_number
+    save_highest_awarded_run(runstate.highest_awarded_run)
+    extras = runstate.meta.setdefault("extras", {})
+    record = extras.get("marathon", {"finished": 0, "best": 0})
+    extras["marathon"] = {"finished": record["finished"] + 1, "best": max(record["best"], int(round(run_state.run_score())))}
+    save_meta()
+    localStorage.removeItem(MARATHON_STORAGE_KEY)

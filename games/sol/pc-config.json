@@ -20,13 +20,13 @@
   ],
   "toolbar": {
     "icons": [
-      ["overview-toggle-button", "🌍"],
-      ["achievements-toggle-button", "🏆"],
-      ["stats-toggle-button", "📊"],
-      ["settings-toggle-button", "⚙️"]
+      ["overview-toggle-button", "Overview"],
+      ["achievements-toggle-button", "Achievements"],
+      ["stats-toggle-button", "Stats"],
+      ["settings-toggle-button", "Settings"]
     ],
     "menu": [
-      {"heading": "Game", "ids": ["build-plan-toggle-button", "charter-toggle-button", "observatory-toggle-button", "capsules-toggle-button", "scarcity-toggle-button", "doctrine-toggle-button", "chains-toggle-button", "prestige-tree-toggle-button", "governor-report-toggle-button"]},
+      {"heading": "Game", "ids": ["build-plan-toggle-button", "charter-toggle-button", "observatory-toggle-button", "capsules-toggle-button", "scarcity-toggle-button", "doctrine-toggle-button", "more-toggle-button", "chains-toggle-button", "prestige-tree-toggle-button", "governor-report-toggle-button", "watch-toggle-button", "strategy-toggle-button"]},
       {"heading": "Help", "ids": ["tutorial-restart-button", "howto-toggle-button"]},
       {"heading": "Records", "ids": ["changelog-toggle-button", "splits-toggle-button"]}
     ]
@@ -37,27 +37,27 @@
       "title": "Research tree",
       "members": ["#research"],
       "group": "Game",
-      "label": "🔬 Research tree"
+      "label": "Research"
     },
     {
       "id": "pc-governor-panel",
       "title": "Governor: priority and budget",
       "members": ["#governor"],
       "group": "Game",
-      "label": "🎛️ Governor"
+      "label": "Governor"
     },
     {
       "id": "pc-log-panel",
       "title": "Captain's log",
       "members": ["#captains-log"],
       "group": "Records",
-      "label": "📜 Captain's log"
+      "label": "Log"
     }
   ],
   "adopt": [],
   "zones": {
     "topbar": [".hub-back-link", "h1", ".game-toolbar"],
-    "stagebar": ["#time-controls", "#era-tagline", "#goals", "#anomaly-strip", "#comet-strip", "#scarcity-strip", "#ghost-strip", "#captains-log-latest", "#trophy-shelf", "#click-streak", "#away-report", "#win-banner"],
+    "stagebar": ["#time-controls", "#era-tagline", "#difficulty-slot", "#goals", "#anomaly-strip", "#comet-strip", "#scarcity-strip", "#ghost-strip", "#captains-log-latest", "#trophy-shelf", "#click-streak", "#away-report", "#win-banner"],
     "stage": ["#earth-view", "#mars-view", "#moon-view", "#venus-view", "#asteroidbelt-view", "#pluto-view", "#jupitermoons-view", "#saturnmoons-view", "#away-view"],
     "hidden": []
   },
@@ -75,6 +75,8 @@
   "hints": [
     ["Space", "Pause / resume"],
     ["[ ]", "Slower / faster"],
+    ["1-8", "Go to a world"],
+    ["Tab", "Next world"],
     ["?", "All shortcuts"],
     ["Esc", "Menu / close window"]
   ],

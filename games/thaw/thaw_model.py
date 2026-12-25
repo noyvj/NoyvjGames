@@ -208,6 +208,8 @@ class RegionState:
         self.policy_dampening = 0.0
         # GG-29: the same idea for a starting loadout (may be negative; the total is clamped at 0).
         self.loadout_dampening = 0.0
+        # GG-3: the Station upgrades' starter dampening (thaw_station.sync_station); 0 without it.
+        self.station_dampening = 0.0
         # G15: consecutive rounds the loop has been held down by investment
         # alone, and the running total of warming pulled back so far.
         self.stabilized_rounds = 0
@@ -220,6 +222,9 @@ class RegionState:
         # (or rescue) pulled the projected next-round acceleration back under
         # the critical tier. Transient: never saved.
         self.just_pulled_back = False
+        # R4-THMO-9: units bought through invest() this round, and in the round before, so "Skip ahead" can repeat them.
+        self.round_buys = {}
+        self.last_buys = {}
         # G-16: the feedback dampening in effect at the end of each round, parallel to
         # temperature_history (older saves have none, which the hover readout says plainly).
         self.dampening_history = []
@@ -319,6 +324,7 @@ class RegionState:
         was_headed_critical = intervention and self.projected_next_acceleration() >= CRITICAL_ACCELERATION_FACTOR
         self.funds -= cost
         self.capacity[category] += 1
+        self.round_buys[category] = self.round_buys.get(category, 0) + 1
         if intervention:
             self.just_invested_intervention = True
             if was_headed_critical and self.projected_next_acceleration() < CRITICAL_ACCELERATION_FACTOR:
@@ -334,6 +340,7 @@ class RegionState:
             + self.capacity["monitor"] * DAMPENING_PER_MONITOR_UNIT
             + self.policy_dampening
             + self.loadout_dampening
+            + self.station_dampening
         )
         return max(0.0, min(max_dampening(self.round_number), total))
 
@@ -475,6 +482,7 @@ class RegionState:
         self.counterfactual_temperature += counterfactual_rate
 
         self.round_number += 1
+        self.last_buys, self.round_buys = self.round_buys, {}
         self.temperature_history.append(self.temperature)
         self.dampening_history.append(round(self.feedback_dampening_fraction(), 3))
         self.acceleration_history.append(round(self.acceleration_factor(), 3))

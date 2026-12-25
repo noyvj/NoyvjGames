@@ -534,7 +534,7 @@
   function renderHints() {
     var h = view.hint;
     var btn = $("hint-button");
-    btn.hidden = h.rung >= 3;
+    btn.hidden = h.rung >= view.hint_top;
     var warn = view.case.status === "named" ? "your record is kept" : "this case then holds at bronze";
     setText(btn, h.rung === 0 ? "Would you like a suggestion?" : (h.rung === 1 ? "Another hint" : "Show the answer (" + warn + ")"));
     $("hint-nudge").hidden = !h.nudge;
@@ -737,6 +737,19 @@
     { title: "You are ready", text: "Take your time. Your progress is saved as you go." }
   ];
 
+  // ---- difficulty (shared/difficulty.js keeps the choice; the engine is told and only changes the suggestion ladder) ----
+  var DIFF_TEXT = {
+    easy: "The first suggestion opens the nudge and the hint together.",
+    normal: "The game as designed: nudge, then hint, then the answer.",
+    hard: "Suggestions stop at the hint; there is no answer step."
+  };
+  function wireDifficulty() {
+    if (!window.NoyvjDifficulty) return;
+    window.NoyvjDifficulty.mount("#difficulty-slot", { game: "rule-finder", collapsible: true, descriptions: DIFF_TEXT });
+    window.NoyvjDifficulty.onChange(function (d) { if (d.game === "rule-finder") send({ action: "difficulty", level: d.level }); });
+    send({ action: "difficulty", level: window.NoyvjDifficulty.get("rule-finder") });
+  }
+
   async function boot() {
     var changelog = loadChangelog();
     var pyodide = await window.loadPyodide();
@@ -754,6 +767,7 @@
     }
     $("engine-status").textContent = "";
     send({ action: "open" });
+    wireDifficulty();
     await changelog;
     if (window.GameTutorial) window.GameTutorial.init(window.ruleFinderTutorialSteps ? window.ruleFinderTutorialSteps(TUTORIAL_STEPS) : TUTORIAL_STEPS, { gameId: "rule-finder" });
   }

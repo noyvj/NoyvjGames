@@ -152,3 +152,81 @@ html[data-layout="pc"] #slot-switcher .slot-row { width: min(36rem, 100%); }
 html[data-layout="pc"] #slot-switcher .slot-rename { margin: 0; }
 html[data-layout="pc"] #slot-switcher .slot-rename[open] { position: absolute; left: 0; top: 100%; z-index: 40; min-width: 15rem; padding: 0.4rem 0.8rem 0.7rem; border-radius: 10px; background: var(--pc-window-bg, #16151d); border: 1px solid var(--pc-window-line, rgba(216, 164, 92, 0.35)); }
 html[data-layout="pc"] #slot-switcher .slot-rename:not([open]) { align-self: center; }
+
+/* Ring tools: the live ring is bigger than the decorative one, and short windows keep it a little smaller. */
+#circularity .loop-ring.loop-ring--live { width: 210px; height: 210px; margin: 1.4rem auto 2.4rem; }
+@media (max-height: 780px) { #circularity .loop-ring.loop-ring--live { width: 180px; height: 180px; margin: 1.2rem auto 2.2rem; } }
+.loop-saved { margin: 0 0 0.6rem; font-size: 0.82rem; }
+.loop-saved > summary { cursor: pointer; }
+.loop-saved-row { display: flex; align-items: center; gap: 0.4rem; margin-top: 0.35rem; }
+.loop-saved-row span { flex: 1 1 auto; min-width: 0; }
+.loop-saved-row button { margin: 0; padding: 0.25rem 0.55rem; }
+.loop-saved-note { margin: 0.35rem 0 0; }
+.loop-ghost-card { margin: 0 0 0.6rem; padding: 0.45rem 0.6rem; border: 2px dashed #ffd479; border-radius: 10px; font-size: 0.82rem; }
+.loop-ring--ghost .loop-flow--plan { opacity: 0.6; }
+.loop-map-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin-bottom: 0.35rem; font-size: 0.8rem; }
+.loop-map-bar button { margin: 0; padding: 0.2rem 0.6rem; min-width: 2.2rem; }
+.loop-map-hint { opacity: 0.8; }
+.loop-map--zoomed { cursor: grab; touch-action: none; user-select: none; }
+.loop-map--zoomed:active { cursor: grabbing; }
+.loop-goods-strip { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.loop-goods-strip .loop-chip { flex: 1 1 auto; margin: 0; padding: 0.35rem 0.5rem; font-size: 0.82rem; }
+.loop-chip[aria-pressed="true"] { border-width: 2px; font-weight: 700; }
+.loop-goods-note { margin: 0.3rem 0 0; font-size: 0.8rem; }
+.loop-pop { position: fixed; z-index: 1200; max-width: min(22rem, 92vw); max-height: 80vh; overflow: auto; border-radius: 10px;
+  border: 1px solid rgba(216, 164, 92, 0.6); background: #16151d; color: #f0ede4; box-shadow: 0 14px 44px rgba(0, 0, 0, 0.5); }
+.loop-pop-menu { display: flex; flex-direction: column; padding: 0.3rem; min-width: 13rem; }
+.loop-pop-menu button { margin: 0; text-align: left; border: 0; background: transparent; color: inherit; font: inherit; padding: 0.45rem 0.7rem; border-radius: 6px; cursor: pointer; }
+.loop-pop-menu button:hover, .loop-pop-menu button:focus-visible { background: rgba(169, 195, 255, 0.22); }
+.loop-pop-card { padding: 0.7rem 0.9rem; font-size: 0.86rem; }
+.loop-pop-card h3 { margin: 0 0 0.4rem; font-size: 1rem; }
+.loop-pop-card ol { margin: 0 0 0.5rem; padding-left: 1.2rem; }
+.loop-pop-card td, .loop-pop-card th { padding: 0.15rem 0.5rem; text-align: left; }
+html[data-theme="light"] .loop-pop { background: #fbf6ec; color: #1b1710; }
+/* Split view. */
+.pc-window-frame:has(> #loop-split-panel) { width: min(1100px, 95vw); }
+#loop-split-panel { padding: 0.6rem; }
+.loop-split { display: grid; grid-template-columns: 58% 12px minmax(0, 1fr); align-items: stretch; height: min(66vh, 34rem); }
+.loop-split > .loop-split-map { left: auto; width: auto; transform: none; margin: 0; padding: 0.5rem; min-width: 0; overflow: auto; }
+.loop-split-divider { cursor: col-resize; touch-action: none; margin: 0 3px; border-radius: 4px; background: rgba(169, 195, 255, 0.35); }
+.loop-split-divider:hover, .loop-split-divider:focus-visible { background: #a9c3ff; }
+.loop-split-table { min-width: 0; overflow: auto; }
+.loop-split-table table { width: 100%; border-collapse: collapse; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.loop-split-table th, .loop-split-table td { padding: 0.2rem 0.4rem; text-align: right; border-bottom: 1px solid rgba(160, 160, 180, 0.25); }
+.loop-split-table th[scope="row"] { text-align: left; }
+.loop-split-table caption { text-align: left; font-weight: 700; padding: 0 0 0.3rem; }
+#loop-history-panel { padding: 0.8rem 1rem; }
+.loop-history-actions { display: flex; gap: 0.5rem; }
+.loop-history-list { list-style: none; padding: 0; margin: 0.6rem 0; }
+.loop-history-list button { width: 100%; margin: 0.15rem 0; text-align: left; }
+.loop-history-list [aria-current] { border-width: 2px; font-weight: 700; }
+.loop-history-undone { opacity: 0.65; text-decoration: line-through; }
+/* The goal bar stays under Advance Cycle while the column scrolls. */
+#pc-side > #loop-goal-bar { position: sticky; top: 3.7rem; z-index: 4; padding: 0.45rem 0.6rem 0.4rem; border-radius: 10px;
+  border: 1px solid rgba(127, 214, 163, 0.5); background: #15161f; color: #eaeaf0; font-size: 0.8rem; }
+html[data-theme="light"] #pc-side > #loop-goal-bar { background: #fbf6ec; color: #1b1710; }
+.loop-goal-title { display: block; font-weight: 700; }
+.loop-goal-track { position: relative; height: 0.7rem; margin: 0.35rem 0.4rem 1rem; border-radius: 5px; background: rgba(140, 150, 180, 0.3); }
+.loop-goal-fill { position: absolute; inset: 0 auto 0 0; border-radius: 5px; background: #4c9c6e; }
+.loop-goal-mark { position: absolute; top: 0.55rem; transform: translateX(-50%); font-size: 0.75rem; line-height: 1; }
+.loop-goal-mark::before { content: ""; position: absolute; left: 50%; top: -0.55rem; width: 2px; height: 0.7rem; background: currentColor; }
+.loop-goal-mark--reached { font-weight: 700; }
+.loop-goal-rows { display: flex; justify-content: space-between; gap: 0.4rem; }
+.loop-goal { display: inline-flex; align-items: center; gap: 0.2rem; }
+.loop-goal-input { width: 3.4rem; font: inherit; padding: 0.1rem 0.25rem; border-radius: 6px; border: 1px solid rgba(140, 160, 255, 0.45); background: transparent; color: inherit; }
+#pc-side { scroll-padding-top: 10rem; }
+@media (max-height: 780px) {
+  #pc-side > #loop-goal-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.1rem 0.5rem; padding: 0.25rem 0.5rem; }
+  .loop-goal-title { display: none; }
+  .loop-goal-track { flex: 1 1 100%; margin: 0.15rem 0.4rem 0.85rem; }
+  .loop-goal-rows { flex: 1 1 100%; }
+  #pc-side { scroll-padding-top: 8.5rem; }
+}
+/* A narrow desktop window: the "Next up" card gets its own row instead of being squeezed into a sliver. */
+@media (max-width: 1180px) { #pc-topbar > #next-up-chip { grid-column: 1 / -1; justify-self: start; width: min(30rem, 100%); margin: 0; } }
+#loop-layout-panel { padding: 0.8rem 1rem; }
+.loop-layout-row { display: flex; align-items: center; gap: 0.6rem; margin: 0.4rem 0; }
+.loop-layout-row b { flex: 1 1 auto; }
+.loop-layout-row button { margin: 0; }
+.loop-layout-toast { position: fixed; left: 50%; bottom: 4.5rem; transform: translateX(-50%); z-index: 1300; margin: 0; padding: 0.45rem 0.9rem;
+  border-radius: 8px; background: #16151d; color: #f0ede4; border: 1px solid rgba(216, 164, 92, 0.6); pointer-events: none; font-size: 0.85rem; }

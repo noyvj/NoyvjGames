@@ -11,6 +11,7 @@ from thaw_achievements import (
     _check_new_achievements_for_toast, render_skins, set_skin, update_achievements_display,
 )
 from thaw_events import resolve_crises, resolve_grants, take_announcements
+from thaw_bridge import _read_local_storage_item, _write_local_storage_item
 from thaw_challenge import challenge_status_text, check_challenge_end, start_challenge, start_problem
 from thaw_rules import CHALLENGE_BY_KEY
 from thaw_stabilise import move_cursor, offer_puzzles
@@ -25,12 +26,12 @@ from thaw_mechanics import (
     apply_tipping_cascades, bank_carbon_credits, deliver_crate_if_due, lock_forecast, open_crate,
     resolve_forecast, set_long_game, spend_carbon_credits,
 )
-from thaw_model import SECONDARY_REGIONS, escalation_level, region, region_b, region_c, set_hold_the_line
+from thaw_model import SECONDARY_REGIONS, deg, escalation_level, region, region_b, region_c, set_hold_the_line
 from thaw_panels import (
     render_climate_scientist, render_info_page, update_changelog_display, update_community_compare_panel,
 )
 from thaw_presets import (
-    PRESET_WEIGHTS, _guard_spend, _preset_spend, apply_custom_preset, apply_preset, custom_preset_weights,
+    _guard_spend, _preset_weights, _preset_spend, apply_custom_preset, apply_preset, custom_preset_weights,
     render_confirm_threshold, save_custom_preset, set_confirm_threshold, set_hard_mode,
 )
 from thaw_readouts import (
@@ -46,9 +47,10 @@ from thaw_savestate import get_state, live_state
 from thaw_setup import handle_setup_action
 from thaw_sciencelog import (
     MAX_PINNED, _auto_play_worst_case_region, _log_action, _record_round_events, render_science_log,
-    science_log, science_log_text, set_log_filter, set_log_pinned, set_log_query,
+    science_log, science_log_text, set_log_filter, set_log_pinned, set_log_query, set_log_read,
 )
 from thaw_settingscode import export_settings_code, import_settings_code, settings_code_message
+from thaw_station import station_owns
 from thaw_timeline import UNDO_COST, can_undo, render_planner, render_replay, replay_rounds, replay_selected
 from thaw_views import _focus_key, _focus_region_for, render_board, render_focus, set_board_sort
 
@@ -71,7 +73,10 @@ def on_log_list_click(event=None):
     target = getattr(event, "target", None)
     closest = getattr(target, "closest", None)
     button = closest("button[data-pin-index]") if closest is not None else None
-    if button is None:
+    if button is None or button.getAttribute("data-pin-index") is None:
+        read_button = closest("button[data-read-index]") if closest is not None else None
+        if read_button is not None:
+            _toggle_log_read(read_button)
         return
     try:
         index = int(button.getAttribute("data-pin-index"))
@@ -86,6 +91,15 @@ def on_log_list_click(event=None):
         document.getElementById("log-status").innerText = (
             f"You can pin up to {MAX_PINNED} entries; unpin one first." if not entry.get("pinned") else ""
         )
+
+
+def _toggle_log_read(button):
+    try:
+        index = int(button.getAttribute("data-read-index"))
+    except (TypeError, ValueError, AttributeError):
+        return
+    if 0 <= index < len(science_log) and set_log_read(index, not science_log[index].get("read")):
+        render_science_log()
 
 
 def on_copy_log(event=None):
@@ -455,11 +469,17 @@ def _make_rescue_handler(prefix):
     return handler
 
 
+def apply_station_preset(prefix):
+    """GG-3: the fourth preset button (station.js), with the same spend confirmation as the other three."""
+    if str(prefix) in SECONDARY_REGIONS and station_owns("steady-preset"):
+        _make_preset_handler(str(prefix), "steady")()
+
+
 def _make_preset_handler(prefix, preset_name):
     def handler(event=None):
         r = SECONDARY_REGIONS[prefix]
         if _guard_spend(
-            _preset_spend(r, PRESET_WEIGHTS.get(preset_name)),
+            _preset_spend(r, _preset_weights(preset_name)),
             f"Spend {{amount}} funds on the {preset_name} preset in Region {prefix.upper()}?",
             "thaw-preset", lambda: _finish_preset(prefix, preset_name),
         ):
@@ -527,6 +547,7 @@ def on_advance_round(event=None):
     if directing():
         director_after_round()  # GG-8
     after_friend_round()  # G-8
+    _remember_buys()  # R4-THMO-9
     if not sandbox_is_active():
         note_checkpoint()  # G-8: the start of the new round can be handed to a friend
     # G-10: announce before render() so the balance flag is still set.
@@ -534,6 +555,100 @@ def on_advance_round(event=None):
     render()
     start_temperature_roll(temperature_before, region.temperature)  # GG-19
     _check_new_achievements_for_toast()
+
+
+# R4-THMO-9: skip ahead three rounds, buying what was bought before, with one summary at the end.
+SKIP_ROUNDS = 3
+_SKIP_ORDER = ("preserve", "monitor", "output")  # protection first, so it wins when funds run short
+_SKIP_NAMES = {"preserve": "Preservation", "monitor": "Monitoring", "output": "Output"}
+
+
+def _skip_regions():
+    return (("Region A", region), ("Region B", SECONDARY_REGIONS["b"]), ("Region C", SECONDARY_REGIONS["c"]))
+
+
+def _units(counts):
+    return ", ".join(f"{counts[c]} {_SKIP_NAMES[c]}" for c in _SKIP_ORDER if counts.get(c))
+
+
+_SKIP_STORE = "thaw-last-buys"
+
+
+def _skip_position():
+    """Which point of which game this is, so remembered purchases are only reused where they were made."""
+    return [region.round_number] + [round(r.temperature, 4) for _name, r in _skip_regions()]
+
+
+def _remember_buys():
+    """The last round's purchases are kept on this device (not in the save), so a reload still knows them."""
+    buys = {name: r.last_buys for name, r in _skip_regions() if r.last_buys}
+    _write_local_storage_item(_SKIP_STORE, json.dumps({"at": _skip_position(), "buys": buys}))
+
+
+def _remembered_buys(name):
+    try:
+        data = json.loads(_read_local_storage_item(_SKIP_STORE) or "null")
+        if not isinstance(data, dict) or data.get("at") != _skip_position():
+            return {}
+        return {c: n for c, n in data["buys"].get(name, {}).items()
+                if c in _SKIP_NAMES and type(n) is int and 0 < n <= 100000}
+    except (ValueError, TypeError, KeyError, AttributeError):
+        return {}
+
+
+def _skip_choices(name, r):
+    """This round's purchases if there are any yet, else last round's."""
+    return dict(r.round_buys or r.last_buys or _remembered_buys(name))
+
+
+def skip_plan_text():
+    parts = [f"{name}: {_units(_skip_choices(name, r))}" for name, r in _skip_regions() if _units(_skip_choices(name, r))]
+    if not parts:
+        return "Nothing was bought this round or last, so the skip only advances."
+    return "Each round buys, as funds allow: " + "; ".join(parts) + "."
+
+
+def _skip_figures(r):
+    return (deg(r.temperature, plus=True), f"{r.feedback_dampening_fraction() * 100:.0f}%", str(int(r.funds)))
+
+
+def skip_ahead():
+    """Plays up to SKIP_ROUNDS ordinary rounds (the same invest() and Advance Round as the buttons) and returns one
+    summary as JSON. It stops early if the run ends."""
+    plan_text = skip_plan_text()
+    choices = {name: _skip_choices(name, r) for name, r in _skip_regions()}
+    before = {name: _skip_figures(r) for name, r in _skip_regions()}
+    melting = {name: r.is_melting() for name, r in _skip_regions()}
+    bought = {name: {} for name, _r in _skip_regions()}
+    old_entries = list(science_log)
+    seen = {id(entry) for entry in old_entries}
+    first_round, ran, short = region.round_number, 0, False
+    while ran < SKIP_ROUNDS and not runstate.run_over:
+        for name, r in _skip_regions():
+            for category in _SKIP_ORDER:
+                want = choices[name].get(category, 0) - r.round_buys.get(category, 0)
+                while want > 0 and r.invest(category):
+                    want -= 1
+                    bought[name][category] = bought[name].get(category, 0) + 1
+                short = short or want > 0
+        on_advance_round()
+        ran += 1
+    rows = []
+    for name, r in _skip_regions():
+        temp, damp, funds = _skip_figures(r)
+        was_temp, was_damp, was_funds = before[name]
+        status = "Melting" if r.is_melting() else "Stable"
+        if r.is_melting() and not melting[name]:
+            status = "Started melting"
+        rows.append({
+            "name": name, "temperature": f"{was_temp} to {temp}", "dampening": f"{was_damp} to {damp}",
+            "funds": f"{was_funds} to {funds}", "status": status, "bought": _units(bought[name]) or "nothing",
+        })
+    return json.dumps({
+        "ran": ran, "from": first_round, "to": region.round_number, "rows": rows, "plan": plan_text, "short": short,
+        "over": bool(runstate.run_over),
+        "log": [f"Round {e['round']}, Region {e['region']}: {e['text']}" for e in science_log if id(e) not in seen],
+    })
 
 
 def on_copy_settings_code(event=None):

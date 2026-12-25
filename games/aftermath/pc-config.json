@@ -64,7 +64,7 @@
     "menu": [
       {
         "heading": "Game",
-        "ids": []
+        "ids": ["watch-toggle-button", "strategy-toggle-button"]
       },
       {
         "heading": "Help",
@@ -192,6 +192,7 @@
       ".game-toolbar"
     ],
     "stagebar": [
+      "#difficulty-slot",
       ".mentor-toggle-label",
       "#achievement-tree"
     ],
@@ -245,18 +246,6 @@
   ],
   "side_label": "Investments and skill tree",
   "hints": [
-    [
-      "1 2",
-      "Invest"
-    ],
-    [
-      "Enter",
-      "Face event"
-    ],
-    [
-      "U",
-      "Undo"
-    ],
     [
       "T",
       "Tree"

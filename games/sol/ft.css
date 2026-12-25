@@ -1,0 +1,109 @@
+/* The round-4 features' dialog and the small pieces they add to the page. */
+.ft-modal { position: fixed; inset: 0; z-index: 10003; background: rgba(6, 7, 12, 0.72); display: flex; align-items: center; justify-content: center; }
+.ft-modal[hidden] { display: none; }
+.ft-window { width: min(46rem, 100%); max-height: 100%; overflow-y: auto; box-sizing: border-box; background: #171a29; color: #eaeaf0;
+  border: 1px solid #5a6fb0; border-radius: 14px; padding: 0 0.9rem 1rem; text-align: left; overflow-wrap: anywhere; }
+.ft-bar { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 0.6rem; background: #171a29; padding: 0.6rem 0; }
+.ft-bar h2 { flex: 1; margin: 0; font-size: 1.1rem; }
+.ft-status:empty { display: none; }
+.ft-status { margin: 0 0 0.5rem; padding: 0.35rem 0.6rem; border-left: 3px double currentColor; }
+.ft-heading { margin: 0.9rem 0 0.4rem; font-size: 0.95rem; }
+.ft-text { margin: 0.3rem 0; font-size: 0.9rem; }
+.ft-note { margin: 0.2rem 0; font-size: 0.8rem; opacity: 0.8; }
+.ft-card { border: 1px solid rgba(120, 140, 210, 0.45); border-radius: 10px; padding: 0.5rem 0.65rem; margin: 0.4rem 0; }
+.ft-card.ft-done { border-style: double; border-width: 3px; }
+.ft-row { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0.3rem 0; }
+.ft-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 0.4rem; }
+.ft-window button.secondary.ft-button { width: auto; min-height: 44px; min-width: 44px; margin: 0; padding: 0.35rem 0.8rem; text-transform: none; letter-spacing: 0; }
+.ft-window .ft-tiles button.secondary.ft-button { width: 100%; text-align: left; }
+.ft-about { display: block; font-size: 0.72rem; font-weight: 400; opacity: 0.75; white-space: normal; }
+.ft-window button[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: -3px; }
+.ft-window input, .ft-window select { min-height: 44px; max-width: 100%; box-sizing: border-box; font: inherit; border-radius: 8px; border: 1px solid #5a6fb0; background: #0f1120; color: #eaeaf0; padding: 0.3rem 0.5rem; }
+.ft-meter { width: 100%; height: 0.7rem; }
+.ft-flash { outline: 3px dashed #ffd479; outline-offset: 3px; }
+button.secondary.ft-why { width: auto; min-height: 44px; min-width: 44px; margin: 0.2rem auto; padding: 0.25rem 0.8rem; text-transform: none; }
+.ft-why-line { font-size: 0.85rem; margin: 0.3rem 0; }
+.ft-why-line[hidden] { display: none; }
+.ft-warn { margin: 0.3rem 0; font-size: 0.85rem; border-left: 4px solid #e0a43a; padding-left: 0.5rem; text-align: left; }
+.ft-wait { margin: 0.1rem 0 0.35rem; font-size: 0.75rem; opacity: 0.8; }
+.ft-warn[hidden], .ft-wait[hidden] { display: none; }
+.ft-step { display: flex; justify-content: center; gap: 0.3rem; margin: 0.2rem 0 0.4rem; }
+.ft-step button.secondary { width: auto; min-width: 56px; min-height: 44px; margin: 0; padding: 0.2rem 0.6rem; text-transform: none; }
+.ft-step button[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: -3px; font-weight: 700; }
+.ft-trade-svg { width: 100%; max-width: 30rem; height: auto; display: block; margin: 0 auto; }
+.ft-trade-list { font-size: 0.82rem; text-align: left; margin: 0.4rem 0 0; padding-left: 1.2rem; }
+#ft-trade-map[hidden] { display: none; }
+.overview-card--quiet { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; padding: 0.25rem 0.6rem; opacity: 0.85; }
+.overview-card--quiet .overview-card-title { flex: 1; margin: 0; }
+.overview-preview summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+
+/* R4-SO-15: world themes. --skin is the accent; the page keeps your light or dark background, tinted. */
+html[data-skin="Earth"] { --skin: #4fae6a; } html[data-skin="Mars"] { --skin: #c1583a; }
+html[data-skin="Moon"] { --skin: #9aa0ab; } html[data-skin="Venus"] { --skin: #c98a1f; }
+html[data-skin="AsteroidBelt"] { --skin: #a9794a; } html[data-skin="Pluto"] { --skin: #7fb4c9; }
+html[data-skin="JupiterMoons"] { --skin: #c9a875; } html[data-skin="SaturnMoons"] { --skin: #c7a32c; }
+html[data-skin] body { background: color-mix(in srgb, var(--skin) 16%, #10121c) !important; }
+html[data-skin][data-theme="light"] body { background: color-mix(in srgb, var(--skin) 16%, #f6f7fb) !important; }
+html[data-skin] .section, html[data-skin] button.secondary, html[data-skin] .click-button, html[data-skin] .ft-window, html[data-skin] .overview-card {
+  border-color: var(--skin) !important; }
+html[data-skin] .meter-fill { background: var(--skin) !important; }
+html[data-skin] h1 { color: color-mix(in srgb, var(--skin) 55%, currentColor); }
+
+/* R4-PS-15: resource tints. Light on dark, darkened on a light screen. */
+.ft-tint-Earth { --tint: #ffb59a; --shade: #8f3a1c; } .ft-tint-Mars { --tint: #a9deff; --shade: #14577f; }
+.ft-tint-Moon { --tint: #ddd6c8; --shade: #5b5346; } .ft-tint-Venus { --tint: #ffe07a; --shade: #6f5200; }
+.ft-tint-AsteroidBelt { --tint: #e8eff7; --shade: #43515f; } .ft-tint-Pluto { --tint: #f2bcdc; --shade: #86305f; }
+.ft-tint-JupiterMoons { --tint: #cfc0ff; --shade: #4a3599; } .ft-tint-SaturnMoons { --tint: #a8f0c6; --shade: #12633a; }
+html[data-tints="on"] .ft-tint-text { color: var(--tint) !important; -webkit-text-fill-color: var(--tint); }
+html[data-tints="on"][data-theme="light"] .ft-tint-text { color: var(--shade) !important; -webkit-text-fill-color: var(--shade); }
+.ft-window .ft-tint-text { color: var(--tint) !important; -webkit-text-fill-color: var(--tint); }
+.ft-swatch { display: inline-block; width: 0.9rem; height: 0.9rem; margin-right: 0.4rem; border: 1px solid #fff; border-radius: 3px; background: var(--tint); }
+
+/* R4-PS-21: mission control, green readouts on black like an old computer. */
+html[data-skin="mission"] { --skin: #3ddc6a; }
+html[data-skin="mission"] body, html[data-skin="mission"] body * { font-family: "Courier New", ui-monospace, monospace !important;
+  color: #5dfc8a !important; -webkit-text-fill-color: #5dfc8a !important; text-shadow: none !important; }
+html[data-skin="mission"] body { background: #000 !important; }
+html[data-skin="mission"] .section, html[data-skin="mission"] button, html[data-skin="mission"] input, html[data-skin="mission"] select,
+html[data-skin="mission"] .ft-window, html[data-skin="mission"] .ft-bar, html[data-skin="mission"] .overview-card, html[data-skin="mission"] .sol-sheet-card {
+  background: #001207 !important; border-color: #3ddc6a !important; box-shadow: none !important; }
+html[data-skin="mission"] .meter { background: #002a10 !important; }
+html[data-skin="mission"] .meter-fill { background: #3ddc6a !important; }
+html[data-skin="mission"] button:focus-visible { outline: 3px solid #d8ffe2 !important; }
+.ft-signature .ft-card { margin: 0; border-width: 0; padding: 0; }
+.ft-signature button.secondary.ft-button { width: auto; min-height: 44px; text-transform: none; }
+#ft-coach { font-size: 0.9rem; border-left: 4px solid #6fb3ff; }
+#ft-coach[hidden], #mars-return-to-earth-button[hidden] { display: none; }
+.ft-poly { width: 100%; max-width: 15rem; border-radius: 8px; display: block; }
+.ft-window a { color: #a9c3ff; display: inline-block; min-height: 24px; }
+.ft-log { margin: 0.3rem 0; padding-left: 1.2rem; font-size: 0.86rem; }
+#ft-window-seat { position: fixed; inset: 0; z-index: 10004; background: #04050a; color: #c8cde0; display: flex; flex-direction: column; }
+#ft-window-seat[hidden], #ft-window-summary[hidden] { display: none; }
+#ft-window-seat canvas { flex: 1; min-height: 0; width: 100%; }
+.ft-window-bar { display: flex; justify-content: flex-end; gap: 0.4rem; padding: 0.4rem; }
+.ft-window-bar button.secondary.ft-why { margin: 0; }
+#ft-window-line { margin: 0; padding: 0.6rem 1rem 1.2rem; text-align: center; font-size: 0.9rem; }
+#ft-window-summary { position: absolute; inset: auto 0 0 0; max-height: 80%; overflow-y: auto; background: #12152a; padding: 0.8rem 1rem 1.4rem; text-align: left; font-size: 0.9rem; }
+#ft-goals { position: fixed; inset: 0; z-index: 10003; background: rgba(6, 7, 12, 0.72); display: flex; align-items: center; justify-content: center; }
+#ft-goals[hidden], #ft-sitting[hidden], #ft-plan[hidden] { display: none; }
+#ft-goals .ft-window { padding: 0.8rem 1rem 1rem; }
+#ft-goals li { margin: 0.25rem 0; }
+#ft-plan { border: 3px double #e0a43a; text-align: left; }
+.ft-ask { margin-top: 0.4rem; }
+.ft-plaque { border: 2px double #c9a44a; text-align: center; }
+.ft-stickers { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); gap: 0.4rem; }
+.ft-sticker { display: flex; flex-direction: column; align-items: center; text-align: center; font-size: 0.76rem; border: 2px solid #c9a44a; border-radius: 10px; padding: 0.3rem; }
+.ft-sticker span:first-child { font-size: 1.4rem; }
+.ft-sticker.ft-blank { border: 2px dashed #4a5170; opacity: 0.75; }
+.ft-web { list-style: none; padding: 0; margin: 0; }
+.ft-node { border-left: 3px solid #4a5170; padding: 0.15rem 0 0.15rem 0.6rem; display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+.ft-node-has { border-left-color: #8fe0a8; }
+#ft-sum { display: block; margin: 0.3rem 0; padding: 0.45rem; width: 8rem; border-radius: 8px; border: 1px solid #5a6290; background: #0d0f1c; color: #e8ebf5; font-size: 1rem; }
+.ft-open { color: #8fe0a8; font-weight: 700; }
+.ft-plot { display: grid; grid-template-columns: repeat(6, minmax(0, 2.8rem)); gap: 3px; justify-content: center; }
+.ft-plot button.secondary.ft-button { margin: 0; padding: 0; min-width: 0; width: 100%; min-height: 2.6rem; font-size: 1.1rem; }
+#sol-more label { display: block; margin-top: 0.4rem; font-size: 0.85rem; }
+#sol-more input[type="text"], #sol-more select { max-width: 100%; padding: 0.4rem; border-radius: 8px; border: 1px solid #5a6290; background: #0d0f1c; color: #e8ebf5; font-size: 1rem; }
+.ft-code { font-family: monospace; user-select: all; overflow-wrap: anywhere; font-size: 1rem; }
+button[aria-expanded="true"] { box-shadow: inset 0 -3px 0 #8fb4ff; }
+button.secondary.pc-icon-button { flex: 0 0 auto !important; width: auto; min-width: 2.3rem; padding: 0 0.7rem !important; font-size: 0.85rem !important; }

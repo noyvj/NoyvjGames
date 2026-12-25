@@ -154,6 +154,10 @@
     }
     syncPlayButtons();
   }
+  // tells the Desktop debugger (pc-debug.js) which frame of which run is on screen
+  function tellFrame() {
+    document.dispatchEvent(new CustomEvent("robotScriptFrame", { detail: A.play.trace ? { trace: A.play.trace, i: A.play.i } : null }));
+  }
   function syncPlayButtons() {
     var run = $("run-button");
     var live = A.play.trace && A.play.i < A.play.frames.length - 1;
@@ -161,6 +165,7 @@
     $("step-button").disabled = false;
     $("skip-button").disabled = !live;
     $("rewind-button").disabled = !A.play.trace || A.play.i === 0;
+    tellFrame();
   }
   function showFrameAt(i, jump) {
     A.play.i = i;
@@ -171,6 +176,7 @@
     markNode(i === 0 ? "" : f[7], last && A.play.trace.status !== "cleared" && A.play.trace.status !== "short" && Boolean(A.play.trace.at));
     var done = Math.min(i, A.play.trace.actions);
     setText($("run-line"), done ? "Step " + done + " of " + A.play.trace.actions : "");
+    tellFrame();
   }
   function breakpointSet() { return window.ROBOT_SCRIPT_breakpoints || new Set(); }
   function advance() {

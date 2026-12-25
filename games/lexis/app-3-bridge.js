@@ -23,7 +23,7 @@
   // One token of a message: a noun (two-part sign), a small sign (marker), or a number (pulses).
   function tokenOfMessage(token) {
     if (NUMBER_TOKEN.test(token)) return tokenNode(token);
-    if (token.length === 1 && (A.view.components || {})[token] && "pnq".indexOf(token) !== -1) return markerNode(token);
+    if (token.length === 1 && (A.view.components || {})[token] && "pnqr".indexOf(token) !== -1) return markerNode(token);
     if ((A.view.components || {})[token[0]] !== undefined) return glyphNode(token);
     var other = document.createElement("span");
     other.textContent = token;
@@ -77,6 +77,8 @@
     });
     if (!A.view.stock.length) stock.textContent = "Empty.";
     setText($("b-stock-text"), A.view.stock_text);
+    setText($("b-primer"), A.view.primer || "");
+    $("b-primer").hidden = !A.view.primer;
 
     var list = $("b-scene-list");
     list.textContent = "";
@@ -147,8 +149,12 @@
     fillOnce($("b-noun-buttons"), A.view.nouns.join(","), function (holder) {
       A.view.nouns.forEach(function (glyph, index) { bridgeButton(holder, glyphNode(glyph), "Add thing " + (index + 1) + " to your message", glyph); });
     });
-    fillOnce($("b-marker-buttons"), A.view.markers.join(",") || "-", function (holder) {
-      A.view.markers.forEach(function (letter, index) { bridgeButton(holder, markerNode(letter), "Add small sign " + (index + 1) + " to your message", letter); });
+    var markers = A.withDecoys(A.view.markers);
+    fillOnce($("b-marker-buttons"), markers.join(",") || "-", function (holder) {
+      markers.forEach(function (letter) {
+        var index = (ordinalIn(A.view.markers, letter) || A.view.markers.length + 1) - 1;
+        bridgeButton(holder, markerNode(letter), "Add small sign " + (index + 1) + " to your message", letter);
+      });
       if (!A.view.markers.length) holder.textContent = "None yet.";
     });
     fillOnce($("b-number-buttons"), A.view.numbers.join(","), function (holder) {
@@ -214,6 +220,7 @@
       p.appendChild(document.createTextNode(line.text));
       wrap.appendChild(p);
     });
+    if (entry.aside) wrap.appendChild(el("p", entry.aside, "log-aside"));
     return wrap;
   }
   var knownBeats = null;
@@ -231,6 +238,44 @@
     var count = story.beats.length;
     if (knownBeats !== null && count > knownBeats) showToast("New crew log entry: " + story.beats[0].title + ".");
     knownBeats = count;
+    renderTalks();
+  }
+
+  // R4-PX-3: a talk waits here until answered. Replies change what the crew say, never a puzzle.
+  var talkKey = "";
+  function renderTalks() {
+    var talks = A.view.talks || [];
+    var key = talks.map(function (t) { return t.id + (t.reply ? "+" : "?"); }).join(",");
+    if (key === talkKey) return;
+    talkKey = key;
+    var holder = $("crew-talks");
+    holder.textContent = "";
+    talks.forEach(function (talk) {
+      var card = storyEntry(talk);
+      card.classList.add("crew-talk");
+      card.id = "talk-" + talk.id;
+      card.tabIndex = -1;
+      if (talk.replies) {
+        var row = el("div", "", "token-buttons");
+        row.setAttribute("role", "group");
+        row.setAttribute("aria-label", "Your reply");
+        talk.replies.forEach(function (reply) {
+          var button = el("button", reply.text);
+          button.type = "button";
+          button.addEventListener("click", function () {
+            A.send({ action: "talk", talk: talk.id, reply: reply.id });
+            $("talk-" + talk.id).focus();
+          });
+          row.appendChild(button);
+        });
+        card.appendChild(row);
+      } else {
+        card.appendChild(el("p", "You: " + talk.reply, "talk-you"));
+        talk.response.forEach(function (line) { card.appendChild(el("p", line.speaker + ": " + line.text)); });
+        card.appendChild(el("p", "Log: " + talk.log, "note"));
+      }
+      holder.appendChild(card);
+    });
   }
 
   var knownReport = null;
@@ -276,7 +321,7 @@
       var item = el("li", undefined, "info-page-source");
       if (fact.locked) {
         item.appendChild(el("strong", "Locked"));
-        item.appendChild(el("p", "Make contact with planet " + ({ pulse: 1, compound: 2, bridge: 3 })[fact.unlock] + " to read this one.", "info-page-source-note"));
+        item.appendChild(el("p", "Make contact with planet " + ({ pulse: 1, compound: 2, bridge: 3, tally: 4, turning: 5 })[fact.unlock] + " to read this one.", "info-page-source-note"));
         list.appendChild(item);
         return;
       }
@@ -333,5 +378,6 @@
   A.addToMessage = addToMessage; A.loadChangelog = loadChangelog; A.renderAchievements = renderAchievements;
   A.renderBridge = renderBridge; A.renderInfo = renderInfo; A.renderReport = renderReport;
   A.renderStory = renderStory; A.setToggleState = setToggleState; A.showToast = showToast;
+  A.stockDiff = stockDiff;
   A.tokenOfMessage = tokenOfMessage; A.wirePanelToggle = wirePanelToggle;
 })();

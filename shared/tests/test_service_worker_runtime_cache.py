@@ -184,3 +184,18 @@ def test_same_origin_pages_still_go_to_the_network_first_path(page):
 def test_source_has_a_versioned_runtime_cache_and_no_api_caching():
     assert re.search(r'const RUNTIME_CACHE = "runtime-cdn-cache-v\d+";', SW)
     assert "url.origin === API_ORIGIN" in SW and SW.index("url.origin === API_ORIGIN") < SW.index("respondWith(runtimeResponse(event))")
+
+
+def test_install_fetches_the_runtime_ahead_and_one_failure_does_not_stop_it(page):
+    """F-12: install keeps the runtime in its own cache, file by file; a failed file never fails the install."""
+    out = run(page, """async (send, lifecycle, log, stores, setOffline) => {
+      window.Request = class { constructor(url) { this.url = url; } };   // the blank page cannot resolve "./"
+      await lifecycle('install');
+      const kept = [...stores.get('runtime-cdn-cache-v1').keys()];
+      stores.clear(); setOffline(true);
+      await lifecycle('install');          // nothing can be fetched: install still resolves
+      return { kept, offlineKept: (stores.get('runtime-cdn-cache-v1') || new Map()).size };
+    }""")
+    assert {PYO + name for name in ("pyodide.js", "pyodide.asm.js", "pyodide.asm.wasm", "python_stdlib.zip",
+                                    "pyodide-lock.json")} <= set(out["kept"])
+    assert out["offlineKept"] == 0

@@ -33,6 +33,9 @@ if str(SHARED_DIR) not in sys.path:
 MEASURE_IDS = ["feed", "caps", "capture"]
 
 ELEMENT_IDS = [
+    # GF-6 Ranch of the Week.
+    "week-box",
+    "week-status",
     "round-display",
     "funds-display",
     "herd-display",

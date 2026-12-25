@@ -53,13 +53,27 @@
     Array.prototype.forEach.call(document.querySelectorAll(".top-row, #message"), function (node) { node.addEventListener("pointerdown", begin); });
   }
 
+  var DIFF_TEXT = {
+    easy: "A tip under the counter says what the first order takes to make. Three stars for serving 80% of a day, two for 50%.",
+    normal: "The game as designed: three stars for serving 90% of a day, two for 60%.",
+    hard: "No + marks or merge advice on a picked-up good. Three stars only for serving everyone, two for 75%."
+  };
+  // AN-17: orders, patience, pay, renown and the Daily Market are the same on every level.
+  function wireDifficulty() {
+    if (!window.NoyvjDifficulty) return;
+    window.NoyvjDifficulty.mount("#difficulty-slot", { game: "pocket-bazaar", collapsible: true, descriptions: DIFF_TEXT });
+    window.NoyvjDifficulty.onChange(function (d) { if (d.game === "pocket-bazaar" && A.engine) send({ action: "open" }); });
+  }
+
   function wire() {
+    wireDifficulty();
     $("toast").addEventListener("click", function () { showToast(""); });
     $("start-day-button").addEventListener("click", function () { send({ action: "start_day" }); });
     wirePanelToggle("changelog-toggle-button", "changelog-panel");
     wirePanelToggle("achievements-toggle-button", "achievements-panel");
     wirePanelToggle("regulars-toggle-button", "regulars-panel");
     wirePanelToggle("info-page-toggle-button", "info-page-panel");
+    wirePanelToggle("slots-toggle-button", "slots-panel");
     mountSeeds();
     $("reset-button").addEventListener("click", function () {
       askThen("pocket-bazaar-reset", "Start the whole stall over? Your coins, upgrades, renown and personal bests will be erased.", "Erase it", function () {

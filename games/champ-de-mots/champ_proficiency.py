@@ -8,7 +8,7 @@ from js import document
 from pyodide.ffi import create_proxy
 
 import champ_runstate as runstate
-from champ_model import state
+from champ_model import note_answer, state
 from champ_questions import generate_question
 from champ_grading import check_answer, grading_tier
 from champ_labels import (
@@ -21,7 +21,7 @@ from champ_points import record_practice
 from champ_reportlog import _record_report_log_entry
 from champ_growth import credit_review_plot, reset_growth_credit
 from champ_reports import _dispatch_report, _plot_pronunciation_report_payload, _typed_wrong_report_payload
-from champ_leech import _with_highlights
+from champ_leech import _with_highlights, answer_timer_start, note_answer_time
 from champ_review import _with_growth
 
 
@@ -120,6 +120,7 @@ def start_proficiency_test(sequence, event=None):
     reset_growth_credit("proficiency")
     _element("proficiency-answer-input").value = ""
     render()
+    answer_timer_start("proficiency")
     return runstate.proficiency_questions
 
 
@@ -134,6 +135,7 @@ def submit_proficiency_answer(given):
     runstate.proficiency_result = check_answer(
         question, given, tier=tier, accent_sensitive=runstate.ACCENT_SENSITIVE
     )
+    note_answer_time("proficiency", runstate.proficiency_result)
     runstate.proficiency_score["total"] += 1
     record_practice("proficiency", runstate.proficiency_result)
     topic_score = runstate.proficiency_topic_scores[entry["topic_id"]]
@@ -144,6 +146,8 @@ def submit_proficiency_answer(given):
         plot = state.plots_by_id.get(question.get("plot_id"))
         if plot is not None:
             credit_review_plot(plot, "proficiency")
+    else:
+        note_answer(question.get("plot_id"), False)  # a miss changes no schedule, only the card
     render()
     return runstate.proficiency_result
 
@@ -158,6 +162,7 @@ def next_proficiency_question(event=None):
     runstate.proficiency_pronunciation_report_sent = False
     _element("proficiency-answer-input").value = ""
     render()
+    answer_timer_start("proficiency")
     return runstate.proficiency_index
 
 

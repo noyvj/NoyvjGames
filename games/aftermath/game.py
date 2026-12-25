@@ -57,6 +57,7 @@ _PART_NAMES = (
     "aftermath_runstate",
     "aftermath_rules",
     "aftermath_variants",
+    "aftermath_extrasdata",
     "aftermath_custom",
     "aftermath_citizens",
     "aftermath_mutation",
@@ -91,6 +92,9 @@ _PART_NAMES = (
     "aftermath_actions",
     "aftermath_savestate",
     "aftermath_handlers",
+    "aftermath_watch",
+    "aftermath_views",
+    "aftermath_extras",
 )
 _PARTS = [importlib.import_module(_name) for _name in _PART_NAMES]
 _LIVE = frozenset(runstate.LIVE_NAMES)

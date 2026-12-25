@@ -1,4 +1,9 @@
 [
+  {"date": "2026-12-25", "entry": "New under More to do: a collectible robot crew, a strategy catalogue, Circular City missions and an orbital scrap station look, plus a welcome back note with an easy first move."},
+  {"date": "2026-12-25", "entry": "New ways to work the ring. On the Desktop page: drag a handle on each node to plan a split, save splits to Shift 1 to 3, zoom the trade network, a right-click menu on goods, a split view, Ctrl+Z and Ctrl+Y for this cycle's purchases, three goals of your own, and two window layouts on F1 and F2. On a phone: tap a node to split spending with one slider, a wide Advance bar, the circular share pinned at the top, a swipe to compare with last cycle, goods cards, large print, a sideways workshop view, pinch to zoom, hold a node to see what flows, and a half-asleep one-button mode."},
+  {"date": "2026-12-24", "entry": "New: watch mode and strategy notes. Watch mode lets a copy of your chain run itself slowly, for a second screen; your own game is not changed or saved over, and Stop or Escape ends it at once. Strategy notes are short tips that stay hidden until you ask for each one."},
+  {"date": "2026-12-24", "entry": "A difficulty choice at the start: Easy, Normal or Hard. Normal is the game as before. Easy adds a tip under Assist saying how much new material the cycle still needs, without tagging your chain. Hard leaves out the funds-per-unit and supply lines under the investments. The chain, scores, records, your save and the achievements are the same on all three."},
+  {"date": "2026-12-24", "entry": "Material cards look like trading cards now, each open one links its Wikipedia article, and if only some facts could be read live the panel says how many."},
   {
     "date": "2026-12-24",
     "entry": "Next up: a small card under the toolbar shows the achievement you are closest to and how far along it is; tap it to open the list."

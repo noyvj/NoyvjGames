@@ -49,7 +49,7 @@ def _build_charter():
         card.appendChild(meter)
         text = _make_text("chain-card-count", "")
         card.appendChild(text)
-        reroll = _make_button("Swap for another mission", {"data-action": "reroll", "data-mission": m_id}, None)
+        reroll = _make_button("Swap", {"data-action": "reroll", "data-mission": m_id}, None)
         card.appendChild(reroll)
         panel.appendChild(card)
         _charter_refs[m_id] = {"fill": fill, "text": text, "reroll": reroll}
@@ -82,8 +82,8 @@ def _refresh_charter_values():
         source = reroll_source()
         refs["reroll"].disabled = source is None or not _mission_candidates()
         refs["reroll"].innerText = (
-            f"Swap for another mission ({source[1]} {PLANETS[source[0]]['resource_name']})" if source
-            else f"Swap for another mission (needs {MISSION_REROLL_COST} of any resource)"
+            f"Swap ({source[1]} {PLANETS[source[0]]['resource_name']})" if source
+            else f"Swap (needs {MISSION_REROLL_COST} of any)"
         )
     _refresh_megaproject_values()
     stamps = _charter_refs.get("_stamps")
@@ -99,7 +99,8 @@ def update_charter_display():
     toggle = document.getElementById("charter-toggle-button")
     panel = document.getElementById("charter-panel")
     count = f" ({len(mission_stamps)}/{len(MISSIONS)})"
-    toggle.innerText = ("Hide Charter" if runstate.charter_open else "\U0001f4dc Charter") + count
+    toggle.innerText = "Charter" + count
+    toggle.setAttribute("aria-expanded", "true" if runstate.charter_open else "false")
     panel.hidden = not runstate.charter_open
     if not runstate.charter_open:
         runstate._charter_signature = None
@@ -139,7 +140,7 @@ def _build_megaproject_section(panel):
                 row.className = "mega-line"
                 text = _make_text("chain-card-count", "")
                 row.appendChild(text)
-                button = _make_button("Send what you can",
+                button = _make_button("Send",
                                       {"data-action": "send", "data-project": pid, "data-planet": planet}, None)
                 row.appendChild(button)
                 card.appendChild(row)

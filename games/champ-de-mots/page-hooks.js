@@ -109,10 +109,74 @@ window.championSvgImage = function (svg, filename) {
     image.src = url;
   } catch (e) { /* a picture is a nicety; never break the game */ }
 };
+// L-27: how long a Review or proficiency question took, only for the "quickest right answer" line on the results
+// screen. Nothing shows it while answering, it is never saved and it plays no part in grading.
+window.champAnswerTimer = (function () {
+  const marks = {};
+  return {
+    start: function (key) { marks[key] = performance.now(); },
+    take: function (key) {
+      const mark = marks[key];
+      delete marks[key];
+      return mark === undefined ? null : performance.now() - mark;
+    },
+  };
+})();
 window.submitAnswerReport = function (jsonPayload) {
+  // F-12: with no network, shared/offline-status.js keeps the report on this device and sends it later.
+  if (window.NoyvjOffline) {
+    window.NoyvjOffline.submit("https://noyvjgames.fastapicloud.dev/answer-reports", JSON.parse(jsonPayload)).catch(function () {});
+    return;
+  }
   fetch("https://noyvjgames.fastapicloud.dev/answer-reports", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: jsonPayload,
   }).catch(function () {});
 };
+
+// AN-17 (shared/difficulty.js): the start choice maps onto two options the farm already has. Easy is "Always multiple
+// choice", Hard is Hardcore mode, Normal is both off. Nothing new is saved. The minigames keep their own menus.
+(function () {
+  "use strict";
+  function watchDifficulty() {
+    const api = window.NoyvjDifficulty;
+    if (!api || !document.getElementById("difficulty-slot")) return;
+    if (!window.pyodide || !window.pyodide.globals.get("set_hardcore")) { setTimeout(watchDifficulty, 300); return; }
+    const box = document.getElementById("always-mc-checkbox");
+    const hardcore = function () { return !!window.pyodide.runPython("import champ_runstate; champ_runstate.HARDCORE"); };
+    let mirroring = false;
+    // What the farm is really set to (the player may have used the Hardcore panel or the settings box).
+    function mirror() {
+      mirroring = true;
+      api.set("champ-de-mots", hardcore() ? "hard" : (box.checked ? "easy" : "normal"), { force: true });
+      mirroring = false;
+    }
+    if (api.has("champ-de-mots") || hardcore() || box.checked) mirror();
+    const ui = api.mount("#difficulty-slot", {
+      game: "champ-de-mots", collapsible: true,
+      descriptions: {
+        easy: "Always multiple choice: every question offers choices wherever the plot has them.",
+        normal: "The game as designed: a plot asks for more typing as it grows.",
+        hard: "Hardcore mode: typed answers wherever possible, accents count, no hint cards and no slip undo.",
+      },
+      note: "Normal is the game as designed. No plot is ever lost, every achievement stays open there and you can change " +
+        "your mind at any time. The minigames keep their own difficulty menus.",
+    });
+    if (!ui) return;
+    const details = ui.element.querySelector("details");
+    if (window.NOYVJ_LAYOUT === "pc") details.open = false;   // the Desktop page does not scroll
+    details.addEventListener("toggle", function () { if (details.open && api.has("champ-de-mots")) mirror(); });
+    api.onChange(function (d) {
+      if (d.game !== "champ-de-mots" || mirroring) return;
+      window.pyodide.runPython("set_hardcore(" + (d.level === "hard" ? "True" : "False") + "); render()");
+      if (box.checked !== (d.level === "easy")) box.click();   // the game's own listener keeps the setting
+    });
+    document.addEventListener("click", function (event) {
+      if (event.target.closest && event.target.closest("#hardcore-switch-button, #always-mc-checkbox") && api.has("champ-de-mots")) {
+        setTimeout(function () { if (!mirroring) mirror(); }, 0);
+      }
+    });
+  }
+  window.addEventListener("load", watchDifficulty);
+})();

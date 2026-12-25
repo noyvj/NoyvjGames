@@ -24,7 +24,7 @@ def test_moon_resource_label_names_regolith_in_html():
 
 def test_moon_click_button_configured(game_env):
     button = game_env.elements["moon-click-button"]
-    assert button.innerText == "Mine Regolith"
+    assert button.innerText == "Mine"
     assert button.disabled is False
 
 

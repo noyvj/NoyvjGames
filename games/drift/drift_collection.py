@@ -5,6 +5,7 @@ import json
 from js import document
 
 import drift_runstate as runstate
+from drift_civics import is_shaped
 from drift_achievements import (
     ACHIEVEMENTS, _display_achievement_toast, _story_reach_all, achievement_ids_earned, announce,
     fresh_glyph_ids, update_achievements_display,
@@ -245,7 +246,7 @@ collection = _load_collection()
 def atlas_cleared_now(completed_round):
     """The Atlas level id this round clears ("home" for the ordinary start), or None. A region is cleared on the round
     it first reaches Thriving, if that is by ATLAS_CLEAR_ROUND; assisted runs never clear one (like the tier bests)."""
-    if runstate.assisted_run or region.thriving_round != completed_round or completed_round > ATLAS_CLEAR_ROUND:
+    if runstate.assisted_run or is_shaped(region) or region.thriving_round != completed_round or completed_round > ATLAS_CLEAR_ROUND:
         return None
     if is_week_id(region.atlas_region):  # GI-12: a week region is not an Atlas level
         return None

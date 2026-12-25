@@ -3,6 +3,10 @@
 import copy
 
 import drift_runstate as runstate
+from drift_civics import (
+    civics_contribution, civics_coverage, civics_income, civics_new_round, civics_throughput,
+    new_civics, restore_round_civics, shape_multiplier,
+)
 from drift_rules import (
     ACCELERATED_SEVERITY_MULTIPLIER, ARRIVALS_PER_SEVERITY_POINT, AUTOPILOT_DEFAULT_RULES,
     BACKGROUND_SEVERITY_RISE_PER_ROUND, BASE_ARRIVALS_PER_ROUND, BASE_REGIONAL_INCOME_PER_ROUND,
@@ -139,9 +143,11 @@ class RegionState:
         # GI-4: the Region Atlas start (None = the home region) and the income per round that start earns.
         self.atlas_region = None
         self.base_income = BASE_REGIONAL_INCOME_PER_ROUND
+        self.civics = new_civics()  # R4-DR: arrival shape and the rest of drift_civics
         self.lucky_enabled = False  # GI-16
         self.lucky_homes = 0  # free Housing builds received (not counted as invested)
         self.lucky_last = None  # [round, kind] of the latest windfall, for the message (not saved)
+        self.last_spend = None  # DR-8: (what, funds) of the latest purchase this round (not saved)
         self.mentor = None  # GI-28: the past run being followed ({"name", "thriving", "build", "curve"}) or None
         self.decision_log = []  # GI-10: [round, verb, argument, count] per decision, for the What-if replay
         # I1/I7: people pushed on from a neighbouring region in critical
@@ -154,6 +160,7 @@ class RegionState:
         self.spend_by_type = {key: 0.0 for key in SPEND_KEYS}
         self.round_spend = {key: 0.0 for key in SPEND_KEYS}
         self.ledger = []
+        self.town_log = []  # Desktop timeline: what stood at the end of each round (see drift_desktop)
         # I-15: decisions made since the round began (transient, never saved).
         self.round_buys = 0
         # GI-18: the round the one-per-run Rewind Token was used (None = unused).
@@ -263,6 +270,7 @@ class RegionState:
         """Capacity-equivalent units counted against arrivals without being built:
         sponsorship plus whatever the council programs add (or take away)."""
         bonus = self.policy_effect("sponsorship") + self.program_effect("coverage") + self.advisor_effect("coverage")
+        bonus += civics_coverage(self)
         option = self.emergency_active()  # GI-26
         return bonus + (option["coverage"] if option is not None else 0.0)
 
@@ -395,6 +403,7 @@ class RegionState:
             "vote": copy.deepcopy(self.vote), "rebate": dict(self.rebate), "emergency": copy.deepcopy(self.emergency),
             "advisors": list(self.advisors), "advisor_ready": dict(self.advisor_ready),
             "round_discount": dict(self.round_discount),
+            "civics": copy.deepcopy(self.civics), "integrated_population": self.integrated_population,
         }
 
     def restore_round_scoped(self, snap):
@@ -404,6 +413,8 @@ class RegionState:
         self.advisors = list(snap.get("advisors", []))
         self.advisor_ready = dict(snap.get("advisor_ready", {}))
         self.round_discount = dict(snap.get("round_discount", {}))
+        restore_round_civics(self, snap.get("civics", {}))
+        self.integrated_population = snap.get("integrated_population", self.integrated_population)
 
     # ---- GI-7: Grant Applications ----
     @staticmethod
@@ -522,6 +533,7 @@ class RegionState:
         self.lucky_last = [self.round_number, kind]
 
     def _record_spend(self, key, amount):
+        self.last_spend = (key, amount)
         self.spend_by_type[key] += amount
         self.round_spend[key] += amount
         self.round_buys += 1
@@ -535,6 +547,7 @@ class RegionState:
             base *= SECOND_WAVE_ARRIVALS_MULTIPLIER
         base *= self._event_arrivals_multiplier()
         base *= self._season_arrivals_multiplier()  # GI-24
+        base *= shape_multiplier(self.civics["shape"], self.round_number)  # DR-6
         base *= LEGACY_HARD_ARRIVALS[self.hard_mode]  # GI-9
         return base + self.spillover_arrivals
 
@@ -568,7 +581,7 @@ class RegionState:
         throughput = (
             (self.capacity["services"] * INTEGRATION_RATE_PER_SERVICES_UNIT + self.community_throughput())
             * max(0.1, 1.0 + self.policy_effect("language_access") + (LEARNING_INTEGRATION_BONUS if self.learning_active else 0.0)
-                  + self.program_effect("throughput") + self.advisor_effect("throughput"))
+                  + self.program_effect("throughput") + self.advisor_effect("throughput") + civics_throughput(self))
         )
         option = self.emergency_active()  # GI-26: rationing slows integration while it is in force
         if option is not None:
@@ -583,7 +596,7 @@ class RegionState:
         that enabled it and keeps paying after that."""
         return (
             self.integrated_population * INTEGRATION_CONTRIBUTION_PER_PERSON
-            * max(0.1, 1.0 + self.policy_effect("credentialing") + self.program_effect("contribution"))
+            * max(0.1, 1.0 + self.policy_effect("credentialing") + self.program_effect("contribution") + civics_contribution(self))
         )
 
     def has_crossed_to_net_positive(self):
@@ -702,6 +715,7 @@ class RegionState:
         self.cumulative_integration_contribution += contribution
         income += self.program_effect("income")  # GI-1: council programs and their trade-offs
         income += self.advisor_effect("income") - self.advisor_payroll()  # GI-3
+        income += civics_income(self, completed_round)
         income += PERFECT_FIT_FUNDS_PER_STREAK * min(self.perfect_fit_streak, PERFECT_FIT_STREAK_CAP)
         event = self.calendar_event(completed_round)  # GI-2 / GI-11
         braced = completed_round in self.braced_rounds
@@ -739,6 +753,7 @@ class RegionState:
         self.round_number += 1
         self.rebate = {}  # GI-23: a rebate never carries into the next round
         self.round_discount = {}
+        civics_new_round(self)  # DR-9: volunteer hours
         self._update_grants(completed_round)  # GI-7
         self._grant_lucky_break()  # GI-16
 
@@ -840,6 +855,13 @@ class RegionState:
         del self.ledger[:-LEDGER_MAX_ENTRIES]
         self.round_spend = {key: 0.0 for key in SPEND_KEYS}
         self.round_buys = 0
+        self.last_spend = None
+        self.town_log.append([
+            completed_round, self.capacity["housing"], self.capacity["services"], self.capacity["infrastructure"],
+            self.community_spaces, round(self.total_arrivals, 2),
+            round(min(self.total_arrivals, self.total_capacity() + self.coverage_bonus()), 2),
+        ])
+        del self.town_log[:-LEDGER_MAX_ENTRIES]
 
     def _advance_second_wave(self, strain, completed_round):
         """I25: called once per round before this round's arrivals are added,

@@ -1,0 +1,46 @@
+{
+ "achievements_earned": [
+  "first_light",
+  "card_sent",
+  "first_visit",
+  "guest_shelf",
+  "waved_back"
+ ],
+ "card_made": true,
+ "cards": [
+  "KSTN-COPPER.FINCH-G00000000G01-20261224-9MT"
+ ],
+ "lit": [
+  "r11",
+  "r34"
+ ],
+ "name": [
+  3,
+  7
+ ],
+ "rungs": {
+  "r01": 1
+ },
+ "sent": [
+  [
+   [
+    2,
+    3
+   ],
+   12
+  ]
+ ],
+ "shelf": [
+  [
+   [
+    4,
+    5
+   ],
+   8
+  ]
+ ],
+ "viewed": [
+  "r34",
+  "r35"
+ ]
+}

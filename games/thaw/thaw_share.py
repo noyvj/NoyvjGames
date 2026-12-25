@@ -16,6 +16,7 @@ import run_code
 from js import document
 
 import thaw_runstate as runstate
+from thaw_station import dampening_on
 from thaw_bridge import _num
 from thaw_director import enter as director_enter, leave as director_leave
 from thaw_model import average_saved, deg, region, region_b, region_c, region_d
@@ -43,6 +44,8 @@ checkpoints = []         # [{"round", "game": [...], "regions": [{...}]}], oldes
 # ---------------------------------------------------------------------------------------------------------------------
 def handover_problem():
     """"" when this run can be handed to a friend, else one sentence saying why not."""
+    if dampening_on():
+        return "A run with the starter dampening upgrade can't be handed over: refund it under Station upgrades, then start a new game."
     if runstate.sandbox is not None:
         return "This is not your own game (a sandbox or a friend's run), so there is nothing of yours to hand over."
     if (runstate.hold_the_line or runstate.challenge is not None or runstate.crises["on"] or runstate.grants["on"]
@@ -277,6 +280,7 @@ def take_over(real_state, challenge):
     runstate.hard_mode = bool(hard_mode)
     runstate.loadout = _LOADOUT_KEYS[loadout - 1] if loadout else None
     runstate.carbon_bank = carbon
+    runstate.carbon_ledger = []  # a challenge code carries the balance only
     runstate.crates_delivered, runstate.crates_opened = delivered, opened
     for r, (row, history) in zip(_MANAGED, challenge["regions"]):
         _apply_region(r, row, history, challenge["from"])
@@ -354,6 +358,11 @@ def selected_round():
     raw = str(document.getElementById("share-round").value)
     rounds = handover_rounds()
     return int(raw) if raw.isdigit() and int(raw) in rounds else suggested_round()
+
+
+def share_run_code():
+    """(code, "") or ("", why) for the "Share with friends" button (shared/run-code.js mountShare)."""
+    return make_code(selected_round())
 
 
 def render_share():

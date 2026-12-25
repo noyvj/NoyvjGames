@@ -88,6 +88,8 @@ LEVEL_SPECS = {
         "title": "The Spirit's Walk", "mode": LEVEL_MODE_SPIRIT, "bare_fraction": 0.25, "goal": {"spirit": True},
         "requires_count": 10, "unlock_text": "Complete any 10 levels first",
     },
+    # R4-PC-10: the same rules as the standard forest, in a twisted dark wood (grove.css draws it by data-level)
+    "gothic_hollow": {"title": "Gothic Hollow", "goal": {"standing_per_plot": 110}, "requires": ["wren_hollow"]},
 }
 LEVEL_ORDER = list(LEVEL_SPECS)
 LEVEL_RESULT_TEXT_MAX = 60
@@ -457,6 +459,19 @@ def _advance_poachers():
     run["plot"] = index
     run["ticks_left"] = poacher_stay_ticks()
     _log_event("poacher", f"A poacher is working on {_plot_ref(index)}: click it (or press P) within {run['ticks_left']} ticks", index)
+
+
+def poacher_alert_json():
+    """R4-CAMO-8: the poacher at work right now, for the phone's banner; "" when there is none. `key` changes with
+    every new poacher, so a banner the player swiped away stays away only for that one."""
+    index = _active_poacher_plot()
+    if index is None:
+        return ""
+    return json.dumps({
+        "key": f"{poacher_run['driven']}-{poacher_run['missed']}-{index}",
+        "plot": _plot_ref(index),
+        "ticks": poacher_run["ticks_left"],
+    })
 
 
 def drive_off_poacher(index=None):

@@ -5,9 +5,11 @@
 const THAW_PY_MODULES = [
   "thaw_runstate.py",
   "thaw_rules.py",
+  "thaw_fieldrules.py",
   "thaw_coldcase.py",
   "thaw_model.py",
   "thaw_bridge.py",
+  "thaw_station.py",
   "thaw_sciencelog.py",
   "thaw_presets.py",
   "thaw_graphs.py",
@@ -38,6 +40,8 @@ const THAW_PY_MODULES = [
   "thaw_renderer.py",
   "thaw_loading.py",
   "thaw_handlers.py",
+  "thaw_desk.py",
+  "thaw_more.py",
 ];
 
 // Z-6: the weekly challenge card (shared/weekly.js) and its schedule, loaded while Pyodide starts; a page without them just has none.
@@ -48,6 +52,34 @@ const weeklyReady = new Promise((resolve) => {
   tag.onerror = () => resolve();
   document.head.appendChild(tag);
 });
+
+// AN-17 (shared/difficulty.js): Hard is the game's own hard mode (GG-23, which only hides previews and locks at round 1);
+// Easy writes the next-round preview out on the page (thaw_renderer.py). No number, medal bar or save field changes.
+function thawWatchDifficulty() {
+  const api = window.NoyvjDifficulty;
+  const button = document.getElementById("hard-mode-toggle-button");
+  if (!api || !button) return;
+  const ui = api.mount("#difficulty-slot", {
+    game: "thaw", collapsible: true,
+    descriptions: {
+      easy: "The next-round preview is written out under Advance Round.",
+      normal: "The game as designed. Hard mode is your own choice.",
+      hard: "Hard mode: no next-round preview, forecast numbers or forecast planner. It can only change before round 1, so mid-run it waits for a new game.",
+    },
+    note: "Easy and Hard change only the help you see: no number, medal or achievement changes. " +
+      "The presets under Run setup are separate and do change the rules.",
+  });
+  if (window.NOYVJ_LAYOUT === "pc" && ui) ui.element.querySelector("details").open = false; // the Desktop page does not scroll
+  function setHardMode(want) {
+    if (!button.disabled && (button.textContent === "Hard mode: on") !== want) button.click();
+  }
+  api.onChange(function (d) {
+    if (d.game !== "thaw") return;
+    if (d.level === "hard" || d.previous === "hard") setHardMode(d.level === "hard");
+    window.pyodide.globals.get("render")();
+  });
+  if (api.get("thaw") === "hard") setHardMode(true);
+}
 
 async function main() {
   const pyodide = await loadPyodide();
@@ -89,9 +121,19 @@ async function main() {
   ]);
   window.ACHIEVEMENTS_JSON = achievementsJson;
   window.CHANGELOG_JSON = changelogJson;
+  // R4-PT-4: the ice core list (without it the archive says it could not load).
+  window.ICE_CORES_JSON = await fetch("data/ice_cores.json").then((response) => (response.ok ? response.text() : undefined), () => undefined);
   await weeklyReady;
   pyodide.runPython("import importlib; importlib.invalidate_caches()"); // files written just now must all be importable
   await pyodide.runPythonAsync(code);
+  thawWatchDifficulty();
+  // R4-PT: the More to do panel (drone fleet and the rest), added after the game so the page is ready.
+  ["more-panel.js", "more.js"].forEach((src) => {
+    const script = document.createElement("script");
+    script.src = src;
+    script.async = false; // the shell before the tabs
+    document.body.appendChild(script);
+  });
 
   if (window.GameTutorial) {
     GameTutorial.init(window.THAW_PC_TUTORIAL_STEPS || THAW_TUTORIAL_STEPS, { gameId: "thaw" });

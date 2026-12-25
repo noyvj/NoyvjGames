@@ -72,6 +72,8 @@
 <link rel="stylesheet" href="style-3-panels.css">
 <link rel="stylesheet" href="style-4-tools.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="view-desktop.css">
+<link rel="stylesheet" href="view-phone.css">
   <link rel="stylesheet" href="../../shared/theme-light-games.css">
   <script src="../../shared/theme.js" data-floating-toggle></script>
   <script src="../../shared/lite-mode.js"></script>
@@ -96,6 +98,8 @@
 <script src="../../shared/confirm-dialog.js"></script>
 <script src="../../shared/run-code.js"></script>
 <script src="settings.js"></script>
+<link rel="stylesheet" href="../../shared/difficulty.css">
+<script src="../../shared/difficulty.js"></script>
 <script src="ui.js" defer></script>
 <!-- AdSense: placeholder client ID until application is approved -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
@@ -122,6 +126,8 @@
       <button id="stats-toggle-button" class="secondary" type="button">📊 Lifetime Stats</button>
       <!-- E-7: the Settlement Chronicle, a timeline across runs. -->
       <button id="chronicle-toggle-button" class="secondary" type="button">📖 Chronicle</button>
+      <button id="strategy-toggle-button" class="secondary" type="button" data-strategy-toggle>💡 Strategy notes</button>
+      <button id="watch-toggle-button" class="secondary" type="button" data-watch-toggle title="A copy of your settlement runs itself. Yours is not changed.">👁 Watch mode</button>
       <!-- K16 (planning/TODO.md "What's New" changelog, site-wide goal):
            a small in-game highlights panel, same hidden-until-opened idiom
            as achievements/past-runs above. -->
@@ -132,6 +138,7 @@
            accessibility.js this pattern is modeled on. -->
       <button id="settings-toggle-button" class="secondary" type="button">⚙️ Settings</button>
     </div>
+    <div id="difficulty-slot"></div>
     <!-- E-31: every achievement as a node on a small tree (lit and ticked when earned); names on hover and focus. -->
     <div id="achievement-tree" class="achievement-tree">
       <p id="achievement-strip-summary" class="achievement-strip-summary"></p>
@@ -770,6 +777,8 @@
   <script src="../../shared/opening-screen.js" data-game-id="aftermath" data-tagline="Weather scheduled disasters, then carry your skills into the next run." data-game-name="Aftermath"></script>
   <script src="../../shared/story-toggle.js" data-game-id="aftermath" data-story-selectors="#legacy-history-panel"></script>
   <script src="../../shared/announcer.js"></script>
+  <script src="../../shared/watch-mode.js" data-game-id="aftermath" data-seconds="5"></script>
+  <script src="../../shared/strategy-notes.js" data-game-id="aftermath"></script>
   <script src="../../shared/last-played.js" data-game-id="aftermath"></script>
   <script src="../../shared/seasonal-events.js"></script>
   <script src="seasonal-event.js"></script>
@@ -796,6 +805,10 @@
       navigator.serviceWorker.register("../../sw.js");
     }
   </script>
+  <script src="../../shared/offline-status.js" data-game-id="aftermath"></script>
   <script src="feedback.js"></script>
+  <script src="view-common.js"></script>
+  <script src="view-desktop.js"></script>
+  <script src="view-phone.js"></script>
 </body>
 </html>

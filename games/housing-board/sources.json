@@ -1,0 +1,76 @@
+{
+  "game": "housing-board",
+  "updated": "2026-12-24",
+  "research": [
+    {
+      "title": "Statutory homelessness in England: financial year 2024-25",
+      "by": "UK Government (MHCLG)",
+      "url": "https://www.gov.uk/government/statistics/statutory-homelessness-in-england-financial-year-2024-25/statutory-homelessness-in-england-financial-year-2024-25",
+      "read": "2026-12-24",
+      "note": "Households in temporary accommodation on 31 March 2025 and the 2024-25 assessment figures, in the chapter 1 and 2 facts."
+    },
+    {
+      "title": "English Housing Survey 2018-19: accessibility of English homes",
+      "by": "UK Government (MHCLG)",
+      "url": "https://assets.publishing.service.gov.uk/media/5f044f27e90e075c53dfcf01/2018-19_EHS_Adaptations_and_Accessability_Fact_Sheet.pdf",
+      "read": "2026-12-24",
+      "note": "The share of homes with all four visitability features and with step-free access, in the chapter 3 facts."
+    },
+    {
+      "title": "Housing cost overburden rate (table ilc_lvho07a)",
+      "by": "Eurostat",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_lvho07a/default/table",
+      "read": "2026-12-24",
+      "note": "The 2025 EU figure in the chapter 4 facts. The newest year is also read live through Eurostat's public data service."
+    },
+    {
+      "title": "Living conditions in Europe: housing",
+      "by": "Eurostat, Statistics Explained",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Living_conditions_in_Europe_-_housing",
+      "read": "2026-12-24",
+      "note": "The 2024 share of people in the EU who could not afford to keep their home warm enough, in the chapter 4 facts."
+    },
+    {
+      "title": "Overcrowding rate (table ilc_lvho05a)",
+      "by": "Eurostat",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_lvho05a/default/table",
+      "read": "2026-12-24",
+      "note": "The 2025 EU overcrowding figure in the chapter 5 facts, also read live."
+    },
+    {
+      "title": "HUD releases January 2024 point-in-time count (press release 24-327)",
+      "by": "US Department of Housing and Urban Development",
+      "url": "https://archives.hud.gov/news/2024/pr24-327.cfm",
+      "read": "2026-12-24",
+      "note": "The January 2024 count of homelessness and the veteran figures, in the chapter 5 facts."
+    },
+    {
+      "title": "Public housing",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Public_housing",
+      "read": "2026-12-24",
+      "note": "Read live when the About panel is opened, and shown with the day it was read."
+    },
+    {
+      "title": "Accessibility",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Accessibility",
+      "read": "2026-12-24",
+      "note": "Read live when the About panel is opened."
+    }
+  ],
+  "inspiration": [],
+  "other": [
+    {
+      "title": "Pyodide",
+      "by": "The Pyodide project",
+      "url": "https://pyodide.org/",
+      "note": "Runs the game's Python rules in the browser through WebAssembly (version 0.26.4, loaded from a CDN), so the game needs no server of its own and no build step."
+    },
+    {
+      "title": "Generated sound (Web Audio)",
+      "by": "this project",
+      "note": "The optional chimes for achievements and placements are generated in code with the browser's Web Audio API, from plain sine tones. Sound is off unless you turn it on; there are no audio files and nothing is downloaded."
+    }
+  ]
+}

@@ -30,6 +30,8 @@
   const NOTE_FLAT = "The 3D view is off, so the buildings are shown on a flat map. Everything works the same.";
 
   let group = null;          // the hamlet's 3D buildings (a child of the scene)
+  let phoneGroup = null;     // the same buildings for the phone's full-screen scene
+  let phoneKey = "";
   let meshKey = "";
   let hoverId = null;
   let wasOn = false;
@@ -141,26 +143,38 @@
     return g;
   }
 
-  function rebuildBuildings(chips) {
-    const scene = api().scene();
+  // items: [{id, shape, x, z, count}] -> one group of buildings on a rim of earth
+  function buildGroup(items) {
     const H = api().helpers;
-    if (group) scene.remove(group);
-    group = new THREE.Group();
+    const made = new THREE.Group();
     // Rim of earth beyond the era's own ground disc, so the outer ring of
     // buildings never floats over empty sky in an era whose ground is small.
     const rim = new THREE.Mesh(new THREE.CircleGeometry(5.0, 32), H.toonMaterial(api().isLight && api().isLight() ? 0x8a7d62 : 0x40392c));
     rim.rotation.x = -Math.PI / 2;
     rim.position.y = -0.03;
-    group.add(rim);
-    chips.forEach(function (chip) {
-      const id = chip.getAttribute("data-station");
-      const count = parseInt(chip.getAttribute("data-count") || "0", 10) || 0;
-      const building = shapeFor(chip.getAttribute("data-shape"), H);
-      building.position.set(parseFloat(chip.getAttribute("data-hx")) || 0, 0, parseFloat(chip.getAttribute("data-hz")) || 0);
-      building.scale.setScalar(1 + Math.min(count, 8) * 0.04);
-      building.traverse(function (o) { o.userData.stationId = id; });
-      group.add(building);
+    made.add(rim);
+    items.forEach(function (item) {
+      const building = shapeFor(item.shape, H);
+      building.position.set(item.x, 0, item.z);
+      building.scale.setScalar(1 + Math.min(item.count, 8) * 0.04);
+      building.traverse(function (o) { o.userData.stationId = item.id; });
+      made.add(building);
     });
+    return made;
+  }
+
+  function rebuildBuildings(chips) {
+    const scene = api().scene();
+    if (group) scene.remove(group);
+    group = buildGroup(chips.map(function (chip) {
+      return {
+        id: chip.getAttribute("data-station"),
+        shape: chip.getAttribute("data-shape"),
+        x: parseFloat(chip.getAttribute("data-hx")) || 0,
+        z: parseFloat(chip.getAttribute("data-hz")) || 0,
+        count: parseInt(chip.getAttribute("data-count") || "0", 10) || 0,
+      };
+    }));
     scene.add(group);
     applyHighlight();
   }
@@ -346,6 +360,23 @@
   }
 
   window.ContinuumHamlet = {
+    // The 3D building groups, for a pointer view that wants to pick one (pc-menu.js, phone-sheet.js).
+    buildings: function () {
+      if (phoneGroup) return phoneGroup.children;
+      return group && group.visible ? group.children : [];
+    },
+    // R4-COMO-1: the same buildings in the phone's full-screen scene, without the Desktop chips. null takes them away.
+    phoneStations: function (items) {
+      if (!api() || !api().ready()) return false;
+      const key = items ? JSON.stringify(items.map(function (i) { return [i.id, i.count]; })) + (api().isLight() ? "L" : "D") : "";
+      if (key === phoneKey && (!phoneGroup || phoneGroup.parent)) return true;
+      if (phoneGroup) api().scene().remove(phoneGroup);
+      phoneKey = key;
+      phoneGroup = items ? buildGroup(items) : null;
+      if (phoneGroup) api().scene().add(phoneGroup);
+      api().redraw();
+      return true;
+    },
     // Called by render3d.js once a real WebGL scene exists.
     sceneReady: function () {
       if (registered || !api()) return;

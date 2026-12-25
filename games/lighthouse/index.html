@@ -68,6 +68,7 @@
 <link rel="stylesheet" href="../../shared/theme-light-games.css">
 <link rel="stylesheet" href="../../shared/ambient-bg.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../shared/difficulty.css">
 <link rel="stylesheet" href="../../shared/time-controls.css">
 <link rel="stylesheet" href="../../shared/info-page.css">
 <script src="../../shared/theme.js" data-floating-toggle></script>
@@ -180,13 +181,15 @@
     <div class="settings-row"><button id="display-reset-button" type="button">Reset display settings</button></div>
     <div class="phone-settings">
       <h3 class="settings-sub">On a phone</h3>
-      <p class="note">Optional extras for a narrow screen. They stay off until you choose them, and they change nothing in the game itself.</p>
+      <p class="note">The tall view is on to start with; the other extras stay off until you choose them. None of them changes anything in the game itself.</p>
+      <div class="settings-row"><label><input type="checkbox" id="phone-view-checkbox" checked> Tall view: the rock on top and your panels in a bottom sheet (phone held upright; untick for one long page)</label></div>
       <div class="settings-row"><label for="phone-lamp-select">Lamp control at night</label>
         <select id="phone-lamp-select"><option value="off">The buttons only</option><option value="slider">A slider at the right edge</option><option value="rail">A rail of four buttons along the bottom</option></select></div>
       <div class="settings-row"><label><input type="checkbox" id="phone-crank-checkbox"> A crank to wind the clockwork by drawing circles (the "Wind it" button stays beside it)</label></div>
       <div class="settings-row"><label><input type="checkbox" id="phone-cards-checkbox"> Letters as paper cards you turn over with Read and file away with a swipe or the File away button (filed letters can always be shown again)</label></div>
       <div class="settings-row"><label><input type="checkbox" id="phone-edge-checkbox"> Swipe in from the left edge to open the letters drawer (the Letters button still works; some phones use that edge for Back)</label></div>
       <div class="settings-row"><label><input type="checkbox" id="battery-saver-checkbox"> Battery saver: the night keeps one still picture and the moving beam, and every other animation stops</label></div>
+      <div class="settings-row"><label><input type="checkbox" id="phone-pulse-checkbox"> A soft pulse you can feel once each time the beam sweeps (only while the beam is sweeping)</label> <span class="note" id="phone-pulse-note" hidden>This browser cannot vibrate the phone.</span></div>
     </div>
     <h3 class="settings-sub">Sound</h3>
     <div id="sfx-setting-slot" class="sfx-setting-slot"></div>
@@ -304,6 +307,8 @@
 
   </div>
   <div class="play-side">
+  <div id="difficulty-slot"></div>
+
   <div id="phase-panels">
     <section id="evening-panel" class="panel phase-panel" hidden aria-labelledby="evening-heading">
       <h2 id="evening-heading">Evening: plan night <span id="evening-night">1</span></h2>
@@ -325,6 +330,7 @@
         <p class="note">One lamp level for each part of the night. Brighter reaches further and helps in fog, and burns more oil.</p>
         <div id="plan-blocks" class="plan-blocks"></div>
         <p id="plan-estimate" class="note" aria-live="polite"></p>
+        <p id="plan-tip" class="note" aria-live="polite" hidden></p>
       </fieldset>
       <div class="settings-row">
         <label for="ration-select">Oil ration for the night</label>
@@ -489,6 +495,7 @@
 <script src="../../shared/story-toggle.js" data-game-id="lighthouse" data-story-selectors="#letters-panel, #letters-toggle-button, #room-panel, #content-note-panel, .sailor-note, .odd-detail, .story-line, #story-chapters"></script>
 <script src="../../shared/time-controls.js" data-game-id="lighthouse" data-container="#time-controls"></script>
 <script src="../../shared/pause-hidden.js" data-game-id="lighthouse"></script>
+<script src="../../shared/difficulty.js"></script>
 <script src="app-1-core.js"></script>
 <script src="app-2-scene.js"></script>
 <script src="app-3-story.js"></script>
@@ -501,6 +508,8 @@
 <script src="mobile-letters.js"></script>
 <script src="swipe-letters.js"></script>
 <script src="mobile-lamp-rail.js"></script>
+<script src="mobile-pulse.js"></script>
+<script src="mobile-sheet.js"></script>
 <script src="../../shared/cameos.js" data-game-id="lighthouse" defer></script>
 <script src="../../shared/last-played.js" data-game-id="lighthouse"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="lighthouse"></script>

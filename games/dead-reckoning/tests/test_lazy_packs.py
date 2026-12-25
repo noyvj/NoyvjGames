@@ -30,7 +30,7 @@ def _boot_modules():
 
 def _precache():
     text = (ROOT / "sw.js").read_text(encoding="utf-8")
-    return set(re.findall(r'"(games/dead-reckoning/[^"]+)"', text.split("PRECACHE_URLS")[1].split("];")[0]))
+    return set(re.findall(r'"(games/dead-reckoning/[^"]+)"', text.split("const PRECACHE_URLS")[1].split("];")[0]))
 
 
 # --- modules.json -----------------------------------------------------------------------------------
@@ -61,7 +61,7 @@ def test_no_pack_file_is_in_the_service_worker_precache_and_every_core_file_is()
     precache = _precache()
     for p in MANIFEST["packs"]:
         assert "games/dead-reckoning/" + p["url"] not in precache, f"{p['url']} is a lazy pack: it must not be in PRECACHE_URLS"
-    assert "games/dead-reckoning/modules.json" not in precache
+    assert "games/dead-reckoning/modules.json" in precache      # the small pack list is precached (F-12); the packs are not
     for module in _boot_modules():
         assert f"games/dead-reckoning/{module}.py" in precache, f"{module}.py is fetched at boot, so it is precached"
 

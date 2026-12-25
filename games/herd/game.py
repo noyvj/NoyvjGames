@@ -36,13 +36,15 @@ from herd_pins import PIN_STATS, _make_pin_handler, load_pins
 from herd_savegame import on_recovery_dismiss
 from herd_settings_code import on_settings_export
 from herd_summary import on_toggle_report_card
+from herd_buyundo import buy_undo_label, lever_costs_line  # noqa: F401 -- app.js reads them
 from herd_renderer import render
+from herd_week import on_week_click, render_week
 from herd_handlers_modes import on_modes_click, on_snapshot_load, on_snapshot_make
 from herd_handlers_play import (
     _make_bulk_handler, _make_decoupling_handler, _make_perk_handler, _make_policy_handler,
     _make_poultry_handler, _make_satellite_handler, on_advance_round, on_event_choice, on_grow_herd, on_grow_poultry,
     on_hand_over_farm, on_herd_slider_buy, on_second_opinion, on_invest_genetics, on_invest_plant_pivot, on_invest_supply_chain,
-    on_toggle_cap, on_toggle_variation, on_undo_round,
+    on_toggle_cap, on_toggle_variation, on_undo_buy, on_undo_round,  # noqa: F401 -- on_undo_buy is called by app.js
 )
 from herd_handlers_panels import (
     _make_barn_handler, _make_family_choice_handler, _make_rule_handler, _make_sandbox_handler,
@@ -58,12 +60,14 @@ from herd_handlers_panels import (
 # ---------------------------------------------------------------------------
 _PART_NAMES = (
     "herd_rules",
+    "herd_nature",
     "herd_runstate",
     "herd_util",
     "herd_modifiers",
     "herd_paddocks",
     "herd_mix",
     "herd_model",
+    "herd_buyundo",
     "herd_purchases",
     "herd_blind",
     "herd_visuals",
@@ -95,11 +99,15 @@ _PART_NAMES = (
     "herd_settings_code",
     "herd_summary",
     "herd_modes",
+    "herd_week",
     "herd_renderer",
     "herd_loading",
     "herd_handlers_play",
     "herd_handlers_panels",
     "herd_handlers_modes",
+    "herd_watch",
+    "herd_desk",
+    "herd_more",
 )
 _PARTS = [importlib.import_module(_name) for _name in _PART_NAMES]
 _LIVE = frozenset(runstate.LIVE_NAMES)
@@ -290,6 +298,8 @@ def setup():
         )
     for kind in EXPLAIN_KINDS:
         document.getElementById(f"explain-{kind}-button").addEventListener("click", create_proxy(_make_explain_handler(kind)))
+    document.getElementById("week-box").addEventListener("click", create_proxy(on_week_click))
+    render_week()
     render()
     _seed_achievement_toast_baseline()
 

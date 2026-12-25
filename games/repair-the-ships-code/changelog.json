@@ -2,6 +2,10 @@
   "changelog": [
     {
       "date": "2026-12-24",
+      "entry": "A difficulty choice at the start: Easy, Normal or Hard. Normal is the game as before. Easy opens the nudge and the hint together and still counts a repair as done without help if the answer stayed shut; Hard has no answer step. The repairs, goals and achievements are the same, and you can change your mind at any time."
+    },
+    {
+      "date": "2026-12-24",
       "entry": "All 36 systems are aboard: Numbers, Choices, Repeats, Lists, Words and Systems, ending with the Home Run. Each has its own tests, a hint ladder that goes from a nudge to the answer, and a page in the Bug Bestiary."
     },
     {

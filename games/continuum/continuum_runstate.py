@@ -156,6 +156,15 @@ geography_status = ""
 # `campaign`, `state`, `tree` and `chronicle` are simply pointed at a separate sandbox campaign, then back.
 sandbox_active = False
 _sandbox_real = None
+# QI-56: watch mode (continuum_watch.py) sets the real settlement aside the same way, but gives the copy no sandbox help.
+watch_active = False
+
+# R4-PO-5: an era sprint runs inside the sandbox machinery; these name it
+sprint_era = None
+sprint_run = None
+sprints_open = False
+
+caretakers_open = False  # R4-PO-4
 
 
 # Names that other modules must reach as runstate.<name> (game.py forwards reads and writes to them).
@@ -221,4 +230,9 @@ LIVE_NAMES = (
     "geography_status",
     "sandbox_active",
     "_sandbox_real",
+    "watch_active",
+    "sprint_era",
+    "sprint_run",
+    "sprints_open",
+    "caretakers_open",
 )

@@ -47,7 +47,7 @@ def announce(text):
 
 
 def _funds_phrase():
-    return "Funds unlimited, sandbox" if runstate.sandbox_active else f"Funds {runstate.state.funds:.0f}"
+    return "Funds unlimited, sandbox" if runstate.sandbox_active and not runstate.watch_active else f"Funds {runstate.state.funds:.0f}"
 
 
 def round_announcement_text(milestone_new=False):

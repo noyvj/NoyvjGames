@@ -1,11 +1,14 @@
 """Stakeholder requests (trigger, message, counter-offer plan), stakeholder faces and friendship, request history and the stakeholder panel render."""
 
+import copy
+
 from js import document
 
 import canopy_runstate as runstate
+from canopy_plot import PROJECTION_SEASONS, projected_value
 from canopy_helpers import _el, _svg_text, plot_coordinate_label
 from canopy_rules import (
-    ACCRUING_STATES, BARE, REPLANT_GRANT_INCOME_BONUS, REPLANT_GRANT_RELATIONS_DELTA,
+    SEASON_CYCLE_TICKS, ACCRUING_STATES, BARE, REPLANT_GRANT_INCOME_BONUS, REPLANT_GRANT_RELATIONS_DELTA,
     STAKEHOLDER_DECLINE_RELATIONS_DELTA, STAKEHOLDER_EVENT_INTERVAL_TICKS,
     STAKEHOLDER_GRANT_RELATIONS_DELTA, STAKEHOLDER_INCENTIVE_ACCEPT_RELATIONS_DELTA,
     STAKEHOLDER_INCENTIVE_INCOME_BONUS, STAKEHOLDER_INCENTIVE_REASONS, STAKEHOLDER_INCENTIVE_REASON_TEXT,
@@ -36,6 +39,8 @@ def _replant_grant_target_index():
 
 
 def maybe_trigger_stakeholder_request():
+    if runstate.quiet_grove:  # R4-PC-3
+        return
     if runstate.pending_stakeholder_request is not None:
         return
     runstate._ticks_since_last_request += 1
@@ -96,6 +101,29 @@ def stakeholder_request_message():
             "Accept for a relations boost and a funding bonus, or decline and keep your options open?"
         )
     return f"Plot {label} is thriving, but {STAKEHOLDER_REASON_TEXT[reason]}. Grant the request, or decline and keep it standing?"
+
+
+def request_projection_text():
+    """R4-CA-7: what accepting the waiting request does to the forest's value over the next ten seasons."""
+    request = runstate.pending_stakeholder_request
+    if request is None:
+        return ""
+    index = request["plot_index"]
+    if not 0 <= index < len(runstate.plots):
+        return ""
+    plot, ticks = runstate.plots[index], PROJECTION_SEASONS * SEASON_CYCLE_TICKS
+    kind = request.get("kind", STAKEHOLDER_KIND_CLEAR)
+    if kind == STAKEHOLDER_KIND_INCENTIVE:
+        return f"Projected: accepting changes no standing value and adds {STAKEHOLDER_INCENTIVE_INCOME_BONUS:.0f} income."
+    if kind == STAKEHOLDER_KIND_REPLANT_GRANT:
+        planted = copy.copy(plot)
+        planted.replant()
+        gain = projected_value(planted, ticks)
+        return (f"Projected: accepting changes your value by about +{gain:,.0f} over {PROJECTION_SEASONS} seasons, "
+                f"plus {REPLANT_GRANT_INCOME_BONUS:.0f} income.")
+    change = projected_value(plot, ticks, clear_first=True) - projected_value(plot, ticks)
+    return (f"Projected: accepting changes your standing value by about {change:+,.0f} over {PROJECTION_SEASONS} seasons "
+            f"(even if you replant at once), and banks {plot.value:,.0f} income now.")
 
 
 def _stakeholder_target_is_still_standing():
@@ -382,6 +410,9 @@ def render_stakeholder_panel():
     panel_el.hidden = False
     render_faces()  # GB-25: portrait, name and tone for whoever is asking
     message_el.innerText = stakeholder_request_message()
+    projection_el = _el("stakeholder-projection")  # R4-CA-7
+    if projection_el is not None:
+        projection_el.innerText = request_projection_text()
     # B11: "Accept" reads more naturally than "Grant" for a positive-
     # trade-off offer, where the player isn't granting the community
     # anything -- the community is offering *them* something.

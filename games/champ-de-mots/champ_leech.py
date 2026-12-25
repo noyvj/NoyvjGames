@@ -147,9 +147,32 @@ def leech_summary_text():
 
 # --- L-27: session highlights ----------------------------------------------
 # What went well this sitting, shown on the Review and Proficiency results and
-# in the dashboard. Session state, never saved. (A "quickest answer" is not
-# tracked: this file deliberately has no clock.)
-session_highlights = {"best_combo": 0, "toughest_label": None, "toughest_misses": 0}
+# in the dashboard. Session state, never saved. The quickest right answer is for
+# the two results screens only: the game itself keeps no clock, the page times
+# each question quietly (window.champAnswerTimer in page-hooks.js) and hands the
+# number over here. It changes no score, no plot and no grading.
+session_highlights = {"best_combo": 0, "toughest_label": None, "toughest_misses": 0, "quickest_ms": None}
+
+
+def answer_timer_start(key):
+    """A new question is on screen: the page notes when. Does nothing where there is no page."""
+    try:
+        from js import window  # noqa: PLC0415 -- Pyodide-only, deliberately lazy
+        window.champAnswerTimer.start(key)
+    except Exception:
+        pass
+
+
+def note_answer_time(key, correct):
+    """The question was answered: keeps the page's time for it if it is the quickest right one so far."""
+    try:
+        from js import window  # noqa: PLC0415
+        took = float(window.champAnswerTimer.take(key))
+    except Exception:
+        return
+    best = session_highlights["quickest_ms"]
+    if correct and took > 0 and (best is None or took < best):
+        session_highlights["quickest_ms"] = took
 
 
 def _note_highlights(plot, correct, prior_fail_run):
@@ -160,10 +183,12 @@ def _note_highlights(plot, correct, prior_fail_run):
         session_highlights["toughest_misses"] = prior_fail_run
 
 
-def session_highlights_text():
+def session_highlights_text(quickest=False):
     parts = []
     if session_highlights["best_combo"] >= 2:
         parts.append(f"best combo {session_highlights['best_combo']} in a row")
+    if quickest and session_highlights["quickest_ms"] is not None:
+        parts.append(f"quickest right answer {session_highlights['quickest_ms'] / 1000:.1f} s")
     if session_highlights["toughest_label"]:
         misses = session_highlights["toughest_misses"]
         parts.append(
@@ -174,7 +199,7 @@ def session_highlights_text():
 
 
 def _with_highlights(message):
-    extra = session_highlights_text()
+    extra = session_highlights_text(quickest=True)
     return f"{message} {extra}" if extra else message
 
 

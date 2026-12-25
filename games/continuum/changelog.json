@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-25",
+    "entry": "New: Night and fog: a new Light choice under the 3D city shows it at night with lanterns, low mist and a dark sky. Era sprints: play any one of the eight eras on its own from a fixed start, with no clock, and fill its tile with a bronze, silver or gold medal. Your own city is left untouched. Robot caretakers: from the Digital era you can commission and name robot helpers. Each takes a small job every season, and there are eight models to collect. Lantern Keeper: walk your city at street level and carry supplies to residents who need them. Each delivery lifts a stat, there are three callers each season, and nothing is timed. Arrow keys, buttons or walk-me-there all work."
+  },
+  {
+    "date": "2026-12-25",
+    "entry": "New ways to play on a computer and on a phone. Desktop: hover or right-click a building, WASD camera, Ctrl+K search, a docked log, local save slots, mission control and layouts (F1 to F3), and a Data window. Phone: a full-screen 3D city with pinch zoom and a tap sheet, four bottom tabs, swipeable era cards, pull then tick for the next season, a half-asleep mode, text and detail choices, and a flat map for older phones. Saves are unchanged."
+  },
+  {
+    "date": "2026-12-24",
+    "entry": "New: watch mode and strategy notes, both next to the other buttons at the top. Watch mode lets a copy of your settlement play itself slowly, for a second screen; your own game is not changed or saved over, and Stop or Escape ends it at once. Strategy notes are short tips that stay hidden until you ask for each one."
+  },
+  {
+    "date": "2026-12-24",
+    "entry": "A difficulty choice: Easy, Normal or Hard. Normal is the game as before. Easy adds a short method tip; Hard is the Hard Mode you already had in Settings. Old saves load as they were, and you can change your mind at any time."
+  },
+  {
     "date": "2026-10-11",
     "entry": "New: look at another settlement. Under Civic Planning there is a new \"Another settlement (anonymous)\" section: press Show another settlement and the game fetches one other player's settlement, drawn as a dashed line beside yours (sustainability score or people, your choice) with a one-line comparison such as \"At season 30 they had 41 people and a score of 62; you have 38 people and a score of 57.\" It is a comparison, not a ranking: nobody is named and nothing is ever stored in your save. You can hide it, or report one that looks wrong. To let others see yours, Settings has an optional, off-by-default switch (it needs an account) that shares only a list of numbers per season (season, era, people, score), with no name or save; switching it off removes it. If the server is unreachable you just get a plain message."
   },

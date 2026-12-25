@@ -414,6 +414,22 @@ def render():
                 unlock_button.innerText = f"Unlock ({skill['cost']})"
                 unlock_button.disabled = not runstate.skill_tree.can_unlock(skill_id)
 
+    _notify_views()
+
+
+def _notify_views():
+    """Tells the Desktop and phone view helpers (view-common.js) that the page was redrawn."""
+    try:
+        from js import window  # noqa: PLC0415 -- Pyodide-only, deliberately lazy
+    except ImportError:
+        return
+    update = getattr(window, "aftermathViewsUpdate", None)
+    if update is not None:
+        try:
+            update()
+        except Exception:
+            pass
+
 
 # Late binding: aftermath_tools calls render() but comes earlier in the module list, so it gets it from here.
 import aftermath_tools

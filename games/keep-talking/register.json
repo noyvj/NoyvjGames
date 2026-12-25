@@ -1,0 +1,201 @@
+{
+  "name": "Tern Locker",
+  "working_title": true,
+  "blurb": "A talk-it-out puzzle: one seat sees the panel, the other holds the manual. Join a friend by invite link, or play solo with a small bot. Nothing timed. Working title.",
+  "tags": [
+    "quick"
+  ],
+  "tag_labels": [
+    "Quick"
+  ],
+  "glow": "#8d9cf0",
+  "bg": [
+    "#1c2448",
+    "#0a0d1c"
+  ],
+  "status": "All 7 folder milestones complete (folder and slug keep-talking): you open the sealed Tern Locker with two halves of every puzzle, one seat seeing the panel and the other holding the manual; 36 jobs in six chapters with five module kinds (mooring lines, stamp keys, pressure dials, signal lamps, plate crossing), each proved to have one answer that needs both halves, invite links and short job codes with no server, a solo companion (Pim), Endless jobs, a Vault Wall, a hint ladder, three goals, 14 achievements, Easy/Normal/Hard, Desktop boot. Nothing is timed or lost and no luck is needed.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "dismiss_intro"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "practice"
+    },
+    {
+      "action": "step",
+      "by": 1
+    },
+    {
+      "action": "step",
+      "by": -1
+    },
+    {
+      "action": "module",
+      "i": 0
+    },
+    {
+      "action": "module",
+      "i": 1
+    },
+    {
+      "action": "module",
+      "i": 2
+    },
+    {
+      "action": "module",
+      "i": 3
+    },
+    {
+      "action": "module",
+      "i": 4
+    },
+    {
+      "action": "job",
+      "id": "c1j1"
+    },
+    {
+      "action": "job",
+      "id": "c2j3"
+    },
+    {
+      "action": "job",
+      "id": "c4j4"
+    },
+    {
+      "action": "job",
+      "id": "c6j6"
+    },
+    {
+      "action": "seat",
+      "mode": "solo",
+      "seat": "panel"
+    },
+    {
+      "action": "seat",
+      "mode": "solo",
+      "seat": "manual"
+    },
+    {
+      "action": "seat",
+      "mode": "pair",
+      "seat": "panel"
+    },
+    {
+      "action": "seat",
+      "mode": "pair",
+      "seat": "manual"
+    },
+    {
+      "action": "ask",
+      "q": "count"
+    },
+    {
+      "action": "ask",
+      "q": "line1"
+    },
+    {
+      "action": "ask",
+      "q": "clue1"
+    },
+    {
+      "action": "ask",
+      "q": "key1"
+    },
+    {
+      "action": "ask",
+      "q": "crack"
+    },
+    {
+      "action": "ask",
+      "q": "plate"
+    },
+    {
+      "action": "ask",
+      "q": "order"
+    },
+    {
+      "action": "ask",
+      "q": "safe"
+    },
+    {
+      "action": "ask",
+      "q": "row0"
+    },
+    {
+      "action": "ask",
+      "q": "zz"
+    },
+    {
+      "action": "answer",
+      "value": "1"
+    },
+    {
+      "action": "answer",
+      "value": "2"
+    },
+    {
+      "action": "answer",
+      "value": "3"
+    },
+    {
+      "action": "answer",
+      "value": "4"
+    },
+    {
+      "action": "answer",
+      "value": "5"
+    },
+    {
+      "action": "answer",
+      "value": "0,1,2"
+    },
+    {
+      "action": "answer",
+      "value": "123"
+    },
+    {
+      "action": "answer",
+      "value": "UURR"
+    },
+    {
+      "action": "answer",
+      "value": "anchor,bell,comet,drop"
+    },
+    {
+      "action": "answer",
+      "value": "x"
+    },
+    {
+      "action": "join",
+      "code": "C3J2",
+      "role": "manual"
+    },
+    {
+      "action": "join",
+      "code": "zz",
+      "role": "x"
+    },
+    {
+      "action": "code",
+      "code": "K7F2Q"
+    },
+    {
+      "action": "code",
+      "code": "zz"
+    }
+  ],
+  "smoke_steps": 200
+}

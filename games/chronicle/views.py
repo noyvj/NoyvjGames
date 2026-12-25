@@ -9,6 +9,7 @@ import decision as dc
 import myth as mq
 import puzzle as pz
 import review as rv
+import study
 import web as wb
 from setdata import KIND_LABELS, PURPOSES, VANTAGES, format_date, year_of
 from core import (CONFIDENCE_LABELS, HELP, LOAD_PROBLEMS, MODES, MODE_LABELS, S, SETS, SET_ORDER, STRENGTH_LABELS,
@@ -105,6 +106,128 @@ def _puzzle_view(sess):
         "all_placed": all(c is not None for c in sess["placement"]), "hints": bool(S["settings"]["hints"]),
         "min_gap_years": section["min_gap_years"],
     }
+
+
+def _ladder(sess):
+    """QI-54: nudge and hint for the timeline puzzle in play (shared/hint-ladder.js), or None once it is finished. The answer
+    rung carries no order itself: the page answers it with show_answer, so the usual "Show the answer" rule applies."""
+    if sess["status"] != "playing":
+        return None
+    cset, puz = _make_puzzle(sess)
+    years = [year_of(cset.events[e]) for e in puz.answer]
+    open_slots = [i for i in range(puz.size) if not sess["locked"][i]]
+    if not open_slots:
+        return None
+    first = open_slots[0]
+    span = max(years) - min(years)
+    nudge = ("Place the moment you are surest of first, then work outwards. These moments are spread over %s." %
+             ("less than a year" if span == 0 else "about %d year%s" % (span, "" if span == 1 else "s")))
+    hint = "\u201c%s\u201d belongs in place %d of %d, counting from the earliest." % (
+        cset.events[puz.answer[first]]["title"], first + 1, puz.size)
+    return {"id": "%s:%d" % (puz.code, puz.size - len(open_slots)), "nudge": nudge, "hint": hint,
+            "answer": "The whole order is now on the board, with its dates and sources. As with Show the answer, nothing is added to your archive."}
+
+
+def _rungs(ident, nudge, hint, answer):
+    return {"id": ident, "nudge": nudge, "hint": hint, "answer": answer}
+
+
+def _web_ladder():
+    sess = S["wsession"]
+    if sess is None or sess["status"] != "playing":
+        return None
+    cset, puz = _wpuzzle(sess)
+    left = [r for r in puz.relations if r not in sess["found"]]
+    if not left:
+        return None
+    rel = cset.relation_by_id[left[0]]
+    cause, effect = cset.events[rel["from"]]["title"], cset.events[rel["to"]]["title"]
+    nudge = "%d link%s still to find. A cause comes before its effect, so look at the earlier moments first." % (
+        len(left), "" if len(left) == 1 else "s")
+    return _rungs("web:%s:%d" % (puz.code, len(sess["found"])), nudge,
+                  "One thread ends at \u201c%s\u201d. Which earlier moment led to it?" % effect,
+                  "Every link of this puzzle is now shown (the next one was \u201c%s\u201d leading to \u201c%s\u201d). "
+                  "As with Show the links, nothing is added to your archive." % (cause, effect))
+
+
+def _myth_ladder():
+    sess = S["msession"]
+    if sess is None or sess["status"] != "playing":
+        return None
+    cset, puz = _mpuzzle(sess)
+    left = [i for i in range(puz.size) if not sess["locked"][i]]
+    if not left:
+        return None
+    cid = puz.tray[left[0]]
+    text, right = cset.claims[cid]["text"], puz.answer[cid]
+    wrong = next(b for b in mq.BINS if b != right)
+    return _rungs("myth:%s:%d" % (puz.code, left[0]),
+                  "Start with this statement: \u201c%s\u201d It does not belong in \u201c%s\u201d." % (text, CONFIDENCE_LABELS[wrong][0]),
+                  "It belongs in \u201c%s\u201d." % CONFIDENCE_LABELS[right][0],
+                  "Every statement is now in its bin, with its sources. As with Show the answer, nothing is added to your archive.")
+
+
+_ACCOUNT_NUDGES = {
+    "who": "Look at what the passage stresses, and ask who would have known that and cared about it.",
+    "kind": "A primary source comes from someone at the time; a secondary one looks back using other sources.",
+    "vantage": "Ask where the writer was: inside the event, watching it, or reading about it later.",
+    "purpose": "Ask what the writer wanted a reader to think or do afterwards.",
+    "left_out": "Set the passage beside the others: what do they mention that it does not?",
+}
+
+
+def _account_ladder():
+    sess = S["asession"]
+    if sess is None or sess["status"] != "playing":
+        return None
+    cset, puz = _apuzzle(sess)
+    left = [i for i in range(puz.size) if not sess["locked"][i]]
+    if not left:
+        return None
+    q = puz.questions[left[0]]
+    wrong = next(o for o in q["options"] if o != q["answer"])
+    label = lambda o: ac.option_label(cset, sess["account"], q["id"], o)
+    return _rungs("account:%s:%s" % (puz.code, q["id"]),
+                  "Question %d. %s" % (left[0] + 1, _ACCOUNT_NUDGES[q["id"]]),
+                  "On question %d, it is not \u201c%s\u201d." % (left[0] + 1, label(wrong))
+                  if len(q["options"]) > 2 else "On question %d, the passage\u2019s date and author settle it: check who wrote it and when." % (left[0] + 1),
+                  "Every answer is now filled in, with the sources. As with Show the answers, nothing is added to your archive.")
+
+
+def _review_ladder(cset):
+    if S["rfeedback"] is not None:
+        return None
+    prog, srs, day = _review_state(cset)
+    queue = rv.ready_questions(cset, prog, srs, day, REVIEW_LABELS, limit=1)
+    if not queue:
+        return None
+    key, q = queue[0]
+    labels = {o["id"]: o["label"] for o in q["options"]}
+    wrong = next(o for o in labels if o != q["answer"])
+    nudges = {"ev": "Think of another moment you have found from the same story, and whether this came before or after it.",
+              "my": "Ask who first recorded it, how long afterwards, and whether others agree.",
+              "ln": "Direct means one led straight to the other; contributing means it was one cause among several.",
+              "dc": "Think about what that person could have known at the time."}
+    kind = q["kind"]
+    hint = ("It is not \u201c%s\u201d." % labels[wrong]) if len(labels) > 2 else "Ask whether anything else was needed before the second thing could happen."
+    return _rungs("review:%s:%d" % (key, (srs.get(key) or rv.new_record())["asked"]), nudges[kind], hint,
+                  "The sources say: %s." % labels[q["answer"]].rstrip("."))
+
+
+def _mode_ladder(cset, sess):
+    """QI-54: the rungs for whatever board is up. Decision points have none: there is no right answer there."""
+    mode = _mode(cset)
+    if mode == "timeline":
+        return _ladder(sess)
+    if mode == "web":
+        return _web_ladder()
+    if mode == "myth":
+        return _myth_ladder()
+    if mode == "account":
+        return _account_ladder()
+    if mode == "review":
+        return _review_ladder(cset)
+    return None
 
 
 def _result_view(sess):
@@ -649,7 +772,7 @@ def _picker():
         found, total = _counts(set_id)
         out.append({"id": set_id, "title": cset.title, "status": cset.status, "status_label": cset.status_label,
                     "description": cset.meta.get("description", ""), "found": found, "total": total,
-                    "percent": HELP.percent(set_id)})
+                    "percent": HELP.percent(set_id), "claims": len(cset.claims), "sources": len(cset.sources)})
     return out
 
 
@@ -659,7 +782,7 @@ def _view():
         return {"game": "chronicle", "empty": True, "problems": list(LOAD_PROBLEMS), "sets": [], "settings": _settings_view()}
     cset = SETS[sess["set"]]
     found, total = _counts(cset.id)
-    return {
+    view = {
         "game": "chronicle", "empty": False, "problems": list(LOAD_PROBLEMS), "sets": _picker(),
         "set": {"id": cset.id, "title": cset.title, "status": cset.status, "status_label": cset.status_label,
                 "draft": cset.status != "reviewed", "description": cset.meta.get("description", ""),
@@ -671,8 +794,10 @@ def _view():
         "web": _web_board(cset), "myth": _myth_board(cset),
         "accounts": _account_chapter_views(cset), "decisions": _decision_chapter_views(cset),
         "account": _account_board(cset), "decision": _decision_board(cset), "review": _review_board(cset),
-        "day": S["day"],
+        "day": S["day"], "notes": study.notes_view(), "marks": study.marks_view(cset), "pins": study.pins_view(),
     }
+    view["ladder"] = _mode_ladder(cset, sess)    # after the boards above: they open the mode's session
+    return view
 
 
 def _settings_view():

@@ -3,6 +3,7 @@
 import copy
 
 import tide_runstate as runstate
+from tide_keep import keep_merge, load_harbour
 from tide_achievements import _earned_snapshot
 from tide_almanac import almanac_resync
 from tide_bridge import _clamped_int, _finite_number
@@ -16,7 +17,7 @@ from tide_readouts import GOALS
 from tide_renderer import render
 from tide_rules import (
     ADAPTATION_TIERS, BRACE_STEP, CATEGORIES, CHECKPOINT_FORESIGHT_LIMIT, CHESS_RUNOFF_LAG, CHRONICLE_LIMIT,
-    CITIZEN_SCIENCE_FACTS, COASTLINE_ROWS, CREW, CREW_MAX, DIVERSIFY_COST, DIVERSIFY_MAX_LEVEL,
+    CITIZEN_SCIENCE_FACTS, COASTLINE_COLS, COASTLINE_ROWS, CREW, CREW_MAX, DIVERSIFY_COST, DIVERSIFY_MAX_LEVEL,
     DOMINO_DISCOUNT_SEASONS, HERITAGE_LOST, HERITAGE_PROTECTED, HERITAGE_UNPROTECTED, LEDGER_KEYS,
     LEDGER_LIMIT, MARKET_KINDS, OUTPUT_MIX, POP_START, RETREAT_MAX_STEPS, SEA_SCENARIOS,
     SETTLEMENT_NAME_MAX, SNAPSHOT_LIMIT, STORM_RESULT_TIERS, WORKSHOP_DEFAULTS,
@@ -95,7 +96,12 @@ def _load_sister(data):
         runstate.state.sister_net_funds = float(net)
 
 
+stop_watching = None  # tide_watch fills this in: loading a save always lands in the real game (QI-56)
+
+
 def load_state(data):
+    if runstate.watch_active:
+        stop_watching()
     if not isinstance(data, dict):
         _autosave_info["load_failed"] = True  # D-11: the restore panel opens itself
         return False
@@ -326,11 +332,22 @@ def load_state(data):
         for item in saved_crew:
             if item in CREW and item not in runstate.state.crew and len(runstate.state.crew) < CREW_MAX:
                 runstate.state.crew.append(item)
+    load_harbour(runstate.state, data.get("harbour"))  # harbour works: absent or bad means all defaults
+    keep_merge(data.get("keep"))
     saved_reef = data.get("reef")  # GD-7: anything but a list of REEF_TILES whole numbers from -1 to 3 leaves an empty reef
     runstate.state.reef = [0] * REEF_TILES
     if (isinstance(saved_reef, list) and len(saved_reef) == REEF_TILES
             and all(isinstance(t, int) and not isinstance(t, bool) and REEF_BLEACHED <= t <= REEF_MAX_STAGE for t in saved_reef)):
         runstate.state.reef = list(saved_reef)
+    saved_plan = data.get("coast_plan")  # the harbour map: anything that is not [0-7, "wall" or "wetland"] is dropped
+    runstate.state.coast_units = []
+    if isinstance(saved_plan, list):
+        owned = _clamped_int(runstate.state.capacity.get("adaptation"), 0, 10**4)
+        runstate.state.coast_units = [
+            [u[0], u[1]] for u in saved_plan[:owned]
+            if isinstance(u, list) and len(u) == 2 and type(u[0]) is int and 0 <= u[0] < COASTLINE_COLS
+            and u[1] in ("wall", "wetland")
+        ]
     saved_catch = data.get("catch")  # GD-13: unknown species ids are dropped
     runstate.state.catch_species = []
     if isinstance(saved_catch, list):
@@ -384,6 +401,15 @@ def load_state(data):
             ]
         if isinstance(now, list) and len(now) == 3:
             runstate.state.buys_now = [_clamped_int(n, 0, 10**4) for n in now]
+
+    saved_income = data.get("income_log")  # absent in older saves: those seasons read "not recorded"
+    runstate.state.income_log = []
+    if isinstance(saved_income, list):
+        runstate.state.income_log = [
+            [_clamped_int(row[0], 1, 10**6), float(row[1])] for row in saved_income[-LEDGER_LIMIT:]
+            if isinstance(row, list) and len(row) == 2 and isinstance(row[1], (int, float))
+            and not isinstance(row[1], bool) and 0 <= row[1] < 1e12
+        ]
 
     # D8's flash-tracking global and the achievements toast-diffing
     # baseline both need to resync to the just-loaded state before

@@ -143,7 +143,7 @@ def test_every_open_clue_offers_a_hint_button(game_env):
     m.tick()
     _open(game_env)
     buttons = [e for e in game_env.elements["charter-panel"].descendants()
-               if getattr(e, "tagName", "") == "BUTTON" and e.innerText == "Show a hint"]
+               if getattr(e, "tagName", "") == "BUTTON" and e.innerText == "Hint"]
     assert len(buttons) == 6
 
 

@@ -1,11 +1,14 @@
 """The region picture (building counts and heights, building pop animation, strain heartbeat), the pending pipeline and small DOM helpers (_pulse, _set_pressed)."""
 
+import json
+
 from js import document, setTimeout
 from pyodide.ffi import create_proxy
 
 import drift_runstate as runstate
 from drift_model_region import region
 from drift_rules import pending_age_bands, pending_pipeline_text
+from drift_trendgraph import wellbeing_band
 
 
 def render_pending_pipeline():
@@ -113,6 +116,37 @@ def strain_consequence_message(region_state):
     return STRAIN_LEVEL_CONSEQUENCE[region_state.strain_level()]
 
 
+# I-7: the numbers the Desktop Town view draws (townview.js, pc.html only). Reads only; nothing here changes the game.
+def townview_data():
+    return json.dumps(town_numbers(region))
+
+
+def town_numbers(state):
+    """The same numbers for any region (the neighbouring district too)."""
+    return {
+        "round": state.round_number,
+        "housing": state.capacity["housing"],
+        "services": state.capacity["services"],
+        "infrastructure": state.capacity["infrastructure"],
+        "community": state.community_spaces,
+        "total_arrivals": state.total_arrivals,
+        "covered": min(state.total_arrivals, state.total_capacity() + state.coverage_bonus()),  # what strain counts
+        "last_arrivals": state.arrivals_log[-1] if state.arrivals_log else 0,
+        "strain": state.strain_level(),
+    }
+
+
+def push_townview():
+    """Hands the numbers to the page's optional hook (window.driftTownView); the Classic page has none."""
+    try:
+        from js import window  # noqa: PLC0415 -- Pyodide-only, deliberately lazy
+    except ImportError:
+        return
+    hook = getattr(window, "driftTownView", None)
+    if hook is not None:
+        hook(townview_data())
+
+
 # I15 -- lightweight, reusable pulse feedback: adds a CSS animation class
 # to an element for a fixed short duration, then removes it. Same
 # setTimeout+create_proxy technique as Herd's F19 _pulse()/this file's
@@ -135,3 +169,17 @@ def _set_pressed(button, on):
         button.classList.add("active")
     else:
         button.classList.remove("active")
+
+
+def phone_view_json():
+    """R4-DRMO: what the phone view (phone.js) cannot read off the page: the last ten rounds of the three gauges,
+    how many people arrive next compared with last round, and the one word for how the region feels."""
+    logged = [entry for entry in region.subscore_log[-10:] if isinstance(entry, dict)]
+    arriving = round(region.arrivals_this_round())
+    before = round(region.arrivals_log[-1]) if region.arrivals_log else arriving
+    return json.dumps({
+        "history": {key: [round(entry.get(key, 0)) for entry in logged] for key in ("service", "economy", "cohesion")},
+        "arriving": arriving,
+        "trend": "up" if arriving > before else "down" if arriving < before else "steady",
+        "word": wellbeing_band(region.wellbeing_score()),
+    })

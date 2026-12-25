@@ -1,0 +1,40 @@
+{
+  "windows": [
+    ["log-panel", "log-toggle-button", "Glitch Log"],
+    ["achievements-panel", "achievements-toggle-button", "Achievements"],
+    ["changelog-panel", "changelog-toggle-button", "What's New"],
+    ["settings-panel", "settings-toggle-button", "Settings"],
+    ["info-page-panel", "info-page-toggle-button", "About Glitch Hunter"]
+  ],
+  "toolbar": {
+    "icons": [
+      ["log-toggle-button", "📓"],
+      ["achievements-toggle-button", "🏆"],
+      ["settings-toggle-button", "⚙️"]
+    ],
+    "menu": [
+      {"heading": "Help", "ids": ["tutorial-restart-button", "info-page-toggle-button", "credits-link"]},
+      {"heading": "Records", "ids": ["changelog-toggle-button"]}
+    ]
+  },
+  "composites": [],
+  "adopt": [],
+  "zones": {
+    "topbar": [".hub-back-link", "h1", ".game-toolbar"],
+    "stagebar": ["#stats", "#toast"],
+    "stage": ["#room-panel"],
+    "side": ["#hint-box", "#rooms-panel", "#difficulty-panel", "#goals", "#wall-panel"],
+    "hidden": [".tagline"]
+  },
+  "readouts": [],
+  "side_label": "Hints, rooms, goals and the Defect Wall",
+  "hints": [
+    ["Arrows", "Move"],
+    ["G", "Grab or put down"],
+    ["R", "Reset the room"],
+    ["[ ]", "Change room"],
+    ["Esc", "Close / Menu"],
+    ["?", "All shortcuts"]
+  ],
+  "notify": null
+}

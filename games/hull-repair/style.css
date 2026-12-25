@@ -83,6 +83,8 @@ html[data-reduced-motion="true"] .stat-value.bump, html[data-effects="off"] .sta
 .line-chips .state { color: var(--muted); }
 .board-holder { max-width: 34rem; margin: 0.4rem auto; touch-action: none; user-select: none; -webkit-user-select: none; border-radius: 10px; }
 .board-holder svg { display: block; width: 100%; height: auto; max-height: 62vh; touch-action: none; }
+.zoom-bar.board-zoom-bar { display: none; }
+@media (max-width: 700px) { .zoom-bar.board-zoom-bar { display: flex; } }
 .board-line { text-align: center; min-height: 1.4em; }
 .edit-buttons { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; }
 .result-card { border: 2px solid var(--ok); border-radius: 12px; padding: 0.5rem 0.8rem; margin: 0.5rem 0; background: var(--surface); text-align: center; }
@@ -134,6 +136,8 @@ html[data-effects="off"] .hr-line.hr-joined .hr-pipe { filter: none; }
 .hr-over-pipe { fill: none; stroke: var(--lc); stroke-width: 15; stroke-linecap: butt; }
 .hr-ghost { fill: none; stroke: var(--lc); stroke-width: 9; stroke-dasharray: 3 8; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; }
 .hr-dot { fill: var(--muted); opacity: 0.55; }
+.hr-lock-body { fill: var(--surface); stroke: var(--text); stroke-width: 2.5; }
+.hr-lock-bow { fill: none; stroke: var(--text); stroke-width: 3; }
 html[data-dots="off"] .hr-dot { display: none; }
 .hr-cursor { fill: none; stroke: var(--focus); stroke-width: 3; stroke-dasharray: 6 3; pointer-events: none; }
 .hr-board text, .hr-board polygon, .hr-board path, .hr-board polyline, .hr-board circle, .hr-board rect { pointer-events: none; }
@@ -161,6 +165,21 @@ html[data-dots="off"] .hr-dot { display: none; }
   .board-holder svg { max-height: 56vh; }
 }
 
+/* R4-HRMO-4: the phone's vertical scroll of decks, each room with a small picture to tap. */
+.map-show { display: none; }
+.deck-jump { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.4rem 0; }
+.deck-jump button { min-height: 44px; font-size: 0.8rem; padding: 0.2rem 0.6rem; }
+.room-thumb { display: block; width: 100%; max-width: 8rem; aspect-ratio: 1; margin: 0 auto 0.2rem; }
+.room-thumb svg { display: block; width: 100%; height: 100%; }
+.hr-thumb-floor { fill: var(--floor-a); }
+@media (max-width: 640px) {
+  html:not([data-layout="pc"]) .map-show { display: block; margin: 0.4rem auto; min-height: 44px; }
+  html:not([data-layout="pc"]) #rooms-panel:not(.show-map) .map-holder,
+  html:not([data-layout="pc"]) #rooms-panel:not(.show-map) .map-readout,
+  html:not([data-layout="pc"]) #rooms-panel:not(.show-map) .map-zoom-bar { display: none; }
+  html:not([data-layout="pc"]) .room-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 /* Goals: three at a time, always in view. */
 .goals { background: var(--panel-fill); border: 1px solid var(--line); border-radius: 12px; padding: 0.4rem 0.7rem; margin: 0.5rem 0; font-size: 0.85rem; }
 .goals-list { list-style: none; margin: 0.2rem 0 0; padding: 0; display: grid; gap: 0.2rem; }
@@ -181,6 +200,10 @@ html[data-dots="off"] .hr-dot { display: none; }
 .hr-map { display: block; width: 100%; height: auto; }
 .hr-hull { fill: var(--surface); stroke: var(--frame); stroke-width: 3; stroke-dasharray: 2 6; }
 .hr-hull-1 { stroke-dasharray: 8 5; } .hr-hull-2 { stroke-dasharray: 16 4; stroke: var(--edge); } .hr-hull-3 { stroke-dasharray: none; stroke: var(--accent); stroke-width: 4; }
+.map-holder.zoomed { touch-action: none; cursor: grab; }
+.map-readout { text-align: center; min-height: 1.4em; margin: 0.2rem 0; }
+.zoom-bar { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; margin: 0.3rem 0; }
+.zoom-bar button { min-height: 44px; min-width: 44px; }
 .hr-deck-name { font: 700 11px system-ui, sans-serif; fill: var(--text); }
 .hr-deck-count { font: 10px system-ui, sans-serif; fill: var(--muted); }
 .hr-room { cursor: pointer; }

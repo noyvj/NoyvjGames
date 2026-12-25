@@ -1,10 +1,11 @@
-"""Lexis -- the Contact report shown after contact with planet 3.
+"""Lexis -- the Contact report shown after contact with planets 2 and 3.
 
 The one place the game says, after the fact, what each sign really means and which notebook entries were
 right. Everything is computed from the state and the true language data (never stored), so it cannot
 disagree with the engine. During play the notebook is never marked; this is the closing account.
 """
 
+from answers import how_many, tally_truth, turning_truth
 from bridge import MARKERS
 from compound import COMPONENTS
 from pulse import PULSE
@@ -43,6 +44,30 @@ def _bridge_lines():
     ]
 
 
+# The farther worlds join the report only once their own contact is made, so it never gives them away early.
+FAR = (("tally", "Planet 4: the tally moon", tally_truth, [
+    "A number is one or two signs. The five signs stand for nothing, one, two, three and four.",
+    "A place is worth five times the one before it, and the smallest place comes first, the other way "
+    "round from planet 1.",
+]), ("turning", "Planet 5: the turning world", turning_truth, [
+    "A sign is two shapes and then a number. In front the three shapes name water, grain and fire.",
+    "Behind, the same three shapes mean add, take away and set to exactly that many.",
+]))
+
+
+def _far_rows(state, scenes_total):
+    rows = []
+    for key, name, truth, learned in FAR:
+        if not state.contact.get(key):
+            continue
+        entries = getattr(state, key + "_notebook").entries
+        rows.append({"planet": key, "name": name, "learned": list(learned),
+                     "transmissions": getattr(state, key + "_scenes_seen"), "transmissions_total": scenes_total[key],
+                     "sent": len(getattr(state, key + "_spoken")), "written": len(entries),
+                     "right": how_many(entries, list(entries), truth)})
+    return rows
+
+
 def _notebook_row(planet, notebook, truth, scenes_seen, scenes_total, spoken):
     written = len(notebook.entries)
     right = notebook.confirm(list(notebook.entries), truth=truth)
@@ -52,8 +77,8 @@ def _notebook_row(planet, notebook, truth, scenes_seen, scenes_total, spoken):
 
 def build(state, achievements_view, scenes_total):
     """The report as plain data. `scenes_total` maps planet to its curriculum length; `achievements_view` is
-    achievements.view(...). Returns None until contact with planet 3."""
-    if not state.contact.get("bridge"):
+    achievements.view(...). Returns None until contact with planets 2 and 3."""
+    if not (state.contact.get("compound") and state.contact.get("bridge")):
         return None
     pulse_truth = state.notebook.truth
 
@@ -73,10 +98,11 @@ def build(state, achievements_view, scenes_total):
     }
     lines = {"pulse": _pulse_lines(), "compound": _compound_lines(), "bridge": _bridge_lines()}
     planets = [dict(rows[key], name=name, learned=lines[key]) for key, name in PLANETS]
+    planets += _far_rows(state, scenes_total)
     earned = [a for a in achievements_view if a["earned"]]
     return {
         "planets": planets,
-        "totals": {key: sum(row[key] for row in rows.values()) for key in ("transmissions", "sent", "written", "right")},
+        "totals": {key: sum(row[key] for row in planets) for key in ("transmissions", "sent", "written", "right")},
         "achievements": [{"label": a["label"], "description": a["description"]} for a in earned],
         "achievements_total": len(achievements_view),
     }

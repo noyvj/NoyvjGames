@@ -116,7 +116,7 @@ def test_panel_shows_board_and_swap_button_with_a_text_cost(game_env):
     _open(game_env)
     joined = "\n".join(_texts(game_env.elements["charter-panel"]))
     assert "Mission Board" in joined and "Run Earth with 5 Auto-Miners" in joined
-    assert _buttons(game_env, "Swap for another mission (100 Iron)")
+    assert _buttons(game_env, "Swap (100 Iron)")
 
 
 def test_panel_click_reroll_works_through_the_delegated_handler(game_env):
@@ -136,7 +136,7 @@ def test_toggle_label_counts_stamps_and_hides_the_panel(game_env):
     m.tick()
     assert "(0/15)" in toggle.innerText
     _open(game_env)
-    assert game_env.elements["charter-panel"].hidden is False and toggle.innerText.startswith("Hide Charter")
+    assert game_env.elements["charter-panel"].hidden is False and toggle.getAttribute("aria-expanded") == "true"
     _open(game_env)
     assert game_env.elements["charter-panel"].hidden is True
 
@@ -283,7 +283,7 @@ def test_panel_send_button_and_rings_on_the_overview(game_env):
     m = game_env.module
     game_env.earth["resource_count"] = 700
     _open(game_env)
-    buttons = _buttons(game_env, "Send what you can")
+    buttons = _buttons(game_env, "Send")
     assert buttons and any(not b.disabled for b in buttons)
     game_env.panel_click("charter-panel", action="send", project="orbital_mirror", planet="Earth")
     assert m.megaproject_progress["orbital_mirror"]["Earth"] == 700

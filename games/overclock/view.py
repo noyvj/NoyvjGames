@@ -4,7 +4,7 @@ import skill_tree
 from content import CONTENT
 from engine import CHARGE, ID, MELT_LIMIT, OFF, Fight
 from run import COOL_LIMIT, MAX_COPIES, MEDAL_NAMES, MEDALS
-from words import intent_long, intent_text, name_of, turn_lines
+from words import intent_long, intent_text, name_of, turn_lines, turn_targets
 
 
 def slot_rows(slots, fight=None):
@@ -34,6 +34,7 @@ def slot_rows(slots, fight=None):
 def forecast(fight, overclock):
     """What firing right now would do: the numbers and one plain sentence."""
     trial = fight.clone()
+    trial.peak_heat = trial.heat                # so that afterwards it holds the highest heat of this turn alone
     log = []
     trial.fire(overclock, log)
     dealt = sum(number for kind, number, _d in log if kind == "hit")
@@ -51,7 +52,7 @@ def forecast(fight, overclock):
         parts.append("MELTDOWN")
     if trial.outcome == "lost":
         parts.append("you lose")
-    return {"text": ", ".join(parts) + ".", "dealt": dealt, "taken": taken, "heat": trial.heat, "peak": peak,
+    return {"text": ", ".join(parts) + ".", "dealt": dealt, "taken": taken, "heat": trial.heat, "peak": peak, "top": trial.peak_heat,
             "melt": melt, "wins": trial.outcome == "won", "loses": trial.outcome == "lost"}
 
 
@@ -78,9 +79,10 @@ def run_view(run, intents_shown):
         "meltdowns": run.meltdowns + (fight.meltdowns if fight and run.phase == "fight" else 0),
         "slots": slot_rows(preview.ring, fight),
         "swaps_left": preview.swaps_max - preview.swaps_used, "swaps_max": preview.swaps_max,
+        "can_undo": run.phase == "fight" and bool(run.swapped),
         "intents": [{"kind": k, "value": v, "text": intent_text(k, v, preview.ring), "long": intent_long(k, v)}
                     for k, v in preview.intents(intents_shown)],
-        "log": turn_lines(run.log),
+        "log": turn_lines(run.log), "log_targets": turn_targets(run.log),
     }
     if run.phase == "fight":
         top = preview.ring[0]
