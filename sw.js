@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 218;
+const SW_VERSION = 219;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -3268,7 +3268,7 @@ self.addEventListener("activate", (event) => {
 // Same-origin requests are NETWORK-FIRST (and bypass the browser's own HTTP cache, see the
 // fetch below): try the network (bounded by a
 // timeout), refresh the cache with any good response, and fall back to the
-// cached copy only when offline / slow / erroring. This is what fixes the
+// cached copy only when offline / slow / erroring (a server error, 500 and up). This is what fixes the
 // old "reload twice after a deploy" trap -- the previous stale-while-
 // revalidate strategy always served the *old* cached copy first, so a
 // returning player saw the previous version until their next load.
@@ -3321,6 +3321,16 @@ function runtimeResponse(event) {
   );
 }
 
+// Offline, and nothing is cached under this exact address: a link with a query (an invite, a run code,
+// ?debug=1) or a folder address still gets the page that is cached without it.
+function cachedPageFor(cache, request) {
+  const url = new URL(request.url);
+  if (url.pathname.endsWith("/")) url.pathname += "index.html";
+  url.search = "";
+  url.hash = "";
+  return cache.match(request, { ignoreSearch: true }).then((hit) => hit || cache.match(url.href));
+}
+
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET" || request.headers.has("range")) return;
@@ -3349,16 +3359,24 @@ self.addEventListener("fetch", (event) => {
         // changed). Without it the browser's HTTP cache answered first: GitHub Pages sends
         // max-age=600, so a fresh deploy could stay invisible for ten minutes even though this
         // worker is "network-first" (and a local dev server's heuristic caching did the same).
-        const fromNetwork = fetch(request, { cache: "no-cache" }).then((response) => {
-          if (cacheable(response)) cache.put(request, response.clone());
-          return response;
-        });
+        const fromNetwork = fetch(request, { cache: "no-cache" });
+        // waitUntil: a slow response can arrive after the cached copy was served, and must still be stored.
+        event.waitUntil(
+          fromNetwork.then((response) => (cacheable(response) ? cache.put(request, response.clone()) : null))
+            .catch(() => null)
+        );
         const timeout = new Promise((_, reject) =>
           setTimeout(() => reject(new Error("timeout")), NETWORK_TIMEOUT_MS)
         );
-        return Promise.race([fromNetwork, timeout]).catch(() =>
-          cache.match(request).then((cached) => cached || fromNetwork)
-        );
+        return Promise.race([fromNetwork, timeout])
+          .then((response) => response.status >= 500
+            ? cache.match(request).then((cached) => cached || response)
+            : response)
+          .catch(() => cache.match(request).then((cached) => cached || fromNetwork.catch((error) =>
+            cachedPageFor(cache, request).then((page) => {
+              if (page) return page;
+              throw error;
+            }))));
       })
     );
     return;
