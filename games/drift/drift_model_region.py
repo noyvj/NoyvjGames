@@ -147,6 +147,7 @@ class RegionState:
         self.lucky_enabled = False  # GI-16
         self.lucky_homes = 0  # free Housing builds received (not counted as invested)
         self.lucky_last = None  # [round, kind] of the latest windfall, for the message (not saved)
+        self.last_spend = None  # DR-8: (what, funds) of the latest purchase this round (not saved)
         self.mentor = None  # GI-28: the past run being followed ({"name", "thriving", "build", "curve"}) or None
         self.decision_log = []  # GI-10: [round, verb, argument, count] per decision, for the What-if replay
         # I1/I7: people pushed on from a neighbouring region in critical
@@ -532,6 +533,7 @@ class RegionState:
         self.lucky_last = [self.round_number, kind]
 
     def _record_spend(self, key, amount):
+        self.last_spend = (key, amount)
         self.spend_by_type[key] += amount
         self.round_spend[key] += amount
         self.round_buys += 1
@@ -853,6 +855,7 @@ class RegionState:
         del self.ledger[:-LEDGER_MAX_ENTRIES]
         self.round_spend = {key: 0.0 for key in SPEND_KEYS}
         self.round_buys = 0
+        self.last_spend = None
         self.town_log.append([
             completed_round, self.capacity["housing"], self.capacity["services"], self.capacity["infrastructure"],
             self.community_spaces, round(self.total_arrivals, 2),

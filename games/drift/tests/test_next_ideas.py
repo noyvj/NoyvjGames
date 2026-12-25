@@ -215,3 +215,24 @@ def test_reset_round_leaves_the_systems_and_the_shape_as_chosen(game_env):
     game_env.invest("housing")
     assert m.reset_round()
     assert region.civics["volunteers"] and region.civics["shape"] == "waves"
+
+
+# ---- DR-8: the opportunity line ----
+
+
+def test_after_a_purchase_a_line_names_what_the_money_could_have_bought(game_env):
+    m, region = game_env.module, game_env.region
+    line = m.document.getElementById("opportunity-line")
+    m.render()
+    assert line.hidden
+    game_env.invest("infrastructure")
+    assert line.innerText.startswith("The 25 funds just spent on Infrastructure could instead have bought 1 Housing")
+    assert "1 Integration Services (+8 capacity)" in line.innerText
+    game_env.advance_round()
+    assert line.hidden
+    game_env.invest("housing")
+    assert m.reset_round()
+    m.render()
+    assert line.hidden
+    region.last_spend = ("realloc", 10.0)
+    assert "could not have paid" in m.opportunity_text()

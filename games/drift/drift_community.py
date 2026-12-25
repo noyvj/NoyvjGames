@@ -6,7 +6,10 @@ from js import document
 from drift_assist import tag_opt_in_run
 from drift_civics import ARRIVAL_SHAPES, PARTNERS, end_partner, set_shape, sign_partner
 from drift_model_region import region
-from drift_rules import STRAIN_LEVEL_THRESHOLDS, THRIVING_WELLBEING_SCORE
+from drift_rules import (
+    CAPACITY_LABEL, CAPACITY_PER_INVESTMENT, CAPACITY_TYPES, INVEST_COST, POLICY_BASE_COST, STRAIN_LEVEL_THRESHOLDS,
+    THRIVING_WELLBEING_SCORE,
+)
 
 
 def shape_picker_html():
@@ -164,6 +167,33 @@ def groups_html():
     )
 
 
+# ---- DR-8: what the same money could have bought instead ----
+SPEND_NAMES = {
+    "housing": "Housing", "services": "Integration Services", "infrastructure": "Infrastructure",
+    "policy": "a policy level", "realloc": "moving capacity", "community": "Community Spaces",
+}
+
+
+def opportunity_text():
+    """One plain sentence about the latest purchase of this round, or ""."""
+    if region.last_spend is None:
+        return ""
+    key, amount = region.last_spend
+    options = []
+    for capacity_type in CAPACITY_TYPES:
+        count = int(amount // INVEST_COST[capacity_type])
+        if capacity_type != key and count:
+            built = count * CAPACITY_PER_INVESTMENT[capacity_type]
+            options.append(f"{count} {CAPACITY_LABEL[capacity_type]} (+{built:.0f} capacity)")
+    if key != "policy" and amount >= POLICY_BASE_COST:
+        options.append("a level of one policy")
+    spent = f"The {amount:.0f} funds just spent on {SPEND_NAMES[key]}"
+    if not options:
+        return f"{spent} could not have paid for any capacity on its own."
+    listed = options[0] if len(options) == 1 else f"{', '.join(options[:-1])} or {options[-1]}"
+    return f"{spent} could instead have bought {listed}."
+
+
 def _fill(element_id, html):
     element = document.getElementById(element_id)
     element.innerHTML = html
@@ -176,6 +206,9 @@ def render_community():
     groups = groups_html()
     _fill("coda-groups", groups)
     _fill("report-groups", groups)
+    line = document.getElementById("opportunity-line")
+    line.innerText = opportunity_text()
+    line.hidden = line.innerText == ""
     spoken = voices_html()
     document.getElementById("voices-body").innerHTML = spoken
     document.getElementById("voices-box").hidden = not spoken

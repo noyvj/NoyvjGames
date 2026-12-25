@@ -259,6 +259,7 @@ def load_state(data):
     load_legacy(data)
     load_mentor(data)
     load_civics(region, data)
+    region.last_spend = None
     load_slots(data)  # I-6
     _after_load_batch3()
     autopilot_log.clear()
