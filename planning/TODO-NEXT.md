@@ -1,6 +1,6 @@
 # Next TODO list (from the Round 4 ideas, started 2026-10-12)
 
-**Progress: 816/997 items checked off (81.8%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
+**Progress: 822/997 items checked off (82.4%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
 
 How it is built: one section per Round 4 section on the ideas sheet (`planning/IMPROVEMENT-IDEAS-ROUND-4.md`), in the sheet's order, ids `R4-<section code>-<number>`. Only ideas you answered "yes" to are items, with your note where you wrote one. A section that is not fully answered keeps its heading and ends with one item to add the rest once you have answered them. "No" answers are dropped (listed under the heading); "later" answers are parked in `planning/LATER.md`.
 
@@ -10,6 +10,7 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 
 | Section | Done | % | |
 |---|---:|---:|---|
+| PC. Canopy: made for you | 27/30 | 90% | █████████░ |
 | DR. Drift: general ideas | 9/10 | 90% | █████████░ |
 | CLP. Chronicle: made for you | 24/28 | 86% | █████████░ |
 | PA. Aftermath: made for you | 6/7 | 86% | █████████░ |
@@ -17,9 +18,7 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | PT. Thaw: made for you | 5/6 | 83% | ████████░░ |
 | PL. Loop: made for you | 5/6 | 83% | ████████░░ |
 | PU. Signal: made for you | 5/6 | 83% | ████████░░ |
-| PC. Canopy: made for you | 24/30 | 80% | ████████░░ |
 | CHMG. Le Champ de Mots: minigame ideas by week | 4/5 | 80% | ████████░░ |
-| CA. Canopy: general ideas | 11/14 | 79% | ████████░░ |
 | PI. Tide: made for you | 23/30 | 77% | ████████░░ |
 | PD. Drift: made for you | 5/7 | 71% | ███████░░░ |
 | PH. Herd: made for you | 4/6 | 67% | ███████░░░ |
@@ -55,8 +54,8 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | OCP. Overclock: made for you | 0/1 | 0% | ░░░░░░░░░░ |
 | AU. Sound | 0/1 | 0% | ░░░░░░░░░░ |
 | Y8. Carried over: site search listing | 0/1 | 0% | ░░░░░░░░░░ |
-| **Done: 59 sections at 100%** (SO, PS, SOPC, SOMO, CAPC, CAMO, GR, PG, GRPC, GRMO, TI, TIPC, TIMO, AFPC, AFMO, HEPC, HEMO, THPC, THMO, LOPC, LOMO, DRPC, DRMO, TEPC, TEMO, COPC, COMO, PN, CHPC, CHMO, SIPC, SIMO, PX, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, CLPC, CLMO, UNPC, UNMO, LLPC, LLMO, OCPC, OCMO, LGPC, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 681/681 | 100% | ██████████ |
-| **All sections** | **816/997** | **81.8%** | ████████░░ |
+| **Done: 60 sections at 100%** (SO, PS, SOPC, SOMO, CA, CAPC, CAMO, GR, PG, GRPC, GRMO, TI, TIPC, TIMO, AFPC, AFMO, HEPC, HEMO, THPC, THMO, LOPC, LOMO, DRPC, DRMO, TEPC, TEMO, COPC, COMO, PN, CHPC, CHMO, SIPC, SIMO, PX, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, CLPC, CLMO, UNPC, UNMO, LLPC, LLMO, OCPC, OCMO, LGPC, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 695/695 | 100% | ██████████ |
+| **All sections** | **822/997** | **82.4%** | ████████░░ |
 
 <!-- PROGRESS-CHART:END -->
 
@@ -220,9 +219,9 @@ Dropped (you said no): SOMO-9.
 15 ideas on the sheet: 14 yes, 1 no, 0 later, 0 not answered yet.
 Dropped (you said no): CA-15.
 
-- [ ] R4-CA-1: (big) Add a river across the forest: plots next to the water grow faster, and clearing upstream plots dries out the ones downstream. You see how one decision travels across the map. [needs you]
-- [ ] R4-CA-2: (big) Add access roads: clearing plots that touch a road is cheaper, but each road splits the forest and lowers wildlife counts on both sides. You get a real spatial trade-off to plan around. [needs you]
-- [ ] R4-CA-3: (big) Add natural regrowth: a bare plot beside three or more mature plots slowly recovers for free, with visible drifting seeds. You see that protecting an intact core helps the whole forest heal. [needs you]
+- [x] R4-CA-1: (big) Add a river across the forest: plots next to the water grow faster, and clearing upstream plots dries out the ones downstream. You see how one decision travels across the map. [needs you]
+- [x] R4-CA-2: (big) Add access roads: clearing plots that touch a road is cheaper, but each road splits the forest and lowers wildlife counts on both sides. You get a real spatial trade-off to plan around. [needs you]
+- [x] R4-CA-3: (big) Add natural regrowth: a bare plot beside three or more mature plots slowly recovers for free, with visible drifting seeds. You see that protecting an intact core helps the whole forest heal. [needs you]
 - [x] R4-CA-4: (big) Add two new regions, a boreal forest and a tropical rainforest, each with its own growth speed, wildlife list and one main real-world cause of loss with a named source. You get fresh maps to replay with different rhythms. [Claude: design]
 - [x] R4-CA-5: (small) Add a meadow strip option for a cleared plot: a cheap, quick habitat that earns a little biodiversity but little timber value. You get a middle path between clearing and full replanting. [local AI: yes]
 - [x] R4-CA-6: (small) Add a paint tool: pick Clear, Replant or Adopt, then drag across many plots to apply it. Big forests become quick to manage. [local AI: yes]
@@ -239,18 +238,18 @@ Dropped (you said no): CA-15.
 
 30 ideas on the sheet: 30 yes, 0 no, 0 later, 0 not answered yet.
 
-- [ ] R4-PC-1: (big) Add wildlife rescue: when you clear a plot, displaced animals appear and you can carry them to a mature plot by tapping both, earning a shelter badge for each species. This is a gentle healer role with no failure state. [needs you]
+- [x] R4-PC-1: (big) Add wildlife rescue: when you clear a plot, displaced animals appear and you can carry them to a mature plot by tapping both, earning a shelter badge for each species. This is a gentle healer role with no failure state. [needs you]
 - [x] R4-PC-2: (big) Add a Night Forest look: a dark low-poly version of the grid where fireflies, owls and bats appear and eight new night animals join the wildlife log. It gives you a moody look and a new collection to complete. [Claude: look and animals]
 - [x] R4-PC-3: (small) Add a Quiet Grove calm mode: no requests, no events, just tending and watching the forest grow, with the same progress counting toward your totals. It is a relaxed mode where progress can never be lost. [local AI: yes]
 - [ ] R4-PC-4: (big) Add a Dome Garden level set on Mars: the same forest rules with thin soil, a sealed dome and strange hardy wildlife. It brings your space and science fiction taste into the forest. [needs you]
 - [x] R4-PC-5: (big) Add a Valley Map where each short forest you finish (about five minutes) restores one patch of a large painted valley, and the full map shows every patch. Short wins build one bigger picture you can see. [Claude: painted art]
 - [ ] R4-PC-6: (big) Add three ways to master the forest (Ranger, Naturalist, Planner), each with its own list of goals and badge so you can reach 100% in different ways. This gives you the many-ways-to-play feel. [needs you]
-- [ ] R4-PC-7: (big) Add forest fog: unexplored plots start hidden in mist and clear as you tend their neighbours, though fog never stops play. This follows your dark foggy-forest taste and exploration. [needs you]
+- [x] R4-PC-7: (big) Add forest fog: unexplored plots start hidden in mist and clear as you tend their neighbours, though fog never stops play. This follows your dark foggy-forest taste and exploration. [needs you]
 - [x] R4-PC-8: (big) Add forest floor finds: tending mature plots reveals 30 small things (fungi, feathers, old tools) that go on a shelf. This follows your "one of everything" collecting habit. [local AI: in steps]
 - [x] R4-PC-9: (small) Add a ranger's field notebook drawn in a rough hand-sketched look that fills with sketches as you discover things. This follows your liking for hand-drawn art and a notebook you fill in. [local AI: yes]
 - [x] R4-PC-10: (big) Add a Gothic Hollow level: twisted dark woods with ravens and lantern light, using the same rules. This follows your dark, moody and gothic taste. [Claude: look and levels]
 - [x] R4-PC-11: (big) Add a branching story where you steer a ranger who made a costly mistake years ago and must decide how to face it. This follows your Lifeline-style story taste and your rule against all-good heroes. [Claude: story writing]
-- [ ] R4-PC-12: (big) Add farmer partners: neighbouring farmers ask you to plan hedgerows and tree lines on their land, and each has their own view. This follows your helper role and the multiple-viewpoints rule. [needs you]
+- [x] R4-PC-12: (big) Add farmer partners: neighbouring farmers ask you to plan hedgerows and tree lines on their land, and each has their own view. This follows your helper role and the multiple-viewpoints rule. [needs you]
 - [ ] R4-PC-13: (big) Add a shared grove: two friends tend one forest by invite link, each owning half the plots and sending help across the border. This follows your wish for optional friend ties and co-op play. [Claude: backend]
 - [x] R4-PC-14: (big) Add a low-poly 3D view of the forest you can rotate, alongside the flat grid. This follows your low-poly taste and your wish for scenes over charts. [Claude: 3D]
 - [x] R4-PC-15: (small) Add an Explorer family of ten achievements for trying every kind of action, season and plot state. This follows your preference for exploration and completion achievements. [Claude: achievements]
