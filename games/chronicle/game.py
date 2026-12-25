@@ -57,6 +57,7 @@ Every response: {"ok", "error", "view", "new" (achievements just earned), "dirty
 import json
 import account as ac
 import myth as mq
+import progress
 import study
 import puzzle as pz
 import review as rv
@@ -77,7 +78,20 @@ from actions import (_Bad, _act_account_answer, _act_account_check, _act_account
                      _act_web_start, _act_year, _archive, _set_for)
 
 
-READ_ONLY = {"boot", "archive", "info", "report", "entry", "year", "lanes", "card", "index"}
+# the later features: each module has ACTIONS, READERS, view(cset), saved() and merge(data)
+EXTRAS = (progress,)
+_READERS = {name: fn for mod in EXTRAS for name, fn in mod.READERS.items()}
+
+READ_ONLY = {"boot", "archive", "info", "report", "entry", "year", "lanes", "card", "index"} | set(_READERS)
+
+
+def _full_view():
+    view = _view()
+    if not view.get("empty"):
+        cset = SETS[view["set"]["id"]]
+        for mod in EXTRAS:
+            view.update(mod.view(cset))
+    return view
 
 
 def handle_dict(req):
@@ -108,6 +122,8 @@ def handle_dict(req):
             out["card"] = study.card(_set_for(req), req.get("event"))
             if out["card"] is None:
                 raise _Bad("Unknown moment.")
+        elif action in _READERS:
+            out[action] = _READERS[action](req)
         elif action == "view_claim":
             dirty = _act_view_claim(req, out)
         elif action in _MUTATORS:
@@ -117,12 +133,12 @@ def handle_dict(req):
         out["dirty"] = dirty or action in ("start", "choose_set")
         after = _earned_now()
         out["new"] = [a for a in after if a not in before]
-        out["view"] = _view()
+        out["view"] = _full_view()
     except _Bad as exc:
         out["ok"] = False
         out["error"] = str(exc)
         try:
-            out["view"] = _view()
+            out["view"] = _full_view()
         except Exception:  # noqa: BLE001
             out["view"] = None
     return out
@@ -143,6 +159,8 @@ _MUTATORS = {
     "review_answer": _act_review_answer, "review_next": _act_review_next, "review_day": _act_review_day,
     "bookmark": _act_bookmark, "unbookmark": _act_unbookmark,
 }
+for _mod in EXTRAS:
+    _MUTATORS.update(_mod.ACTIONS)
 
 
 def handle(request):
@@ -179,7 +197,10 @@ def get_state():
     for set_id, raw in S["unknown"].items():
         sets.setdefault(set_id, raw)
     sess = S["session"]
-    return dict(study.saved(), **{
+    extra = dict(study.saved())
+    for mod in EXTRAS:
+        extra.update(mod.saved())
+    return dict(extra, **{
         "schema": SCHEMA, "sets": sets, "viewed": sorted(S["viewed"]),
         "settings": dict(S["settings"]), "flags": dict(S["flags"]),
         "session": json.loads(json.dumps(sess)) if sess else None,
@@ -500,6 +521,8 @@ def load_state(data):
     if dsession is not None:
         S["dsession"] = dsession
     study.merge(data)
+    for mod in EXTRAS:
+        mod.merge(data)
     S["rfeedback"] = None
     _refresh_view()
     return True
