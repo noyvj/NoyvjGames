@@ -254,6 +254,10 @@ h1 {
   flex: 1;
 }
 
+@media (max-width: 640px) {
+  .plant-row-top { flex-wrap: wrap; } /* the wear figure and risk badge drop a line instead of widening the page */
+}
+
 .plant-row-actions {
   display: flex;
   flex-wrap: wrap;

@@ -171,13 +171,15 @@ def slot_new_run(index, name=None):
         _attach(index)
         _slot_say(f"Started a new run in slot {index + 1} ({_load_slot_name(index)}).")
 
+    unsaved = runstate.slot_attached is None and not runstate.state.unstarted()
     if existing is not None:
+        also = " The run on screen is in no slot, so it is replaced too." if unsaved else ""
         _confirm_dialog_ask(
             "grid-slot-new",
-            f"Slot {index + 1} already holds {existing['name']}. Starting a new run in it replaces that run.",
+            f"Slot {index + 1} already holds {existing['name']}. Starting a new run in it replaces that run." + also,
             "Replace the slot", go, allow_skip=False,
         )
-    elif runstate.slot_attached is None and not runstate.state.unstarted():
+    elif unsaved:
         _confirm_dialog_ask(
             "grid-slot-new-unsaved",
             "This run is not saved in any slot and a new run will replace it. Save it to a slot first if you want to keep it.",

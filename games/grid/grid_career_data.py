@@ -15,6 +15,7 @@ from grid_rules import (
 )
 from grid_book import set_store, validate_book
 from grid_campaign import CAMPAIGN_LEVELS
+from grid_savecheck import is_name
 from grid_sandbox_state import SANDBOX_ALL_PERKS
 from grid_whatif import WHATIF_STRATEGIES
 
@@ -71,7 +72,7 @@ def _clean_series(raw, lo, hi):
     for value in raw[:CAREER_SERIES_POINTS]:
         if isinstance(value, bool) or not isinstance(value, (int, float)) or value != value:
             return []
-        out.append(max(lo, min(hi, int(round(value)))))
+        out.append(int(round(max(lo, min(hi, value)))))  # clamp first: infinity cannot be rounded
     return out
 
 
@@ -88,12 +89,12 @@ def _validate_whatif(raw):
         return out
     known = {key for key, _label in WHATIF_STRATEGIES}
     for entry in raw:
-        if not isinstance(entry, dict) or entry.get("id") not in known or entry["id"] in [o["id"] for o in out]:
+        if not isinstance(entry, dict) or not is_name(entry.get("id"), known) or entry["id"] in [o["id"] for o in out]:
             continue
         grade = entry.get("grade")
         out.append({
             "id": entry["id"],
-            "grade": grade if grade in CAREER_GRADE_POINTS else "F",
+            "grade": grade if is_name(grade, CAREER_GRADE_POINTS) else "F",
             "funds": int(_career_number(entry.get("funds"), 0, 0, 10 ** 9)),
             "score": round(float(_career_number(entry.get("score"), 0.0, 0.0, 100.0)), 1),
         })
@@ -106,7 +107,7 @@ def _validate_run_record(raw):
         return None
     scenario = raw.get("scenario")
     grade = raw.get("grade")
-    if scenario not in SCENARIOS or grade not in CAREER_GRADE_POINTS:
+    if not is_name(scenario, SCENARIOS) or not is_name(grade, CAREER_GRADE_POINTS):
         return None
     built = raw.get("built") if isinstance(raw.get("built"), dict) else {}
     r90 = raw.get("r90")
@@ -170,7 +171,7 @@ def _validate_career_ghost(raw):
         return None
     grade = raw.get("grade")
     clean = ghost_lib.load(raw.get("clean"))
-    if grade not in CAREER_GRADE_POINTS or clean is None:
+    if not is_name(grade, CAREER_GRADE_POINTS) or clean is None:
         return None
     return {
         "label": ghost_lib.clean_label(raw.get("label")) or "Best run",
@@ -258,7 +259,7 @@ def validate_career(raw):
     out["points"] = int(_career_number(raw.get("points"), 0, 0, 1000000))
     out["best_score"] = float(_career_number(raw.get("best_score"), 0.0, 0.0, 100.0))
     grade = raw.get("best_grade")
-    out["best_grade"] = grade if grade in CAREER_GRADE_POINTS else None
+    out["best_grade"] = grade if is_name(grade, CAREER_GRADE_POINTS) else None
     unlocked = raw.get("unlocked")
     if isinstance(unlocked, list):
         out["unlocked"] = [u for u in unlocked if isinstance(u, str)]
@@ -297,7 +298,7 @@ def validate_career(raw):
     # nodes whose prerequisites are not owned are dropped, and an overspend is trimmed from the newest end.
     out["unlocked"] = skill_tree.sanitize_owned(CAREER_TREE, out["unlocked"], out["points"], overspend="trim")
     loadout = raw.get("loadout")
-    out["loadout"] = loadout if loadout in LOADOUT_NODES and loadout in out["unlocked"] else None
+    out["loadout"] = loadout if is_name(loadout, LOADOUT_NODES) and loadout in out["unlocked"] else None
     return out
 
 

@@ -2,6 +2,7 @@
 None of it is sold in campaign levels, challenges or the daily grid, and replay codes and the shadow grid leave it out."""
 
 from grid_rules import EMISSIONS_FACTOR, PLANT_CAPACITY
+from grid_savecheck import is_name
 from grid_state_features import (
     after_retire_hook, capacity_adjuster, clean_bool, clean_int, clean_text, feature_field, note_money, round_end_hook,
 )
@@ -172,7 +173,7 @@ def community_solar_arrives(state, info):
 def _clean_legacy(raw):
     out = []
     for entry in raw if isinstance(raw, list) else []:
-        if isinstance(entry, dict) and entry.get("plant") in LEGACY:
+        if isinstance(entry, dict) and is_name(entry.get("plant"), LEGACY):
             left = clean_int(0, LEGACY[entry["plant"]][2])(entry.get("left"))
             if left:
                 out.append({"plant": entry["plant"], "left": left})

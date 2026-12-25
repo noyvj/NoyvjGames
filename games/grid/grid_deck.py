@@ -17,9 +17,24 @@ _hooks = {}
 
 
 def panel(panel_id, mount, title, body, static="", summary=None, actions=None):
-    """body() -> markup (redrawn when open); static is made once (text inputs live there); summary() -> heading text."""
-    PANELS.append({"id": panel_id, "mount": mount, "title": title, "body": body, "static": static, "summary": summary})
+    """body() -> markup (redrawn when open); static is made once (text inputs live there); summary() -> heading text.
+    Registering an id that is waiting as a placeholder (lazy_panel) fills it in where it stands."""
+    spec = {"id": panel_id, "mount": mount, "title": title, "body": body, "static": static, "summary": summary}
+    waiting = next((known for known in PANELS if known["id"] == panel_id), None)
     ACTIONS.update(actions or {})
+    if waiting is None:
+        PANELS.append(spec)
+        return
+    waiting.pop("load", None)
+    waiting.update(spec)
+    if static and "changed" in _hooks:
+        document.getElementById(f"{panel_id}-static").innerHTML = static
+
+
+def lazy_panel(panel_id, mount, title, after, load):
+    """A placeholder for a panel whose module has not been loaded: load(spec) runs when it is opened."""
+    spec = {"id": panel_id, "mount": mount, "title": title, "body": None, "static": "", "summary": None, "load": load}
+    PANELS.insert(1 + next((i for i, known in enumerate(PANELS) if known["id"] == after), len(PANELS) - 1), spec)
 
 
 def notice(function):
@@ -117,13 +132,21 @@ def build(on_change):
                 child.innerText = spec["title"]
             details.appendChild(child)
         _listen(details)
-        details.addEventListener("toggle", create_proxy(lambda event=None, spec=spec: draw(spec)))
+        details.addEventListener("toggle", create_proxy(lambda event=None, spec=spec: toggled(spec)))
         document.getElementById(spec["mount"]).appendChild(details)
     _listen(document.getElementById("deck-notices"))
 
 
+def toggled(spec):
+    """A panel was opened or closed. Only this (never a redraw) starts a load, so a failed one is not retried on a loop."""
+    if "load" not in spec:
+        draw(spec)
+    elif panel_open(spec["id"]):
+        spec["load"](spec)
+
+
 def draw(spec):
-    if "changed" not in _hooks:
+    if "changed" not in _hooks or "load" in spec:
         return
     if spec["summary"]:
         document.getElementById(f"{spec['id']}-summary").innerText = spec["summary"]()

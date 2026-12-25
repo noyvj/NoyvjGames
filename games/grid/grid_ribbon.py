@@ -59,13 +59,6 @@ def note_clean_share():
     return text
 
 
-def ribbon_text():
-    event = runstate.ribbon_event
-    if not event:
-        return ""
-    return " ".join(t for t in (event.get("text"), event.get("mark_text")) if t)
-
-
 def render_ribbon():
     """Redraw step: clear last redraw's effect classes, then (once) apply this action's, if the effects are on."""
     note = document.getElementById("ribbon-note")

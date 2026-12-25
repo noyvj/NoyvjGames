@@ -10,9 +10,6 @@ from grid_rules import MIN_COST_MULTIPLIER, RENEWABLE_COST_DECAY
 
 import grid_runstate as runstate
 
-SOLAR_CURVE_CSV_URL = "https://ourworldindata.org/grapher/solar-pv-prices-vs-cumulative-capacity.csv"
-
-
 def parse_solar_csv(text):
     try:
         rows = [

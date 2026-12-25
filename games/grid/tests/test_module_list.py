@@ -2,6 +2,7 @@
 (the import order) and GRID_PY_MODULES in boot.js (what the page writes into Pyodide's file system before it runs
 game.py). A module may only import from the ones listed before it."""
 import ast
+import json
 import re
 from pathlib import Path
 
@@ -26,11 +27,53 @@ def _boot_js_modules():
     return re.findall(r'"([^"]+)"', block)
 
 
-def test_every_module_on_disk_is_in_game_py_and_in_the_page_boot_list():
+def _lazy_modules():
+    """The modules fetched when their panel is first opened (LZ-4): the packs in modules.json."""
+    packs = json.loads((GAME_DIR / "modules.json").read_text(encoding="utf-8"))["packs"]
+    return [pack["url"][:-3] for pack in packs]
+
+
+def _lazy_modules_in_grid_packs():
+    tree = ast.parse((GAME_DIR / "grid_packs.py").read_text(encoding="utf-8"))
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and any(getattr(t, "id", None) == "LAZY_PANELS" for t in node.targets):
+            return [name for row in ast.literal_eval(node.value) for name in row[5]]
+    raise AssertionError("LAZY_PANELS not found in grid_packs.py")
+
+
+def test_every_module_on_disk_is_loaded_at_boot_or_listed_as_a_lazy_pack():
     on_disk = _modules_on_disk()
-    assert sorted(_part_names_in_game_py()) == on_disk
-    assert sorted(name[:-3] for name in _boot_js_modules()) == on_disk
+    lazy = _lazy_modules()
+    assert sorted(_part_names_in_game_py() + lazy) == on_disk
+    assert sorted([name[:-3] for name in _boot_js_modules()] + lazy) == on_disk
     assert all(name.endswith(".py") for name in _boot_js_modules())
+    assert sorted(_lazy_modules_in_grid_packs()) == sorted(lazy)
+
+
+def test_no_module_imports_a_lazy_one_it_is_not_packed_with():
+    """A boot module that imported a lazy one would fail on the page, where that file is not there yet."""
+    lazy = _lazy_modules()
+    packs = {p["id"]: p for p in json.loads((GAME_DIR / "modules.json").read_text(encoding="utf-8"))["packs"]}
+    allowed = {p["url"][:-3]: {packs[n]["url"][:-3] for n in p.get("needs", [])} for p in packs.values()}
+    for name in _modules_on_disk() + ["game"]:
+        tree = ast.parse((GAME_DIR / f"{name}.py").read_text(encoding="utf-8"))
+        for node in ast.walk(tree):
+            targets = []
+            if isinstance(node, ast.ImportFrom) and node.module:
+                targets = [node.module]
+            elif isinstance(node, ast.Import):
+                targets = [alias.name for alias in node.names]
+            for target in targets:
+                if target in lazy:
+                    assert target in allowed.get(name, set()), f"{name} imports the lazy module {target}"
+
+
+def test_a_lazy_module_saves_nothing_and_runs_nothing_on_its_own():
+    """A pack may be absent when a save is loaded, so it must not register saved fields, notices or round hooks."""
+    for name in _lazy_modules():
+        source = (GAME_DIR / f"{name}.py").read_text(encoding="utf-8")
+        for hook in ("feature_field(", "on_after_action", "@notice"):
+            assert hook not in source, f"{name} uses {hook}"
 
 
 def test_the_boot_list_and_game_py_use_the_same_order():
@@ -38,7 +81,7 @@ def test_the_boot_list_and_game_py_use_the_same_order():
 
 
 def test_a_module_only_imports_from_the_modules_before_it():
-    order = _part_names_in_game_py()
+    order = _part_names_in_game_py() + _lazy_modules_in_grid_packs()
     for index, name in enumerate(order):
         tree = ast.parse((GAME_DIR / f"{name}.py").read_text(encoding="utf-8"))
         for node in ast.walk(tree):

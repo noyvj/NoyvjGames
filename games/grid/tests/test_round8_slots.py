@@ -310,3 +310,16 @@ def test_the_desktop_page_offers_the_slots_in_the_menu():
     import pathlib
     config = json.loads((pathlib.Path(__file__).resolve().parent.parent / "pc-config.json").read_text())
     assert any(c["id"] == "pc-slots-panel" and "#slots-panel" in c["members"] for c in config["composites"])
+
+
+def test_replacing_a_slot_also_warns_when_the_run_on_screen_is_in_no_slot(game_env):
+    """QA-1 regression: the question only named the slot, so the unsaved run on screen went without a word."""
+    _storage()
+    g = game_env.module
+    _build_some(game_env)
+    _select(game_env, 0)
+    _click(game_env, "save")
+    g.runstate.slot_attached = None
+    fake_window = _install_fake_confirm_dialog()
+    _click(game_env, "new")
+    assert "is in no slot" in fake_window.ConfirmDialog.calls[-1]["message"]

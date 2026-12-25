@@ -1,7 +1,7 @@
 """R4-GR-15: a one-line note to yourself, written in one round and shown at the start of the next."""
 
 import grid_runstate as runstate
-from grid_deck import btn, esc, notice, panel, para
+from grid_deck import esc, notice, panel, para
 from grid_state_features import clean_int, feature_field
 
 NOTE_MAX = 120
