@@ -156,8 +156,9 @@
     ui.svg.textContent = "";
     buildings = [];
     const back = el("g", { "aria-hidden": "true" }, ui.svg);
-    el("rect", { x: 0, y: 0, width: W, height: H, fill: ground }, back);
-    el("rect", { x: 0, y: 0, width: W, height: 70, fill: sky }, back);
+    el("rect", { x: 0, y: 0, width: W, height: H, fill: ground, class: "townview-ground" }, back);
+    el("rect", { x: 0, y: 0, width: W, height: 70, fill: sky, class: "townview-sky" }, back);
+    el("ellipse", { cx: W / 2, cy: ROAD_Y, rx: W / 2 - 30, ry: H / 2 - 40, class: "townview-arkring" }, back); // Arkship mode only
     if (name === "Night") el("circle", { cx: 1120, cy: 35, r: 18, fill: "#f4f1d0" }, back);
     else el("circle", { cx: name === "Morning" ? 90 : name === "Midday" ? 600 : 1110, cy: 35, r: 20, fill: "#ffd35c" }, back);
 

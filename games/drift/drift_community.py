@@ -1,17 +1,22 @@
 """R4-DR / R4-PD panels that sit around the region: the arrival shape picker (DR-6). Pure display plus the actions
 their buttons (data-act) run; drift_extras.handle_action() dispatches to them."""
 
+from html import escape
+
 from js import document
 
 import drift_runstate as runstate
 from drift_assist import tag_opt_in_run
 from drift_civics import (
-    ARRIVAL_SHAPES, GOALS, PARTNERS, SISTER_INCOME, SISTER_ROUND, check_goals, end_partner, link_sister, open_goals,
-    own_sister_code, set_shape, sign_partner, sister_region,
+    arrival_mix, mix_met_percent, mix_settlers,
+    PERMANENT_COST, PERMANENT_ROUNDS, PERMANENT_UNITS, module_upkeep, modules_running,
+    ARRIVAL_SHAPES, CHARTER, CHARTER_BY_ID, GOALS, PARTNERS, SISTER_INCOME, SISTER_ROUND, charter_next, charter_rows,
+    charter_stretch, check_goals, end_partner, link_sister, open_goals, own_sister_code, set_shape, sign_partner,
+    sister_region,
 )
 from drift_model_region import region
 from drift_rules import (
-    CAPACITY_LABEL, CAPACITY_PER_INVESTMENT, CAPACITY_TYPES, INVEST_COST, POLICY_BASE_COST, STRAIN_LEVEL_THRESHOLDS,
+    CAPACITY_LABEL, CAPACITY_PER_INVESTMENT, CAPACITY_TYPES, POLICY_BASE_COST, STRAIN_LEVEL_THRESHOLDS,
     THRIVING_WELLBEING_SCORE,
 )
 
@@ -133,6 +138,72 @@ def partner_action(arg):
     return ""
 
 
+# ---- DR-1: who is arriving this round ----
+def mix_html():
+    """The composition bar for the arrivals of this round, what each group needs and, with the optional rule on, how
+    much of that has been bought."""
+    on = region.civics["mix_on"]
+    number, spend = region.round_number, region.round_spend
+    mix = arrival_mix(number)
+    spoken = ", ".join(f"{label} {share} percent" for _key, label, _need, _words, share in mix)
+    bar = "".join(
+        f'<span class="mix-seg mix-seg--{key}" style="width:{share}%"></span>' for key, _label, _need, _words, share in mix
+    )
+    rows = "".join(
+        f'<li><span class="mix-key mix-seg--{key}" aria-hidden="true"></span><strong>{label} {share}%</strong>: {words} '
+        f'({CAPACITY_LABEL[need]}){" ✓ bought" if on and spend.get(need, 0.0) > 0 else ""}</li>'
+        for key, label, need, words, share in mix
+    )
+    if on:
+        settlers = mix_settlers(number, spend, region.arrivals_this_round(), float("inf"))
+        status = (
+            f"Needs bought for {mix_met_percent(number, spend)}% of this round's arrivals: about {settlers:.0f} will settle "
+            f"in when the round ends. Well-matched rounds so far: {region.civics['mix_met']}."
+        )
+    else:
+        status = "Switch on Arrival mix in Optional systems and buying what a group needs helps them settle in at once."
+    return (
+        f'<div class="mix-bar" role="img" aria-label="Arriving this round: {spoken}">{bar}</div>'
+        f'<ul class="mix-list">{rows}</ul><p class="gauge-reference-note">{status}</p>'
+    )
+
+
+# ---- DR-5: modular or permanent homes ----
+def homes_html():
+    """The permanent-homes button under Housing and what modular units cost to run. Empty while the choice is off and
+    nothing from it is standing."""
+    mode, waiting = region.civics["homes_mode"], region.civics["building"]
+    lines = []
+    if mode:
+        short = region.funds < PERMANENT_COST
+        lines.append(
+            f'<button type="button" class="secondary" data-act="home:permanent"{" disabled" if short else ""}>'
+            f'Permanent homes ({PERMANENT_COST:.0f})</button>'
+            f'<p class="invest-effect">+{PERMANENT_UNITS:.0f} capacity after {PERMANENT_ROUNDS} rounds, then nothing to keep. '
+            "After about 6 rounds a permanent home has cost less than a modular one of the same size.</p>"
+        )
+    if waiting:
+        soonest = min(ready for ready, _units in waiting) - region.round_number
+        lines.append(
+            f'<p class="invest-effect homes-status">🏗️ Permanent homes being built: {sum(u for _r, u in waiting):.0f} capacity, '
+            f"the next in {soonest} round{'s' if soonest != 1 else ''}.</p>"
+        )
+    units = modules_running(region)
+    if units:
+        lines.append(
+            f'<p class="invest-effect homes-status">Modular units standing: {units}, costing {module_upkeep(region):.0f} a round. '
+            "Moving their capacity elsewhere ends the cost.</p>"
+        )
+    return "".join(lines)
+
+
+def home_action(arg):
+    if arg != "permanent" or not region.civics["homes_mode"] or not region.build_permanent():
+        return ""
+    return (f"Permanent homes started: +{PERMANENT_UNITS:.0f} Housing capacity in {PERMANENT_ROUNDS} rounds. "
+            f"Funds {region.funds:.0f}.")
+
+
 # ---- DR-4: who is left behind: the wellbeing scores split by group ----
 def group_scores():
     """[(group, 0-100 score, what it is made of)]. Each is a plain mix of the game's own numbers, not a survey."""
@@ -185,7 +256,7 @@ def opportunity_text():
     key, amount = region.last_spend
     options = []
     for capacity_type in CAPACITY_TYPES:
-        count = int(amount // INVEST_COST[capacity_type])
+        count = int(amount // region.cost_of(capacity_type))
         if capacity_type != key and count:
             built = count * CAPACITY_PER_INVESTMENT[capacity_type]
             options.append(f"{count} {CAPACITY_LABEL[capacity_type]} (+{built:.0f} capacity)")
@@ -211,6 +282,41 @@ def goals_html():
     if not rows:
         return f'<p class="comparison-message">Every goal is met.</p>{count}'
     return f'<ul class="goal-list">{rows}</ul>{count}'
+
+
+# ---- PD-5: the region charter ----
+def charter_line():
+    """The council's goal for this five-round stretch, how it stands, and the news of a clause just written."""
+    written = region.civics["charter"]
+    fresh = "New clause written into the charter. " if written and written[-1]["round"] == region.round_number - 1 else ""
+    goal = charter_next(region)
+    if goal is None:
+        return f"{fresh}The council has no more goals: the charter is complete."
+    first, last = charter_stretch(region.round_number)
+    met, words = goal[3](region, charter_rows(region, region.round_number))
+    state = "on track" if met else "not yet"
+    return f"{fresh}Council goal, rounds {first} to {last}: {goal[1]}. So far: {words} ({state})."
+
+
+def charter_html():
+    written = region.civics["charter"]
+    name = escape(region.region_name) if region.region_name else "this region"
+    if not written:
+        return (f'<p class="comparison-message">No clauses yet. Each council goal you clear writes one clause of the charter '
+                f"of {name}. A missed goal comes round again.</p>")
+    clauses = "".join(
+        f'<li>{CHARTER_BY_ID[entry["id"]][2]} <span class="goal-progress">(adopted after round {entry["round"]})</span></li>'
+        for entry in written
+    )
+    return f'<h3 class="charter-title">Charter of {name}</h3><ol class="charter-list">{clauses}</ol>'
+
+
+def render_charter():
+    document.getElementById("charter-line").innerText = charter_line()
+    document.getElementById("charter-summary").innerText = (
+        f"📜 Region charter ({len(region.civics['charter'])} of {len(CHARTER)} clauses)"
+    )
+    document.getElementById("charter-body").innerHTML = charter_html()
 
 
 # ---- PD-3: Night watch, a dim screen for the Autopilot. Nothing moves on its own: each press runs the rules once. ----
@@ -333,6 +439,9 @@ def render_community():
     _fill("coda-groups", groups)
     _fill("report-groups", groups)
     document.getElementById("goals-body").innerHTML = goals_html()
+    render_charter()
+    _fill("homes-box", homes_html())
+    _fill("mix-box", mix_html())
     render_night_watch()
     render_sister()
     line = document.getElementById("opportunity-line")

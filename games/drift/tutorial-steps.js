@@ -3,7 +3,7 @@
 const DRIFT_TUTORIAL_STEPS = [
   {
     title: "Welcome to Drift",
-    text: "You're managing a receiving region's response to rising climate-driven displacement. This isn't about stopping the pressure — that's mostly outside your control — it's about whether your region's institutions turn it into a crisis or a manageable transition. Skip this any time, and reopen it later from the Tutorial button up top.",
+    text: "You're managing a receiving region's response to rising climate-driven displacement. This isn't about stopping the pressure — that's mostly outside your control — it's about whether your region's institutions turn it into a crisis or a manageable transition. Skip this any time, and reopen it later from the Tutorial button up top. Settings has an Arkship mode that retells the same game in space.",
   },
   {
     selector: "#status",
@@ -13,12 +13,12 @@ const DRIFT_TUTORIAL_STEPS = [
   {
     selector: "#pressure",
     title: "Displacement pressure & strain",
-    text: "Arrivals rise each round with background climate severity — largely outside your control. Strain measures how far cumulative arrivals have outrun your cumulative capacity across the whole run; higher strain directly cuts into your income each round and stays elevated even if you catch up later, so getting ahead of pressure matters more than reacting to it.",
+    text: "Arrivals rise each round with background climate severity — largely outside your control. Strain measures how far cumulative arrivals have outrun your cumulative capacity across the whole run; higher strain directly cuts into your income each round and stays elevated even if you catch up later, so getting ahead of pressure matters more than reacting to it. The bar shows who is arriving this round and what each group needs.",
   },
   {
     selector: "#capacity",
     title: "Capacity investments",
-    text: "Spend funds on Housing, Integration Services, or Infrastructure. Each adds capacity that counts against arrival pressure — but Integration Services does something the other two don't: it's the only one that moves arrived people from pending to integrated.",
+    text: "Spend funds on Housing, Integration Services, or Infrastructure. Each adds capacity that counts against arrival pressure — but Integration Services does something the other two don't: it's the only one that moves arrived people from pending to integrated. An optional rule in Optional systems splits Housing into cheap modular units and slower permanent homes.",
   },
   {
     selector: "#integration",
@@ -33,7 +33,7 @@ const DRIFT_TUTORIAL_STEPS = [
   {
     selector: "#advance-round-button",
     title: "Advance Round",
-    text: "Locks in this round's investments and resolves everything: new arrivals, strain, integration progress, and income. There's no wait-timer here — every round is an active decision, so invest first, then advance.",
+    text: "Locks in this round's investments and resolves everything: new arrivals, strain, integration progress, and income. There's no wait-timer here — every round is an active decision, so invest first, then advance. Under the three goals, the council also sets one goal for every five rounds: clear it and a clause is written into the region charter.",
   },
   {
     selector: "#round-tools",

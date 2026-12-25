@@ -473,7 +473,7 @@ def _make_invest_handler(capacity_type):
             )
         else:
             announce(
-                f"Cannot invest in {label}: it costs {INVEST_COST[capacity_type]:.0f} and you have {region.funds:.0f}"
+                f"Cannot invest in {label}: it costs {region.cost_of(capacity_type):.0f} and you have {region.funds:.0f}"
             )
         render()
         _check_new_achievements_for_toast()

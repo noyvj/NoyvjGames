@@ -403,3 +403,50 @@ html[data-drift-difficulty="hard"] details:has(> #roi-display) { display: none; 
 .sister-town { display: grid; grid-template-columns: repeat(6, 0.55rem); gap: 2px; padding: 3px; background: #101524; border-radius: 3px; }
 .sister-town .night-window { height: 0.55rem; }
 #sister-code-input { max-width: 100%; min-height: 44px; font-size: 1rem; }
+
+/* R4-PD-5: the region charter */
+.charter-title { margin: 0.3rem 0; font-size: 0.95rem; }
+.charter-list { margin: 0.3rem 0; padding-left: 1.4rem; font-size: 0.85rem; line-height: 1.45; }
+.charter-list li { margin: 0.2rem 0; }
+
+/* R4-DR-5: permanent homes under the Housing button */
+#homes-box button { margin-top: 0.35rem; }
+#homes-box .invest-effect { margin-top: 0.2rem; }
+
+/* R4-DR-1: who is arriving. Each group has its own pattern as well as a colour, and is named in the list below. */
+.mix-bar { display: flex; height: 0.85rem; margin: 0.35rem 0 0.25rem; border: 1px solid currentColor; border-radius: 4px; overflow: hidden; }
+.mix-seg, .mix-key { display: block; box-sizing: border-box; }
+.mix-seg + .mix-seg { border-left: 2px solid #14161f; }
+.mix-seg--families { background: #6f8fe0; }
+.mix-seg--singles { background: repeating-linear-gradient(45deg, #e0b04c 0 3px, #5a4210 3px 6px); }
+.mix-seg--older { background: repeating-linear-gradient(0deg, #d8d8e0 0 2px, #4a4c5c 2px 4px); }
+.mix-seg--children { background: radial-gradient(circle, #0d3f36 28%, transparent 32%) 0 0 / 6px 6px #59c9a5; }
+.mix-list { list-style: none; margin: 0; padding: 0; font-size: 0.76rem; line-height: 1.45; text-align: left; }
+.mix-key { display: inline-block; width: 0.8rem; height: 0.8rem; margin-right: 0.35rem; vertical-align: -0.1rem; border: 1px solid currentColor; }
+
+/* R4-PD-4: Arkship mode (arkship.js sets html.arkship). Pictures only: stars, a ring ship and pods for the skyline. */
+html.arkship .region-visual {
+  background:
+    radial-gradient(circle, #ffffff 0.7px, transparent 1.2px) 0 0 / 37px 29px,
+    radial-gradient(circle, rgba(255, 255, 255, 0.6) 0.7px, transparent 1.2px) 11px 13px / 53px 41px,
+    linear-gradient(180deg, #05060f, #161d3c);
+}
+html.arkship .region-visual::before {
+  content: ""; position: absolute; inset: auto 3% -62px 3%; height: 112px; border: 10px solid #8b93b8; border-radius: 50%;
+  box-shadow: inset 0 0 0 3px #3a4066, 0 0 14px rgba(140, 180, 255, 0.4);
+}
+html.arkship .region-visual-glow { background: radial-gradient(60% 100% at 50% 100%, rgba(120, 190, 255, 0.25), transparent 75%); }
+html.arkship .region-visual-horizon { display: none; }
+html.arkship .region-visual .region-visual-building {
+  border-radius: 999px; margin-bottom: 30px; background-color: #2b3154; border: 2px solid #aab3d8;
+  background-image: radial-gradient(circle, #bfe6ff 1.1px, transparent 1.7px); box-shadow: none;
+}
+html.arkship .region-visual .region-visual-building--a, html.arkship .region-visual .region-visual-building--f { margin-bottom: 14px; }
+html.arkship .region-visual .region-visual-building--b, html.arkship .region-visual .region-visual-building--e { margin-bottom: 26px; }
+html.arkship .map-block { border-radius: 999px; min-height: 22px; border: 2px solid #aab3d8; }
+html.arkship .dusk-block { border-radius: 999px; border: 1px solid #6a5566; }
+.townview-arkring { display: none; fill: none; stroke: #c9d1ee; stroke-width: 26; }
+html.arkship .townview-arkring { display: inline; }
+html.arkship .townview-ground { fill: #8a93b6; }
+html.arkship .townview-sky { fill: #04050d; }
+html.arkship .townview-home { rx: 18px; fill: #c9d3ef; }

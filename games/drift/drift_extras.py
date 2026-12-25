@@ -6,8 +6,10 @@ from js import document
 from drift_model_region import region
 from drift_archive import archive_action
 from drift_advisors import advisor_action, advisors_state_fields, load_advisors, render_advisors
-from drift_civics import FESTIVAL_COST, FESTIVAL_EVERY
-from drift_community import partner_action, shape_action
+from drift_civics import (
+    FESTIVAL_COST, FESTIVAL_EVERY, MIX_BONUS, MODULE_COST, MODULE_UPKEEP, PERMANENT_COST, PERMANENT_ROUNDS,
+)
+from drift_community import home_action, partner_action, shape_action
 from drift_decisions import (
     cast_vote_action, emergency_action, emergency_state_fields, emergency_status_text, load_emergency, load_votes,
     render_decision_card, votes_state_fields, votes_status_text, festival_action, volunteer_action,
@@ -116,6 +118,41 @@ def lucky_row_html():
 ROW_HOOKS.append(lucky_row_html)
 
 
+def _toggle_mix():
+    region.civics["mix_on"] = not region.civics["mix_on"]
+    if region.civics["mix_on"]:
+        tag_opt_in_run()
+        return "Arrival mix is on: buying what each arriving group needs helps some of them settle in at once."
+    return "Arrival mix is off: the bar stays, without a settling bonus."
+
+
+def mix_status_text():
+    most = f"{MIX_BONUS * 100:.0f}%"
+    if region.civics["mix_on"]:
+        return f"On: up to {most} of a round's arrivals settle in at once, by how many had their need bought that round."
+    return (
+        f"Off. Switch it on and buying the capacity a group needs during the round helps them settle: up to {most} of the "
+        "round's arrivals at once. Nothing is taken away when a need is not bought."
+    )
+
+
+def _toggle_homes():
+    region.civics["homes_mode"] = not region.civics["homes_mode"]
+    if region.civics["homes_mode"]:
+        tag_opt_in_run()
+        return "Modular or permanent homes is on: the Housing button now builds modular units, with permanent homes below it."
+    return "Modular or permanent homes is off: the Housing button builds ordinary Housing again."
+
+
+def homes_status_text():
+    if region.civics["homes_mode"]:
+        return "On: choose under Housing between cheap modular units (running cost) and slower permanent homes."
+    return (
+        f"Off. Splits Housing in two: modular units ({MODULE_COST:.0f} funds, up at once, {MODULE_UPKEEP:.0f} a round to keep) "
+        f"or permanent homes ({PERMANENT_COST:.0f} funds, {PERMANENT_ROUNDS} rounds to build, bigger, free to keep)."
+    )
+
+
 # toggle id -> (label, is it on, status text, toggle function)
 SYSTEMS = {
     "seasons": ("Seasons", lambda: region.seasons_enabled, seasons_status_text, _toggle_seasons),
@@ -125,6 +162,8 @@ SYSTEMS = {
     "lucky": ("Lucky Break", lambda: region.lucky_enabled, lucky_status_text, _toggle_lucky),
     "volunteers": ("Volunteer hours", lambda: region.civics["volunteers"], volunteers_status_text, _toggle_volunteers),
     "festivals": ("Festivals", lambda: region.civics["festivals"], festivals_status_text, _toggle_festivals),
+    "mix": ("Arrival mix", lambda: region.civics["mix_on"], mix_status_text, _toggle_mix),
+    "homes": ("Modular or permanent homes", lambda: region.civics["homes_mode"], homes_status_text, _toggle_homes),
 }
 
 
@@ -169,6 +208,8 @@ def handle_action(action):
         return festival_action(arg)
     if kind == "partner":
         return partner_action(arg)
+    if kind == "home":
+        return home_action(arg)
     if kind == "shape":
         return shape_action(arg)
     if kind == "toggle" and arg in SYSTEMS:
