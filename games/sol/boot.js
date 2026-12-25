@@ -5,6 +5,7 @@
 const SOL_PY_MODULES = [
   "sol_runstate.py",
   "sol_rules.py",
+  "sol_ft.py",
   "sol_util.py",
   "sol_story.py",
   "sol_runmods.py",
@@ -34,6 +35,7 @@ const SOL_PY_MODULES = [
   "sol_session.py",
   "sol_handlers.py",
   "sol_ui.py",
+  "sol_why.py",
   "sol_watch.py",
 ];
 

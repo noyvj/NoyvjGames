@@ -59,6 +59,7 @@ from sol_savestate import serialize_state
 _PART_NAMES = (
     "sol_runstate",
     "sol_rules",
+    "sol_ft",
     "sol_util",
     "sol_story",
     "sol_runmods",
@@ -88,6 +89,7 @@ _PART_NAMES = (
     "sol_session",
     "sol_handlers",
     "sol_ui",
+    "sol_why",
     "sol_watch",
 )
 _PARTS = [importlib.import_module(_name) for _name in _PART_NAMES]

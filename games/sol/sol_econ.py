@@ -5,6 +5,7 @@ import math
 from js import document
 
 import sol_runstate as runstate
+from sol_ft import factor
 from sol_rules import (
     CLOSE_CALL_FLOOR, CLOSE_CALL_RECOVERY, LOW_ECOLOGY_PENALTY_MULTIPLIER, LOW_ECOLOGY_THRESHOLD, PLANETS,
     PLANET_DISPLAY_NAMES, RESEARCH_FUND_COST, RESEARCH_NODES, RESEARCH_NODE_BY_ID, RESEARCH_TIERS,
@@ -153,6 +154,7 @@ def generator_cost(planet):
     count = planet_state[planet]["generator_count"]
     return math.ceil(
         cfg["generator_base_cost"] * (_cost_growth(cfg, "generator_cost_growth") ** count) * _machinery_discount()
+        * factor("generator_cost", planet)
     )
 
 
@@ -163,6 +165,7 @@ def recycler_cost(planet):
     count = planet_state[planet]["recycler_count"]
     return math.ceil(
         cfg["recycler_base_cost"] * (_cost_growth(cfg, "recycler_cost_growth") ** count) * _machinery_discount()
+        * factor("recycler_cost", planet)
     )
 
 
@@ -173,7 +176,7 @@ def trade_route_cost(planet, destination):
     count = planet_state[planet]["trade_routes"].get(destination, 0)
     return math.ceil(
         cfg["trade_route_base_cost"] * (cfg["trade_route_cost_growth"] ** count)
-        * (1.0 - research_effect("route_discount"))
+        * (1.0 - research_effect("route_discount")) * factor("route_cost", planet)
     )
 
 
@@ -224,7 +227,7 @@ def terraform_rate(planet):
     if health < TERRAFORM_ECOLOGY_THRESHOLD:
         return 0.0
     return (TERRAFORM_BASE_RATE_PER_SEC * (health / 100) * anomaly_factor("terraform") * megaproject_factor("terraform")
-            * scarcity_terraform())
+            * scarcity_terraform() * factor("terraform", planet))
 
 
 def update_resource_display(planet):

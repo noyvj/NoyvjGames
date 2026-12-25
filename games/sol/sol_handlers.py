@@ -7,6 +7,7 @@ from js import document
 from pyodide.ffi import create_proxy
 
 import sol_runstate as runstate
+import sol_ft
 from sol_achievements import update_achievements_display
 from sol_actions import (
     _buy_generator, _buy_recycler, _buy_sky_city, _buy_trade_route, _confirm_dialog_ask,
@@ -632,6 +633,7 @@ def on_prestige(event=None):
             planet_state[planet] = _fresh_planet_state(planet)
         researched_nodes.clear()
         _recompute_research()
+        sol_ft.on_prestige()
         runstate.unlocked_bodies = set()
         # Prestige is a genuine "run reset", not a lifetime wipe: visited_bodies
         # goes back to just Earth (matching a fresh planet_state, since nothing

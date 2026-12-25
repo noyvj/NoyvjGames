@@ -1,0 +1,26 @@
+/* The round-4 features' dialog and the small pieces they add to the page. */
+.ft-modal { position: fixed; inset: 0; z-index: 9500; background: rgba(6, 7, 12, 0.72); display: flex; align-items: center; justify-content: center; }
+.ft-modal[hidden] { display: none; }
+.ft-window { width: min(46rem, 100%); max-height: 100%; overflow-y: auto; box-sizing: border-box; background: #171a29; color: #eaeaf0;
+  border: 1px solid #5a6fb0; border-radius: 14px; padding: 0 0.9rem 1rem; text-align: left; overflow-wrap: anywhere; }
+.ft-bar { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 0.6rem; background: #171a29; padding: 0.6rem 0; }
+.ft-bar h2 { flex: 1; margin: 0; font-size: 1.1rem; }
+.ft-status:empty { display: none; }
+.ft-status { margin: 0 0 0.5rem; padding: 0.35rem 0.6rem; border-left: 3px double currentColor; }
+.ft-heading { margin: 0.9rem 0 0.4rem; font-size: 0.95rem; }
+.ft-text { margin: 0.3rem 0; font-size: 0.9rem; }
+.ft-note { margin: 0.2rem 0; font-size: 0.8rem; opacity: 0.8; }
+.ft-card { border: 1px solid rgba(120, 140, 210, 0.45); border-radius: 10px; padding: 0.5rem 0.65rem; margin: 0.4rem 0; }
+.ft-card.ft-done { border-style: double; border-width: 3px; }
+.ft-row { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0.3rem 0; }
+.ft-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 0.4rem; }
+.ft-window button.secondary.ft-button { width: auto; min-height: 44px; min-width: 44px; margin: 0; padding: 0.35rem 0.8rem; text-transform: none; letter-spacing: 0; }
+.ft-window .ft-tiles button.secondary.ft-button { width: 100%; text-align: left; }
+.ft-about { display: block; font-size: 0.72rem; font-weight: 400; opacity: 0.75; white-space: normal; }
+.ft-window button[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: -3px; }
+.ft-window input, .ft-window select { min-height: 44px; max-width: 100%; box-sizing: border-box; font: inherit; border-radius: 8px; border: 1px solid #5a6fb0; background: #0f1120; color: #eaeaf0; padding: 0.3rem 0.5rem; }
+.ft-meter { width: 100%; height: 0.7rem; }
+.ft-flash { outline: 3px dashed #ffd479; outline-offset: 3px; }
+button.secondary.ft-why { width: auto; min-height: 44px; min-width: 44px; margin: 0.2rem auto; padding: 0.25rem 0.8rem; text-transform: none; }
+.ft-why-line { font-size: 0.85rem; margin: 0.3rem 0; }
+.ft-why-line[hidden] { display: none; }

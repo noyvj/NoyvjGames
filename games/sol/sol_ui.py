@@ -5,6 +5,7 @@ Imported late: nothing here is saved."""
 import json
 
 import sol_runstate as runstate
+from sol_ft import factor, factors
 from sol_actions import _travel_to
 from sol_charter import stamp_bonus
 from sol_codex import goals_list
@@ -40,8 +41,9 @@ def income_sources(planet):
         return []
     sources = [[PLANETS[planet]["generator_singular"] + "s", running]]
     spec = _specialization(planet)
-    for label, factor in (
-        ("Sky Cities", 1 + sky_city_bonus_per_city(planet) * state.get("sky_city_count", 0)),
+    for label, multiplier in (
+        ("Sky Cities", 1 + sky_city_bonus_per_city(planet) * state.get("sky_city_count", 0)
+         * factor("sky", planet)),
         ("Research and Prestige", _yield_multiplier()),
         ("Events and megaprojects", anomaly_factor("produce") * megaproject_factor("produce")),
         ("Charter stamps", 1 + stamp_bonus(planet)),
@@ -49,11 +51,12 @@ def income_sources(planet):
         ("Output focus", 1 + SPECIALIZATION_OUTPUT_BONUS if spec == "output" else 1),
         ("Governor's mandate", 1.2 if prestige_has("governors_mandate") and planet != runstate.current_planet else 1),
         ("Ecology penalty", production_multiplier(planet)),
+        *factors("yield", planet),
     ):
-        extra = running * (factor - 1)
+        extra = running * (multiplier - 1)
         if abs(extra) > 1e-9:
             sources.append([label, extra])
-        running *= factor
+        running *= multiplier
     return sources
 
 

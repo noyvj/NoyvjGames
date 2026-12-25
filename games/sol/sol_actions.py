@@ -6,6 +6,7 @@ from js import document
 from pyodide.ffi import create_proxy
 
 import sol_runstate as runstate
+from sol_ft import factor, on_world_reset
 from sol_charter import stamp_bonus
 from sol_econ import (
     _forget_close_call_history, _recompute_research, _update_travel_progress, _yield_multiplier,
@@ -84,7 +85,7 @@ def _mine(planet, event=None):
     # rule, there must always be a lever.
     state = planet_state[planet]
     gained = (1 * _yield_multiplier() * _streak_click() * anomaly_factor("click") * (1 + stamp_bonus(planet))
-              * scarcity_yield(planet))
+              * scarcity_yield(planet) * factor("yield", planet) * factor("click", planet))
     state["resource_count"] += gained
     runstate.total_manual_clicks += 1
     runstate.lifetime_resources_mined_by_click += gained
@@ -306,6 +307,7 @@ def _reset_world(planet):
     def _do_reset():
         planet_state[planet] = _fresh_planet_state(planet)
         _forget_close_call_history(planet)
+        on_world_reset(planet)
         update_resource_display(planet)
         update_generator_display(planet)
         update_ecology_display(planet)
