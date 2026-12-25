@@ -409,3 +409,18 @@ def test_every_lens_level_has_exactly_one_answer(game_env):
         if m.lens_start(0)[piece] != tilt:
             click(game_env, "lens:turn", str(piece))
     assert "0" in m.keep_ids("lens")
+
+
+def test_the_tide_routine_counts_rounds_in_order(game_env):
+    m, state = game_env.module, game_env.state
+    assert not m.do_step(state, 1)
+    for season in (1, 2):
+        state.season = season
+        for i in range(3):
+            assert m.do_step(state, i)
+    assert state.harbour["routine_rounds"] == 2 and state.harbour["routine_streak"] == 2
+    state.season = 5
+    assert m.routine_step(state) == 0
+    for i in range(3):
+        m.do_step(state, i)
+    assert state.harbour["routine_streak"] == 1 and "1" in m.keep_ids("rounds")

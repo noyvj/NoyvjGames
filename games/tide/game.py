@@ -103,6 +103,7 @@ _PART_NAMES = (
     "tide_beach",
     "tide_residents",
     "tide_lens",
+    "tide_routine",
     "tide_renderer",
     "tide_loading",
     "tide_actions",
