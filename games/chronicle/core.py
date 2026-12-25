@@ -83,7 +83,7 @@ def _blank_state():
             "flags": {"onboarded": False}, "session": None, "wsession": None, "msession": None, "asession": None,
             "dsession": None, "day": 0, "rfeedback": None, "earned": [], "bookmarks": [],
             "notes": {}, "pins": [], "marks": {}, "practice": {},
-            "restores": []}
+            "restores": [], "classrun": None}
 
 
 def reset_engine():

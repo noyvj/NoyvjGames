@@ -158,3 +158,29 @@ def test_a_restore_point_rewinds_the_board_and_keeps_what_was_found(p, g, sample
     g.reset_engine()
     g.load_state({"restores": [{"name": "x", "mode": "timeline", "data": {"set": "zz"}}, {"name": "y", "mode": "dig"}, 3]})
     assert S["restores"] == []
+
+
+# ---- CLP-25: the class review ----------------------------------------------------------------------------------------
+
+def test_a_class_review_is_five_cards_saved_after_every_answer(p, g, sample):
+    assert p.call("class_start")["ok"] is False
+    S["sets"][sample.id]["learned"] |= set(sample.events)
+    card = p.call("class_start")["view"]["classrun"]["card"]
+    assert card["total"] == 5 and card["answered"] is False and "message" not in card and "claim" not in card
+    v = p.call("class_answer", choice=card["options"][0]["id"])["view"]["classrun"]["card"]
+    assert v["answered"] and v["claim"]["sources"]
+    assert len(S["sets"][sample.id]["srs"]) == 1
+    saved = state_json(g)
+    reload(g, saved)                      # closed half way: the place is kept
+    assert p.call("boot")["view"]["classrun"]["card"]["answered"] is True
+    for n in range(2, 6):
+        card = p.call("class_next")["view"]["classrun"]["card"]
+        assert card["n"] == n
+        p.call("class_answer", choice=card["options"][0]["id"])
+    done = p.call("class_next")["view"]
+    assert done["classrun"]["finished"]["total"] == 5 and done["classrun"]["count"] == 1
+    assert done["understood"]["practice"] == 1 and "classrun" not in g.get_state()
+    g.reset_engine()
+    g.load_state({"classrun": {"set": sample.id, "at": 9, "cards": []}})
+    g.load_state({"classrun": {"set": sample.id, "at": 0, "cards": [{"key": "ev:zz", "asked": 0, "right": None}]}})
+    assert S["classrun"] is None

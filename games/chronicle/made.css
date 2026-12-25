@@ -21,3 +21,5 @@ html { scroll-padding-top: 7rem; }
 #year-input { max-width: 8rem; }
 .note-list li > button { margin: 0.25rem 0.35rem 0 0; }
 .builder input[type="text"] { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--edge); border-radius: 8px; padding: 0.35rem 0.5rem; min-width: 0; flex: 1 1 8rem; }
+.class-options { display: flex; flex-direction: column; gap: 0.35rem; margin: 0.4rem 0; }
+.class-context { font-size: 1.05rem; overflow-wrap: anywhere; }

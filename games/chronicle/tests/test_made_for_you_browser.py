@@ -113,3 +113,19 @@ def test_restore_point_rewinds(base, width, height):
         assert page.locator("#tray .card").count() == left + 1
         assert no_sideways_scroll(page) and page.page_errors == []
         browser.close()
+
+
+@pytest.mark.parametrize("width,height", SIZES)
+def test_class_review(base, width, height):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_game(p, base, width, height)
+        seeded(page, SEED)
+        page.click("#class-toggle-button")
+        page.click("#class-body button >> text=Start five cards")
+        for n in range(1, 6):
+            assert "Card %d of 5" % n in page.inner_text("#class-body")
+            page.locator("#class-body .opt-btn").first.click()
+            assert no_sideways_scroll(page)
+            page.click("#class-body button >> text=Next card")
+        assert "Done: " in page.inner_text("#class-body") and page.page_errors == []
+        browser.close()
