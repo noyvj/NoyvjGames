@@ -7,7 +7,7 @@ import trade_runstate as runstate
 from trade_album_data import SHIP_MINDS
 from trade_colony import active_colony_ids
 from trade_keepsakes import album
-from trade_mapdraw import CANVAS_HEIGHT, CANVAS_WIDTH, NODE_POSITIONS, colony_map_label, route_edges, ship_view_position
+from trade_mapdraw import NODE_POSITIONS, colony_map_label, route_edges, ship_view_position
 from trade_rules import ALL_COLONIES, GOOD_LABEL
 from trade_ships import ships
 from trade_uikit import _effects_on, _html_escape
@@ -45,6 +45,12 @@ def night_caption(ship):
     return f"{ship.name} is carrying {ship.cargo_qty} {GOOD_LABEL[ship.cargo_good]} from {start} to {end}.{aboard}"
 
 
+def _view_box(active):
+    """Frames the colonies in reach, so the map is as large as it can be."""
+    xs, ys = [NODE_POSITIONS[c][0] for c in active], [NODE_POSITIONS[c][1] for c in active]
+    return f"{min(xs) - 45} {min(ys) - 30} {max(xs) - min(xs) + 90} {max(ys) - min(ys) + 70}"
+
+
 def _svg(ship):
     active = active_colony_ids()
     lanes = "".join(
@@ -71,7 +77,7 @@ def _svg(ship):
         _seen["ship"], _seen["at"] = ship.id, (x, y)
         dot = (f'<g class="night-ship{glide}"><circle class="night-glow" cx="{x:.1f}" cy="{y:.1f}" r="15"/>'
                f'<circle class="night-dot" cx="{x:.1f}" cy="{y:.1f}" r="4"/></g>')
-    return (f'<svg class="night-map" viewBox="0 0 {CANVAS_WIDTH} {CANVAS_HEIGHT}" aria-hidden="true">'
+    return (f'<svg class="night-map" viewBox="{_view_box(active)}" aria-hidden="true">'
             f"{lanes}{trail}{colonies}{dot}</svg>")
 
 

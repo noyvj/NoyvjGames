@@ -120,6 +120,7 @@
       <button id="captains-toggle-button" class="secondary" type="button" aria-controls="captains-panel" aria-expanded="false">🎖️ Captains</button>
       <button id="album-toggle-button" class="secondary" type="button" aria-controls="album-panel" aria-expanded="false">💌 Colonies</button>
       <button id="night-toggle-button" class="secondary" type="button" aria-controls="night-panel" aria-expanded="false">🌙 Night freight</button>
+      <button id="galaxy-toggle-button" class="secondary" type="button" aria-controls="galaxy-panel" aria-expanded="false">🌌 Galaxy view</button>
       <button id="lab-toggle-button" class="secondary" type="button" aria-controls="lab-panel" aria-expanded="false">🛠️ Fleet Lab</button>
       <button id="desk-toggle-button" class="secondary" type="button" aria-controls="desk-panel" aria-expanded="false">🏛️ Market Desk</button>
       <button id="chain-toggle-button" class="secondary" type="button" aria-controls="chain-panel" aria-expanded="false">🔗 Chain Builder</button>
@@ -264,6 +265,17 @@
       <p id="night-caption" aria-live="polite"></p>
       <div id="night-view"></div>
       <button id="night-next-button" class="secondary" type="button">Follow another ship</button>
+    </div>
+    <div id="galaxy-panel" class="section night-panel" hidden>
+      <p class="panel-label">Galaxy view</p>
+      <canvas id="galaxy-canvas" class="galaxy-canvas" tabindex="0" role="img" aria-label="Low-poly view of the colonies and lanes. Arrow keys turn it."></canvas>
+      <div>
+        <button type="button" class="secondary" data-galaxy="left">Turn left</button>
+        <button type="button" class="secondary" data-galaxy="right">Turn right</button>
+        <button type="button" class="secondary" data-galaxy="in">Closer</button>
+        <button type="button" class="secondary" data-galaxy="out">Farther</button>
+        <button type="button" class="secondary" data-galaxy="spin" id="galaxy-spin-button">Stop turning</button>
+      </div>
     </div>
     <div id="captains-panel" class="section captains-panel" hidden>
       <p class="panel-label">Fleet Captains
@@ -1272,6 +1284,7 @@
   <script src="pc-tools.js"></script>
   <script src="pc-files.js"></script>
   <script src="phone-tools.js"></script>
+  <script src="galaxy3d.js"></script>
   <script src="boot.js"></script>
   <script src="../../shared/hub-auth.js"></script>
   <script src="../../shared/save-widget.js" data-game-id="trade-empire"></script>

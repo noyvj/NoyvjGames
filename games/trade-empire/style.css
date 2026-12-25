@@ -416,7 +416,7 @@
 .captain-quote { font-style: italic; opacity: 0.85; }
 .captains-panel { text-align: left; }
 .night-panel { background: #04050c; text-align: center; }
-.night-map { width: 100%; max-width: 620px; height: auto; }
+.night-map { width: 100%; max-width: 560px; max-height: 70vh; background: #04050c; border-radius: 10px; }
 .night-lane { stroke: #2a3050; stroke-width: 1; }
 .night-trail { stroke: #6b7bc0; stroke-width: 1.5; stroke-dasharray: 5 5; }
 .night-colony { fill: #171c34; stroke: #48527f; stroke-width: 1.5; }
@@ -426,6 +426,8 @@
 .night-ship--glide { animation: night-glide 1s linear; }
 @keyframes night-glide { from { transform: translate(var(--nx), var(--ny)); } to { transform: translate(0, 0); } }
 @media (prefers-reduced-motion: reduce) { .night-ship--glide { animation: none; } }
+@media (max-width: 600px) { .night-label { font-size: 18px; } }
+.galaxy-canvas { display: block; margin: 0 auto 0.5rem; max-width: 100%; border-radius: 10px; touch-action: none; cursor: grab; }
 .album-panel { text-align: left; }
 .album-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.5rem; }
 .album-card { border: 1px solid rgba(160, 175, 230, 0.3); border-radius: 8px; padding: 0.4rem 0.6rem; min-width: 0; }
