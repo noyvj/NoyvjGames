@@ -121,7 +121,8 @@ def walk_numbers(obj, path=""):
 # Lighthouse: a night's reputation change is a signed delta by design.
 # Saboteur Puzzle: a notebook cell is -1 (ruled out), 0 or 1.
 # Slingshot: a burn's pass side is a signed value (which side of the body the craft goes by).
-SIGNED_OK = {"lighthouse": r"/(night_stats|report)/rep$", "slingshot": r"/pass/[a-z]+$",
+# Tide: the last season's money flow (R4-TI-12) lists what came in and, as negative amounts, what went out.
+SIGNED_OK = {"tide": r"/harbour/flow/[^/]+$", "lighthouse": r"/(night_stats|report)/rep$", "slingshot": r"/pass/[a-z]+$",
              "saboteur-puzzle": r"/attempts/[^/]+/marks/g/",
              "undersleep": r"/body/shift$|/history/[0-9]+/(energy|mood|rhythm|shift)$|/story/bonds/",
              "thaw": r"/carbon_ledger/[0-9]+/2$"}
