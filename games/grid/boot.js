@@ -21,6 +21,7 @@ const GRID_PY_MODULES = [
   "grid_siting.py",
   "grid_book.py",
   "grid_city.py",
+  "grid_coop.py",
   "grid_island.py",
   "grid_works.py",
   "grid_daily.py",
@@ -90,6 +91,7 @@ const GRID_PY_MODULES = [
   "grid_handlers_play.py",
   "grid_extras_handlers.py",
   "grid_scenarios_ui.py",
+  "grid_coop_ui.py",
   "grid_terminal.py",
   "grid_watch.py",
 ];
