@@ -1,6 +1,6 @@
 # Next TODO list (from the Round 4 ideas, started 2026-10-12)
 
-**Progress: 829/997 items checked off (83.1%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
+**Progress: 832/997 items checked off (83.5%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
 
 How it is built: one section per Round 4 section on the ideas sheet (`planning/IMPROVEMENT-IDEAS-ROUND-4.md`), in the sheet's order, ids `R4-<section code>-<number>`. Only ideas you answered "yes" to are items, with your note where you wrote one. A section that is not fully answered keeps its heading and ends with one item to add the rest once you have answered them. "No" answers are dropped (listed under the heading); "later" answers are parked in `planning/LATER.md`.
 
@@ -10,10 +10,10 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 
 | Section | Done | % | |
 |---|---:|---:|---|
-| PI. Tide: made for you | 28/30 | 93% | █████████░ |
-| PC. Canopy: made for you | 27/30 | 90% | █████████░ |
+| PI. Tide: made for you | 29/30 | 97% | ██████████ |
+| PC. Canopy: made for you | 28/30 | 93% | █████████░ |
 | DR. Drift: general ideas | 9/10 | 90% | █████████░ |
-| CLP. Chronicle: made for you | 24/28 | 86% | █████████░ |
+| CLP. Chronicle: made for you | 25/28 | 89% | █████████░ |
 | PA. Aftermath: made for you | 6/7 | 86% | █████████░ |
 | PD. Drift: made for you | 6/7 | 86% | █████████░ |
 | PE. Trade Empire: made for you | 6/7 | 86% | █████████░ |
@@ -55,7 +55,7 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | AU. Sound | 0/1 | 0% | ░░░░░░░░░░ |
 | Y8. Carried over: site search listing | 0/1 | 0% | ░░░░░░░░░░ |
 | **Done: 60 sections at 100%** (SO, PS, SOPC, SOMO, CA, CAPC, CAMO, GR, PG, GRPC, GRMO, TI, TIPC, TIMO, AFPC, AFMO, HEPC, HEMO, THPC, THMO, LOPC, LOMO, DRPC, DRMO, TEPC, TEMO, COPC, COMO, PN, CHPC, CHMO, SIPC, SIMO, PX, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, CLPC, CLMO, UNPC, UNMO, LLPC, LLMO, OCPC, OCMO, LGPC, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 695/695 | 100% | ██████████ |
-| **All sections** | **829/997** | **83.1%** | ████████░░ |
+| **All sections** | **832/997** | **83.5%** | ████████░░ |
 
 <!-- PROGRESS-CHART:END -->
 
@@ -250,7 +250,7 @@ Dropped (you said no): CA-15.
 - [x] R4-PC-10: (big) Add a Gothic Hollow level: twisted dark woods with ravens and lantern light, using the same rules. This follows your dark, moody and gothic taste. [Claude: look and levels]
 - [x] R4-PC-11: (big) Add a branching story where you steer a ranger who made a costly mistake years ago and must decide how to face it. This follows your Lifeline-style story taste and your rule against all-good heroes. [Claude: story writing]
 - [x] R4-PC-12: (big) Add farmer partners: neighbouring farmers ask you to plan hedgerows and tree lines on their land, and each has their own view. This follows your helper role and the multiple-viewpoints rule. [needs you]
-- [ ] R4-PC-13: (big) Add a shared grove: two friends tend one forest by invite link, each owning half the plots and sending help across the border. This follows your wish for optional friend ties and co-op play. [Claude: backend]
+- [x] R4-PC-13: (big) Add a shared grove: two friends tend one forest by invite link, each owning half the plots and sending help across the border. This follows your wish for optional friend ties and co-op play. [Claude: backend]
 - [x] R4-PC-14: (big) Add a low-poly 3D view of the forest you can rotate, alongside the flat grid. This follows your low-poly taste and your wish for scenes over charts. [Claude: 3D]
 - [x] R4-PC-15: (small) Add an Explorer family of ten achievements for trying every kind of action, season and plot state. This follows your preference for exploration and completion achievements. [Claude: achievements]
 - [x] R4-PC-16: (small) Add a routine card where you pick three chores (water, tend, check wildlife) shown as a strip you tick each visit. This follows your preference for a calm routine you know by heart. [local AI: yes]
@@ -428,7 +428,7 @@ Dropped (you said no): PG-30.
 - [x] R4-PI-18: (small) Add a harbour saboteur puzzle where you find who is secretly overfishing from catch records. This follows your Among Us and deduction taste. [local AI: yes]
 - [x] R4-PI-19: (small) Add a harbour watch screen that runs your saved plan through a slow sunrise-to-sunset time-lapse. This follows your calm watch mode taste. [local AI: yes]
 - [x] R4-PI-20: (small) Add a hand-drawn nautical chart look with a compass rose. This follows your occasional liking for hand-drawn art. [local AI: yes]
-- [ ] R4-PI-21: (small) Add bottle messages: you can send a friend a bottle with a shell and a picked icon note. This follows your wish for gifts and notes with no chat. [Claude: backend]
+- [x] R4-PI-21: (small) Add bottle messages: you can send a friend a bottle with a shell and a picked icon note. This follows your wish for gifts and notes with no chat. [Claude: backend]
 - [x] R4-PI-22: (big) Add wreck sites revealed by survey, each with three salvage items to collect. This follows your creepy ocean and collecting taste. [needs you]
 - [x] R4-PI-23: (big) Give harbour residents favourite and hated things they hint at, with small gifts raising friendship for perks. This follows your dream-game friendship idea. [Claude: backend]
 - [x] R4-PI-24: (small) Add chart-reading puzzles that use bearings and soundings to place a lighthouse. This follows your spatial puzzle and maths taste. [needs you]
@@ -1195,7 +1195,7 @@ Parked in LATER.md (you said later): PX-25.
 - [ ] R4-CLP-6: (big) A space race set showing several nations' accounts of the same milestones side by side, all sourced. You compare viewpoints for your international history studies. (taste: space and international history) [Claude: backend]
 - [x] R4-CLP-7: (small) A Slow Gallery mode that drifts through a set one event at a time with its sources and asks for no input. You can watch and absorb in a calm moment. (taste: calm watch modes) [local AI: yes]
 - [x] R4-CLP-8: (big) A big world mosaic that gets one tile every time you solve any puzzle in any set. Small wins build into one large picture. (taste: short wins into a bigger picture) Your note: "We could have multiple “maps” of different eras so learning what different countries are doing at a time counts for something. Also a timeline “map” for focusing on one location." [needs you]
-- [ ] R4-CLP-9: (small) An optional friends list where finished sets show as small badges next to each friend, with no chat. You share progress quietly. (taste: optional friend ties) [Claude: backend]
+- [x] R4-CLP-9: (small) An optional friends list where finished sets show as small badges next to each friend, with no chat. You share progress quietly. (taste: optional friend ties) [Claude: backend]
 - [x] R4-CLP-10: (big) A logic-grid puzzle where clues from claims let you deduce the order of five events like a detective grid. You solve with pure reasoning. (taste: logic puzzles) [Claude: design]
 - [x] R4-CLP-11: (small) A silent curator droid who reacts with small glyphs and never speaks. It gives the archive a character without any talking. (taste: quiet characters) [local AI: yes]
 - [x] R4-CLP-12: (big) A branching "letters from a witness" story of a real documented person over several days where your choices lead down different paths and then show what the person actually chose. You get Lifeline-style branching grounded in sources. (taste: branching choices) [needs you]

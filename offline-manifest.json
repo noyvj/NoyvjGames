@@ -1247,7 +1247,7 @@
     },
     {
      "path": "games/canopy/changelog.json",
-     "bytes": 29783,
+     "bytes": 30087,
      "precached": true
     },
     {
@@ -1472,7 +1472,7 @@
     },
     {
      "path": "games/canopy/index.html",
-     "bytes": 49422,
+     "bytes": 49464,
      "precached": true
     },
     {
@@ -1497,7 +1497,7 @@
     },
     {
      "path": "games/canopy/pc.html",
-     "bytes": 54540,
+     "bytes": 54582,
      "precached": true
     },
     {
@@ -1528,6 +1528,11 @@
     {
      "path": "games/canopy/settings.js",
      "bytes": 17066,
+     "precached": true
+    },
+    {
+     "path": "games/canopy/shared-grove.js",
+     "bytes": 12520,
      "precached": true
     },
     {
@@ -1562,7 +1567,7 @@
     },
     {
      "path": "games/canopy/style-3-features.css",
-     "bytes": 25548,
+     "bytes": 26559,
      "precached": true
     },
     {
@@ -1940,7 +1945,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15809627,
+   "bytes": 15823546,
    "bytes_complete": true
   },
   "grid": {
@@ -3175,8 +3180,13 @@
      "precached": true
     },
     {
+     "path": "games/tide/bottles.js",
+     "bytes": 12566,
+     "precached": true
+    },
+    {
      "path": "games/tide/changelog.json",
-     "bytes": 26341,
+     "bytes": 26636,
      "precached": true
     },
     {
@@ -3221,7 +3231,7 @@
     },
     {
      "path": "games/tide/harbour.css",
-     "bytes": 10785,
+     "bytes": 12078,
      "precached": true
     },
     {
@@ -3231,12 +3241,12 @@
     },
     {
      "path": "games/tide/index.html",
-     "bytes": 63161,
+     "bytes": 63498,
      "precached": true
     },
     {
      "path": "games/tide/pc-config.json",
-     "bytes": 5774,
+     "bytes": 5973,
      "precached": false
     },
     {
@@ -3251,7 +3261,7 @@
     },
     {
      "path": "games/tide/pc.html",
-     "bytes": 68138,
+     "bytes": 68610,
      "precached": true
     },
     {
@@ -3999,7 +4009,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15616612,
+   "bytes": 15631774,
    "bytes_complete": true
   },
   "aftermath": {
