@@ -31,3 +31,6 @@
 .grove-section { width: 100%; max-width: 420px; align-self: center; }
 .nursery-row { border-bottom: 1px solid rgba(127, 127, 127, 0.3); padding-bottom: 0.3rem; }
 .nursery-kind { font-size: 0.85rem; }
+.cabin-spot { cursor: pointer; }
+.cabin-ring { fill: rgba(255, 255, 255, 0.35); stroke: transparent; stroke-width: 3; }
+.cabin-chosen .cabin-ring { stroke: #1d5cff; fill: rgba(255, 255, 255, 0.75); }
