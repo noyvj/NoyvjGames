@@ -82,7 +82,7 @@ def room_svg(room, held, names, lit, look, ghost=None):
         parts.append('<g class="m-slot%s" tabindex="0" role="button" data-slot="%d" aria-label="%s">' % (
             " full" if obj else "", i + 1, esc(label)))
         parts.append(_furniture(kind, x, y))
-        parts.append('<rect class="m-hit" x="%s" y="%s" width="60" height="80" rx="8"/>' % (x - 30, y - 34))
+        parts.append('<rect class="m-hit" x="%s" y="%s" width="60" height="88" rx="8"/>' % (x - 30, y - 34))
         if obj:
             parts.append(icon(obj, x, y - 3))
             parts.append('<text class="m-tag" x="%s" y="%s">%s</text><text class="m-size" x="%s" y="%s">%s</text>' % (

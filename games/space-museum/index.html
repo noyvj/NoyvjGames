@@ -113,11 +113,6 @@
     <div class="stat"><span class="stat-label">Museum</span><span id="stat-percent" class="stat-value">0%</span></div>
   </section>
   <span class="progress-bar" id="museum-bar" aria-hidden="true"><span class="bar-fill" id="museum-fill"></span></span>
-  <p id="donations-line" class="note"></p>
-
-  <div id="goals" class="goals" aria-label="Next goals"><strong>Next goals</strong> <span class="note">(any order)</span>
-    <ul id="goals-list" class="goals-list"></ul></div>
-
   <div id="room-tabs" class="room-tabs" role="group" aria-label="Rooms"></div>
 
   <section id="room-panel" class="panel room-panel" aria-labelledby="room-title" tabindex="-1">
@@ -125,6 +120,22 @@
     <h2 id="room-title">Room</h2>
     <p id="room-blurb" class="note"></p>
     <div id="room-holder" class="room-holder"></div>
+  <section id="card-panel" class="panel card-panel" hidden aria-labelledby="card-name">
+    <div id="card-icon" class="card-icon"></div>
+    <div class="card-words">
+      <h2 id="card-name">Object</h2>
+      <p id="card-line" class="card-line"></p>
+      <p id="card-tags" class="note"></p>
+      <p id="card-source" class="note"></p>
+      <p id="card-why" class="note"></p>
+      <p id="card-where" class="note strong"></p>
+    </div>
+    <div class="nav-row">
+      <button id="card-place" type="button" data-testid="space-museum-place">Set in a free place</button>
+      <button id="card-remove" type="button" data-testid="space-museum-remove">Back to the tray</button>
+      <button id="card-close" type="button">Put down</button>
+    </div>
+  </section>
     <p id="room-lamp" class="strong" data-testid="space-museum-lamp"></p>
     <ul id="slot-list" class="slot-list" aria-label="What is in this room"></ul>
     <ul id="jobs-list" class="jobs-list" aria-label="This room's brief and arrangements"></ul>
@@ -142,23 +153,6 @@
     <div class="nav-row">
       <button id="prev-button" type="button">&lsaquo; Previous room</button>
       <button id="next-button" type="button" data-testid="space-museum-next">Next room &rsaquo;</button>
-    </div>
-  </section>
-
-  <section id="card-panel" class="panel card-panel" hidden aria-labelledby="card-name">
-    <div id="card-icon" class="card-icon"></div>
-    <div class="card-words">
-      <h2 id="card-name">Object</h2>
-      <p id="card-line" class="card-line"></p>
-      <p id="card-tags" class="note"></p>
-      <p id="card-source" class="note"></p>
-      <p id="card-why" class="note"></p>
-      <p id="card-where" class="note strong"></p>
-    </div>
-    <div class="nav-row">
-      <button id="card-place" type="button" data-testid="space-museum-place">Set in a free place</button>
-      <button id="card-remove" type="button" data-testid="space-museum-remove">Back to the tray</button>
-      <button id="card-close" type="button">Put down</button>
     </div>
   </section>
 
@@ -194,6 +188,11 @@
       <button id="again-button" type="button" hidden>Close the suggestions</button>
     </div>
   </section>
+
+  <p id="donations-line" class="note"></p>
+
+  <div id="goals" class="goals" aria-label="Next goals"><strong>Next goals</strong> <span class="note">(any order)</span>
+    <ul id="goals-list" class="goals-list"></ul></div>
 
   <p id="engine-status" class="note" role="status">Opening the museum...</p>
   <p id="announce" class="sr-only" role="status" aria-live="polite"></p>
