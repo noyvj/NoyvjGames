@@ -40,3 +40,14 @@ def test_forty_quips_none_about_self_harm_and_the_warden_arrives_slowly(game_env
     assert log == ["warden:0", "quip:0"]
     m.check_voices()
     assert "warden:1" in m.story_log and "quip:1" in m.story_log and "warden:2" not in m.story_log
+
+
+def test_colony_tales_use_your_numbers_and_stay(game_env):
+    m = game_env.module
+    m.planet_state["AsteroidBelt"].update(generator_count=12, ecology_health=0.0)
+    tales = json.loads(m.ft_data("tales"))["tales"]
+    dry = next(t for t in tales if "ran dry" in t["title"])
+    assert "12 machines" in dry["text"] and dry["text"].count(". ") == 2
+    m.planet_state["AsteroidBelt"].update(generator_count=0, ecology_health=100.0)
+    m.load_state(m.get_state())
+    assert len(json.loads(m.ft_data("tales"))["tales"]) == 2

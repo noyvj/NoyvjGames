@@ -52,3 +52,18 @@
     });
   });
 })();
+
+// R4-PS-24: the book of colony tales, newest first.
+(function () {
+  "use strict";
+  const ft = window.SolFt;
+
+  ft.register({
+    id: "tales", title: "Tales", group: "Stories", about: "Short stories written from what you did",
+    render(body, data) {
+      body.append(ft.para("Tales written: " + data.tales.length + " of " + data.total + "."));
+      if (!data.tales.length) body.append(ft.para("Build something. Somebody will write it down.", "ft-note"));
+      data.tales.forEach((t) => body.append(ft.card([ft.heading(t.title), ft.para(t.text)])));
+    },
+  });
+})();
