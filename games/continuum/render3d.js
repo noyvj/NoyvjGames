@@ -62,6 +62,8 @@
     lerpColor,
     initToonGradientMap,
     setTimeOfDay,
+    isNightLook,
+    addNightLook,
   } = window.ContinuumScenes;
 
   const CONTAINER_ID = "visual3d-container";
@@ -648,6 +650,15 @@
     });
   }
 
+  // R4-PO-3: the "Night and fog" light choice adds lanterns, mist and distance fog, and darkens the sky behind.
+  function applyNightLook() {
+    const on = isNightLook();
+    if (on) addNightLook(sceneGroup);
+    scene.fog = on ? new THREE.Fog(0x0d1126, 6, 22) : null;
+    const container = document.getElementById(CONTAINER_ID);
+    if (container) container.classList.toggle("look-lantern", on);
+  }
+
   function renderScene(vs) {
     const builder = ERA_BUILDERS[vs.era];
     if (!builder) return; // an era this build's JS layer doesn't know yet — degrade quietly
@@ -659,6 +670,7 @@
       sceneGroup = builder(vs);
       addTerrain(sceneGroup, vs.terrain);
       addHeritage(sceneGroup, vs.heritage);
+      applyNightLook();
       scene.add(sceneGroup);
       builtEra = vs.era;
     } else {
@@ -671,6 +683,7 @@
       sceneGroup = builder(vs);
       addTerrain(sceneGroup, vs.terrain);
       addHeritage(sceneGroup, vs.heritage);
+      applyNightLook();
       scene.add(sceneGroup);
     }
     renderer.render(scene, camera);
