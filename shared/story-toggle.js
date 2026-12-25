@@ -33,7 +33,8 @@
   style.textContent =
     SELECTORS.map((s) => `html[data-story-text="off"] ${s}`).join(",\n") +
     " { display: none !important; }\n" +
-    `#story-toggle { position: fixed; left: 0.6rem; bottom: 4.4rem; z-index: 800;
+    `#story-toggle { position: fixed; left: 0.6rem; z-index: 800;
+       bottom: min(max(4.4rem, calc(var(--mobile-dock-clearance, 0px) + 0.4rem)), calc(100vh - 9rem));
        font: inherit; font-size: 0.75rem; padding: 0.3rem 0.7rem; cursor: pointer;
        color: inherit; background: rgba(20, 22, 36, 0.85);
        border: 1px solid rgba(140, 160, 255, 0.3); border-radius: 999px; }

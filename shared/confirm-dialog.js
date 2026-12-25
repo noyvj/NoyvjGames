@@ -187,6 +187,14 @@
       .forEach(([el, id]) => { if (el && !el.hasAttribute("data-testid")) el.setAttribute("data-testid", id); });
 
     cancelButton.addEventListener("click", close);
+    // Escape is Cancel. Capture phase, and the key goes no further, so a game's own Escape handler
+    // does not also close whatever sits behind the dialog.
+    window.addEventListener("keydown", (event) => {
+      if (overlay.hidden || (event.key !== "Escape" && event.key !== "Esc")) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      close();
+    }, true);
     overlay.addEventListener("click", (event) => {
       if (event.target === overlay) close(); // click on the dim backdrop
     });
