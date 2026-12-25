@@ -126,3 +126,5 @@ Loop has no `handle()` action list and no view dict: the Python reads the live `
 ## Long history
 
 The long history (per-item build notes, audit logs, site-wide-goal write-ups, the Desktop boot and the Round 3 / Round 4 / Oct 11 batches) was moved out of this file on 2026-10-22 into `NOTES.md` in this folder. Do not read it whole: grep its `## ` headings and read only the section you are told to.
+
+**R4-PL "More to do" (2026-12-25).** `loop_crewrules.py` (pure tables), `loop_city.py` (Circular City runs), `loop_more.py` (last module: `more_state()`, actions), `more-panel.js/.css`, `more.js`; loaded by `boot.js`. Tabs: robot crew, scrap station, strategies, city; plus a welcome back note. Own data in `localStorage["loop-more-v1"]`; only save key added is `scrap_station` (when true). Tests `tests/test_more.py`.
