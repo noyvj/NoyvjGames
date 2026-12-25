@@ -39,6 +39,8 @@ def _replant_grant_target_index():
 
 
 def maybe_trigger_stakeholder_request():
+    if runstate.quiet_grove:  # R4-PC-3
+        return
     if runstate.pending_stakeholder_request is not None:
         return
     runstate._ticks_since_last_request += 1

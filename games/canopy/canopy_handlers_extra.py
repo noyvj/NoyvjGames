@@ -1,12 +1,40 @@
 """Button handlers added after the first set (R4): the paint tool and other actions that redraw the forest."""
 
+import json
+
 import canopy_runstate as runstate
 from canopy_handlers_core import on_clear, on_replant
 from canopy_handlers_panels import on_adopt_plot
+from canopy_hazards import fires
 from canopy_helpers import _write_local_storage_item, ui_pref
 from canopy_renderer import render
 from canopy_survey import _survey_find, survey_queue
-from canopy_worldvars import UI_PREF_AGE_OVERLAY
+from canopy_worldvars import CHALLENGE_NONE, UI_PREF_AGE_OVERLAY
+
+
+def quiet_grove_blocked():
+    """Why Quiet Grove cannot be switched on right now ("" when it can)."""
+    if runstate.current_level is not None or runstate.current_expedition is not None or runstate.current_challenge != CHALLENGE_NONE:
+        return "Quiet Grove is for an ordinary forest: leave the level, challenge or expedition first."
+    return ""
+
+
+def set_quiet_grove(on):
+    """R4-PC-3: calm mode on or off. Turning it on drops a waiting request without any cost."""
+    if on and quiet_grove_blocked():
+        return False
+    runstate.quiet_grove = bool(on)
+    if on:
+        runstate.pending_stakeholder_request = None
+        runstate.survey_mode = False
+        fires.clear()
+        runstate.fire_warning = runstate.rival_notice = None
+    render()
+    return True
+
+
+def quiet_grove_json():
+    return json.dumps({"on": runstate.quiet_grove, "blocked": quiet_grove_blocked()})
 
 
 def set_age_overlay(on):

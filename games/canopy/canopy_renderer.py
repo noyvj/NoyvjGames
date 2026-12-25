@@ -206,6 +206,7 @@ def reset_session(grid_size=None, _render_after=True, difficulty=None, challenge
     _coach_dismissed.clear()
     _coach_dismissed.clear()
     runstate.forest_tick = 0
+    runstate.quiet_grove = False  # R4-PC-3: a new forest starts as usual
     runstate.adopted_plot_index = None
     _reset_gb_state()
     _apply_challenge_start()  # GB-17: Scorched Start burns the plots just built
@@ -540,7 +541,7 @@ def biome_action(key, action, index=None):
     """R4-CA-4: one click in the Boreal or Tropical region (a tile, Clear or Replant), then one redraw."""
     if action == "select":
         biome_select(key, index)
-    elif action == "clear":
+    elif action == "clear" and not runstate.quiet_grove:
         biome_clear(key)
     elif action == "replant":
         biome_replant(key)
@@ -903,6 +904,9 @@ def render_expedition():
 
 def render():
     render_info_page()
+    root = getattr(document, "documentElement", None)  # R4-PC-3
+    if root is not None and hasattr(root, "setAttribute"):
+        root.setAttribute("data-quiet", "true" if runstate.quiet_grove else "false")
     render_grid()
     render_panel()
     render_plot_note_input()  # B-24

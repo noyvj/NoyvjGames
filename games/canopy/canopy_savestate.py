@@ -350,6 +350,7 @@ def get_state():
         "achievements_earned": achievement_ids_earned(),
         **_wetland_state_fields(),
         **_biome_state_fields(),  # R4-CA-4
+        **({"quiet_grove": True} if runstate.quiet_grove else {}),  # R4-PC-3
         **desk_seed_state_fields(),  # R4-CAPC-8: only when a seedling is stored
         **_gb_state_fields(),
         **_best_trace_fields(),

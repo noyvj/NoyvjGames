@@ -9,6 +9,7 @@ const CANOPY_PY_MODULES = [
   "canopy_helpers.py",
   "canopy_valuation.py",
   "canopy_records.py",
+  "canopy_journal.py",
   "canopy_weather.py",
   "canopy_effects.py",
   "canopy_clearcut.py",
@@ -100,6 +101,8 @@ function watchWildlifeLog(pyodide) {
 const CANOPY_EXTRA_SCRIPTS = [
   "paint.js",
   "view-tools.js",
+  "grove.js",
+  "grove-calm.js",
 ];
 
 function loadExtraScripts() {

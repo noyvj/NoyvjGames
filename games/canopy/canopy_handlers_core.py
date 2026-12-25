@@ -29,7 +29,7 @@ from canopy_worldvars import (
 
 
 def on_highland_clear(event=None):
-    if runstate.highland_selected_index is None:
+    if runstate.highland_selected_index is None or runstate.quiet_grove:
         return
     payout = runstate.highland_plots[runstate.highland_selected_index].clear()
     if payout is not None:
@@ -46,7 +46,7 @@ def on_highland_replant(event=None):
 
 
 def on_wetland_clear(event=None):
-    if runstate.wetland_selected_index is None:
+    if runstate.wetland_selected_index is None or runstate.quiet_grove:
         return
     payout = runstate.wetland_plots[runstate.wetland_selected_index].clear()
     if payout is not None:
@@ -371,6 +371,9 @@ def on_clear(event=None):
 def _manual_clear(cut):
     """Clear (or, with cut=True, the GB-21 clear-cut) on the selected main-forest plot."""
     if runstate.selected_index is None:
+        return
+    if runstate.quiet_grove:  # R4-PC-3: nothing can be lost here
+        _announce("Quiet Grove: nothing is cleared here. Turn it off in Activities to clear a plot.")
         return
     if runstate.survey_mode:  # B-13: planning only, nothing happens until Commit
         if cut:

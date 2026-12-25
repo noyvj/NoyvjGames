@@ -8,6 +8,7 @@
     ["contracts-panel", "contracts-toggle-button", "Ranger contracts"],
     ["vault-panel", "vault-toggle-button", "Seed Vault"],
     ["expedition-panel", "expedition-toggle-button", "Expedition"],
+    ["grove-panel", "grove-toggle-button", "Activities"],
     ["session-summary-panel", "session-summary-toggle-button", "Session Summary"],
     ["settings-panel", "settings-toggle-button", "Settings"],
     ["info-page-panel", "info-page-toggle-button", "The Real Story"]
@@ -19,6 +20,7 @@
       ["contracts-toggle-button", "📜"],
       ["vault-toggle-button", "🌰"],
       ["expedition-toggle-button", "🧭"],
+      ["grove-toggle-button", "🌿"],
       ["session-summary-toggle-button", "📊"],
       ["settings-toggle-button", "⚙️"]
     ],

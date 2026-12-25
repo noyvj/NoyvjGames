@@ -243,6 +243,7 @@ def load_state(data):
             if isinstance(plot_data, dict):
                 _apply_plot_dict(plot, plot_data)
 
+    runstate.quiet_grove = data.get("quiet_grove") is True  # R4-PC-3
     _load_biome_state(data)  # R4-CA-4: the boreal and tropical regions (validated)
 
     # achievements_earned itself is never read back (write-only, §1) — but

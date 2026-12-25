@@ -242,6 +242,8 @@ current_scenario = None  # canopy_challenge sets it when it is imported
 species_choice = None  # canopy_species sets it when it is imported
 
 
+quiet_grove = False  # R4-PC-3: calm mode (saved only when on)
+
 # Names that other modules must reach as runstate.<name> (game.py forwards reads and writes to them).
 LIVE_NAMES = (
     "current_grid_size",
@@ -353,4 +355,5 @@ LIVE_NAMES = (
     "_last_tick_clock",
     "_away_snapshot",
     "_away_started_at",
+    "quiet_grove",
 )

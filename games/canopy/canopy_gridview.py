@@ -211,5 +211,5 @@ def render_panel():
     soil_el.hidden = False
     soil_el.innerText = f"Soil {round(plot.productivity_multiplier() * 100)}%" + (" (healing)" if plot.soil_dip_ticks > 0 else "") + " ?"
     soil_el.title = soil_hint_text(plot)
-    clear_button.disabled = "clear" not in VALID_ACTIONS[plot.state] or plot.index == runstate.heart_tree_index
+    clear_button.disabled = "clear" not in VALID_ACTIONS[plot.state] or plot.index == runstate.heart_tree_index or runstate.quiet_grove
     replant_button.disabled = "replant" not in VALID_ACTIONS[plot.state]

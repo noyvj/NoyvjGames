@@ -25,6 +25,7 @@ _PART_NAMES = (
     "canopy_helpers",
     "canopy_valuation",
     "canopy_records",
+    "canopy_journal",
     "canopy_weather",
     "canopy_effects",
     "canopy_clearcut",

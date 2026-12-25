@@ -211,6 +211,8 @@ def _advance_wetland_tick():
     for plot in runstate.wetland_plots:
         plot.accrue_tick()
         plot.advance_recovery()
+    if runstate.quiet_grove:  # R4-PC-3: the tide holds back
+        return
     runstate.wetland_flood_countdown -= 1
     if runstate.wetland_flood_countdown <= 0:
         apply_wetland_flood()

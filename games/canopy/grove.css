@@ -1,0 +1,13 @@
+/* Activities panel (grove.js and the grove-*.js files) */
+.grove-panel[hidden] { display: none; }
+.grove-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 0.5rem; }
+.grove-button { min-height: 44px; min-width: 44px; margin: 0.15rem; }
+.grove-card { text-align: left; margin: 0; }
+.grove-button[aria-pressed="true"] { outline: 3px solid currentColor; font-weight: 700; }
+.grove-activity { display: flex; flex-direction: column; gap: 0.5rem; max-width: 100%; overflow-wrap: anywhere; }
+.grove-activity p { margin: 0.2rem 0; line-height: 1.45; }
+.grove-row { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+.grove-activity svg { max-width: 100%; height: auto; }
+.grove-count { font-weight: 700; }
+.grove-list-plain { margin: 0.2rem 0; padding-left: 1.2rem; }
+[data-quiet="true"] #action-panel::before { content: "Quiet Grove: no requests, no hazards, no clearing."; display: block; font-weight: 700; font-size: 0.85rem; margin-bottom: 0.4rem; }

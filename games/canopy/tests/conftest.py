@@ -271,7 +271,7 @@ ELEMENT_IDS = [
     "expedition-result",
     "expedition-bests",
 ]
-ELEMENT_IDS += ["finds-panel", "finds-count", "finds-shelf"]
+ELEMENT_IDS += ["finds-panel", "finds-count", "finds-shelf", "grove-panel", "grove-toggle-button"]
 
 # Buttons that carry the `disabled` attribute in index.html's initial markup
 # (they read "Loading..." until Pyodide finishes and setup() enables/disables
