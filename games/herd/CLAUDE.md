@@ -137,3 +137,5 @@ Herd has no `handle()` action list and no view dict: the Python redraws the DOM 
 ## Long history
 
 The long history (per-item build notes, audit logs, site-wide-goal write-ups) was moved out of this file on 2026-10-18 into `NOTES.md` in this folder. Do not read it whole: grep its `## ` headings and read only the section you are told to.
+
+**R4-PH "More to do" (2026-12-25).** `herd_nature.py` (pure tables), `herd_more.py` (last module: `more_state()` and actions), `more-panel.js/.css` (dialog shell) and `more.js` (tabs: field notebook, farm visits, night pasture, barn robots), loaded by `boot.js`; all kept in `localStorage["herd-nature-v1"]`, never in a save, no farm number changes. Tests `tests/test_more.py`.

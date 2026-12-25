@@ -44,7 +44,7 @@
     },
     // The opening screen, the tutorial or a confirm box is in front of the game.
     blocked: function () {
-      const nodes = document.querySelectorAll("#opening-screen, #tutorial-card, #confirm-dialog-overlay:not([hidden]), #kb-shortcuts-panel:not([hidden])");
+      const nodes = document.querySelectorAll("#opening-screen, #tutorial-card, #confirm-dialog-overlay:not([hidden]), #kb-shortcuts-panel:not([hidden]), .af-more-overlay:not([hidden])");
       return Array.prototype.some.call(nodes, function (n) { return n.getBoundingClientRect().width > 0; });
     },
     // Scroll to a skill in the list, focus it and mark it for a moment.

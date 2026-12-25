@@ -68,6 +68,7 @@ from loop_visual_maps import VISUAL_VIEWS, _load_visual_prefs, _make_visual_togg
 # ---------------------------------------------------------------------------
 _PART_NAMES = (
     "loop_rules",
+    "loop_crewrules",
     "loop_model",
     "loop_runstate",
     "loop_bridge",
@@ -105,6 +106,8 @@ _PART_NAMES = (
     "loop_slotactions",
     "loop_watch",
     "loop_ringtools",
+    "loop_city",
+    "loop_more",
 )
 _PARTS = [importlib.import_module(_name) for _name in _PART_NAMES]
 _LIVE = frozenset(runstate.LIVE_NAMES)

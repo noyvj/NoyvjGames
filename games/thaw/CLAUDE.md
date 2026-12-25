@@ -118,3 +118,5 @@ The `#share-run` section (static markup; `render_share()`): make, copy, take ove
 ## Long history
 The long history, per-item build notes and audit logs are in `NOTES.md` (same folder). Read only the section you are told to: `grep -n "^## " NOTES.md` lists them.
 - **Z-6 Weekly challenge.** `thaw_weekly.py` (a `weekly_lib.Adapter` over `shared/weekly.py`, wired in `game.py`, `boot.js` and the renderer): the corner card shows only in this game's hub-picked week, checks only once the player takes it on (`noyvj-weekly-v1`, per device), never touches a save and never says missed. Details in `NOTES.md`; tests `tests/test_weekly.py`.
+
+**R4-PT "More to do" (2026-12-25).** `thaw_fieldrules.py` (pure tables), `thaw_more.py` (last module: `more_state()` and actions), `more-panel.js/.css` (dialog shell) and `more.js` (tabs: drone fleet, field missions, Orla's log, ice cores from `data/ice_cores.json` with a live NOAA read, long winter watch), loaded by `boot.js`; kept in `localStorage["thaw-more-v1"]`, never in a save, no region number changes. Tests `tests/test_more.py`.

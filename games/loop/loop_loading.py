@@ -182,6 +182,7 @@ def load_state(data):
     runstate.chain.lifetime_investment_spend = data.get("lifetime_investment_spend", 0.0)
     runstate.chain.lifetime_export_revenue = data.get("lifetime_export_revenue", 0.0)
     runstate.chain.donate_surplus = data.get("donate_surplus") is True
+    runstate.chain.station = data.get("scrap_station") is True  # R4-PL-2
     donated = data.get("lifetime_pool_donated")
     runstate.chain.lifetime_pool_donated = (
         float(donated)
