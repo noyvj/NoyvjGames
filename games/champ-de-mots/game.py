@@ -151,6 +151,7 @@ _PART_NAMES = (
     "champ_mine_verbs",
     "champ_mine_flow",
     "champ_mine_gates",
+    "champ_mine_friends",
     "champ_renderer",
     "champ_desk",
     "champ_setup",

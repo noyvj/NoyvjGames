@@ -68,3 +68,6 @@ html:not([data-theme="light"]) .mine-fail { color: #ff9d8f; }
 .mine-jars { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; }
 .mine-jar { display: flex; flex-direction: column; align-items: center; width: 7.5rem; font-size: 0.8rem; text-align: center; border-bottom: 4px solid #6b4a2f; padding-bottom: 0.25rem; }
 .mine-jar p { margin: 0.15rem 0; }
+
+.mine-cheers { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.mine-cheer { padding: 0.3rem 0.65rem; border: 2px solid #d8a73a; border-radius: 0.5rem; font-weight: 700; font-size: 0.85rem; background: rgba(216, 167, 58, 0.15); }
