@@ -56,9 +56,7 @@ from canopy_plotsheet import remember_last_plot, render_plot_note_input, render_
 from canopy_realworld import render_grid_size_select, render_real_world
 from canopy_records import _bank_legacy_value, _personal_best_flashed, load_legacy_bonus
 from canopy_regions import (
-    _highland_tooltip_text, _wetland_tooltip_text, render_highland_panel, render_highland_stats,
-    render_wetland_panel, render_wetland_stats, wetland_flood_loss_fraction, wetland_flood_warning_active,
-    wetland_plot_flooded, wetland_wildlife_found,
+    _highland_tooltip_text, _wetland_tooltip_text, render_highland_panel, render_highland_stats, render_wetland_panel, render_wetland_stats, wetland_flood_loss_fraction, wetland_flood_warning_active, wetland_plot_flooded, wetland_wildlife_found, reset_biomes, biome_clear, biome_replant, biome_select, render_biome_sections,
 )
 from canopy_rules import (
     ACCRUING_STATES, BARE, DEGRADE_PER_CLEAR_BY_DIFFICULTY, DIFFICULTY_NORMAL, GRID_SIZE_PRESETS, RECOVERED,
@@ -234,6 +232,7 @@ def reset_session(grid_size=None, _render_after=True, difficulty=None, challenge
     runstate.wetland_floods_survived = 0
     runstate.wetland_flood_value_lost = 0.0
     wetland_wildlife_found.clear()  # GB-24
+    reset_biomes()  # R4-CA-4
 
     if _render_after:
         render()
@@ -527,6 +526,17 @@ def render_highland_section():
     render_highland_grid()
     render_highland_panel()
     render_highland_stats()
+
+
+def biome_action(key, action, index=None):
+    """R4-CA-4: one click in the Boreal or Tropical region (a tile, Clear or Replant), then one redraw."""
+    if action == "select":
+        biome_select(key, index)
+    elif action == "clear":
+        biome_clear(key)
+    elif action == "replant":
+        biome_replant(key)
+    render()
 
 
 def _make_wetland_select_handler(index):
@@ -917,6 +927,7 @@ def render():
     render_session_summary()
     render_highland_section()
     render_wetland_section()
+    render_biome_sections(biome_action)  # R4-CA-4
     update_achievements_display()
     update_changelog_display()
     _sync_earned_and_toast()

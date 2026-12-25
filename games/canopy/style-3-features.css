@@ -753,3 +753,6 @@ html[data-season="winter"] .ambient-bg { filter: hue-rotate(35deg) saturate(0.55
 .coop-actions label { display: block; min-height: 44px; }
 .coop-code { overflow-wrap: anywhere; }
 .coop-join input { max-width: 100%; }
+
+/* R4-CA-4: the Boreal and Tropical regions (built by render_biome_sections in canopy_regions.py) */
+.biome-cause, .biome-wildlife { font-size: 0.9rem; line-height: 1.4; }

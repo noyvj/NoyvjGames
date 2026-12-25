@@ -9,7 +9,9 @@ from canopy_effects import vault_owned
 from canopy_ghost import best_trace_for_save
 from canopy_helpers import _index_or_none, _number_or
 from canopy_levels import crew_stats, poacher_run, spirit_run, storm_run, vault_meta
-from canopy_regions import wetland_wildlife_found
+from canopy_regions import (
+    wetland_wildlife_found, _apply_biome_map, biome_state, reset_biomes,
+)
 from canopy_rules import (
     BARE, CLEAR_CUT_HEAL_TICKS, PRESERVED, RECOVERED, RECOVERY_TICKS, REPLANTING, SCENARIO_NONE,
     SPECIALIZATION_LABEL, SPECIES, SPECIES_STANDARD, STAKEHOLDER_INCENTIVE_REASON_TEXT,
@@ -20,8 +22,7 @@ from canopy_stakeholders import stakeholder_faces
 from canopy_tend import _tended_plot
 from canopy_valuation import standing_forest_value
 from canopy_worldvars import (
-    CHALLENGE_NONE, PACE_NORMAL, PERFECT_SEASON_MIN_RELATIONS, contract_board, contract_stamps, plot_notes,
-    request_history, rival_claims, rival_enabled, rival_locked, rival_state, season_frames,
+    CHALLENGE_NONE, PACE_NORMAL, PERFECT_SEASON_MIN_RELATIONS, contract_board, contract_stamps, plot_notes, request_history, rival_claims, rival_enabled, rival_locked, rival_state, season_frames, BIOME_KEYS, BIOMES,
 )
 
 
@@ -228,6 +229,46 @@ def _wetland_state_fields():
     }
 
 
+def _biome_state_fields():
+    """R4-CA-4: one key per OPEN boreal or tropical region ("boreal_region", "tropical_region"); a save that never
+    reached one has no key, so old saves and fresh ones stay exactly as they were."""
+    fields = {}
+    for key in BIOME_KEYS:
+        biome = biome_state[key]
+        if biome["unlocked"]:
+            fields[f"{key}_region"] = {
+                "plots": [_plot_to_dict(plot) for plot in biome["plots"]],
+                "selected": biome["selected"],
+                "income": biome["income"],
+                "wildlife": [name for name, _code in BIOMES[key]["wildlife"] if name in biome["wildlife"]],
+            }
+    return fields
+
+
+def _load_biome_state(data):
+    """R4-CA-4: the inverse of _biome_state_fields(). A missing or malformed key means a fresh, locked region;
+    every field of a present one is validated."""
+    reset_biomes()
+    for key in BIOME_KEYS:
+        saved = data.get(f"{key}_region")
+        if not isinstance(saved, dict):
+            continue
+        biome = biome_state[key]
+        biome["unlocked"] = True
+        plots = saved.get("plots")
+        if isinstance(plots, list):
+            for plot, plot_data in zip(biome["plots"], plots):
+                _apply_plot_dict(plot, plot_data)
+        else:
+            _apply_biome_map(key)
+        biome["selected"] = _index_or_none(saved.get("selected"), len(biome["plots"]))
+        biome["income"] = _number_or(saved.get("income"), 0.0, 0.0, 1e15)
+        names = {name for name, _code in BIOMES[key]["wildlife"]}
+        wildlife = saved.get("wildlife")
+        if isinstance(wildlife, list):
+            biome["wildlife"].update(n for n in wildlife if isinstance(n, str) and n in names)
+
+
 def _clean_stakeholder_request(raw, size):
     """A saved pending request, or None when it is not one the game could have made (it would otherwise be
     indexed as plots[raw["plot_index"]] when the player answers it)."""
@@ -305,6 +346,7 @@ def get_state():
         # freshly recomputed here, never read back in load_state() below.
         "achievements_earned": achievement_ids_earned(),
         **_wetland_state_fields(),
+        **_biome_state_fields(),  # R4-CA-4
         **desk_seed_state_fields(),  # R4-CAPC-8: only when a seedling is stored
         **_gb_state_fields(),
         **_best_trace_fields(),

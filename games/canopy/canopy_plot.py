@@ -17,8 +17,7 @@ from canopy_rules import (
     mature_neighbour_count, species_recovery_ticks, synergy_multiplier,
 )
 from canopy_worldvars import (
-    HIGHLAND_COLS, HIGHLAND_DEGRADE_MULTIPLIER, HIGHLAND_GROWTH_MULTIPLIER, HIGHLAND_ROWS,
-    TEND_GROWTH_MULTIPLIER, WETLAND_COLS, WETLAND_GROWTH_MULTIPLIER, WETLAND_ROWS, rival_claims,
+    HIGHLAND_COLS, HIGHLAND_DEGRADE_MULTIPLIER, HIGHLAND_GROWTH_MULTIPLIER, HIGHLAND_ROWS, TEND_GROWTH_MULTIPLIER, WETLAND_COLS, WETLAND_GROWTH_MULTIPLIER, WETLAND_ROWS, rival_claims, BIOMES,
 )
 
 
@@ -111,6 +110,8 @@ class Plot:
             delta *= HIGHLAND_GROWTH_MULTIPLIER
         elif self.region == "wetland":  # B1: lush, fast-growing, but floods
             delta *= WETLAND_GROWTH_MULTIPLIER
+        elif self.region in BIOMES:  # R4-CA-4: the boreal grows slower, the tropics faster
+            delta *= BIOMES[self.region]["growth"]
         delta *= current_season_multiplier()  # B17
         delta *= current_legacy_multiplier()  # B15
         delta *= current_weather_multiplier()  # GB-23: rain / drought episodes

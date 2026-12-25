@@ -45,10 +45,10 @@
     },
     {
       "id": "pc-regions-panel",
-      "title": "Highland Grove and Wetland Forest",
-      "members": ["#highland-lock-banner", "#highland-unlock-progress", "#highland-section", "#wetland-lock-banner", "#wetland-unlock-progress", "#wetland-section"],
+      "title": "Other regions",
+      "members": ["#highland-lock-banner", "#highland-unlock-progress", "#highland-section", "#wetland-lock-banner", "#wetland-unlock-progress", "#wetland-section", "#biome-regions"],
       "group": "Game",
-      "label": "⛰️ Highland and Wetland regions"
+      "label": "⛰️ Other forest regions"
     },
     {
       "id": "pc-about-panel",

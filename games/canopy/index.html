@@ -100,7 +100,6 @@
 <link rel="stylesheet" href="../../shared/difficulty.css">
 <script src="../../shared/difficulty.js"></script>
 <script src="settings.js"></script>
-<!-- AdSense: placeholder client ID until application is approved -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
 <link rel="stylesheet" href="../../shared/a11y.css">
@@ -119,26 +118,12 @@
       <button id="achievements-toggle-button" class="secondary" type="button">Loading...</button>
       <button id="changelog-toggle-button" class="secondary" type="button">📋 What's New</button>
       <button id="example-toggle-button" class="secondary" type="button">📖 Example playthrough</button>
-      <!-- GB-28: Forest Almanac, a checklist of what you have found (trees, wildlife, rare wildlife, hidden structures, seasons). -->
       <button id="almanac-toggle-button" class="secondary" type="button">📚 Almanac</button>
-      <!-- GB-9: the Ranger contracts board (three open contracts, income rewards, ten collectable stamps). -->
       <button id="contracts-toggle-button" class="secondary" type="button">📜 Contracts</button>
-      <!-- W-1: the level select (shared/level-select.js). Levels are data (levels.json); every fifth one is a mode or a mechanic. -->
       <button id="levels-open-button" class="secondary" type="button">🗺️ Levels</button>
-      <!-- GB-10/GB-26: the Seed Vault skill tree (shared/skill-tree.js): perks and idle ranger crews bought with seed points. -->
       <button id="vault-toggle-button" class="secondary" type="button">🌰 Seed Vault</button>
-      <!-- GB-3: the Expedition, a separate 12-season mode on a seeded map with upgrades chosen from a skill tree. -->
       <button id="expedition-toggle-button" class="secondary" type="button">🧭 Expedition</button>
-      <!-- B1/B6/B18/B20: a player-triggered recap (stats, a sparkline of
-           income vs. standing value over the session, a closing
-           counterfactual line, and a shareable text snippet) -- same
-           optional/never-forced pattern as the achievements and info-page
-           panels. See render_session_summary() in game.py. -->
       <button id="session-summary-toggle-button" class="secondary" type="button">Loading...</button>
-      <!-- B13: grid-size difficulty/length variant. Changing this always
-           triggers a full reset_session() at the new size (see
-           on_grid_size_change() in game.py) -- there's no meaningful way to
-           resize an in-progress grid in place. -->
       <label class="grid-size-label">Grid size
         <select id="grid-size-select">
           <option value="small">Small (4×4)</option>
@@ -146,8 +131,6 @@
           <option value="large">Large (9×8)</option>
         </select>
       </label>
-      <!-- B7: "forest ranger" harder mode (steeper soil degradation). Changing it
-           resets the session, same as grid size. -->
       <label class="grid-size-label">Difficulty
         <select id="difficulty-select">
           <option value="normal">Normal</option>
@@ -156,7 +139,6 @@
           <option value="wildfire" title="Summer and autumn fires spread through standing plots; clear a firebreak or Dampen them">Wildfire season (opt-in)</option>
         </select>
       </label>
-      <!-- B-6: how often the village asks. Changing it resets the session, like difficulty, so results stay comparable. -->
       <label class="grid-size-label">Request pace
         <select id="request-pace-select">
           <option value="normal">Normal requests</option>
@@ -164,7 +146,6 @@
           <option value="frequent" title="About half again as many requests">Frequent requests</option>
         </select>
       </label>
-      <!-- GB-17: challenge runs with a badge each. Changing it resets the session. -->
       <label class="grid-size-label">Challenge
         <select id="challenge-select">
           <option value="none">No challenge</option>
@@ -174,7 +155,6 @@
           <option value="no_highland">No-Highland (regions sealed)</option>
         </select>
       </label>
-      <!-- B-11: scenario seeds: pre-made starting forests, each with its own best. Changing it resets the session. -->
       <label class="grid-size-label">Scenario
         <select id="scenario-select">
           <option value="none">Standard forest</option>
@@ -184,18 +164,12 @@
         </select>
       </label>
       <p id="scenario-best-display" class="personal-best-display" hidden></p>
-      <!-- B2: hard reset back to a fresh session, no confirmation dialog --
-           see reset_session()'s docstring in game.py for why. -->
       <button id="reset-session-button" class="secondary" type="button">🔄 Reset Session</button>
       <button id="settings-toggle-button" class="secondary" type="button">⚙️ Settings</button>
     </div>
     <div id="difficulty-slot"></div>
-    <!-- W-2: pause and 1x/2x/4x, mounted by shared/time-controls.js; game.py hands it the tick. -->
     <div id="time-controls"></div>
     <div id="howto-panel" class="section" hidden></div>
-    <!-- Settings panel (site-wide goal, planning/TODO.md): text-scale + reduced-motion,
-         consolidated into one panel per settings.js. A browser preference, not game
-         state -- see settings.js's own header comment. -->
     <div id="settings-panel" class="section settings-panel" hidden>
       <h2 class="settings-panel-heading">Display Settings</h2>
       <div class="settings-row">
@@ -212,69 +186,58 @@
           Reduce motion (disables animations/transitions)
         </label>
       </div>
-      <!-- Light/dark theme (Y11b): the floating pill was retired for Canopy;
-           shared/theme.js labels and wires any #theme-toggle it finds. -->
       <div class="settings-row">
         <span class="settings-label">Theme</span>
         <button id="theme-toggle" class="secondary" type="button" aria-pressed="false">Light mode</button>
       </div>
-      <!-- B-8: bold outlines per state and a B / G / M letter on every plot tile. -->
       <div class="settings-row">
         <label class="settings-checkbox-label" for="plot-contrast-checkbox">
           <input type="checkbox" id="plot-contrast-checkbox">
           High-contrast plots (bold outlines and B / G / M letters: Bare, Growing, Mature; R for Replanting)
         </label>
       </div>
-      <!-- B-10: soil quality as a coloured border and a percentage badge on every tile. -->
       <div class="settings-row">
         <label class="settings-checkbox-label" for="soil-overlay-checkbox">
           <input type="checkbox" id="soil-overlay-checkbox">
           Soil quality overlay (border colour and a percentage on every plot)
         </label>
       </div>
-      <!-- B-27: opt-in Coach hints in the report card. -->
       <div class="settings-row">
         <label class="settings-checkbox-label" for="coach-hints-checkbox">
           <input type="checkbox" id="coach-hints-checkbox">
           Coach hints in the Session Summary (short notes about what your forest is doing; off until you turn them on)
         </label>
       </div>
-      <!-- B-17: little tree sprites drawn in CSS on every plot; off leaves the flat tinted tiles. -->
       <div class="settings-row">
         <label class="settings-checkbox-label" for="sprites-checkbox">
           <input type="checkbox" id="sprites-checkbox" checked>
           Tree sprites on plots (a small drawn tree, sapling or stump that follows the season; untick for flat tiles)
         </label>
       </div>
-      <!-- GB-5: the +link marks on plots that get a canopy bonus; the bonus itself always applies. -->
       <div class="settings-row">
         <label class="settings-checkbox-label" for="synergy-marks-checkbox">
           <input type="checkbox" id="synergy-marks-checkbox" checked>
           Show "+link" marks on plots that get a canopy bonus from mature neighbours (the bonus itself always applies)
         </label>
       </div>
-      <!-- GB-19: opt-in. Sends only a small anonymous growth number to a shared daily total. -->
       <div class="settings-row">
         <label class="settings-checkbox-label" for="community-plot-checkbox">
           <input type="checkbox" id="community-plot-checkbox">
           Water the community plot (adds a small, anonymous share of your forest's growth to a shared daily total; off until you turn it on)
         </label>
       </div>
-      <!-- GB-7: blight in large single-species patches; on by default, switch off here. -->
       <div class="settings-row">
         <label class="settings-checkbox-label" for="blight-checkbox">
           <input type="checkbox" id="blight-checkbox" checked>
           Blight risk in big single-species patches (5 or more connected plots of one chosen tree; untick to switch it off)
         </label>
       </div>
-      <!-- GB-13/15/16: the level modes' own animations (poacher shake, storm rain, spirit glow); off removes only the motion. -->
       <div class="settings-row">
         <label class="settings-checkbox-label" for="level-effects-checkbox">
           <input type="checkbox" id="level-effects-checkbox" checked>
           Level effects (poacher, storm and spirit animations; markers and text stay when off)
         </label>
       </div>
-      <!-- B-26: how the income and standing-value numbers are written. -->
       <div class="settings-row">
         <label class="settings-label" for="number-format-select">Number format</label>
         <select id="number-format-select">
@@ -311,7 +274,6 @@
         <button type="button" id="survey-cancel-button" class="secondary">Cancel</button>
       </div>
     </div>
-    <!-- B-28: phone-only bottom sheet opened by a long-press on a plot. -->
     <div id="plot-sheet" class="plot-sheet" role="dialog" aria-label="Plot actions" hidden>
       <p id="plot-sheet-title" class="plot-sheet-title"></p>
       <div class="plot-sheet-buttons">
@@ -323,25 +285,18 @@
       </div>
       <button type="button" id="plot-sheet-close" class="secondary">Close</button>
     </div>
-    <!-- "What's New" changelog panel (site-wide goal, planning/TODO.md, origin K16):
-         newest-first highlights pulled from CLAUDE.md's own milestone table, not a
-         full duplicate of the dev logs. Same hidden-until-opened .section idiom as
-         achievements/settings above. -->
     <div id="changelog-panel" class="section changelog-panel" hidden></div>
     <div id="example-panel" class="section example-panel" hidden></div>
     <div id="almanac-panel" class="section almanac-panel" hidden></div>
     <div id="contracts-panel" class="section contracts-panel" hidden></div>
-    <!-- GB-10/GB-26: Seed Vault. The skill tree itself is drawn by shared/skill-tree.js into #vault-tree. -->
     <div id="vault-panel" class="section vault-panel" hidden>
       <p id="vault-summary" class="vault-summary"></p>
       <p id="vault-crews" class="vault-crews"></p>
       <p id="vault-note" class="vault-note"></p>
       <div id="vault-tree" class="vault-tree"></div>
     </div>
-    <!-- GB-3: the Expedition. The seed only decides the map; the upgrade tree is drawn by shared/skill-tree.js into #expedition-tree. -->
     <div id="expedition-panel" class="section expedition-panel" hidden>
       <p class="vault-summary">An Expedition is a 12-season run (about 8 minutes at normal speed) on a map decided by a seed. You choose upgrades from a skill tree as you go: 3 points at the start and one more every season. Nothing is random and nothing is lost: the seed only decides which plots are rich or thin soil and which start bare, taking an upgrade back is free, and there is no way to fail. Share the seed to compare scores on the same map. Seed Vault perks rest during an Expedition so every run stays comparable.</p>
-      <!-- Z-5c: "Today's run" (shared/seed.js): an Expedition on the UTC date's seed, the same map for everyone that day. game.py's start_todays_run owns every rule; its sentence shows in #expedition-seed-message. -->
       <div id="todays-run-slot"></div>
       <div class="expedition-seed-row">
         <label for="expedition-seed-input">Seed</label>
@@ -365,15 +320,12 @@
       <div id="session-summary-sparkline" class="session-summary-sparkline"></div>
       <p id="session-summary-badge" class="session-summary-badge"></p>
       <button type="button" id="forest-card-download" class="secondary">Download forest card (SVG)</button>
-      <!-- B-27: opt-in Coach hints (Settings): plain notes that read the session; dismissible, never blocking. -->
       <div id="coach-hints-panel" class="coach-hints-panel" hidden>
         <strong>Coach</strong>
         <p id="coach-hints" class="coach-hints" aria-live="polite"></p>
         <button type="button" id="coach-dismiss" class="secondary">Dismiss hints</button>
       </div>
       <button id="session-summary-copy-badge-button" class="secondary" type="button">📋 Copy badge</button>
-      <!-- B13: end-of-session report card, three separate small graphs
-           (each labelled, so nothing relies on line color alone). -->
       <details class="summary-details" open>
         <summary>Forest report card</summary>
         <p class="summary-graph-label">Biodiversity</p>
@@ -383,7 +335,6 @@
         <p class="summary-graph-label">Community relations</p>
         <div id="report-card-relations" class="session-summary-sparkline"></div>
       </details>
-      <!-- B-21: larger interactive timeline: hover a point for its value, markers for clears, replants, specialists and requests. -->
       <details class="summary-details" id="timeline-details">
         <summary>Timeline chart</summary>
         <label for="timeline-metric">Show</label>
@@ -394,7 +345,6 @@
         </select>
         <label class="ghost-toggle-label"><input type="checkbox" id="ghost-toggle" checked> Show the ghost of my best session</label>
         <div id="timeline-chart" class="timeline-chart"></div>
-        <!-- Z-3e: whether this session is ahead of your best earlier one (words for the dashed ghost line). -->
         <p id="ghost-note" class="timeline-legend ghost-note" role="status"></p>
         <p id="timeline-legend" class="timeline-legend"></p>
       </details>
@@ -402,7 +352,6 @@
         <summary>Forest history</summary>
         <div id="forest-history-list" class="forest-log-list" tabindex="0"></div>
       </details>
-      <!-- B-3: drag the slider to watch the forest change through the session. -->
       <details class="summary-details" id="replay-details">
         <summary>Forest replay</summary>
         <label for="replay-slider">Scrub through the session</label>
@@ -410,7 +359,6 @@
         <div id="replay-grid" class="replay-grid"></div>
         <p id="replay-label" class="replay-label" aria-live="polite"></p>
       </details>
-      <!-- B-5: Forest Lab sandbox. Dials are staged; Apply starts a new forest. Sandbox forests never count toward bests. -->
       <details class="summary-details" id="lab-details">
         <summary>Forest Lab (sandbox)</summary>
         <p id="lab-status" class="lab-status" aria-live="polite"></p>
@@ -433,7 +381,6 @@
         <select id="lab-variant-select"></select>
         <button type="button" id="lab-load-variant-button" class="secondary">Stage variant</button>
       </details>
-      <!-- B-29: custom grid layouts. Toggle cells between plot and open ground, then Apply to start a new forest on that shape. -->
       <details class="summary-details" id="layout-details">
         <summary>Custom layouts (grid shapes)</summary>
         <p id="layout-status" class="layout-status" aria-live="polite"></p>
@@ -455,7 +402,6 @@
         <select id="layout-select"></select>
         <button type="button" id="layout-load-button" class="secondary">Load into the editor</button>
       </details>
-      <!-- GB-29: optional carbon-credit market. The price follows a known cycle; selling pays now but dips growth for a while. -->
       <details class="summary-details" id="carbon-details">
         <summary>Carbon market (optional)</summary>
         <p id="carbon-status" class="carbon-status" aria-live="off"></p>
@@ -463,7 +409,6 @@
         <button type="button" id="carbon-sell-button" class="secondary">Sell all credits</button>
         <button type="button" id="carbon-sell-half-button" class="secondary">Sell half</button>
       </details>
-      <!-- GB-19: the daily community forest and its opt-in board. -->
       <details class="summary-details" id="community-plot-details">
         <summary>Community plot (daily)</summary>
         <p id="community-plot-display" class="community-plot-display" hidden></p>
@@ -474,7 +419,6 @@
         <summary>Community faces</summary>
         <p id="faces-list" class="faces-list"></p>
       </details>
-      <!-- B-1: library of finished sessions; pick any two to compare side by side. -->
       <details class="summary-details" id="my-forests-details">
         <summary>My Forests (compare two)</summary>
         <p id="my-forests-note"></p>
@@ -512,9 +456,6 @@
         <summary>Wildlife log</summary>
         <div id="wildlife-log-list" class="forest-log-list" tabindex="0"></div>
       </details>
-      <!-- B19: community forest comparison against the public aggregate-stats
-           endpoint (Z1). Opt-in: nothing is fetched until the button is
-           pressed, and any failure/suppression degrades to a plain message. -->
       <details class="summary-details">
         <summary>Community forest</summary>
         <button id="community-forest-button" class="secondary" type="button">🌍 Compare with other players</button>
@@ -524,12 +465,6 @@
       <p id="session-summary-share-text" class="session-summary-share-text"></p>
       <button id="session-summary-copy-button" class="secondary" type="button">📋 Copy</button>
       <p id="session-summary-copy-status" class="session-summary-copy-status" aria-live="polite"></p>
-      <!-- B7: save/compare two named playstyle runs. Per-browser via
-           localStorage (see PLAYSTYLE_RUNS_STORAGE_KEY in game.py) --
-           deliberately survives a Reset Session, unlike everything else
-           in this panel, since these are standalone snapshots for
-           comparing two different play sessions, not this session's own
-           live state. -->
       <p class="session-summary-playstyle-label">Compare playstyle runs:</p>
       <div id="session-summary-playstyle-comparison" class="session-summary-playstyle-comparison"></div>
       <div class="action-buttons">
@@ -562,49 +497,32 @@
       <ul id="info-page-sources" class="info-page-sources"></ul>
     </div>
 
-    <!-- GB-23/GB-30: the season indicator (season and ticks to the next, rain or drought, and the Perfect Season flame counter); text set by game.py's render_season_indicator(). -->
     <p id="season-indicator" class="season-indicator" role="status">
       <span id="season-text" class="season-text"></span>
       <span id="weather-text" class="weather-text" hidden></span>
       <span id="perfect-streak-text" class="perfect-streak-text" tabindex="0"></span>
     </p>
-    <!-- B-12: the next two seasons and the next rain or drought, all exact (weather is a pure function of the tick). -->
     <p id="season-forecast" class="season-forecast"></p>
     <p id="perf-indicator" class="perf-indicator" role="status" hidden></p>
     <button type="button" id="away-chip" class="away-chip" hidden></button>
-    <!-- GB-17: the active challenge, its goal and progress. -->
     <p id="challenge-status" class="challenge-status" role="status" hidden></p>
     <p id="expedition-status" class="challenge-status expedition-status" role="status" hidden></p>
-    <!-- W-1: the running level (goal and progress), a way back to free play, and the forest spirit's narration (GB-16). -->
     <div id="level-box" class="level-box" hidden>
       <p id="level-status" class="level-status" role="status"></p>
       <p id="spirit-line" class="spirit-line" hidden></p>
       <button id="level-next-button" type="button" hidden>Next level</button>
       <button id="level-leave-button" class="secondary" type="button">Leave level</button>
     </div>
-    <!-- B-7: polite live region; game.py speaks clears, replants, requests, seasons and discoveries here. -->
     <div id="sr-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
     <div id="plot-grid" class="plot-grid"></div>
     <div id="plot-tooltip" class="plot-tooltip" hidden></div>
 
-    <!-- B15 (planning/TODO.md "Per-game: Canopy" + the site-wide
-         mobile-dock-rollout goal): extends the same shared/mobile-dock.js
-         treatment #action-panel already has to the stats + legend panels.
-         Both live inside one wrapper so MobileDock moves them together as
-         a single unit; on mobile they collapse behind one toggle button
-         by default (matching the `<details class="info-toggle">` pattern
-         already used everywhere else on this page) so a docked stats+
-         legend sheet doesn't permanently eat most of the viewport
-         alongside the already-docked action panel. Desktop is completely
-         unaffected -- the toggle button is CSS-hidden above the
-         breakpoint and both panels render exactly as before. -->
     <div id="mobile-info-dock" class="mobile-info-dock">
       <button id="mobile-info-dock-toggle" class="secondary mobile-info-dock-toggle" type="button">📊 Stats &amp; Legend ▾</button>
 
       <div id="stats" class="section">
         <p id="income-display" class="income-display">Harvested income: 0.0</p>
         <p id="standing-value-display" class="income-display">Standing forest value: 0.0</p>
-        <!-- GB-22 / GB-14: the standing-value tier title (Seedling, Grove, Woodland, Old-Growth) and the forest's name; hidden until there is one. -->
         <p id="forest-title-display" class="income-display forest-title-display" hidden></p>
         <p id="biodiversity-display" class="income-display">Biodiversity: 0.0</p>
         <p id="comparison-message" class="comparison-message">Nothing harvested or grown yet — clear a plot for quick income, or leave one standing to watch its value compound.</p>
@@ -622,7 +540,6 @@
       </div>
     </div>
 
-    <!-- B-19: long-term Forest Rank (cosmetic frames and palettes only), GN-4: sits below the map and stats (it used to sit above the map and pushed it down; in the Desktop layout it is the Forest Rank window). -->
     <div id="forest-rank-panel" class="section forest-rank-panel">
       <p id="forest-rank-text" class="forest-rank-text"></p>
       <label for="forest-frame-select">Badge frame</label>
@@ -639,11 +556,6 @@
         <option value="meadow">Meadow</option>
       </select>
     </div>
-    <!-- B12: a floating badge that appears only while a stakeholder
-         request is pending AND the panel itself has scrolled out of
-         view -- so a player deep in the plot grid or the action panel
-         doesn't miss a live request. See the IntersectionObserver/
-         MutationObserver wiring near the bottom of this file. -->
     <button id="stakeholder-badge" class="stakeholder-badge" type="button" hidden>🏘️ Pending request</button>
 
     <div id="stakeholder-panel" class="section stakeholder-panel" hidden>
@@ -669,7 +581,6 @@
       </div>
     </div>
 
-    <!-- W2-canopy: a sourced real-world example beside what you just did; text/link set by game.py's render_real_world(). Changes no game number. -->
     <details id="real-world-note" class="real-world-note" hidden>
       <summary>🌍 In the real world</summary>
       <p id="real-world-text" class="real-world-text"></p>
@@ -677,25 +588,19 @@
     </details>
 
     <div id="action-panel" class="section">
-      <!-- UX-1: phone-only "..." button (hidden by CSS everywhere else) that unfolds the extras the docked panel hides. -->
       <button id="action-dock-more" class="secondary action-dock-more" type="button" aria-expanded="false" aria-controls="action-panel" aria-label="More plot options" title="More: tend hint, forest name, adopted plot">⋯</button>
       <p id="selected-plot-state" class="selected-plot-state">No plot selected</p>
-      <!-- B-24: a short note on the selected plot (also: right-click or long-press a plot). -->
       <div class="plot-note-row">
         <label for="plot-note-input" class="plot-note-label">Plot note</label>
         <input type="text" id="plot-note-input" class="plot-note-input" maxlength="20" placeholder="max 20 characters" aria-label="Note for the selected plot">
         <button type="button" id="plot-note-save" class="secondary">Save note</button>
       </div>
-      <!-- B12: soil-quality readout with a "?" hover explanation of what degradation costs in future yield (title text set live by game.py's soil_hint_text()). -->
       <p id="soil-hint" class="soil-hint" tabindex="0" hidden></p>
       <div class="action-buttons">
         <button id="clear-button" class="secondary" disabled>Loading...</button>
         <button id="replant-button" class="secondary" disabled>Loading...</button>
-        <!-- GB-21: clear-cut for a quick payout: a bonus now, a soil dip that heals over about three seasons (hotkey K). -->
         <button id="clear-cut-button" class="secondary" type="button" disabled title="Clear-cut (K): a bonus now for a soil dip that heals over about three seasons. Select a standing plot first.">🪓 Clear-cut (K)</button>
-        <!-- B-13: freeze time and queue actions, see the projected result, then commit. -->
         <button id="survey-toggle-button" class="secondary" type="button" aria-pressed="false" title="Pause time and plan several actions before committing them">🔍 Survey (pause and plan)</button>
-        <!-- GB-6: which tree the next Replant plants. -->
         <label for="species-select" class="species-label">Tree to plant</label>
         <select id="species-select" title="Which tree the next Replant plants">
           <option value="standard">Standard seedling</option>
@@ -705,19 +610,14 @@
         </select>
         <p id="species-note" class="species-note"></p>
         <button id="adopt-plot-button" class="secondary" type="button" disabled title="Mark the selected plot as a long-term personal project with its own mini-history">⭐ Adopt plot</button>
-        <!-- GB-4: a short growth boost on one plot, then a 20-tick cooldown. Press T over a plot, or select one and use this button. -->
-        <!-- GB-12: only shown on the Rival logging company difficulty. -->
         <button id="rival-lock-button" class="secondary" type="button" hidden disabled>🔒 Lock plot</button>
         <button id="rival-buyout-button" class="secondary" type="button" hidden disabled>Buy out claim</button>
-        <!-- GB-1: only shown on the Wildfire season difficulty. -->
         <button id="dampen-button" class="secondary" type="button" hidden disabled>💧 Dampen</button>
         <button id="tend-button" class="secondary" type="button" disabled title="Tend: a short growth boost on the selected plot (or press T while hovering one), then a 20-tick cooldown">🌿 Tend (T)</button>
-        <!-- GB-18: appears for a few seconds after a Clear (not in Forest ranger difficulty). -->
         <button id="undo-clear-button" class="secondary undo-chip" type="button" hidden>↩ Undo clear</button>
       </div>
       <p id="tend-status" class="tend-status" aria-live="polite"></p>
       <p id="clear-cut-status" class="tend-status"></p>
-      <!-- GB-14: name your forest, and nickname the adopted plot; the forest log narrates both. -->
       <details class="names-details">
         <summary>✏️ Name your forest</summary>
         <label class="names-label" for="forest-name-input">Forest name</label>
@@ -725,7 +625,6 @@
         <label class="names-label" for="plot-nickname-input">Adopted plot nickname</label>
         <input id="plot-nickname-input" class="names-input" type="text" maxlength="20" autocomplete="off" placeholder="Adopt a plot first" disabled>
       </details>
-      <!-- B21: shown only when the selected plot has stood long enough to specialize (one-time, permanent choice). -->
       <div id="specialist-row" class="action-buttons" hidden>
         <button id="specialize-economic-button" class="secondary" type="button" title="Permanent: this plot's standing value grows 25% faster">💰 Specialize: economic</button>
         <button id="specialize-biodiversity-button" class="secondary" type="button" title="Permanent: this plot's biodiversity grows 2.5x faster">🦋 Specialize: biodiversity</button>
@@ -733,18 +632,6 @@
       <p id="adopted-plot-panel" class="adopted-plot-panel" hidden></p>
     </div>
 
-    <!-- B3: a second, unlockable forest region. Locked behind a plain
-         progress banner until the main forest's standing value crosses
-         HIGHLAND_UNLOCK_STANDING_VALUE_THRESHOLD (see
-         render_highland_section() in game.py), then the actual smaller
-         (3x4) grove grid appears with its own clear/replant loop -- same
-         Plot class and clear/replant actions as the main forest, no
-         separate biodiversity or stakeholder-tension system of its own,
-         but (V-CD-5) its own distinct degradation/compounding rates:
-         soil degrades 1.5x faster per clear (HIGHLAND_DEGRADE_MULTIPLIER,
-         fragile alpine soil) and standing value compounds 0.75x as fast
-         (HIGHLAND_GROWTH_MULTIPLIER, a harsher high-altitude growing
-         season) than the main forest. -->
     <p id="highland-lock-banner" class="section highland-lock-banner"></p>
     <progress id="highland-unlock-progress" class="highland-unlock-progress" max="2000" value="0" aria-label="Progress toward unlocking Highland Grove"></progress>
     <div id="highland-section" class="section highland-section" hidden>
@@ -760,11 +647,6 @@
       </div>
     </div>
 
-    <!-- B1: a third region, Wetland Forest -- unlocks at a higher standing
-         value than Highland Grove (render_wetland_section() in game.py).
-         Grows faster than the main forest, but a flood sweeps it every 50
-         ticks: young plots lose 30% of their value, mature ones 10%, and a
-         warning window before each flood lets you harvest early. -->
     <p id="wetland-lock-banner" class="section wetland-lock-banner" hidden></p>
     <progress id="wetland-unlock-progress" class="highland-unlock-progress" max="5000" value="0" aria-label="Progress toward unlocking Wetland Forest" hidden></progress>
     <div id="wetland-section" class="section wetland-section" hidden>
@@ -782,6 +664,8 @@
       </div>
     </div>
 
+    <div id="biome-regions" class="biome-regions"></div>
+
     <div id="feedback-prompt" class="section">
       <p class="feedback-question">Did this change how you think about deforestation &amp; carbon sinks?</p>
       <div class="feedback-buttons">
@@ -797,7 +681,6 @@
   <div class="ad-bar ad-bar--bottom">
     <span class="ad-bar-label ad-bar-label-full">Advertisement — not part of the game</span>
     <span class="ad-bar-label ad-bar-label-short">Ad</span>
-    <!-- Google AdSense manual display ad unit -->
     <ins class="adsbygoogle"
          style="display:block; width:320px; height:50px;"
          data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
@@ -809,16 +692,6 @@
   <script src="boot.js"></script>
   <script src="phone-forest.js"></script>
   <script src="phone.js"></script>
-  <!--
-    SAVE-BUTTON-INTEGRATION.md: game.py exposes get_state()/load_state()
-    per the shared contract; the widget itself is untouched per-game, same
-    reference integration pattern as SOL.
-  -->
-  <!--
-    B-15: named local forests (up to three per browser, not signed in). The shared save widget reads this before it
-    loads. Difficulty and grid size ride inside each forest's own save; the species choice is the one remembered
-    browser setting each forest carries. start_new_forest() / after_forest_switch() are in game.py.
-  -->
   <script src="save-profiles.js"></script>
   <script src="../../shared/seed.js"></script>
   <script src="todays-run.js"></script>
@@ -836,18 +709,12 @@
   <script src="../../shared/last-played.js" data-game-id="canopy"></script>
   <script src="../../shared/whats-new-banner.js" data-game-id="canopy"></script>
   <script src="../../shared/achievement-stats.js" data-game-id="canopy"></script>
-<!-- wiring-oct8:start -->
-  <!-- Z-20 shared Copy result button, Z-27 achievement Share buttons, Y-29 Credits link (2026-10-08). -->
   <script src="../../shared/copy-result.js" data-game-id="canopy"></script>
   <script src="../../shared/achievement-share.js" data-game-id="canopy" data-game-name="Canopy"></script>
   <script src="copy-wiring.js"></script>
-<!-- wiring-oct8:end -->
-  <!-- Z4 (site-wide goal): "?" shows a keyboard-shortcuts help overlay,
-       Esc closes whichever panel is open. See shared/keyboard-shortcuts.js. -->
   <script src="../../shared/time-controls.js" data-game-id="canopy" data-container="#time-controls"></script>
   <script src="../../shared/pause-hidden.js" data-game-id="canopy"></script>
   <script src="../../shared/keyboard-shortcuts.js"></script>
-  <!-- W-1 / W-3: the shared level select and skill tree. game.py configures both from Python (levels.json lists the levels; the Seed Vault tree lives in game.py and is checked against shared/skill_tree.py). -->
   <link rel="stylesheet" href="../../shared/skill-tree.css">
   <script src="../../shared/skill-tree.js"></script>
   <script src="../../shared/level-select.js" data-game-id="canopy" data-levels="levels.json" data-open="#levels-open-button"></script>
@@ -857,12 +724,6 @@
       navigator.serviceWorker.register("../../sw.js");
     }
   </script>
-  <!--
-    Milestone 6 feedback prompt: plain JS, not Pyodide/game.py. Documented
-    exception per site conventions — this is a trivial POST to the shared
-    ratings API (same pattern as the hub's script.js review widget), not
-    game state, so it doesn't need Python/pytest coverage.
-  -->
   <script src="../../shared/offline-status.js" data-game-id="canopy"></script>
   <script src="feedback.js"></script>
 </body>
