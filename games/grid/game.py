@@ -105,6 +105,7 @@ _PART_NAMES = (
     "grid_calm",
     "grid_note",
     "grid_orders",
+    "grid_restore",
     "grid_files",
     "grid_styles",
     "grid_clever",
