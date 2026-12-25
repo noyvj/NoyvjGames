@@ -355,3 +355,12 @@ def test_salvage_beach_sorts_every_find_and_counts(game_env):
         click(game_env, "salvage:shelve", bin_name)
     assert m.salvage_left() == [] and len(m.keep_ids("salvage")) == len(m.SALVAGE)
 
+
+def test_every_saboteur_case_has_exactly_one_boat_breaking_the_rule(game_env):
+    m = game_env.module
+    for case in range(m.CASES):
+        culprit, rows = m.case_records(case)
+        breakers = [b for b, days in enumerate(rows) if any(ice != 2 * crates for crates, ice, _f in days)]
+        assert breakers == [culprit]
+    click(game_env, "saboteur:name", str(m.case_records(0)[0]))
+    assert "0" in m.keep_ids("saboteur")

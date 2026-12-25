@@ -49,3 +49,72 @@ def salvage_act(state, name, arg):
 
 
 section("salvage", "puzzles", "Salvage beach", "Sort what washed up onto the right shelf. Unhurried, and nothing is lost by guessing.", salvage_body, salvage_act)
+
+# ---- R4-PI-18 harbour saboteur ----------------------------------------------------
+BOATS = ("Kittiwake", "Marigold", "Sea Holly", "Puffin")
+DAYS = 4
+CASES = 8
+
+
+def case_records(case):
+    """(culprit, rows) where rows[boat] = [(crates declared, ice blocks bought, fuel cans)] per day. Fixed by the case number."""
+    culprit = (case * 7 + 3) % len(BOATS)
+    bad_day = (case * 5 + 1) % DAYS
+    extra = 3 + case % 4
+    rows = []
+    for b in range(len(BOATS)):
+        days = []
+        for d in range(DAYS):
+            crates = 4 + (case * 3 + b * 5 + d * 7) % 9
+            trips = 1 + (case + b + d) % 2
+            ice, fuel = 2 * crates, 3 * trips
+            if b == culprit and (d == bad_day or (case >= 4 and d == (bad_day + 2) % DAYS)):
+                ice += 2 * extra
+            days.append((crates, ice, fuel))
+        rows.append(days)
+    return culprit, rows
+
+
+_sab = {"case": 0, "answer": None}
+
+
+def saboteur_body(state):
+    case = _sab["case"]
+    culprit, rows = case_records(case)
+    head = "".join(f'<th scope="col">Day {d + 1}</th>' for d in range(DAYS))
+    body = "".join(
+        f'<tr><th scope="row">{BOATS[b]}</th>' + "".join(f"<td>{c} crates<br>{i} ice<br>{f} fuel</td>" for c, i, f in days) + "</tr>"
+        for b, days in enumerate(rows))
+    cases = "".join(button("saboteur", "case", (("\u2713 " if has_keep("saboteur", str(n)) else "")) + str(n + 1), arg=n, pressed=n == case)
+                    for n in range(CASES))
+    picks = "".join(button("saboteur", "name", BOATS[b], arg=b) for b in range(len(BOATS)))
+    answer = _sab["answer"]
+    result = ""
+    if answer is not None:
+        result = note(f"Right: {BOATS[culprit]} bought ice for fish it never declared." if answer == culprit
+                      else f"Not {BOATS[answer]}: its ice always matches its crates. Check again.")
+    return (f'<div class="hb-row" role="group" aria-label="Case">{cases}</div>'
+            + note("Harbour rule: an honest boat buys 2 ice blocks for every crate it declares. Fuel only tells you how far it went.")
+            + f'<div class="hb-scroll"><table class="hb-table"><thead><tr><th scope="col">Boat</th>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+            + note("Who is landing fish off the books?") + f'<div class="hb-row">{picks}</div>' + result
+            + note(f"Cases solved: {len(keep_ids('saboteur'))} of {CASES}."))
+
+
+def saboteur_act(state, name, arg):
+    if not arg.isdigit():
+        return ""
+    number = int(arg)
+    if name == "case" and number < CASES:
+        _sab.update(case=number, answer=None)
+        return f"Case {number + 1}."
+    if name == "name" and number < len(BOATS):
+        _sab["answer"] = number
+        culprit, _rows = case_records(_sab["case"])
+        if number == culprit:
+            keep_add("saboteur", str(_sab["case"]))
+            return "Case solved."
+        return f"Not {BOATS[number]}."
+    return ""
+
+
+section("saboteur", "puzzles", "Harbour saboteur", "One boat is secretly overfishing. The catch records give it away.", saboteur_body, saboteur_act)
