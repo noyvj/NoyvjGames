@@ -121,6 +121,11 @@ SHELL_NAMES = {
 SHELL_IDS = tuple(name for names in SHELL_NAMES.values() for name in names)
 
 
+# R4-PI-13: the one-off water boost for solving the acid balance board.
+ACID_BOOST = 2.0
+field("acid_boost", False, c_bool)
+
+
 class SettlementCoastMixin:
     """A fourth part of SettlementState; `_coast_init()` is called at the end of the town `__init__`."""
 
@@ -418,6 +423,14 @@ class SettlementCoastMixin:
                 self._log_ticker(f"After the storm a shell washed up: {name}.")
                 return name
         return None
+
+    def take_acid_boost(self):
+        if hget(self, "acid_boost") or not self.extras_ok():
+            return False
+        hset(self, "acid_boost", True)
+        self.acidity = max(0.0, self.acidity - ACID_BOOST)
+        self._log_ticker(f"The carbonate balance was restored: acidity fell by {ACID_BOOST:g}, once this run.")
+        return True
 
     def _advance_coast(self, newly_flooded):
         """Runs once per resolved season after storms; returns breakdown parts to add."""

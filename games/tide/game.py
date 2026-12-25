@@ -99,6 +99,7 @@ _PART_NAMES = (
     "tide_friend",
     "tide_warden",
     "tide_bench",
+    "tide_puzzles",
     "tide_renderer",
     "tide_loading",
     "tide_actions",

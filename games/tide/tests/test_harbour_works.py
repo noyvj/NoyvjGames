@@ -314,3 +314,16 @@ def test_stacking_waves_shows_why_they_combine(game_env):
     assert "Nearly opposite" in m.wave_bench_text(1.5, 1, 180)
     click(game_env, "bench:tide", "2")
     assert "peaks at 3.00 m" in game_env.elements["hb-bench-body"].innerHTML
+
+
+def test_acid_boards_are_solvable_and_give_one_boost_a_run(game_env):
+    m, state = game_env.module, game_env.state
+    for level, taps in enumerate(m.ACID_LEVELS):
+        board = m.acid_start(level)
+        assert any(board)
+        for index in taps:
+            m.acid_tap(board, index)
+        assert not any(board)
+    state.acidity = 5.0
+    assert click(game_env, "acid:tap", "5")[1].startswith("Balanced!")
+    assert state.acidity == 3.0 and not state.take_acid_boost() and "0" in m.keep_ids("acid")

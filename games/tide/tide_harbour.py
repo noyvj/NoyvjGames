@@ -61,7 +61,7 @@ def render_harbour():
         if _built["html"].get(sid) != html:
             _built["html"][sid] = html
             body.innerHTML = html
-            if focused_id.startswith(f"hb-{sid}-"):
+            if focused_id and (focused_id.startswith(f"hb-{sid}-") or f'id="{focused_id}"' in html):
                 again = document.getElementById(focused_id)
                 if again is not None:
                     again.focus()
