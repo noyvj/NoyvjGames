@@ -1,5 +1,6 @@
 """Made for you: time away. R4-PN-15, the welcome-back rescue: after a break of a few real days the overdue plots show as
-resting, and a ten-question walk wakes them all together. Nothing is ever lost.
+resting, and a ten-question walk wakes them all together. Nothing is ever lost. R4-PN-16, memory fog: an optional soft
+fog over plots not watered for a few farm days, which lifts when they are watered.
 Part of the split of the old single-file game.py: see "File map" in games/champ-de-mots/CLAUDE.md.
 """
 
@@ -11,6 +12,7 @@ from champ_calendar import _parse_iso_date, study_today
 from champ_extras import ui_button, ui_text
 from champ_mine import STRIP, Run, register_tool, show_tool, strip_button
 from champ_model import is_wilting, state
+from champ_util import pref_get, pref_set
 from champ_mine_routines import questions_for
 
 
@@ -109,3 +111,42 @@ STRIP.append(_strip_rescue)
 register_tool("rescue", "Welcome-back walk", "🌅", "Today", _render_rescue,
               note="For after a break: ten questions, then every resting plot wakes. Right answers water their plots.",
               save=_save_rescue, load=_load_rescue)
+
+
+# --- R4-PN-16: memory fog ----------------------------------------------------
+
+PREF_FOG = "champ-mine-fog"
+FOG_AFTER_DAYS = 3
+
+
+def fog_on():
+    return pref_get(PREF_FOG, "0") == "1"
+
+
+def is_foggy(plot):
+    """Planted, and neither watered nor answered for FOG_AFTER_DAYS farm days."""
+    if plot.last_reviewed is None:
+        return False
+    fresh = max(d for d in (plot.last_reviewed, plot.last_watered) if d is not None)
+    return state.current_day - fresh >= FOG_AFTER_DAYS
+
+
+def _fog_mark(plot):
+    if fog_on() and is_foggy(plot):
+        return "plot--fog", "under fog: not watered lately"
+    return None
+
+
+def _render_fog(body):
+    on = fog_on()
+    button = ui_button(f"Memory fog: {'on' if on else 'off'} (press to change)",
+                       lambda: pref_set(PREF_FOG, "0" if on else "1"), "fog-toggle-button")
+    button.setAttribute("aria-pressed", "true" if on else "false")
+    body.appendChild(button)
+    count = sum(1 for p in state.plots if is_foggy(p))
+    body.appendChild(ui_text("p", f"Plots that would be under fog right now: {count}.", "status-line"))
+
+
+PLOT_MARKS.append(_fog_mark)
+register_tool("fog", "Memory fog", "🌫️", "Looks and friends", _render_fog,
+              note="A moody picture of how fresh your memory is. Fog only changes the look; water a plot and it lifts.")
