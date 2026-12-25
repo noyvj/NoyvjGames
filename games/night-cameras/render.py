@@ -137,7 +137,7 @@ def plan(case, cam):
         out.append('<rect class="%s" x="%g" y="%g" width="%d" height="%d" rx="6"/>' % (cls, x, y, cell_w - 14, cell_h - 14))
         cx = x + (cell_w - 14) / 2
         out.append(_text(cx, y + 18, name, "plan-name"))
-        out.append(_text(cx, y + 34, ("cam " + " ".join(filming)) if filming else "no camera", "plan-cam"))
+        out.append(_text(cx, y + 34, ("cam " + ", ".join(filming)) if filming else "no camera", "plan-cam"))
         if room in event_rooms:
             things = [case.obj(e["obj"])["name"] for i, e in enumerate(case.events) if event_rooms[i] == room]
             out.append(_text(cx, y + 49, "\u2605 " + ", ".join(things), "plan-thing"))
