@@ -657,3 +657,11 @@ Recommended: yes.
 ### Dr9. Drift: edited or very old saves are now limited to 5,000 rounds so the page cannot freeze. OK?
 
 Recommended: yes.
+
+### Sv1. Every site update makes returning visitors re-download the offline files (about 9 MB zipped). May the worker only re-fetch files that actually changed?
+
+Recommended: yes.
+
+### Sv2. Live Wikipedia, GBIF and PubChem facts are shown from the saved copy first. Keep?
+
+Recommended: yes.

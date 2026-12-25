@@ -9,7 +9,7 @@ Personal portfolio site collecting small AI-assisted game demos. One demo, SOL, 
   style.css          <- shared minimal shell (nav, title-card grid, review widget, account/feedback UI)
   script.js          <- hub-only interaction (star rating + review widget + accounts + site feedback, backed by /app)
   manifest.json       <- PWA manifest
-  sw.js               <- service worker, stale-while-revalidate (serves cache instantly, refreshes it in the background every request)
+  sw.js               <- service worker: network-first for pages and files with an offline fallback from a versioned precache
   ad-bar.css           <- shared ad bar partial (hub + every game page)
   achievements.html    <- public list of every achievement in every game (earned ticks + filter when signed in), reads each games/<slug>/achievements.json live
   whats-new.html       <- public "what shipped" feed, parsed live from the two dev logs below — no build step
