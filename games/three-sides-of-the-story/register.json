@@ -1,0 +1,100 @@
+{
+  "name": "Three Sides of the Story",
+  "working_title": true,
+  "blurb": "One dry week in a river town, lived three times: as a fruit farmer, a water engineer and a clinic nurse. A branching text story where each of them is partly right. Working title.",
+  "tags": [
+    "quick",
+    "civilization"
+  ],
+  "tag_labels": [
+    "Quick",
+    "Civilization"
+  ],
+  "glow": "#f2c176",
+  "bg": [
+    "#1a1c28",
+    "#0b0d12"
+  ],
+  "status": "All 7 folder milestones complete: you live one dry week in the invented river town of Calder Weir three times, as a fruit farmer, a water engineer and a clinic nurse, then sit in the Council (50 text-thread scenes, 12 endings, ten fixed moments compared from three sides, a shared reservoir, every scene and ending proved reachable and the world facts proved consistent, free rewind, a week map, a hint ladder, a 24-entry Notebook, 36 sourced fact cards, 14 achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "medium",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "pick",
+      "i": 0
+    },
+    {
+      "action": "pick",
+      "i": 1
+    },
+    {
+      "action": "pick",
+      "i": 2
+    },
+    {
+      "action": "rewind",
+      "to": 0
+    },
+    {
+      "action": "rewind",
+      "to": 2
+    },
+    {
+      "action": "thread",
+      "id": "ilse"
+    },
+    {
+      "action": "thread",
+      "id": "dev"
+    },
+    {
+      "action": "thread",
+      "id": "rosa"
+    },
+    {
+      "action": "thread",
+      "id": "council"
+    },
+    {
+      "action": "day",
+      "thread": "ilse",
+      "day": 3
+    },
+    {
+      "action": "compare",
+      "event": "reservoir-report"
+    },
+    {
+      "action": "compare",
+      "event": "the-rumour"
+    },
+    {
+      "action": "card",
+      "id": "drip-how"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "take"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    },
+    {
+      "action": "difficulty",
+      "level": "hard"
+    },
+    {
+      "action": "difficulty",
+      "level": "normal"
+    }
+  ],
+  "smoke_steps": 300
+}

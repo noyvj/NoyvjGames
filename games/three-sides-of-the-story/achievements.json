@@ -1,0 +1,74 @@
+{
+  "achievements": [
+    {
+      "id": "first_day",
+      "label": "First Day",
+      "description": "Get through one day in any thread."
+    },
+    {
+      "id": "one_week",
+      "label": "One Week",
+      "description": "Finish one person's week."
+    },
+    {
+      "id": "two_sides",
+      "label": "Two Sides",
+      "description": "Finish the week as two different people."
+    },
+    {
+      "id": "three_sides",
+      "label": "Three Sides",
+      "description": "Finish the week as Ilse, Dev and Rosa."
+    },
+    {
+      "id": "the_council",
+      "label": "The Council",
+      "description": "Sit through the whole Council meeting."
+    },
+    {
+      "id": "every_ending",
+      "label": "Every Ending",
+      "description": "Reach all 12 endings."
+    },
+    {
+      "id": "same_moment",
+      "label": "Same Moment",
+      "description": "Compare one moment from two sides."
+    },
+    {
+      "id": "ten_moments",
+      "label": "Ten Moments",
+      "description": "Compare all 10 fixed moments."
+    },
+    {
+      "id": "thirty_versions",
+      "label": "Thirty Versions",
+      "description": "See all 30 versions of the fixed moments."
+    },
+    {
+      "id": "notebook_half",
+      "label": "Half a Notebook",
+      "description": "Fill 12 Notebook entries."
+    },
+    {
+      "id": "notebook_full",
+      "label": "Full Notebook",
+      "description": "Fill all 24 Notebook entries."
+    },
+    {
+      "id": "fact_finder",
+      "label": "Fact Finder",
+      "description": "Read 20 fact cards."
+    },
+    {
+      "id": "back_up",
+      "label": "Back Up",
+      "description": "Rewind 5 times."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three hint steps on one scene."
+    }
+  ]
+}
