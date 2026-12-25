@@ -7,12 +7,12 @@
    "files": [
     {
      "path": "games/sol/achievements.json",
-     "bytes": 6235,
+     "bytes": 7238,
      "precached": true
     },
     {
      "path": "games/sol/boot.js",
-     "bytes": 4595,
+     "bytes": 5121,
      "precached": true
     },
     {
@@ -22,7 +22,7 @@
     },
     {
      "path": "games/sol/changelog.json",
-     "bytes": 16595,
+     "bytes": 17243,
      "precached": true
     },
     {
@@ -47,12 +47,102 @@
     },
     {
      "path": "games/sol/extras.js",
-     "bytes": 875,
+     "bytes": 1096,
+     "precached": true
+    },
+    {
+     "path": "games/sol/ft-coach.js",
+     "bytes": 5568,
+     "precached": true
+    },
+    {
+     "path": "games/sol/ft-coop.js",
+     "bytes": 6500,
+     "precached": true
+    },
+    {
+     "path": "games/sol/ft-core.js",
+     "bytes": 7186,
+     "precached": true
+    },
+    {
+     "path": "games/sol/ft-goals.js",
+     "bytes": 2260,
+     "precached": true
+    },
+    {
+     "path": "games/sol/ft-hints.js",
+     "bytes": 3170,
+     "precached": true
+    },
+    {
+     "path": "games/sol/ft-moments.js",
+     "bytes": 1927,
+     "precached": true
+    },
+    {
+     "path": "games/sol/ft-openings.js",
+     "bytes": 3671,
+     "precached": true
+    },
+    {
+     "path": "games/sol/ft-puzzles.js",
+     "bytes": 5171,
+     "precached": true
+    },
+    {
+     "path": "games/sol/ft-shelf.js",
+     "bytes": 3207,
+     "precached": true
+    },
+    {
+     "path": "games/sol/ft-skins.js",
+     "bytes": 1948,
+     "precached": true
+    },
+    {
+     "path": "games/sol/ft-story.js",
+     "bytes": 4891,
+     "precached": true
+    },
+    {
+     "path": "games/sol/ft-tints.js",
+     "bytes": 2412,
+     "precached": true
+    },
+    {
+     "path": "games/sol/ft-trade.js",
+     "bytes": 8509,
+     "precached": true
+    },
+    {
+     "path": "games/sol/ft-why.js",
+     "bytes": 1599,
+     "precached": true
+    },
+    {
+     "path": "games/sol/ft-window.js",
+     "bytes": 6867,
+     "precached": true
+    },
+    {
+     "path": "games/sol/ft-wonders.js",
+     "bytes": 4397,
+     "precached": true
+    },
+    {
+     "path": "games/sol/ft-worlds.js",
+     "bytes": 3396,
+     "precached": true
+    },
+    {
+     "path": "games/sol/ft.css",
+     "bytes": 10139,
      "precached": true
     },
     {
      "path": "games/sol/game.py",
-     "bytes": 26377,
+     "bytes": 26874,
      "precached": true
     },
     {
@@ -67,7 +157,7 @@
     },
     {
      "path": "games/sol/index.html",
-     "bytes": 85617,
+     "bytes": 85157,
      "precached": true
     },
     {
@@ -77,7 +167,7 @@
     },
     {
      "path": "games/sol/mo-carousel.js",
-     "bytes": 5630,
+     "bytes": 5621,
      "precached": true
     },
     {
@@ -92,7 +182,7 @@
     },
     {
      "path": "games/sol/mo-place.js",
-     "bytes": 4760,
+     "bytes": 4756,
      "precached": true
     },
     {
@@ -117,7 +207,7 @@
     },
     {
      "path": "games/sol/pc-config.json",
-     "bytes": 3651,
+     "bytes": 3655,
      "precached": false
     },
     {
@@ -132,17 +222,17 @@
     },
     {
      "path": "games/sol/pc-files.js",
-     "bytes": 10138,
+     "bytes": 10125,
      "precached": true
     },
     {
      "path": "games/sol/pc-keys.js",
-     "bytes": 8418,
+     "bytes": 8409,
      "precached": true
     },
     {
      "path": "games/sol/pc-layouts.js",
-     "bytes": 2520,
+     "bytes": 2567,
      "precached": true
     },
     {
@@ -152,12 +242,12 @@
     },
     {
      "path": "games/sol/pc-map.js",
-     "bytes": 8931,
+     "bytes": 8992,
      "precached": true
     },
     {
      "path": "games/sol/pc-palette.js",
-     "bytes": 5822,
+     "bytes": 5811,
      "precached": true
     },
     {
@@ -172,12 +262,12 @@
     },
     {
      "path": "games/sol/pc.html",
-     "bytes": 90056,
+     "bytes": 89600,
      "precached": true
     },
     {
      "path": "games/sol/pc.js",
-     "bytes": 6338,
+     "bytes": 6330,
      "precached": true
     },
     {
@@ -192,17 +282,27 @@
     },
     {
      "path": "games/sol/sol_achievements.py",
-     "bytes": 13110,
+     "bytes": 13283,
      "precached": true
     },
     {
      "path": "games/sol/sol_actions.py",
-     "bytes": 13825,
+     "bytes": 14627,
+     "precached": true
+    },
+    {
+     "path": "games/sol/sol_album.py",
+     "bytes": 2454,
+     "precached": true
+    },
+    {
+     "path": "games/sol/sol_breakit.py",
+     "bytes": 3953,
      "precached": true
     },
     {
      "path": "games/sol/sol_capsules.py",
-     "bytes": 14502,
+     "bytes": 14451,
      "precached": true
     },
     {
@@ -212,12 +312,27 @@
     },
     {
      "path": "games/sol/sol_charter_panel.py",
-     "bytes": 8659,
+     "bytes": 8606,
+     "precached": true
+    },
+    {
+     "path": "games/sol/sol_coach.py",
+     "bytes": 4951,
      "precached": true
     },
     {
      "path": "games/sol/sol_codex.py",
-     "bytes": 9856,
+     "bytes": 9842,
+     "precached": true
+    },
+    {
+     "path": "games/sol/sol_coop.py",
+     "bytes": 5112,
+     "precached": true
+    },
+    {
+     "path": "games/sol/sol_depot.py",
+     "bytes": 3954,
      "precached": true
     },
     {
@@ -227,62 +342,107 @@
     },
     {
      "path": "games/sol/sol_econ.py",
-     "bytes": 24350,
+     "bytes": 28920,
+     "precached": true
+    },
+    {
+     "path": "games/sol/sol_ft.py",
+     "bytes": 6039,
      "precached": true
     },
     {
      "path": "games/sol/sol_ghost.py",
-     "bytes": 15838,
+     "bytes": 15866,
      "precached": true
     },
     {
      "path": "games/sol/sol_handlers.py",
-     "bytes": 29211,
+     "bytes": 29419,
      "precached": true
     },
     {
      "path": "games/sol/sol_headless.py",
-     "bytes": 16713,
+     "bytes": 16589,
+     "precached": true
+    },
+    {
+     "path": "games/sol/sol_mastery.py",
+     "bytes": 3507,
      "precached": true
     },
     {
      "path": "games/sol/sol_observatory.py",
-     "bytes": 21970,
+     "bytes": 21946,
+     "precached": true
+    },
+    {
+     "path": "games/sol/sol_openings.py",
+     "bytes": 2638,
      "precached": true
     },
     {
      "path": "games/sol/sol_overview.py",
-     "bytes": 8726,
+     "bytes": 11479,
      "precached": true
     },
     {
      "path": "games/sol/sol_panels.py",
-     "bytes": 6155,
+     "bytes": 6200,
+     "precached": true
+    },
+    {
+     "path": "games/sol/sol_penpal.py",
+     "bytes": 3170,
      "precached": true
     },
     {
      "path": "games/sol/sol_planner.py",
-     "bytes": 10357,
+     "bytes": 10393,
+     "precached": true
+    },
+    {
+     "path": "games/sol/sol_recipes.py",
+     "bytes": 4105,
+     "precached": true
+    },
+    {
+     "path": "games/sol/sol_relief.py",
+     "bytes": 4276,
+     "precached": true
+    },
+    {
+     "path": "games/sol/sol_rescue.py",
+     "bytes": 5089,
      "precached": true
     },
     {
      "path": "games/sol/sol_rhythm.py",
-     "bytes": 13717,
+     "bytes": 13713,
+     "precached": true
+    },
+    {
+     "path": "games/sol/sol_riddles.py",
+     "bytes": 1426,
+     "precached": true
+    },
+    {
+     "path": "games/sol/sol_robots.py",
+     "bytes": 4485,
      "precached": true
     },
     {
      "path": "games/sol/sol_rules.py",
-     "bytes": 25660,
+     "bytes": 27208,
      "precached": true
     },
     {
      "path": "games/sol/sol_run.py",
-     "bytes": 10919,
+     "bytes": 11007,
      "precached": true
     },
     {
      "path": "games/sol/sol_runmods.py",
-     "bytes": 12241,
+     "bytes": 12206,
      "precached": true
     },
     {
@@ -292,7 +452,7 @@
     },
     {
      "path": "games/sol/sol_savestate.py",
-     "bytes": 24846,
+     "bytes": 24974,
      "precached": true
     },
     {
@@ -302,7 +462,7 @@
     },
     {
      "path": "games/sol/sol_scarcity_panel.py",
-     "bytes": 16836,
+     "bytes": 16732,
      "precached": true
     },
     {
@@ -316,28 +476,83 @@
      "precached": true
     },
     {
+     "path": "games/sol/sol_shelf.py",
+     "bytes": 2063,
+     "precached": true
+    },
+    {
+     "path": "games/sol/sol_signals.py",
+     "bytes": 3132,
+     "precached": true
+    },
+    {
+     "path": "games/sol/sol_signatures.py",
+     "bytes": 2825,
+     "precached": true
+    },
+    {
      "path": "games/sol/sol_sim.py",
-     "bytes": 6815,
+     "bytes": 6961,
+     "precached": true
+    },
+    {
+     "path": "games/sol/sol_skins.py",
+     "bytes": 766,
+     "precached": true
+    },
+    {
+     "path": "games/sol/sol_stars.py",
+     "bytes": 5880,
      "precached": true
     },
     {
      "path": "games/sol/sol_statsview.py",
-     "bytes": 12320,
+     "bytes": 12343,
      "precached": true
     },
     {
      "path": "games/sol/sol_story.py",
-     "bytes": 9507,
+     "bytes": 9688,
+     "precached": true
+    },
+    {
+     "path": "games/sol/sol_styles.py",
+     "bytes": 3830,
+     "precached": true
+    },
+    {
+     "path": "games/sol/sol_sums.py",
+     "bytes": 2089,
+     "precached": true
+    },
+    {
+     "path": "games/sol/sol_tales.py",
+     "bytes": 3843,
+     "precached": true
+    },
+    {
+     "path": "games/sol/sol_tidy.py",
+     "bytes": 3414,
+     "precached": true
+    },
+    {
+     "path": "games/sol/sol_tradeft.py",
+     "bytes": 850,
      "precached": true
     },
     {
      "path": "games/sol/sol_ui.py",
-     "bytes": 5703,
+     "bytes": 5909,
      "precached": true
     },
     {
      "path": "games/sol/sol_util.py",
-     "bytes": 10083,
+     "bytes": 10081,
+     "precached": true
+    },
+    {
+     "path": "games/sol/sol_voices.py",
+     "bytes": 5297,
      "precached": true
     },
     {
@@ -348,6 +563,21 @@
     {
      "path": "games/sol/sol_weekly.py",
      "bytes": 3295,
+     "precached": true
+    },
+    {
+     "path": "games/sol/sol_why.py",
+     "bytes": 13008,
+     "precached": true
+    },
+    {
+     "path": "games/sol/sol_windows.py",
+     "bytes": 4042,
+     "precached": true
+    },
+    {
+     "path": "games/sol/sol_wonders.py",
+     "bytes": 2764,
      "precached": true
     },
     {
@@ -367,7 +597,7 @@
     },
     {
      "path": "games/sol/style-2-panels.css",
-     "bytes": 23564,
+     "bytes": 23771,
      "precached": true
     },
     {
@@ -685,7 +915,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15257829,
+   "bytes": 15462377,
    "bytes_complete": true
   },
   "canopy": {

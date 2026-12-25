@@ -1,6 +1,6 @@
 # Next TODO list (from the Round 4 ideas, started 2026-10-12)
 
-**Progress: 560/992 items checked off (56.5%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
+**Progress: 604/992 items checked off (60.9%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
 
 How it is built: one section per Round 4 section on the ideas sheet (`planning/IMPROVEMENT-IDEAS-ROUND-4.md`), in the sheet's order, ids `R4-<section code>-<number>`. Only ideas you answered "yes" to are items, with your note where you wrote one. A section that is not fully answered keeps its heading and ends with one item to add the rest once you have answered them. "No" answers are dropped (listed under the heading); "later" answers are parked in `planning/LATER.md`.
 
@@ -19,10 +19,8 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | PI. Tide: made for you | 0/30 | 0% | ░░░░░░░░░░ |
 | PN. Le Champ de Mots: made for you | 0/30 | 0% | ░░░░░░░░░░ |
 | PW. Whole site: made for you | 0/29 | 0% | ░░░░░░░░░░ |
-| PS. SOL: made for you | 0/29 | 0% | ░░░░░░░░░░ |
 | CLP. Chronicle: made for you | 0/28 | 0% | ░░░░░░░░░░ |
 | XG. Whole site: general ideas | 0/17 | 0% | ░░░░░░░░░░ |
-| SO. SOL: general ideas | 0/15 | 0% | ░░░░░░░░░░ |
 | TI. Tide: general ideas | 0/15 | 0% | ░░░░░░░░░░ |
 | CA. Canopy: general ideas | 0/14 | 0% | ░░░░░░░░░░ |
 | DR. Drift: general ideas | 0/10 | 0% | ░░░░░░░░░░ |
@@ -60,8 +58,8 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | OCP. Overclock: made for you | 0/1 | 0% | ░░░░░░░░░░ |
 | AU. Sound | 0/1 | 0% | ░░░░░░░░░░ |
 | Y8. Carried over: site search listing | 0/1 | 0% | ░░░░░░░░░░ |
-| **Done: 53 sections at 100%** (SOPC, SOMO, CAPC, CAMO, GRPC, GRMO, TIPC, TIMO, AFPC, AFMO, HEPC, HEMO, THPC, THMO, LOPC, LOMO, DRPC, DRMO, TEPC, TEMO, COPC, COMO, CHPC, CHMO, SIPC, SIMO, PX, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, CLPC, CLMO, UNPC, UNMO, LLPC, LLMO, OCPC, OCMO, LGPC, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 548/548 | 100% | ██████████ |
-| **All sections** | **560/992** | **56.5%** | ██████░░░░ |
+| **Done: 55 sections at 100%** (SO, PS, SOPC, SOMO, CAPC, CAMO, GRPC, GRMO, TIPC, TIMO, AFPC, AFMO, HEPC, HEMO, THPC, THMO, LOPC, LOMO, DRPC, DRMO, TEPC, TEMO, COPC, COMO, CHPC, CHMO, SIPC, SIMO, PX, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, CLPC, CLMO, UNPC, UNMO, LLPC, LLMO, OCPC, OCMO, LGPC, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 592/592 | 100% | ██████████ |
+| **All sections** | **604/992** | **60.9%** | ██████░░░░ |
 
 <!-- PROGRESS-CHART:END -->
 
@@ -139,56 +137,56 @@ Parked in LATER.md (you said later): PW-29.
 
 15 ideas on the sheet: 15 yes, 0 no, 0 later, 0 not answered yet.
 
-- [ ] R4-SO-1: (small) Add a "why is this slow?" button on any resource or building that names the one thing holding it back (for example "Sky Cities on Venus are waiting on 28 more Mars Regolith") and jumps you to the fix. You stop guessing and always know the next useful step. [local AI: yes]
-- [ ] R4-SO-2: (big) Add an orbital depot: a shared warehouse where any world can park surplus and any other world can draw from it, upgradeable in size. You get a simple way to smooth out shortages without setting up a route for every pair of worlds. [Claude: design]
-- [ ] R4-SO-3: (big) Give every world one signature building with its own special rule (for example a Venus scrubber that makes neighbouring worlds' ecology decay slower). Each world then plays a little differently and you have a reason to revisit finished worlds. [needs you]
-- [ ] R4-SO-4: (big) Add fork nodes to the research tree: at a few points you pick one of two upgrades, and you can swap later for a small fee so no choice is permanent. You get meaningful build choices without any risk of getting stuck. [Claude: design]
-- [ ] R4-SO-5: (small) Add an "auto-pause on important moments" setting that pauses the game when a research finishes, a world completes, or ecology drops under 15%. You can leave the game running and never miss the moment that matters. [local AI: yes]
-- [ ] R4-SO-6: (small) Add a trade map in the Overview showing which worlds ship what to which, with thicker lines for bigger flows. You see the whole economy at a glance instead of opening each route. [local AI: yes]
-- [ ] R4-SO-7: (small) Add a soft early warning when ecology is heading toward the penalty zone at the current rate ("Ecology reaches 10% in about 40 ticks") with the cheapest fix suggested. You can prevent trouble instead of reacting to it. [local AI: yes]
-- [ ] R4-SO-8: (small) Show "affordable in about N seconds" next to every Buy button, based on current income. You can plan purchases instead of watching numbers. [local AI: yes]
-- [ ] R4-SO-9: (small) Add a hover preview on each world in the Overview showing what finishing its terraforming will unlock. You can choose which world to focus on for a reason. [local AI: yes]
-- [ ] R4-SO-10: (small) Let finished worlds collapse to a single quiet line in the Overview, with a tap to expand. The screen stays tidy in the late game and you still reach any world in one tap. [local AI: yes]
-- [ ] R4-SO-11: (big) Add alternate openings: begin the system on Mars or Venus instead of Earth, each with a fixed starting kit and its own early order of unlocks. You get a new way to replay the whole game that is planned, not random. [needs you]
-- [ ] R4-SO-12: (small) Add a "status in three sentences" button that describes the whole system in plain words (which worlds are running, what is short, what is next). Screen reader users and tired players get the full picture without scanning every card. [local AI: yes]
-- [ ] R4-SO-13: (big) Add handcrafted rescue worlds: short puzzle scenarios such as "Ceres starts with no water and 5% ecology; bring it above 50% using only six buildings". You get a set of finite puzzles with clear finish lines inside the incremental game. [needs you]
-- [ ] R4-SO-14: (small) Add a Buy x1 / x10 / Max stepper beside building purchases, with the total cost shown before you click. Late-game shopping gets faster and clearer. [local AI: yes]
-- [ ] R4-SO-15: (small) Add interface colour themes named after worlds (Mars rust, Venus amber, Neptune blue), each unlocked when you finish that world. You get a cosmetic reward for every world you complete. [local AI: yes]
+- [x] R4-SO-1: (small) Add a "why is this slow?" button on any resource or building that names the one thing holding it back (for example "Sky Cities on Venus are waiting on 28 more Mars Regolith") and jumps you to the fix. You stop guessing and always know the next useful step. [local AI: yes]
+- [x] R4-SO-2: (big) Add an orbital depot: a shared warehouse where any world can park surplus and any other world can draw from it, upgradeable in size. You get a simple way to smooth out shortages without setting up a route for every pair of worlds. [Claude: design]
+- [x] R4-SO-3: (big) Give every world one signature building with its own special rule (for example a Venus scrubber that makes neighbouring worlds' ecology decay slower). Each world then plays a little differently and you have a reason to revisit finished worlds. [needs you]
+- [x] R4-SO-4: (big) Add fork nodes to the research tree: at a few points you pick one of two upgrades, and you can swap later for a small fee so no choice is permanent. You get meaningful build choices without any risk of getting stuck. [Claude: design]
+- [x] R4-SO-5: (small) Add an "auto-pause on important moments" setting that pauses the game when a research finishes, a world completes, or ecology drops under 15%. You can leave the game running and never miss the moment that matters. [local AI: yes]
+- [x] R4-SO-6: (small) Add a trade map in the Overview showing which worlds ship what to which, with thicker lines for bigger flows. You see the whole economy at a glance instead of opening each route. [local AI: yes]
+- [x] R4-SO-7: (small) Add a soft early warning when ecology is heading toward the penalty zone at the current rate ("Ecology reaches 10% in about 40 ticks") with the cheapest fix suggested. You can prevent trouble instead of reacting to it. [local AI: yes]
+- [x] R4-SO-8: (small) Show "affordable in about N seconds" next to every Buy button, based on current income. You can plan purchases instead of watching numbers. [local AI: yes]
+- [x] R4-SO-9: (small) Add a hover preview on each world in the Overview showing what finishing its terraforming will unlock. You can choose which world to focus on for a reason. [local AI: yes]
+- [x] R4-SO-10: (small) Let finished worlds collapse to a single quiet line in the Overview, with a tap to expand. The screen stays tidy in the late game and you still reach any world in one tap. [local AI: yes]
+- [x] R4-SO-11: (big) Add alternate openings: begin the system on Mars or Venus instead of Earth, each with a fixed starting kit and its own early order of unlocks. You get a new way to replay the whole game that is planned, not random. [needs you]
+- [x] R4-SO-12: (small) Add a "status in three sentences" button that describes the whole system in plain words (which worlds are running, what is short, what is next). Screen reader users and tired players get the full picture without scanning every card. [local AI: yes]
+- [x] R4-SO-13: (big) Add handcrafted rescue worlds: short puzzle scenarios such as "Ceres starts with no water and 5% ecology; bring it above 50% using only six buildings". You get a set of finite puzzles with clear finish lines inside the incremental game. [needs you]
+- [x] R4-SO-14: (small) Add a Buy x1 / x10 / Max stepper beside building purchases, with the total cost shown before you click. Late-game shopping gets faster and clearer. [local AI: yes]
+- [x] R4-SO-15: (small) Add interface colour themes named after worlds (Mars rust, Venus amber, Neptune blue), each unlocked when you finish that world. You get a cosmetic reward for every world you complete. [local AI: yes]
 
 ## PS. SOL: made for you
 
 30 ideas on the sheet: 29 yes, 1 no, 0 later, 0 not answered yet.
 Dropped (you said no): PS-17.
 
-- [ ] R4-PS-1: (big) Add relief requests: small outposts and stranded stations ask for a one-off shipment (for example "Pluto Station needs Water Ice"), the request waits as long as you like, and thanks arrive as a friendly log line and a small permanent perk. This fits your helper role, and nothing is lost if you ignore a request. [Claude: backend]
-- [ ] R4-PS-2: (big) Add a Wonders catalogue of about 40 named sights (Olympus Mons, the Great Red Spot, Saturn's rings and so on), each unlocked by something you do and shown as a small low-poly card with a short fact read live from NASA's solar system pages. This gives you a collection to fill, with a clear percent complete. [Claude: shared]
-- [ ] R4-PS-3: (big) Add three ways to finish the system (Hands-on miner, Trade baron, Hands-off overseer), each with its own ladder of goals and a badge, so the same game can be 100% completed by different play styles. This follows your taste for many ways to play inside one game. [needs you]
-- [ ] R4-PS-4: (big) Add a quiet maintenance robot on each world that keeps a short log in a plain, tired voice and has made one mistake early on that it never quite lives down. It gives the game the broken-but-gentle character you like, and its log fills in as you play. [local AI: in steps]
-- [ ] R4-PS-5: (big) Add a Window Seat view: a slow, dark, low-poly model of the solar system where your Governors run things and a one-line log scrolls by, meant to leave on a second screen. It is your calm watch mode and ends with a friendly "while you were looking" summary. [Claude: backend]
-- [ ] R4-PS-6: (small) Add a "this sitting" suggestion at the start: pick Quick (about 15 minutes) or Long, and it offers three small goals sized for that, in any order, with no penalty for ignoring them. You get a clear target for a short session and finish with a win. [local AI: yes]
-- [ ] R4-PS-7: (small) Add a number shelf: each named size (million, billion, trillion and beyond) earns a small plaque and a one-line note when your totals first reach it. This feeds your love of huge numbers and the shelf-style collection you like. [local AI: yes]
-- [ ] R4-PS-8: (small) Add an "Ask the Governor" button that asks "Would you like a suggestion?" and only then shows one next step, which you can dismiss. This follows your wish that hints must be agreed to first. [local AI: yes]
-- [ ] R4-PS-9: (big) Add an express opening: the first world is taught by playing and the second system opens within five minutes, with a gentle ramp-up after that. This follows your wish to start simple and speed up quickly. [needs you]
-- [ ] R4-PS-10: (small) Add six riddle achievements whose descriptions are short cryptic lines about places in the system, never a bare "?". This follows your taste for cryptic-but-not-blank hidden achievements and exploration. [local AI: in steps]
-- [ ] R4-PS-11: (big) Add a build sticker album with one page per world and a sticker for every building, route and ship you have made, plus a percent bar for the whole album. This is the shelf or sticker-book collection style you prefer. [local AI: in steps]
-- [ ] R4-PS-12: (big) Add a huge Mastery web with many branches that you grow through achievements and exploration, never through resets, and with no refunds. This follows your wish for a huge skill tree and no forced prestige. [Claude: design]
-- [ ] R4-PS-13: (small) Add a mission overlay: one key opens a pop-over list of your current goals over the game and closes again. This is the mission-style progress view you pointed to. [local AI: yes]
-- [ ] R4-PS-14: (small) Rename every button in SOL to one clear word. This follows your preference for one-word labels over icons or long phrases. [local AI: yes]
-- [ ] R4-PS-15: (small) Add a dark-background colour set with lighter tints for every resource colour, plus a short page explaining the colour choices. This follows your note that dark colour variants are hard to read on dark screens. [local AI: yes]
-- [ ] R4-PS-16: (small) Add a pack of 40 dry, dark one-liners for the Governors and the captain's log, never about harm to oneself. This follows your taste for dry, dark humour and your rule on what never to joke about. [local AI: yes]
-- [ ] R4-PS-18: (small) Add a misunderstood rival AI called the Warden that once helped the system and now seems cold, with log lines that slowly show why. This follows your fondness for tragic, quietly broken characters. [local AI: yes]
-- [ ] R4-PS-19: (big) Add a two-player split: you and a friend each run half of the worlds and ship goods across by invite link, with no chat. This follows your wish for optional friend ties and co-op puzzle play. Your note: "Maybe one can only do certain mechanics (eg mining vs ecology) and they have to figure out balance" [Claude: backend]
-- [ ] R4-PS-20: (small) Add a rescue plan for when ecology collapses and production halts: a named three-step plan that restores output, shown in a clear panel. This follows your wish that a failure should offer a way to restore, never a restart. [local AI: yes]
-- [ ] R4-PS-21: (small) Add a mission control skin with green-on-black readouts and an old-computer feel, optional in Settings. This follows your love of space stations and old computers. [local AI: yes]
-- [ ] R4-PS-22: (big) Add Other Stars: play a made-up planetary system from a short seed name, replayable and shareable by name. This follows your preference for seeded layouts you can replay. [Claude: design]
-- [ ] R4-PS-23: (small) Add a break-it area in the post-game sandbox where you can push numbers to absurd values, and the log records every funny breakage. This follows your enjoyment of watching glitch hunting and breaking games. [local AI: yes]
-- [ ] R4-PS-24: (big) Add colony tales: short three-sentence stories written from your own log (the day the Belt ran dry, the year Venus turned green) that you collect in a book. This follows your enjoyment of watching colony games and a notebook you fill in. [Claude: design]
-- [ ] R4-PS-25: (small) Add mystery signals: a world shows odd instrument readings, you check three instruments, and you name the cause to unlock a bonus. This follows your investigation-and-deduction taste (the Phasmophobia mindset). [local AI: yes]
-- [ ] R4-PS-26: (big) Add transfer windows: moving between worlds uses a simple fuel and timing puzzle with distances read live from a named source such as NASA. This follows your interest in Kerbal-style space planning and physics. [Claude: design]
-- [ ] R4-PS-27: (small) Add an orbit maths puzzle that asks you to size a shipment with a quick ratio sum, with a bonus when you are right. This follows your interest in maths, and the puzzle visibly feeds your totals. [local AI: yes]
-- [ ] R4-PS-28: (small) Add a recipe book, handed to you, showing every conversion chain (Ice to Water to Fuel) with a tick when you have made it. This follows your preference for handed recipes and your chemistry interest. [local AI: yes]
-- [ ] R4-PS-29: (big) Add a tidy base mode where you arrange buildings on each world's map for small neatness bonuses, in a calm, no-pressure way. This follows your liking for the calm of tidy-up games. [Claude: design]
-- [ ] R4-PS-30: (small) Add a pen-pal planet: a friend's finished system appears as a distant trading partner that sends one small gift each visit. This follows your wish for optional friend ties with no chat. [Claude: backend]
+- [x] R4-PS-1: (big) Add relief requests: small outposts and stranded stations ask for a one-off shipment (for example "Pluto Station needs Water Ice"), the request waits as long as you like, and thanks arrive as a friendly log line and a small permanent perk. This fits your helper role, and nothing is lost if you ignore a request. [Claude: backend]
+- [x] R4-PS-2: (big) Add a Wonders catalogue of about 40 named sights (Olympus Mons, the Great Red Spot, Saturn's rings and so on), each unlocked by something you do and shown as a small low-poly card with a short fact read live from NASA's solar system pages. This gives you a collection to fill, with a clear percent complete. [Claude: shared]
+- [x] R4-PS-3: (big) Add three ways to finish the system (Hands-on miner, Trade baron, Hands-off overseer), each with its own ladder of goals and a badge, so the same game can be 100% completed by different play styles. This follows your taste for many ways to play inside one game. [needs you]
+- [x] R4-PS-4: (big) Add a quiet maintenance robot on each world that keeps a short log in a plain, tired voice and has made one mistake early on that it never quite lives down. It gives the game the broken-but-gentle character you like, and its log fills in as you play. [local AI: in steps]
+- [x] R4-PS-5: (big) Add a Window Seat view: a slow, dark, low-poly model of the solar system where your Governors run things and a one-line log scrolls by, meant to leave on a second screen. It is your calm watch mode and ends with a friendly "while you were looking" summary. [Claude: backend]
+- [x] R4-PS-6: (small) Add a "this sitting" suggestion at the start: pick Quick (about 15 minutes) or Long, and it offers three small goals sized for that, in any order, with no penalty for ignoring them. You get a clear target for a short session and finish with a win. [local AI: yes]
+- [x] R4-PS-7: (small) Add a number shelf: each named size (million, billion, trillion and beyond) earns a small plaque and a one-line note when your totals first reach it. This feeds your love of huge numbers and the shelf-style collection you like. [local AI: yes]
+- [x] R4-PS-8: (small) Add an "Ask the Governor" button that asks "Would you like a suggestion?" and only then shows one next step, which you can dismiss. This follows your wish that hints must be agreed to first. [local AI: yes]
+- [x] R4-PS-9: (big) Add an express opening: the first world is taught by playing and the second system opens within five minutes, with a gentle ramp-up after that. This follows your wish to start simple and speed up quickly. [needs you]
+- [x] R4-PS-10: (small) Add six riddle achievements whose descriptions are short cryptic lines about places in the system, never a bare "?". This follows your taste for cryptic-but-not-blank hidden achievements and exploration. [local AI: in steps]
+- [x] R4-PS-11: (big) Add a build sticker album with one page per world and a sticker for every building, route and ship you have made, plus a percent bar for the whole album. This is the shelf or sticker-book collection style you prefer. [local AI: in steps]
+- [x] R4-PS-12: (big) Add a huge Mastery web with many branches that you grow through achievements and exploration, never through resets, and with no refunds. This follows your wish for a huge skill tree and no forced prestige. [Claude: design]
+- [x] R4-PS-13: (small) Add a mission overlay: one key opens a pop-over list of your current goals over the game and closes again. This is the mission-style progress view you pointed to. [local AI: yes]
+- [x] R4-PS-14: (small) Rename every button in SOL to one clear word. This follows your preference for one-word labels over icons or long phrases. [local AI: yes]
+- [x] R4-PS-15: (small) Add a dark-background colour set with lighter tints for every resource colour, plus a short page explaining the colour choices. This follows your note that dark colour variants are hard to read on dark screens. [local AI: yes]
+- [x] R4-PS-16: (small) Add a pack of 40 dry, dark one-liners for the Governors and the captain's log, never about harm to oneself. This follows your taste for dry, dark humour and your rule on what never to joke about. [local AI: yes]
+- [x] R4-PS-18: (small) Add a misunderstood rival AI called the Warden that once helped the system and now seems cold, with log lines that slowly show why. This follows your fondness for tragic, quietly broken characters. [local AI: yes]
+- [x] R4-PS-19: (big) Add a two-player split: you and a friend each run half of the worlds and ship goods across by invite link, with no chat. This follows your wish for optional friend ties and co-op puzzle play. Your note: "Maybe one can only do certain mechanics (eg mining vs ecology) and they have to figure out balance" [Claude: backend]
+- [x] R4-PS-20: (small) Add a rescue plan for when ecology collapses and production halts: a named three-step plan that restores output, shown in a clear panel. This follows your wish that a failure should offer a way to restore, never a restart. [local AI: yes]
+- [x] R4-PS-21: (small) Add a mission control skin with green-on-black readouts and an old-computer feel, optional in Settings. This follows your love of space stations and old computers. [local AI: yes]
+- [x] R4-PS-22: (big) Add Other Stars: play a made-up planetary system from a short seed name, replayable and shareable by name. This follows your preference for seeded layouts you can replay. [Claude: design]
+- [x] R4-PS-23: (small) Add a break-it area in the post-game sandbox where you can push numbers to absurd values, and the log records every funny breakage. This follows your enjoyment of watching glitch hunting and breaking games. [local AI: yes]
+- [x] R4-PS-24: (big) Add colony tales: short three-sentence stories written from your own log (the day the Belt ran dry, the year Venus turned green) that you collect in a book. This follows your enjoyment of watching colony games and a notebook you fill in. [Claude: design]
+- [x] R4-PS-25: (small) Add mystery signals: a world shows odd instrument readings, you check three instruments, and you name the cause to unlock a bonus. This follows your investigation-and-deduction taste (the Phasmophobia mindset). [local AI: yes]
+- [x] R4-PS-26: (big) Add transfer windows: moving between worlds uses a simple fuel and timing puzzle with distances read live from a named source such as NASA. This follows your interest in Kerbal-style space planning and physics. [Claude: design]
+- [x] R4-PS-27: (small) Add an orbit maths puzzle that asks you to size a shipment with a quick ratio sum, with a bonus when you are right. This follows your interest in maths, and the puzzle visibly feeds your totals. [local AI: yes]
+- [x] R4-PS-28: (small) Add a recipe book, handed to you, showing every conversion chain (Ice to Water to Fuel) with a tick when you have made it. This follows your preference for handed recipes and your chemistry interest. [local AI: yes]
+- [x] R4-PS-29: (big) Add a tidy base mode where you arrange buildings on each world's map for small neatness bonuses, in a calm, no-pressure way. This follows your liking for the calm of tidy-up games. [Claude: design]
+- [x] R4-PS-30: (small) Add a pen-pal planet: a friend's finished system appears as a distant trading partner that sends one small gift each visit. This follows your wish for optional friend ties with no chat. [Claude: backend]
 
 ## SOPC. SOL: PC view
 
