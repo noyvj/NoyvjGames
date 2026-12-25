@@ -206,6 +206,7 @@ ELEMENT_IDS = [
     # 2026-10-11: D-8 coastline picker, D-3 run codes, GD-5 Daily Tide.
     "coastline-select",
     "coastline-blurb",
+    "coast-previews",
     "run-code-output",
     "run-code-copy",
     "run-code-status",

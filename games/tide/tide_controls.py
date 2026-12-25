@@ -91,6 +91,7 @@ def render_sea_scenario_controls():
         data = load_sea_level_pathways()
         note.innerText = sea_pathway_note(runstate.state.sea_scenario, data) if data else ""
     render_coastline_controls()
+    render_coast_previews()
 
 
 def coastline_blurb_text(coast_id):
@@ -299,3 +300,35 @@ def storm_forecast_text():
         f"{runstate.state.current_tier()['name']} (turns back up to {storm_wall_capacity():.0f}); your current tier would hold back "
         f"about {held:.0f} of a {surge:.0f} surge."
     )
+
+
+# ---- R4-TI-15 coast previews: what each coast holds, before the first season ----------
+def coast_preview_html(coast_id, sea_rise, chosen):
+    info = COASTLINES[coast_id]
+    rows = sorted(info["thresholds"], reverse=True)  # row 1 (highest ground) first
+    bars = "".join(f'<span class="coast-row" style="width:{40 + 60 * t / max(rows):.0f}%">{t:g}</span>' for t in rows)
+    first = math.ceil(min(rows) / sea_rise)
+    half = math.ceil(sorted(rows)[len(rows) // 2] / sea_rise)
+    risks = (f"First row floods about season {first}, half the town about season {half}; "
+             f"storms (if on) every {info['storm_interval']} seasons" + (", stronger surge" if info["surge"] > 1 else "")
+             + ". No walls at the start.")
+    mark = ' <span class="coast-chosen">(your coast)</span>' if chosen else ""
+    return (f'<div class="coast-card"><strong>{info["label"]}{mark}</strong>'
+            f'<div class="coast-rows" role="img" aria-label="Six rows, each labelled with the sea level that floods it">{bars}</div>'
+            f"<p class=\"comparison-message\">{risks}</p></div>")
+
+
+def render_coast_previews():
+    el = document.getElementById("coast-previews")
+    if el is None:
+        return
+    state = runstate.state
+    show = state.season == 1 and not state.damage_log and not state.daily
+    el.hidden = not show
+    if not show:
+        return
+    cards = "".join(coast_preview_html(cid, state.sea_rise_per_season(), cid == state.coastline) for cid in COASTLINES)
+    html = ('<details class="sea-level-stats-toggle"><summary>Compare the coasts before you start</summary>'
+            f'<div class="coast-cards">{cards}</div></details>')
+    if el.innerHTML != html:
+        el.innerHTML = html

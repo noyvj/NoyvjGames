@@ -170,3 +170,11 @@ def test_protecting_a_site_reveals_its_three_line_story(game_env):
     m.render()
     assert "Verrall sisters" in game_env.elements["hb-stories-body"].innerHTML
     assert m.get_state()["keep"] == {"stories": ["lighthouse"]}
+
+
+def test_coast_previews_show_every_coast_before_the_first_season(game_env):
+    game_env.module.render()
+    el = game_env.elements["coast-previews"]
+    assert el.innerHTML.count("coast-card") >= 5 and "First row floods about season 3" in el.innerHTML
+    game_env.advance_season()
+    assert el.hidden is True
