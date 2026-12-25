@@ -254,4 +254,52 @@
     body.appendChild(roomEl("p", "station-text", last ? "Postcard " + last.number + " came from a message " + last.planet + " understood."
       : "No postcards yet. Send a world something it can read."));
   };
+  // ---- unpack the crate (R4-PX-24) -------------------------------------------------------------
+  var placed = {};          // what has been put where, per crate, kept through redraws
+
+  roomViews.crate = function (room, body, call, result) {
+    if (result) said[result.crate] = result.right + " of " + result.total + " spots are right.";
+    room.crates.forEach(function (crate, index) {
+      var card = roomEl("section", "room-card" + (crate.done ? " room-card-done" : ""));
+      card.appendChild(roomEl("h4", "", (crate.done ? "✔ " : "") + "Crate " + (index + 1)));
+      var mine = placed[crate.id] = placed[crate.id] || crate.spots.map(function () { return ["", 1]; });
+      crate.spots.forEach(function (spot, n) {
+        var line = roomEl("div", "tally-line");
+        line.appendChild(roomEl("strong", "", spot.name));
+        line.appendChild(A.roomMessage(spot.label));
+        if (crate.done) line.appendChild(roomEl("span", "", spot.holds));
+        else {
+          var pick = roomEl("select", "tally-input crate-thing");
+          pick.setAttribute("aria-label", spot.name + ": what goes here");
+          pick.dataset.key = crate.id + "-thing" + n;
+          [""].concat(room.things).forEach(function (thing) {
+            var option = roomEl("option", "", thing || "nothing");
+            option.value = thing;
+            pick.appendChild(option);
+          });
+          pick.value = mine[n][0];
+          pick.addEventListener("change", function () { mine[n][0] = pick.value; });
+          line.appendChild(pick);
+          if (crate.counted) {
+            var count = roomEl("input", "tally-input");
+            count.type = "number";
+            count.min = "1";
+            count.max = "7";
+            count.value = mine[n][1];
+            count.dataset.key = crate.id + "-count" + n;
+            count.setAttribute("aria-label", spot.name + ": how many");
+            count.addEventListener("input", function () { mine[n][1] = Number(count.value); });
+            line.appendChild(count);
+          }
+        }
+        card.appendChild(line);
+      });
+      if (!crate.done) {
+        card.appendChild(roomButton("Check the crate", crate.id + "-check", function () { call("place", { crate: crate.id, placed: mine }); }));
+        card.appendChild(roomEl("p", "note", said[crate.id] || "Choose what belongs at each spot."));
+      }
+      body.appendChild(card);
+    });
+    body.appendChild(roomEl("p", "note", "Four more crates arrive after contact with planet 3."));
+  };
 })();

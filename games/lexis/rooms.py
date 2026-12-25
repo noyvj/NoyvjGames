@@ -7,6 +7,7 @@ Nothing here ever changes a planet, a scene or a puzzle of the main game.
 
 import room_bases
 import room_courier
+import room_crate
 import room_filter
 import room_guardian
 import room_listen
@@ -20,7 +21,7 @@ import talks
 
 ROOMS = {m.ID: m for m in (room_shelf, room_bases, room_tiles, room_paths, room_filter, room_spectrum, room_machine,
                               room_listen, room_courier, room_guardian,
-                              room_mural)}
+                              room_mural, room_crate)}
 STORES = {"talks": talks, **{name: m for name, m in ROOMS.items() if hasattr(m, "clean")}}
 
 NEEDS_WORDS = {"pulse": "planet 1", "compound": "planet 2", "bridge": "planet 3"}

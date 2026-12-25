@@ -460,6 +460,7 @@ html[data-reduced-motion="true"] .evidence-pin { transition: none; }
 .tally-row { display: inline-flex; flex-wrap: wrap; gap: 0.5rem; }
 .tally-group { fill: none; stroke: currentColor; stroke-width: 1.8; max-width: 100%; border-bottom: 1px solid currentColor; }
 .tally-input { width: 6rem; font: inherit; padding: 0.35rem; }
+.tally-input.crate-thing { width: auto; max-width: 100%; }
 
 /* R4-PX-17: the sign-tile board. */
 .tile-grid { display: grid; gap: 2px; max-width: 24rem; margin: 0.5rem 0; }
