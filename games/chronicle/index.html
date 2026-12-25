@@ -66,6 +66,7 @@
     <button id="checklist-toggle-button" type="button" aria-expanded="false" aria-controls="checklist-panel">Checklist</button>
     <button id="shelf-toggle-button" type="button" aria-expanded="false" aria-controls="shelf-panel">Puzzle shelf</button>
     <button id="class-toggle-button" type="button" aria-expanded="false" aria-controls="class-panel">Class review</button>
+    <button id="gallery-toggle-button" type="button" aria-expanded="false" aria-controls="gallery-panel">Slow Gallery</button>
   </div>
 
   <section id="welcome-card" class="panel welcome-card" hidden aria-labelledby="welcome-heading">
@@ -111,6 +112,17 @@
     <h2 id="class-heading">Class review: five cards</h2>
     <p class="note">Five quick cards from what you have learned. Your place is saved after every answer, so close it whenever you like.</p>
     <div id="class-body" aria-live="polite"></div>
+  </section>
+
+  <section id="gallery-panel" class="panel" hidden aria-labelledby="gallery-heading">
+    <h2 id="gallery-heading">Slow Gallery</h2>
+    <p class="note">The moments you have found, one at a time, with their sources. Nothing to answer.</p>
+    <div id="gallery-stage"></div>
+    <div class="builder">
+      <button id="gallery-back-button" type="button">Back</button>
+      <button id="gallery-play-button" type="button" aria-pressed="false">Drift</button>
+      <button id="gallery-next-button" type="button">Next</button>
+    </div>
   </section>
 
   <section id="howto-panel" class="panel" hidden></section>
@@ -447,6 +459,7 @@
 <script src="app-23-progress.js"></script>
 <script src="app-24-shelf.js"></script>
 <script src="app-25-exercises.js"></script>
+<script src="app-26-calm.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/last-played.js" data-game-id="chronicle"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="chronicle"></script>
@@ -466,6 +479,7 @@
       { toggle: "checklist-toggle-button", panel: "checklist-panel" },
       { toggle: "shelf-toggle-button", panel: "shelf-panel" },
       { toggle: "class-toggle-button", panel: "class-panel" },
+      { toggle: "gallery-toggle-button", panel: "gallery-panel" },
       { toggle: "info-page-toggle-button", panel: "info-page-panel" },
     ],
     extra: [

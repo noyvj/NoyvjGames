@@ -129,3 +129,17 @@ def test_class_review(base, width, height):
             page.click("#class-body button >> text=Next card")
         assert "Done: " in page.inner_text("#class-body") and page.page_errors == []
         browser.close()
+
+
+@pytest.mark.parametrize("width,height", SIZES)
+def test_slow_gallery(base, width, height):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_game(p, base, width, height)
+        seeded(page, SEED)
+        page.click("#gallery-toggle-button")
+        assert "1 of 11" in page.inner_text("#gallery-stage") and "Sources" in page.inner_text("#gallery-stage")
+        assert page.get_attribute("#gallery-play-button", "aria-pressed") == "true"
+        page.click("#gallery-play-button")
+        page.click("#gallery-next-button")
+        assert "2 of 11" in page.inner_text("#gallery-stage") and no_sideways_scroll(page) and page.page_errors == []
+        browser.close()

@@ -23,3 +23,10 @@ html { scroll-padding-top: 7rem; }
 .builder input[type="text"] { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--edge); border-radius: 8px; padding: 0.35rem 0.5rem; min-width: 0; flex: 1 1 8rem; }
 .class-options { display: flex; flex-direction: column; gap: 0.35rem; margin: 0.4rem 0; }
 .class-context { font-size: 1.05rem; overflow-wrap: anywhere; }
+.gallery-card { text-align: center; padding: 0.6rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-wrap: anywhere; }
+html:not([data-reduced-motion="true"]) .gallery-card { animation: gallery-in 1.2s ease; }
+@keyframes gallery-in { from { opacity: 0; } to { opacity: 1; } }
+.gallery-card .glyph { width: 3rem; height: 3rem; fill: none; stroke: var(--accent-ink); stroke-width: 2; }
+.gallery-date { font-weight: 800; color: var(--accent-ink); margin: 0.2rem 0; }
+.gallery-sources { list-style: none; padding: 0; margin: 0; font-size: 0.85rem; }
+.gallery-sources .source-meta { display: block; }
