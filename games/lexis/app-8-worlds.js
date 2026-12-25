@@ -141,4 +141,44 @@
       body.appendChild(key);
     }
   };
+  // ---- listening post (R4-PX-6) ----------------------------------------------------------------
+  var at = 0, playing = null;          // which line is shown; the play interval, if running
+  function stop() { if (playing) { clearInterval(playing); playing = null; } }
+
+  roomViews.listen = function (room, body, call) {
+    var lines = room.lines;
+    if (!lines.length) {
+      stop();
+      body.appendChild(roomEl("p", "note", "Nothing to play yet. Receive transmissions on a world you have made contact with."));
+      return;
+    }
+    at = ((at % lines.length) + lines.length) % lines.length;
+    var line = lines[at];
+    var card = roomEl("section", "room-card listen-card");
+    card.appendChild(roomEl("h4", "", line.planet + " · message " + (at + 1) + " of " + lines.length + (line.heard ? " · heard" : "")));
+    card.appendChild(A.roomMessage(line.words));
+    var text = roomEl("p", "station-text", line.text);
+    text.setAttribute("aria-live", "polite");
+    card.appendChild(text);
+    body.appendChild(card);
+    function show(step) {
+      at += step;
+      var next = lines[((at % lines.length) + lines.length) % lines.length];
+      call("heard", { line: next.id });
+    }
+    var row = roomEl("div", "builder");
+    row.appendChild(roomButton("Previous", "listen-prev", function () { stop(); show(-1); }));
+    row.appendChild(roomButton(playing ? "Pause" : "Play quietly", "listen-play", function () {
+      if (playing) { stop(); call("", {}); return; }
+      playing = setInterval(function () {
+        // Stops by itself when the post is left or the panel shut.
+        if (body.dataset.room !== "listen" || body.closest("[hidden]") || !body.isConnected) { stop(); return; }
+        show(1);
+      }, 6000);
+      call("heard", { line: line.id });
+    }));
+    row.appendChild(roomButton("Next", "listen-next", function () { stop(); show(1); }));
+    if (!line.heard) row.appendChild(roomButton("Mark heard", "listen-mark", function () { call("heard", { line: line.id }); }));
+    body.appendChild(row);
+  };
 })();
