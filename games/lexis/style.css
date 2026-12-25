@@ -509,3 +509,6 @@ html[data-theme="light"] .mural .mural-back { fill: #f3efe4; }
 /* R4-PX-11 and 12: rooms for two. */
 .pair-thing { width: 2.2rem; height: 2.2rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
 .room-copy { width: 100%; font: inherit; font-size: 0.8rem; margin-top: 0.4rem; }
+
+/* R4-PX-30: the contact setting in play is marked by weight and an underline, not colour alone. */
+.contact-choice button[aria-pressed="true"] { border-width: 3px; font-weight: 700; text-decoration: underline; }
