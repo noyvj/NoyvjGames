@@ -180,41 +180,33 @@ const weeklyReady = new Promise((resolve) => {
   document.head.appendChild(tag);
 });
 
+// The shared modules game.py and its parts import: the info page, the run codes (with seed.py, which they need), the
+// Loop Lab's skill tree (GH-4), the best-chain ghost (Z-3d1) and the weekly challenge (FY-D6).
+const LOOP_SHARED_MODULES = ["info_page.py", "seed.py", "run_code.py", "skill_tree.py", "ghost.py", "weekly.py"];
+
+function fetchText(url) {
+  return fetch(url).then((response) => response.text());
+}
+
 async function main() {
+  // QA-4: every file is asked for at once, while Pyodide downloads.
+  const names = LOOP_PY_MODULES.concat(LOOP_SHARED_MODULES);
+  const sources = Promise.all(LOOP_PY_MODULES.map((name) => fetchText(name))
+    .concat(LOOP_SHARED_MODULES.map((name) => fetchText("../../shared/" + name))));
+  const data = Promise.all([
+    fetchText("achievements.json"),
+    fetchText("changelog.json"), // "What's New" (K16)
+    fetchText("game.py"),
+    // GH-22: the dated Wikipedia snapshot behind the material cards (Python reads it, else the file itself).
+    fetch("data/materials.json").then((response) => (response.ok ? response.text() : undefined)),
+  ]);
   const pyodide = await loadPyodide();
   window.pyodide = pyodide; // exposed for the save/load bridge below
-  // game.py imports these (see the list at the top of this file); same fetch-then-writeFile pattern as Continuum's ENGINE_MODULES.
-  await Promise.all(LOOP_PY_MODULES.map(async (name) => {
-    const moduleSource = await (await fetch(name)).text();
-    pyodide.FS.writeFile(name, moduleSource, { encoding: "utf8" });
-  }));
-  // Shared info-page widget (see shared/info_page.py) -- written into
-  // Pyodide's virtual filesystem before game.py runs so `import
-  // info_page` resolves normally, same pattern as Continuum's
-  // ENGINE_MODULES loop.
-  const infoPageSource = await (await fetch("../../shared/info_page.py")).text();
-  pyodide.FS.writeFile("info_page.py", infoPageSource, { encoding: "utf8" });
-  // FY-7: the shared run code (shared/run_code.py, which needs seed.py next to it) carries ghost codes; skill_tree.py
-  // holds the Loop Lab's rules (GH-4).
-  for (const name of ["seed.py", "run_code.py", "skill_tree.py"]) {
-    pyodide.FS.writeFile(name, await (await fetch("../../shared/" + name)).text(), { encoding: "utf8" });
-  }
-  // Z-3d1: the shared best-run ghost (shared/ghost.py): the Past chains graph's faint dashed best-chain line is built through it.
-  const ghostSource = await (await fetch("../../shared/ghost.py")).text();
-  pyodide.FS.writeFile("ghost.py", ghostSource, { encoding: "utf8" });
-  // "What's New" changelog (K16, planning/TODO.md) -- same fetch
-  // convention as achievements.json above.
-  const [achievementsJson, changelogJson, code] = await Promise.all([
-    fetch("achievements.json").then((response) => response.text()),
-    fetch("changelog.json").then((response) => response.text()),
-    fetch("game.py").then((response) => response.text()),
-  ]);
+  (await sources).forEach((source, index) => pyodide.FS.writeFile(names[index], source, { encoding: "utf8" }));
+  const [achievementsJson, changelogJson, code, materialsJson] = await data;
   window.ACHIEVEMENTS_JSON = achievementsJson;
   window.CHANGELOG_JSON = changelogJson;
-  // GH-22: the dated Wikipedia snapshot behind the material cards (Python reads it, else the file itself).
-  window.MATERIALS_JSON = await fetch("data/materials.json").then((response) => (response.ok ? response.text() : undefined));
-  // FY-D6: the shared weekly challenge (shared/weekly.py, and shared/weekly.js loaded above).
-  pyodide.FS.writeFile("weekly.py", await (await fetch("../../shared/weekly.py")).text(), { encoding: "utf8" });
+  window.MATERIALS_JSON = materialsJson;
   await weeklyReady;
   pyodide.runPython("import importlib; importlib.invalidate_caches()"); // files written just now must all be importable
   await pyodide.runPythonAsync(code);
