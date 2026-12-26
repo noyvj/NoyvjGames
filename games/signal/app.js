@@ -28,6 +28,14 @@
     else fn();
   }
 
+  // The practice slot holds one puzzle: opening another one asks first when it is half played.
+  function leaveHeldPractice(code, go) {
+    var held = A.currentState && A.currentState.practice;
+    if (held && held.code !== code && held.result === "inprogress" && held.pings && held.pings.length) {
+      confirmThen("signal-new-practice", "Leave your unfinished practice puzzle? Its pings will be dropped.", "Open the new one", true, go);
+    } else go();
+  }
+
   // QI-54: the shared graded hint ladder. The engine writes the three rungs for the puzzle on screen (signal_actions._ladder).
   function wireHints() {
     if (!window.NoyvjHints) return;
@@ -42,7 +50,7 @@
     wireHints();
 
     // ---- radial menu (mobile long-press) ------------------------------
-    var rMenu = null, rTimer = null, rTarget = null, rPos = { x: 0, y: 0 };
+    var rMenu = null, rTimer = null, rTarget = null, rPos = { x: 0, y: 0 }, rSwallow = false, rTouch = false;
     if (window.innerWidth <= 600) {
       rMenu = document.createElement("div");
       rMenu.id = "radial-menu";
@@ -51,6 +59,9 @@
 
       function showRMenu(x, y) {
         hideMagnifier();
+        rTimer = null;
+        rSwallow = true;     // lifting the finger must not also ping the held tile
+        rMenu.style.display = "flex";   // shown first, so it has a size to keep on screen
         var rect = rMenu.getBoundingClientRect();
         var left = x + 10;
         var top = y - 60;
@@ -58,25 +69,40 @@
         if (top < 0) top = y + 20;
         rMenu.style.left = left + "px";
         rMenu.style.top = top + "px";
-        rMenu.style.display = "flex";
       }
-      function hideRMenu() { rMenu.style.display = "none"; rTimer = null; rTarget = null; }
+      function cancelRTimer() { clearTimeout(rTimer); rTimer = null; }
+      function hideRMenu() { cancelRTimer(); rMenu.style.display = "none"; rTarget = null; rSwallow = false; }
+      function menuInUse() { return rTouch && !(A.holdMarks && A.holdMarks()); }
 
       boardEl.addEventListener("pointerdown", function (ev) {
-        if (ev.pointerType !== "touch" || (A.holdMarks && A.holdMarks())) return;   // R4-SIMO-3: a hold marks instead
+        hideRMenu();
+        rTouch = ev.pointerType === "touch";
+        if (!menuInUse()) return;   // R4-SIMO-3: with that option a hold marks instead
         var btn = ev.target.closest(".cell");
         if (!btn || !A.view || A.view.status !== "inprogress") return;
         rTarget = btn;
         rPos = { x: ev.clientX, y: ev.clientY };
-        clearTimeout(rTimer);
-        rTimer = setTimeout(function () { showRMenu(ev.clientX, ev.clientY); }, 400);
+        rTimer = setTimeout(function () { showRMenu(rPos.x, rPos.y); }, 400);
       });
       boardEl.addEventListener("pointermove", function (ev) {
-        if (!rTarget || !rTimer) return;
-        if (Math.abs(ev.clientX - rPos.x) > 20 || Math.abs(ev.clientY - rPos.y) > 20) { clearTimeout(rTimer); rTimer = null; }
+        if (rTimer && (Math.abs(ev.clientX - rPos.x) > 20 || Math.abs(ev.clientY - rPos.y) > 20)) cancelRTimer();
       });
-      boardEl.addEventListener("pointerup", function () { if (rTimer) { clearTimeout(rTimer); rTimer = null; } });
-      document.addEventListener("pointerdown", function (ev) { if (!rMenu.contains(ev.target)) hideRMenu(); });
+      boardEl.addEventListener("pointerup", cancelRTimer);
+      boardEl.addEventListener("pointercancel", cancelRTimer);
+      boardEl.addEventListener("click", function (ev) {
+        if (!rSwallow) return;
+        rSwallow = false;
+        ev.stopPropagation();
+      }, true);
+      // Many phones raise "contextmenu" on a long press, which would mark the tile as well as open the menu.
+      boardEl.addEventListener("contextmenu", function (ev) {
+        if (!menuInUse()) return;
+        ev.preventDefault();
+        ev.stopPropagation();
+      }, true);
+      document.addEventListener("pointerdown", function (ev) {
+        if (!rMenu.contains(ev.target) && !boardEl.contains(ev.target)) hideRMenu();
+      });
 
       rMenu.addEventListener("click", function (ev) {
         var btn = ev.target.closest("button");
@@ -151,9 +177,9 @@
         if (t === "archive") { $("archive-panel").hidden = false; openArchive(); return; }
         if (t === "practice") {
           $("practice-controls").hidden = false;
-          var code = A.currentState && A.currentState.practice && A.currentState.practice.code;
+          var held = A.currentState && A.currentState.practice;
           if (A.view.session.type !== "practice") {
-            if (code) act({ action: "practice", code: code });
+            if (held && held.code) act(held.seat ? { action: "practice", code: held.code, seat: held.seat } : { action: "practice", code: held.code });
             else act({ action: "practice", mode: $("practice-preset").value }, { slow: !!SLOW_MODES[$("practice-preset").value] });
           }
           renderTabs();
@@ -170,15 +196,12 @@
 
     $("practice-new-button").addEventListener("click", function () {
       var mode = $("practice-preset").value;
-      var go = function () { act({ action: "practice", mode: mode }, { slow: !!SLOW_MODES[mode] }); };
-      if (A.view.session.type === "practice" && A.view.status === "inprogress" && A.view.pings.length) {
-        confirmThen("signal-new-practice", "Leave this practice puzzle unfinished and start a new one?", "New puzzle", true, go);
-      } else go();
+      leaveHeldPractice(null, function () { act({ action: "practice", mode: mode }, { slow: !!SLOW_MODES[mode] }); });
     });
     $("practice-load-button").addEventListener("click", function () {
       var code = $("practice-code").value.trim();
       if (!code) { setMessage("Type a practice code first, for example P-H4K2Q7."); return; }
-      act({ action: "practice", code: code }, { slow: true });
+      leaveHeldPractice(code.toUpperCase(), function () { act({ action: "practice", code: code }, { slow: true }); });
     });
     $("practice-code").addEventListener("keydown", function (ev) { if (ev.key === "Enter") $("practice-load-button").click(); });
 
@@ -192,7 +215,8 @@
     $("share-button").addEventListener("click", async function () {
       if (!A.engineReady) { setMessage("Receiver warming up..."); return; }
       await act({ action: "share" });
-      if (A.lastShareText && navigator.clipboard && navigator.clipboard.writeText) {
+      if (!A.lastShareText) return;   // the engine said why; keep its message
+      if (navigator.clipboard && navigator.clipboard.writeText) {
         try { await navigator.clipboard.writeText(A.lastShareText); setMessage("Result copied to the clipboard."); } catch (e) { setMessage("Copy the result from the box below."); }
       } else setMessage("Copy the result from the box below.");
     });
@@ -232,6 +256,8 @@
         if (!A.engineReady) { setMessage("Wait for the receiver to warm up first."); return; }
         lsRemove(LS_STATE);
         lsRemove(LS_VIEW);
+        lsRemove("signal:pencil");      // Desktop pencil notes and the kept replay belong to the erased play too
+        lsRemove("signal:last-run");
         var resp = send({ action: "reset" });
         A.lastShareText = "";
         applyResponse(resp, { action: "reset" });
@@ -494,7 +520,7 @@
   })();
 
   // what the other parts use (see the File map in CLAUDE.md)
-  A.challengeNote = challengeNote;
+  A.challengeNote = challengeNote; A.leaveHeldPractice = leaveHeldPractice;
 
   window.SignalApp = { timings: timings, act: act, getView: function () { return A.view; }, startEngine: startEngine };
   window.SignalTimings = timings;

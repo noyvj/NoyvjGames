@@ -144,8 +144,16 @@ def _boot(today_text):
     elif session["type"] == "archive" and session["date"] and EPOCH <= session["date"] < today_text and mode in DAILY_MODES:
         err = _open_daily(session["date"], mode, today_text)
     else:
-        daily_mode = runstate.S["settings"]["mode"] if runstate.S["settings"]["mode"] in DAILY_MODES else "easy"
+        daily_mode = runstate.S["settings"]["mode"]
+        if session["date"] == today_text and session["mode"] in DAILY_MODES:
+            daily_mode = session["mode"]      # today's board already open (a save loaded during play): stay on it
+        elif daily_mode not in DAILY_MODES:
+            daily_mode = "easy"
         err = _open_daily(today_text, daily_mode, today_text)
+    cur = runstate._cur
+    if err is None and cur["type"] != "practice" and (cur["date"], cur["mode"]) == (session["date"], session["mode"]) \
+            and _current_record() is None:
+        runstate.S["session"]["marks"] = session["marks"]       # markers placed before the first ping
     return err
 
 

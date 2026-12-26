@@ -65,6 +65,7 @@ html[data-layout="pc"] #action-bar.mobile-docked { position: static; max-width: 
 html[data-theme="light"] #pc-side > #tool-toggle-button[aria-pressed="true"] { background: #8a4e00; color: #fff; }
 #pc-side > #pings-display { order: 3; font-size: 1.15rem; line-height: 1.3; }
 #pc-side > #action-bar { order: 4; }
+#pc-side > #hint-slot { order: 4; }
 #pc-side > #waterfall-section { order: 5; }
 #pc-side > #result-panel { order: 6; }
 #pc-side #action-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; }
@@ -224,7 +225,8 @@ html[data-reduced-motion="true"] #ruler-overlay { transition: none; }
 .history-panel {
   padding: 0.6rem 0.8rem;
   border-radius: 10px;
-  background: rgba(10, 18, 15, 0.4);
+  border: 1px solid var(--panel-edge);
+  background: var(--panel);
   font-size: 0.85rem;
 }
 .history-panel h3 { margin: 0 0 0.4rem; font-size: 0.9rem; color: var(--muted, #aaa); }
@@ -236,6 +238,8 @@ html[data-reduced-motion="true"] .hist-bar { transition: none; }
 #hist-streak { font-weight: 600; margin-bottom: 0.2rem; }
 
 /* R4-SIPC-3: Readings sheet (index.html holds it hidden; pc.js shows it once the Desktop shell has moved it into the side column) */
+#pc-side > #goals-panel { order: 8; }
+#pc-side > .history-panel { order: 9; }
 #pc-side > #readings-sheet { order: 5; }
 #pc-side > #result-panel { order: 7; }
 #readings-sheet[hidden] { display: none; }
