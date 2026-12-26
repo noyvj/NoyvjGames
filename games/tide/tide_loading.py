@@ -113,7 +113,9 @@ def _number(value, current, high=1e12):
     """A saved amount: a finite number is clamped to 0..high; anything else keeps the running value."""
     if not _finite_number(value, -1e300, 1e300):
         return current
-    return max(0, min(high, value))
+    if value < 0:
+        return type(value)(0)  # keeps a float a float, so a loaded save is written out unchanged
+    return high if value > high else value
 
 
 def _numbers(saved, current):

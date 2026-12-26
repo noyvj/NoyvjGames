@@ -126,3 +126,12 @@ def test_a_town_meeting_wall_that_completes_the_top_tier_counts_like_a_built_one
     assert state.current_tier_index() == len(game.ADAPTATION_TIERS) - 1
     assert state.fortified_in_time_earned and state.maxtier_actions is not None
     assert any("Adaptation upgraded" in m for m in state.ticker_log)
+
+
+def test_a_fresh_save_is_written_out_exactly_as_it_was_read(game_env):
+    base = json.dumps(game_env.module.get_state(), sort_keys=True)
+    play(game_env)
+    game_env.module.load_state(json.loads(base))
+    now = game_env.module.get_state()
+    now.pop("keep", None)  # keepsakes belong to the browser: a load only ever adds to them
+    assert json.dumps(now, sort_keys=True) == base
