@@ -15,10 +15,18 @@
   // ---- number bench --------------------------------------------------------------------------
 
   function generateBenchTarget() {
-    return "0" + Math.floor(Math.random() * 8).toString(2).padStart(3, "0");
+    return "0" + (1 + Math.floor(Math.random() * 7)).toString(2).padStart(3, "0");   // never zero: that is already set
   }
 
-  function renderBench() {
+  // The eight switches are built once and only relabelled after, so keyboard focus stays on the one just pressed.
+  function benchSwitch(key, bit, name) {
+    var button = el("button", "switch");
+    button.type = "button";
+    button.setAttribute("aria-label", "Bit " + (bit + 1) + " for " + name + " number");
+    button.addEventListener("click", function () { A[key] ^= (1 << bit); renderBench(); });
+    return button;
+  }
+  function renderBench(checked) {
     var targetEl = $("bench-target");
     targetEl.textContent = "";
     if (A.benchTarget) {
@@ -29,98 +37,84 @@
       targetEl.textContent = "Press 'New puzzle' to start.";
     }
 
-    var aEl = $("bench-a");
-    var bEl = $("bench-b");
-    [aEl, bEl].forEach(function (el) { el.textContent = ""; });
-    for (var i = 0; i < 4; i++) {
-      var bit = 3 - i; // 8, 4, 2, 1
-      var swA = document.createElement("button");
-      swA.type = "button";
-      swA.className = "switch" + (A.currentBenchA & (1 << bit) ? " on" : "");
-      swA.textContent = (A.currentBenchA & (1 << bit)) ? "1" : "0";
-      swA.setAttribute("aria-label", "Bit " + (bit + 1) + " for first number");
-      swA.addEventListener("click", function () { A.currentBenchA ^= (1 << bit); renderBench(); });
-      aEl.appendChild(swA);
-
-      var swB = document.createElement("button");
-      swB.type = "button";
-      swB.className = "switch" + (A.currentBenchB & (1 << bit) ? " on" : "");
-      swB.textContent = (A.currentBenchB & (1 << bit)) ? "1" : "0";
-      swB.setAttribute("aria-label", "Bit " + (bit + 1) + " for second number");
-      swB.addEventListener("click", function () { A.currentBenchB ^= (1 << bit); renderBench(); });
-      bEl.appendChild(swB);
-    }
+    [["bench-a", "currentBenchA", "first"], ["bench-b", "currentBenchB", "second"]].forEach(function (row) {
+      fillOnce($(row[0]), "built", function (holder) {
+        for (var bit = 3; bit >= 0; bit--) holder.appendChild(benchSwitch(row[1], bit, row[2]));   // 8, 4, 2, 1
+      });
+      $(row[0]).querySelectorAll("button").forEach(function (button, i) {
+        var on = Boolean(A[row[1]] & (1 << (3 - i)));
+        button.classList.toggle("on", on);
+        button.setAttribute("aria-pressed", String(on));
+        button.textContent = on ? "1" : "0";
+      });
+    });
 
     var resultEl = $("bench-result");
+    var sum = A.currentBenchA + A.currentBenchB;
     if (!A.benchTarget) {
-      resultEl.textContent = "";
+      setText(resultEl, "");
+    } else if (sum > 7) {
+      setText(resultEl, "Overflow! The bench only holds up to 7.");
+    } else if (sum === parseInt(A.benchTarget.substring(1), 2)) {
+      A.benchTarget = generateBenchTarget();
+      A.currentBenchA = 0;
+      A.currentBenchB = 0;
+      renderBench();
+      setText(resultEl, "Correct! Here is the next one.");
     } else {
-      var sum = A.currentBenchA + A.currentBenchB;
-      if (sum > 7) {
-        resultEl.textContent = "Overflow! The bench only holds up to 7.";
-      } else if (sum === parseInt(A.benchTarget.substring(1), 2)) {
-        resultEl.textContent = "Correct! Generating new puzzle...";
-        A.benchTarget = generateBenchTarget();
-        A.currentBenchA = 0;
-        A.currentBenchB = 0;
-        renderBench();
-      } else {
-        resultEl.textContent = "Not quite. Adjust the switches.";
-      }
+      setText(resultEl, sum || checked ? "Not quite. Adjust the switches." : "");
     }
   }
 
   function renderStarMap() {
     var container = $("star-map-container");
     if (!container) return;
-    container.textContent = "";
     var map = A.view.star_map || [];
     var discovered = new Set(A.view.discovered_stars || []);
-    map.forEach(function(star) {
-      var dot = document.createElement("div");
-      dot.className = "star-dot" + (discovered.has(star.id) ? " discovered" : "");
-      dot.style.left = (star.x * 10) + "%";
-      dot.style.top = (star.y * 10) + "%";
-      dot.setAttribute("role", "button");
-      dot.setAttribute("tabindex", "0");
-      dot.setAttribute("aria-label", discovered.has(star.id) ? star.label + ", tuned" : "Untuned signal at " + star.x + "," + star.y);
-      dot.addEventListener("click", function() { A.send({ action: "tune_star", id: star.id }); });
-      container.appendChild(dot);
+    fillOnce(container, "built", function () {
+      map.forEach(function (star) {
+        var dot = el("button", "star-dot");
+        dot.type = "button";
+        dot.setAttribute("data-touch-exempt", "");    // a point on a map; style.css gives it the wider hit area
+        dot.style.left = (star.x * 10) + "%";
+        dot.style.top = (star.y * 10) + "%";
+        dot.addEventListener("click", function () { A.send({ action: "tune_star", id: star.id }); });
+        container.appendChild(dot);
+      });
+    });
+    container.querySelectorAll(".star-dot").forEach(function (dot, i) {
+      var star = map[i], tuned = discovered.has(star.id);
+      dot.classList.toggle("discovered", tuned);
+      dot.setAttribute("aria-label", tuned ? star.label + ", tuned" : "Untuned signal at " + star.x + "," + star.y);
     });
     var info = $("star-map-info");
-    if (info) {
-      if (A.view.tuned_star) {
-        info.textContent = "Tuned: " + A.view.tuned_star.label + " at (" + A.view.tuned_star.x + ", " + A.view.tuned_star.y + "), strength " + A.view.tuned_star.strength;
-        delete A.view.tuned_star;
-      } else {
-        info.textContent = "";
-      }
+    if (info && A.view.tuned_star) {
+      setText(info, "Tuned: " + A.view.tuned_star.label + " at (" + A.view.tuned_star.x + ", " + A.view.tuned_star.y + "), strength " + A.view.tuned_star.strength);
+      delete A.view.tuned_star;
     }
   }
 
+  var MUSEUM_PLANETS = { pulse: 1, compound: 2, bridge: 3, tally: 4, turning: 5 };
   function renderMuseum() {
     var list = $("museum-wall");
     list.textContent = "";
+    var places = {};
     (A.view.museum || []).forEach(function (item) {
-      var card = document.createElement("div");
-      card.className = "museum-card" + (item.confirmed ? " confirmed" : "");
-      card.setAttribute("aria-label", item.planet + ": " + item.form + (item.confirmed ? ", meaning: " + item.meaning : ", not yet confirmed"));
-      
-      var planetLabel = document.createElement("span");
-      planetLabel.className = "museum-planet";
-      planetLabel.textContent = "Planet " + ({pulse: 1, compound: 2, bridge: 3, tally: 4, turning: 5}[item.planet]);
-      
-      var formSpan = document.createElement("div");
-      formSpan.className = "museum-form";
-      formSpan.textContent = item.form;
-      
-      var meaningDiv = document.createElement("div");
-      meaningDiv.className = "museum-meaning";
-      meaningDiv.textContent = item.confirmed ? item.meaning : "?";
-      
-      card.appendChild(planetLabel);
-      card.appendChild(formSpan);
-      card.appendChild(meaningDiv);
+      var n = places[item.planet] = (places[item.planet] || 0) + 1;
+      var card = el("div", "museum-card" + (item.confirmed ? " confirmed" : ""));
+      card.setAttribute("role", "group");
+      var formBox = el("div", "museum-form"), name = item.form;
+      // Signs are drawn, never written as their internal code letters (they would give a meaning away).
+      if (item.planet === "pulse") formBox.appendChild(tokenNode(item.form));
+      else if (item.planet === "compound" || item.planet === "bridge") {
+        name = "sign " + n;
+        formBox.appendChild(strayPart(item.form, A.view.sign_paths || {}));
+      } else formBox.textContent = item.form;
+      var planet = "Planet " + MUSEUM_PLANETS[item.planet];
+      card.setAttribute("aria-label", planet + ", " + (item.planet === "pulse" ? "sign " + n : name) + (item.confirmed ? ", meaning: " + item.meaning : ", not yet confirmed"));
+      card.appendChild(el("span", "museum-planet", planet));
+      card.appendChild(formBox);
+      card.appendChild(el("div", "museum-meaning", item.confirmed ? item.meaning : "?"));
       list.appendChild(card);
     });
   }
@@ -472,7 +466,7 @@
     renderScenes();
     renderNotebook();
     renderTransmit();
-    saveResumeFrame();
+    saveResumeFrame();   // also written when the page is left (app-1-core.js), for the planets that returned above
   }
 
   // what the other parts use (see the File map in CLAUDE.md)

@@ -148,53 +148,61 @@
     }, { passive: true });
   }
 
-  function initResumeButton() {
-    var btn = document.getElementById("resume-btn");
-    if (!btn) {
-      btn = document.createElement("button");
-      btn.id = "resume-btn";
-      btn.className = "resume-btn";
-      btn.textContent = "Resume last visit";
-      btn.addEventListener("click", loadResumeFrame);
-      var gameEl = document.getElementById("game");
-      if (gameEl) gameEl.appendChild(btn);
-    }
-    updateResumeButton();
+  // "Resume last visit" brings back what was half built when the page was last left: the planet, the unsent signal and
+  // the number bench. The frame is written when the page is hidden or closed; the one from before is read at load.
+  function readResumeFrame() {
+    try {
+      var f = JSON.parse(lsGet(RESUME_KEY) || "null");
+      if (!f || typeof f !== "object") return null;
+      var frame = {
+        planet: typeof f.planet === "string" ? f.planet : "pulse",
+        outgoing: /^[01]{1,40}$/.test(f.outgoing) ? f.outgoing : "",
+        glyph: typeof f.glyph === "string" && /^[a-z]{1,4}$/.test(f.glyph) ? f.glyph : "",
+        message: Array.isArray(f.message) ? f.message.filter(function (t) { return typeof t === "string"; }).slice(0, MAX_MESSAGE) : [],
+        benchTarget: /^0[01]{3}$/.test(f.benchTarget) ? f.benchTarget : null,
+        benchA: f.benchA & 15,
+        benchB: f.benchB & 15
+      };
+      var worthIt = frame.planet !== "pulse" || frame.outgoing || frame.glyph || frame.message.length || frame.benchTarget;
+      return worthIt ? frame : null;
+    } catch (e) { return null; }
   }
+  var lastVisit = readResumeFrame(), resumeButton = null;
 
   function saveResumeFrame() {
-    var frame = {
-      planet: A.currentPlanet,
-      outgoing: A.outgoing,
-      glyph: A.outgoingGlyph,
-      message: A.outgoingMessage.slice(),
-      benchTarget: A.benchTarget,
-      benchA: A.currentBenchA,
-      benchB: A.currentBenchB
-    };
-    try { localStorage.setItem(RESUME_KEY, JSON.stringify(frame)); } catch(e) {}
+    if (!A.view) return;            // nothing to keep before the engine has answered
+    lsSet(RESUME_KEY, JSON.stringify({
+      planet: A.currentPlanet, outgoing: A.outgoing, glyph: A.outgoingGlyph, message: A.outgoingMessage.slice(),
+      benchTarget: A.benchTarget, benchA: A.currentBenchA, benchB: A.currentBenchB
+    }));
   }
 
-  function loadResumeFrame() {
-    var raw = lsGet(RESUME_KEY);
-    if (!raw) return;
-    try {
-      var frame = JSON.parse(raw);
-      A.currentPlanet = frame.planet || "pulse";
-      A.outgoing = frame.outgoing || "";
-      A.outgoingGlyph = frame.glyph || "";
-      A.outgoingMessage = frame.message || [];
-      A.benchTarget = frame.benchTarget || null;
-      A.currentBenchA = frame.benchA || 0;
-      A.currentBenchB = frame.benchB || 0;
-      A.render();
-    } catch(e) {}
+  function resumeLastVisit() {
+    if (!lastVisit || !A.view) return;
+    var frame = lastVisit, planet = (A.view.planets || {})[frame.planet];
+    A.currentPlanet = planet && planet.unlocked ? frame.planet : "pulse";
+    A.outgoing = frame.outgoing;
+    A.outgoingGlyph = frame.glyph;
+    A.outgoingMessage = frame.message.slice();
+    A.benchTarget = frame.benchTarget;
+    A.currentBenchA = frame.benchA;
+    A.currentBenchB = frame.benchB;
+    lastVisit = null;
+    resumeButton.hidden = true;
+    A.send({ action: "open" });
   }
 
-  function updateResumeButton() {
-    var btn = document.getElementById("resume-btn");
-    if (!btn) return;
-    btn.hidden = !lsGet(RESUME_KEY);
+  function initResumeButton() {
+    var btn = resumeButton = document.createElement("button");
+    btn.className = "resume-btn";
+    btn.textContent = "Resume last visit";
+    btn.id = "resume-btn";
+    btn.type = "button";
+    btn.hidden = !lastVisit;
+    btn.addEventListener("click", resumeLastVisit);
+    $("game").appendChild(btn);
+    window.addEventListener("pagehide", saveResumeFrame);
+    document.addEventListener("visibilitychange", function () { if (document.hidden) saveResumeFrame(); });
   }
 
   // ---- drawing helpers -----------------------------------------------------------------------

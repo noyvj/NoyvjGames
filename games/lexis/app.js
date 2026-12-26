@@ -64,6 +64,7 @@
     request.planet = request.planet || A.currentPlanet;
     var result = JSON.parse(A.engine.handle(JSON.stringify(request)));
     if (result.error) { $("engine-status").textContent = "Something went wrong: " + result.error; return null; }
+    $("engine-status").textContent = "";
     if (result.right !== undefined) return result;   // a confirm: not a view
     A.view = result;
     render();
@@ -296,7 +297,7 @@
       A.currentBenchB = 0;
       renderBench();
     });
-    guard("bench-check-button", function () { renderBench(); });
+    guard("bench-check-button", function () { renderBench(true); });
     // Close the notebook sheet when turning to landscape so it doesn't overlap the scene.
     window.addEventListener("orientationchange", function () {
       if (window.matchMedia("(orientation: landscape)").matches) {
