@@ -84,3 +84,13 @@ def test_render_shows_acidity_and_fish_yield(game_env):
     game_env.advance_season()
     assert "2.0" in game_env.elements["acidity-display"].innerText
     assert "100%" in game_env.elements["fish-yield-display"].innerText
+
+
+@pytest.mark.parametrize("fish_rule", [0.5, 1.0, 2.0])
+def test_the_fish_warning_preview_matches_next_season_under_workshop_rules(game_env, fish_rule):
+    state = game_env.module.state
+    state.workshop = dict(state.workshop, fish=fish_rule)
+    state.acidity_history = [30.0, 40.0, 50.0]
+    preview = state.next_season_fish_yield_preview()
+    state.advance_season()
+    assert state.fish_yield_multiplier() == pytest.approx(preview)

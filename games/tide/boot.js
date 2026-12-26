@@ -49,21 +49,10 @@ const TIDE_PY_MODULES = [
   "tide_radio.py",
   "tide_friend.py",
   "tide_warden.py",
-  "tide_bench.py",
-  "tide_puzzles.py",
-  "tide_beach.py",
   "tide_residents.py",
-  "tide_lens.py",
   "tide_routine.py",
-  "tide_flags.py",
-  "tide_gears.py",
   "tide_rescue.py",
-  "tide_mystery.py",
   "tide_wreck.py",
-  "tide_charts.py",
-  "tide_boatyard.py",
-  "tide_section.py",
-  "tide_coast3d.py",
   "tide_weekly.py",
   "tide_renderer.py",
   "tide_loading.py",
@@ -72,6 +61,55 @@ const TIDE_PY_MODULES = [
   "tide_watch.py",
   "tide_views.py",
 ];
+
+// LZ-4: the puzzle shed, two harbour views and the specimen jars' facts are lazy packs (modules.json), fetched the first
+// time their group is opened. coast-build.js fetches the phone layout the same way on a phone-sized screen.
+const TIDE_GROUP_PACKS = {
+  puzzles: ["puzzle-bench", "puzzle-acid", "puzzle-beach", "puzzle-lens", "puzzle-flags", "puzzle-gears", "puzzle-mystery",
+    "puzzle-charts"],
+  views: ["view-section", "view-coast3d"],
+  shelves: ["shelf-specimens", "shelf-boatyard"],
+};
+
+function tideCall(name, ...args) {
+  const fn = window.pyodide.globals.get(name);
+  try { return fn(...args); } finally { fn.destroy(); }
+}
+
+// Silent when it works; a failure shows the loader's own card with "Try again". A loaded pack joins the running game
+// (adopt_part in game.py) and its panels are drawn. Asking twice is harmless.
+function tideLoadPart(id) {
+  return NoyvjPacks.load(id, { ui: false }).catch(() => NoyvjPacks.load(id)).then((got) => {
+    const pack = NoyvjPacks.info(id);
+    if (pack.kind === "json") window.SPECIMENS_JSON = JSON.stringify(got); // tide_shelves.py reads it from here
+    else if (!tideCall("adopt_part", pack.url.replace(/\.py$/, ""))) throw new Error("pack not adopted: " + id);
+    tideCall("render_harbour");
+  });
+}
+
+async function tideOpenGroup(group, ids) {
+  if (!window.NoyvjPacks || group.dataset.loaded) return;
+  let wait = group.querySelector(".harbour-wait");
+  if (!wait) {
+    wait = document.createElement("p");
+    wait.className = "comparison-message harbour-wait";
+    wait.setAttribute("role", "status");
+    group.querySelector("summary").after(wait);
+  }
+  wait.textContent = "Opening\u2026";
+  const results = await Promise.allSettled(ids.map(tideLoadPart));
+  if (results.every((result) => result.status === "fulfilled")) {
+    group.dataset.loaded = "true";
+    wait.remove();
+  } else {
+    wait.textContent = "Some of this could not be loaded. Close this section and open it again to try again.";
+  }
+}
+
+document.addEventListener("toggle", (event) => {
+  const match = /^harbour-group-(puzzles|views|shelves)$/.exec(event.target.id || "");
+  if (match && event.target.open) tideOpenGroup(event.target, TIDE_GROUP_PACKS[match[1]]);
+}, true);
 
 // AN-17: the difficulty choice (shared/difficulty.js). Page only: the settlement, scores and achievements are the same on
 // all three. Harder Lag stays its own switch, since it changes a rule.
@@ -102,41 +140,26 @@ const weeklyReady = new Promise((resolve) => {
   document.head.appendChild(tag);
 });
 
+// Every file is asked for at once, while Pyodide itself downloads, rather than one after another once it is ready.
+const tideText = (url) => fetch(url).then((response) => response.text());
+
 async function main() {
-  const pyodide = await loadPyodide();
+  // game.py imports these (see the list at the top of this file).
+  const modules = Promise.all(TIDE_PY_MODULES.map(async (name) => [name, await tideText(name)]));
+  // Shared Python from shared/: the info page; D-3 / GD-5 run codes and seeds (run_code.py needs seed.py next to it); Z-3d2
+  // the best-run ghost; the Harbor Charter's skill tree rules; FY-D6 the weekly challenge (shared/weekly.js loaded above).
+  const shared = Promise.all(["info_page.py", "seed.py", "run_code.py", "ghost.py", "skill_tree.py", "weekly.py"]
+    .map(async (name) => [name, await tideText("../../shared/" + name)]));
+  // Achievements (ACHIEVEMENTS-SYSTEM-DESIGN.md) and the changelog are handed to game.py as window globals before it runs.
+  const data = Promise.all([tideText("achievements.json"), tideText("changelog.json"), tideText("game.py"),
+    fetch("data/sea_level_pathways.json").then((response) => (response.ok ? response.text() : undefined))]);
+  const [pyodide, moduleFiles, sharedFiles, [achievementsJson, changelogJson, code, seaLevelJson]] =
+    await Promise.all([loadPyodide(), modules, shared, data]);
   window.pyodide = pyodide; // exposed for the save/load bridge below
-  // game.py imports these (see the list at the top of this file); same fetch-then-writeFile pattern as Continuum's ENGINE_MODULES.
-  await Promise.all(TIDE_PY_MODULES.map(async (name) => {
-    const moduleSource = await (await fetch(name)).text();
-    pyodide.FS.writeFile(name, moduleSource, { encoding: "utf8" });
-  }));
-  // Shared info-page widget (see shared/info_page.py) -- written into
-  // Pyodide's virtual filesystem before game.py runs so `import
-  // info_page` resolves normally, same pattern as Continuum's
-  // ENGINE_MODULES loop.
-  const infoPageSource = await (await fetch("../../shared/info_page.py")).text();
-  pyodide.FS.writeFile("info_page.py", infoPageSource, { encoding: "utf8" });
-  // D-3 / GD-5: the shared run-code and seed modules (run_code.py needs seed.py next to it).
-  // Z-3d2: ghost.py is the shared best-run ghost (the graph's faint dashed best-run line is built through it); skill_tree.py holds the Harbor Charter's tree rules.
-  for (const f of ["seed.py", "run_code.py", "ghost.py", "skill_tree.py"]) {
-    const src = await (await fetch("../../shared/" + f)).text();
-    pyodide.FS.writeFile(f, src, { encoding: "utf8" });
-  }
-  // Achievements (ACHIEVEMENTS-SYSTEM-DESIGN.md): fetched alongside
-  // game.py and handed in as a window global before it runs, same
-  // contract SOL's reference integration established -- see
-  // _read_achievements_json() in game.py.
-  const [achievementsJson, changelogJson, code] = await Promise.all([
-    fetch("achievements.json").then((response) => response.text()),
-    fetch("changelog.json").then((response) => response.text()),
-    fetch("game.py").then((response) => response.text()),
-  ]);
+  for (const [name, source] of moduleFiles.concat(sharedFiles)) pyodide.FS.writeFile(name, source, { encoding: "utf8" });
   window.ACHIEVEMENTS_JSON = achievementsJson;
   window.CHANGELOG_JSON = changelogJson;
-  window.SPECIMENS_JSON = await fetch("data/specimens.json").then((response) => (response.ok ? response.text() : undefined));
-  window.SEA_LEVEL_JSON = await fetch("data/sea_level_pathways.json").then((response) => (response.ok ? response.text() : undefined));
-  // FY-D6: the shared weekly challenge (shared/weekly.py, and shared/weekly.js loaded above).
-  pyodide.FS.writeFile("weekly.py", await (await fetch("../../shared/weekly.py")).text(), { encoding: "utf8" });
+  window.SEA_LEVEL_JSON = seaLevelJson;
   await weeklyReady;
   pyodide.runPython("import importlib; importlib.invalidate_caches()"); // files written just now must all be importable
   await pyodide.runPythonAsync(code);

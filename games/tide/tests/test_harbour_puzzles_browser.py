@@ -12,6 +12,9 @@ PANELS = (("life", "rescue"), ("puzzles", "mystery"), ("puzzles", "charts"), ("s
 def test_the_new_panels_open_fit_and_answer_to_the_keyboard(base, width):
     with sync_api.sync_playwright() as p:
         browser, page = open_game(p, base, width, 800)
+        for group in ("puzzles", "shelves"):  # LZ-4: opening a group is what fetches its packs
+            page.click(f"#harbour-group-{group} > summary")
+            page.wait_for_function(f"document.querySelector('#harbour-group-{group}').dataset.loaded === 'true'", timeout=60000)
         page.wait_for_function("document.querySelector('#hb-boatyard-body .hb-row')", timeout=60000)
         page.evaluate("() => { const py = window.pyodide.globals; const s = py.get('runstate').state;"
                       " s.set_storm_mode(true); s.season = 5; py.get('render')(); }")

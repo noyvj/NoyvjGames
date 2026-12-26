@@ -65,10 +65,6 @@ MYSTERY_CASES = (
 _ui = {"case": 0, "said": ""}
 
 
-def case_by_id(case_id):
-    return next(c for c in MYSTERY_CASES if c[0] == case_id)
-
-
 def right_cause(case):
     return next(cause for cause, _label, why in case[3] if not why)
 

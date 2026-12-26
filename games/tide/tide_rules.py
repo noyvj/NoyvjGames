@@ -60,8 +60,6 @@ BROKER_GAIN_BONUS = 0.30
 # labelled "custom rules" and stays out of the Almanac, the personal best and the session library.
 WORKSHOP_DEFAULTS = {"funds": STARTING_FUNDS, "lag": 0, "rise": 1.0, "surge": 1.0, "fish": 1.0}  # lag 0 means the normal lag
 WORKSHOP_RANGES = {"funds": (100, 600, 50), "lag": (0, 8, 1), "rise": (0.5, 2.0, 0.25), "surge": (0.5, 2.0, 0.25), "fish": (0.5, 2.0, 0.25)}
-WORKSHOP_LABELS = {"funds": "Starting funds", "lag": "Fish lag (seasons, 0 = normal)", "rise": "Sea-level rise rate",
-                   "surge": "Storm surge size", "fish": "Fish sensitivity to acidity"}
 # GD-12 (2026-10-09): the optional Acid Tide boss. When it is switched on, a mega acid surge arrives while Season
 # ACID_BOSS_SEASON resolves unless the player braced for it (a big one-off sum of funds, with enough Reduction capacity).
 ACID_BOSS_SEASON = 15
@@ -407,3 +405,5 @@ COASTLINE_IDS = tuple(COASTLINES)
 
 
 INVEST_LABELS = {"output": "Output", "reduction": "Acidity Reduction", "adaptation": "Adaptation"}
+# The money-flow view's names for the three investments (R4-TI-12).
+SPEND_NAMES = {"output": "Fishing and industry", "reduction": "Acidity reduction", "adaptation": "Walls and wetlands"}

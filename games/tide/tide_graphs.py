@@ -120,17 +120,6 @@ def then_vs_now_sparkline_svg():
     )
 
 
-def _sparkline_points(series, max_value):
-    """Maps a list of values onto SVG viewport coordinates -- x spread
-    evenly left-to-right, y scaled so 0 sits on the baseline and
-    `max_value` sits at the top. An empty series returns "" rather than
-    dividing by zero."""
-    if not series:
-        return ""
-    step = SPARKLINE_WIDTH / max(1, len(series) - 1)
-    return _poly_points(_xy(series, step, max_value))
-
-
 def _funds_by_season():
     return {e["season"]: e["funds"] for e in runstate.state.season_ledger}
 

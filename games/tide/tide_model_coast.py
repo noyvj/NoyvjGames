@@ -65,7 +65,6 @@ field("turbines", 0, c_int(0, TURBINE_MAX))
 
 
 # R4-TI-12: where each season's money goes.
-SPEND_NAMES = {"output": "Fishing and industry", "reduction": "Acidity reduction", "adaptation": "Walls and wetlands"}
 field("spend", {}, c_amounts())
 field("flow", {}, c_amounts())
 field("opening", -1.0, c_float(-1.0, 10**7, -1.0))
@@ -123,7 +122,7 @@ SHELL_IDS = tuple(name for names in SHELL_NAMES.values() for name in names)
 
 
 def _clean_pending(value):
-    return [v for v in value if v in SHELL_NAMES][:20] if isinstance(value, list) else []
+    return [v for v in value if isinstance(v, str) and v in SHELL_NAMES][:20] if isinstance(value, list) else []
 
 
 field("storm_wrack", [], _clean_pending)  # storms whose shell is not on the shelf yet
@@ -395,7 +394,11 @@ class SettlementCoastMixin:
             self.funds += funds
             self.note_spend("Town meeting", -funds)
         self.acidity = max(0.0, self.acidity + acidity)
+        self.max_acidity_ever = max(self.max_acidity_ever, self.acidity)
+        self.max_funds_ever = max(self.max_funds_ever, self.funds)
+        old_tier_index = self.current_tier_index()
         self.capacity["adaptation"] += walls
+        self.note_new_tier(old_tier_index)
         hset(self, "met", self.meeting_number())
         self._log_ticker(f"Town meeting: the town went with {who.lower()}.")
         self._chronicle_event(f"At the town meeting the town chose the plan of {who.lower()}.")

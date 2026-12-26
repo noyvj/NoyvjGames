@@ -122,16 +122,7 @@ def render_best_coastline_saved():
     element.innerText = f"Best coastline saved (this browser): {runstate.best_coastline_saved:.0f} damage avoided"
 
 
-# ===========================================================================
-# "What's New" changelog panel (site-wide goal, planning/TODO.md, origin K16)
-# ===========================================================================
-# Same static-JSON-asset loading contract as ACHIEVEMENTS above: the boot
-# script fetches changelog.json and hands it to Python as a window global
-# before this module runs; the pytest harness's fake `js` has no such
-# attribute, so this falls through to reading the file straight off disk.
-# A flat, hand-written list of highlights pulled from this game's own
-# CLAUDE.md milestone table and iteration-pass notes -- not a full
-# duplicate of the dev logs, just a quick "what's new" view.
+# "What's New" changelog panel: the boot script hands changelog.json over as a window global (tests read the file).
 CHANGELOG_FILENAME = "changelog.json"
 
 

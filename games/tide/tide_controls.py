@@ -1,5 +1,6 @@
 """Output mix, sea scenario, coastline picker, settlement history and the programmes list."""
 
+import html
 import json
 import math
 import os
@@ -127,7 +128,7 @@ def render_settlement_history():
     if log_el is not None:
         lines = runstate.state.chronicle_lines()
         log_el.innerHTML = (
-            "<br>".join(lines) if lines else "Nothing to record yet — history starts as you play."
+            "<br>".join(html.escape(line, quote=False) for line in lines) if lines else "Nothing to record yet — history starts as you play."
         )
 
 

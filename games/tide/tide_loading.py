@@ -1,7 +1,5 @@
 """load_state(): restores a save into the live game, then redraws."""
 
-import copy
-
 import tide_runstate as runstate
 from tide_keep import keep_merge, load_harbour
 from tide_achievements import _earned_snapshot
@@ -15,6 +13,7 @@ from tide_flavour import CRITTERS
 from tide_model_extras import FISH_SPECIES_IDS, REEF_BLEACHED, REEF_MAX_STAGE, REEF_TILES
 from tide_readouts import GOALS
 from tide_renderer import render
+from tide_seasonflow import _rewind_snapshot
 from tide_rules import (
     ADAPTATION_TIERS, BRACE_STEP, CATEGORIES, CHECKPOINT_FORESIGHT_LIMIT, CHESS_RUNOFF_LAG, CHRONICLE_LIMIT,
     CITIZEN_SCIENCE_FACTS, COASTLINE_COLS, COASTLINE_ROWS, CREW, CREW_MAX, DIVERSIFY_COST, DIVERSIFY_MAX_LEVEL,
@@ -96,6 +95,42 @@ def _load_sister(data):
         runstate.state.sister_net_funds = float(net)
 
 
+def _known(value, allowed):
+    """True for a saved id that is one of `allowed` (a list or dict from a hand-edited save cannot be looked up)."""
+    return isinstance(value, str) and value in allowed
+
+
+def _finite_tree(value):
+    """A copy of saved JSON with infinities (1e999 in a hand-edited save) turned into None, so it can be saved again."""
+    if isinstance(value, dict):
+        return {k: _finite_tree(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_finite_tree(v) for v in value]
+    return None if isinstance(value, float) and not _finite_number(value, -1e300, 1e300) else value
+
+
+def _number(value, current, high=1e12):
+    """A saved amount: a finite number is clamped to 0..high; anything else keeps the running value."""
+    if not _finite_number(value, -1e300, 1e300):
+        return current
+    if value < 0:
+        return type(value)(0)  # keeps a float a float, so a loaded save is written out unchanged
+    return high if value > high else value
+
+
+def _numbers(saved, current):
+    """A saved history: the finite, non-negative numbers in it; `current` when it is not a list."""
+    if not isinstance(saved, list):
+        return current
+    return [v for v in saved if _finite_number(v, 0, 1e12)]
+
+
+def _strings(saved, current):
+    if not isinstance(saved, list):
+        return current
+    return [v for v in saved if isinstance(v, str)]
+
+
 stop_watching = None  # tide_watch fills this in: loading a save always lands in the real game (QI-56)
 
 
@@ -105,70 +140,52 @@ def load_state(data):
     if not isinstance(data, dict):
         _autosave_info["load_failed"] = True  # D-11: the restore panel opens itself
         return False
-    runstate.state.season = data.get("season", runstate.state.season)
+    state = runstate.state
+    state.season = max(1, int(_number(data.get("season"), state.season, 10**6)))
     runstate.state.coastline = clean_coastline(data.get("coastline"))  # D-8: before anything reads the heritage sites or rows
-    runstate.state.funds = data.get("funds", runstate.state.funds)
+    state.funds = _number(data.get("funds"), state.funds)
     saved_capacity = data.get("capacity")
     if isinstance(saved_capacity, dict):
         for category in CATEGORIES:
-            if category in saved_capacity:
-                runstate.state.capacity[category] = saved_capacity[category]
-    runstate.state.acidity = data.get("acidity", runstate.state.acidity)
-    saved_acidity_history = data.get("acidity_history")
-    if isinstance(saved_acidity_history, list):
-        runstate.state.acidity_history = copy.deepcopy(saved_acidity_history)
-    runstate.state.sea_level = data.get("sea_level", runstate.state.sea_level)
-    runstate.state.cumulative_damage = data.get("cumulative_damage", runstate.state.cumulative_damage)
-    runstate.state.undampened_damage_total = data.get(
-        "undampened_damage_total", runstate.state.undampened_damage_total
-    )
-    saved_damage_log = data.get("damage_log")
-    if isinstance(saved_damage_log, list):
-        runstate.state.damage_log = copy.deepcopy(saved_damage_log)
-    saved_ticker_log = data.get("ticker_log")
-    if isinstance(saved_ticker_log, list):
-        runstate.state.ticker_log = copy.deepcopy(saved_ticker_log)
-    runstate.state.trend_flattening_announced = data.get(
-        "trend_flattening_announced", runstate.state.trend_flattening_announced
-    )
+            state.capacity[category] = int(_number(saved_capacity.get(category), state.capacity[category], 10**5))
+    state.acidity = _number(data.get("acidity"), state.acidity)
+    state.acidity_history = _numbers(data.get("acidity_history"), state.acidity_history)
+    state.sea_level = _number(data.get("sea_level"), state.sea_level)
+    state.cumulative_damage = _number(data.get("cumulative_damage"), state.cumulative_damage)
+    state.undampened_damage_total = _number(data.get("undampened_damage_total"), state.undampened_damage_total)
+    state.damage_log = _numbers(data.get("damage_log"), state.damage_log)
+    state.ticker_log = _strings(data.get("ticker_log"), state.ticker_log)
+    state.trend_flattening_announced = bool(data.get("trend_flattening_announced", state.trend_flattening_announced))
 
     # Every field below predates a feature added after this game's initial
     # save-system integration -- a save from before any of them simply
     # lacks the key, so each falls back to whatever's already live (the
     # fresh-module default) rather than crashing on a missing key, same
     # discipline as every field above.
-    saved_ticker_full_history = data.get("ticker_full_history")
-    if isinstance(saved_ticker_full_history, list):
-        runstate.state.ticker_full_history = copy.deepcopy(saved_ticker_full_history)
+    runstate.state.ticker_full_history = _strings(data.get("ticker_full_history"), runstate.state.ticker_full_history)
     runstate.state.hard_lag_mode = bool(data.get("hard_lag_mode", runstate.state.hard_lag_mode))
     _load_sister(data)
     saved_output_mix = data.get("output_mix")
-    if saved_output_mix in OUTPUT_MIX:
+    if _known(saved_output_mix, OUTPUT_MIX):
         runstate.state.output_mix = saved_output_mix
-    saved_fish_yield_history = data.get("fish_yield_history")
-    if isinstance(saved_fish_yield_history, list):
-        runstate.state.fish_yield_history = copy.deepcopy(saved_fish_yield_history)
+    state.fish_yield_history = _numbers(data.get("fish_yield_history"), state.fish_yield_history)
     runstate.state.first_flood_announced = bool(
         data.get("first_flood_announced", runstate.state.first_flood_announced)
     )
-    runstate.state.baseline_season = data.get("baseline_season", runstate.state.baseline_season)
-    runstate.state.baseline_sea_level = data.get("baseline_sea_level", runstate.state.baseline_sea_level)
-    runstate.state.baseline_damage = data.get("baseline_damage", runstate.state.baseline_damage)
+    state.baseline_season = max(1, int(_number(data.get("baseline_season"), state.baseline_season, 10**6)))
+    state.baseline_sea_level = _number(data.get("baseline_sea_level"), state.baseline_sea_level)
+    state.baseline_damage = _number(data.get("baseline_damage"), state.baseline_damage)
 
     # Achievements' new tracked state -- belt-and-suspenders backfill
     # (same idea as SOL's visited_bodies) for a save predating these
     # fields: the restored acidity/funds/fish-yield values are themselves
     # valid lower/upper bounds on what the "ever" extremes must have been.
-    runstate.state.min_fish_yield_ever = min(
-        data.get("min_fish_yield_ever", runstate.state.min_fish_yield_ever),
-        runstate.state.fish_yield_multiplier(),
+    state.min_fish_yield_ever = min(
+        _number(data.get("min_fish_yield_ever"), state.min_fish_yield_ever, 1),
+        state.fish_yield_multiplier(),
     )
-    runstate.state.max_acidity_ever = max(
-        data.get("max_acidity_ever", runstate.state.max_acidity_ever), runstate.state.acidity
-    )
-    runstate.state.max_funds_ever = max(
-        data.get("max_funds_ever", runstate.state.max_funds_ever), runstate.state.funds
-    )
+    state.max_acidity_ever = max(_number(data.get("max_acidity_ever"), state.max_acidity_ever), state.acidity)
+    state.max_funds_ever = max(_number(data.get("max_funds_ever"), state.max_funds_ever), state.funds)
     saved_ranks = data.get("ranks") if isinstance(data.get("ranks"), dict) else {}  # D-10
     runstate.state.storms_weathered = _clamped_int(saved_ranks.get("storms_weathered"), 0, 10**6)
     runstate.state.storms_clean = min(runstate.state.storms_weathered, _clamped_int(saved_ranks.get("storms_clean"), 0, 10**6))
@@ -187,7 +204,7 @@ def load_state(data):
     saved_recovery = data.get("recovery_celebrated_season", runstate.state.recovery_celebrated_season)
     runstate.state.recovery_celebrated_season = saved_recovery if isinstance(saved_recovery, int) else 0
     saved_scenario = data.get("sea_scenario")
-    if saved_scenario in SEA_SCENARIOS:
+    if _known(saved_scenario, SEA_SCENARIOS):
         runstate.state.sea_scenario = saved_scenario
 
     saved_name = data.get("settlement_name")
@@ -222,8 +239,7 @@ def load_state(data):
         [
             {k: float(e[k]) if k != "season" else int(e[k]) for k in ("season", "surge", "taken", "blocked")}
             for e in saved_storm_log
-            if isinstance(e, dict)
-            and all(isinstance(e.get(k), (int, float)) and not isinstance(e.get(k), bool) for k in ("season", "surge", "taken", "blocked"))
+            if isinstance(e, dict) and all(_finite_number(e.get(k), 0, 1e12) for k in ("season", "surge", "taken", "blocked"))
         ][-20:]
         if isinstance(saved_storm_log, list)
         else []
@@ -257,7 +273,7 @@ def load_state(data):
     }
     saved_checkpoint = data.get("checkpoint")
     runstate.state.checkpoint = (
-        copy.deepcopy(saved_checkpoint)
+        _finite_tree(saved_checkpoint)
         if isinstance(saved_checkpoint, dict)
         and isinstance(saved_checkpoint.get("season"), int)
         and not isinstance(saved_checkpoint.get("season"), bool)
@@ -277,7 +293,7 @@ def load_state(data):
             if isinstance(e, dict)
             and isinstance(e.get("season"), int)
             and isinstance(e.get("flooded"), int)
-            and all(isinstance(e.get(k), (int, float)) for k in ("fish_yield", "damage"))
+            and all(_finite_number(e.get(k), 0, 1e12) for k in ("fish_yield", "damage"))
         ][:CHECKPOINT_FORESIGHT_LIMIT]
         if isinstance(saved_foresight, list)
         else []
@@ -330,7 +346,7 @@ def load_state(data):
     runstate.state.crew = []
     if isinstance(saved_crew, list):
         for item in saved_crew:
-            if item in CREW and item not in runstate.state.crew and len(runstate.state.crew) < CREW_MAX:
+            if _known(item, CREW) and item not in runstate.state.crew and len(runstate.state.crew) < CREW_MAX:
                 runstate.state.crew.append(item)
     load_harbour(runstate.state, data.get("harbour"))  # harbour works: absent or bad means all defaults
     keep_merge(data.get("keep"))
@@ -367,7 +383,7 @@ def load_state(data):
     runstate.state.sightings = []
     if isinstance(saved_sightings, list):
         for item in saved_sightings:
-            if item in CRITTERS and item not in runstate.state.sightings:
+            if _known(item, CRITTERS) and item not in runstate.state.sightings:
                 runstate.state.sightings.append(item)
     saved_balance = data.get("balance")  # GD-14
     runstate.state.balance_streak, runstate.state.season_invested = 0, set()
@@ -383,7 +399,7 @@ def load_state(data):
         runstate.state.domino_count = _clamped_int(saved_domino.get("count"), 0, 10**4)
     saved_goal = data.get("pinned_goal")  # GD-19: an unknown goal id or a bad shape just means no pinned goal
     runstate.state.pinned_goal, runstate.state.pinned_goal_reached = "", False
-    if isinstance(saved_goal, dict) and saved_goal.get("id") in GOALS:
+    if isinstance(saved_goal, dict) and _known(saved_goal.get("id"), GOALS):
         runstate.state.pinned_goal = saved_goal["id"]
         runstate.state.pinned_goal_reached = saved_goal.get("reached") is True
 
@@ -418,6 +434,7 @@ def load_state(data):
     # flooded row, or toast every already-earned achievement, as if they
     # had all just happened this instant.
     _resync_previous_flooded_rows()
+    _rewind_snapshot[0] = None  # a rewind from before this load would bring back the run it replaced
     almanac_resync()
     charter_resync()
     runstate._previously_earned_ids = _earned_snapshot()

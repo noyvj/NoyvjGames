@@ -1,5 +1,7 @@
 """The Harbor Ledger table."""
 
+import html
+
 from js import document
 
 import tide_runstate as runstate
@@ -75,7 +77,7 @@ def render_ticker_history():
     elif not messages:
         history_el.innerHTML = "No messages match this filter."
     else:
-        history_el.innerHTML = "<br>".join(messages)
+        history_el.innerHTML = "<br>".join(html.escape(m, quote=False) for m in messages)
 
 
 def _make_ticker_filter_handler(key):
@@ -126,7 +128,7 @@ def render_live_ticker():
         elif not messages:
             ticker_el.innerHTML = "No recent message matches this filter."
         else:
-            ticker_el.innerHTML = "<br>".join(messages)
+            ticker_el.innerHTML = "<br>".join(html.escape(m, quote=False) for m in messages)
     for key, _label in TICKER_FILTERS:
         chip = document.getElementById(f"live-filter-{key}")
         if chip is not None:
