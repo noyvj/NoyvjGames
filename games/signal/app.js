@@ -28,10 +28,18 @@
     else fn();
   }
 
-  // The practice slot holds one puzzle: opening another one asks first when it is half played.
-  function leaveHeldPractice(code, go) {
+  // The practice slot holds one puzzle: opening a different one (another code, or the same code from another seat) asks
+  // first when it is half played. A typed code is compared the way the engine reads it (parse_practice_code).
+  function holdsAnother(code, seat) {
     var held = A.currentState && A.currentState.practice;
-    if (held && held.code !== code && held.result === "inprogress" && held.pings && held.pings.length) {
+    if (!held || held.result !== "inprogress" || !held.pings || !held.pings.length) return false;
+    if (code === null) return true;   // a brand new puzzle
+    var body = code.toUpperCase().replace(/[\s-]/g, "").replace(/^P/, "");
+    var canonical = "P-" + body.charAt(0) + body.slice(1).replace(/O/g, "0").replace(/[IL]/g, "1");
+    return canonical !== held.code || (seat || "") !== (held.seat || "");
+  }
+  function leaveHeldPractice(code, seat, go) {
+    if (holdsAnother(code, seat)) {
       confirmThen("signal-new-practice", "Leave your unfinished practice puzzle? Its pings will be dropped.", "Open the new one", true, go);
     } else go();
   }
@@ -196,12 +204,12 @@
 
     $("practice-new-button").addEventListener("click", function () {
       var mode = $("practice-preset").value;
-      leaveHeldPractice(null, function () { act({ action: "practice", mode: mode }, { slow: !!SLOW_MODES[mode] }); });
+      leaveHeldPractice(null, null, function () { act({ action: "practice", mode: mode }, { slow: !!SLOW_MODES[mode] }); });
     });
     $("practice-load-button").addEventListener("click", function () {
       var code = $("practice-code").value.trim();
       if (!code) { setMessage("Type a practice code first, for example P-H4K2Q7."); return; }
-      leaveHeldPractice(code.toUpperCase(), function () { act({ action: "practice", code: code }, { slow: true }); });
+      leaveHeldPractice(code, null, function () { act({ action: "practice", code: code }, { slow: true }); });
     });
     $("practice-code").addEventListener("keydown", function (ev) { if (ev.key === "Enter") $("practice-load-button").click(); });
 
@@ -387,9 +395,8 @@
     var daily = /^(\d{4}-\d{2}-\d{2}):(easy|hard)$/.exec(seed);
     if (daily) { $("practice-controls").hidden = true; act({ action: "open", date: daily[1], mode: daily[2] }); return; }
     if (!/^P-[EHWB][0-9A-Z]{5}$/.test(seed)) return;
-    var held = A.currentState && A.currentState.practice;
     var go = function () { $("practice-controls").hidden = false; act({ action: "practice", code: seed }, { slow: true }); };
-    if (held && held.code !== seed && held.result === "inprogress" && held.pings && held.pings.length) {
+    if (holdsAnother(seed, null)) {
       confirmThen("signal-open-challenge", "Open the challenge? Your unfinished practice puzzle will be dropped.", "Open challenge", false, go);
     } else go();
   }

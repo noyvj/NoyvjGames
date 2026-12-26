@@ -144,3 +144,37 @@ def test_desktop_hint_panel_sits_in_the_side_column(base):
         page.wait_for_selector("#pc-side > #hint-slot", state="attached")
         assert page.page_errors == []
         browser.close()
+
+
+def test_the_same_code_from_another_seat_asks_and_the_same_code_retyped_does_not(base):
+    with sync_playwright() as p:
+        browser, page = _page(p, base)
+        page.click("#listen-toggle-button")
+        page.click("#listen-start-button")
+        page.click(CELL.format(3, 3))
+        code = page.evaluate("window.SignalPage.view.session.code")
+        page.fill("#practice-code", code)                                   # no seat: a different puzzle record
+        page.click("#practice-load-button")
+        assert page.locator("#confirm-dialog-overlay").is_visible()
+        page.keyboard.press("Escape")
+        assert page.evaluate("window.SignalPage.view.session.seat") == "a" and _state(page)[0] == 1
+        page.click("#practice-new-button")
+        page.click("#confirm-dialog-overlay button:has-text('Open the new one')")
+        page.click(CELL.format(3, 3))
+        code = page.evaluate("window.SignalPage.view.session.code")
+        page.fill("#practice-code", code.lower().replace("p-", "p "))        # the engine reads this as the same code
+        page.click("#practice-load-button")
+        assert not page.locator("#confirm-dialog-overlay").is_visible() and _state(page)[0] == 1
+        assert page.page_errors == []
+        browser.close()
+
+
+def test_today_closes_the_practice_tools_so_only_one_tab_is_pressed(base):
+    with sync_playwright() as p:
+        browser, page = _page(p, base)
+        page.click("[data-mode-tab='practice']")
+        page.click("#today-button")
+        assert not page.locator("#practice-controls").is_visible()
+        assert page.locator("[data-mode-tab][aria-pressed='true']").count() == 1
+        assert page.page_errors == []
+        browser.close()

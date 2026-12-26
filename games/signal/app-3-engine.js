@@ -72,6 +72,7 @@
     }
     if (req && req.action === "share" && resp.text) A.lastShareText = resp.text;
     if (req && (req.action === "open" || req.action === "practice") && resp.ok) A.lastShareText = "";
+    if (req && req.action === "open" && resp.ok) $("practice-controls").hidden = true;   // a dated puzzle: the practice tools close
     (resp.new || []).forEach(function (a) { showToast("Achievement: " + a.label + " (" + a.description + ")"); });
     (resp.events || []).forEach(function (ev) {
       if (ev.type === "leaderboard" && window.NoyvjLeaderboard) window.NoyvjLeaderboard.report(ev.game, ev.board, ev.score, ev.detail);
