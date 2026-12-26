@@ -7,6 +7,7 @@ Part of the split of the old single-file game.py: see "File map" in games/herd/C
 
 import herd_runstate as runstate
 from herd_model import rules_unranked
+from herd_rules import METHANE_PENALTY_WEIGHT
 from herd_util import _is_finite_number
 
 MEDALS = {0: "no medal yet", 1: "bronze", 2: "silver", 3: "gold"}
@@ -19,7 +20,9 @@ CAP_LIMIT = 15.0
 CAP_WINDOW = 20
 CAP_FUNDS = {1: 350.0, 2: 430.0, 3: 500.0}
 FLOCK_WINDOW = 20
-FLOCK_SCORE = {1: 0.0, 2: 100.0, 3: 200.0}
+# A farm opens with 300 funds, so the flock has to add to that: with no free extras one bird is worth bronze (206 on a
+# certified start, 312 on a Heritage Flock start). The free extras (golden cows, policy cash, feed blends) lift every farm.
+FLOCK_SCORE = {1: 200.0, 2: 320.0, 3: 400.0}
 
 CHALLENGES = [
     {"id": "decouple_fast", "label": "Decouple by round 15",
@@ -28,7 +31,7 @@ CHALLENGES = [
      "goal": f"Play {CAP_WINDOW} rounds without any round adding more than {CAP_LIMIT:g} methane, and finish with as many funds as you can: "
              f"bronze {CAP_FUNDS[1]:g}, silver {CAP_FUNDS[2]:g}, gold {CAP_FUNDS[3]:g}."},
     {"id": "poultry_only", "label": "Poultry only",
-     "goal": f"Never buy a single cow. Run a flock (it needs certification, the Heritage Flock perk or the Poultry Start loadout) and "
+     "goal": f"Never buy a single cow. Run a flock (it needs certification or the Heritage Flock perk; loadout runs earn no medals) and "
              f"reach a score of {FLOCK_SCORE[1]:g} (bronze), {FLOCK_SCORE[2]:g} (silver) or {FLOCK_SCORE[3]:g} (gold) after {FLOCK_WINDOW} rounds."},
 ]
 CHALLENGE_IDS = [c["id"] for c in CHALLENGES]
@@ -84,11 +87,11 @@ def _evaluate_flock(farm):
         len(farm.methane_history) > FLOCK_WINDOW and FLOCK_WINDOW < len(farm.funds_history)
         and farm.funds_history[FLOCK_WINDOW] is not None and farm.poultry_size > 0
     ):
-        score = farm.funds_history[FLOCK_WINDOW] - farm.methane_history[FLOCK_WINDOW] * 2.0
+        score = farm.funds_history[FLOCK_WINDOW] - farm.methane_history[FLOCK_WINDOW] * METHANE_PENALTY_WEIGHT
         medal = max((m for m, need in FLOCK_SCORE.items() if score >= need), default=0)
         return {"medal": medal, "state": "done", "text": f"Finished {FLOCK_WINDOW} rounds without a cow, score {score:.0f}."}
     if not farm.poultry_unlocked():
-        return {"medal": 0, "state": "open", "text": "No cows so far. The flock is not unlocked yet (certification, Heritage Flock or Poultry Start)."}
+        return {"medal": 0, "state": "open", "text": "No cows so far. The flock is not unlocked yet (certification or Heritage Flock)."}
     return {"medal": 0, "state": "open", "text": f"No cows so far, {farm.poultry_size} birds, round {farm.round_number} of {FLOCK_WINDOW}."}
 
 

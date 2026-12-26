@@ -55,8 +55,9 @@
   arrival.setAttribute("role", "status");
   P.strip.appendChild(arrival);
   P.onState(function (s) {
-    if (!s.notebook.new.length) return;
-    const names = s.notebook.animals.filter(function (a) { return s.notebook.new.indexOf(a.id) >= 0; })
+    const fresh = (window.herdMoreArrived || []).splice(0).concat(s.notebook.new); // boot.js noted the first ones
+    if (!fresh.length) return;
+    const names = s.notebook.animals.filter(function (a) { return fresh.indexOf(a.id) >= 0; })
       .map(function (a) { return a.name.toLowerCase(); });
     arrival.textContent = "New in your field notebook: " + names.join(", ") + ".";
   });

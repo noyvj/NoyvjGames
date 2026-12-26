@@ -16,7 +16,6 @@ from herd_rules import BASE_COUPLING_RATIO
 # The reveal then spells out the whole comparison. Nothing about the sim changes (a blind farm is still
 # ranked); achievements keep working, so Outperforming Baseline can still unlock and hint at the result.
 BLIND_HIDDEN_NOTE = "Blind run: the baseline comparison is hidden until you reveal it."
-blind_status_text = ""
 
 
 def blind_hidden():

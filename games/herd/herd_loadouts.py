@@ -43,7 +43,6 @@ LOADOUTS = {
     "cash_rich": {"label": "Cash Rich", "unlock": "score_400", "herd": 0, "funds": 150, "cf_funds": 150, "levers": {},
                   "poultry": 0, "methane": 12.0, "blurb": "150 more funds to start, but 12 methane already on the books from old operations."},
 }
-LOADOUT_IDS = list(LOADOUTS)
 
 
 def loadout_is_unlocked(loadout_id):
