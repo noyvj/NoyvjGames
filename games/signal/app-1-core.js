@@ -111,9 +111,20 @@
     };
   }
 
+  // The cached view is only a first paint. One that has been edited or damaged is dropped whole: drawing it could
+  // stop the page before the engine ever starts (or freeze it on an absurd board size).
+  function cacheSound(v) {
+    var tile = function (m) { return Array.isArray(m) && m.length === 2; };
+    var tiles = function (list) { return list === null || list === undefined || (Array.isArray(list) && list.every(tile)); };
+    var plain = function (o) { return Boolean(o) && typeof o === "object"; };
+    return plain(v) && plain(v.board) && plain(v.session) && Array.isArray(v.pings) && v.pings.every(plain) &&
+      v.board.n >= 5 && v.board.n <= 20 && tiles(v.marks) && tiles(v.truth) && tiles(v.guess) && tiles(v.possible) &&
+      (!v.result || plain(v.result)) && (!v.settings || plain(v.settings));
+  }
+
   function loadCachedView() {
     var cached = jsonParse(lsGet(LS_VIEW) || "null");
-    if (!cached || !cached.board || !cached.session || !Array.isArray(cached.pings)) return null;
+    if (!cacheSound(cached)) return null;
     // Fill anything an older cached view lacks so the static paint never throws.
     var base = defaultView();
     cached.settings = cached.settings || base.settings;

@@ -1,4 +1,6 @@
 """QA-2: page bugs found by playing Signal in a browser, Classic (phone) and Desktop."""
+import json
+
 import pytest
 from browser_helpers import open_game  # the `base` fixture comes from conftest.py
 
@@ -176,5 +178,28 @@ def test_today_closes_the_practice_tools_so_only_one_tab_is_pressed(base):
         page.click("#today-button")
         assert not page.locator("#practice-controls").is_visible()
         assert page.locator("[data-mode-tab][aria-pressed='true']").count() == 1
+        assert page.page_errors == []
+        browser.close()
+
+
+def test_a_damaged_cached_view_never_stops_the_page(base):
+    good = {"board": {"n": 9, "k": 2, "radius": 4, "budget": 8, "top": 5}, "session": {"type": "practice", "mode": "easy"}, "pings": []}
+    bad = [dict(good, pings=[None]), dict(good, marks=[None]), dict(good, board={"n": 100000}), dict(good, truth=5), "abc"]
+    with sync_playwright() as p:
+        browser, page = _page(p, base)
+        for view in bad:
+            page.evaluate("v => { localStorage.setItem('signal:lastview', v); localStorage.removeItem('signal:state'); }", json.dumps(view))
+            page.reload()
+            page.wait_for_function(READY, timeout=90000)
+            assert page.locator("#board .cell").count() == 81, view
+        assert page.page_errors == []
+        browser.close()
+
+
+def test_a_first_visit_offers_no_resume_and_a_phone_wide_desktop_page_still_shows_the_board(base):
+    with sync_playwright() as p:
+        browser, page = _page(p, base, "pc.html", 360, 740, touch=True)
+        assert page.locator(".resume-banner").count() == 0
+        assert page.locator("#board").bounding_box()["width"] > 300
         assert page.page_errors == []
         browser.close()

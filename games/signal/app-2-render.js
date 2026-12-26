@@ -28,7 +28,7 @@
         if (typeof c.r === "number" && typeof c.c === "number" && c.r >= 0 && c.r < n && c.c >= 0 && c.c < n) A.cursor = c;
       } catch (e) {}
     }
-    showResumeBanner();
+    if (A.view.pings.length || A.view.marks.length) showResumeBanner();   // nothing to resume on a fresh board
   }
 
   var resumeBannerEl = null;

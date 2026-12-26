@@ -98,6 +98,18 @@ html[data-theme="light"] #pc-side > #tool-toggle-button[aria-pressed="true"] { b
   #pc-topbar > h1 { margin-top: 0.8rem; font-size: 1.3rem; }
 }
 
+/* A window too narrow for the Desktop frame (pc.html opened on a phone): the page scrolls and everything stacks. */
+@media (max-width: 759px) {
+  html[data-layout="pc"], html[data-layout="pc"] body { height: auto; overflow: auto; }
+  html[data-layout="pc"] #game { height: auto; overflow: visible; }
+  html[data-layout="pc"] #pc-topbar { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "tools"; padding-right: 0; }
+  html[data-layout="pc"] #pc-topbar > .game-toolbar { justify-content: flex-start; }
+  html[data-layout="pc"] #pc-body { display: flex; flex-direction: column; }
+  html[data-layout="pc"] #pc-stage > .board-wrap { flex: 0 0 auto; height: calc(100vw - 1.5rem); }
+  html[data-layout="pc"] #pc-side { overflow: visible; }
+  html[data-layout="pc"] #pc-hintbar { display: none; }
+}
+
 /* Themes. */
 html[data-theme="light"] #pc-hintbar { opacity: 1; }
 html[data-theme="light"] #pc-side .practice-controls { background: #fbf9f3; }
