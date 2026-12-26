@@ -45,7 +45,7 @@ from tide_rules import (
 )
 from tide_runcode import clear_ghosts, load_ghost
 from tide_trials import run_in_progress, set_pending, trial_def
-from tide_seasonflow import _season_numbers, note_action, record_speedrun, show_season_report
+from tide_seasonflow import _rewind_snapshot, _season_numbers, note_action, record_speedrun, show_season_report
 from tide_ticker import render_ledger, render_live_ticker, render_ticker_history
 from tide_workshop import clean_workshop_value, render_workshop, workshop_pending
 
@@ -186,14 +186,19 @@ def on_planner_commit(event=None):
     rest of the plan up one place."""
     plan = planner_plan[0]
     bought = 0
+    take_rewind_snapshot()  # GD-20: Rewind retracts this commit, not the season before it as well
+    note_action()  # GD-23
     for category in CATEGORIES:
         for _ in range(plan[category]):
             if runstate.state.invest(category):
                 bought += 1
+    record_speedrun()
     runstate.state.advance_season()
+    check_pinned_goal()  # GD-19
     del planner_plan[0]
     planner_plan.append({category: 0 for category in CATEGORIES})
     render()
+    record_autosave()  # D-11
     announce(f"Committed the first planned season: {bought} investment(s). " + runstate.state.season_result_text())
     _set_advance_note("")
 
@@ -385,11 +390,14 @@ def _set_advance_note(text):
 def on_advance_x5(event=None):
     """D-15: up to five quiet seasons in one click; stops before any season
     that needs a decision and says why."""
+    previous = _rewind_snapshot[0]
     take_rewind_snapshot()  # GD-20
     note_action()  # GD-23
     ran, stop_text = runstate.state.advance_quiet_seasons(ADVANCE_BATCH)
     if ran:
         record_autosave()  # D-11
+    else:
+        _rewind_snapshot[0] = previous  # nothing ran, so the last real advance can still be rewound
     render()
     if ran == 0:
         note = f"Not started: {stop_text}. Use Advance Season to go one at a time."
@@ -480,6 +488,7 @@ def replay_from_checkpoint():
             }
         )
     replays = runstate.state.replay_count + 1
+    rewind_spent = runstate.state.rewind_used  # GD-20: one charge per run, a replay does not give it back
     kept_ledger = [e for e in runstate.state.season_ledger if e["season"] < start]
     kept_snapshots = [x for x in runstate.state.season_snapshots if x[0] < start]
     load_state(snapshot)
@@ -488,6 +497,7 @@ def replay_from_checkpoint():
     runstate.state.checkpoint = copy.deepcopy(snapshot)
     runstate.state.foresight = foresight
     runstate.state.replay_count = replays
+    runstate.state.rewind_used = runstate.state.rewind_used or rewind_spent
     runstate.state._log_ticker(
         f"Replaying from Season {start} — you now know what the earlier run brought."
     )

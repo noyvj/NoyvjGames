@@ -123,7 +123,7 @@ SHELL_IDS = tuple(name for names in SHELL_NAMES.values() for name in names)
 
 
 def _clean_pending(value):
-    return [v for v in value if v in SHELL_NAMES][:20] if isinstance(value, list) else []
+    return [v for v in value if isinstance(v, str) and v in SHELL_NAMES][:20] if isinstance(value, list) else []
 
 
 field("storm_wrack", [], _clean_pending)  # storms whose shell is not on the shelf yet
