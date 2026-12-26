@@ -9,12 +9,9 @@ from js import document
 from pyodide.ffi import create_proxy
 
 import loop_runstate as runstate
+from loop_bridge import _element
 from loop_career import career_lab
 from loop_rules import LAB_BAY, LAB_FUND_STEPS, LAB_TREE, LAB_VARIANTS
-
-
-def lab_owned():
-    return career_lab["owned"]
 
 
 def lab_has(node_id):
@@ -58,17 +55,6 @@ def bay_note():
         f"{LAB_BAY['label']}: {LAB_BAY['cost']} funds each, supplies {LAB_BAY['supply']:.0f} units a cycle "
         f"(counted with reuse), {LAB_BAY['max']} at most. You have {runstate.chain.lab_bay}."
     )
-
-
-def _element(tag, text="", class_name=None, element_id=None):
-    item = document.createElement(tag)
-    if element_id:
-        item.id = element_id
-    if class_name:
-        item.className = class_name
-    if text:
-        item.innerText = text
-    return item
 
 
 def build_lab(on_funds, on_variant, on_bay):

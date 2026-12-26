@@ -198,3 +198,34 @@ def test_a_new_chain_is_untagged(game_env):
     set_assist(game_env, "hints")
     game_env.reset_chain()
     assert module.chain.assist == "off" and module.chain.assist_used is False
+
+
+def test_advice_only_names_purchases_that_would_really_add_supply(game_env):
+    """QA-1: the audit, the near miss and Assist share one rule: struck partners, ruled-out kinds and Bottleneck
+    caps add nothing, and multipliers (here challenge mode) count."""
+    game = game_env.module
+    chain = game.chain
+    plain = chain.purchase_units("overseas")
+    chain.challenge_mode = True
+    assert chain.purchase_units("overseas") == plain * chain.supply_multiplier() != plain
+    chain.puzzle = {"allowed": ["repair", "overseas"], "bottleneck": True, "goal": None, "limit": 99}
+    assert chain.purchase_gain("trade") == 0.0
+    chain.circularity_investment["repair"] = 100  # the measure is at its cap, so another adds nothing
+    assert chain.purchase_gain("repair") == 0.0 and chain.purchase_gain("overseas") > 0
+    assert {o[0] for o in game._supply_options()} == {"Overseas Consortium"}
+    assert {o["kind"] for o in game.assist_options() if o["units"] > 0} == {"overseas"}
+    assert "Cheapest way to cover it: Overseas Consortium" in " ".join(game.audit_lines())
+    chain.puzzle = dict(chain.puzzle, allowed=[])
+    assert game._supply_options() == [] and game.near_miss_info() is None
+    assert not any("Cheapest way" in line for line in game.audit_lines())
+
+
+def test_the_text_map_parts_add_up_to_the_internal_loop(game_env):
+    game = game_env.module
+    for _ in range(2):
+        game_env.invest_circularity("repair")
+    game.chain.challenge_mode = True
+    part = f"{game.chain.measure_supply('repair'):.0f}"
+    line = next(line for line in game.network_map_text().split("\n") if line.startswith("Internal loop"))
+    assert f"{game.chain.internal_circular_supply():.0f}/cycle" in line
+    assert f"{game.CIRCULARITY_INVESTMENTS['repair']['icon']} {part} /" in line

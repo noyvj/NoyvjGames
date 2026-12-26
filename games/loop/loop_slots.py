@@ -9,6 +9,7 @@ import time
 from js import document
 
 import loop_runstate as runstate
+from loop_bridge import _element
 
 SLOT_COUNT = 3
 SLOT_NAME_MAX = 20
@@ -55,6 +56,13 @@ def _plain_number(value, low, high):
     return isinstance(value, (int, float)) and not isinstance(value, bool) and value == value and low <= value <= high
 
 
+# QA-2: the range each of those numbers must be in (a NaN or an infinity is in none; a cycle count in the billions
+# would hang the page).
+REQUIRED_RANGES = {
+    "cycle_number": (1, 1_000_000), "funds": (-1e12, 1e12), "total_extracted": (0, 1e12), "total_produced": (0, 1e12),
+}
+
+
 def state_is_usable(state):
     """True when a saved snapshot has the keys load_state() cannot do without, each of the right kind."""
     if not isinstance(state, dict):
@@ -63,6 +71,10 @@ def state_is_usable(state):
         value = state.get(key)
         if isinstance(value, bool) or not isinstance(value, kind):
             return False
+    if not all(_plain_number(state[key], low, high) for key, (low, high) in REQUIRED_RANGES.items()):
+        return False
+    if state["cycle_number"] != int(state["cycle_number"]):
+        return False
     return all(_plain_number(v, 0, 1) for v in state["circular_fraction_log"])
 
 
@@ -137,17 +149,6 @@ def slot_detail(index):
         return "empty, starts a new chain"
     when = ago_text(max(0, slot_now() - entry["played"])) if entry["played"] else "a while ago"
     return f"{entry['pct']}% circular, played {when}"
-
-
-def _element(tag, text="", class_name=None, element_id=None):
-    item = document.createElement(tag)
-    if element_id:
-        item.id = element_id
-    if class_name:
-        item.className = class_name
-    if text:
-        item.innerText = text
-    return item
 
 
 def build_slots():

@@ -33,11 +33,6 @@
 
   // config = {stateName, label, title, mount(launcher), watch: [element ids that change when the game does]}
   function create(config) {
-    const link = document.createElement("link");
-    link.rel = "stylesheet";
-    link.href = "more-panel.css";
-    document.head.appendChild(link);
-
     let state = null, current = null, opener = null, pending = false;
     const tabs = [];
     const listeners = [];
@@ -55,6 +50,7 @@
     dialog.setAttribute("role", "dialog");
     dialog.setAttribute("aria-modal", "true");
     dialog.setAttribute("aria-label", config.title);
+    dialog.tabIndex = -1; // a click on plain text keeps the focus inside, so Escape and Tab still work
     const head = el("div", "more-head");
     head.appendChild(el("h2", "", config.title));
     head.appendChild(button("secondary more-close", "Close", close));

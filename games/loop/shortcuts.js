@@ -27,7 +27,8 @@ window.KeyboardShortcuts.init({
     t: "trade-link-invest-button",
   };
   const BLOCKERS = "#opening-screen, #tutorial-overlay:not([hidden]), #confirm-dialog-overlay:not([hidden]), " +
-    ".confirm-dialog-overlay, #kb-shortcuts-panel:not([hidden]), #pc-backdrop:not([hidden]), #pc-menu-panel:not([hidden])";
+    ".confirm-dialog-overlay, #kb-shortcuts-panel:not([hidden]), #pc-backdrop:not([hidden]), #pc-menu-panel:not([hidden]), " +
+    ".level-select, [aria-modal=true], #loop-sleep"; // only the ones on screen count (the width check below)
   document.addEventListener("keydown", function (event) {
     const id = KEYS[event.key.length === 1 ? event.key.toLowerCase() : event.key];
     if (!id || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.repeat) return;

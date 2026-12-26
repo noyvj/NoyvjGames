@@ -18,10 +18,19 @@ from loop_rules import (
     PASSPORT_SOURCES, REDESIGN_MAX_LEVEL, clean_tuning,
 )
 from loop_savegame import buy_log_from_save, buys_now_from_save, integrity_report, load_report
-from loop_slots import load_slots, slot_report
+from loop_slots import load_slots, slot_report, state_is_usable
 
 
 stop_watching = None  # set by loop_watch.py, which is imported after this module
+
+
+def _count(value, default=0):
+    """QA-2: a saved tally as a whole number from 0 up, else `default`."""
+    return int(value) if _finite_number(value, 0, 1_000_000) and value == int(value) else default
+
+
+def _amount(value):
+    return value if _finite_number(value, 0.0, 1e12) else 0.0
 
 
 def load_state(data):
@@ -45,29 +54,32 @@ def load_state(data):
     `.get(..., <safe default>)` so a save from before that field existed
     loads cleanly instead of raising KeyError."""
 
+    if not state_is_usable(data):  # QA-2: fail before anything changes, so a damaged save leaves the game as it was
+        raise ValueError("This is not a Loop save that can be loaded.")
     if runstate.watch_active and stop_watching is not None:  # QI-56
         stop_watching()
     leave_puzzle()  # GH-6: a load always lands on the player's own chain
 
     history_clear()  # a loaded chain has no steps to undo
-    runstate.chain.cycle_number = data["cycle_number"]
+    runstate.chain.cycle_number = int(data["cycle_number"])
     runstate.chain.funds = data["funds"]
     runstate.chain.total_extracted = data["total_extracted"]
     runstate.chain.total_produced = data["total_produced"]
     saved_investment = data["circularity_investment"]
     runstate.chain.circularity_investment = {
-        measure: saved_investment.get(measure, 0) for measure in CIRCULARITY_INVESTMENTS
+        measure: _count(saved_investment.get(measure, 0)) for measure in CIRCULARITY_INVESTMENTS
     }
     runstate.chain.circular_fraction_log = list(data["circular_fraction_log"])
     # A save from before the trade-network field existed (Pass 2) won't
     # have this key — default to 0 (a fresh chain's own starting value)
     # rather than raising KeyError and failing the whole load.
-    runstate.chain.trade_link_investment = data.get("trade_link_investment", 0)
-    runstate.chain.regional_trade_investment = data.get("regional_trade_investment", 0)
-    runstate.chain.overseas_trade_investment = data.get("overseas_trade_investment", 0)
-    runstate.chain.first_loop_closed_cycle = data.get("first_loop_closed_cycle", None)
+    runstate.chain.trade_link_investment = _count(data.get("trade_link_investment"))
+    runstate.chain.regional_trade_investment = _count(data.get("regional_trade_investment"))
+    runstate.chain.overseas_trade_investment = _count(data.get("overseas_trade_investment"))
+    runstate.chain.first_loop_closed_cycle = _count(data.get("first_loop_closed_cycle")) or None
     runstate.regional_hint_seen = bool(data.get("regional_hint_seen", False))
-    runstate.chain.goods_category = data.get("goods_category", DEFAULT_GOODS_CATEGORY)
+    goods = data.get("goods_category")
+    runstate.chain.goods_category = goods if isinstance(goods, str) and goods in ALL_GOODS else DEFAULT_GOODS_CATEGORY
     # H13/H23: strictly booleans; anything else loads as off.
     runstate.chain.challenge_mode = data.get("challenge_mode") is True
     runstate.chain.zero_waste = data.get("zero_waste") is True
@@ -179,8 +191,8 @@ def load_state(data):
     plan_clear()
     load_career(data.get("career"))
     load_juggle(data.get("juggle"))  # GH-27
-    runstate.chain.lifetime_investment_spend = data.get("lifetime_investment_spend", 0.0)
-    runstate.chain.lifetime_export_revenue = data.get("lifetime_export_revenue", 0.0)
+    runstate.chain.lifetime_investment_spend = _amount(data.get("lifetime_investment_spend"))
+    runstate.chain.lifetime_export_revenue = _amount(data.get("lifetime_export_revenue"))
     runstate.chain.donate_surplus = data.get("donate_surplus") is True
     runstate.chain.station = data.get("scrap_station") is True  # R4-PL-2
     donated = data.get("lifetime_pool_donated")
@@ -190,15 +202,16 @@ def load_state(data):
         else 0.0
     )
     runstate.chain.last_donation = 0.0
-    runstate.chain.closed_loop_streak = data.get("closed_loop_streak", 0)
-    runstate.chain.best_closed_loop_streak = data.get("best_closed_loop_streak", 0)
+    runstate.chain.closed_loop_streak = _count(data.get("closed_loop_streak"))
+    runstate.chain.best_closed_loop_streak = _count(data.get("best_closed_loop_streak"))
 
-    runstate.chains_completed_count = data.get("chains_completed_count", 0)
+    runstate.chains_completed_count = _count(data.get("chains_completed_count"))
     # Backfill (same pattern as SOL's visited_bodies): a save predating
     # this field won't list the restored chain's own category as
     # "tried" yet — add it unconditionally so goods_explorer's count
     # never undercounts a category the player is demonstrably playing.
-    runstate.goods_categories_tried = set(data.get("goods_categories_tried", []))
+    tried = data.get("goods_categories_tried")
+    runstate.goods_categories_tried = {g for g in (tried if isinstance(tried, list) else []) if isinstance(g, str) and g in ALL_GOODS}
     runstate.goods_categories_tried.add(runstate.chain.goods_category)
 
     load_slots(data)  # H-5: the other chains waiting in their slots

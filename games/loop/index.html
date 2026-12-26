@@ -110,7 +110,7 @@
 <script src="../../shared/next-achievement.js"></script>
 <!-- AdSense: placeholder client ID until application is approved -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<link rel="preload" href="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js" as="script">
 <script src="../../shared/copy-result.js" data-game-id="loop"></script>
 <script src="../../shared/achievement-share.js" data-game-id="loop" data-game-name="Loop"></script>
 <link rel="stylesheet" href="../../shared/a11y.css">
@@ -779,6 +779,8 @@
   <script src="loop-phone-zoom.js"></script>
   <script src="loop-phone-card.js"></script>
   <script src="loop-phone-sleep.js"></script>
+  <!-- QA-4: after the page, so a slow CDN does not hold up the first paint -->
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
   <script src="boot.js"></script>
   <!-- Shared save widget: game.py exposes get_state()/load_state(). -->
   <script src="../../shared/hub-auth.js"></script>
