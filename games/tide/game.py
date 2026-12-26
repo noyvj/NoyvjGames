@@ -123,8 +123,7 @@ _PART_NAMES = (
 )
 # LZ-4: these are lazy packs (modules.json). The page does not write them at boot; adopt_part() adds one once its
 # pack has loaded. Nothing in the other parts may import them, and they register no saved field.
-_PACK_PART_NAMES = ("tide_bench", "tide_puzzles", "tide_beach", "tide_lens", "tide_flags", "tide_gears",
-                    "tide_mystery", "tide_charts", "tide_boatyard", "tide_section", "tide_coast3d")
+_PACK_PART_NAMES = ("tide_bench", "tide_puzzles", "tide_beach", "tide_lens", "tide_flags", "tide_gears", "tide_mystery", "tide_charts", "tide_boatyard", "tide_section", "tide_coast3d")
 _PARTS = [importlib.import_module(_name) for _name in _PART_NAMES if _name not in _PACK_PART_NAMES]
 _LIVE = frozenset(runstate.LIVE_NAMES)
 
