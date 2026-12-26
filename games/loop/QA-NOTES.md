@@ -10,6 +10,11 @@ Fixed:
 
 Tests: `test_save_system.py`, `test_lazy_packs_browser.py`.
 
+Second round (2026-12-27): seeded random clicking (ten runs of 700 steps, Classic 1440x900 and 360x740, Desktop 1440x900, both themes, one in lite mode) with a save round trip every 100 steps; no page or console errors and no sideways overflow. Fixed:
+- A relabel (cosmetic) counted as a goods category tried after a save and load, so it could unlock Goods Explorer. `test_save_system.py`.
+- The unlock toast and "Loop closed" banner were pinned to the game panel, not the window (`#game`'s backdrop filter): off screen once scrolled, and on a phone the toast stretched over the whole page. Both now sit outside `#game`. `test_dock_browser.py`.
+- The other chain slots stayed pressable during a puzzle or daily and did nothing. `test_chain_slots.py`.
+
 Seen, not fixed (outside this folder):
 - `pc.html` opened directly in a 360px window is unreadable (same before these passes). The Desktop page is not offered below 960px.
 
@@ -31,6 +36,8 @@ Measured on a 100 ms link, the two builds taken in turn, median of 7 cold loads 
 | First paint, normal CDN | 1.1 s | 1.1 s |
 
 Own files at engine-ready are unchanged (about 1.47 MB, 142 files). `measure-perf.py --check` reports Loop over budget both before these passes (interactive 4.7 s) and after (4.2 s) against a 1.4 s budget, on a busy machine.
+
+Checked again on 2026-12-27 (the last files of this pass were left unfinished): all Loop tests pass; `measure-perf.py --check` on a busy machine gave interactive 5.0 s, own files 1,467 KB, service-worker repeat visit 1.7 s with nothing from the CDN.
 
 Deferred:
 - The shared scripts are not this folder's.

@@ -244,13 +244,6 @@
       </div>
     </div>
 
-    <div id="achievement-toast" class="achievement-toast" hidden>
-      <p id="achievement-toast-text"></p>
-    </div>
-    <div id="loop-closed-banner" class="loop-closed-banner" hidden>
-      <p id="loop-closed-banner-text">🔁 Loop closed — 100% of this cycle's production came from repair, reuse &amp; recycling. No new extraction needed.</p>
-    </div>
-
     <p class="tagline">Redesign a supply chain. By default it's a straight line: extract, make, use, discard. Waste is a design choice — not an inevitability.</p>
     <p class="context-blurb">Overconsumption and the take-make-waste model carry a real extraction and emissions cost — the raw materials behind everyday goods (metals, minerals, rare earths, textiles) are finite and increasingly costly to keep extracting at current rates.</p>
 
@@ -739,6 +732,14 @@
       <button id="feedback-submit-button" class="secondary" disabled>Select Yes or No first</button>
       <p id="feedback-status" class="feedback-status"></p>
     </div>
+  </div>
+
+  <!-- Outside #game on purpose: its backdrop-filter would pin a fixed overlay to the panel instead of the window. -->
+  <div id="achievement-toast" class="achievement-toast" hidden>
+    <p id="achievement-toast-text"></p>
+  </div>
+  <div id="loop-closed-banner" class="loop-closed-banner" hidden>
+    <p id="loop-closed-banner-text">🔁 Loop closed — 100% of this cycle's production came from repair, reuse &amp; recycling. No new extraction needed.</p>
   </div>
 
   <a id="credits-link" class="credits-link" href="../../credits.html" style="display:block;text-align:center;font-size:0.85rem;margin:0.75rem 0;color:inherit;">Credits</a>

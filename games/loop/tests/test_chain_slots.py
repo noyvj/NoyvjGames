@@ -190,3 +190,13 @@ def test_the_markup_has_the_strip_and_the_desktop_zone():
     assert 'id="slot-switcher"' in html and "loop_slots.py" in html and "loop_slotactions.py" in html
     config = json.loads(open(__import__("pathlib").Path(__file__).resolve().parent.parent / "pc-config.json", encoding="utf-8").read())
     assert "#slot-switcher" in config["zones"]["topbar"]
+
+
+def test_the_other_slots_look_switched_off_while_a_puzzle_is_played(game_env):
+    """QA-2: the buttons used to stay live in a puzzle and do nothing when pressed."""
+    game = game_env.module
+    slots = lambda: [game_env.elements[f"slot-{i}-button"].disabled for i in range(3)]
+    game.on_puzzle_start("factory_floor")
+    assert slots() == [False, True, True]
+    game.on_puzzle_leave()
+    assert slots() == [False, False, False]

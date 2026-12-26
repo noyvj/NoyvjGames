@@ -52,7 +52,7 @@ body.loop-phone .loop-ring-view { position: relative; touch-action: pan-y; }
   body.loop-tabs { padding-bottom: 176px; }
   body.loop-tabs #story-toggle { bottom: calc(176px + 0.4rem); }
   body.loop-tabs #theme-toggle-floating { bottom: calc(176px + 3.2rem) !important; }
-  body.loop-tabs .achievement-toast { bottom: 184px; }
+  body.loop-tabs .achievement-toast { top: auto; bottom: 184px; }
 }
 .loop-pin { display: none; }
 @media (max-width: 640px) {

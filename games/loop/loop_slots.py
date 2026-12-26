@@ -185,6 +185,7 @@ def render_slots():
         button = document.getElementById(f"slot-{i}-button")
         active = i == runstate.active_slot
         button.innerText = f"{i + 1}. {slot_table[i]['name']}\n{slot_detail(i)}"
+        button.disabled = runstate.parked_chain is not None and not active  # QA-2: no switching from a puzzle or daily
         button.setAttribute("aria-pressed", "true" if active else "false")
         button.setAttribute("aria-label", f"Chain {i + 1}, {slot_table[i]['name']}: {slot_detail(i)}")
         if active:

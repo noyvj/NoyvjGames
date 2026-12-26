@@ -31,3 +31,19 @@ def test_a_wide_screen_has_no_dock(base):
         assert not page.evaluate(SHOWN, "#loop-dock")
         assert page.evaluate(SHOWN, "#circularity") and page.evaluate(SHOWN, "#chain-flow-section")
         browser.close()
+
+
+TOAST_BOX = """() => { const t = document.getElementById('achievement-toast'); t.hidden = false;
+  const r = t.getBoundingClientRect(); return [r.top, r.bottom, innerHeight]; }"""
+
+
+@pytest.mark.parametrize("width,height", [(360, 740), (1280, 800)])
+def test_the_toast_stays_a_small_box_inside_the_window_after_scrolling(base, width, height):
+    """QA-2: #game's backdrop-filter used to pin the toast to the panel: off screen once scrolled, and on a phone
+    stretched over the whole page."""
+    with sync_api.sync_playwright() as p:
+        browser, page = open_game(p, base, width=width, height=height)
+        page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+        top, bottom, window_height = page.evaluate(TOAST_BOX)
+        assert 0 <= top < bottom <= window_height and bottom - top < 120, (top, bottom, window_height)
+        browser.close()

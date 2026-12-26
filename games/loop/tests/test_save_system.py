@@ -289,3 +289,17 @@ def test_damaged_counts_and_tallies_load_as_defaults(game_env):
     assert state["goods_category"] == "electronics" and state["first_loop_closed_cycle"] is None
     game_env.advance_cycle()
     assert "past_chains" not in game.get_state()
+
+
+def test_a_relabel_is_not_counted_as_a_category_tried_after_a_load(game_env):
+    """QA-2: the load used to back-fill the relabelled goods, which could unlock goods_explorer without a real pick."""
+    game = game_env.module
+    game_env.select_goods_category("clothing")
+    game_env.advance_cycle()
+    game.goods_categories_tried = {"clothing"}
+    game_env.elements["relabel-furniture-button"].dispatch("click", None)
+    assert game.chain.goods_category == "furniture"
+    state = game.get_state()
+    assert game.load_state(state) is True
+    assert game.goods_categories_tried == {"clothing"} and game.chain.goods_category == "furniture"
+    assert game.get_state()["achievements_earned"] == state["achievements_earned"]

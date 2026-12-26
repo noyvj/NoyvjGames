@@ -210,9 +210,10 @@ def load_state(data):
     # this field won't list the restored chain's own category as
     # "tried" yet — add it unconditionally so goods_explorer's count
     # never undercounts a category the player is demonstrably playing.
+    # The PICKED one: a cosmetic relabel never counts (QA-2).
     tried = data.get("goods_categories_tried")
     runstate.goods_categories_tried = {g for g in (tried if isinstance(tried, list) else []) if isinstance(g, str) and g in ALL_GOODS}
-    runstate.goods_categories_tried.add(runstate.chain.goods_category)
+    runstate.goods_categories_tried.add(runstate.chain.picked_category)
 
     load_slots(data)  # H-5: the other chains waiting in their slots
     load_report[:] = integrity_report(data)
