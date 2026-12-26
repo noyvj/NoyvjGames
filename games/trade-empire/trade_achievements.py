@@ -26,7 +26,7 @@ from trade_rules import (
     COLONIES, ENDGAME_BACKGROUND_WORLD_CAP, ENERGY, EXPANSION_COLONIES, GRAIN, MACHINERY, ORE, WATER,
 )
 from trade_ships import MARKET_RECOVERY_THRESHOLD, automated_ship_count, ships
-from trade_uikit import _effects_on
+from trade_uikit import _effects_on, show_timed_toast
 from trade_weather import WEATHER_ACHIEVEMENT_EVENTS
 
 
@@ -308,8 +308,6 @@ def achievements_summary():
     return summary
 
 
-_toast_hide_proxy = None
-
 ACHIEVEMENT_TOAST_DURATION_MS = 4000
 
 
@@ -344,29 +342,7 @@ def _story_reach_all(earned_ids):
 
 
 def show_achievement_toast(message):
-    toast = document.getElementById("achievement-toast")
-    if toast is None:
-        return
-    toast.innerText = message
-    toast.hidden = False
-    toast.classList.add("achievement-toast--visible")
-
-    # Never destroy a still-pending timer's proxy: the browser would later
-    # call it and Pyodide throws "Object has already been destroyed". Each
-    # timer owns its own proxy and destroys it after firing; a newer toast
-    # just bumps the generation so stale timers become no-ops.
-    runstate._toast_hide_proxy_gen += 1
-    my_gen = runstate._toast_hide_proxy_gen
-    holder = []
-
-    def _hide():
-        if my_gen == runstate._toast_hide_proxy_gen:
-            toast.classList.remove("achievement-toast--visible")
-            toast.hidden = True
-        holder[0].destroy()
-
-    holder.append(create_proxy(_hide))
-    setTimeout(holder[0], ACHIEVEMENT_TOAST_DURATION_MS)
+    show_timed_toast("achievement-toast", message, "_toast_hide_proxy_gen", ACHIEVEMENT_TOAST_DURATION_MS)
 
 
 # J17 — a one-time callout the first time any ship is automated,

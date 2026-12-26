@@ -154,8 +154,9 @@ def tick(event=None):
         colony_state.update_loyalty()
     recover_market()
     exchange_tick()  # J-27
-    income += trade_post_income_per_tick()
-    runstate.total_profit += trade_post_income_per_tick()
+    posts = trade_post_income_per_tick()
+    income += posts
+    runstate.total_profit += posts
 
     # J15 — idle-ticks bookkeeping: counts up only while a ship is
     # purchased, manual, docked, and empty; anything else (in transit,

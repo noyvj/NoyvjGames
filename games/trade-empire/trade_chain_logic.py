@@ -11,7 +11,7 @@ from trade_chain_rules import (
 )
 from trade_crises import CRISIS_MEDAL_MARK
 from trade_records import _saved_int, records
-from trade_uikit import show_notice_toast
+from trade_uikit import _html_escape, show_notice_toast
 
 
 def chain_good_name(good):
@@ -436,10 +436,6 @@ def chain_hint_press():
 
 
 # --- Chain Builder: the screen -------------------------------------------------------------------------------------
-def _chain_esc(text):
-    return str(text).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
-
-
 def chain_site_line(puzzle, site_id):
     site = puzzle["sites"][site_id]
     where = f"({site['pos'][0]}, {site['pos'][1]})"
@@ -517,7 +513,7 @@ def chain_map_svg(puzzle):
             shape = f'<rect x="{x - 10}" y="{y - 10}" width="20" height="20"/>'
         else:
             shape = f'<polygon points="{x},{y - 13} {x + 13},{y} {x},{y + 13} {x - 13},{y}"/>'
-        parts.append(f'<g class="{cls}" data-site="{_chain_esc(site_id)}">{shape}<text x="{x}" y="{y + 27}" text-anchor="middle">{_chain_esc(site["name"])}</text></g>')
+        parts.append(f'<g class="{cls}" data-site="{_html_escape(site_id)}">{shape}<text x="{x}" y="{y + 27}" text-anchor="middle">{_html_escape(site["name"])}</text></g>')
     parts.append("</svg>")
     return "".join(parts)
 

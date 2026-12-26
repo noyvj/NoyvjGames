@@ -31,35 +31,40 @@ def _effects_on():
 # are deliberately *not* achievements, kept as its own element/class/
 # proxy so it can never collide with an achievement unlocking at the
 # same moment (both can be on screen together, in different spots).
-_notice_hide_proxy = None
-
 NOTICE_TOAST_DURATION_MS = 3000
 
 
-def show_notice_toast(message):
-    toast = document.getElementById("notice-toast")
+def show_timed_toast(element_id, message, generation_name, duration_ms):
+    """Shows `message` in the toast element and hides it after `duration_ms`. `generation_name` is the runstate
+    counter of that toast, so only the newest timer hides it."""
+    toast = document.getElementById(element_id)
     if toast is None:
         return
+    visible = f"{element_id}--visible"
     toast.innerText = message
     toast.hidden = False
-    toast.classList.add("notice-toast--visible")
+    toast.classList.add(visible)
 
     # Never destroy a still-pending timer's proxy: the browser would later
     # call it and Pyodide throws "Object has already been destroyed". Each
     # timer owns its own proxy and destroys it after firing; a newer toast
     # just bumps the generation so stale timers become no-ops.
-    runstate._notice_hide_proxy_gen += 1
-    my_gen = runstate._notice_hide_proxy_gen
+    my_gen = getattr(runstate, generation_name) + 1
+    setattr(runstate, generation_name, my_gen)
     holder = []
 
     def _hide():
-        if my_gen == runstate._notice_hide_proxy_gen:
-            toast.classList.remove("notice-toast--visible")
+        if my_gen == getattr(runstate, generation_name):
+            toast.classList.remove(visible)
             toast.hidden = True
         holder[0].destroy()
 
     holder.append(create_proxy(_hide))
-    setTimeout(holder[0], NOTICE_TOAST_DURATION_MS)
+    setTimeout(holder[0], duration_ms)
+
+
+def show_notice_toast(message):
+    show_timed_toast("notice-toast", message, "_notice_hide_proxy_gen", NOTICE_TOAST_DURATION_MS)
 
 
 def _html_escape(text):

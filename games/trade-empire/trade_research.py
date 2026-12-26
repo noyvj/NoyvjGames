@@ -17,6 +17,22 @@ IDLE_WARNING_TICKS = 20
 MAX_SHIP_NAME_LENGTH = 24
 
 
+# The research node that opens each system beyond home, outermost last.
+EXPANSIONS = (("galaxy_expansion", EXPANSION_COLONIES), ("outer_reaches", RIFT_COLONIES), ("umbral_reach", DEEP_COLONIES))
+
+
+def sync_expansion_colonies():
+    """A system's colony state exists exactly while its research is unlocked: made when it opens (not at start-up,
+    or unreachable colonies would sit decaying and Fleet Priority would fixate on them) and dropped when a load
+    takes the research away."""
+    for node_id, colony_ids in EXPANSIONS:
+        for colony_id in colony_ids:
+            if node_id not in runstate.unlocked_research:
+                colony_states.pop(colony_id, None)
+            elif colony_id not in colony_states:
+                colony_states[colony_id] = ColonyState(colony_id)
+
+
 def most_urgent_colony():
     return min(colony_states, key=lambda cid: colony_states[cid].need_satisfaction)
 
@@ -137,23 +153,7 @@ def unlock_research(node_id):
         return False
     runstate.research_points -= RESEARCH_NODES[node_id]["cost"]
     runstate.unlocked_research.add(node_id)
-    if node_id == "galaxy_expansion":
-        # Colony state for the cluster is created only now, on unlock —
-        # not eagerly at module load like the home system's. Otherwise
-        # it would sit there decaying, unreachable, from tick one, and
-        # Milestone 12's most_urgent_colony() (which reads colony_states
-        # directly) would fixate on it forever since nothing could ever
-        # actually reach it to help.
-        for colony_id in EXPANSION_COLONIES:
-            colony_states[colony_id] = ColonyState(colony_id)
-    elif node_id == "outer_reaches":
-        # Same deferred-creation reasoning, one tier further out.
-        for colony_id in RIFT_COLONIES:
-            colony_states[colony_id] = ColonyState(colony_id)
-    elif node_id == "umbral_reach":
-        # Same deferred-creation reasoning, one tier further out again.
-        for colony_id in DEEP_COLONIES:
-            colony_states[colony_id] = ColonyState(colony_id)
+    sync_expansion_colonies()
     return True
 
 

@@ -11,8 +11,7 @@ from trade_captains import CAPTAINS
 from trade_chain_logic import _chain_clear
 from trade_charter import LEDGER_MAX
 from trade_colony import (
-    ColonyState, active_colony_ids, colony_states, galaxy_expansion_unlocked, outer_reaches_unlocked,
-    umbral_reach_unlocked,
+    active_colony_ids, colony_states,
 )
 from trade_crises import _crisis_clear
 from trade_founding import LEGACY_MAX_LEVEL
@@ -29,10 +28,10 @@ from trade_market import (
 )
 from trade_records import _saved_amount, _saved_float, _saved_int, _saved_table
 from trade_renderer import render
-from trade_research import MAX_SHIP_NAME_LENGTH, RESEARCH_NODES
+from trade_research import MAX_SHIP_NAME_LENGTH, RESEARCH_NODES, sync_expansion_colonies
 from trade_rules import (
-    ALL_COLONIES, DEEP_COLONIES, DEMAND_COOLDOWN_TICKS, DEMAND_WINDOW_TICKS, EXPANSION_COLONIES,
-    PURCHASABLE_SHIP_IDS, RIFT_COLONIES, SELL_PRICE, TEMPERAMENT_COUNT_MAX,
+    ALL_COLONIES, DEMAND_COOLDOWN_TICKS, DEMAND_WINDOW_TICKS, PURCHASABLE_SHIP_IDS, SELL_PRICE,
+    TEMPERAMENT_COUNT_MAX,
 )
 from trade_sandbox import (
     _reset_running_tables, _sandbox_notify_page, _sandbox_set_real_aside, _sandbox_state, _sandbox_top_up,
@@ -212,18 +211,7 @@ def _apply_state(data):
         if isinstance(node, str) and node in RESEARCH_NODES
     }
 
-    # A save that hasn't unlocked an expansion must not keep that expansion's
-    # colonies from whatever was running before (loading an earlier save, or
-    # J21's fresh start after a late-game corporation).
-    if not galaxy_expansion_unlocked():
-        for colony_id in EXPANSION_COLONIES:
-            colony_states.pop(colony_id, None)
-    if not outer_reaches_unlocked():
-        for colony_id in RIFT_COLONIES:
-            colony_states.pop(colony_id, None)
-    if not umbral_reach_unlocked():
-        for colony_id in DEEP_COLONIES:
-            colony_states.pop(colony_id, None)
+    sync_expansion_colonies()  # an earlier save must not keep a later game's colonies
 
     legacy_raw = data.get("legacy")
     runstate.legacy_level = 0
@@ -238,19 +226,6 @@ def _apply_state(data):
             runstate.legacy_achievements = [a for a in dict.fromkeys(raw_ids) if isinstance(a, str) and a in known]
     _load_charter(data.get("charter"), data.get("ledger"))
     _load_guild(data.get("guild"))  # after the charter: Guild Standing shortens the first wait
-
-    if galaxy_expansion_unlocked():
-        for colony_id in EXPANSION_COLONIES:
-            if colony_id not in colony_states:
-                colony_states[colony_id] = ColonyState(colony_id)
-    if outer_reaches_unlocked():
-        for colony_id in RIFT_COLONIES:
-            if colony_id not in colony_states:
-                colony_states[colony_id] = ColonyState(colony_id)
-    if umbral_reach_unlocked():
-        for colony_id in DEEP_COLONIES:
-            if colony_id not in colony_states:
-                colony_states[colony_id] = ColonyState(colony_id)
 
     saved_colony_states = _saved_table(data, "colony_states")
     for colony_id, state in colony_states.items():
