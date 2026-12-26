@@ -1797,6 +1797,43 @@ The owner answered these on the ideas sheet; "yes" means the recommended answer 
 - **La71** Herd: Extension Officer farms. One fixed set of three farms, or a new set each season drawn from the run seed?
   Decision: one fixed set for now, so three stars is proven reachable without luck.
 
+## Balance values chosen (FY-29, 2026-12-25)
+
+The owner asked for these to be chosen and reported afterwards. Code names are the constants to change.
+
+| Name | Value | What it does |
+|---|---|---|
+| `DAILY_EFFECT`, `DAILY_WELFARE` | 5%, +5 | Size of the one optional boon picked for the day |
+| `FARM_EVENT_CHANCE` | 0.2 | Share of rounds that bring a farm event card |
+| `EVENT_UNITS`, `EVENT_SELL_PRICE`, `EVENT_BUY_PRICE` | 2, 40, 30 | The neighbour buys two cows for 40 or sells two for 30 |
+| `DISASTER_FIRST_ROUND`, `DISASTER_EVERY`, `DISASTER_WARNING_ROUNDS` | 8, 6, 2 | When the optional disasters hit and how early they are shown |
+| disaster `loss` | 25% or 20% | Income lost for that one round when not prepared |
+| `COMMODITIES` cycles, `CONTRACT_ROUNDS` | 0.90 to 1.14, 3 | Optional meat, dairy and egg prices; a contract holds one for three rounds |
+| `GOLDEN_COW_EVERY`, `_INCOME_SHARE`, `_MIN`, `_MAX` | 8, 15%, 15, 60 | Golden cow visit: how often and what it pays |
+| `PERFECT_STREAK_BONUSES` | 10, 20, 40 | Funds for 3, 5 and 10 perfect rounds in a row |
+| `MIXER_BONUS_FRACTION`, `MIXER_BONUS_MAX`, `MIXER_AUTO_QUALITY` | 5%, 40, 0.5 | Feed mixer pays up to 5% of funds; auto-blend pays half |
+| `AUDIT_EVERY`, targets | 10; coupling 0.9 to 0.6, welfare 55 to 60 | Regulator visits and what they ask for |
+| `AUDIT_FINE_INCOME_ROUNDS`, `AUDIT_TRUST_PENALTY`, `_ROUNDS` | 1, 5%, 3 | What a failed audit costs |
+| `AUDIT_GOODWILL_BONUS`, `AUDIT_PERK_REPEAT_FUNDS` | 3%, 40 | What passing earns |
+| `LOADOUTS` | see `herd_loadouts.py` | Big Herd: 4 cows for 90; Lean Green: one of each lever for 50; Poultry: 2 birds for 25; Cash Rich: +150 funds, +12 methane |
+| `SEED_FUNDS` | 40 | Crate prize (or one free Feed unit) |
+| `DECOUPLE_ROUNDS` | gold 9, silver 12, bronze 15 | Latest round for herd 15 at coupling 0.5 |
+| `CAP_FUNDS` | 350, 430, 500 | Funds medals after 20 rounds under 15 methane a round |
+| `FLOCK_SCORE` | 200, 320, 400 | Score medals after 20 rounds with no cows (was 0, 100, 200) |
+| `FAMILY_SAVINGS_FUNDS`, `CERT_EARLY_ROUND` | 75 a level, 15 | Legacy perk money; early certification earns a point |
+| `MIX_OUTPUT_SWING`, `MIX_CARE_POINTS`, `MIX_MIN_SHARE` | 15%, 10, 10 | How much the work split moves output and care |
+| `HOUSING_BONUS`, `PIPE_METHANE_CUT`, `FILTER_METHANE_CUT` | 5%, 15%, 30% | Ranch map plots (cost 12 or 15) |
+| `BARRY_PAYBACK_ROUNDS`, `BARRY_RESERVE`, `OLIVE_HERD` | 12, 40, 4 | How the two rival ranches play |
+| `WEEK_ROUNDS`, `COW_VALUE` | 20, 20 | Ranch of the Week length and what each cow counts for in its score |
+| `COMBO_REWARD_FUNDS` | 20 | One-off pay for a named lever combination |
+| `EFFORT`, `ROBOTS` cost | 5, 5 to 20 parts | More to do: points to spread on farm visits; barn robots (one part a round) |
+
+Fixed: the flock medals were all below the 300 funds a farm opens with, so one bird and 20 presses of Advance won
+gold. Gold now needs a real flock (12 birds with 5 Biofilters scores 417) or the free extras; earned medals are kept.
+
+Worth knowing, not changed: golden cows and policy cash make `cap_profit` gold reachable with four cows and waiting,
+and three levels of Family Savings (+225 funds) make both funds medals much easier.
+
 ## FY-D6 Weekly challenge (2026-12-25)
 
 `herd_weekly.py` over `shared/weekly.py` and `shared/weekly.js`: the hub picks one game and modifier per UTC week from `shared/weekly-schedule.json`. `herd_cap_profit`: the challenge ladder's methane cap goal at bronze or better, read from the live farm with `_evaluate_cap`. Farms on custom rules, a loadout or the sandbox are not judged. Separate from the Ranch of the Week.

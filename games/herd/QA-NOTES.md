@@ -37,3 +37,7 @@
   (load average 12 to 16), so treat the figures as rough.
 - With no added delay `measure-perf.py` shows no difference beyond noise (4.2 to 4.3 s before, 4.3 to 5.5 s after).
 - Not done: `scripts/perf-budget.json` still holds a much older Herd baseline, so `--check` fails before and after.
+
+## FY-29 balance values
+- Listed in `NOTES.md`, "Balance values chosen". One was broken: the poultry-only medals (0, 100, 200) were all won by
+  one bird. Now 200, 320, 400; the numbers in `test_modes.py` moved with them and two play-through tests were added.
