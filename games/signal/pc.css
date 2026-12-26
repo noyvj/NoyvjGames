@@ -169,8 +169,6 @@ html[data-reduced-motion="true"] #archive-panel .cal-day { transition: none; }
   background: var(--panel-bg-hover, rgba(30, 50, 40, 0.6));
   transform: translateY(-2px);
 }
-#archive-panel .cal-day .day-num { font-weight: bold; font-size: 0.9rem; }
-#archive-panel .cal-day .day-meta { font-size: 0.75rem; color: var(--muted, #aaa); margin-top: auto; }
 
 /* Hover preview */
 .cal-hover-preview {

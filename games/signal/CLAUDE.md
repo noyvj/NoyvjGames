@@ -7,7 +7,7 @@ Python engine (no DOM). `game.py` is only the entry point: `_PART_NAMES`, a loop
 - `signal_runstate.py`: the five rebound module variables (`S`, `_cur`, `_last_today`, `_clock`, `_rand`), read and written as `runstate.x` everywhere else; `LIVE_NAMES` lists them. A new rebound variable goes here AND in `LIVE_NAMES`. Never `from signal_runstate import S` (it would go stale).
 - `signal_rules.py`: constants, `PRESETS`, the achievement and changelog catalogs, dates and the clock (`utc_today`, `set_clock`), `fnv1a32`, `Rng`, tile labels.
 - `signal_puzzle.py`: `Board`, the solver (`solve`, `possible_cells`), the generator and par, daily and practice seeds, practice codes (the only `random` use: `_rand`).
-- `signal_share.py`: glyphs, result label, `build_share_text`, the flavour lines.
+- `signal_share.py`: glyphs, `build_share_text`, the flavour lines.
 - `signal_records.py`: the player state (`_fresh_state`, `reset_engine`), record validation, stats and streaks, achievements, `overall_best_streak`.
 - `signal_session.py`: the current puzzle (`_today`, `_ensure_record`, `_open_daily`, `_open_practice`, `_boot`), `_view`, `_response`.
 - `signal_actions.py`: `_action_*`, `_finish`, `handle_dict`, `handle`, `recent_history`.

@@ -474,9 +474,7 @@
       applyTransform();
     }
     function getPX() { return parseFloat(localStorage.getItem(PAN_X_KEY)) || 0; }
-    function setPX(x) { localStorage.setItem(PAN_X_KEY, x); applyTransform(); }
     function getPY() { return parseFloat(localStorage.getItem(PAN_Y_KEY)) || 0; }
-    function setPY(y) { localStorage.setItem(PAN_Y_KEY, y); applyTransform(); }
 
     function applyTransform() {
       var s = getScale();
@@ -512,8 +510,6 @@
       var now = Date.now();
       if (now - lastTapTime < 300) {
         setScale(1);
-        setPX(0);
-        setPY(0);
         localStorage.removeItem(PAN_X_KEY);
         localStorage.removeItem(PAN_Y_KEY);
         applyTransform();

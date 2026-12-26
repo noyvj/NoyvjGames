@@ -99,7 +99,6 @@ Object.defineProperty(window, "MobileDock", { configurable: true, get() { return
 // R4-SIPC-6: Archive hover previews
 (function () {
   var preview = null;
-  var MODE_SIZES = { easy: "9×9", hard: "9×9", wide: "13×13", bigsky: "15×15" };
 
   function showPreview(dayEl) {
     if (!preview) {
@@ -113,8 +112,7 @@ Object.defineProperty(window, "MobileDock", { configurable: true, get() { return
     var lines = [];
     if (date) lines.push(date);
     if (mode) {
-      var size = MODE_SIZES[mode] || "?×?";
-      lines.push(size + " " + mode.charAt(0).toUpperCase() + mode.slice(1));
+      lines.push("9×9 " + mode.charAt(0).toUpperCase() + mode.slice(1));   // only Easy and Hard have dailies
     }
     if (result) {
       var resText = result === "won" ? "✔ Won" : result === "lost" ? "✖ Lost" : result === "in-progress" ? "… In progress" : "";
