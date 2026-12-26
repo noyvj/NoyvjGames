@@ -123,7 +123,7 @@ def _load_guild(raw):
     ticks_left = as_int(raw.get("ticks_left"), 1, GUILD_DEADLINE_TICKS)
     reward = as_int(raw.get("reward"), 0, 10_000_000)
     valid = (
-        destination in ALL_COLONIES
+        isinstance(destination, str) and destination in ALL_COLONIES
         and destination in active_colony_ids()
         and good == ALL_COLONIES[destination]["needs"]
         and None not in (units, delivered, ticks_left, reward)
@@ -357,7 +357,7 @@ def _load_weather(raw):
     left = _saved_int(ev.get("left"), 0, WEATHER_DURATION[1], -1)
     if (
         not isinstance(good, str) or good not in SELL_PRICE or colony_producing(good) not in active_colony_ids()
-        or kind not in WEATHER_HEADLINES or style not in (0, 1) or isinstance(style, bool)
+        or not isinstance(kind, str) or kind not in WEATHER_HEADLINES or style not in (0, 1) or isinstance(style, bool)
         or -1 in (wait, dur, left) or left > dur or left == 0
     ):
         return

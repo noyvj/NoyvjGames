@@ -67,13 +67,24 @@ def _market():
     return rows
 
 
+def _browser_choices(raw):
+    """Assigned routes or priorities as kept in this browser (te-* keys), dropping anything that is not a route or a word."""
+    if not isinstance(raw, dict):
+        return {}
+    return {
+        ship_id: value for ship_id, value in raw.items()
+        if isinstance(value, str) or (isinstance(value, list) and all(isinstance(c, str) for c in value))
+    }
+
+
 def te_snapshot(extra_json="{}"):
     """Everything the page tools need, as JSON. `extra_json` carries this browser's assigned routes and priorities."""
     extra = json.loads(extra_json)
+    assigned, priority = _browser_choices(extra.get("assigned")), _browser_choices(extra.get("priority"))
     active = active_colony_ids()
     colonies = [_colony(c) for c in active if c in colony_states]
     worst = min(colonies, key=lambda c: c["needs"][0]["pct"]) if colonies else None
-    best = most_valuable_idle(extra.get("assigned"), extra.get("priority"))
+    best = most_valuable_idle(assigned, priority)
     idle = None
     if best is not None:
         ship, destination, estimate = best
@@ -129,7 +140,7 @@ def te_do(action, args_json="{}"):
         ship = ships[args["ship"]]
         if not ship.docked:
             return "null"
-        destination, why = next_destination(ship, args.get("assigned"))
+        destination, why = next_destination(ship, _browser_choices({ship.id: args.get("assigned")}).get(ship.id))
         return json.dumps({"to": destination or best_destination(ship), "why": why})
     result = None
     if action == "send":
@@ -137,7 +148,7 @@ def te_do(action, args_json="{}"):
     elif action == "send_many":
         result = [order for order in (send_ship(i, args["to"]) for i in args["ships"]) if order]
     elif action == "send_all":
-        sent, skipped = send_all_idle(args.get("assigned"), args.get("priority"))
+        sent, skipped = send_all_idle(_browser_choices(args.get("assigned")), _browser_choices(args.get("priority")))
         result = {"sent": sent, "skipped": skipped}
     elif action == "rename":
         result = rename_ship(args["ship"], args["name"])

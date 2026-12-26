@@ -129,7 +129,7 @@ def idle_ships(priority=None):
     rank = {"high": 0, "normal": 1, "low": 2}
     priority = priority or {}
     waiting = [s for s in ships.values() if can_order(s)]
-    return sorted(waiting, key=lambda s: (rank.get(priority.get(s.id, "normal"), 1), s.id))
+    return sorted(waiting, key=lambda s: (rank.get(str(priority.get(s.id, "normal")), 1), s.id))
 
 
 def most_valuable_idle(assigned=None, priority=None):

@@ -40,6 +40,22 @@ def _saved_float(value, low, high, default):
     """A save's number, or `default` if it isn't a real, finite, in-range one."""
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         return default
-    if not math.isfinite(value) or not low <= value <= high:
+    if not low <= value <= high or not math.isfinite(value):  # range first: a huge whole number cannot be a float
         return default
     return float(value)
+
+
+SAVED_AMOUNT_MAX = 10**15
+
+
+def _saved_amount(value, default):
+    """A save's money or points total (whole or not, kept as it was): finite, never negative, never absurd."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 <= value <= SAVED_AMOUNT_MAX:
+        return default
+    return value
+
+
+def _saved_table(data, key):
+    """A save's sub-table, or an empty one when it is missing or not a table."""
+    value = data.get(key)
+    return value if isinstance(value, dict) else {}
