@@ -75,3 +75,28 @@ def test_the_desktop_page_keeps_its_panels_clear_of_the_hints_and_stacks_when_na
         assert page.locator("#planet-pulse").bounding_box()["width"] > 300
         assert page.page_errors == []
         browser.close()
+
+
+def test_desktop_search_scene_jump_and_printed_glossary_read_the_notebook(base):
+    with sync_playwright() as p:
+        browser, page = open_game(p, base, 1440, 900)
+        page.goto(base + "pc.html#play")
+        page.wait_for_function("window.LexisApp && window.LexisApp.view", timeout=90000)
+        page.wait_for_selector("#pc-hintbar", state="attached")
+        if page.locator("#crew-log-panel").is_visible():
+            page.keyboard.press("Escape")
+        page.click("#next-scene-button")
+        rows = page.locator("#notebook-list li")
+        assert rows.count() >= 2
+        rows.nth(1).locator("input[type=text]").fill("open the door")
+        rows.nth(1).locator("input[type=text]").dispatch_event("change")
+        page.fill("#pc-notebook-search", "open the")
+        assert rows.nth(1).is_visible() and not rows.nth(0).is_visible()
+        page.press("#pc-notebook-search", "Escape")
+        page.locator("#scene-list li").first.dblclick()
+        assert page.evaluate("document.activeElement.closest('#notebook-list li') !== null")
+        text = page.evaluate("(() => { window.dispatchEvent(new Event('beforeprint'));"
+                             " return document.getElementById('print-glossary').textContent; })()")
+        assert "Planet 1: Pulse" in text and ": open the door" in text
+        assert page.page_errors == []
+        browser.close()

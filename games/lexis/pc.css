@@ -90,11 +90,6 @@ html[data-layout="pc"] .pc-readout { color: var(--text); }
   html[data-layout="pc"] #pc-stagebar #difficulty-slot fieldset.noyvj-diff-set { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Drag-and-drop support for notebook -> transmit bar (PC only) */
-.notebook-list li { cursor: grab; user-select: none; }
-.notebook-list li.dragging { opacity: 0.5; cursor: grabbing; }
-.signal .dropped-sign { margin-right: 0.4rem; padding: 0.2rem 0.4rem; background: var(--panel); border: 1px solid var(--accent); border-radius: 4px; }
-
 /* Notebook search (PC only) */
 .pc-notebook-search-input {
   position: fixed; top: 1rem; left: 50%; transform: translateX(-50%);
@@ -107,38 +102,6 @@ html[data-layout="pc"] .pc-readout { color: var(--text); }
   background: var(--accent); color: #fff; border-radius: 4px;
 }
 html[data-reduced-motion="true"] .notebook-list li.notebook-jumped {
-  transition: none;
-}
-
-/* Right-click context menu for signs (PC only) */
-.lexis-context-menu {
-  position: fixed;
-  z-index: 1000;
-  min-width: 14rem;
-  padding: 0.3rem 0;
-  background: var(--panel);
-  border: 1px solid var(--accent);
-  border-radius: 6px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
-  color: var(--text);
-  font-size: 0.9rem;
-}
-.lexis-context-menu-item {
-  display: block;
-  width: 100%;
-  padding: 0.4rem 1rem;
-  background: transparent;
-  border: none;
-  color: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-.lexis-context-menu-item:hover,
-.lexis-context-menu-item:focus {
-  background: var(--accent);
-  color: #fff;
-}
-html[data-reduced-motion="true"] .lexis-context-menu {
   transition: none;
 }
 
