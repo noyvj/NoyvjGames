@@ -22,7 +22,6 @@ GUILD_OFFER_LAPSE_TICKS = 90  # how long an unanswered offer stays on the table
 GUILD_DEADLINE_TICKS = 150
 GUILD_UNITS_MIN, GUILD_UNITS_MAX = 10, 30
 
-GUILD_STATES = ("none", "offered", "active")
 guild_rng = None  # None = the run seed's "guild" stream; a test may set a random.Random
 
 runstate.guild_cooldown = GUILD_FIRST_OFFER_TICKS

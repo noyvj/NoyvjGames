@@ -1,4 +1,4 @@
-"""Personal-best records (kept in localStorage, never in the save) and the small helpers that read saved numbers safely."""
+"""Lifetime records (saved with the game, carried across charter renewals) and the small helpers that read saved numbers safely."""
 
 import copy
 import math
