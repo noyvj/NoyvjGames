@@ -2,7 +2,7 @@
 lost: a wrong gate leaves the boat waiting in sheltered water until next season, and Restore undoes the calls. No
 number in the town changes, and which boats call is fixed by the season, never by luck."""
 
-from tide_keep import button, c_int, field, has_keep, hget, hset, keep_add, keep_ids, note, section
+from tide_keep import button, c_int, field, hget, hset, keep_add, keep_ids, note, section
 
 RESCUE_BOATS = ("Kittiwake", "Bramble", "Little Oda", "Marigold", "Sea Pink", "Two Sisters", "Tern", "Halfpenny", "Wren")
 GATES = (("n", "North gate"), ("s", "South gate"))

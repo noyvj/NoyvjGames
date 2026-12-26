@@ -28,7 +28,6 @@ from tide_rules import (
 RUN_CODE_GAME = "tide"
 RUN_CODE_ALPHABET = "0123456789abcdefghjkmnpqrstvwxyz"  # 32 symbols, 5 bits each (lower-case a-z0-9 as the mode word allows)
 RUN_CODE_BITS = 40 + 48 * 3
-RUN_CODE_HEADER_BITS = 39
 RUN_CODE_MIN_SEASONS = 3
 RUN_CODE_MAX_INPUT = 400
 RUN_CODE_BUY_CAP = 63  # purchases per category per season held in a code

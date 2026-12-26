@@ -14,24 +14,8 @@ from tide_rules import (
 )
 
 
-# ===========================================================================
-# Achievements (planning/ACHIEVEMENTS-SYSTEM-DESIGN.md) — SOL is the
-# reference integration for the hub-wide achievements framework; this is
-# Tide's own catalog, grounded in its actual mechanics (the three
-# investment categories, the adaptation tech tree, the delayed fish-stock
-# crash, and the coastline's own flood progression) rather than generic
-# filler.
-# ===========================================================================
-#
-# Every achievement's earned status is a pure function of state that
-# already exists elsewhere on `state`, recomputed fresh on every call —
-# never a separately hand-maintained "earned" flag ("derive, don't
-# track"). Four checks genuinely needed new tracked state (min_fish_yield_
-# ever, max_acidity_ever, max_funds_ever, fortified_in_time_earned — see
-# SettlementState.__init__) because the thing they measure ("how far did
-# this ever go", "did this happen before that") isn't recoverable from a
-# field that only reflects the current moment. Every other check below
-# reads state.capacity/state.season/coastline math directly.
+# Achievements (planning/ACHIEVEMENTS-SYSTEM-DESIGN.md). Earned status is recomputed from `state` on every call, never
+# kept as a flag; the few "did this ever happen" facts have their own fields (see SettlementState.__init__).
 ACHIEVEMENTS_FILENAME = "achievements.json"
 
 
@@ -84,7 +68,6 @@ STOCKS_REBOUND_RECOVERY_THRESHOLD = 0.9
 # storm_gold, ...), so the hub's `achievements_earned` stays a plain list of ids and a dashboard that has never heard
 # of ranks still counts them. The extra "family" and "rank" fields in achievements.json are only for this game's panel.
 # All six families are derived from state that never goes backwards, so a rank cannot un-earn itself.
-RANK_NAMES = ("bronze", "silver", "gold")
 RANK_STORMS_WEATHERED = (1, 3)          # bronze, silver; gold is RANK_STORMS_CLEAN clean storms
 RANK_STORMS_CLEAN = 3
 RANK_HERITAGE_GOLD_SEASON = 15
@@ -230,8 +213,6 @@ def rank_summary():
             row["best"] = entry.get("rank", "")
     return list(families.values())
 
-
-_toast_hide_proxy = None
 
 ACHIEVEMENT_TOAST_DURATION_MS = 4000
 

@@ -65,7 +65,6 @@ field("turbines", 0, c_int(0, TURBINE_MAX))
 
 
 # R4-TI-12: where each season's money goes.
-SPEND_NAMES = {"output": "Fishing and industry", "reduction": "Acidity reduction", "adaptation": "Walls and wetlands"}
 field("spend", {}, c_amounts())
 field("flow", {}, c_amounts())
 field("opening", -1.0, c_float(-1.0, 10**7, -1.0))

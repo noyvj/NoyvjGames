@@ -113,10 +113,6 @@ class SettlementExtrasMixin:
         self._log_ticker(f"A coral was planted on reef tile {index + 1}.")
         return True
 
-    def reef_stage(self, index):
-        """The growth stage of a healthy tile (0 for empty and for bleached)."""
-        return max(0, self.reef[index])
-
     def reef_stage_total(self):
         return sum(max(0, tile) for tile in self.reef)
 
@@ -139,9 +135,6 @@ class SettlementExtrasMixin:
         or fully bleached reef returns the number untouched."""
         bonus = self.reef_fish_bonus()
         return fish_yield if bonus <= 0 else min(1.0, fish_yield * (1 + bonus))
-
-    def reef_bleaching(self):
-        return self.acidity >= REEF_BLEACH_ACIDITY and any(tile != 0 for tile in self.reef)
 
     def _advance_reef(self):
         """Called by advance_season once this season's acidity is known: corals grow one stage a season, bleach while

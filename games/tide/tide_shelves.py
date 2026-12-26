@@ -7,7 +7,7 @@ import os
 
 from tide_harbour import DECORATORS
 from tide_model_coast import BUOY_SITES, GOAL_LEVEL, SHELL_IDS, SHELL_NAMES, STANDING_GOALS
-from tide_keep import button, has_keep, hget, keep_add, keep_ids, note, section
+from tide_keep import button, hget, keep_add, keep_ids, note, section
 
 # (measure, threshold) for each of the 24 jars, in the data file's order. measure: acid = highest acidity this run,
 # sea = sea level, season = seasons played.

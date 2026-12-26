@@ -8,7 +8,6 @@ replayed route in `tests/test_harbor_trials.py` (routes in `tests/trial_routes.j
 
 Every fifth trial is a mode or a mechanic, as the shared level select expects (5: Storm Season, 10: the Acid Tide)."""
 
-TRIAL_STAR_LABELS = ("finish the trial", "reach par", "reach gold")
 
 # id, title, kind, blurb, then the start. `cap` = investments allowed per season (None = no cap); `storms` turns storm
 # seasons on, `hard_lag` the longer fish lag, `boss` the optional Acid Tide.

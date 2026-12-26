@@ -40,27 +40,6 @@ def _write_local_storage_item(key, value):
         pass
 
 
-# Read with .get(), and merge `capacity` key-by-key into the live dict
-# rather than replacing it wholesale: `data` may be a hand-edited/
-# truncated save code, or simply a payload from a different build of this
-# game with a different field set (a save made before some future field
-# existed, or capacity category added/removed). Every field used to be
-# read with a bare data["..."], so a single missing key raised partway
-# through the assignments — leaving some fields already overwritten with
-# the save's values and others still at whatever they were before the
-# call, a worse outcome than either a clean load or a clean failure. The
-# capacity dict specifically wants a key-by-key merge (not just a
-# missing-field default) because render() and every invest-cost lookup
-# index state.capacity[category] unconditionally for every category in
-# CATEGORIES — a wholesale-replaced dict missing a category would crash
-# the very next render, not just look wrong (same reasoning as
-# Continuum's CITY_KEYED_DICTS).
-# REVIEW(patterns): uses defensive data.get(key, default)/isinstance checks
-# throughout, returning False on malformed input — diverges from the direct
-# data["key"] indexing convention every other game's load_state uses
-# (aftermath, canopy, drift, grid, herd, loop, thaw all raise KeyError on a
-# malformed/missing field instead). Not documented as an intentional
-# deviation in this file's CLAUDE.md.
 def _clamped_int(value, low, high):
     """Save-field validator: a real int (not bool) clamped to [low, high],
     else `low`."""

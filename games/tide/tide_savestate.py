@@ -11,19 +11,8 @@ from tide_keep import keepsakes, save_harbour
 from tide_rules import ADAPTATION_TIERS, COASTLINE_ROWS, DEFAULT_COASTLINE, DEFAULT_SEA_SCENARIO
 
 
-# SAVE-BUTTON-INTEGRATION.md contract for the shared shared/save-widget.js:
-# get_state() packages every module-level mutable global — here, all of
-# it lives on the single `state` object — into a plain JSON-safe dict
-# (numbers/strings/lists/dicts/bools only, no SettlementState instance
-# itself crossing the boundary). The three log lists and the capacity
-# dict are deep-copied so a live reference into `state` is never leaked
-# into the saved snapshot; a shallow reference would let continued play
-# after "saving" silently mutate what was supposed to be a frozen copy
-# (same reasoning as SOL's serialize_state() docstring). Tide tracks no
-# non-JSON-native types (no sets, unlike SOL's unlocked_bodies), so no
-# extra conversion is needed. load_state() is the exact inverse, then
-# calls render() (Tide's full-render function) so the UI reflects the
-# loaded state immediately.
+# get_state() and load_state() (tide_loading.py) are the shared save widget's contract (SAVE-BUTTON-INTEGRATION.md):
+# plain JSON-safe values only, with every list and dict copied so a saved snapshot cannot change as play goes on.
 def _tier_first_season_field():
     """D9: the season each adaptation tier was first active, for the tiers this
     settlement has reached (t1 = sandbag berms, ...). A write-only number
