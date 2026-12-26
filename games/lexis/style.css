@@ -234,6 +234,9 @@ html[data-effects="off"] *, html[data-effects="off"] *::before, html[data-effect
   animation: none !important; transition: none !important; scroll-behavior: auto !important;
 }
 
+/* The two big signal pads and their frame are a phone control (the media query above shows them). */
+@media (min-width: 601px) { .transmit-pad { display: none; } }
+
 /* Low-poly globe */
 .planet-globe { display: flex; justify-content: center; margin: 0.8rem 0; }
 .planet-globe svg { width: 100%; max-width: 200px; height: auto; }

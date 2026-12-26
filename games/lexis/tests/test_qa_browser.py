@@ -56,3 +56,22 @@ def test_resume_last_visit_brings_back_what_was_half_built(base):
         assert not page.locator("#resume-btn").is_visible()
         assert page.page_errors == []
         browser.close()
+
+
+def test_the_desktop_page_keeps_its_panels_clear_of_the_hints_and_stacks_when_narrow(base):
+    with sync_playwright() as p:
+        browser, page = open_game(p, base, 1440, 900)
+        page.goto(base + "pc.html#play")
+        page.wait_for_function("window.LexisApp && window.LexisApp.view", timeout=90000)
+        page.wait_for_selector("#pc-hintbar", state="attached")
+        assert page.locator("#pc-stage #hint-slot").count() == 1            # not left below the frame
+        assert page.locator("#planet-pulse").bounding_box()["height"] >= 500
+        hints = page.locator("#pc-hintbar").bounding_box()
+        assert hints["y"] + hints["height"] <= 900
+        assert not page.locator(".pad-btn.tick").is_visible()
+        page.set_viewport_size({"width": 360, "height": 740})
+        page.wait_for_timeout(300)
+        assert page.evaluate("document.documentElement.scrollWidth <= 360")
+        assert page.locator("#planet-pulse").bounding_box()["width"] > 300
+        assert page.page_errors == []
+        browser.close()

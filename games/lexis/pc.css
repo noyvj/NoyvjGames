@@ -12,14 +12,19 @@ html[data-layout="pc"] #theme-toggle-floating { top: 0.7rem !important; bottom: 
 .pc-readout-value { font-variant-numeric: tabular-nums; }
 
 /* --- stage bar: planet tabs, the crew's request, status lines ------------------------------------ */
-#pc-stagebar { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0.3rem 1rem; }
+#pc-stagebar { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0.3rem 1rem; }
+#pc-stagebar > #recap:not([hidden]), #pc-stagebar > .completion, #pc-stagebar > #contact-goals, #pc-stagebar > #difficulty-slot { flex: 1 1 100%; }
 #pc-stagebar > p { margin: 0; }
 #pc-stagebar > .planet-tabs { margin: 0; flex: 0 0 auto; }
 #pc-stagebar > .goal { flex: 1 1 18rem; min-width: 0; }
 #pc-stagebar > .toast:empty, #pc-stagebar > #engine-status:empty { display: none; }
 
 /* --- stage: the planet in two independently scrolling columns ------------------------------------ */
-#pc-stage > [id^="planet-"] { flex: 1 1 0; min-height: 0; display: flex; }
+/* The planet takes what height is left, but never less than a usable 36rem: with the goals, the difficulty choice or a
+   short window there is not room for both, so the whole stage scrolls instead of the panels spilling over the hints. */
+#pc-stage { overflow-y: auto; }
+#pc-stage > * { flex-shrink: 0; }
+#pc-stage > [id^="planet-"] { flex: 1 0 36rem; height: 36rem; min-height: 0; display: flex; }
 #pc-stage > [id^="planet-"][hidden] { display: none; }
 #pc-stage .planet-cols { flex: 1 1 auto; min-width: 0; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.8rem; }
 #pc-stage .planet-col { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 0.7rem; overflow-y: auto; padding-right: 0.15rem; }
@@ -34,8 +39,12 @@ html[data-layout="pc"] #theme-toggle-floating { top: 0.7rem !important; bottom: 
 #pc-stage .planet-col > .panel > button { align-self: flex-start; }
 #pc-stage .station-text { margin-top: 0.4rem; }
 
-/* The hint bar under the stage. */
-#pc-hintbar { flex: 0 0 auto; }
+#pc-stagebar > #hint-slot { flex: 0 1 24rem; margin: 0; }
+#pc-stagebar > #hint-slot .noyvj-hints { margin: 0; }
+html[data-layout="pc"] #resume-btn { align-self: flex-start; margin: 0; flex: 0 0 auto; }
+
+/* The hint bar under the stage, kept in sight when the stage scrolls. */
+#pc-hintbar { flex: 0 0 auto; position: sticky; bottom: 0; z-index: 3; background: var(--bg); }
 
 /* --- windows: the shell draws a warm dark frame by default; Lexis is blue --------------------------- */
 html[data-layout="pc"] .pc-window-frame {
@@ -61,6 +70,24 @@ html[data-layout="pc"] .pc-readout { color: var(--text); }
 @media (max-height: 780px) {
   html[data-layout="pc"] #game { gap: 0.4rem; padding-top: 0.4rem; }
   #pc-topbar > h1 { margin-top: 0.8rem; font-size: 1.2rem; }
+}
+
+/* A window too narrow for the Desktop frame (pc.html opened on a phone): the page scrolls and everything stacks. */
+@media (max-width: 759px) {
+  html[data-layout="pc"], html[data-layout="pc"] body { height: auto; overflow: auto; }
+  html[data-layout="pc"] #game { height: auto; overflow: visible; }
+  html[data-layout="pc"] #pc-topbar { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "tools"; padding-right: 0; }
+  html[data-layout="pc"] #pc-topbar > .game-toolbar { justify-content: flex-start; }
+  html[data-layout="pc"] #pc-body { display: block; }
+  html[data-layout="pc"] #pc-stage { overflow: visible; }
+  html[data-layout="pc"] #pc-stage > [id^="planet-"]:not([hidden]) { display: block; height: auto; }
+  html[data-layout="pc"] #pc-stage .planet-cols { display: block; }
+  html[data-layout="pc"] #pc-stage .planet-col { overflow: visible; }
+  html[data-layout="pc"] #pc-hintbar, html[data-layout="pc"] .pc-notebook-search-input { display: none; }
+  html[data-layout="pc"] #pc-stagebar > .planet-tabs { flex: 1 1 100%; flex-wrap: wrap; min-width: 0; }
+  html[data-layout="pc"] #pc-stagebar > .completion { flex-wrap: wrap; }
+  html[data-layout="pc"] #pc-stagebar > * { min-width: 0; max-width: 100%; }
+  html[data-layout="pc"] #pc-stagebar #difficulty-slot fieldset.noyvj-diff-set { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Drag-and-drop support for notebook -> transmit bar (PC only) */
