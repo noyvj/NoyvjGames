@@ -140,40 +140,26 @@ const weeklyReady = new Promise((resolve) => {
   document.head.appendChild(tag);
 });
 
+// Every file is asked for at once, while Pyodide itself downloads, rather than one after another once it is ready.
+const tideText = (url) => fetch(url).then((response) => response.text());
+
 async function main() {
-  const pyodide = await loadPyodide();
+  // game.py imports these (see the list at the top of this file).
+  const modules = Promise.all(TIDE_PY_MODULES.map(async (name) => [name, await tideText(name)]));
+  // Shared Python from shared/: the info page; D-3 / GD-5 run codes and seeds (run_code.py needs seed.py next to it); Z-3d2
+  // the best-run ghost; the Harbor Charter's skill tree rules; FY-D6 the weekly challenge (shared/weekly.js loaded above).
+  const shared = Promise.all(["info_page.py", "seed.py", "run_code.py", "ghost.py", "skill_tree.py", "weekly.py"]
+    .map(async (name) => [name, await tideText("../../shared/" + name)]));
+  // Achievements (ACHIEVEMENTS-SYSTEM-DESIGN.md) and the changelog are handed to game.py as window globals before it runs.
+  const data = Promise.all([tideText("achievements.json"), tideText("changelog.json"), tideText("game.py"),
+    fetch("data/sea_level_pathways.json").then((response) => (response.ok ? response.text() : undefined))]);
+  const [pyodide, moduleFiles, sharedFiles, [achievementsJson, changelogJson, code, seaLevelJson]] =
+    await Promise.all([loadPyodide(), modules, shared, data]);
   window.pyodide = pyodide; // exposed for the save/load bridge below
-  // game.py imports these (see the list at the top of this file); same fetch-then-writeFile pattern as Continuum's ENGINE_MODULES.
-  await Promise.all(TIDE_PY_MODULES.map(async (name) => {
-    const moduleSource = await (await fetch(name)).text();
-    pyodide.FS.writeFile(name, moduleSource, { encoding: "utf8" });
-  }));
-  // Shared info-page widget (see shared/info_page.py) -- written into
-  // Pyodide's virtual filesystem before game.py runs so `import
-  // info_page` resolves normally, same pattern as Continuum's
-  // ENGINE_MODULES loop.
-  const infoPageSource = await (await fetch("../../shared/info_page.py")).text();
-  pyodide.FS.writeFile("info_page.py", infoPageSource, { encoding: "utf8" });
-  // D-3 / GD-5: the shared run-code and seed modules (run_code.py needs seed.py next to it).
-  // Z-3d2: ghost.py is the shared best-run ghost (the graph's faint dashed best-run line is built through it); skill_tree.py holds the Harbor Charter's tree rules.
-  for (const f of ["seed.py", "run_code.py", "ghost.py", "skill_tree.py"]) {
-    const src = await (await fetch("../../shared/" + f)).text();
-    pyodide.FS.writeFile(f, src, { encoding: "utf8" });
-  }
-  // Achievements (ACHIEVEMENTS-SYSTEM-DESIGN.md): fetched alongside
-  // game.py and handed in as a window global before it runs, same
-  // contract SOL's reference integration established -- see
-  // _read_achievements_json() in game.py.
-  const [achievementsJson, changelogJson, code] = await Promise.all([
-    fetch("achievements.json").then((response) => response.text()),
-    fetch("changelog.json").then((response) => response.text()),
-    fetch("game.py").then((response) => response.text()),
-  ]);
+  for (const [name, source] of moduleFiles.concat(sharedFiles)) pyodide.FS.writeFile(name, source, { encoding: "utf8" });
   window.ACHIEVEMENTS_JSON = achievementsJson;
   window.CHANGELOG_JSON = changelogJson;
-  window.SEA_LEVEL_JSON = await fetch("data/sea_level_pathways.json").then((response) => (response.ok ? response.text() : undefined));
-  // FY-D6: the shared weekly challenge (shared/weekly.py, and shared/weekly.js loaded above).
-  pyodide.FS.writeFile("weekly.py", await (await fetch("../../shared/weekly.py")).text(), { encoding: "utf8" });
+  window.SEA_LEVEL_JSON = seaLevelJson;
   await weeklyReady;
   pyodide.runPython("import importlib; importlib.invalidate_caches()"); // files written just now must all be importable
   await pyodide.runPythonAsync(code);
