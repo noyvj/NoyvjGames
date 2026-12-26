@@ -818,6 +818,11 @@
        "n": "HQ3",
        "text": "**Herd: barn-robot parts can be earned again by loading an old save. Should I stop that?** Recommended: yes, keeping every part you already have.",
        "answered": false
+      },
+      {
+       "n": "HQ4",
+       "text": "**Tide: storm surge stops growing after the 20th storm, because only 20 storms are logged. Should it keep growing?** Recommended: no, keep the cap, since it stops long runs becoming unwinnable.",
+       "answered": false
       }
      ]
     }

@@ -693,3 +693,7 @@ Recommended: yes.
 
 Recommended: yes, keeping every part you already have.
 
+### HQ4. Tide: storm surge stops growing after the 20th storm, because only 20 storms are logged. Should it keep growing?
+
+Recommended: no, keep the cap, since it stops long runs becoming unwinnable.
+
