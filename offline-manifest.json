@@ -6234,7 +6234,7 @@
     },
     {
      "path": "games/loop/boot.js",
-     "bytes": 7560,
+     "bytes": 10259,
      "precached": true
     },
     {
@@ -6259,17 +6259,17 @@
     },
     {
      "path": "games/loop/game.py",
-     "bytes": 13917,
+     "bytes": 13861,
      "precached": true
     },
     {
      "path": "games/loop/index.html",
-     "bytes": 54895,
+     "bytes": 55181,
      "precached": true
     },
     {
      "path": "games/loop/loop-bus.js",
-     "bytes": 3349,
+     "bytes": 3409,
      "precached": true
     },
     {
@@ -6354,7 +6354,7 @@
     },
     {
      "path": "games/loop/loop_assist.py",
-     "bytes": 6228,
+     "bytes": 5606,
      "precached": true
     },
     {
@@ -6369,7 +6369,7 @@
     },
     {
      "path": "games/loop/loop_bridge.py",
-     "bytes": 3844,
+     "bytes": 4259,
      "precached": true
     },
     {
@@ -6379,7 +6379,7 @@
     },
     {
      "path": "games/loop/loop_career.py",
-     "bytes": 18319,
+     "bytes": 18275,
      "precached": true
     },
     {
@@ -6390,12 +6390,14 @@
     {
      "path": "games/loop/loop_city.py",
      "bytes": 2969,
-     "precached": true
+     "precached": true,
+     "pack": "more-city"
     },
     {
      "path": "games/loop/loop_crewrules.py",
      "bytes": 7248,
-     "precached": true
+     "precached": true,
+     "pack": "more-rules"
     },
     {
      "path": "games/loop/loop_daily.py",
@@ -6409,7 +6411,7 @@
     },
     {
      "path": "games/loop/loop_franchise.py",
-     "bytes": 3328,
+     "bytes": 3096,
      "precached": true
     },
     {
@@ -6434,27 +6436,27 @@
     },
     {
      "path": "games/loop/loop_juggle.py",
-     "bytes": 13721,
+     "bytes": 13466,
      "precached": true
     },
     {
      "path": "games/loop/loop_lab.py",
-     "bytes": 5213,
+     "bytes": 4931,
      "precached": true
     },
     {
      "path": "games/loop/loop_landfill.py",
-     "bytes": 4525,
+     "bytes": 4293,
      "precached": true
     },
     {
      "path": "games/loop/loop_ledger.py",
-     "bytes": 15951,
+     "bytes": 15991,
      "precached": true
     },
     {
      "path": "games/loop/loop_loading.py",
-     "bytes": 12219,
+     "bytes": 13009,
      "precached": true
     },
     {
@@ -6464,13 +6466,14 @@
     },
     {
      "path": "games/loop/loop_model.py",
-     "bytes": 40727,
+     "bytes": 41814,
      "precached": true
     },
     {
      "path": "games/loop/loop_more.py",
-     "bytes": 10541,
-     "precached": true
+     "bytes": 10791,
+     "precached": true,
+     "pack": "more-engine"
     },
     {
      "path": "games/loop/loop_narrator.py",
@@ -6484,17 +6487,17 @@
     },
     {
      "path": "games/loop/loop_puzzles.py",
-     "bytes": 10668,
+     "bytes": 10520,
      "precached": true
     },
     {
      "path": "games/loop/loop_readouts.py",
-     "bytes": 19395,
+     "bytes": 18859,
      "precached": true
     },
     {
      "path": "games/loop/loop_renderer.py",
-     "bytes": 23315,
+     "bytes": 23314,
      "precached": true
     },
     {
@@ -6504,12 +6507,12 @@
     },
     {
      "path": "games/loop/loop_rules.py",
-     "bytes": 35864,
+     "bytes": 35780,
      "precached": true
     },
     {
      "path": "games/loop/loop_runoptions.py",
-     "bytes": 10635,
+     "bytes": 10403,
      "precached": true
     },
     {
@@ -6519,7 +6522,7 @@
     },
     {
      "path": "games/loop/loop_savegame.py",
-     "bytes": 12997,
+     "bytes": 13300,
      "precached": true
     },
     {
@@ -6529,7 +6532,7 @@
     },
     {
      "path": "games/loop/loop_slots.py",
-     "bytes": 8353,
+     "bytes": 8727,
      "precached": true
     },
     {
@@ -6544,7 +6547,7 @@
     },
     {
      "path": "games/loop/loop_visual_maps.py",
-     "bytes": 21488,
+     "bytes": 21418,
      "precached": true
     },
     {
@@ -6558,19 +6561,27 @@
      "precached": true
     },
     {
-     "path": "games/loop/more-panel.css",
-     "bytes": 3554,
+     "path": "games/loop/modules.json",
+     "bytes": 1003,
      "precached": true
+    },
+    {
+     "path": "games/loop/more-panel.css",
+     "bytes": 3339,
+     "precached": true,
+     "pack": "more-style"
     },
     {
      "path": "games/loop/more-panel.js",
-     "bytes": 7684,
-     "precached": true
+     "bytes": 7638,
+     "precached": true,
+     "pack": "more-panel"
     },
     {
      "path": "games/loop/more.js",
-     "bytes": 12016,
-     "precached": true
+     "bytes": 11957,
+     "precached": true,
+     "pack": "more-tabs"
     },
     {
      "path": "games/loop/pc-config.json",
@@ -6619,7 +6630,7 @@
     },
     {
      "path": "games/loop/pc.html",
-     "bytes": 58411,
+     "bytes": 58697,
      "precached": true
     },
     {
@@ -6639,7 +6650,7 @@
     },
     {
      "path": "games/loop/shortcuts.js",
-     "bytes": 2219,
+     "bytes": 2332,
      "precached": true
     },
     {
@@ -6684,12 +6695,12 @@
     },
     {
      "path": "games/loop/style-6-features.css",
-     "bytes": 21734,
+     "bytes": 21745,
      "precached": true
     },
     {
      "path": "games/loop/style-7-tools.css",
-     "bytes": 13988,
+     "bytes": 14391,
      "precached": true
     },
     {
@@ -7017,7 +7028,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15339953,
+   "bytes": 15344959,
    "bytes_complete": true
   },
   "drift": {
