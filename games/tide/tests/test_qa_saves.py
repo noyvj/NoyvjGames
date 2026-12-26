@@ -115,3 +115,14 @@ def test_odd_shapes_inside_a_save_are_dropped_not_fatal(game_env, patch):
     assert game_env.module.load_state(dict(base, **patch))
     json.dumps(game_env.module.get_state(), allow_nan=False)
     game_env.advance_season()
+
+
+def test_a_town_meeting_wall_that_completes_the_top_tier_counts_like_a_built_one(game_env):
+    game = game_env.module
+    state = game.state
+    top = game.ADAPTATION_TIERS[-1]["threshold"]
+    state.season, state.capacity["adaptation"], state.funds = 6, top - 1, 100
+    assert state.meeting_open() and state.meeting_choose("residents")
+    assert state.current_tier_index() == len(game.ADAPTATION_TIERS) - 1
+    assert state.fortified_in_time_earned and state.maxtier_actions is not None
+    assert any("Adaptation upgraded" in m for m in state.ticker_log)

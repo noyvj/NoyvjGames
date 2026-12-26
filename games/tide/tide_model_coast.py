@@ -395,7 +395,11 @@ class SettlementCoastMixin:
             self.funds += funds
             self.note_spend("Town meeting", -funds)
         self.acidity = max(0.0, self.acidity + acidity)
+        self.max_acidity_ever = max(self.max_acidity_ever, self.acidity)
+        self.max_funds_ever = max(self.max_funds_ever, self.funds)
+        old_tier_index = self.current_tier_index()
         self.capacity["adaptation"] += walls
+        self.note_new_tier(old_tier_index)
         hset(self, "met", self.meeting_number())
         self._log_ticker(f"Town meeting: the town went with {who.lower()}.")
         self._chronicle_event(f"At the town meeting the town chose the plan of {who.lower()}.")

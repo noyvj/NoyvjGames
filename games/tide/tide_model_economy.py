@@ -105,24 +105,28 @@ class SettlementEconomyMixin:
             return False
         old_tier_index = self.current_tier_index() if category == "adaptation" else None
         self.funds -= cost
-        self.note_spend({"output": "Fishing and industry", "reduction": "Acidity reduction", "adaptation": "Walls and wetlands"}[category], cost)  # R4-TI-12
+        self.note_spend(SPEND_NAMES[category], cost)  # R4-TI-12
         self.capacity[category] += 1
         self.buys_now[CATEGORIES.index(category)] += 1  # D-3
         self.season_invested.add(category)  # GD-14
         self.check_goals()  # R4-PI-5
         if category == "adaptation":
-            new_tier_index = self.current_tier_index()
-            if new_tier_index > old_tier_index:
-                self._record_tier_unlock_message(new_tier_index)
-                if new_tier_index == len(ADAPTATION_TIERS) - 1 and self.maxtier_actions is None:
-                    self.maxtier_actions = self.actions_count  # GD-23
-                    self.maxtier_seconds = round(self.active_seconds, 1)
-                if (
-                    new_tier_index == len(ADAPTATION_TIERS) - 1
-                    and flooded_row_count(self.sea_level, self.coastline) == 0
-                ):
-                    self.fortified_in_time_earned = True
+            self.note_new_tier(old_tier_index)
         return True
+
+    def note_new_tier(self, old_tier_index):
+        """After Adaptation capacity has grown (an investment or a town meeting): announce a new tier and keep what
+        reaching the top one records."""
+        new_tier_index = self.current_tier_index()
+        if new_tier_index <= old_tier_index:
+            return
+        self._record_tier_unlock_message(new_tier_index)
+        if new_tier_index == len(ADAPTATION_TIERS) - 1:
+            if self.maxtier_actions is None:
+                self.maxtier_actions = self.actions_count  # GD-23
+                self.maxtier_seconds = round(self.active_seconds, 1)
+            if flooded_row_count(self.sea_level, self.coastline) == 0:
+                self.fortified_in_time_earned = True
 
     def set_output_mix(self, mix):
         """D16: switches which income/acidity mix Output investment uses
