@@ -225,6 +225,7 @@
       ? res.pings_used + " of " + res.budget + " pings" + (res.under_par ? ", under par (" + res.par + ")" : (res.at_par ? ", at par" : ", par was " + res.par)) + "."
       : "Par was " + res.par + ". The transmitters are shown on the board (◎ missed, ✔ found, ✖ wrong).";
     $("result-detail").textContent = detail;
+    $("share-button").hidden = !!A.view.session.seat;   // a two-listener run has no share text
     $("next-line").textContent = A.view.session.type === "daily" ? countdownText() : "";
     var preview = $("share-preview");
     preview.hidden = !A.lastShareText;
@@ -281,7 +282,7 @@
       var enabled = date >= EPOCH && date <= today;
       var cell = el("div", "cal-day" + (enabled ? "" : " off") + (date === today ? " today" : ""));
       cell.setAttribute("data-date", date);
-      var currentMode = (A.view && A.view.session && A.view.session.mode) || "easy";
+      var currentMode = A.view && A.view.session.mode === "hard" ? "hard" : "easy";   // only these two have dailies
       cell.setAttribute("data-mode", currentMode);
       var res = dayStatus(date, currentMode);
       if (res !== "none") cell.setAttribute("data-result", res === "inprogress" ? "in-progress" : res);

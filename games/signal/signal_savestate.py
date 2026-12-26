@@ -4,9 +4,9 @@ import json
 
 import signal_runstate as runstate
 from signal_ledger import backfill, clean_ledger, file_entry, ledger
-from signal_puzzle import daily_puzzle, practice_seed, puzzle_for_seed
+from signal_puzzle import board_for, daily_puzzle, practice_seed, puzzle_for_seed
 from signal_records import (
-    _DEFAULT_SETTINGS, _clean_record, _day_key, _finished, _parse_day_key, _verify_against_puzzle,
+    _DEFAULT_SETTINGS, _clean_cell_list, _clean_record, _day_key, _finished, _parse_day_key, _verify_against_puzzle,
     achievement_ids_earned, compute_stats, evaluate_achievements,
 )
 from signal_rules import (
@@ -88,6 +88,14 @@ def _clean_settings(raw):
     return out
 
 
+# A count past this is a hand edit: huge integers reach the page as BigInt, which its JSON.stringify cannot write.
+MAX_COUNT = 10 ** 9
+
+
+def _is_count(value):
+    return _is_int(value) and 0 <= value <= MAX_COUNT
+
+
 def _clean_practice_stats(raw):
     out = {}
     for key in PRESET_ORDER:
@@ -96,12 +104,12 @@ def _clean_practice_stats(raw):
         played = won = 0
         hist = [0] * budget
         if isinstance(entry, dict):
-            if _is_int(entry.get("played")) and entry["played"] >= 0:
+            if _is_count(entry.get("played")):
                 played = entry["played"]
-            if _is_int(entry.get("won")) and 0 <= entry["won"] <= played:
+            if _is_count(entry.get("won")) and entry["won"] <= played:
                 won = entry["won"]
             h = entry.get("pings_hist")
-            if isinstance(h, list) and len(h) == budget and all(_is_int(x) and x >= 0 for x in h):
+            if isinstance(h, list) and len(h) == budget and all(_is_count(x) for x in h):
                 hist = list(h)
         out[key] = {"played": played, "won": won, "pings_hist": hist}
     return out
@@ -149,6 +157,20 @@ def _recheck_days(days, keys):
     for key in keys:
         if key in days:
             _verify_against_puzzle(days[key], daily_puzzle(*_parse_day_key(key)))
+
+
+def _restore_session(raw):
+    """Before the engine boots, take up the puzzle the save had open, so a reload resumes a practice or archive game
+    (and markers placed before the first ping). A save loaded during play never moves the player."""
+    if runstate._cur is not None or not isinstance(raw, dict):
+        return
+    kind, date, mode = raw.get("type"), raw.get("date"), raw.get("mode")
+    if kind not in ("daily", "archive", "practice") or not isinstance(mode, str) or mode not in PRESETS:
+        return
+    if date is not None and parse_date(date) is None:
+        return
+    marks = _clean_cell_list(raw.get("marks", []), board_for(mode), PRESETS[mode]["k"], True)
+    runstate.S["session"] = {"type": kind, "date": date, "mode": mode, "marks": marks or []}
 
 
 def _recheck_practice(rec):
@@ -211,6 +233,7 @@ def load_state(data):
         runstate.S["onboarding_seen"] = True
     for key, entry in clean_ledger(data.get("ledger")).items():
         file_entry(key, entry)
+    _restore_session(data.get("session"))
     _prune_days()
     backfill()
     evaluate_achievements()

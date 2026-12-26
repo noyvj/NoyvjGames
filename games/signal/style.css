@@ -275,7 +275,7 @@ html[data-high-contrast="true"] .cell-num { color: #fff; text-shadow: 0 0 3px #0
 /* ---- radial menu (mobile long-press) ------------------------------- */
 @media (max-width: 600px) {
   #radial-menu {
-    position: absolute; z-index: 300; display: none; flex-direction: column; gap: 0.4rem;
+    position: fixed; z-index: 300; display: none; flex-direction: column; gap: 0.4rem;
     background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 12px;
     padding: 0.5rem; box-shadow: 0 4px 16px rgba(0,0,0,0.5);
     transition: opacity 0.15s ease;

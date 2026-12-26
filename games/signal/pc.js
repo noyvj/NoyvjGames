@@ -58,13 +58,9 @@ Object.defineProperty(window, "MobileDock", { configurable: true, get() { return
   window.addEventListener("load", function () { document.body.appendChild(preview); });
 
   function updatePreview(cell) {
-    var activeBtn = document.querySelector("#mode-tabs button[aria-pressed='true']");
-    var r = 4;
-    if (activeBtn) {
-      var mode = activeBtn.getAttribute("data-mode-tab");
-      if (mode === "wide") r = 5;
-      else if (mode === "bigsky") r = 6;
-    }
+    var page = window.SignalPage;
+    if (!page || !page.view) return;
+    var r = page.view.board.radius;
     var lines = [];
     for (var d = 0; d <= r; d++) {
       var val = Math.max(0, r - d);
@@ -109,8 +105,8 @@ Object.defineProperty(window, "MobileDock", { configurable: true, get() { return
     if (!preview) {
       preview = document.createElement("div");
       preview.className = "cal-hover-preview";
-      dayEl.appendChild(preview);
     }
+    if (preview.parentNode !== dayEl) dayEl.appendChild(preview);   // follow the pointer from day to day
     var date = dayEl.getAttribute("data-date") || "";
     var mode = (dayEl.getAttribute("data-mode") || "").toLowerCase();
     var result = (dayEl.getAttribute("data-result") || "").toLowerCase();
@@ -151,7 +147,7 @@ Object.defineProperty(window, "MobileDock", { configurable: true, get() { return
 })();
 
 // R4-SIPC-7: Mouse-wheel zoom and drag pan for large boards (PC view)
-(function () {
+window.addEventListener("load", function () {
   var board = document.getElementById("board");
   if (!board) return;
   var wrap = board.parentElement;
@@ -175,9 +171,12 @@ Object.defineProperty(window, "MobileDock", { configurable: true, get() { return
   var s = getScale();
   var x = getX();
   var y = getY();
-  board.style.transform = "translate(" + x + "px, " + y + "px) scale(" + s + ")";
 
+  // The pan is clamped so the board can never be dragged (or restored) out of sight.
   function applyTransform() {
+    var limitX = wrap.clientWidth * s / 2, limitY = wrap.clientHeight * s / 2;
+    x = Math.max(-limitX, Math.min(limitX, x));
+    y = Math.max(-limitY, Math.min(limitY, y));
     board.style.transform = "translate(" + x + "px, " + y + "px) scale(" + s + ")";
   }
 
@@ -188,6 +187,8 @@ Object.defineProperty(window, "MobileDock", { configurable: true, get() { return
     localStorage.setItem(PAN_X_KEY, "0");
     localStorage.setItem(PAN_Y_KEY, "0");
   }
+
+  applyTransform();
 
   // Wheel zoom
   wrap.addEventListener("wheel", function (e) {
@@ -208,11 +209,14 @@ Object.defineProperty(window, "MobileDock", { configurable: true, get() { return
   }, { passive: false });
 
   // Drag pan
-  var dragging = false;
+  var dragging = false, dragged = false;
   var startX, startY, startPanX, startPanY;
   wrap.addEventListener("mousedown", function (e) {
     if (document.documentElement.getAttribute("data-reduced-motion") === "true") return;
-    if (e.button !== 0) return;
+    dragged = false;
+    var A = window.SignalPage;
+    var painting = e.target.closest(".cell") && (e.shiftKey || (A && A.tool === "mark"));   // that drag sweeps markers
+    if (e.button !== 0 || painting) return;
     dragging = true;
     startX = e.clientX;
     startY = e.clientY;
@@ -222,6 +226,8 @@ Object.defineProperty(window, "MobileDock", { configurable: true, get() { return
   });
   document.addEventListener("mousemove", function (e) {
     if (!dragging) return;
+    if (!dragged && Math.abs(e.clientX - startX) + Math.abs(e.clientY - startY) < 6) return;   // a shaky click
+    dragged = true;
     x = startPanX + (e.clientX - startX);
     y = startPanY + (e.clientY - startY);
     applyTransform();
@@ -235,6 +241,12 @@ Object.defineProperty(window, "MobileDock", { configurable: true, get() { return
     }
   });
 
+  wrap.addEventListener("click", function (e) {
+    if (!dragged) return;
+    dragged = false;
+    e.stopPropagation();
+  }, true);
+
   // Recentre key 'R' or double-click
   document.addEventListener("keydown", function (e) {
     if ((e.key === "r" || e.key === "R") && !e.ctrlKey && !e.altKey && !e.metaKey) {
@@ -245,7 +257,7 @@ Object.defineProperty(window, "MobileDock", { configurable: true, get() { return
   wrap.addEventListener("dblclick", function () {
     recentre();
   });
-})();
+});
 
 // R4-SIPC-9: a held mouse button sweeps markers across tiles (Mark tool, or with Shift). The first tile decides whether the
 // stroke places or lifts markers; every change goes through the engine, so it is saved and can be undone.
@@ -309,62 +321,35 @@ Object.defineProperty(window, "MobileDock", { configurable: true, get() { return
     if (stage) stage.appendChild(overlay);
   });
 
-  function getCellCenter(cell) {
-    var rect = cell.getBoundingClientRect();
-    return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
-  }
-
   function updateRuler() {
-    var cursor = document.querySelector("#board .cursor, #board .active, #board .cell[aria-current='true']");
-    if (!cursor) return;
-    var pings = Array.from(document.querySelectorAll("#board .cell:has(.cell-num)"));
-    if (pings.length === 0) return;
-
-    var cRect = getCellCenter(cursor);
-    var board = document.getElementById("board");
-    var n = parseInt(board.style.getPropertyValue("--n") || "9", 10);
-    var cols = n + 1; // includes axis column
-    var cells = Array.from(board.querySelectorAll(".cell"));
-    var cursorIdx = cells.indexOf(cursor);
-    var r1 = Math.floor(cursorIdx / cols);
-    var c1 = cursorIdx % cols;
-    var cursorReading = parseInt(cursor.querySelector(".cell-num")?.textContent || "0", 10);
-
-    var nearest = null;
-    var minDist = Infinity;
-    var diff = 0;
-
-    for (var i = 0; i < pings.length; i++) {
-      var pIdx = cells.indexOf(pings[i]);
-      var r2 = Math.floor(pIdx / cols);
-      var c2 = pIdx % cols;
-      var manhattan = Math.abs(r1 - r2) + Math.abs(c1 - c2);
-      if (manhattan < minDist) {
-        minDist = manhattan;
-        nearest = pings[i];
-        diff = Math.abs(cursorReading - parseInt(pings[i].querySelector(".cell-num")?.textContent || "0", 10));
-      }
-    }
-
+    var from = document.querySelector("#board .cell:hover") || document.querySelector("#board .cell:focus");
+    var page = window.SignalPage;
+    if (!from || !page || !page.view || !overlay.parentNode) return;
+    var r = +from.getAttribute("data-r"), c = +from.getAttribute("data-c");
+    var here = null, nearest = null, best = Infinity;
+    page.view.pings.forEach(function (p) {
+      var d = Math.abs(p.r - r) + Math.abs(p.c - c);
+      if (d === 0) here = p;
+      else if (d < best) { best = d; nearest = p; }
+    });
     if (!nearest) return;
-
-    var nRect = getCellCenter(nearest);
-    overlay.classList.add("active");
-    document.getElementById("ruler-line").setAttribute("x1", cRect.x);
-    document.getElementById("ruler-line").setAttribute("y1", cRect.y);
-    document.getElementById("ruler-line").setAttribute("x2", nRect.x);
-    document.getElementById("ruler-line").setAttribute("y2", nRect.y);
-
-    var label = "d=" + minDist;
-    if (cursorReading !== 0 || parseInt(nearest.querySelector(".cell-num").textContent, 10) !== 0) {
-      label += " | Δ=" + diff;
+    var to = document.querySelector('#board .cell[data-r="' + nearest.r + '"][data-c="' + nearest.c + '"]');
+    var base = overlay.getBoundingClientRect();
+    function centre(cell) {
+      var rect = cell.getBoundingClientRect();
+      return { x: rect.left + rect.width / 2 - base.left, y: rect.top + rect.height / 2 - base.top };
     }
+    var a = centre(from), b = centre(to);
+    var line = document.getElementById("ruler-line");
+    line.setAttribute("x1", a.x); line.setAttribute("y1", a.y);
+    line.setAttribute("x2", b.x); line.setAttribute("y2", b.y);
     var textEl = document.getElementById("ruler-label");
-    textEl.textContent = label;
-    textEl.setAttribute("x", (cRect.x + nRect.x) / 2);
-    textEl.setAttribute("y", (cRect.y + nRect.y) / 2 - 5);
+    textEl.textContent = "d=" + best + (here ? " | \u0394=" + Math.abs(here.v - nearest.v) : "");
+    textEl.setAttribute("x", (a.x + b.x) / 2);
+    textEl.setAttribute("y", (a.y + b.y) / 2 - 5);
     textEl.setAttribute("text-anchor", "middle");
     textEl.setAttribute("dominant-baseline", "middle");
+    overlay.classList.add("active");
   }
 
   document.addEventListener("keydown", function (e) {
@@ -383,46 +368,34 @@ Object.defineProperty(window, "MobileDock", { configurable: true, get() { return
   panel.innerHTML = '<h3>History</h3><div id="hist-streak" class="history-chart"></div><div id="hist-par" class="history-chart"></div>';
 
   function render() {
-    var stateStr = localStorage.getItem("signal:state");
-    if (!stateStr) return;
-    try {
-      var state = JSON.parse(stateStr);
-      var mode = (document.querySelector("#mode-tabs button[aria-pressed='true']") || {}).getAttribute("data-mode-tab") || "easy";
-      var days = state.days || {};
-      var showStreaks = !!(state.settings && state.settings.show_streaks);
-      var streak = 0;
-      var counting = true;
-      var parBars = "";
-
-      // Newest day first; a day counts as won/lost when its record for this mode is finished.
-      for (var i = 0; i < 7; i++) {
-        var d = new Date();
-        d.setDate(d.getDate() - i);
-        var ds = d.toISOString().split("T")[0];
-        var rec = days[ds + ":" + mode];
-        var res = rec && rec.kind === "daily" ? rec.result : null;
-        if (counting) {
-          if (res === "won") streak++; else if (res === "lost") counting = false;
-        }
-        var cls = res === "won" ? "won" : res === "lost" ? "lost" : "empty";
-        var word = res === "won" ? "won" : res === "lost" ? "not solved" : "not played";
-        parBars += '<span class="hist-bar ' + cls + '" title="' + ds + ": " + word + '"></span>';
-      }
-
-      document.getElementById("hist-streak").textContent = showStreaks ? "Daily run: " + streak + " won in a row" : "Last seven days (each bar is one daily puzzle)";
-      document.getElementById("hist-par").innerHTML = parBars;
-    } catch(e) {}
+    var A = window.SignalPage;
+    var state = A && A.currentState;
+    var mode = A && A.view && A.view.session.mode === "hard" ? "hard" : "easy";
+    var days = (state && state.days) || {};
+    var showStreaks = !!(state && state.settings && state.settings.show_streaks);
+    var bars = "";
+    for (var i = 6; i >= 0; i--) {   // oldest first, today last
+      var ds = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10);
+      var rec = days[ds + ":" + mode];
+      var res = rec && rec.kind === "daily" ? rec.result : null;
+      var cls = res === "won" ? "won" : res === "lost" ? "lost" : "empty";
+      var word = res === "won" ? "won" : res === "lost" ? "not solved" : "not played";
+      bars += '<span class="hist-bar ' + cls + '" title="' + ds + ": " + word + '"></span>';
+    }
+    var stats = state && state.stats && state.stats[mode];
+    document.getElementById("hist-streak").textContent = showStreaks && stats
+      ? "Daily run: " + stats.streak + " won in a row" : "Last seven days (each bar is one daily puzzle)";
+    document.getElementById("hist-par").innerHTML = bars;
   }
 
   window.addEventListener("load", function () {
     var side = document.getElementById("pc-side") || document.querySelector("#pc-body");
-    if (side) side.appendChild(panel);
+    var line = document.getElementById("session-line");
+    if (!side || !line) return;
+    side.appendChild(panel);
     render();
-    
-    // Update when mode tabs change
-    document.addEventListener("click", function(e) {
-      if (e.target.closest("[data-mode-tab]")) render();
-    });
+    // renderStatus() rewrites the session line on every answer, after the state has been stored.
+    new MutationObserver(render).observe(line, { childList: true });
   });
 })();
 
