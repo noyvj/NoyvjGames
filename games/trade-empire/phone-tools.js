@@ -1,5 +1,5 @@
-/* Trade Empire on a phone (the Classic page, up to 640px wide): the tools a thumb uses. Everything it adds is
-   hidden on wider screens by phone.css, and the Desktop page is left alone. */
+/* Trade Empire on a phone (the Classic page, up to 640px wide): the tools a thumb uses. index.html fetches this file only
+   at that width (now, or when a wider window is narrowed). Everything it adds is hidden on wider screens by phone.css. */
 (function () {
   "use strict";
   var ui = window.TradeUI, chart = window.TradeChart;
@@ -77,14 +77,6 @@
     figure("#te-card-need", snap.nextNeed ? snap.nextNeed.colony + " needs " + snap.nextNeed.good + " (" + snap.nextNeed.pct + "% met)" :
       "Every need is met");
   });
-
-  /* ---- R4-TEMO-6: double-tap a colony to centre it (pinching is in chart.js; + and - do the same) ---- */
-  chart.on.doubleNode = function (id) {
-    ui.setStart(null);
-    ui.closeSheet();
-    chart.centreOn([id], 2);
-    ui.say("Centred on " + ui.colonyName(id));
-  };
 
   /* ---- R4-TEMO-7: half-asleep mode: one big card for the idle ship whose next run is worth most ---- */
   var sleep = ui.el("div", "te-sleep", "te-sleep");
