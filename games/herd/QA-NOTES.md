@@ -41,3 +41,5 @@
 ## FY-29 balance values
 - Listed in `NOTES.md`, "Balance values chosen". One was broken: the poultry-only medals (0, 100, 200) were all won by
   one bird. Now 200, 320, 400; the numbers in `test_modes.py` moved with them and two play-through tests were added.
+- Limit: this holds without the free extras. With golden cows, policy cash and feed blends one bird can still take gold,
+  so fully tying the medal to the flock would need a rule change (owner question, not made).

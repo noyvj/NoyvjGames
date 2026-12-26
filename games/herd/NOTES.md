@@ -1829,7 +1829,12 @@ The owner asked for these to be chosen and reported afterwards. Code names are t
 | `EFFORT`, `ROBOTS` cost | 5, 5 to 20 parts | More to do: points to spread on farm visits; barn robots (one part a round) |
 
 Fixed: the flock medals were all below the 300 funds a farm opens with, so one bird and 20 presses of Advance won
-gold. Gold now needs a real flock (12 birds with 5 Biofilters scores 417) or the free extras; earned medals are kept.
+gold. With no free extras, gold now needs a real flock and the Heritage Flock perk (12 birds with 5 Biofilters scores
+417, one bird 312), and a farm that had to certify first tops out near 210, which is bronze. Earned medals are kept.
+
+Still open after the change (no number fixes it): the free extras are not tied to the flock. With golden cows, policy
+cash and feed blends (which compound on the 300 opening funds), one bird can still take gold (402 to 692 in a
+simulation). Closing that would need a rule change.
 
 Worth knowing, not changed: golden cows and policy cash make `cap_profit` gold reachable with four cows and waiting,
 and three levels of Family Savings (+225 funds) make both funds medals much easier.

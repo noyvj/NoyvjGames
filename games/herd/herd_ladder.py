@@ -20,8 +20,8 @@ CAP_LIMIT = 15.0
 CAP_WINDOW = 20
 CAP_FUNDS = {1: 350.0, 2: 430.0, 3: 500.0}
 FLOCK_WINDOW = 20
-# A farm opens with 300 funds, so the flock has to add to that: one bird and nothing else is worth bronze (a certified
-# start) or at most silver-minus (a Heritage Flock start). Gold takes a bigger flock with Biofilters, or the free extras.
+# A farm opens with 300 funds, so the flock has to add to that: with no free extras one bird is worth bronze (206 on a
+# certified start, 312 on a Heritage Flock start). The free extras (golden cows, policy cash, feed blends) lift every farm.
 FLOCK_SCORE = {1: 200.0, 2: 320.0, 3: 400.0}
 
 CHALLENGES = [
