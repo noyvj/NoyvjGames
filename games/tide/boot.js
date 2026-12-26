@@ -49,21 +49,10 @@ const TIDE_PY_MODULES = [
   "tide_radio.py",
   "tide_friend.py",
   "tide_warden.py",
-  "tide_bench.py",
-  "tide_puzzles.py",
-  "tide_beach.py",
   "tide_residents.py",
-  "tide_lens.py",
   "tide_routine.py",
-  "tide_flags.py",
-  "tide_gears.py",
   "tide_rescue.py",
-  "tide_mystery.py",
   "tide_wreck.py",
-  "tide_charts.py",
-  "tide_boatyard.py",
-  "tide_section.py",
-  "tide_coast3d.py",
   "tide_weekly.py",
   "tide_renderer.py",
   "tide_loading.py",
@@ -72,6 +61,55 @@ const TIDE_PY_MODULES = [
   "tide_watch.py",
   "tide_views.py",
 ];
+
+// LZ-4: the puzzle shed, two harbour views and the specimen jars' facts are lazy packs (modules.json), fetched the first
+// time their group is opened. coast-build.js fetches the phone layout the same way on a phone-sized screen.
+const TIDE_GROUP_PACKS = {
+  puzzles: ["puzzle-bench", "puzzle-acid", "puzzle-beach", "puzzle-lens", "puzzle-flags", "puzzle-gears", "puzzle-mystery",
+    "puzzle-charts"],
+  views: ["view-section", "view-coast3d"],
+  shelves: ["shelf-specimens", "shelf-boatyard"],
+};
+
+function tideCall(name, ...args) {
+  const fn = window.pyodide.globals.get(name);
+  try { return fn(...args); } finally { fn.destroy(); }
+}
+
+// Silent when it works; a failure shows the loader's own card with "Try again". A loaded pack joins the running game
+// (adopt_part in game.py) and its panels are drawn. Asking twice is harmless.
+function tideLoadPart(id) {
+  return NoyvjPacks.load(id, { ui: false }).catch(() => NoyvjPacks.load(id)).then((got) => {
+    const pack = NoyvjPacks.info(id);
+    if (pack.kind === "json") window.SPECIMENS_JSON = JSON.stringify(got); // tide_shelves.py reads it from here
+    else if (!tideCall("adopt_part", pack.url.replace(/\.py$/, ""))) throw new Error("pack not adopted: " + id);
+    tideCall("render_harbour");
+  });
+}
+
+async function tideOpenGroup(group, ids) {
+  if (!window.NoyvjPacks || group.dataset.loaded) return;
+  let wait = group.querySelector(".harbour-wait");
+  if (!wait) {
+    wait = document.createElement("p");
+    wait.className = "comparison-message harbour-wait";
+    wait.setAttribute("role", "status");
+    group.querySelector("summary").after(wait);
+  }
+  wait.textContent = "Opening\u2026";
+  const results = await Promise.allSettled(ids.map(tideLoadPart));
+  if (results.every((result) => result.status === "fulfilled")) {
+    group.dataset.loaded = "true";
+    wait.remove();
+  } else {
+    wait.textContent = "Some of this could not be loaded. Close this section and open it again to try again.";
+  }
+}
+
+document.addEventListener("toggle", (event) => {
+  const match = /^harbour-group-(puzzles|views|shelves)$/.exec(event.target.id || "");
+  if (match && event.target.open) tideOpenGroup(event.target, TIDE_GROUP_PACKS[match[1]]);
+}, true);
 
 // AN-17: the difficulty choice (shared/difficulty.js). Page only: the settlement, scores and achievements are the same on
 // all three. Harder Lag stays its own switch, since it changes a rule.
@@ -133,7 +171,6 @@ async function main() {
   ]);
   window.ACHIEVEMENTS_JSON = achievementsJson;
   window.CHANGELOG_JSON = changelogJson;
-  window.SPECIMENS_JSON = await fetch("data/specimens.json").then((response) => (response.ok ? response.text() : undefined));
   window.SEA_LEVEL_JSON = await fetch("data/sea_level_pathways.json").then((response) => (response.ok ? response.text() : undefined));
   // FY-D6: the shared weekly challenge (shared/weekly.py, and shared/weekly.js loaded above).
   pyodide.FS.writeFile("weekly.py", await (await fetch("../../shared/weekly.py")).text(), { encoding: "utf8" });

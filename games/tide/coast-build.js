@@ -131,6 +131,16 @@
     refresh: refresh,
   };
 
+  // LZ-4: the phone layout (phone.js, a pack in modules.json) is only fetched on a phone-sized screen.
+  if (!isPc && phoneQuery && window.NoyvjPacks) {
+    const wantPhone = () => {
+      if (!phoneQuery.matches) return;
+      window.NoyvjPacks.load("phone-layout", { ui: false }).catch(() => window.NoyvjPacks.load("phone-layout")).catch(() => {});
+    };
+    wantPhone();
+    if (phoneQuery.addEventListener) phoneQuery.addEventListener("change", wantPhone);
+  }
+
   if (!isPc || !grid) return;
 
   // ---- Desktop: the map you edit (R4-TIPC-1) ------------------------------------------------------------------

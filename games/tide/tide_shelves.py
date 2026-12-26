@@ -1,5 +1,5 @@
 """The shelves: Specimen Jars (R4-PI-3). Creatures appear as the ocean changes, never by luck, and each jar stays on the
-shelf in this browser. Facts come from data/specimens.json (WoRMS and Wikipedia, dated); the page can read the latest
+shelf in this browser. Facts come from data/specimens.json (WoRMS and Wikipedia, dated; a lazy pack, LZ-4); the page can read the latest
 Wikipedia summary on request (harbour.js)."""
 
 import json
@@ -15,6 +15,12 @@ _PLAN = (
     ("acid", 2), ("season", 2), ("acid", 4), ("sea", 10), ("season", 4), ("acid", 6), ("sea", 20), ("season", 6),
     ("acid", 8), ("sea", 30), ("season", 8), ("acid", 10), ("sea", 40), ("season", 10), ("acid", 12), ("sea", 50),
     ("season", 13), ("acid", 15), ("sea", 60), ("season", 16), ("acid", 18), ("sea", 70), ("season", 20), ("acid", 24),
+)
+# The WoRMS ids of the 24 creatures, in the same order: jars are collected from these, so the facts file can wait.
+JAR_KEYS = (
+    "141887", "342218", "325299", "127165", "127338", "126556", "126393", "127374", "126733", "281482", "342082",
+    "259252", "135311", "135282", "105824", "105831", "105842", "217438", "126545", "137250", "266010", "249751",
+    "1047485", "126343"
 )
 _ui = {"open": ""}
 
@@ -40,7 +46,10 @@ _data = None
 def specimens():
     global _data
     if _data is None:
-        _data = load_specimens()
+        data = load_specimens()
+        if not data["specimens"]:
+            return data  # not fetched yet (LZ-4: the shelves fetch it): ask again next time
+        _data = data
     return _data
 
 
@@ -59,9 +68,9 @@ def condition_words(kind, level):
 
 def collect_jars(state):
     """Called on every redraw: bottles any creature whose change has happened."""
-    for entry, (kind, level) in zip(specimens()["specimens"], _PLAN):
+    for key, (kind, level) in zip(JAR_KEYS, _PLAN):
         if measure(state, kind) >= level:
-            keep_add("jars", jar_key(entry))
+            keep_add("jars", key)
 
 
 def jar_detail(entry, read):
@@ -83,6 +92,8 @@ def jar_detail(entry, read):
 
 def jars_body(state):
     data = specimens()
+    if not data["specimens"]:
+        return note("The jar labels are not here yet. Close this section and open it again to fetch them.")
     have = keep_ids("jars")
     jars = []
     detail = ""

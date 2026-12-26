@@ -14,8 +14,36 @@ GROUPS = (
     ("shelves", "Shelves and collections"),
     ("views", "Harbour views"),
 )
-_built = {"html": {}}
+_built = {"html": {}, "panels": {}}
+# The order of the panels that come from lazy packs (LZ-4, modules.json); the others keep the order they registered in.
+PANEL_ORDER = ("bench", "acid", "drain", "salvage", "saboteur", "lens", "flags", "gears", "mystery", "charts", "boatyard", "cutaway", "coast3d")
 DECORATORS = []  # functions run after the panels, for marks on other parts of the page (fog, chart look)
+
+
+def _panel(sid, entry):
+    panel = document.createElement("details")
+    panel.id = f"hb-{sid}"
+    panel.className = "harbour-panel"
+    panel.innerHTML = f'<summary>{entry["title"]}</summary><p class="comparison-message">{entry["blurb"]}</p>'
+    body = document.createElement("div")
+    body.id = f"hb-{sid}-body"
+    panel.appendChild(body)
+    return panel
+
+
+def _fill_groups():
+    """Adds the panels that are not on the page yet: all of them at first, then a lazy pack's when it has loaded."""
+    for group_id, _title in GROUPS:
+        sids = [sid for sid, entry in SECTIONS.items() if entry["group"] == group_id]
+        missing = [sid for sid in sids if sid not in _built["panels"]]
+        if not missing:
+            continue
+        group = document.getElementById(f"harbour-group-{group_id}")
+        for sid in missing:
+            _built["panels"][sid] = _panel(sid, SECTIONS[sid])
+        # Appending in the fixed order also moves panels already there, so packs may arrive in any order.
+        for sid in sorted(sids, key=lambda s: PANEL_ORDER.index(s) if s in PANEL_ORDER else -1):  # a stable sort
+            group.appendChild(_built["panels"][sid])
 
 
 def _ensure():
@@ -24,6 +52,7 @@ def _ensure():
         return None
     if container.getAttribute("data-built") != "true":  # never compare elements with `is`: each lookup is a new proxy
         _built["html"] = {}
+        _built["panels"] = {}
         container.setAttribute("data-built", "true")
         container.innerHTML = ""
         for group_id, group_title in GROUPS:
@@ -31,18 +60,8 @@ def _ensure():
             group.id = f"harbour-group-{group_id}"
             group.className = "section harbour-group"
             group.innerHTML = f"<summary>{group_title}</summary>"
-            for sid, entry in SECTIONS.items():
-                if entry["group"] != group_id:
-                    continue
-                panel = document.createElement("details")
-                panel.id = f"hb-{sid}"
-                panel.className = "harbour-panel"
-                panel.innerHTML = f'<summary>{entry["title"]}</summary><p class="comparison-message">{entry["blurb"]}</p>'
-                body = document.createElement("div")
-                body.id = f"hb-{sid}-body"
-                panel.appendChild(body)
-                group.appendChild(panel)
             container.appendChild(group)
+    _fill_groups()
     return container
 
 
