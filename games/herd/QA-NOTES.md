@@ -43,3 +43,7 @@
   one bird. Now 200, 320, 400; the numbers in `test_modes.py` moved with them and two play-through tests were added.
 - Limit: this holds without the free extras. With golden cows, policy cash and feed blends one bird can still take gold,
   so fully tying the medal to the flock would need a rule change (owner question, not made).
+
+## Final check (2026-12-27)
+- After merging main: all Herd tests pass (929, browser ones included), shared Herd tests pass, and a sweep that pressed
+  every visible button on both layouts at 360 and 1440 wide found no page errors or sideways overflow.
