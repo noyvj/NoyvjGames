@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "game": "herd",
+  "packs": [
+    {"id": "ranch-week", "label": "Ranch of the Week", "kind": "python", "url": "herd_week.py", "bytes": 14187, "modes": "Ranch of the Week panel"},
+    {"id": "more-style", "label": "More to do: style", "kind": "css", "url": "more-panel.css", "bytes": 3708, "modes": "More to do panel"},
+    {"id": "more-panel", "label": "More to do: panel", "kind": "script", "url": "more-panel.js", "bytes": 7534, "modes": "More to do panel"},
+    {"id": "more-tabs", "label": "More to do", "kind": "script", "url": "more.js", "bytes": 13723, "modes": "More to do panel", "needs": ["more-style", "more-panel"]}
+  ]
+}

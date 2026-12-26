@@ -625,3 +625,7 @@ button.primary:active {
     animation: none;
   }
 }
+
+/* LZ-4: the More to do button before its panel (and more-panel.css) is loaded. */
+#more-stub { display: flex; justify-content: center; margin: 0 0 8px; width: 100%; }
+#more-stub button { min-height: 44px; width: auto; flex: 1 1 130px; margin: 0; }

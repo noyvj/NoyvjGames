@@ -15,7 +15,7 @@ def week(game_env, monkeypatch):
     import herd_week
 
     monkeypatch.setattr(herd_week, "week_today", lambda: MONDAY)
-    herd_week.render_week()
+    herd_week.mount()  # LZ-4: what boot.js does when the panel is first opened
     return herd_week
 
 

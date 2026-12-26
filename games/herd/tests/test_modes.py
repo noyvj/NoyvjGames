@@ -265,14 +265,35 @@ def test_poultry_only_medal_from_the_round_20_score(game_env):
     farm.poultry_size = 20
     farm.round_number = 21
     farm.methane_history = [0.0] * 20 + [30.0]
-    farm.funds_history = [100.0] * 20 + [330.0]
-    assert m.challenge_status("poultry_only")["medal"] == 3  # 330 - 2 * 30 = 270
-    farm.funds_history[20] = 190.0
+    farm.funds_history = [100.0] * 20 + [470.0]
+    assert m.challenge_status("poultry_only")["medal"] == 3  # 470 - 2 * 30 = 410
+    farm.funds_history[20] = 390.0
     assert m.challenge_status("poultry_only")["medal"] == 2
-    farm.funds_history[20] = 70.0
+    farm.funds_history[20] = 270.0
     assert m.challenge_status("poultry_only")["medal"] == 1
-    farm.funds_history[20] = 10.0
+    farm.funds_history[20] = 190.0
     assert m.challenge_status("poultry_only")["medal"] == 0
+
+
+def _play_flock(game_env, birds, biofilters):
+    m = game_env.module
+    m.runstate.legacy_perks = {"heritage_flock": 1}
+    farm = game_env.farm
+    for _ in range(birds):
+        assert farm.grow_poultry()
+    for _ in range(biofilters):
+        assert farm.invest_poultry("biofilter")
+    for _ in range(20):
+        farm.advance_round()
+    return m.challenge_status("poultry_only")["medal"]
+
+
+def test_one_bird_and_waiting_does_not_win_gold(game_env):
+    assert _play_flock(game_env, 1, 0) == 1
+
+
+def test_poultry_gold_can_be_won_by_playing_the_flock(game_env):
+    assert _play_flock(game_env, 12, 5) == 3
 
 
 def test_medals_are_kept_for_good_and_a_save_can_only_add(game_env):

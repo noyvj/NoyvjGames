@@ -322,20 +322,29 @@ def _seed_achievement_toast_baseline():
     _story_reach_all(runstate._achievements_seen_ids)  # W1: a loaded save's earned chapters come back too
 
 
-def _display_achievement_toast(message):
-    toast = document.getElementById("achievement-toast")
-    text = document.getElementById("achievement-toast-text")
-    text.innerText = message
+# The newest message shown in each toast: an earlier message's timer must not hide a later one.
+_toast_serial = {}
+
+
+def _show_toast(toast_id, message, milliseconds):
+    toast = document.getElementById(toast_id)
+    document.getElementById(toast_id + "-text").innerText = message
     toast.hidden = False
     toast.classList.add("visible")
+    serial = _toast_serial[toast_id] = _toast_serial.get(toast_id, 0) + 1
 
     def _hide(*args):
-        toast.hidden = True
-        toast.classList.remove("visible")
+        if _toast_serial[toast_id] == serial:
+            toast.hidden = True
+            toast.classList.remove("visible")
         proxy.destroy()
 
     proxy = create_proxy(_hide)
-    setTimeout(proxy, 4000)
+    setTimeout(proxy, milliseconds)
+
+
+def _display_achievement_toast(message):
+    _show_toast("achievement-toast", message, 4000)
 
 
 def _story_reach_all(earned_ids):
@@ -401,19 +410,7 @@ _MILESTONE_CALLOUT_MESSAGES = {
 
 
 def _display_milestone_toast(message):
-    toast = document.getElementById("milestone-toast")
-    text = document.getElementById("milestone-toast-text")
-    text.innerText = message
-    toast.hidden = False
-    toast.classList.add("visible")
-
-    def _hide(*args):
-        toast.hidden = True
-        toast.classList.remove("visible")
-        proxy.destroy()
-
-    proxy = create_proxy(_hide)
-    setTimeout(proxy, 5000)
+    _show_toast("milestone-toast", message, 5000)
 
 
 def _check_milestone_callout(prefix=""):

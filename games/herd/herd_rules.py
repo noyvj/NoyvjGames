@@ -266,7 +266,6 @@ LEVER_LABELS = {
 # F-19 -- bulk buying: Grow Herd and the three decoupling levers can be bought in steps
 # of 1, 5 or as many as the funds (and the regional cap) allow, capped at BULK_MAX_UNITS
 # so one click can never loop for long.
-BULK_MODES = (1, 5, "max")
 BULK_MAX_UNITS = 50
 
 # GF-18 -- undo the last round: once per game, and it costs funds.

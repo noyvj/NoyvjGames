@@ -192,6 +192,7 @@ def _load_policy_fields(data):
         for entry in history[-POLICY_HISTORY_MAX:]:
             if (
                 isinstance(entry, (list, tuple)) and len(entry) == 3 and _is_finite_number(entry[0])
+                and isinstance(entry[1], str) and isinstance(entry[2], str)
                 and entry[1] in POLICY_OPTIONS and entry[2] in POLICY_OPTIONS and entry[1] != entry[2]
             ):
                 runstate.farm.policy_history.append([max(1, int(entry[0])), entry[1], entry[2]])
@@ -268,7 +269,7 @@ def _load_progress_fields(data):
     if isinstance(log, list):
         for entry in log[-LEVER_LOG_MAX:]:
             if (
-                isinstance(entry, (list, tuple)) and len(entry) == 3 and entry[1] in LEVER_LABELS
+                isinstance(entry, (list, tuple)) and len(entry) == 3 and isinstance(entry[1], str) and entry[1] in LEVER_LABELS
                 and isinstance(entry[0], (int, float)) and not isinstance(entry[0], bool)
                 and isinstance(entry[2], (int, float)) and not isinstance(entry[2], bool)
                 and entry[0] == entry[0] and entry[2] == entry[2]
@@ -321,6 +322,9 @@ SAVE_NUMBER_FIELDS = {
     "max_pressure_fraction_seen": ("Worst pressure seen", 0, False, 0.0),
 }
 RECOVERY_MAX_REASONS = 6
+# Upper limits for a hand-edited save: counts (whole numbers) and amounts. No real farm gets near either.
+SAVE_COUNT_MAX = 100_000
+SAVE_AMOUNT_MAX = 1e12
 
 
 def _shown(value):
@@ -336,6 +340,8 @@ def _number_problem(label, value, minimum, whole):
         return f"{label} should be a whole number, but the save has {_shown(value)}."
     if minimum is not None and value < minimum:
         return f"{label} should be {minimum} or more, but the save has {_shown(value)}."
+    if abs(value) > (SAVE_COUNT_MAX if whole else SAVE_AMOUNT_MAX):
+        return f"{label} is far too big: the save has {_shown(value)}."
     return None
 
 
@@ -361,7 +367,8 @@ def check_save(data):
                     problems.append((f"decoupling_investment.{measure}", reason))
     history = data.get("methane_history")
     if "methane_history" in data and (
-        not isinstance(history, list) or not history or not all(_is_finite_number(v) for v in history)
+        not isinstance(history, list) or not history
+        or not all(_is_finite_number(v) and abs(v) <= SAVE_AMOUNT_MAX for v in history)
     ):
         problems.append(("methane_history", "The methane history should be a list of numbers, but the save has something else."))
     return problems

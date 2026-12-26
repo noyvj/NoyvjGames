@@ -5,6 +5,7 @@ the shared `shared/comparison_chart.py` component's `bar_comparison_svg()`
 -- the same module Grid's own C15/global-comparison line and Continuum's
 K13 "vs. history" chart also now share.
 """
+import re
 
 
 def test_fresh_farm_renders_a_bar_chart_with_both_values(game_env):
@@ -29,3 +30,12 @@ def test_chart_is_wired_into_render(game_env):
     html = game_env.elements["real-world-comparison-chart"].innerHTML
     assert "<svg" in html
     assert "comparison-bar-svg" in html
+
+
+def test_both_bars_fit_inside_the_chart(game_env):
+    game_env.invest_decoupling("feed")
+    svg = game_env.module.real_world_comparison_chart_svg()
+    height = float(re.search(r'viewBox="0 0 220 (\d+)"', svg).group(1))
+    bottoms = [float(y) + float(h) for y, h in re.findall(r'<rect [^>]*?y="([\d.]+)"[^>]*?height="([\d.]+)"', svg)]
+    assert len(bottoms) == 2 and max(bottoms) <= height
+
