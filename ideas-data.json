@@ -803,6 +803,21 @@
        "n": "CR1",
        "text": "**Chronicle: the world mosaic is built as one map. Should I now add the maps of different eras you asked for?** Recommended: yes, a few broad eras with the same simple coloured shapes and no borders, filled by the puzzles you have already solved.",
        "answered": false
+      },
+      {
+       "n": "HQ1",
+       "text": "**Herd: with the free extras (golden cows, policy cash, feed blends), one bird can still win the flock gold medal. Should I change the rule so the extras do not count towards it?** Recommended: yes, so the medal reflects the flock you built. Medals already earned stay.",
+       "answered": false
+      },
+      {
+       "n": "HQ2",
+       "text": "**Herd: the \"buy 2 cows\" event counts as one purchase, so one cow counts as bought in round 1. Should I fix it?** Recommended: yes.",
+       "answered": false
+      },
+      {
+       "n": "HQ3",
+       "text": "**Herd: barn-robot parts can be earned again by loading an old save. Should I stop that?** Recommended: yes, keeping every part you already have.",
+       "answered": false
       }
      ]
     }

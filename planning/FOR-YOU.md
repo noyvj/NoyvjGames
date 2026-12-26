@@ -681,3 +681,15 @@ Recommended: yes.
 
 Recommended: yes, a few broad eras with the same simple coloured shapes and no borders, filled by the puzzles you have already solved.
 
+### HQ1. Herd: with the free extras (golden cows, policy cash, feed blends), one bird can still win the flock gold medal. Should I change the rule so the extras do not count towards it?
+
+Recommended: yes, so the medal reflects the flock you built. Medals already earned stay.
+
+### HQ2. Herd: the "buy 2 cows" event counts as one purchase, so one cow counts as bought in round 1. Should I fix it?
+
+Recommended: yes.
+
+### HQ3. Herd: barn-robot parts can be earned again by loading an old save. Should I stop that?
+
+Recommended: yes, keeping every part you already have.
+
