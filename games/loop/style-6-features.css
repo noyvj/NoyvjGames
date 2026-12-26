@@ -289,7 +289,7 @@ html[data-reduced-motion="true"] .loop-ring-node.backed-up { animation: none; }
   /* The floating story and light/dark pills sit above the dock instead of on it. */
   body.loop-tabs #story-toggle { bottom: calc(118px + 0.4rem); }
   body.loop-tabs #theme-toggle-floating { bottom: calc(118px + 3.2rem) !important; }
-  body.loop-tabs .achievement-toast { bottom: 126px; }
+  body.loop-tabs .achievement-toast { top: auto; bottom: 126px; }
   body.loop-tabs[data-loop-active="chain"]:not(:has(#tutorial-overlay:not([hidden]))) [data-loop-tab]:not([data-loop-tab="chain"]),
   body.loop-tabs[data-loop-active="invest"]:not(:has(#tutorial-overlay:not([hidden]))) [data-loop-tab]:not([data-loop-tab="invest"]),
   body.loop-tabs[data-loop-active="stats"]:not(:has(#tutorial-overlay:not([hidden]))) [data-loop-tab]:not([data-loop-tab="stats"]) {

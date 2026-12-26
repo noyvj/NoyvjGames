@@ -9,6 +9,7 @@ from pyodide.ffi import create_proxy
 
 import loop_daily
 import loop_runstate as runstate
+from loop_bridge import _element
 from loop_career import career_puzzles
 from loop_model import ChainState
 from loop_planner import plan_clear
@@ -137,15 +138,6 @@ def levels_view():
     return {"levels": levels, "state": {"done": done, "best": best}}
 
 
-def _element(tag, class_name, element_id, text=""):
-    item = document.createElement(tag)
-    item.className = class_name
-    item.id = element_id
-    if text:
-        item.innerText = text
-    return item
-
-
 def queue_text(overflow):
     """GH-8: one dot for every two units waiting behind a cap, twelve at most."""
     return "\u25cf" * min(12, int((overflow + 1) // 2))
@@ -183,25 +175,25 @@ def render_factory():
 def build_puzzle_bar(on_retry, on_leave, on_widen):
     bar = document.getElementById("puzzle-bar")
     bar.innerHTML = ""
-    bar.appendChild(_element("p", "comparison-message", "puzzle-goal"))
-    progress = _element("p", "comparison-message", "puzzle-progress")
+    bar.appendChild(_element("p", "", "comparison-message", "puzzle-goal"))
+    progress = _element("p", "", "comparison-message", "puzzle-progress")
     progress.setAttribute("role", "status")
     bar.appendChild(progress)
-    factory = _element("div", "factory-floor", "puzzle-factory")
+    factory = _element("div", "", "factory-floor", "puzzle-factory")
     for measure in CIRCULARITY_INVESTMENTS:
-        row = _element("div", "factory-row", f"factory-{measure}-row")
-        row.appendChild(_element("span", "factory-text", f"factory-{measure}-text"))
-        queue = _element("span", "factory-queue", f"factory-{measure}-queue")
+        row = _element("div", "", "factory-row", f"factory-{measure}-row")
+        row.appendChild(_element("span", "", "factory-text", f"factory-{measure}-text"))
+        queue = _element("span", "", "factory-queue", f"factory-{measure}-queue")
         queue.setAttribute("aria-hidden", "true")
         row.appendChild(queue)
-        widen = _element("button", "secondary goods-category-button", f"factory-{measure}-widen")
+        widen = _element("button", "", "secondary goods-category-button", f"factory-{measure}-widen")
         widen.setAttribute("type", "button")
         widen.addEventListener("click", create_proxy(on_widen(measure)))
         row.appendChild(widen)
         factory.appendChild(row)
     bar.appendChild(factory)
     for element_id, text, handler in (("puzzle-retry-button", "Retry", on_retry), ("puzzle-leave-button", "Back to my chain", on_leave)):
-        button = _element("button", "secondary goods-category-button", element_id, text)
+        button = _element("button", text, "secondary goods-category-button", element_id)
         button.setAttribute("type", "button")
         button.addEventListener("click", create_proxy(handler))
         bar.appendChild(button)

@@ -1,6 +1,20 @@
-"""Browser bridges (window, LoopSettings getters, haptics, clipboard, confirm dialog): all optional, all safe under pytest."""
+"""Browser bridges (window, LoopSettings getters, haptics, clipboard, confirm dialog), all optional and safe under
+pytest, and the one element builder."""
 
+from js import document
 from pyodide.ffi import create_proxy
+
+
+def _element(tag, text="", class_name=None, element_id=None):
+    """A new page element with its words, class and id (for the panels that build themselves)."""
+    item = document.createElement(tag)
+    if element_id:
+        item.id = element_id
+    if class_name:
+        item.className = class_name
+    if text:
+        item.innerText = text
+    return item
 
 
 def _copy_to_clipboard(text):

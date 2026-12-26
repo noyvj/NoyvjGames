@@ -3,7 +3,6 @@
 // offline-manifest.json) or the page cannot import it.
 const LOOP_PY_MODULES = [
   "loop_rules.py",
-  "loop_crewrules.py",
   "loop_model.py",
   "loop_runstate.py",
   "loop_bridge.py",
@@ -42,8 +41,6 @@ const LOOP_PY_MODULES = [
   "loop_slotactions.py",
   "loop_watch.py",
   "loop_ringtools.py",
-  "loop_city.py",
-  "loop_more.py",
 ];
 
 // GH-22: when the Material cards panel is first opened, read each material's summary from Wikipedia (CORS open) and
@@ -67,6 +64,86 @@ function wireMaterialCards(pyodide) {
         pyodide.globals.get("render")();
       }
     });
+  });
+}
+
+// LZ-4: the More to do extras (robot crew, scrap station, strategies, city) are lazy packs (modules.json). The loader
+// and the packs are fetched only when they are needed: at once for a device that has used them before, else on the
+// first thing the player does (the crew and strategy counts follow play), or when the button is pressed.
+const LOOP_MORE_PACKS = ["more-engine", "more-style", "more-panel"];
+const LOOP_MORE_RECORD = "loop-more-v1";
+
+function loopPackLoader() {
+  if (window.NoyvjPacks) return Promise.resolve();
+  return new Promise((resolve, reject) => {
+    const tag = document.createElement("script");
+    tag.src = "../../shared/lazy-packs.js";
+    tag.setAttribute("data-game-id", "loop");
+    tag.setAttribute("data-manifest", "modules.json");
+    tag.onload = () => resolve();
+    tag.onerror = () => { tag.remove(); reject(new Error("loader not fetched")); };
+    document.head.appendChild(tag);
+  });
+}
+
+function loopMountMore(pyodide) {
+  const status = document.getElementById("status");
+  if (!status) return;
+  const strip = document.createElement("div");
+  strip.id = "more-stub";
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "secondary";
+  button.textContent = "More to do";
+  button.setAttribute("aria-haspopup", "dialog");
+  const problem = document.createElement("p");
+  problem.setAttribute("role", "status");
+  strip.append(button, problem);
+  const chip = document.getElementById("next-up-chip"); // where the panel's own launcher goes
+  if (chip && window.NOYVJ_LAYOUT !== "pc") chip.parentNode.insertBefore(strip, chip);
+  else status.insertBefore(strip, status.firstChild);
+
+  let loading = null;
+  function load(ui) { // one attempt at a time; a failed one can be made again
+    if (loading) return loading;
+    loading = (async () => {
+      await loopPackLoader();
+      await window.NoyvjPacks.ready();
+      if (!window.NoyvjPacks.known("more-tabs")) await window.NoyvjPacks.register({ game: "loop", manifest: "modules.json" }); // the list itself was not read
+      await Promise.all(LOOP_MORE_PACKS.map((id) => window.NoyvjPacks.load(id, { ui })));
+      pyodide.runPython("import loop_more\nglobals().update({name: getattr(loop_more, name) for name in loop_more.PAGE_NAMES})");
+      await window.NoyvjPacks.load("more-tabs", { ui }); // replaces this button with the panel's own launcher
+    })().catch((error) => { loading = null; throw error; });
+    return loading;
+  }
+
+  button.addEventListener("click", async () => {
+    if (button.getAttribute("aria-busy")) return;
+    button.setAttribute("aria-busy", "true");
+    problem.textContent = "";
+    try {
+      await load(true).catch((error) => { // a quiet attempt may have been under way: ask again, with the card
+        if (error.dismissed || !window.NoyvjPacks) throw error;
+        return load(true);
+      });
+      const launcher = document.querySelector(".more-strip .more-open");
+      if (launcher) launcher.focus(); // closing the panel returns here
+      if (window.LoopMore) window.LoopMore.open();
+    } catch (error) {
+      if (!window.NoyvjPacks) problem.textContent = "More to do could not be loaded. Check your connection and press again.";
+    } finally {
+      button.removeAttribute("aria-busy");
+    }
+  });
+
+  const quietly = () => { load(false).catch(() => {}); }; // silent: the button stays and says what is wrong if pressed
+  let used = null;
+  try { used = window.localStorage.getItem(LOOP_MORE_RECORD); } catch (error) { /* storage blocked */ }
+  if (used) { quietly(); return; }
+  const first = new MutationObserver(() => { first.disconnect(); quietly(); });
+  ["cycle-display", "funds-display"].forEach((id) => {
+    const node = document.getElementById(id);
+    if (node) first.observe(node, { childList: true, characterData: true, subtree: true });
   });
 }
 
@@ -103,52 +180,38 @@ const weeklyReady = new Promise((resolve) => {
   document.head.appendChild(tag);
 });
 
+// The shared modules game.py and its parts import: the info page, the run codes (with seed.py, which they need), the
+// Loop Lab's skill tree (GH-4), the best-chain ghost (Z-3d1) and the weekly challenge (FY-D6).
+const LOOP_SHARED_MODULES = ["info_page.py", "seed.py", "run_code.py", "skill_tree.py", "ghost.py", "weekly.py"];
+
+function fetchText(url) {
+  return fetch(url).then((response) => response.text());
+}
+
 async function main() {
+  // QA-4: every file is asked for at once, while Pyodide downloads.
+  const names = LOOP_PY_MODULES.concat(LOOP_SHARED_MODULES);
+  const sources = Promise.all(LOOP_PY_MODULES.map((name) => fetchText(name))
+    .concat(LOOP_SHARED_MODULES.map((name) => fetchText("../../shared/" + name))));
+  const data = Promise.all([
+    fetchText("achievements.json"),
+    fetchText("changelog.json"), // "What's New" (K16)
+    fetchText("game.py"),
+    // GH-22: the dated Wikipedia snapshot behind the material cards (Python reads it, else the file itself).
+    fetch("data/materials.json").then((response) => (response.ok ? response.text() : undefined)),
+  ]);
   const pyodide = await loadPyodide();
   window.pyodide = pyodide; // exposed for the save/load bridge below
-  // game.py imports these (see the list at the top of this file); same fetch-then-writeFile pattern as Continuum's ENGINE_MODULES.
-  await Promise.all(LOOP_PY_MODULES.map(async (name) => {
-    const moduleSource = await (await fetch(name)).text();
-    pyodide.FS.writeFile(name, moduleSource, { encoding: "utf8" });
-  }));
-  // Shared info-page widget (see shared/info_page.py) -- written into
-  // Pyodide's virtual filesystem before game.py runs so `import
-  // info_page` resolves normally, same pattern as Continuum's
-  // ENGINE_MODULES loop.
-  const infoPageSource = await (await fetch("../../shared/info_page.py")).text();
-  pyodide.FS.writeFile("info_page.py", infoPageSource, { encoding: "utf8" });
-  // FY-7: the shared run code (shared/run_code.py, which needs seed.py next to it) carries ghost codes; skill_tree.py
-  // holds the Loop Lab's rules (GH-4).
-  for (const name of ["seed.py", "run_code.py", "skill_tree.py"]) {
-    pyodide.FS.writeFile(name, await (await fetch("../../shared/" + name)).text(), { encoding: "utf8" });
-  }
-  // Z-3d1: the shared best-run ghost (shared/ghost.py): the Past chains graph's faint dashed best-chain line is built through it.
-  const ghostSource = await (await fetch("../../shared/ghost.py")).text();
-  pyodide.FS.writeFile("ghost.py", ghostSource, { encoding: "utf8" });
-  // "What's New" changelog (K16, planning/TODO.md) -- same fetch
-  // convention as achievements.json above.
-  const [achievementsJson, changelogJson, code] = await Promise.all([
-    fetch("achievements.json").then((response) => response.text()),
-    fetch("changelog.json").then((response) => response.text()),
-    fetch("game.py").then((response) => response.text()),
-  ]);
+  (await sources).forEach((source, index) => pyodide.FS.writeFile(names[index], source, { encoding: "utf8" }));
+  const [achievementsJson, changelogJson, code, materialsJson] = await data;
   window.ACHIEVEMENTS_JSON = achievementsJson;
   window.CHANGELOG_JSON = changelogJson;
-  // GH-22: the dated Wikipedia snapshot behind the material cards (Python reads it, else the file itself).
-  window.MATERIALS_JSON = await fetch("data/materials.json").then((response) => (response.ok ? response.text() : undefined));
-  // FY-D6: the shared weekly challenge (shared/weekly.py, and shared/weekly.js loaded above).
-  pyodide.FS.writeFile("weekly.py", await (await fetch("../../shared/weekly.py")).text(), { encoding: "utf8" });
+  window.MATERIALS_JSON = materialsJson;
   await weeklyReady;
   pyodide.runPython("import importlib; importlib.invalidate_caches()"); // files written just now must all be importable
   await pyodide.runPythonAsync(code);
   wireMaterialCards(pyodide);
-  // R4-PL: the More to do panel (robot crew and the rest), added after the game so the page is ready.
-  ["more-panel.js", "more.js"].forEach((src) => {
-    const script = document.createElement("script");
-    script.src = src;
-    script.async = false; // the shell before the tabs
-    document.body.appendChild(script);
-  });
+  loopMountMore(pyodide); // R4-PL, LZ-4: after the game, so the page is ready
   if (window.LoopDaily) window.LoopDaily.mount(pyodide); // GH-7: the "Today's run" button
 
   if (window.GameTutorial) {

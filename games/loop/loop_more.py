@@ -16,6 +16,10 @@ from loop_renderer import render
 from loop_rules import BUY_KINDS, CIRCULARITY_INVESTMENTS, EXTRACTION_COST_PER_UNIT
 
 STORE_KEY = "loop-more-v1"
+# What the panel (more.js) calls by name; boot.js copies these into the page's Python when the packs load (LZ-4).
+PAGE_NAMES = (
+    "more_state", "crew_assign", "station_set", "city_start", "city_leave", "city_buy", "city_advance", "pickup_note",
+)
 
 
 def _storage():

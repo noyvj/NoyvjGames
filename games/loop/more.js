@@ -7,9 +7,8 @@
     stateName: "more_state", label: "More to do", title: "More to do in the workshop",
     // Near the top, outside the phone dock's tabs; the Desktop page keeps it with the status block.
     mount: function (launcher) {
-      const top = document.getElementById("next-up-chip");
-      if (top && document.documentElement.getAttribute("data-layout") !== "pc") top.parentNode.insertBefore(launcher, top);
-      else status.insertBefore(launcher, status.firstChild);
+      const stub = document.getElementById("more-stub"); // boot.js's stand-in button
+      if (stub) stub.replaceWith(launcher); else status.insertBefore(launcher, status.firstChild);
     },
     watch: ["cycle-display", "funds-display"],
   });

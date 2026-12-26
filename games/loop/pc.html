@@ -115,7 +115,7 @@
 <script src="../../shared/next-achievement.js"></script>
 <!-- AdSense: placeholder client ID until application is approved -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<link rel="preload" href="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js" as="script">
 <script src="../../shared/copy-result.js" data-game-id="loop"></script>
 <script src="../../shared/achievement-share.js" data-game-id="loop" data-game-name="Loop"></script>
 <link rel="stylesheet" href="../../shared/a11y.css">
@@ -247,13 +247,6 @@
       <div class="settings-row">
         <button id="settings-reset-button" class="secondary" type="button">Reset to Default</button>
       </div>
-    </div>
-
-    <div id="achievement-toast" class="achievement-toast" hidden>
-      <p id="achievement-toast-text"></p>
-    </div>
-    <div id="loop-closed-banner" class="loop-closed-banner" hidden>
-      <p id="loop-closed-banner-text">🔁 Loop closed — 100% of this cycle's production came from repair, reuse &amp; recycling. No new extraction needed.</p>
     </div>
 
     <p class="tagline">Redesign a supply chain. By default it's a straight line: extract, make, use, discard. Waste is a design choice — not an inevitability.</p>
@@ -746,6 +739,14 @@
     </div>
   </div>
 
+  <!-- Outside #game on purpose: its backdrop-filter would pin a fixed overlay to the panel instead of the window. -->
+  <div id="achievement-toast" class="achievement-toast" hidden>
+    <p id="achievement-toast-text"></p>
+  </div>
+  <div id="loop-closed-banner" class="loop-closed-banner" hidden>
+    <p id="loop-closed-banner-text">🔁 Loop closed — 100% of this cycle's production came from repair, reuse &amp; recycling. No new extraction needed.</p>
+  </div>
+
   <a id="credits-link" class="credits-link" href="../../credits.html" style="display:block;text-align:center;font-size:0.85rem;margin:0.75rem 0;color:inherit;">Credits</a>
   <div class="ad-bar ad-bar--bottom">
     <span class="ad-bar-label ad-bar-label-full">Advertisement — not part of the game</span>
@@ -784,6 +785,8 @@
   <script src="loop-phone-zoom.js"></script>
   <script src="loop-phone-card.js"></script>
   <script src="loop-phone-sleep.js"></script>
+  <!-- QA-4: after the page, so a slow CDN does not hold up the first paint -->
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
   <script src="boot.js"></script>
   <!-- Shared save widget: game.py exposes get_state()/load_state(). -->
   <script src="../../shared/hub-auth.js"></script>
