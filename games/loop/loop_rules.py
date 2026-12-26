@@ -470,13 +470,6 @@ WASTE_STREAM_SPECIALIZATION_BONUS = 0.25
 # never grows the save without bound.
 PASSPORT_MAX_ENTRIES = 40
 PASSPORT_SOURCES = ("extraction", "repair", "reuse", "recycle", "trade")
-PASSPORT_SOURCE_LABEL = {
-    "extraction": "newly mined",
-    "repair": "kept in use by repair",
-    "reuse": "passed on by reuse",
-    "recycle": "recovered by recycling",
-    "trade": "brought in by trade",
-}
 _GOLDEN = 0.6180339887498949
 
 # H7: the traced unit is also a NAMED product with a small ongoing story. Each
@@ -659,6 +652,8 @@ def rival_funds_after(cycles, target=None):
     funds = STARTING_FUNDS
     extracted = 0.0
     for _ in range(max(0, int(cycles))):
+        if extracted >= ENVIRONMENTAL_DAMAGE_SCALE:  # from here a cycle's sales only pay its extraction bill
+            break
         damage = min(1.0, extracted / ENVIRONMENTAL_DAMAGE_SCALE)
         multiplier = 1.0 + damage * (MAX_COST_MULTIPLIER - 1.0)
         funds += target * SALE_PRICE_PER_UNIT - target * EXTRACTION_COST_PER_UNIT * multiplier

@@ -43,13 +43,16 @@ def _write_local_storage_item(key, value):
         pass
 
 
+SAFE_COUNT_MAX = 1_000_000  # far past any real farm; a bigger count in a save would stall or overflow the page
+
+
 def _safe_int(value, default):
-    """Non-negative int from untrusted save data, else default."""
+    """Non-negative int (at most SAFE_COUNT_MAX) from untrusted save data, else default."""
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         return default
     if value != value or value in (float("inf"), float("-inf")):
         return default
-    return max(0, int(value))
+    return min(SAFE_COUNT_MAX, max(0, int(value)))
 
 
 def _is_finite_number(value):

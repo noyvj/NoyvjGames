@@ -3,10 +3,7 @@
 from js import document
 
 import loop_runstate as runstate
-from loop_rules import (
-    BUY_KINDS, BUY_LABELS, CIRCULARITY_INVESTMENTS, EXTRACTION_COST_PER_UNIT, IMPORT_SUPPLY_PER_UNIT,
-    OVERSEAS_IMPORT_SUPPLY_PER_UNIT, REGIONAL_IMPORT_SUPPLY_PER_UNIT,
-)
+from loop_rules import BUY_KINDS, BUY_LABELS, EXTRACTION_COST_PER_UNIT
 
 
 # ---- H-8 Assist mode ---------------------------------------------------------------------------------------------------
@@ -15,22 +12,15 @@ ASSIST_BUTTONS = {
     "trade": "trade-link-invest-button", "regional": "regional-trade-invest-button",
     "overseas": "overseas-trade-invest-button",
 }
-ASSIST_LABELS = {"off": "Off", "hints": "Hints", "guided": "Guided"}
 
 
 def assist_options():
     """One entry per kind of purchase: label, cost, the units it would add to a cycle's supply, and how many of
     those would actually be used (supply beyond what this cycle still needs only goes to export)."""
     need = runstate.chain.new_extraction_needed()
-    mult = runstate.chain.supply_multiplier()
     out = []
     for kind in BUY_KINDS:
-        if kind in CIRCULARITY_INVESTMENTS:
-            units = runstate.chain.supply_per_unit(kind) * runstate.chain.measure_multiplier(kind) * mult
-        else:
-            per_unit = {"trade": IMPORT_SUPPLY_PER_UNIT, "regional": REGIONAL_IMPORT_SUPPLY_PER_UNIT,
-                        "overseas": OVERSEAS_IMPORT_SUPPLY_PER_UNIT}[kind]
-            units = 0.0 if runstate.chain.blocked_partner() == kind else per_unit * mult
+        units = runstate.chain.purchase_gain(kind)
         cost = runstate.chain.unit_cost(kind)
         out.append({"kind": kind, "label": BUY_LABELS[kind], "cost": cost, "units": units, "used": min(units, need)})
     return out

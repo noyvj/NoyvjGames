@@ -259,3 +259,47 @@ def test_get_state_matches_shape_after_load_state_round_trip(game_env):
 
     game_env.module.load_state(snapshot)
     assert game_env.module.get_state() == snapshot
+
+
+def test_a_save_with_a_damaged_core_value_is_refused_and_changes_nothing(game_env):
+    """QA-2: a hand-edited save used to load half way and then crash the redraw (or hang it, for a huge cycle count)."""
+    game = game_env.module
+    good = game.get_state()
+    game_env.invest_circularity("repair")
+    before = game.get_state()
+    for key, bad in (("cycle_number", "x"), ("cycle_number", 10 ** 12), ("cycle_number", 1.5), ("funds", float("nan")),
+                     ("funds", None), ("total_extracted", float("inf")), ("circular_fraction_log", ["x"])):
+        with pytest.raises(ValueError):
+            game.load_state(dict(good, **{key: bad}))
+        assert game.get_state() == before, (key, bad)
+
+
+def test_damaged_counts_and_tallies_load_as_defaults(game_env):
+    game = game_env.module
+    bad = dict(
+        game.get_state(), circularity_investment={"repair": "x", "reuse": 2, "recycle": -1}, trade_link_investment=[],
+        regional_trade_investment=1e308, goods_category=["x"], goods_categories_tried=None, closed_loop_streak="5",
+        lifetime_investment_spend={}, first_loop_closed_cycle="soon", chains_completed_count=None,
+        past_chains=[{"cycles": 3, "category": []}],
+    )
+    assert game.load_state(bad) is True
+    state = game.get_state()
+    assert state["circularity_investment"] == {"repair": 0, "reuse": 2, "recycle": 0}
+    assert (state["trade_link_investment"], state["regional_trade_investment"], state["closed_loop_streak"]) == (0, 0, 0)
+    assert state["goods_category"] == "electronics" and state["first_loop_closed_cycle"] is None
+    game_env.advance_cycle()
+    assert "past_chains" not in game.get_state()
+
+
+def test_a_relabel_is_not_counted_as_a_category_tried_after_a_load(game_env):
+    """QA-2: the load used to back-fill the relabelled goods, which could unlock goods_explorer without a real pick."""
+    game = game_env.module
+    game_env.select_goods_category("clothing")
+    game_env.advance_cycle()
+    game.goods_categories_tried = {"clothing"}
+    game_env.elements["relabel-furniture-button"].dispatch("click", None)
+    assert game.chain.goods_category == "furniture"
+    state = game.get_state()
+    assert game.load_state(state) is True
+    assert game.goods_categories_tried == {"clothing"} and game.chain.goods_category == "furniture"
+    assert game.get_state()["achievements_earned"] == state["achievements_earned"]

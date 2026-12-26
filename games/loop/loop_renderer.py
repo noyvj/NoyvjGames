@@ -310,7 +310,7 @@ def render():
 
         # H4 + H15: cost-per-unit-of-supply, and each measure's running
         # supply contribution per cycle, next to its owned count.
-        cost_per_unit = runstate.chain.unit_cost(measure) / runstate.chain.supply_per_unit(measure)
+        cost_per_unit = runstate.chain.unit_cost(measure) / runstate.chain.purchase_units(measure)
         contribution = runstate.chain.measure_supply(measure)
         focus_note = " · focus +25%" if runstate.chain.waste_focus == measure else ""
         if measure == "recycle" and runstate.chain.head_start > 0:

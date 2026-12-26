@@ -21,7 +21,6 @@ from loop_rules import (
 # breakout, tooltips, animation and the narrow-screen fallback note are CSS
 # and rich-maps.js. Browser preference only (never part of a save code).
 # ===========================================================================
-RICH_MIN_WIDTH_PX = 900  # mirrors the @media breakpoint in style.css
 
 
 def _esc(value):

@@ -2,6 +2,7 @@
 (the import order) and HERD_PY_MODULES in boot.js (what the page writes into Pyodide's file system before it runs
 game.py). A module may only import from the ones listed before it."""
 import ast
+import json
 import re
 from pathlib import Path
 
@@ -26,10 +27,16 @@ def _boot_js_modules():
     return re.findall(r'"([^"]+)"', block)
 
 
+def _lazy_modules():
+    """LZ-4: python packs in modules.json are fetched on demand, so they are in neither list."""
+    packs = json.loads((GAME_DIR / "modules.json").read_text(encoding="utf-8"))["packs"]
+    return [p["url"][:-3] for p in packs if p["kind"] == "python"]
+
+
 def test_every_module_on_disk_is_in_game_py_and_in_the_page_boot_list():
     on_disk = _modules_on_disk()
-    assert sorted(_part_names_in_game_py()) == on_disk
-    assert sorted(name[:-3] for name in _boot_js_modules()) == on_disk
+    assert sorted(_part_names_in_game_py() + _lazy_modules()) == on_disk
+    assert sorted([name[:-3] for name in _boot_js_modules()] + _lazy_modules()) == on_disk
     assert all(name.endswith(".py") for name in _boot_js_modules())
 
 

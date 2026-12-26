@@ -309,10 +309,6 @@ def load_career(data):
                 career_best[category] = clean
 
 
-def career_reset():
-    load_career(None)
-
-
 RING_THEME_LABELS = {"standard": "Standard", "neon": "Neon", "blueprint": "Blueprint", "paper": "Paper cut-out"}
 
 

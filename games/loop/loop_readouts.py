@@ -7,13 +7,16 @@ from js import document
 import loop_runstate as runstate
 from loop_career import career_plates
 from loop_rules import (
-    BURST_MILESTONES, CHALLENGE_MODE_SUPPLY_MULTIPLIER, CIRCULARITY_BONUS_WEIGHT, CIRCULARITY_INVESTMENTS,
+    BURST_MILESTONES, BUY_KINDS, CHALLENGE_MODE_SUPPLY_MULTIPLIER, CIRCULARITY_BONUS_WEIGHT, CIRCULARITY_INVESTMENTS,
     COMBO_CAP, ENVIRONMENTAL_DAMAGE_SCALE, EXPORT_PRICE_PER_UNIT, EXTRACTION_COST_PER_UNIT,
-    GOODS_CATEGORIES, IMPORT_SUPPLY_PER_UNIT, INSURANCE_COST, MAX_COST_MULTIPLIER, NEAR_MISS_STEP_UNITS,
-    NEAR_MISS_UNITS, OVERSEAS_IMPORT_SUPPLY_PER_UNIT, REGIONAL_IMPORT_SUPPLY_PER_UNIT, RIVAL_NAME, SALE_PRICE_PER_UNIT,
+    GOODS_CATEGORIES, INSURANCE_COST, MAX_COST_MULTIPLIER, NEAR_MISS_STEP_UNITS,
+    NEAR_MISS_UNITS, PARTNER_LABELS, RIVAL_NAME, SALE_PRICE_PER_UNIT,
     STREAK_PROGRESS_STEP, ZERO_WASTE_EXTRACTION_CAP, rival_extracted_after,
     rival_funds_after, rival_profit_in_cycle,
 )
+
+
+NEAR_MISS_PURCHASES = 1000  # "as many as it takes": enough to close any gap this game can have
 
 
 # ===========================================================================
@@ -55,15 +58,12 @@ def top_investment_measure():
     return best
 
 
-def _partner_options():
-    """(label, cost, supply_per_unit) for every purchasable supply source."""
-    options = [
-        (spec["label"], runstate.chain.unit_cost(m), runstate.chain.supply_per_unit(m)) for m, spec in CIRCULARITY_INVESTMENTS.items()
-    ]
-    options.append(("Trade Link", runstate.chain.unit_cost("trade"), IMPORT_SUPPLY_PER_UNIT))
-    options.append(("Regional Partner", runstate.chain.unit_cost("regional"), REGIONAL_IMPORT_SUPPLY_PER_UNIT))
-    options.append(("Overseas Consortium", runstate.chain.unit_cost("overseas"), OVERSEAS_IMPORT_SUPPLY_PER_UNIT))
-    return options
+def _supply_options(count=1):
+    """(label, cost, units `count` purchases would add) for every kind that would add supply right now."""
+    chain = runstate.chain
+    labels = {m: spec["label"] for m, spec in CIRCULARITY_INVESTMENTS.items()} | PARTNER_LABELS
+    options = [(labels[kind], chain.unit_cost(kind), chain.purchase_gain(kind, count)) for kind in BUY_KINDS]
+    return [option for option in options if option[2] > 0]
 
 
 def audit_lines():
@@ -78,12 +78,14 @@ def audit_lines():
             f"New extraction is {gap:.0f} units this cycle, costing about {cost:.0f} funds "
             f"(and adding to lasting damage)."
         )
-        label, unit_cost, supply = min(_partner_options(), key=lambda o: o[1] / o[2])
-        buys = math.ceil(gap / supply)
-        lines.append(
-            f"Cheapest way to cover it: {label} at {unit_cost / supply:.1f} funds/unit -- "
-            f"about {buys} purchase(s), {buys * unit_cost} funds."
-        )
+        options = _supply_options()
+        if options:
+            label, unit_cost, supply = min(options, key=lambda o: o[1] / o[2])
+            buys = math.ceil(gap / supply)
+            lines.append(
+                f"Cheapest way to cover it: {label} at {unit_cost / supply:.1f} funds/unit -- "
+                f"about {buys} purchase(s), {buys * unit_cost} funds."
+            )
     if surplus > 0:
         lines.append(
             f"{surplus:.0f} units of supply exceed the production target; they sell for only "
@@ -109,7 +111,7 @@ def network_map_text():
     internal recovery loop, and every trade partner's flow."""
     internal = runstate.chain.internal_circular_supply()
     parts = " / ".join(
-        f"{CIRCULARITY_INVESTMENTS[m]['icon']} {runstate.chain.circularity_investment[m] * runstate.chain.supply_per_unit(m):.0f}"
+        f"{CIRCULARITY_INVESTMENTS[m]['icon']} {runstate.chain.measure_supply(m):.0f}"
         for m in CIRCULARITY_INVESTMENTS
     )
     lines = [
@@ -150,20 +152,6 @@ def reset_chain_message():
 # Round-3 helpers (GH-12/14/15/24/25, H-4/9/15/22/23). Pure functions of state
 # (plus the career records), so they are directly testable.
 # ===========================================================================
-def _supply_options():
-    """(label, cost, units supplied per purchase) for every single purchase that adds
-    supply right now, with every multiplier applied."""
-    mult = runstate.chain.supply_multiplier()
-    options = [
-        (spec["label"], runstate.chain.unit_cost(m), runstate.chain.supply_per_unit(m) * runstate.chain.measure_multiplier(m) * mult)
-        for m, spec in CIRCULARITY_INVESTMENTS.items()
-    ]
-    options.append(("Trade Link", runstate.chain.unit_cost("trade"), IMPORT_SUPPLY_PER_UNIT * mult))
-    options.append(("Regional Partner", runstate.chain.unit_cost("regional"), REGIONAL_IMPORT_SUPPLY_PER_UNIT * mult))
-    options.append(("Overseas Consortium", runstate.chain.unit_cost("overseas"), OVERSEAS_IMPORT_SUPPLY_PER_UNIT * mult))
-    return options
-
-
 def near_miss_info():
     """GH-25: None, or (units_short, goal_text, fix_text). 'Short' is how far the
     current mix falls below closing the loop or reaching the next 25% step, only when
@@ -179,11 +167,18 @@ def near_miss_info():
         return None
     goal = "closing the loop" if next_step >= 1.0 else f"the {next_step * 100:.0f}% mark"
     options = _supply_options()
+    if not options:
+        return None
     single = [o for o in options if o[2] >= short - 1e-9]
     if single:
         label, cost, supply = min(single, key=lambda o: (o[1], -o[2]))
         fix = f"{label} ({cost} funds, +{supply:.0f} units) covers it"
     else:
+        # only the kinds that can get there at all (a Bottleneck cap can leave a measure too little room)
+        reach = {label for label, _, total in _supply_options(NEAR_MISS_PURCHASES) if total >= short - 1e-9}
+        options = [o for o in options if o[0] in reach]
+        if not options:
+            return None
         label, cost, supply = min(options, key=lambda o: math.ceil(short / o[2]) * o[1])
         count = math.ceil(short / supply)
         fix = f"{count} x {label} ({count * cost} funds) would cover it"

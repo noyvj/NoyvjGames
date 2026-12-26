@@ -15,6 +15,7 @@ import json
 import zlib
 
 from js import document
+from pyodide.ffi import create_proxy
 
 import herd_runstate as runstate
 from herd_rules import DECOUPLING_MEASURES, HERD_GROWTH_COST, PLANT_PIVOT_COST, RULE_SPECS
@@ -298,6 +299,12 @@ def week_html():
 
 def render_week():
     document.getElementById("week-box").innerHTML = week_html()
+
+
+def mount():
+    """LZ-4: called once by boot.js, when the Ranch of the Week panel is first opened."""
+    document.getElementById("week-box").addEventListener("click", create_proxy(on_week_click))
+    render_week()
 
 
 def on_week_click(event=None):

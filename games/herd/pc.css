@@ -90,7 +90,6 @@ html[data-layout="pc"] #pc-hintbar { flex: 0 0 auto; padding-left: 8.5rem; }
 
 /* --- light theme ---------------------------------------------------------------------------- */
 /* The comparison chart's labels are light-on-dark by default; on the light glass they vanish. */
-html[data-theme="light"] #real-world-comparison-chart .comparison-bar-label { fill: #1b2233; }
 html[data-theme="light"] .pc-readout { color: #1b2233; }
 html[data-theme="light"] #pc-hintbar { opacity: 1; color: #2a3350; }
 
