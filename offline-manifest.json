@@ -9814,17 +9814,17 @@
     },
     {
      "path": "games/signal/app-1-core.js",
-     "bytes": 8141,
+     "bytes": 8906,
      "precached": true
     },
     {
      "path": "games/signal/app-2-render.js",
-     "bytes": 19431,
+     "bytes": 19647,
      "precached": true
     },
     {
      "path": "games/signal/app-3-engine.js",
-     "bytes": 9868,
+     "bytes": 10403,
      "precached": true
     },
     {
@@ -9844,12 +9844,12 @@
     },
     {
      "path": "games/signal/app-7-listeners.js",
-     "bytes": 3899,
+     "bytes": 4024,
      "precached": true
     },
     {
      "path": "games/signal/app.js",
-     "bytes": 24939,
+     "bytes": 26527,
      "precached": true
     },
     {
@@ -9869,22 +9869,22 @@
     },
     {
      "path": "games/signal/pc-config.json",
-     "bytes": 2716,
+     "bytes": 2730,
      "precached": false
     },
     {
      "path": "games/signal/pc.css",
-     "bytes": 13726,
+     "bytes": 14505,
      "precached": true
     },
     {
      "path": "games/signal/pc.html",
-     "bytes": 28596,
+     "bytes": 28610,
      "precached": true
     },
     {
      "path": "games/signal/pc.js",
-     "bytes": 38233,
+     "bytes": 37749,
      "precached": true
     },
     {
@@ -9929,17 +9929,17 @@
     },
     {
      "path": "games/signal/signal_savestate.py",
-     "bytes": 8337,
+     "bytes": 9362,
      "precached": true
     },
     {
      "path": "games/signal/signal_session.py",
-     "bytes": 10085,
+     "bytes": 10582,
      "precached": true
     },
     {
      "path": "games/signal/signal_share.py",
-     "bytes": 4477,
+     "bytes": 4409,
      "precached": true
     },
     {
@@ -9949,7 +9949,7 @@
     },
     {
      "path": "games/signal/style.css",
-     "bytes": 25092,
+     "bytes": 25043,
      "precached": true
     }
    ],
@@ -10185,8 +10185,34 @@
      "precached": true
     }
    ],
-   "cdn": [],
-   "bytes": 862869,
+   "cdn": [
+    {
+     "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js",
+     "bytes": 14761,
+     "kind": "pyodide"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.asm.js",
+     "bytes": 1229099,
+     "kind": "pyodide"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.asm.wasm",
+     "bytes": 10088051,
+     "kind": "pyodide"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/python_stdlib.zip",
+     "bytes": 2341872,
+     "kind": "pyodide"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide-lock.json",
+     "bytes": 106335,
+     "kind": "pyodide"
+    }
+   ],
+   "bytes": 14647944,
    "bytes_complete": true
   },
   "lexis": {
@@ -10208,7 +10234,7 @@
     },
     {
      "path": "games/lexis/app-1-core.js",
-     "bytes": 12686,
+     "bytes": 13819,
      "precached": true
     },
     {
@@ -10223,7 +10249,7 @@
     },
     {
      "path": "games/lexis/app-4-boards.js",
-     "bytes": 21476,
+     "bytes": 21897,
      "precached": true
     },
     {
@@ -10253,7 +10279,7 @@
     },
     {
      "path": "games/lexis/app.js",
-     "bytes": 20441,
+     "bytes": 21292,
      "precached": true
     },
     {
@@ -10323,7 +10349,7 @@
     },
     {
      "path": "games/lexis/game.py",
-     "bytes": 34269,
+     "bytes": 34566,
      "precached": true
     },
     {
@@ -10343,7 +10369,7 @@
     },
     {
      "path": "games/lexis/index.html",
-     "bytes": 32340,
+     "bytes": 32356,
      "precached": true
     },
     {
@@ -10378,22 +10404,22 @@
     },
     {
      "path": "games/lexis/pc-config.json",
-     "bytes": 2090,
+     "bytes": 2067,
      "precached": false
     },
     {
      "path": "games/lexis/pc.css",
-     "bytes": 10783,
+     "bytes": 11899,
      "precached": true
     },
     {
      "path": "games/lexis/pc.html",
-     "bytes": 35196,
+     "bytes": 35193,
      "precached": true
     },
     {
      "path": "games/lexis/pc.js",
-     "bytes": 23026,
+     "bytes": 17797,
      "precached": true
     },
     {
@@ -10523,7 +10549,7 @@
     },
     {
      "path": "games/lexis/style.css",
-     "bytes": 31117,
+     "bytes": 31405,
      "precached": true
     },
     {
@@ -10801,7 +10827,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14755180,
+   "bytes": 14754047,
    "bytes_complete": true
   },
   "heist-committee": {

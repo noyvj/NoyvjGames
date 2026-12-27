@@ -183,6 +183,9 @@ def build():
             cdn |= urls
         for extra in list(files):
             files |= shared_followups(extra)
+        # Some games load Pyodide from their own script, not from a tag in the page (Signal, Lexis, Chronicle).
+        for script in (p for p in files if p.suffix == ".js" and p.is_relative_to(game_dir) and p.is_file()):
+            cdn |= {m.group(0) for m in PYODIDE_RE.finditer(script.read_text(encoding="utf-8"))}
         packs = pack_files(slug)        # LZ-3
         files |= set(packs)
         pack_ids = {rel(p): pid for p, pid in packs.items()}

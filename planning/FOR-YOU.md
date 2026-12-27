@@ -697,3 +697,7 @@ Recommended: yes, keeping every part you already have.
 
 Recommended: no, keep the cap, since it stops long runs becoming unwinnable.
 
+### HQ5. Lexis: the Glyph Museum marks which of your guesses are correct, although the game's own rules say it should not. Should the marks stay?
+
+Recommended: no, remove the marks, so the museum does not give answers away. The other choice is to keep them and update the rule.
+

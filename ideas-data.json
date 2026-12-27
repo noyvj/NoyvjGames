@@ -823,6 +823,11 @@
        "n": "HQ4",
        "text": "**Tide: storm surge stops growing after the 20th storm, because only 20 storms are logged. Should it keep growing?** Recommended: no, keep the cap, since it stops long runs becoming unwinnable.",
        "answered": false
+      },
+      {
+       "n": "HQ5",
+       "text": "**Lexis: the Glyph Museum marks which of your guesses are correct, although the game's own rules say it should not. Should the marks stay?** Recommended: no, remove the marks, so the museum does not give answers away. The other choice is to keep them and update the rule.",
+       "answered": false
       }
      ]
     }
