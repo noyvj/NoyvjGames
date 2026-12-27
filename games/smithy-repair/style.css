@@ -16,5 +16,5 @@ html[data-theme="light"] .laid2 { --metal: #c8dab2; } html[data-theme="light"] .
 .frag-art { display: block; max-width: 100%; height: auto; }
 .tray button.frag { justify-content: center; min-width: 4.5rem; padding: 0.35rem; }
 .frag-state { font-size: 0.75rem; font-style: italic; }
-html[data-layout="pc"] #board .grid { max-width: min(calc(var(--cols, 6) * 3.6rem), calc((100vh - 440px) * var(--cols, 6) / var(--rows, 6))); }
+html[data-layout="pc"] #board .grid { max-width: min(calc(var(--cols, 6) * 3.6rem), max(calc(var(--cols, 6) * 46px), calc((100vh - 440px) * var(--cols, 6) / var(--rows, 6)))); }
 @media (max-width: 400px) { #board .grid { width: calc(100% + 1.1rem); max-width: calc(100% + 1.1rem); margin: 0 -0.55rem; } }
