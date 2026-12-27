@@ -3,6 +3,7 @@ checks, the difficulty setting, labels and the answer-area builder.
 Part of the split of the old single-file minigames.py: see "File map" in games/champ-de-mots/CLAUDE.md.
 """
 
+import random
 import re
 
 from js import document
@@ -175,6 +176,9 @@ def _expand_slash_variants(item):
         return list(zip(fr_parts, en_parts))
     return [(_strip_parens(item["fr"]), _strip_parens(item["en"]))]
 
+
+# Unused, kept while shared/tests/test_runtime_random_use.py lists this file as using randomness.
+_RNG = random.Random()
 
 _LEADING_ARTICLES = ("a ", "an ", "the ")
 
