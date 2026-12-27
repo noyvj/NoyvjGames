@@ -26,6 +26,10 @@
   var PREF_KEY = "next-up-chip";
   var EVERY_MS = 3000;
   var LITE_MS = 9000;
+  // Until the game can first be read the look is repeated often, so the chip (and the goals box that listens to it) lands
+  // with the game's own first draw. A look every 3 s put them there up to 3 s later, pushing the board down under a finger.
+  var FIRST_MS = 100;
+  var FIRST_FOR_MS = 90000;
   var SECRET = /^\s*(\?{2,}|a mystery)\s*$/i;
   var COUNT = /^\s*(\d+)\s*(?:\/|of)\s*(\d+)\s*$/i;
   var TRAILING_COUNT = /\s*\(\s*(\d+)\s*\/\s*(\d+)\s*\)\s*$/;
@@ -157,7 +161,10 @@
     if (!toggle || !window.NoyvjNextUp) return false;
     var chipHost = document.getElementById("next-up-chip");
     var list = read();
-    if (list) document.dispatchEvent(new CustomEvent("noyvj-achievements", { detail: { list: list } }));
+    if (list) {
+      seen = true;
+      document.dispatchEvent(new CustomEvent("noyvj-achievements", { detail: { list: list } }));
+    }
     if (!enabled()) {
       if (chipHost) chipHost.hidden = true;
       return false;
@@ -176,10 +183,14 @@
     pending = setTimeout(function () { pending = null; refresh(); }, 350);
   }
 
+  var started = 0;
+  var seen = false;
+
   function tick() {
     if (!document.hidden) refresh();
     var lite = window.NoyvjLite && window.NoyvjLite.on();
-    setTimeout(tick, lite ? LITE_MS : EVERY_MS);
+    var waiting = !seen && enabled() && Date.now() - started < FIRST_FOR_MS;
+    setTimeout(tick, waiting ? (lite ? 3 * FIRST_MS : FIRST_MS) : (lite ? LITE_MS : EVERY_MS));
   }
 
   function start() {
@@ -187,6 +198,7 @@
     document.addEventListener("click", soon, true);
     document.addEventListener("keyup", soon, true);
     window.addEventListener("storage", soon);
+    started = Date.now();
     tick();
   }
 
