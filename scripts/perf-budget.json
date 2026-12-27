@@ -97,6 +97,12 @@
    "pyodide_ms": 4187,
    "total_kb": 5966.7
   },
+  "fogwalk": {
+   "first_interactive_ms": 3089,
+   "own_kb": 722.0,
+   "pyodide_ms": 3084,
+   "total_kb": 6160.0
+  },
   "food-bank": {
    "first_interactive_ms": 3992,
    "own_kb": 602.8,

@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 239;
+const SW_VERSION = 241;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -551,6 +551,7 @@ const PRECACHE_URLS = [
   "games/herd/sources.json",
   "games/herd/story.json",
   "icons/favicon-herd.svg",
+  "icons/favicon-fogwalk.svg",
   "icons/favicon-sonar-archive.svg",
   "games/salvage-yard/sources.json",
   "icons/favicon-salvage-yard.svg",
@@ -3167,6 +3168,31 @@ const PRECACHE_URLS = [
   "games/sonar-archive/pc.html",
   "games/sonar-archive/pc.css",
   "games/sonar-archive/pc.js",
+  "games/fogwalk/index.html",
+  "games/fogwalk/style.css",
+  "games/fogwalk/game.py",
+  "games/fogwalk/app.js",
+  "games/fogwalk/settings.js",
+  "games/fogwalk/changelog.json",
+  "games/fogwalk/achievements.json",
+  "games/fogwalk/achievements.py",
+  "games/fogwalk/art.py",
+  "games/fogwalk/info.py",
+  "games/fogwalk/landmarks.py",
+  "games/fogwalk/maker.py",
+  "games/fogwalk/planner.py",
+  "games/fogwalk/state.py",
+  "games/fogwalk/terrain.py",
+  "games/fogwalk/valleys.py",
+  "games/fogwalk/view.py",
+  "games/fogwalk/world.py",
+  "games/fogwalk/app-1-core.js",
+  "games/fogwalk/app-2-valley.js",
+  "games/fogwalk/app-3-panels.js",
+  "games/fogwalk/sources.json",
+  "games/fogwalk/pc.html",
+  "games/fogwalk/pc.css",
+  "games/fogwalk/pc.js",
   "games/signal/pc.html",
   "games/signal/pc.css",
   "games/signal/pc.js",
