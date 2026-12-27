@@ -1,0 +1,42 @@
+{
+  "windows": [
+    ["catalogue-panel", "catalogue-toggle-button", "Landmark Book"],
+    ["map-panel", "map-toggle-button", "Great Map"],
+    ["achievements-panel", "achievements-toggle-button", "Achievements"],
+    ["changelog-panel", "changelog-toggle-button", "What's New"],
+    ["settings-panel", "settings-toggle-button", "Settings"],
+    ["info-page-panel", "info-page-toggle-button", "About Fogwalk"]
+  ],
+  "toolbar": {
+    "icons": [
+      ["catalogue-toggle-button", "\ud83d\udcd6"],
+      ["map-toggle-button", "\ud83d\uddfa\ufe0f"],
+      ["achievements-toggle-button", "\ud83c\udfc6"],
+      ["settings-toggle-button", "\u2699\ufe0f"]
+    ],
+    "menu": [
+      {"heading": "Help", "ids": ["tutorial-restart-button", "info-page-toggle-button", "credits-link"]},
+      {"heading": "Records", "ids": ["changelog-toggle-button"]}
+    ]
+  },
+  "composites": [],
+  "adopt": [],
+  "zones": {
+    "topbar": [".hub-back-link", "h1", ".game-toolbar"],
+    "stagebar": ["#stats"],
+    "stage": ["#toast", "#table-panel"],
+    "side": ["#level-panel", "#goals", "#board-panel", ".legend"],
+    "hidden": [".tagline"]
+  },
+  "readouts": [],
+  "side_label": "Difficulty, goals and valleys",
+  "hints": [
+    ["\u2190 \u2192 \u2191 \u2193", "Move in the valley"],
+    ["L / X", "Set or lift, lift"],
+    ["K / I", "Keep, look"],
+    ["H", "Suggestion"],
+    ["Esc", "Menu / close window"],
+    ["?", "All shortcuts"]
+  ],
+  "notify": null
+}
