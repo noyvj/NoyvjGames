@@ -51,6 +51,7 @@
       rules.appendChild(li);
     });
     holder.appendChild(rules);
+    holder.classList.add("beside");
 
     var marked = (board.marks && board.marks.cells) || [];
     api.grid(holder, board.rows, board.cols, function (r, c) {

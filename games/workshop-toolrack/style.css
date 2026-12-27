@@ -7,3 +7,4 @@
 .tray .tiny { font-size: 0.68rem; color: var(--ws-muted); }
 #board .grid { max-width: calc(var(--cols, 6) * 3.4rem); }
 .grid .cell.wall { color: var(--ws-muted); }
+html[data-layout="pc"] #board.beside .grid { max-width: max(11rem, calc((100vh - 565px) * var(--cols, 5) / var(--rows, 5))); }

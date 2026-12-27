@@ -137,6 +137,10 @@ html[data-layout="pc"] #pc-stagebar { display: grid; grid-template-columns: minm
 html[data-layout="pc"] #pc-stagebar #stats, html[data-layout="pc"] #pc-stagebar #goals { margin: 0; }
 html[data-layout="pc"] #pc-stage > #board-panel { flex: 1 1 0; min-height: 0; overflow-y: auto; margin: 0; }
 html[data-layout="pc"] #board .grid { max-width: min(calc(var(--cols, 6) * 3.6rem), calc((100vh - 390px) * var(--cols, 6) / var(--rows, 6))); }
+/* Puzzles whose pieces would push the board off screen: pieces beside the board on a wide window. */
+html[data-layout="pc"] #board.beside { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: 0.8rem; align-items: start; align-content: start; }
+html[data-layout="pc"] #board.beside > * { grid-column: 1; }
+html[data-layout="pc"] #board.beside > .tray { grid-column: 2; grid-row: 1 / span 6; align-content: flex-start; max-height: calc(100vh - 370px); overflow-y: auto; margin-top: 0; padding: 0.2rem; }
 html[data-layout="pc"] .noyvj-nextup, html[data-layout="pc"] #next-up-chip { display: none; }
 html[data-layout="pc"] #pc-body.pc-has-side { grid-template-columns: minmax(0, 1fr) clamp(17rem, 26vw, 24rem); }
 html[data-layout="pc"] #pc-side { min-width: 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; padding-right: 0.2rem; position: relative; }
@@ -152,4 +156,6 @@ html[data-layout="pc"] #story-toggle { top: 0.6rem !important; bottom: auto !imp
   html[data-layout="pc"] #pc-stage > #board-panel { flex: 0 0 auto; overflow: visible; }
   html[data-layout="pc"] #pc-side { overflow: visible; }
   html[data-layout="pc"] #pc-hintbar { display: none; }
+  html[data-layout="pc"] #board.beside { display: block; }
+  html[data-layout="pc"] #board.beside > .tray { max-height: none; }
 }
