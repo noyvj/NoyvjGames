@@ -18,7 +18,7 @@ from rate_limits import _throttle, BADGE_LOOKUP_LIMITER, BADGE_WRITE_LIMITER
 router = APIRouter()
 
 NO_CARD = "No badges are shared under that code."
-SetId = Literal["presidents-sample", "history-of-computing", "ancient-greece", "history-of-food"]
+SetId = Literal["presidents-sample", "history-of-computing", "ancient-greece", "history-of-food", "space-race"]
 
 
 class BadgeCardIn(BaseModel):

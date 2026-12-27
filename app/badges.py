@@ -14,7 +14,7 @@ from models import BadgeCard
 
 EMBLEMS = ("lamp", "quill", "compass", "hourglass", "key", "scroll", "anchor", "owl")
 # Chronicle's sets (games/chronicle/sets and data; its tests keep the page in step).
-SET_IDS = ("presidents-sample", "history-of-computing", "ancient-greece", "history-of-food")
+SET_IDS = ("presidents-sample", "history-of-computing", "ancient-greece", "history-of-food", "space-race")
 MAX_ROWS = 20000
 
 

@@ -28,7 +28,7 @@
     "space-race": "Space race"
   };
   // The server refuses a card naming a set it does not know. Remove an id here once app/badges.py SET_IDS has it.
-  var NOT_ON_SERVER = ["space-race"];
+  var NOT_ON_SERVER = [];
 
   var panel = document.getElementById("badges-panel");
   var toggle = document.getElementById("badges-toggle-button");

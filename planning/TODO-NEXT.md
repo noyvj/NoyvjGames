@@ -1,6 +1,6 @@
 # Next TODO list (from the Round 4 ideas, started 2026-10-12)
 
-**Progress: 832/997 items checked off (83.5%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
+**Progress: 834/997 items checked off (83.7%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
 
 How it is built: one section per Round 4 section on the ideas sheet (`planning/IMPROVEMENT-IDEAS-ROUND-4.md`), in the sheet's order, ids `R4-<section code>-<number>`. Only ideas you answered "yes" to are items, with your note where you wrote one. A section that is not fully answered keeps its heading and ends with one item to add the rest once you have answered them. "No" answers are dropped (listed under the heading); "later" answers are parked in `planning/LATER.md`.
 
@@ -11,9 +11,9 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | Section | Done | % | |
 |---|---:|---:|---|
 | PI. Tide: made for you | 29/30 | 97% | ██████████ |
+| CLP. Chronicle: made for you | 27/28 | 96% | ██████████ |
 | PC. Canopy: made for you | 28/30 | 93% | █████████░ |
 | DR. Drift: general ideas | 9/10 | 90% | █████████░ |
-| CLP. Chronicle: made for you | 25/28 | 89% | █████████░ |
 | PA. Aftermath: made for you | 6/7 | 86% | █████████░ |
 | PD. Drift: made for you | 6/7 | 86% | █████████░ |
 | PE. Trade Empire: made for you | 6/7 | 86% | █████████░ |
@@ -55,7 +55,7 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | AU. Sound | 0/1 | 0% | ░░░░░░░░░░ |
 | Y8. Carried over: site search listing | 0/1 | 0% | ░░░░░░░░░░ |
 | **Done: 60 sections at 100%** (SO, PS, SOPC, SOMO, CA, CAPC, CAMO, GR, PG, GRPC, GRMO, TI, TIPC, TIMO, AFPC, AFMO, HEPC, HEMO, THPC, THMO, LOPC, LOMO, DRPC, DRMO, TEPC, TEMO, COPC, COMO, PN, CHPC, CHMO, SIPC, SIMO, PX, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, CLPC, CLMO, UNPC, UNMO, LLPC, LLMO, OCPC, OCMO, LGPC, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 695/695 | 100% | ██████████ |
-| **All sections** | **832/997** | **83.5%** | ████████░░ |
+| **All sections** | **834/997** | **83.7%** | ████████░░ |
 
 <!-- PROGRESS-CHART:END -->
 
@@ -1191,8 +1191,8 @@ Parked in LATER.md (you said later): PX-25.
 - [x] R4-CLP-2: (small) A 100% checklist page per set listing exactly which people, places, events and claims are still missing and which mode finds each. Nothing is hidden, so completing a set is reachable. (taste: collecting and 100%) [local AI: yes]
 - [x] R4-CLP-3: (big) A quiet archivist character whom you help repair damaged records by putting scraps back in place. You play a helper whose work visibly restores a shelf. (taste: helper roles) [needs you]
 - [x] R4-CLP-4: (big) A dark low-poly vault drawn in code, with shelves, lamps and cases where each found item sits. You walk through a moody archive that fills as you learn. (taste: dark low-poly looks) [Claude: art]
-- [ ] R4-CLP-5: (big) A history of computing set (early machines, networks, the web), every claim read live from named sources with three each. You learn the story of the machines you love. (taste: computers) [local AI: in steps]
-- [ ] R4-CLP-6: (big) A space race set showing several nations' accounts of the same milestones side by side, all sourced. You compare viewpoints for your international history studies. (taste: space and international history) [Claude: backend]
+- [x] R4-CLP-5: (big) A history of computing set (early machines, networks, the web), every claim read live from named sources with three each. You learn the story of the machines you love. (taste: computers) [local AI: in steps]
+- [x] R4-CLP-6: (big) A space race set showing several nations' accounts of the same milestones side by side, all sourced. You compare viewpoints for your international history studies. (taste: space and international history) [Claude: backend]
 - [x] R4-CLP-7: (small) A Slow Gallery mode that drifts through a set one event at a time with its sources and asks for no input. You can watch and absorb in a calm moment. (taste: calm watch modes) [local AI: yes]
 - [x] R4-CLP-8: (big) A big world mosaic that gets one tile every time you solve any puzzle in any set. Small wins build into one large picture. (taste: short wins into a bigger picture) Your note: "We could have multiple “maps” of different eras so learning what different countries are doing at a time counts for something. Also a timeline “map” for focusing on one location." [needs you]
 - [x] R4-CLP-9: (small) An optional friends list where finished sets show as small badges next to each friend, with no chat. You share progress quietly. (taste: optional friend ties) [Claude: backend]

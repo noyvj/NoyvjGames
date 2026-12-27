@@ -7,6 +7,7 @@ from fastapi import HTTPException
 
 GAMES: dict = {
     "aftermath": "a weathered lantern",
+    "airlock-sorter": "a brass parcel tag",
     "ai-mistakes": "a little Pip badge",
     "anomaly-catalogue": "a survey stamp",
     "binary-bakery": "a warm bun",

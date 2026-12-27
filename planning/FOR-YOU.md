@@ -713,3 +713,7 @@ Recommended: no, not now, since they work and the change would not be visible to
 
 Recommended: no, let it scroll away, so the puzzle gets the whole screen.
 
+### HQ9. Chronicle: two new draft history sets (history of computing, space race) are built with three sources per claim, but you have not read them. Will you check them before Chronicle goes on the hub?
+
+Recommended: yes, together with the Pepys and Tordesillas text, looking hardest at claims that rest on magazine sources. The claims are saved snapshots dated 27 December 2026, not live reads.
+
