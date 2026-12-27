@@ -1,0 +1,80 @@
+{
+  "name": "Boil Down",
+  "working_title": true,
+  "blurb": "Choose heat steps that leave exactly the right number of ladles in the pot. 20 pots, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#f2bb66",
+  "bg": [
+    "#14241c",
+    "#06100c"
+  ],
+  "status": "All folder milestones complete: choose heat steps to reach an exact amount (20 pots, each with a proved shortest way, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "b2"
+    },
+    {
+      "action": "level",
+      "id": "d5"
+    },
+    {
+      "action": "move",
+      "do": "heat",
+      "step": 0
+    },
+    {
+      "action": "move",
+      "do": "heat",
+      "step": 1
+    },
+    {
+      "action": "move",
+      "do": "heat",
+      "step": 2
+    },
+    {
+      "action": "move",
+      "do": "heat",
+      "step": 3
+    }
+  ],
+  "smoke_steps": 300
+}

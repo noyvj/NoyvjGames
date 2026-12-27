@@ -1,0 +1,17 @@
+/* Boil Down: the shared dark-forest look (shared/workshop.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+.pot-art { display: block; width: 100%; max-width: 20rem; margin: 0 auto; }
+.pot-body { fill: var(--ws-cell); stroke: var(--ws-line); stroke-width: 4; }
+.pot-liquid { fill: #a8703a; opacity: 0.85; }
+.pot-target { stroke: var(--ws-accent); stroke-width: 3; stroke-dasharray: 7 5; }
+.pot-label { fill: var(--ws-text); font-size: 14px; font-weight: 700; }
+.pot-number { fill: var(--ws-text); font-size: 34px; font-weight: 800; text-anchor: middle; paint-order: stroke; stroke: var(--ws-cell); stroke-width: 4px; }
+.flame { fill: #e2762a; stroke: #f2bb66; stroke-width: 2; }
+.heats { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.4rem; margin: 0.5rem 0; }
+.heats button { display: flex; flex-direction: column; align-items: center; min-height: 44px; padding: 0.45rem; }
+.heat-words { font-size: 0.95rem; }
+.heat-why { font-size: 0.8rem; font-style: italic; }
+.heats button.mark { outline: 3px dashed var(--ws-accent); outline-offset: -3px; }
+.trail { display: flex; flex-wrap: wrap; gap: 0.35rem; padding-left: 0; list-style-position: inside; }
+.trail li { border: 1px solid var(--ws-line); border-radius: 0.4rem; padding: 0.15rem 0.45rem; font-size: 0.9rem; background: var(--ws-surface-2); }

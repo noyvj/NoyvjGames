@@ -1,0 +1,65 @@
+{
+  "game": "apothecary-boil",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Bottle",
+      "description": "Solve your first pot."
+    },
+    {
+      "id": "five_solves",
+      "label": "Steady Flame",
+      "description": "Solve 5 pots."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Full Crate",
+      "description": "Solve every pot in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Half the Cellar",
+      "description": "Solve 10 pots."
+    },
+    {
+      "id": "all_solved",
+      "label": "Keeper of the Flame",
+      "description": "Solve all 20 pots."
+    },
+    {
+      "id": "own_hands",
+      "label": "By Eye",
+      "description": "Solve 5 pots without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one pot."
+    },
+    {
+      "id": "best_one",
+      "label": "No Wasted Heat",
+      "description": "Solve one pot in the fewest steps."
+    },
+    {
+      "id": "best_ten",
+      "label": "Careful Stoker",
+      "description": "Solve 10 pots in the fewest steps."
+    },
+    {
+      "id": "best_all",
+      "label": "Not a Twig Spare",
+      "description": "Solve every pot in the fewest steps."
+    },
+    {
+      "id": "every_chapter",
+      "label": "Every Stove Lit",
+      "description": "Bottle a pot in every chapter."
+    },
+    {
+      "id": "halver",
+      "label": "Rolling Along",
+      "description": "Bottle 5 pots that can be halved."
+    }
+  ]
+}
