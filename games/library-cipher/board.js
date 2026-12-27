@@ -7,7 +7,8 @@
   function usesShift(m) { return m === "shift" || m === "lock"; }
   function turn(method, by) {
     var low = method === "shift" ? 1 : 0;
-    shift = low + ((shift - low + by) % (26 - low) + (26 - low)) % (26 - low);
+    if (shift < low) shift = by > 0 ? low : 25;   // nothing set yet: down starts from the top
+    else shift = low + ((shift - low + by) % (26 - low) + (26 - low)) % (26 - low);
   }
   function read(board, api) {
     if (usesWord(board.method) && word === null) { api.toast("Tap the key word on the page first."); api.announce("Tap the key word first."); return; }

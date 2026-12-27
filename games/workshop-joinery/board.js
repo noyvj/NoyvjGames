@@ -55,6 +55,8 @@
   function draw(holder, view, api) {
     var board = view.board;
     if (view.level.id !== lastLevel) { lastLevel = view.level.id; chosen = null; turns = {}; }
+    // a piece in the frame knows its own turn (after a reload, undo or the shown answer), so lifting it keeps that turn
+    view.board.pieces.forEach(function (p) { if (p.placed) turns[p.id] = p.turn; });
     var marked = (board.marks && board.marks.cells) || [];
     var tone = {};
     board.pieces.forEach(function (p) { tone[p.id] = p.tone; });

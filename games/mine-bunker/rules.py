@@ -190,16 +190,17 @@ def hint(level, work):
     wrong = [i for i, v in enumerate(work["dials"]) if v != want[i]]
     at = wrong[0] if wrong else 0
     marks = {"dial": at}
+    ready = None if wrong else "Everything is set right. Press Try the door."
     if kind == "code":
         least = min(range(len(level["clues"])), key=lambda i: level["clues"][i]["place"] + level["clues"][i]["other"])
         return {"nudge": "Start with try %d: it shares the fewest shapes with the code." % (least + 1),
-                "hint": "Place %d holds the %s." % (at + 1, SHAPES[want[at]]),
+                "hint": ready or "Place %d holds the %s." % (at + 1, SHAPES[want[at]]),
                 "answer": "The code is %s." % ", ".join(SHAPES[v] for v in want), "marks": marks}
     if kind == "order":
         words = ", ".join(level["items"][v] for v in want)
         return {"nudge": "Start from the note: %s" % note(level, level["clues"][0]),
-                "hint": "Place %d holds the %s." % (at + 1, level["items"][want[at]]), "answer": "From the left: %s." % words, "marks": marks}
-    return {"nudge": RULE_WORDS[level["family"]], "hint": "The next plate is %d." % want[0],
+                "hint": ready or "Place %d holds the %s." % (at + 1, level["items"][want[at]]), "answer": "From the left: %s." % words, "marks": marks}
+    return {"nudge": RULE_WORDS[level["family"]], "hint": ready or ("The next plate is %d." % want[0] if at == 0 else "The plate after that is %d." % want[1]),
             "answer": "The next two plates are %d and %d." % (want[0], want[1]), "marks": marks}
 
 

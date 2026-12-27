@@ -197,7 +197,7 @@ def board(level, work, marks):
     tools = []
     for i, (name, use, form, flags) in enumerate(level["tools"]):
         tools.append({"id": i, "letter": LETTERS[i], "name": name, "use": rack.USES[use], "tone": list(rack.USES).index(use),
-                      "heavy": "H" in flags, "daily": "D" in flags, "placed": i in placed,
+                      "heavy": "H" in flags, "daily": "D" in flags, "placed": i in placed, "turn": work["placed"].get(str(i), [0, 0, 0])[2],
                       "shapes": [[list(s) for s in shape(level, i, t)] for t in range(4)]})
     cells = [[None if (r, c) in walls else {"tool": taken.get((r, c), -1)} for c in range(level["cols"])] for r in range(level["rows"])]
     return {"rows": level["rows"], "cols": level["cols"], "cells": cells, "tools": tools, "marks": marks,

@@ -49,3 +49,13 @@ def test_laying_lifting_and_broken_joins():
         assert rules.move(level, one, bad)[0] is None, bad
     assert rules.clean(level, {"spots": [0] * len(goal)}) is None
     assert rules.solved(level, {"spots": goal})
+
+
+def test_the_hint_never_quotes_an_empty_scrap():
+    for chapter in rules.CHAPTERS:
+        for level in chapter["levels"]:
+            work = rules.start(level)
+            while not rules.solved(level, work):
+                hint = rules.hint(level, work)
+                assert "“”" not in hint["hint"], (level["id"], hint["hint"])
+                work = rules.move(level, work, {"do": "place", "piece": hint["marks"]["piece"], "spot": hint["marks"]["spot"]})[0]

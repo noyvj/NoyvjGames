@@ -2,7 +2,7 @@
 @import url("../../shared/workshop.css");
 [hidden] { display: none !important; }
 .modes { display: flex; gap: 0.4rem; margin-bottom: 0.5rem; flex-wrap: wrap; }
-.face { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 2px; max-width: calc(var(--n, 6) * 3.4rem + 2rem); margin: 0 auto; }
+.face { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); gap: 2px; max-width: calc(var(--n, 6) * 3.4rem + 2.75rem); margin: 0 auto; }
 .col-totals { display: grid; grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr)); gap: 2px; }
 .row-totals { display: grid; grid-template-rows: repeat(var(--n, 6), minmax(0, 1fr)); gap: 2px; }
 .face button.total { min-width: 0; min-height: 2rem; padding: 0; font-weight: 700; background: var(--ws-surface-2); }
@@ -23,4 +23,6 @@ html[data-theme="light"] .grid button.cell.stone.ore { background: #f3ddab; bord
   #game { padding-left: 0.35rem; padding-right: 0.35rem; }
   #board-panel { padding-left: 0.35rem; padding-right: 0.35rem; }
 }
-html[data-layout="pc"] #board .face { max-width: min(calc(var(--n, 6) * 3.2rem + 2rem), calc(100vh - 510px)); min-width: 16rem; }
+html[data-layout="pc"] #board .face { max-width: min(calc(var(--n, 6) * 3.2rem + 2.75rem), calc(100vh - 510px)); min-width: 16rem; }
+/* A narrow Desktop page scrolls, so the height of the window no longer limits the face. */
+@media (max-width: 959px) { html[data-layout="pc"][data-layout] #board .face { max-width: calc(var(--n, 6) * 3.2rem + 2.75rem); } }

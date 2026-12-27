@@ -225,6 +225,7 @@ def board(level, work, marks):
     rooms = []
     for i, (name, height, width, needs) in enumerate(level["rooms"]):
         rooms.append({"id": i, "letter": LETTERS[i], "name": name, "height": height, "width": width, "placed": i in placed,
+                      "turned": work["placed"].get(str(i), [0, 0, 0])[2],
                       "needs": [{"text": need_words(level, need), "met": plans.need_met(level, i, need, placed)} for need in needs]})
     return {"rows": len(level["plan"]), "cols": len(level["plan"][0]), "cells": cells, "rooms": rooms, "marks": marks,
             "wish": {"text": wish_words(level), "kept": wish_met(level, work)}}

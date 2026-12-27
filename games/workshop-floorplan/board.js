@@ -40,6 +40,8 @@
   function draw(holder, view, api) {
     var board = view.board;
     if (view.level.id !== lastLevel) { lastLevel = view.level.id; chosen = null; turned = {}; }
+    // a laid room knows its own turn (after a reload, undo or the shown answer), so lifting it keeps that turn
+    view.board.rooms.forEach(function (room) { if (room.placed) turned[room.id] = room.turned; });
     var marked = (board.marks && board.marks.cells) || [];
     var box = api.grid(holder, board.rows, board.cols, function (r, c) {
       var cell = board.cells[r][c];
