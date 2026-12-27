@@ -20,8 +20,8 @@ BODY = ROWS + '<script src="/shared/next-achievement-auto.js"></script>'
 
 
 def open_game(chromium, body=BODY, slug="demo", size=(1280, 800), init_scripts=(), script=""):
-    h = open_demo(chromium, body=body, slug=slug, size=size, init_scripts=init_scripts, script=script)
-    h.pages[f"/games/{slug}/achievements.json"] = json.dumps(CATALOG)
+    h = open_demo(chromium, body=body, slug=slug, size=size, init_scripts=init_scripts, script=script,
+                  files={f"/games/{slug}/achievements.json": json.dumps(CATALOG)})
     h.page.wait_for_function("window.NoyvjPWGame")
     return h
 

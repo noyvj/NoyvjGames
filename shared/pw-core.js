@@ -70,6 +70,7 @@
       html[data-theme="light"] .noyvj-pw-card { background: #ffffff; color: #1b2033; border-color: rgba(70, 95, 170, 0.45); }
       html[data-theme="light"] .noyvj-pw-card button, html[data-theme="light"] .noyvj-pw-card input,
       html[data-theme="light"] .noyvj-pw-card select { background: #e7ecfb; color: #1b2033; }
+      dialog.noyvj-dialog .noyvj-row[hidden] { display: none; }
       @media print { .noyvj-pw-stack { display: none !important; } }`;
     document.head.appendChild(node);
   }
@@ -179,6 +180,8 @@
     return { title: RANKS[index][1], level: index + 1, at: RANKS[index][0],
       next: next ? { title: next[1], at: next[0], need: next[0] - n } : null };
   }
+
+  if (window.NoyvjExtras) ready(style);
 
   window.NoyvjPW = { get, set, el, ready, notice, clear, ledger, record, game, totals, forget, rankFor, RANKS };
 })();

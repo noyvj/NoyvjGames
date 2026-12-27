@@ -48,3 +48,46 @@ def test_a_note_for_tomorrow_greets_the_next_visit_only(chromium):
     assert h.page.query_selector("[data-notice=tomorrow]") is None
     assert not h.errors
     h.close()
+
+
+def test_your_own_goal_is_noticed_when_reached(chromium):
+    h = open_game(chromium)
+    open_tools(h)
+    h.page.click("#noyvj-tool-goal")
+    h.page.select_option("#noyvj-goal-kind", "actions")
+    assert h.page.input_value("#noyvj-goal-target") == "40"
+    h.page.select_option("#noyvj-goal-length", "night")
+    assert h.page.input_value("#noyvj-goal-target") == "400"
+    h.page.fill("#noyvj-goal-target", "3")
+    h.page.click("#noyvj-goal-set")
+    for _ in range(2):
+        h.page.click("#play-button")
+    assert h.page.query_selector("[data-notice=goal-done]") is None
+    h.page.click("#play-button")
+    h.page.wait_for_selector("[data-notice=goal-done]")
+    assert "3 actions" in h.page.inner_text("[data-notice=goal-done]")
+    assert h.page.evaluate("JSON.parse(localStorage.getItem('noyvj-ledger')).games.demo.actions") == 3
+    assert not h.errors
+    h.close()
+
+
+def test_the_goal_question_is_only_asked_if_you_turned_it_on(chromium):
+    h = open_game(chromium)
+    assert h.page.query_selector("[data-notice=goal-ask]") is None
+    open_tools(h)
+    h.page.check("#noyvj-toggle-goal-ask")
+    h.page.reload()
+    h.page.wait_for_selector("[data-notice=goal-ask]")
+    h.page.click("[data-notice=goal-ask] button:has-text('Quick')")
+    assert h.page.evaluate("NoyvjSession.goal().target") == 1
+    h.close()
+
+
+def test_a_new_achievement_counts_but_a_loaded_save_does_not(chromium):
+    h = open_game(chromium)
+    h.page.click("#play-button")
+    h.page.evaluate("""NoyvjSession.take([1,2,3,4,5].map(i => ({id: 'loaded' + i, earned: true})))""")
+    assert h.page.evaluate("NoyvjSession.visit.earned.size") == 0
+    h.page.evaluate("""NoyvjSession.take([{id: 'fresh', earned: true}])""")
+    assert h.page.evaluate("NoyvjSession.visit.earned.size") == 1
+    h.close()

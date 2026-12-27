@@ -34,10 +34,11 @@ document.getElementById("settings-toggle-button").addEventListener("click", () =
 </script></body></html>"""
 
 
-def open_demo(chromium, body="", script="", slug="demo", size=(1280, 800), init_scripts=()):
+def open_demo(chromium, body="", script="", slug="demo", size=(1280, 800), init_scripts=(), files=None):
     harness = Harness(chromium, size=size, init_scripts=init_scripts)
     path = f"/games/{slug}/index.html"
     harness.pages[path] = PAGE % {"slug": slug, "body": body, "script": script}
+    harness.pages.update(files or {})          # other pages or data files the demo game serves
     harness.goto(path)
     harness.page.wait_for_selector("#noyvj-tools-button")
     harness.page.wait_for_load_state("load")
