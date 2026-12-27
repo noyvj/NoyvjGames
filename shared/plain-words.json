@@ -224,6 +224,24 @@
     },
     "zero-g-shift": {
       ".tagline": "Push crates into place with no gravity. Things slide until they hit something. No clock."
+    },
+    "assembly-line": {
+      ".tagline": "A toy factory at night. Put down belts and machines, start the line, then make it better."
+    },
+    "fogwalk": {
+      ".tagline": "Take your lanterns into the dark. Go one step at a time and note what you find."
+    },
+    "orbital-postmaster": {
+      ".tagline": "You have one small ship and a pile of parcels. Plan the trip, send it, and fix what went wrong."
+    },
+    "salvage-yard": {
+      ".tagline": "Broken things arrive in heaps. Sort them, fix them and put them on the shelf."
+    },
+    "sonar-archive": {
+      ".tagline": "You are on a quiet ship in dark water. Use sound to find out what is below, then note it."
+    },
+    "signal": {
+      ".tagline": "Some radios are hidden. Each ping gives one number. Find them all before you run out of pings."
     }
   }
 }
