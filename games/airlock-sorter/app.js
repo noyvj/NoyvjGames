@@ -17,8 +17,8 @@
       });
     });
     if (window.NoyvjSfx) $("sfx-slot").appendChild(window.NoyvjSfx.control());
-    // The save widget loads a save straight into the engine; this redraws afterwards.
-    window.airlockSorterRefresh = function () { if (A.engine) { A.knownEarned = null; A.clock.key = ""; send({ action: "open" }); } };
+    // The save widget loads a save straight into the engine; this redraws afterwards and keeps this browser's copy in step.
+    window.airlockSorterRefresh = function () { if (A.engine) { A.knownEarned = null; A.clock.key = ""; send({ action: "open" }); A.persist(); } };   // a loaded save must survive a reload
   }
 
   function progressCount(text) {
