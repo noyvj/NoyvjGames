@@ -203,12 +203,17 @@ ACHIEVEMENT_PROGRESS = {
 achievement_ledger = set()
 
 
+def _not_yet():
+    """The check of an achievement whose module (the LZ-4 Activities pack) has not arrived; the ledger still holds it."""
+    return False
+
+
 def achievement_ids_earned():
     """Every achievement id currently satisfied, in catalog order — the
     value that rides the existing save/sync mechanism via get_state()'s
     "achievements_earned" field. Always recomputed, never itself a save
     input."""
-    now = {entry["id"] for entry in ACHIEVEMENTS if ACHIEVEMENT_CHECKS[entry["id"]]()}
+    now = {entry["id"] for entry in ACHIEVEMENTS if ACHIEVEMENT_CHECKS.get(entry["id"], _not_yet)()}
     achievement_ledger.update(now)  # GN-1: once earned, earned for the whole game
     return [entry["id"] for entry in ACHIEVEMENTS if entry["id"] in achievement_ledger]
 

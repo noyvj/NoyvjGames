@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "game": "canopy",
+  "packs": [
+    {"id": "act-activities", "label": "Activities", "kind": "python", "url": "canopy_activities.py", "bytes": 18203, "modes": "Activities panel"},
+    {"id": "act-puzzles", "label": "Grove puzzles", "kind": "python", "url": "canopy_puzzles.py", "bytes": 20535, "modes": "Activities panel"},
+    {"id": "act-places", "label": "Cabin and recipes", "kind": "python", "url": "canopy_places.py", "bytes": 9487, "modes": "Activities panel"},
+    {"id": "act-farmers", "label": "Farmer partners", "kind": "python", "url": "canopy_farmers.py", "bytes": 8163, "modes": "Activities panel"},
+    {"id": "act-runs", "label": "Valley Map", "kind": "python", "url": "canopy_runs.py", "bytes": 4814, "modes": "Activities panel"},
+    {"id": "act-tales", "label": "Stories", "kind": "python", "url": "canopy_tales.py", "bytes": 2274, "modes": "Activities panel"},
+    {"id": "act-tales-data", "label": "Story text", "kind": "json", "url": "data/tales.json", "bytes": 15666, "modes": "Activities panel"}
+  ]
+}

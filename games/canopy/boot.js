@@ -47,12 +47,6 @@ const CANOPY_PY_MODULES = [
   "canopy_survey.py",
   "canopy_hazards.py",
   "canopy_desktop.py",
-  "canopy_activities.py",
-  "canopy_puzzles.py",
-  "canopy_places.py",
-  "canopy_farmers.py",
-  "canopy_runs.py",
-  "canopy_tales.py",
   "canopy_session.py",
   "canopy_comfort.py",
   "canopy_sessionview.py",
@@ -110,9 +104,9 @@ function watchWildlifeLog(pyodide) {
 }
 
 // Page-only features (both layouts), loaded once the game has drawn. Each file builds its own controls.
-const CANOPY_EXTRA_SCRIPTS = [
-  "paint.js",
-  "view-tools.js",
+const CANOPY_EXTRA_SCRIPTS = ["paint.js", "view-tools.js"];
+// LZ-4: the Activities panel is a pack. Its Python (modules.json) and these scripts are fetched after the first screen.
+const CANOPY_ACTIVITY_SCRIPTS = [
   "grove.js",
   "grove-calm.js",
   "grove-routine.js",
@@ -139,14 +133,48 @@ const CANOPY_EXTRA_SCRIPTS = [
   "grove-voices.js",
   "grove-3d.js",
 ];
+const CANOPY_ACTIVITY_PACKS = ["act-activities", "act-puzzles", "act-places", "act-farmers", "act-runs", "act-tales"];
 
-function loadExtraScripts() {
-  CANOPY_EXTRA_SCRIPTS.forEach((src) => {
+function addScripts(sources) {
+  return sources.map((src) => {
     const script = document.createElement("script");
     script.src = src;
     script.async = false;
+    const done = new Promise((resolve) => { script.onload = resolve; script.onerror = resolve; });
     document.body.appendChild(script);
+    return done;
   });
+}
+
+// Fetches and imports the Activities pack, then its scripts. Quiet after boot; a press of the Activities button before
+// (or after a failed download) shows the loading card with "Try again". The game and its save never depend on it.
+function setUpActivities(pyodide) {
+  const toggle = document.getElementById("grove-toggle-button");
+  let loading = null;
+  function load(quiet) {
+    if (window.CanopyGrove) return Promise.resolve(true);
+    if (!window.NoyvjPacks) return Promise.resolve(false);
+    if (!loading) {
+      const get = (id) => window.NoyvjPacks.load(id, { ui: !quiet });
+      loading = Promise.all([get("act-tales-data"), ...CANOPY_ACTIVITY_PACKS.map(get)]).then(async ([tales]) => {
+        window.TALES_JSON = JSON.stringify(tales);
+        pyodide.globals.get("load_activities")();
+        await Promise.all(addScripts(CANOPY_ACTIVITY_SCRIPTS));
+        return Boolean(window.CanopyGrove);
+      }).catch((error) => { loading = null; console.warn("Activities not loaded:", error.message); return false; });
+    }
+    return loading;
+  }
+  toggle.addEventListener("click", function early() {
+    if (window.CanopyGrove) { toggle.removeEventListener("click", early); return; }
+    load(false).then((ready) => {
+      // A quiet load already under way was the one awaited and it failed: ask again, with the card this time.
+      (ready ? Promise.resolve(true) : load(false)).then((ok) => {
+        if (ok && document.getElementById("grove-panel").hidden) toggle.click();
+      });
+    });
+  });
+  setTimeout(() => load(true), 0);
 }
 
 // FY-D6: the weekly challenge card (shared/weekly.js) and its schedule, loaded while Pyodide starts; a page without them just has none.
@@ -194,7 +222,6 @@ async function main() {
   window.CHANGELOG_JSON = changelogJson;
   window.WILDLIFE_STATUS_JSON = await fetch("data/wildlife_status.json").then((response) => (response.ok ? response.text() : undefined));
   window.FOREST_CARBON_JSON = await fetch("data/forest_carbon.json").then((response) => (response.ok ? response.text() : undefined));
-  window.TALES_JSON = await fetch("data/tales.json").then((response) => (response.ok ? response.text() : undefined));
   pyodide.runPython("import importlib; importlib.invalidate_caches()"); // files written just now must all be importable
   // FY-D6: the shared weekly challenge (shared/weekly.py, and shared/weekly.js loaded above).
   pyodide.FS.writeFile("weekly.py", await (await fetch("../../shared/weekly.py")).text(), { encoding: "utf8" });
@@ -203,7 +230,8 @@ async function main() {
   await pyodide.runPythonAsync(code);
   readLiveBiomass(pyodide);
   watchWildlifeLog(pyodide);
-  loadExtraScripts();
+  addScripts(CANOPY_EXTRA_SCRIPTS);
+  setUpActivities(pyodide);
 
   if (window.GameTutorial) {
     GameTutorial.init(window.CANOPY_PC_TUTORIAL_STEPS || CANOPY_TUTORIAL_STEPS, { gameId: "canopy" });
