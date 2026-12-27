@@ -29,11 +29,15 @@ def _short(name):
     return name.split()[0]
 
 
+def _letters(items):
+    return "".join(chr(65 + p["id"]) for p in items)
+
+
 def map_svg(rnd, stops, reach, here):
     """The network: lanes with their fuel cost, stations, the planned route as a dashed line with numbered stops, and the tug."""
     pos = dict(zip(rnd["stations"], rnd["pos"]))
     reach = set(reach)
-    out = ['<svg class="net" viewBox="0 0 100 100" role="img" aria-label="Station network. The stop buttons beside it say the same things.">']
+    out = ['<svg class="net" viewBox="-3 -6 106 112" role="img" aria-label="Station network. The stop buttons beside it say the same things.">']
     for a, b, cost, oneway in rnd["lanes"]:
         (x1, y1), (x2, y2) = pos[a], pos[b]
         out.append('<line class="lane%s" x1="%d" y1="%d" x2="%d" y2="%d"/>' % (" oneway" if oneway else "", x1, y1, x2, y2))
@@ -65,12 +69,11 @@ def map_svg(rnd, stops, reach, here):
         waiting = sum(1 for p in rnd["parcels"] if p["from"] == sid)
         wanted = sum(1 for p in rnd["parcels"] if p["to"] == sid)
         if waiting or wanted:
-            letters = lambda items: "".join(chr(65 + p["id"]) for p in items)
             text = ""
             if waiting:
-                text += "&#8593;" + letters(p for p in rnd["parcels"] if p["from"] == sid)
+                text += "&#8593;" + _letters(p for p in rnd["parcels"] if p["from"] == sid)
             if wanted:
-                text += (" " if text else "") + "&#8595;" + letters(p for p in rnd["parcels"] if p["to"] == sid)
+                text += (" " if text else "") + "&#8595;" + _letters(p for p in rnd["parcels"] if p["to"] == sid)
             out.append('<text class="load-tag" y="%.1f">%s</text>' % (14.2 if below else -11.6, text))
         out.append("</g>")
     x, y = pos[here]
