@@ -69,7 +69,7 @@
   }
 
   function keep(run) {
-    const copy = Object.assign({}, run, { source: "kept", title: run.title.replace(/^This run/, "Kept run") });
+    const copy = Object.assign({}, run, { source: "kept", title: run.title.replace(/^This run/, "Kept run").replace(/^Your progress so far/, "Kept progress") });
     copy.id = withId({ title: copy.title, metrics: copy.metrics, series: copy.series }, "kept").id;
     extras.set("runs:" + slug, [copy].concat(kept().filter((r) => r.id !== copy.id)).slice(0, KEPT_MAX));
     return copy;
