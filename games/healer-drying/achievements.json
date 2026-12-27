@@ -1,0 +1,50 @@
+{
+  "game": "healer-drying",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Bundle Hung",
+      "description": "Solve your first loft."
+    },
+    {
+      "id": "five_solves",
+      "label": "Rafters Filling",
+      "description": "Solve 5 lofts."
+    },
+    {
+      "id": "one_chapter",
+      "label": "One Whole Season",
+      "description": "Solve every loft in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Halfway to Winter",
+      "description": "Solve 10 lofts."
+    },
+    {
+      "id": "all_solved",
+      "label": "Loft Keeper",
+      "description": "Solve all 20 lofts."
+    },
+    {
+      "id": "own_hands",
+      "label": "My Own Racks",
+      "description": "Solve 5 lofts without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one loft."
+    },
+    {
+      "id": "every_chapter",
+      "label": "Every Season",
+      "description": "Fill a loft in every season."
+    },
+    {
+      "id": "shade_lover",
+      "label": "Friend of the Shade",
+      "description": "Fill 8 lofts that hold a shade-loving herb."
+    }
+  ]
+}

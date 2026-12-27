@@ -1,0 +1,17 @@
+/* Drying Loft: the shared dark-forest look (shared/workshop.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+.loft { display: grid; grid-template-columns: 2.6rem repeat(var(--cols), minmax(44px, 1fr)); gap: 3px; max-width: calc(var(--cols) * 6.5rem + 2.8rem); margin: 0 auto; padding: 4px 4px 4px 0; border: 4px solid #6b4a2a; border-left: 6px double #e8c66a; border-radius: 0.4rem; background: var(--ws-cell); }
+.window, .vent { align-self: center; justify-self: center; font-size: 0.75rem; color: var(--ws-muted); text-align: center; line-height: 1.2; }
+.loft button.hook { min-width: 0; min-height: 3.6rem; padding: 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--ws-surface-2); border: 1px dashed var(--ws-cell-line); border-radius: 3px; font-size: 0.7rem; line-height: 1.15; overflow: hidden; }
+.loft button.hook.full { border: 2px solid #f4e7c6; border-radius: 0.4rem 0.4rem 1.4rem 1.4rem; color: #fff; text-shadow: 0 1px 2px #000, 0 0 3px #000; font-weight: 700; overflow-wrap: anywhere; }
+.loft button.hook.unhappy { border-style: dashed; border-color: #ffb3a8; }
+.loft button.hook.beam { background: repeating-linear-gradient(45deg, #5a3d22 0 6px, #46301b 6px 12px); color: #f4e7c6; border-style: solid; opacity: 1; }
+.loft button.hook.mark, .basket button.mark { outline: 3px dashed var(--ws-accent); outline-offset: -3px; }
+.basket { display: flex; flex-direction: column; gap: 0.3rem; margin: 0.75rem 0 0.25rem; }
+.basket button { min-height: 44px; text-align: left; padding: 0.4rem 0.6rem; }
+.basket button strong { text-transform: capitalize; }
+.basket button.hung { opacity: 0.8; }
+.basket button[aria-pressed="true"] { border: 3px solid var(--ws-accent); opacity: 1; }
+.swatch { display: inline-block; width: 0.9rem; height: 0.9rem; margin-right: 0.4rem; border-radius: 3px; vertical-align: -1px; }
+.facts { font-size: 0.9rem; }
