@@ -1,0 +1,56 @@
+{
+  "name": "Airlock Sorter",
+  "working_title": true,
+  "blurb": "Read a short rule card and send each parcel to the Stores, the Lab or out of the airlock. Choose a quick clock, a slower one or none. 12 shifts, mission patches. Working title.",
+  "tags": [
+    "quick"
+  ],
+  "tag_labels": [
+    "Quick"
+  ],
+  "glow": "#7fe3d0",
+  "bg": [
+    "#142036",
+    "#090d16"
+  ],
+  "status": "All 5 folder milestones complete: you work the cargo airlock of the invented Tamber Station, reading a short rule card from the top and sending each parcel to the Stores, the Lab or out of the Airlock (12 shifts in three watches, every card line proved reachable and needed by trying every possible parcel; Practice with no clock or Slower, Normal and Faster speeds, a clock that stops for hints, pauses, panels and hidden tabs, a gentle catch net for misses, 12 mission patches with star rims, 14 achievements, a switch for every effect, Desktop boot). Nothing is lost and no luck is needed. Hub-linked, no BCM tag",
+  "session": "short",
+  "smoke_actions": [
+    {"action": "reset"},
+    {"action": "open"},
+    {"action": "speed", "level": "practice"},
+    {"action": "speed", "level": "slower"},
+    {"action": "speed", "level": "normal"},
+    {"action": "speed", "level": "faster"},
+    {"action": "start", "shift": "e1"},
+    {"action": "start", "shift": "e3"},
+    {"action": "start", "shift": "m3"},
+    {"action": "start", "shift": "n4"},
+    {"action": "next"},
+    {"action": "next"},
+    {"action": "next"},
+    {"action": "sort", "bin": "stores", "parcel": 0},
+    {"action": "sort", "bin": "lab", "parcel": 0},
+    {"action": "sort", "bin": "airlock", "parcel": 0},
+    {"action": "sort", "bin": "stores", "parcel": 1},
+    {"action": "sort", "bin": "lab", "parcel": 1},
+    {"action": "sort", "bin": "airlock", "parcel": 1},
+    {"action": "sort", "bin": "stores", "parcel": 2},
+    {"action": "sort", "bin": "lab", "parcel": 2},
+    {"action": "sort", "bin": "airlock", "parcel": 3},
+    {"action": "sort", "bin": "stores", "parcel": 4},
+    {"action": "sort", "bin": "lab", "parcel": 5},
+    {"action": "sort", "bin": "airlock", "parcel": 6},
+    {"action": "sort", "bin": "stores", "parcel": 7},
+    {"action": "sort", "bin": "lab", "parcel": 8},
+    {"action": "sort", "bin": "airlock", "parcel": 9},
+    {"action": "sort", "bin": "stores", "parcel": 10},
+    {"action": "sort", "bin": "lab", "parcel": 11},
+    {"action": "timeout", "parcel": 0},
+    {"action": "timeout", "parcel": 1},
+    {"action": "timeout", "parcel": 2},
+    {"action": "hint"},
+    {"action": "leave"}
+  ],
+  "smoke_steps": 400
+}
