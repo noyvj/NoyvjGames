@@ -17,9 +17,11 @@ def test_study_timer_starts_runs_and_stops_on_a_phone_without_errors(base):
         page.wait_for_selector("#focus-panel", state="visible")
         page.click("#focus-length-15-button")
         assert page.get_attribute("#focus-length-15-button", "aria-pressed") == "true"
+        page.evaluate("window.CHAMP_MINIGAMES_HELD = true")  # no tick can land before the full time is read
         page.click("#focus-start-button")
         page.wait_for_selector("#focus-time-line")
         assert page.inner_text("#focus-time-line") == "Time left: 15:00"
+        page.evaluate("window.CHAMP_MINIGAMES_HELD = false")
         page.wait_for_function("document.querySelector('#focus-time-line').innerText !== 'Time left: 15:00'", timeout=5000)
         assert page.evaluate(NO_SIDEWAYS_SCROLL)
         page.click("#focus-stop-button")
@@ -141,9 +143,11 @@ def test_a_mock_exam_runs_in_the_page_and_ends_with_a_result_on_a_phone(base):
         page.click("#mockexam-toggle-button")
         page.wait_for_selector("#mockexam-lo-select")
         assert page.evaluate(NO_SIDEWAYS_SCROLL)  # the range selects (long week titles) must not widen the phone page
+        page.evaluate("window.CHAMP_MINIGAMES_HELD = true")  # no tick can land before the full time is read
         page.click("#mockexam-start-1-11-button")
         page.wait_for_selector("#mockexam-time-line")
         assert page.inner_text("#mockexam-time-line") == "Time left: 15:00"
+        page.evaluate("window.CHAMP_MINIGAMES_HELD = false")
         page.wait_for_function("document.querySelector('#mockexam-time-line').innerText !== 'Time left: 15:00'", timeout=5000)
         assert page.evaluate(NO_SIDEWAYS_SCROLL)
         page.click("#mockexam-finish-button")

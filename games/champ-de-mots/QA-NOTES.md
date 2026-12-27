@@ -15,14 +15,15 @@
   machine (no repeated or second right choice); the catalog's French was not proofread by hand.
 
 ## QA-1: code review
-- Fixed: the one-second tick made Python proxies and never freed them.
+- Fixed: the one-second tick made Python proxies and never freed them; two browser tests that read "15:00" could lose
+  a race with that tick (they now hold it while reading).
 - Left for a decision: the five older minigames repeat the state and render code that the newer ones share in a class;
   forgiving a slip on the fourth miss still leaves the word on the "stubborn" list used by the jars; the module list is
   kept in `boot.js`, `minigames.py`, `sw.js` and `offline-manifest.json` (tests catch a mismatch).
 
 ## QA-3: cleanup
 - Removed unused functions, constants, an import, a CSS state nothing set and a stale comment: -2182 bytes.
-  `boot.js` 12,195 to 10,955 bytes.
+  `boot.js` 12,195 to 10,925 bytes.
 
 ## QA-4: load time
 - `boot.js` now fetches the game's files while Pyodide starts (they arrive about 0.7 s in, instead of after Pyodide).

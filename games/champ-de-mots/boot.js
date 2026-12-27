@@ -97,9 +97,6 @@ const CHAMP_PY_MODULES = [
   "formats.py",
 ];
 
-const CHAMP_TICKS = ["blitz_tick", "sprint_tick", "racer_tick", "boutique_tick", "cafe_tick", "pairs_tick",
-  "gaps_tick", "listenpick_tick", "wordorder_tick", "amis_tick", "clock_tick"];
-
 // LZ-4: the arcade games are a lazy pack (modules.json), fetched the first time a game button or Water options is
 // pressed. The Python buttons are wired only once the pack is in (minigames.adopt_packs()), so this listener presses
 // the button again then. If a fetch goes wrong the farm and the save are as they were; pressing again retries.
@@ -220,7 +217,8 @@ async function main() {
   window.CHAMP_MINIGAMES_HELD = false;
   setInterval(() => {
     if (window.CHAMP_MINIGAMES_HELD) return;
-    for (const name of CHAMP_TICKS) {
+    for (const name of ["blitz_tick", "sprint_tick", "racer_tick", "boutique_tick", "cafe_tick", "pairs_tick",
+      "gaps_tick", "listenpick_tick", "wordorder_tick", "amis_tick", "clock_tick"]) {
       const tick = pyodide.globals.get(name); // a new proxy each time (the lazy pack rebinds these names)
       if (tick) {
         tick();
