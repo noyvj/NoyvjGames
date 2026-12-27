@@ -30,3 +30,15 @@ def test_a_loaded_save_is_kept_in_this_browser(base):
             assert page.page_errors == []
         finally:
             browser.close()
+
+
+def test_no_narrow_touch_targets_in_settings_at_360(base):
+    with playwright.sync_playwright() as p:
+        browser, page = open_game(p, base, 360, 740)
+        try:
+            page.locator("#settings-toggle-button").click()
+            narrow = page.evaluate("""() => [...document.querySelectorAll('.text-size-control button, #walk-open-button')]
+                .map(b => [b.id, b.getBoundingClientRect().width]).filter(x => x[1] && x[1] < 43.5)""")
+            assert narrow == []
+        finally:
+            browser.close()
