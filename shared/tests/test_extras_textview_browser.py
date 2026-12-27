@@ -2,6 +2,7 @@
 
 import pytest
 
+from conftest import ROOT
 from extras_support import open_demo, open_tools
 
 BODY = """<style>#plot-grid { display: grid; grid-template-columns: repeat(3, 60px); } #plot-grid button { height: 40px; }</style>
@@ -36,4 +37,23 @@ def test_a_game_can_describe_its_own_picture(chromium):
     page.wait_for_function("!!window.NoyvjTextView")
     page.evaluate("window.NoyvjTextView.add(() => ({title: 'Coast', lines: ['Two houses flooded.']}))")
     assert page.evaluate("window.NoyvjTextView.describe()[0].lines[0]") == "Two houses flooded."
+    harness.close()
+
+
+FAKE = "window.pyodide = {globals: {get: (n) => n === 'get_state' ? () => window.STATE : null}}; window.STATE = %s;"
+
+
+@pytest.mark.parametrize("slug", ["grid", "loop", "drift", "thaw", "tide", "aftermath", "trade-empire", "continuum", "sol",
+                                  "last-line", "lighthouse"])
+def test_scene_words_come_from_a_real_saved_game(chromium, slug):
+    saved = (ROOT / "shared" / "tests" / "fixtures" / "saves" / f"{slug}.json").read_text(encoding="utf-8")
+    harness = open_demo(chromium, slug=slug, init_scripts=[FAKE % saved])
+    page = harness.page
+    page.wait_for_function("window.NoyvjTextAdapters && window.NoyvjRuns")
+    first = page.evaluate("window.NoyvjTextView.describe()[0]")
+    assert first["title"] == "The scene in words" and first["lines"], first
+    assert not [line for line in first["lines"] if "undefined" in line or "NaN" in line or "[object" in line], first
+    page.evaluate("window.STATE = null")
+    assert page.evaluate("window.NoyvjTextAdapters.describe(%r, window.NoyvjRuns.state())" % slug) is None
+    assert not harness.errors
     harness.close()

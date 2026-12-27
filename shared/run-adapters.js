@@ -196,7 +196,7 @@
   });
 
   runs.adapter("sol", (s) => {
-    if (!s || !(s.total_ticks > 0 || s.lifetime_generators_built > 0)) return {};
+    if (!s || !(s.total_manual_clicks > 0 || s.lifetime_generators_built > 0)) return {};
     return now([["World", s.current_planet], ["Worlds visited", (s.visited_bodies || []).length, "higher"],
       ["Research done", (s.researched_nodes || []).length, "higher"], ["Generators built", num(s.lifetime_generators_built), "higher"],
       ["Sky cities built", num(s.lifetime_sky_cities_built), "higher"], ["Ticks", num(s.total_ticks)]]);

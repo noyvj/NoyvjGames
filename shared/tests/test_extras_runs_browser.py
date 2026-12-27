@@ -65,7 +65,7 @@ def test_a_note_on_a_save(chromium):
 CURRENT = {
     "undersleep": {"mode": "days", "char": "you", "runs": {"days:you": {"history": [
         {"day": 1, "stars": 1, "score": 40, "mood": 55, "energy": 60}, {"day": 2, "stars": 2, "score": 62, "mood": 60, "energy": 66}]}}},
-    "sol": {"total_ticks": 90, "current_planet": "Mars", "visited_bodies": ["Earth", "Mars"], "researched_nodes": ["a"]},
+    "sol": {"total_ticks": 90, "total_manual_clicks": 5, "current_planet": "Mars", "visited_bodies": ["Earth", "Mars"], "researched_nodes": ["a"]},
     "trade-empire": {"total_sales_count": 3, "total_profit": 120, "max_profit_ever": 60, "trade_posts": [], "unlocked_research": []},
     "pocket-bazaar": {"coins": 40, "day": {"number": 2, "served": 4, "best_streak": 3}},
     "lighthouse": {"run": {"night": 4, "reputation": 2, "oil": 90}, "meta": {"ships_passed": 9}},
