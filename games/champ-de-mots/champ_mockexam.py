@@ -154,10 +154,6 @@ def _range_selects(body):
         body.appendChild(wrapper)
 
 
-def _set_range(lo, hi):
-    exam["lo"], exam["hi"] = lo, hi
-
-
 def _read_range():
     try:
         lo, hi = int(_element("mockexam-lo-select").value), int(_element("mockexam-hi-select").value)

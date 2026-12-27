@@ -53,7 +53,6 @@ FEEDBACK = {
 
 # §14.2.4: the report queue this feeds is a new `answer_reports` table in the
 # existing Neon/Postgres backend (app/), not the static catalog.
-ANSWER_REPORTS_ENDPOINT = "https://noyvjgames.fastapicloud.dev/answer-reports"
 REPORT_GAME_ID = "champ-de-mots"
 REPORT_BUTTON_LABEL = "I think this should count"
 REPORT_SENT_LABEL = "Reported — thanks"

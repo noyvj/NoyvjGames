@@ -63,11 +63,6 @@
   animation: minigame-timer-pulse 1s ease-in-out infinite;
 }
 
-.minigame-stat--timer.minigame-stat--urgent {
-  color: #ff9d7a;
-  animation-duration: 0.5s;
-}
-
 @keyframes minigame-timer-pulse {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.65; }

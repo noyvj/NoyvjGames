@@ -83,26 +83,6 @@ def timed_games_active():
     return any(game.active for game in NEW_GAMES)
 
 
-def pairs_available():
-    return PAIRS.available()
-
-
-def start_pairs(event=None):
-    return PAIRS.start()
-
-
-def start_gaps(event=None):
-    return GAPS.start()
-
-
-def start_listenpick(event=None):
-    return LISTENPICK.start()
-
-
-def start_wordorder(event=None):
-    return WORDORDER.start()
-
-
 # ---------------------------------------------------------------------------
 # "Water by minigame": what each game waters, for game.py's Water options
 # ---------------------------------------------------------------------------

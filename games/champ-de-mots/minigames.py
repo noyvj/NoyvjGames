@@ -109,10 +109,6 @@ _setup_asked = False
 _games_wired = False
 
 
-def games_loaded():
-    return _registry is not None
-
-
 def adopt_packs():
     """LZ-4: join the game modules to this one. Safe to call again; False while any of them is not written yet."""
     global _registry

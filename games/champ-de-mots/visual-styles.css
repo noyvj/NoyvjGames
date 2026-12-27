@@ -183,7 +183,6 @@ html[data-theme="light"] .minigame-summary,
 html[data-theme="light"] .shop-rush-order { color: #1b2033; background: rgba(70, 95, 170, 0.1); border-color: rgba(70, 95, 170, 0.28); }
 html[data-theme="light"] .shop-rush-order { background: transparent; border-color: transparent; }
 html[data-theme="light"] .minigame-stat--timer { color: #8a5a00; }
-html[data-theme="light"] .minigame-stat--timer.minigame-stat--urgent { color: #a3361c; }
 html[data-theme="light"] .minigame-stat--combo { color: #1a6b41; }
 html[data-theme="light"] .shop-rush-patience-bar { background: rgba(70, 95, 170, 0.22); }
 html[data-theme="light"] .shop-rush-patience-fill { background: linear-gradient(90deg, #2f7f2f, #b07800); }
@@ -778,7 +777,6 @@ html[data-theme="light"][data-visual-style="cartoon"] .status-line--muted { colo
 html:not([data-theme="light"]) .minigame-panel :is(.practice-prompt, .practice-instruction, .shop-rush-order) { color: #eaeaf0; opacity: 1; }
 html:not([data-theme="light"]) .minigame-panel :is(.practice-feedback, .cafe-twist-panel .practice-feedback) { color: #b5ecA0; }
 html:not([data-theme="light"]) .minigame-stat--timer { color: #ffe3a6; }
-html:not([data-theme="light"]) .minigame-stat--timer.minigame-stat--urgent { color: #ffcdb2; }
 
 /* The alternate styles' dark panels: one light ink per style for every class
    written for the default style's cream cards. */

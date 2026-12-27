@@ -28,8 +28,6 @@ render = None
 # the game says "Does not grow plots", and its answers feed the practice ledger
 # (mode "amis"). Where a plot's French word is on the list, that plot carries a
 # small "false friend" badge and tooltip instead (game.py asks amis_for_plot).
-AMIS_PAGE_TITLE = "Annexe:Faux-amis anglais-français"
-AMIS_PAGE_URL = "https://fr.wiktionary.org/wiki/Annexe:Faux-amis_anglais-fran%C3%A7ais"
 AMIS_API_URL = (
     "https://fr.wiktionary.org/w/api.php?action=query&prop=revisions&rvprop=content&rvslots=main"
     "&format=json&formatversion=2&origin=*&titles=Annexe%3AFaux-amis%20anglais-fran%C3%A7ais"
@@ -228,10 +226,6 @@ def amis_source_line():
     if runstate.amis_status == "failed":
         return f"Source: {AMIS_SOURCE_NAME}. It could not be read just now ({runstate.amis_error or 'no connection'}); try again later."
     return f"Source: {AMIS_SOURCE_NAME}, read live when this panel opens."
-
-
-def amis_for_word(word):
-    return runstate._amis_by_word.get(str(word).strip().lower())
 
 
 def _amis_plot_words(fr_text):

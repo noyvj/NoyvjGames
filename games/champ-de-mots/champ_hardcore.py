@@ -42,10 +42,6 @@ def note_hardcore_correct(plot, kind):
 water_listeners.append(note_hardcore_correct)
 
 
-def hardcore_done_state():
-    return sorted(hardcore_done)
-
-
 def _render_body(body):
     on = runstate.HARDCORE
     body.appendChild(ui_text(

@@ -3,7 +3,6 @@ checks, the difficulty setting, labels and the answer-area builder.
 Part of the split of the old single-file minigames.py: see "File map" in games/champ-de-mots/CLAUDE.md.
 """
 
-import random
 import re
 
 from js import document
@@ -177,8 +176,6 @@ def _expand_slash_variants(item):
     return [(_strip_parens(item["fr"]), _strip_parens(item["en"]))]
 
 
-_RNG = random.Random()
-
 _LEADING_ARTICLES = ("a ", "an ", "the ")
 
 
@@ -322,10 +319,6 @@ def _check(question, given):
 
 def _is_typed(question):
     return question is not None and question.get("mode") == "typed"
-
-
-def _format_arg(question_format=None):
-    return question_format
 
 
 def _build_answer_area(key, question, box, proxies, submit):
