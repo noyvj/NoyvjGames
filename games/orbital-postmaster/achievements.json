@@ -1,0 +1,74 @@
+{
+  "achievements": [
+    {
+      "id": "first_delivery",
+      "label": "Signed For",
+      "description": "Deliver your first round."
+    },
+    {
+      "id": "six_rounds",
+      "label": "Regular Run",
+      "description": "Deliver six rounds."
+    },
+    {
+      "id": "every_sector",
+      "label": "Every Sector",
+      "description": "Deliver a round in all six sectors."
+    },
+    {
+      "id": "home_ring",
+      "label": "Home Ring Cleared",
+      "description": "Deliver all six rounds of Home Ring."
+    },
+    {
+      "id": "second_post",
+      "label": "Second Post",
+      "description": "Deliver a round after a launch of it went wrong."
+    },
+    {
+      "id": "thrifty_one",
+      "label": "Waste Nothing",
+      "description": "Earn a Thrifty seal: deliver a round on the fewest fuel."
+    },
+    {
+      "id": "thrifty_ten",
+      "label": "Careful Tank",
+      "description": "Earn ten Thrifty seals."
+    },
+    {
+      "id": "own_route",
+      "label": "Own Route",
+      "description": "Earn ten Unaided seals: no suggestion used."
+    },
+    {
+      "id": "half_register",
+      "label": "Getting to Know People",
+      "description": "Enter 12 stations in the Station Register."
+    },
+    {
+      "id": "full_register",
+      "label": "Knows Everybody",
+      "description": "Enter all 24 stations in the Station Register."
+    },
+    {
+      "id": "full_album",
+      "label": "Full Album",
+      "description": "Collect all 36 postmarks."
+    },
+    {
+      "id": "gold_album",
+      "label": "Gilded Album",
+      "description": "Hold both seals on all 36 rounds."
+    },
+    {
+      "id": "night_one",
+      "label": "Night Shift",
+      "description": "Deliver a Night Post round."
+    },
+    {
+      "id": "night_ten",
+      "label": "Lamp Left On",
+      "description": "Deliver ten Night Post rounds."
+    }
+  ]
+}

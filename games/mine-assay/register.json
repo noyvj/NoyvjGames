@@ -1,0 +1,125 @@
+{
+  "name": "Assay Bench",
+  "working_title": true,
+  "blurb": "Find the odd sample with a balance that never gives a lucky answer. 20 trays, every one proved solvable, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#f2bb66",
+  "bg": [
+    "#14241c",
+    "#06100c"
+  ],
+  "status": "All folder milestones complete: find the odd sample on a balance (20 trays on four shelves, each proved solvable within its weighings, a balance that always gives the hardest possible result so there is no luck, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "b3"
+    },
+    {
+      "action": "level",
+      "id": "c5"
+    },
+    {
+      "action": "level",
+      "id": "d3"
+    },
+    {
+      "action": "move",
+      "do": "put",
+      "sample": 0
+    },
+    {
+      "action": "move",
+      "do": "put",
+      "sample": 0
+    },
+    {
+      "action": "move",
+      "do": "put",
+      "sample": 1
+    },
+    {
+      "action": "move",
+      "do": "put",
+      "sample": 2
+    },
+    {
+      "action": "move",
+      "do": "put",
+      "sample": 3
+    },
+    {
+      "action": "move",
+      "do": "put",
+      "sample": 4
+    },
+    {
+      "action": "move",
+      "do": "weigh"
+    },
+    {
+      "action": "move",
+      "do": "weigh"
+    },
+    {
+      "action": "move",
+      "do": "weigh"
+    },
+    {
+      "action": "move",
+      "do": "weigh"
+    },
+    {
+      "action": "move",
+      "do": "name",
+      "sample": 0
+    },
+    {
+      "action": "move",
+      "do": "name",
+      "sample": 1
+    },
+    {
+      "action": "move",
+      "do": "name",
+      "sample": 2
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    }
+  ],
+  "smoke_steps": 300
+}

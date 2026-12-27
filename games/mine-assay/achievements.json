@@ -1,0 +1,55 @@
+{
+  "game": "mine-assay",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Assay",
+      "description": "Solve your first tray."
+    },
+    {
+      "id": "five_solves",
+      "label": "Steady Balance",
+      "description": "Solve 5 trays."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Whole Shelf",
+      "description": "Solve every tray in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Halfway Weighed",
+      "description": "Solve 10 trays."
+    },
+    {
+      "id": "all_solved",
+      "label": "Master Assayer",
+      "description": "Solve all 20 trays."
+    },
+    {
+      "id": "own_hands",
+      "label": "Own Reckoning",
+      "description": "Solve 5 trays without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one tray."
+    },
+    {
+      "id": "best_one",
+      "label": "Nothing Spare",
+      "description": "Solve one tray with the fewest weighings."
+    },
+    {
+      "id": "best_ten",
+      "label": "Ten Sharp Trays",
+      "description": "Solve 10 trays with the fewest weighings."
+    },
+    {
+      "id": "best_all",
+      "label": "Never a Wasted Weighing",
+      "description": "Solve every tray with the fewest weighings."
+    }
+  ]
+}

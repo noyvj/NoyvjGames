@@ -1,0 +1,50 @@
+{
+  "game": "mine-veins",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Vein",
+      "description": "Solve your first face."
+    },
+    {
+      "id": "five_solves",
+      "label": "Steady Surveyor",
+      "description": "Solve 5 faces."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Whole Gallery",
+      "description": "Solve every face in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Halfway Down",
+      "description": "Solve 15 faces."
+    },
+    {
+      "id": "all_solved",
+      "label": "Master of the Lode",
+      "description": "Solve all 30 faces."
+    },
+    {
+      "id": "own_hands",
+      "label": "By the Totals",
+      "description": "Solve 5 faces without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one face."
+    },
+    {
+      "id": "every_gallery",
+      "label": "A Taste of Each",
+      "description": "Solve at least one face in every gallery."
+    },
+    {
+      "id": "five_deep",
+      "label": "Down to the Lode",
+      "description": "Solve all 5 faces of the deep lode."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+/* Assay Bench: the shared dark-forest look (shared/workshop.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+.balance { display: block; width: 100%; max-width: 15rem; height: auto; margin: 0 auto 0.4rem; }
+.balance .stand { fill: #8a5f3c; stroke: #8a5f3c; stroke-width: 3; }
+.balance .beam { stroke: #d8b06a; stroke-width: 4; stroke-linecap: round; }
+.balance .chain { fill: none; stroke: var(--ws-muted); stroke-width: 1.2; }
+.balance .pan { fill: #c98f52; }
+.balance .pivot { fill: var(--ws-accent); }
+.modes { display: flex; gap: 0.4rem; margin-bottom: 0.5rem; flex-wrap: wrap; }
+.samples { display: grid; grid-template-columns: repeat(auto-fill, minmax(3.6rem, 1fr)); gap: 0.35rem; margin-bottom: 0.6rem; }
+.samples button.sample { display: flex; flex-direction: column; align-items: center; line-height: 1.15; padding: 0.3rem 0.1rem; }
+.sample strong { font-size: 1.15rem; }
+.sample .could, .sample .where { font-size: 0.72rem; color: var(--ws-muted); }
+.sample.true, .sample.standard { border-style: dashed; }
+.sample.standard { border-color: var(--ws-good); }
+.samples button.sample.on-left, .samples button.sample.on-right { background: var(--ws-surface-2); border: 2px solid var(--ws-accent); }
+.sample.on-left .where, .sample.on-right .where { color: var(--ws-text); font-weight: 700; }
+.samples button.sample.named { border: 3px double var(--ws-good); }
+.samples button.sample.suggested { outline: 3px dashed var(--ws-accent); outline-offset: 1px; }
+.weigh-log { margin: 0.6rem 0 0; padding-left: 1.4rem; font-variant-numeric: tabular-nums; }

@@ -1,6 +1,6 @@
 # Next TODO list (from the Round 4 ideas, started 2026-10-12)
 
-**Progress: 894/999 items checked off (89.5%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
+**Progress: 901/999 items checked off (90.2%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
 
 How it is built: one section per Round 4 section on the ideas sheet (`planning/IMPROVEMENT-IDEAS-ROUND-4.md`), in the sheet's order, ids `R4-<section code>-<number>`. Only ideas you answered "yes" to are items, with your note where you wrote one. A section that is not fully answered keeps its heading and ends with one item to add the rest once you have answered them. "No" answers are dropped (listed under the heading); "later" answers are parked in `planning/LATER.md`.
 
@@ -24,9 +24,8 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | PO. Continuum: made for you | 5/6 | 83% | ████████░░ |
 | PU. Signal: made for you | 5/6 | 83% | ████████░░ |
 | CHMG. Le Champ de Mots: minigame ideas by week | 4/5 | 80% | ████████░░ |
-| M. Five new game concepts | 4/5 | 80% | ████████░░ |
 | PH. Herd: made for you | 4/6 | 67% | ███████░░░ |
-| DP. Dream game puzzles | 12/66 | 18% | ██░░░░░░░░ |
+| DP. Dream game puzzles | 18/66 | 27% | ███░░░░░░░ |
 | Moved from the current list | 0/5 | 0% | ░░░░░░░░░░ |
 | AF. Aftermath: general ideas | 0/1 | 0% | ░░░░░░░░░░ |
 | HE. Herd: general ideas | 0/1 | 0% | ░░░░░░░░░░ |
@@ -54,8 +53,8 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | OCP. Overclock: made for you | 0/1 | 0% | ░░░░░░░░░░ |
 | AU. Sound | 0/1 | 0% | ░░░░░░░░░░ |
 | Y8. Carried over: site search listing | 0/1 | 0% | ░░░░░░░░░░ |
-| **Done: 60 sections at 100%** (SO, PS, SOPC, SOMO, CA, CAPC, CAMO, GR, PG, GRPC, GRMO, TI, TIPC, TIMO, AFPC, AFMO, HEPC, HEMO, THPC, THMO, LOPC, LOMO, DRPC, DRMO, TEPC, TEMO, COPC, COMO, PN, CHPC, CHMO, SIPC, SIMO, PX, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, CLPC, CLMO, UNPC, UNMO, LLPC, LLMO, OCPC, OCMO, LGPC, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 695/695 | 100% | ██████████ |
-| **All sections** | **894/999** | **89.5%** | █████████░ |
+| **Done: 61 sections at 100%** (SO, PS, SOPC, SOMO, CA, CAPC, CAMO, GR, PG, GRPC, GRMO, TI, TIPC, TIMO, AFPC, AFMO, HEPC, HEMO, THPC, THMO, LOPC, LOMO, DRPC, DRMO, TEPC, TEMO, COPC, COMO, PN, CHPC, CHMO, SIPC, SIMO, PX, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, CLPC, CLMO, UNPC, UNMO, LLPC, LLMO, OCPC, OCMO, LGPC, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO, M) | 700/700 | 100% | ██████████ |
+| **All sections** | **901/999** | **90.2%** | █████████░ |
 
 <!-- PROGRESS-CHART:END -->
 
@@ -93,7 +92,7 @@ Open items now: [local AI: yes] 363, [needs you] 87, [Claude: design] 83, [local
 - [x] R4-XG-15: (small) Photo mode: one shared button that hides all menus for a clean screenshot. You get nice pictures of your work from any game. [Claude: site-wide]
 - [x] R4-XG-16: (small) Help search: pressing the help key opens a search box over every help panel in the current game. You get an answer in seconds without scrolling. [Claude: site-wide]
 - [x] R4-XG-17: (small) Consistent menu corner: the menu, settings and help buttons sit in the same place in every game. You get less hunting when you switch between games. [Claude: site-wide]
-- [ ] R4-XG-18: Follow-up to the shared helpers (2026-12-27): feed them from more games. Run records and run report cards reach 7 climate games only; term popovers and plain-words sentences have data for 8 climate games only; game-specific text views are still to write. [Claude: site-wide]
+- [ ] R4-XG-18: Follow-up to the shared helpers (2026-12-27): feed them from more games. Run records and run report cards reach 7 climate games only; term popovers and plain-words sentences have data for 8 climate games only; game-specific text views are still to write. [Claude: site-wide] (2026-12-27: run reports now in 19 games, plain words and terms in about 58, text views in 11. Left: run records for most level-based puzzles, game-specific text views elsewhere.)
 
 ## PW. Whole site: made for you
 
@@ -129,7 +128,7 @@ Parked in LATER.md (you said later): PW-29.
 - [x] R4-PW-27: (small) People helped counter: a site-wide count of every relief, rescue and care action across games. You get proof of your helper role (your healer taste). [Claude: site-wide]
 - [x] R4-PW-28: (small) Doodle booth: a simple pad to draw your own stickers and icons for your profile. You get a hand-drawn touch (your willing-to-make-rough-art taste). Your note: "This also could be something we want to build in the owner only section so you can ask for a visual design for a game and I give a really bad and drawn rendition you can use. I don’t want you doing art but you can always ask me. You will just have to scale it and stuff for the game." [Claude: site-wide]
 - [x] R4-PW-30: (small) Fully reachable badge: each game shows a verified checklist of what 100 percent means. You get no hidden requirements (your reachable-100% taste). [Claude: site-wide]
-- [ ] R4-PW-31: Follow-up (2026-12-27): finds (R4-PW-4) are noticed in 5 games and the people-helped counter (R4-PW-27) counts 9 games; wire the rest. [Claude: site-wide]
+- [ ] R4-PW-31: Follow-up (2026-12-27): finds (R4-PW-4) are noticed in 5 games and the people-helped counter (R4-PW-27) counts 9 games; wire the rest. [Claude: site-wide] (2026-12-27: finds now in 16 games, people-helped in 12. Left: most level-based puzzles.)
 
 ## SO. SOL: general ideas
 
@@ -1501,7 +1500,7 @@ Parked in LATER.md (you said later): PX-25.
 - [x] R4-M-1: (big) Fogwalk: explore a foggy, dark low-poly valley by placing lanterns that push the fog back one step at a time; a map and a landmark catalogue fill as you go. Calm, no enemies, no timer, and a landmark list to complete. [Claude: not one game]
 - [x] R4-M-2: (big) Salvage Yard: restore broken machines (robots, radios, probes) by sorting a pile of parts and fitting them back in the right order; each restored machine joins a shelf and sometimes comes with a short quiet log from its last owner. [Claude: not one game]
 - [x] R4-M-3: (big) Assembly Line: design a small conveyor-belt machine that turns raw parts into a target product, then improve it for fewer parts, less space or lower cost; every design you submit is kept in a catalogue. [Claude: not one game]
-- [ ] R4-M-4: (big) Orbital Postmaster: route mail and supplies between space stations on a small network; each station has quirks, and a delivery that fails is simply re-routed after a replay of what went wrong. [Claude: not one game]
+- [x] R4-M-4: (big) Orbital Postmaster: route mail and supplies between space stations on a small network; each station has quirks, and a delivery that fails is simply re-routed after a replay of what went wrong. [Claude: not one game]
 - [x] R4-M-5: (big) Sonar Archive: use a ship's sonar in a dark deep ocean to find and file strange creatures and wrecks in a field catalogue; creepy mood, nothing attacks you, and the archive is a completion list. [Claude: not one game]
 
 ## AU. Sound (raised every round until you say yes)
@@ -1534,12 +1533,12 @@ All 66 were marked yes on the "Dream game" round (ideas in `planning/DREAM-GAME-
 
 ### Mine and bunker (MI)
 
-- [ ] DP-MI-1: [BIG] Vein deduction: numbers on the edges show how much ore lies in each row and column; find the veins (a nonogram-style puzzle). [Claude: not one game]
-- [ ] DP-MI-2: [SMALL] Shoring: place supports so no tunnel span is too long. [Claude: not one game]
-- [ ] DP-MI-3: [SMALL] Cart routing: lay track from the face to the lift with turns and switches. [Claude: not one game]
-- [ ] DP-MI-4: [SMALL] Ventilation: connect fans and shafts so air reaches every working room. [Claude: not one game]
-- [ ] DP-MI-5: [SMALL] Assay: weigh samples on a balance to find the odd one. [Claude: not one game]
-- [ ] DP-MI-6: [BIG] Bunker rooms: open sealed bunker sections by solving each door's lock (logic, symbols or sequences) to unlock a specialisation. [Claude: not one game]
+- [x] DP-MI-1: [BIG] Vein deduction: numbers on the edges show how much ore lies in each row and column; find the veins (a nonogram-style puzzle). [Claude: not one game]
+- [x] DP-MI-2: [SMALL] Shoring: place supports so no tunnel span is too long. [Claude: not one game]
+- [x] DP-MI-3: [SMALL] Cart routing: lay track from the face to the lift with turns and switches. [Claude: not one game]
+- [x] DP-MI-4: [SMALL] Ventilation: connect fans and shafts so air reaches every working room. [Claude: not one game]
+- [x] DP-MI-5: [SMALL] Assay: weigh samples on a balance to find the odd one. [Claude: not one game]
+- [x] DP-MI-6: [BIG] Bunker rooms: open sealed bunker sections by solving each door's lock (logic, symbols or sequences) to unlock a specialisation. [Claude: not one game]
 
 ### Library and records (LI)
 

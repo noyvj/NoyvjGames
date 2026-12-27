@@ -1,0 +1,128 @@
+{
+  "name": "Cart Line",
+  "working_title": true,
+  "blurb": "Lay straights, curves and switches so carts run from every face to the lift. 20 mine floors, shortest lines proved, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#f2bb66",
+  "bg": [
+    "#14241c",
+    "#06100c"
+  ],
+  "status": "All folder milestones complete: lay straights, curves and switches from the faces to the lift (20 floors in four chapters, each with a shortest line proved by a solver, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "c3"
+    },
+    {
+      "action": "level",
+      "id": "d5"
+    },
+    {
+      "action": "move",
+      "do": "lay",
+      "kind": "straight",
+      "r": 1,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "lay",
+      "kind": "straight",
+      "r": 2,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "lay",
+      "kind": "curve",
+      "r": 1,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "lay",
+      "kind": "curve",
+      "r": 3,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "lay",
+      "kind": "curve",
+      "r": 2,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "lay",
+      "kind": "switch",
+      "r": 3,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "lay",
+      "kind": "straight",
+      "r": 3,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "lay",
+      "kind": "curve",
+      "r": 4,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "lift",
+      "r": 1,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "lift",
+      "r": 3,
+      "c": 3
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    }
+  ],
+  "smoke_steps": 300
+}

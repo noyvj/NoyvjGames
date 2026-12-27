@@ -241,6 +241,42 @@
    "pyodide_ms": 3697,
    "total_kb": 5999.1
   },
+  "mine-air": {
+   "first_interactive_ms": 3748,
+   "own_kb": 700.0,
+   "pyodide_ms": 3726,
+   "total_kb": 6144.7
+  },
+  "mine-assay": {
+   "first_interactive_ms": 3688,
+   "own_kb": 699.8,
+   "pyodide_ms": 3671,
+   "total_kb": 6140.2
+  },
+  "mine-bunker": {
+   "first_interactive_ms": 4154,
+   "own_kb": 709.5,
+   "pyodide_ms": 4121,
+   "total_kb": 6149.9
+  },
+  "mine-cart": {
+   "first_interactive_ms": 3899,
+   "own_kb": 703.3,
+   "pyodide_ms": 3874,
+   "total_kb": 6148.1
+  },
+  "mine-shoring": {
+   "first_interactive_ms": 3894,
+   "own_kb": 692.7,
+   "pyodide_ms": 3866,
+   "total_kb": 6137.4
+  },
+  "mine-veins": {
+   "first_interactive_ms": 4101,
+   "own_kb": 702.3,
+   "pyodide_ms": 4070,
+   "total_kb": 6147.0
+  },
   "mirror-lab": {
    "first_interactive_ms": 3684,
    "own_kb": 569.5,
@@ -258,6 +294,12 @@
    "own_kb": 619.4,
    "pyodide_ms": 4830,
    "total_kb": 6059.7
+  },
+  "orbital-postmaster": {
+   "first_interactive_ms": 4342,
+   "own_kb": 791.7,
+   "pyodide_ms": 4324,
+   "total_kb": 6236.3
   },
   "overclock": {
    "first_interactive_ms": 5996,

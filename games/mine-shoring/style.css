@@ -1,0 +1,12 @@
+/* Shoring: the shared dark-forest look (shared/workshop.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+.grid button.cell.shaft.rock { background: repeating-linear-gradient(135deg, #2b251f 0 5px, #352e27 5px 10px); border-color: #2b251f; cursor: default; }
+.grid button.cell.shaft.tunnel, .grid button.cell.shaft.rail { background: #7a6650; border-color: #a58c6c; color: #1d1305; font-size: 1.4rem; }
+.grid button.cell.shaft.long { background: repeating-linear-gradient(60deg, #c9765a 0 4px, #e39a7c 4px 9px); border: 2px dashed #3d1105; }
+html[data-theme="light"] .grid button.cell.shaft.rock { background: repeating-linear-gradient(135deg, #8d8272 0 5px, #9a9080 5px 10px); border-color: #8d8272; }
+html[data-theme="light"] .grid button.cell.shaft.tunnel, html[data-theme="light"] .grid button.cell.shaft.rail { background: #e8dcc4; border-color: #8a7452; }
+html[data-theme="light"] .grid button.cell.shaft.long { background: repeating-linear-gradient(60deg, #eaa88f 0 4px, #f6c9b8 4px 9px); border: 2px dashed #7a2408; }
+.rail-icon, .prop-icon { position: absolute; inset: 8%; width: 84%; height: 84%; pointer-events: none; }
+.rail-icon path { fill: none; stroke: #2b2014; stroke-width: 2; opacity: 0.65; }
+.prop-icon path { fill: #5a3b22; stroke: #f6d995; stroke-width: 1.2; }
