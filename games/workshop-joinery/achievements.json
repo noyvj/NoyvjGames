@@ -1,0 +1,45 @@
+{
+  "game": "workshop-joinery",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Joint",
+      "description": "Solve your first frame."
+    },
+    {
+      "id": "five_solves",
+      "label": "Steady Hands",
+      "description": "Solve 5 frames."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Whole Wall",
+      "description": "Solve every frame in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Halfway up the Rafters",
+      "description": "Solve 10 frames."
+    },
+    {
+      "id": "all_solved",
+      "label": "Master Joiner",
+      "description": "Solve all 20 frames."
+    },
+    {
+      "id": "own_hands",
+      "label": "By Eye",
+      "description": "Solve 5 frames without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one frame."
+    },
+    {
+      "id": "big_frame",
+      "label": "Big Timbers",
+      "description": "Solve a frame made of 8 or more pieces."
+    }
+  ]
+}

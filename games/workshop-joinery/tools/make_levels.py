@@ -1,0 +1,127 @@
+"""Write levels.py: each frame outline is cut into timber pieces by a seeded generator, and the cut with the fewest answers is kept.
+Run from the game folder: python3 tools/make_levels.py. tests/test_engine.py checks levels.py matches."""
+
+import random
+import sys
+from pathlib import Path
+
+GAME = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(GAME))
+import solver  # noqa: E402
+
+# (chapter title, blurb, [(id, name, reward, smallest piece, largest piece, outline)])
+CHAPTERS = [
+    ("Small frames", "Little frames, three or four pieces. The builder watches from the doorway.", [
+        ("a1", "Shed Door", "Woodshed", 3, 4, ["###", "###", "###", "###"]),
+        ("a2", "Porch Step", "Porch", 3, 4, ["####", "####", "####"]),
+        ("a3", "Well Lid", "Well house", 3, 5, ["####", "####", "####", "####"]),
+        ("a4", "Cellar Hatch", "Root cellar", 3, 5, ["###..", "###..", "#####", "#####"]),
+        ("a5", "Smoke Door", "Smokehouse", 3, 5, [".###.", "#####", "#####", "#...#"]),
+    ]),
+    ("Turned pieces", "Some pieces arrive the wrong way round. Turn them before you lay them.", [
+        ("b1", "Tool Wall", "Tool shed", 3, 5, ["#####", "#####", "#####", "#####"]),
+        ("b2", "Gate Panel", "Gatehouse", 3, 5, ["#####", "##.##", "##.##", "#####"]),
+        ("b3", "Bench Back", "Bench shelter", 4, 5, ["######", "######", "######", "######"]),
+        ("b4", "Pantry Side", "Pantry", 3, 5, ["####..", "####..", "######", "######", "######"]),
+        ("b5", "Wash Tub Stand", "Wash house", 3, 5, ["..##..", "######", "######", "######", "##..##"]),
+    ]),
+    ("Frames with openings", "Windows and doors stay empty. Fill only the timber.", [
+        ("c1", "Small Window", "Kennel", 3, 5, ["#####", "#...#", "#...#", "#####", "#####"]),
+        ("c2", "Twin Windows", "Hen house", 3, 5, ["#######", "#.###.#", "#.###.#", "#######"]),
+        ("c3", "Barn Door", "Drying hall", 3, 5, ["######", "######", "##..##", "##..##", "##..##"]),
+        ("c4", "Lantern Gable", "Lantern tower", 3, 5, ["...#...", "..###..", ".##.##.", "###.###", "#######"]),
+        ("c5", "Guest Wall", "Guest hut", 3, 5, ["#######", "#..#..#", "#..#..#", "#######", "###.###"]),
+    ]),
+    ("Great frames", "The last five: wide walls and tall gables, eight pieces and more.", [
+        ("d1", "Boat Shed Side", "Boat shed", 4, 5, ["#######", "#######", "#######", "#######", "#######"]),
+        ("d2", "Ice House", "Ice house", 4, 5, [".#####.", "#######", "###.###", "###.###", "###.###", "###.###"]),
+        ("d3", "Reading Room", "Reading room", 3, 5, ["...##...", "..####..", ".######.", "########", "##.##.##", "########"]),
+        ("d4", "Long Barn", "Long barn", 4, 5, ["########", "########", "#.####.#", "########", "########", "###..###"]),
+        ("d5", "Great Hall", "Great hall", 4, 5, ["...##...", "..####..", ".######.", "########", "########", "#.####.#", "###..###", "###..###"]),
+    ]),
+]
+LETTERS = "ABCDEFGHIJKLMN"
+
+
+def neighbours(square, free):
+    r, c = square
+    return [s for s in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)) if s in free]
+
+
+def regions(free):
+    free = set(free)
+    while free:
+        stack = [free.pop()]
+        size = 1
+        while stack:
+            for n in neighbours(stack.pop(), free):
+                free.remove(n)
+                stack.append(n)
+                size += 1
+        yield size
+
+
+def cut(frame, low, high, rng):
+    """A random cut into connected pieces of low..high squares, or None."""
+    free, pieces = set(frame), []
+    while free:
+        start = min(free)
+        size = rng.randint(low, high)
+        piece = [start]
+        free.remove(start)
+        while len(piece) < size:
+            edge = sorted({n for s in piece for n in neighbours(s, free)})
+            if not edge:
+                break
+            pick = rng.choice(edge)
+            piece.append(pick)
+            free.remove(pick)
+        if len(piece) < low or any(part < low for part in regions(free)):
+            return None
+        pieces.append(piece)
+    return pieces
+
+
+def best_cut(level_id, outline, low, high):
+    frame = [(r, c) for r, row in enumerate(outline) for c, ch in enumerate(row) if ch == "#"]
+    rng = random.Random("joinery-" + level_id)
+    best, best_score, tried = None, None, 0
+    while tried < 60:
+        pieces = cut(frame, low, high, rng)
+        if not pieces or len(pieces) > len(LETTERS):
+            continue
+        tried += 1
+        shapes = [min(solver.rotations(p)) for p in pieces]
+        repeats = len(shapes) - len(set(shapes))
+        lines = sum(1 for p in pieces if len({r for r, _ in p}) == 1 or len({c for _, c in p}) == 1)
+        named = dict(zip(LETTERS, pieces))
+        ways = len(solver.solve(frame, named, limit=50))
+        score = (repeats, lines, ways)
+        if best_score is None or score < best_score:
+            best, best_score = pieces, score
+    return best, best_score
+
+
+def main():
+    out = ['"""Workshop Joinery\'s frames. Generated by tools/make_levels.py: do not edit by hand.', '',
+           'Each frame is a picture of one way to fill it: a letter per timber piece, "." outside the frame."""', '', 'CHAPTERS = [']
+    for title, blurb, levels in CHAPTERS:
+        out.append('    {"title": %r, "blurb": %r, "levels": [' % (title, blurb))
+        for level_id, name, reward, low, high, outline in levels:
+            pieces, score = best_cut(level_id, outline, low, high)
+            picture = [["."] * len(outline[0]) for _ in outline]
+            for letter, piece in zip(LETTERS, pieces):
+                for r, c in piece:
+                    picture[r][c] = letter
+            rows = ["".join(row) for row in picture]
+            print(level_id, len(pieces), "pieces, answers:", score[2], file=sys.stderr)
+            out.append('        {"id": %r, "name": %r, "reward": %r,' % (level_id, name, reward))
+            out.append('         "picture": %r},' % (rows,))
+        out.append("    ]},")
+    out.append("]")
+    return "\n".join(out).replace("'", '"') + "\n"
+
+
+if __name__ == "__main__":
+    text = main()
+    (GAME / "levels.py").write_text(text, encoding="utf-8")

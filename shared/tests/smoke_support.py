@@ -861,6 +861,11 @@ def engine_game(slug):
             import game as module                    # noqa: PLC0415 -- resolved through that path
             module.handle(json.dumps({"action": "reset"}))
             yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, airlock_sorter_request
+        elif slug == "workshop-joinery":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, workshop_joinery_request
         else:
             raise KeyError(slug)
 
@@ -1060,9 +1065,14 @@ def airlock_sorter_request(rng, last):
     return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'speed', 'level': 'practice'}, {'action': 'speed', 'level': 'slower'}, {'action': 'speed', 'level': 'normal'}, {'action': 'speed', 'level': 'faster'}, {'action': 'start', 'shift': 'e1'}, {'action': 'start', 'shift': 'e3'}, {'action': 'start', 'shift': 'm3'}, {'action': 'start', 'shift': 'n4'}, {'action': 'next'}, {'action': 'next'}, {'action': 'next'}, {'action': 'sort', 'bin': 'stores', 'parcel': 0}, {'action': 'sort', 'bin': 'lab', 'parcel': 0}, {'action': 'sort', 'bin': 'airlock', 'parcel': 0}, {'action': 'sort', 'bin': 'stores', 'parcel': 1}, {'action': 'sort', 'bin': 'lab', 'parcel': 1}, {'action': 'sort', 'bin': 'airlock', 'parcel': 1}, {'action': 'sort', 'bin': 'stores', 'parcel': 2}, {'action': 'sort', 'bin': 'lab', 'parcel': 2}, {'action': 'sort', 'bin': 'airlock', 'parcel': 3}, {'action': 'sort', 'bin': 'stores', 'parcel': 4}, {'action': 'sort', 'bin': 'lab', 'parcel': 5}, {'action': 'sort', 'bin': 'airlock', 'parcel': 6}, {'action': 'sort', 'bin': 'stores', 'parcel': 7}, {'action': 'sort', 'bin': 'lab', 'parcel': 8}, {'action': 'sort', 'bin': 'airlock', 'parcel': 9}, {'action': 'sort', 'bin': 'stores', 'parcel': 10}, {'action': 'sort', 'bin': 'lab', 'parcel': 11}, {'action': 'timeout', 'parcel': 0}, {'action': 'timeout', 'parcel': 1}, {'action': 'timeout', 'parcel': 2}, {'action': 'hint'}, {'action': 'leave'}]))
 
 
+def workshop_joinery_request(rng, last):
+    """Joinery: one of the requests listed in games/workshop-joinery/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'c2'}, {'action': 'level', 'id': 'd5'}, {'action': 'move', 'do': 'place', 'piece': 'A', 'turns': 0, 'r': 0, 'c': 0}, {'action': 'move', 'do': 'place', 'piece': 'B', 'turns': 1, 'r': 1, 'c': 1}, {'action': 'move', 'do': 'place', 'piece': 'C', 'turns': 2, 'r': 2, 'c': 0}, {'action': 'move', 'do': 'lift', 'piece': 'A'}, {'action': 'difficulty', 'level': 'easy'}]))
+
+
 # Which games the harness drives how --------------------------------------------------------------
 
 FAKE_DOM_GAMES = ["aftermath", "canopy", "champ-de-mots", "continuum", "drift", "grid", "herd", "loop",
                   "sol", "thaw", "tide", "trade-empire"]
-ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine", "zero-g-shift", "slingshot", "radio-decode", "robot-repair-shop", "ai-mistakes", "binary-bakery", "circuit-playground", "last-line", "material-match", "orbit-maths", "overclock", "pattern-match", "query-the-archive", "repair-the-ships-code", "fog-rescue", "water-works", "derelict-garden", "memory-archivist", "anomaly-catalogue", "food-bank", "housing-board", "shared-station", "saboteur-puzzle", "keep-talking", "undersleep", "terminal-logs", "loadout-lab", "glitch-hunter", "space-museum", "the-quiet-program", "night-cameras", "three-sides-of-the-story", "airlock-sorter"]
+ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine", "zero-g-shift", "slingshot", "radio-decode", "robot-repair-shop", "ai-mistakes", "binary-bakery", "circuit-playground", "last-line", "material-match", "orbit-maths", "overclock", "pattern-match", "query-the-archive", "repair-the-ships-code", "fog-rescue", "water-works", "derelict-garden", "memory-archivist", "anomaly-catalogue", "food-bank", "housing-board", "shared-station", "saboteur-puzzle", "keep-talking", "undersleep", "terminal-logs", "loadout-lab", "glitch-hunter", "space-museum", "the-quiet-program", "night-cameras", "three-sides-of-the-story", "airlock-sorter", "workshop-joinery"]
 ALL_GAMES = sorted(FAKE_DOM_GAMES + ENGINE_GAMES)

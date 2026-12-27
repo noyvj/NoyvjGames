@@ -1,0 +1,89 @@
+{
+  "name": "Joinery",
+  "working_title": true,
+  "blurb": "Fit odd timber pieces into chalked frames with no gaps; every filled frame teaches the workshop a new kind of building. 20 frames, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#f2bb66",
+  "bg": [
+    "#14241c",
+    "#06100c"
+  ],
+  "status": "All folder milestones complete: fit timber pieces into 20 chalked frames with no gaps; each solved frame unlocks a building type (every frame proved fillable by a solver, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "c2"
+    },
+    {
+      "action": "level",
+      "id": "d5"
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": "A",
+      "turns": 0,
+      "r": 0,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": "B",
+      "turns": 1,
+      "r": 1,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": "C",
+      "turns": 2,
+      "r": 2,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "lift",
+      "piece": "A"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    }
+  ],
+  "smoke_steps": 300
+}
