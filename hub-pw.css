@@ -1,0 +1,11 @@
+/* The hub's "made for you" strip (hub-pw.js). Colours follow the hub's dark and light themes. */
+.pw-hub { box-sizing: border-box; max-width: 960px; margin: 0.75rem auto; padding: 0 1rem; text-align: left; }
+.pw-hub[hidden] { display: none; }
+.pw-greeting { display: flex; gap: 0.5rem; align-items: center; justify-content: space-between; }
+.pw-greeting p { margin: 0; font-size: 1rem; }
+.pw-hub button { font: inherit; box-sizing: border-box; min-height: 44px; min-width: 44px; margin: 0; width: auto;
+  padding: 0.35rem 0.8rem; border-radius: 9px; border: 1px solid rgba(140, 160, 255, 0.45); background: #1d2138;
+  color: #eaeaf0; cursor: pointer; }
+.pw-hub button.pw-quiet { background: transparent; color: inherit; }
+html[data-theme="light"] .pw-hub button { background: #e7ecfb; color: #1b2033; border-color: rgba(70, 95, 170, 0.45); }
+html[data-theme="light"] .pw-hub button.pw-quiet { background: transparent; }

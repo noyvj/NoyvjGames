@@ -1,0 +1,184 @@
+/*
+ * The base of the "made for you" features (planning/TODO-NEXT.md section PW), used by the hub pages and by every game
+ * (shared/site-extras.js loads it). It holds four small things and nothing else:
+ *
+ *   NoyvjPW.get(key, fallback) / set(key, value)   localStorage "noyvj-extras:pw-<key>" (JSON)
+ *   NoyvjPW.el(tag, attrs, text) / ready(fn)
+ *   NoyvjPW.notice(id, {heading, text, node, actions, onClose}) / clear(id)
+ *                                                  a quiet card in the bottom-left corner: never a dialog, never
+ *                                                  takes focus, always has a close button
+ *   NoyvjPW.ledger() / totals() / rankFor(n)       what this device has seen you do: earned achievement ids, levels
+ *                                                  finished and actions taken per game (localStorage "noyvj-ledger")
+ *
+ * Nothing here is timed, nothing is part of a save and nothing is sent anywhere.
+ */
+(function () {
+  "use strict";
+  if (window.NoyvjPW) return;
+
+  const PREFIX = "noyvj-extras:pw-";
+  const LEDGER_KEY = "noyvj-ledger";
+  const ID_RE = /^[A-Za-z0-9_.:-]{1,80}$/;
+  const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,63}$/;
+  const memory = {};
+
+  function read(key) {
+    try { return localStorage.getItem(key); } catch (e) { return key in memory ? memory[key] : null; }
+  }
+  function write(key, value) {
+    memory[key] = value;
+    try { localStorage.setItem(key, value); } catch (e) { /* kept for this visit only */ }
+  }
+  function get(key, fallback) {
+    const raw = read(PREFIX + key);
+    if (raw === null || raw === undefined) return fallback;
+    try { return JSON.parse(raw); } catch (e) { return fallback; }
+  }
+  const set = (key, value) => write(PREFIX + key, JSON.stringify(value));
+
+  function el(tag, attrs, text) {
+    const node = document.createElement(tag);
+    Object.keys(attrs || {}).forEach((name) => node.setAttribute(name, attrs[name]));
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+  function ready(fn) {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => fn(), { once: true });
+    else fn();
+  }
+
+  // ---- the card stack ------------------------------------------------------------------------------------------
+
+  function style() {
+    if (document.getElementById("noyvj-pw-style")) return;
+    const node = el("style", { id: "noyvj-pw-style" });
+    node.textContent = `
+      .noyvj-pw-stack { position: fixed; left: 8px; bottom: calc(var(--mobile-dock-clearance, 0px) + 3.6rem); z-index: 850;
+        display: flex; flex-direction: column; gap: 8px; width: min(20rem, calc(100vw - 16px)); max-height: 60vh;
+        overflow-y: auto; pointer-events: none; }
+      .noyvj-pw-card { pointer-events: auto; box-sizing: border-box; padding: 0.55rem 0.7rem; border-radius: 12px;
+        border: 1px solid rgba(140, 160, 255, 0.5); background: #171a2b; color: #eaeaf0; font-size: 0.85rem;
+        line-height: 1.4; text-align: left; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45); overflow-wrap: break-word; }
+      .noyvj-pw-head { display: flex; gap: 0.5rem; align-items: center; justify-content: space-between; }
+      .noyvj-pw-head strong { font-size: 0.9rem; }
+      .noyvj-pw-card p { margin: 0.25rem 0; }
+      .noyvj-pw-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.35rem; }
+      .noyvj-pw-card button, .noyvj-pw-card input, .noyvj-pw-card select { font: inherit; box-sizing: border-box;
+        min-height: 44px; min-width: 44px; margin: 0; padding: 0.3rem 0.65rem; border-radius: 9px; width: auto;
+        max-width: 100%; border: 1px solid rgba(140, 160, 255, 0.5); background: #252a45; color: inherit; box-shadow: none; }
+      .noyvj-pw-card button { cursor: pointer; }
+      html[data-theme="light"] .noyvj-pw-card { background: #ffffff; color: #1b2033; border-color: rgba(70, 95, 170, 0.45); }
+      html[data-theme="light"] .noyvj-pw-card button, html[data-theme="light"] .noyvj-pw-card input,
+      html[data-theme="light"] .noyvj-pw-card select { background: #e7ecfb; color: #1b2033; }
+      @media print { .noyvj-pw-stack { display: none !important; } }`;
+    document.head.appendChild(node);
+  }
+
+  function stack() {
+    let node = document.querySelector(".noyvj-pw-stack");
+    if (!node) {
+      style();
+      node = el("div", { class: "noyvj-pw-stack" });
+      document.body.appendChild(node);
+    }
+    return node;
+  }
+
+  const cards = new Map();
+  function clear(id) {
+    const card = cards.get(id);
+    if (!card) return;
+    cards.delete(id);
+    card.remove();
+  }
+  function notice(id, options) {
+    const o = options || {};
+    clear(id);
+    const card = el("section", { class: "noyvj-pw-card", role: "region", "aria-label": o.heading || "Note", "data-notice": id });
+    const head = el("div", { class: "noyvj-pw-head" });
+    head.appendChild(el("strong", {}, o.heading || "Note"));
+    const close = el("button", { type: "button", class: "noyvj-pw-close", "aria-label": `Close: ${o.heading || "note"}` }, "\u00d7");
+    close.addEventListener("click", () => { clear(id); if (o.onClose) o.onClose(); });
+    head.appendChild(close);
+    card.appendChild(head);
+    if (o.text) card.appendChild(el("p", { class: "noyvj-pw-text", role: "status" }, o.text));
+    if (o.node) card.appendChild(o.node);
+    if (o.actions && o.actions.length) {
+      const row = el("div", { class: "noyvj-pw-actions" });
+      o.actions.forEach((action) => {
+        const button = el("button", { type: "button" }, action.label);
+        button.addEventListener("click", () => { if (!action.keep) clear(id); if (action.run) action.run(); });
+        row.appendChild(button);
+      });
+      card.appendChild(row);
+    }
+    cards.set(id, card);
+    stack().appendChild(card);
+    return card;
+  }
+
+  // ---- the progress ledger -------------------------------------------------------------------------------------
+
+  function ledger() {
+    let data = null;
+    try { data = JSON.parse(read(LEDGER_KEY) || "null"); } catch (e) { data = null; }
+    return data && typeof data === "object" && data.games && typeof data.games === "object" ? data : { games: {} };
+  }
+  const count = (value) => (Number.isFinite(value) && value > 0 ? Math.floor(value) : 0);
+  function entry(data, slug) {
+    const old = data.games[slug] && typeof data.games[slug] === "object" ? data.games[slug] : {};
+    return {
+      earned: Array.isArray(old.earned) ? old.earned.filter((id) => typeof id === "string") : [],
+      total: count(old.total), actions: count(old.actions), levels: count(old.levels),
+    };
+  }
+  /** Add to one game's record. patch: {earned: [ids], total, actions, levels}; earned ids are only ever added. */
+  function record(slug, patch) {
+    if (!SLUG_RE.test(slug || "") || !get("count", true)) return null;
+    const data = ledger();
+    const mine = entry(data, slug);
+    if (Array.isArray(patch.earned)) {
+      const all = new Set(mine.earned);
+      patch.earned.forEach((id) => { if (typeof id === "string" && ID_RE.test(id)) all.add(id); });
+      mine.earned = Array.from(all).slice(0, 400);
+    }
+    if (patch.total !== undefined) mine.total = count(patch.total);
+    mine.actions += count(patch.actions);
+    mine.levels += count(patch.levels);
+    data.games[slug] = mine;
+    write(LEDGER_KEY, JSON.stringify(data));
+    return mine;
+  }
+  const game = (slug) => entry(ledger(), slug);
+  function forget() {
+    memory[LEDGER_KEY] = null;
+    try { localStorage.removeItem(LEDGER_KEY); } catch (e) { /* nothing to forget */ }
+  }
+  function totals() {
+    const data = ledger();
+    const out = { earned: 0, actions: 0, levels: 0, games: 0 };
+    Object.keys(data.games).forEach((slug) => {
+      const mine = entry(data, slug);
+      out.earned += mine.earned.length;
+      out.actions += mine.actions;
+      out.levels += mine.levels;
+      if (mine.earned.length || mine.actions || mine.levels) out.games += 1;
+    });
+    return out;
+  }
+
+  // ---- account titles (R4-PW-9) ----------------------------------------------------------------------------------
+
+  const RANKS = [[0, "Visitor"], [5, "Regular"], [20, "Tinkerer"], [50, "Pathfinder"], [100, "Keeper"],
+    [200, "Warden"], [350, "Archivist"], [550, "Luminary"], [800, "Legend of the Ring"]];
+  function rankFor(earned) {
+    const n = count(earned);
+    let index = 0;
+    RANKS.forEach(([at], i) => { if (n >= at) index = i; });
+    const next = RANKS[index + 1];
+    return { title: RANKS[index][1], level: index + 1, at: RANKS[index][0],
+      next: next ? { title: next[1], at: next[0], need: next[0] - n } : null };
+  }
+
+  window.NoyvjPW = { get, set, el, ready, notice, clear, ledger, record, game, totals, forget, rankFor, RANKS };
+})();

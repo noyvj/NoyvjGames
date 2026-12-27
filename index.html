@@ -30,6 +30,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="shared/space-bg.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="hub-pw.css">
 <link rel="stylesheet" href="owner-playtest.css">
 <script src="hub-prefs.js"></script>
 <script src="shared/theme.js"></script>
@@ -269,6 +270,9 @@
       <button type="button" id="new-player-banner-dismiss" class="account-link-button">Dismiss</button>
     </div>
   </div>
+
+  <!-- PW: greeting, quick picks and suggestions (hub-pw.js). Everything here can be switched off. -->
+  <section id="pw-hub" class="pw-hub" aria-label="Made for you" hidden></section>
 
   <!-- Y-2: the Today strip (hub-today.js). Daily puzzle status, streak, the weekly challenge from today.json
        and the seasonal event on today. All text is filled in by script; the sentence below shows until then. -->
@@ -1919,6 +1923,8 @@
   <script src="shared/report-problem.js" data-game-id="hub" data-mount="#nav-report-slot"></script>
 <script src="shared/offline-status.js"></script>
 <script src="script.js"></script>
+  <script src="shared/pw-core.js"></script>
+  <script src="hub-pw.js"></script>
   <script src="shared/seasonal-events.js"></script>
   <script src="hub-today.js"></script>
   <script src="hub-weekly.js"></script>
