@@ -9,7 +9,7 @@ import naming
 import sim
 
 import continuum_runstate as runstate
-from continuum_base import year_and_season
+from continuum_base import add_text, year_and_season
 
 render = None  # placeholder: continuum_renderer fills this in when it is imported (it comes later)
 
@@ -35,7 +35,7 @@ def founders_entries():
         season = item.get("season")
         if not isinstance(note, str) or not note.strip():
             continue
-        if era not in sim.ERA_LABEL or isinstance(season, bool) or not isinstance(season, int) or season < 1:
+        if not isinstance(era, str) or era not in sim.ERA_LABEL or isinstance(season, bool) or not isinstance(season, int) or season < 1:
             continue
         out.append({"era": era, "season": season, "note": note[:FOUNDERS_NOTE_MAX]})
     return out
@@ -83,16 +83,10 @@ def update_founders_panel():
     container.innerHTML = ""
     entries = founders_entries()
     if not entries:
-        empty = document.createElement("p")
-        empty.className = "row-blurb"
-        empty.innerText = "No entries yet. Note what you decided and why, as the founder."
-        container.appendChild(empty)
+        add_text(container, "p", "row-blurb", "No entries yet. Note what you decided and why, as the founder.")
     for entry in reversed(entries):
         year, season_name = year_and_season(entry["season"])
-        row = document.createElement("p")
-        row.className = "status-line founders-entry"
-        row.innerText = f"Year {year}, {season_name} ({sim.ERA_LABEL[entry['era']]}): {entry['note']}"
-        container.appendChild(row)
+        add_text(container, "p", "status-line founders-entry", f"Year {year}, {season_name} ({sim.ERA_LABEL[entry['era']]}): {entry['note']}")
 
 
 def on_toggle_founders(event=None):
@@ -162,16 +156,10 @@ def update_minutes_panel():
     container.innerHTML = ""
     entries = minutes.entries(runstate.campaign.ui)
     if not entries:
-        empty = document.createElement("p")
-        empty.className = "row-blurb"
-        empty.innerText = "No motions recorded yet. Research a discovery or raise a building and it will be minuted here."
-        container.appendChild(empty)
+        add_text(container, "p", "row-blurb", "No motions recorded yet. Research a discovery or raise a building and it will be minuted here.")
     for entry in reversed(entries):
         year, season_name = year_and_season(entry["season"])
-        row = document.createElement("p")
-        row.className = "status-line minutes-entry"
-        row.innerText = f"Year {year}, {season_name} ({sim.ERA_LABEL[entry['era']]}): {entry['text']}"
-        container.appendChild(row)
+        add_text(container, "p", "status-line minutes-entry", f"Year {year}, {season_name} ({sim.ERA_LABEL[entry['era']]}): {entry['text']}")
 
 
 def on_toggle_minutes(event=None):

@@ -1,45 +1,12 @@
-"""Continuum -- U2: the optional "Hamlet view" (engine half).
+"""Continuum -- the optional "Hamlet view", data half (no DOM, no rules).
 
-U2 (planning/TODO.md, decided by the user): a "Hearth and Hamlet"-style way
-to play Continuum on desktop, where the controls live *inside* the scene as
-clickable buildings -- one building per "thing" -- instead of a block of
-buttons. This is a pilot; Continuum only.
+It answers which buildings the hamlet shows and where (STATIONS, stations_for_era(), position()), and what
+each says: count, cost, what a click does, whether it would work, and its screen-reader text (station_view()).
+What a click DOES is the panels' own handlers, so the view can never drift from the rules.
 
-This module is the pure-data half of that view, in the same spirit as
-visual.py: no DOM code, no knowledge that Three.js exists, no game logic of
-its own. It answers two questions and nothing else:
-
-  1. WHICH buildings does the hamlet show, and WHERE do they stand?
-     (`STATIONS`, `stations_for_era()`, `position()`)
-  2. What does each one currently say -- count, cost, what a click does,
-     whether that click would work right now, and how to describe it to a
-     screen reader? (`station_view()`)
-
-What a click actually DOES is never decided here. game.py wires every
-station button to the exact same handlers the ordinary Work / Build /
-Research panels already use (`_make_assign_handler`, `_make_build_handler`,
-`_make_research_handler`, ...), so the hamlet can never drift from the real
-rules: there is one implementation of "assign a worker" and this view only
-points at it.
-
-A "station" is one clickable building in the hamlet. It is one of:
-
-  - a *workplace* (`role` only): click to put one idle person to work there,
-    a small button to take one off -- the Continuum equivalent of "click the
-    forester to gather wood";
-  - a *structure* (`building` only): click to build one more;
-  - a *pair* (both): the natural workplace + building the simulation already
-    couples (Fire Circle and its Keepers, Farmland and Farmers, Canals and
-    Administrators, ...): click to add a worker, and a separate visible
-    button to buy another of the building.
-
-Plus the Town Centre (`kind == "town"`), which stands in for everything that
-is not a per-building action: research, civic challenges and moving to the
-next era.
-
-Every role and every building the simulation knows appears in exactly one
-station (a test asserts it), so nothing playable is lost by hiding the
-ordinary panels while the hamlet is on.
+A station is a workplace (role: add a worker, a small button takes one off), a structure (building: build one
+more), a pair of both where the simulation couples them, or the Town Centre (kind "town") for research,
+challenges and the next era. Every role and building appears in exactly one station (a test checks).
 """
 
 import math

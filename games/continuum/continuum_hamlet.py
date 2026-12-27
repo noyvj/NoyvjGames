@@ -25,33 +25,14 @@ from continuum_views import _make_start_challenge_handler, on_abandon_challenge
 render = None  # placeholder: continuum_renderer fills this in when it is imported (it comes later)
 
 # ===========================================================================
-# U2: the optional Hamlet view (desktop only, off by default).
-#
-# A "Hearth and Hamlet"-style way to play: the controls live INSIDE the
-# scene as clickable buildings, one per "thing" (see hamlet.py for the
-# station list and what a station is), instead of the Work / Build /
-# Research panels. This whole section is the DOM half; it owns no game
-# rules. Every button below is wired to the exact same handler factory the
-# ordinary panels use (`_make_assign_handler`, `_make_unassign_handler`,
-# `_make_build_handler`, `_make_research_handler`,
-# `_make_start_challenge_handler`, `on_advance_era`, ...), wrapped only to
-# say what happened to a screen reader.
-#
-# Design calls worth knowing:
-#   - The overlay is plain DOM (real <button>s), not 3D picking. hamlet.js
-#     projects each chip onto its building in the 3D scene and also lets a
-#     click on the 3D building itself press that same button, so mouse,
-#     keyboard and screen reader all go through one code path. With no
-#     WebGL, or with the 2D view chosen, the chips simply sit at their flat
-#     top-down positions (the percentages set below) -- the mode still works.
-#   - Chips are built once per era and then UPDATED IN PLACE on every
-#     render. Seasons now tick on a clock, so a rebuild-everything render
-#     would drop keyboard focus every few seconds.
-#   - The ordinary Work / Build / Research / Civic / Era Progress panels are
-#     hidden by CSS (the `hamlet-on` class on #game), not removed: they keep
-#     rendering underneath, so switching the mode off is instant and lossless.
-#   - A browser preference (localStorage), not part of the save, same category
-#     as the text-size and reduce-motion settings.
+# The optional Hamlet view, DOM half: controls live INSIDE the scene as clickable buildings (see hamlet.py for
+# the stations) instead of the Work / Build / Research panels. It owns no game rules; every button uses the
+# panels' own handlers.
+#   - Chips are real <button>s over the scene; hamlet.js places them and lets a click on the 3D building press
+#     them. Without WebGL or in 2D they sit at flat top-down positions.
+#   - Chips are built once per era and updated in place, so keyboard focus survives each season.
+#   - The ordinary panels are only hidden by CSS (#game.hamlet-on), so switching off is instant.
+#   - The on/off choice is a browser preference, not part of the save.
 # ===========================================================================
 HAMLET_STORAGE_KEY = "continuum-hamlet-view"
 # Wide enough to hold the stage, and a mouse-like pointer: this is a

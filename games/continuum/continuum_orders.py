@@ -11,7 +11,7 @@ import sim
 import sustainability
 
 import continuum_runstate as runstate
-from continuum_base import year_and_season
+from continuum_base import add_text, year_and_season
 from continuum_founders import record_motion, update_minutes_panel
 
 
@@ -86,10 +86,7 @@ def _orders_select(parent, select_id, label, options, current, field, rule_id, l
     """One menu: options are (value, text, disabled). The chosen value is applied by orders_set()."""
     wrap = document.createElement("label")
     wrap.className = "orders-field"
-    caption = document.createElement("span")
-    caption.className = "orders-field-label"
-    caption.innerText = label
-    wrap.appendChild(caption)
+    add_text(wrap, "span", "orders-field-label", label)
     select = document.createElement("select")
     select.id = select_id
     select.setAttribute("aria-label", label)
@@ -216,10 +213,7 @@ def update_orders_panel():
     holder = document.getElementById("orders-list")
     holder.innerHTML = ""
     if not record["rules"]:
-        empty = document.createElement("p")
-        empty.className = "row-blurb"
-        empty.innerText = "No orders yet. Press Add an order, then choose from the menus."
-        holder.appendChild(empty)
+        add_text(holder, "p", "row-blurb", "No orders yet. Press Add an order, then choose from the menus.")
     for index, rule in enumerate(record["rules"]):
         rid = rule["id"]
         dormant = index >= open_slots
@@ -268,13 +262,7 @@ def update_orders_panel():
     recent.innerHTML = ""
     fired = [e for e in minutes.entries(runstate.campaign.ui) if e["kind"] == "order"]
     if not fired:
-        none = document.createElement("p")
-        none.className = "row-blurb"
-        none.innerText = "Nothing yet. When an order fires it appears here and in the Council Minutes."
-        recent.appendChild(none)
+        add_text(recent, "p", "row-blurb", "Nothing yet. When an order fires it appears here and in the Council Minutes.")
     for entry in reversed(fired[-6:]):
         year, season_name = year_and_season(entry["season"])
-        line = document.createElement("p")
-        line.className = "status-line"
-        line.innerText = f"Year {year}, {season_name}: {entry['text']}"
-        recent.appendChild(line)
+        add_text(recent, "p", "status-line", f"Year {year}, {season_name}: {entry['text']}")

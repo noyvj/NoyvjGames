@@ -1,45 +1,15 @@
-"""Continuum -- K-8: the advisor council.
+"""Continuum -- the advisor council.
 
-Four invented advisors, one for each thing a settlement cannot do without,
-each give one piece of advice at the start of every season. They disagree,
-because each cares about their own corner:
-
-* Marit Oakhand, the head farmer: food.
-* Teodor Vance, the master builder: room for people and the buildings that make it.
-* Inès Calder, the quartermaster: materials and the tools made from them.
-* Okoro Lindqvist, the keeper of records: knowledge.
-
-They are fictional characters; no real person is meant. What they say is not
-fiction though: every piece of advice is a real action the game can carry out
-(put a person to work, raise a shelter), and the game checks it by running the
-coming season twice on a throwaway copy, once with the advice taken and once
-without (`_simulate`, the same deterministic engine the real season uses, as
-`forecast.py` does). So an advisor's claim ("food would be 6.5 higher next
-season") is a measured fact, and so is its price (what it does to the
-sustainability score). That is how each advisor's **record** is scored against
-real outcomes:
-
-* **sound**: it raises their own measure and does not cost the settlement's
-  sustainability score more than `SCORE_TOLERANCE` points;
-* **narrow**: it raises their measure but costs the whole more than that;
-* **empty**: it would not have raised their measure at all.
-
-Trust (0 to 10, starts at 5) moves by one each season an advisor's advice is
-judged sound (up) or narrow or empty (down). It does not matter whether the
-player took the advice: trust is about whether the advisor deserved it, and a
-player who ignores a sound recommendation finds that out. The player's own
-record is kept too (taken or ignored, and how each turned out).
-
-For advice that was taken, the season's real result is shown next to the
-prediction ("food 20 -> 27, predicted +6.5"), which is the part that can
-differ, because the player does other things in the same season.
-
-Optional, and hidden by the story toggle in the page. Nothing is gated behind
-it: it only suggests, and it never acts unless a button is pressed.
-
-State rides in `campaign.ui["advisors"]` (plain JSON, validated by `clean()` on
-every read, no save-schema change). Pure functions only: no DOM; `game.py`
-performs the actions through the same handlers the Work and Build panels use.
+Four invented advisors (food, building, materials, knowledge) each give one piece of advice a season, always a
+real action. They are fictional characters; no real person is meant.
+Each is checked by running the coming season twice on a copy, with and without it, so the claim and its
+price in sustainability score are measured:
+  - sound: raises the advisor's measure and costs at most SCORE_TOLERANCE score points;
+  - narrow: raises it but costs more than that;
+  - empty: does not raise it.
+Trust (0 to 10, starting at 5) goes up for sound advice and down otherwise, taken or not. The player's own
+record is kept too, and advice taken shows the real result beside the prediction. It only suggests.
+State is campaign.ui["advisors"], validated by clean(). Pure functions only.
 """
 
 import copy

@@ -1,7 +1,10 @@
 """The lantern keeper's page side (R4-PO-1): where you stand, what you carry, and the actions lantern.js calls.
 
 Python holds the walk; lantern.js only draws it. Your place and load are for this visit (never saved). Opening the walk
-pauses the season clock and closing it gives the old speed back, so no season passes while you are out."""
+pauses the season clock and closing it gives the old speed back, so no season passes while you are out.
+
+A lazy pack (LZ-4, modules.json): imported by game.load_optional() the first time the walk is opened. A save keeps
+the deliveries in campaign.ui["lantern"], which loads and saves unchanged without this module."""
 
 import json
 
@@ -9,8 +12,7 @@ import lantern
 
 import continuum_runstate as runstate
 from continuum_base import _resting
-
-render = None  # placeholder: continuum_renderer fills this in when it is imported (it comes later)
+from continuum_renderer import render
 
 _walk = {"x": 0, "y": 0, "facing": 1, "carry": None, "open": False, "speed": 0, "message": ""}
 

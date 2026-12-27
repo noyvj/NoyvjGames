@@ -583,20 +583,9 @@ class CityState:
         else:
             self.pollution = 0.0
 
-        # 8c. Digital sprawl (Digital+) -- updated last, same lagged-stock
-        # position as pollution's step 8b above, and for the same reason:
-        # this season's land-pressure calculation in step 8 already read
-        # whatever `self.sprawl` was at the END of the PREVIOUS season, not
-        # anything computed here. Produced by unmanaged population growth
-        # (`births`, from step 7 above) per the National Geographic source's
-        # "urban areas grew 1.28x faster than their populations" finding;
-        # Urban Planners work every season regardless of growth (their whole
-        # job is managing it before it happens), Transit Hubs (built, never
-        # staffed) absorb what has already accumulated, and a small natural
-        # decay always pulls it down a little on its own. Forced to exactly
-        # 0.0 before Digital rather than merely trusting it stayed there by
-        # construction -- the same defensive era-gate discipline pollution/
-        # surplus_banked/canal_bonus/public_works_coverage were all held to.
+        # 8c. Sprawl (Digital+), updated last like pollution: step 8 above read last season's value.
+        # Unmanaged births make it, Urban Planners and Transit Hubs reduce it, a little decays on its own.
+        # Forced to 0.0 before Digital.
         if era_index(self.era) >= era_index("digital"):
             sprawl_produced = births * SPRAWL_PER_NEW_RESIDENT * effects["sprawl_output_mult"]
             sprawl_mitigated = self.allocation["planners"] * PLANNER_SPRAWL_MITIGATION

@@ -1538,3 +1538,8 @@ Added readability and feedback features to Thaw without adding screen clutter: t
 **Game:** continuum
 **Did:** Built R4-PO-2 from the owner's recorded answer. Looking back at a finished era now shows eight glowing objects; each one picked up goes into a museum case with a name and a one-line description, with a count of how many are left. All 64 are invented for this settlement and make no real-world claim. The Relay Age never gets a Look Back, so its eight glow while the settlement is in it, which keeps the case completable.
 **Result:** old saves load unchanged, nothing is timed and every glowing object is a keyboard and tap button. New boot files for `sw.js` and `offline-manifest.json` (in `games/continuum/`): `relics.py`, `continuum_relics.py`. The 64 descriptions have not been read over by a person.
+
+### 2026-12-27 (Continuum, quality passes)
+**Game:** continuum
+**Did:** Ran the lazy-loading, bug-check, bloat-cleanup and load-time passes. The real-world pages, time-lapse and lantern keeper now load on first use; a damaged save can no longer crash the page; repeated code and long code notes were cut; and the page now paints before the CDN scripts arrive.
+**Result:** nothing changes in how it plays and saves load as before. With a slowed CDN, first paint fell from 2.9 s to 0.4 s. New runtime file for `sw.js` and `offline-manifest.json`: `games/continuum/modules.json`. Not tried on a real phone or screen reader.

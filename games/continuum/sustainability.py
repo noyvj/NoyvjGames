@@ -1,86 +1,18 @@
-"""Continuum — sustainability / livability score.
+"""Continuum — the sustainability / livability score, there from the first era.
 
-Milestone 2 of Phase 1, and per the design doc it exists from the very
-first era rather than being introduced later.
+"A tribal settlement can be more sustainable than a poorly planned industrial one": every input is a
+RATIO, never a count, so doubling a settlement along with all it needs is score-neutral. The score is a
+pure function of a CityState and the research effects (no hidden state), so any snapshot can be scored.
 
-The rule the whole module is built around, in the doc's own words: *"a
-tribal settlement can be more sustainable than a poorly-planned industrial
-one — the score needs to reflect that kind of nuance, not just scale with
-city size."* So every input here is a **ratio**, never a count. Population,
-building counts and stockpiles only ever appear divided by the number of
-people they have to serve, or by the limit of the land they come from.
-Doubling a settlement while doubling everything it needs is score-neutral;
-doubling it without is a fall.
-
-The score is a pure function of a `CityState` (plus the research effects
-dict) — nothing here mutates state, and there is no hidden accumulator, so
-it can be recomputed for any snapshot of any era at any time. That matters
-for Milestone 4: a revisited era's score is just this function applied to
-that era's snapshot.
-
-Four components, per the doc's framing of SDG 11 ("livability, equity,
-resource balance, resilience — not just raw growth"):
-
-- **Livability** — are people fed, housed, and part of something? The
-  average of the settlement's basic provisions — three of them (food,
-  shelter, culture) through Digital, and a fourth (off-world habitat
-  usability) from Space Age on. See the Space Age note below.
-- **Equity** — is everyone provided for, or only some? Bounded by the
-  *least*-met need rather than the average, and penalised further when
-  provision is lopsided. A settlement with grand shelters and empty
-  stomachs scores badly here even when its average looks fine.
-- **Resource balance** — is the settlement living inside what the land can
-  give? Land health, plus whether this season's harvest stayed under the
-  land's sustainable yield; and, from Industrial on, how much industrial
-  pollution the settlement has let build up — see the Milestone 11 build
-  notes in CLAUDE.md. Pollution is also the tree's first adjustment with a
-  real GROWTH-side consequence, not only a score-side one (see
-  sim.CityState.advance_season()'s population step). Digital's own sprawl
-  mechanic also reaches growth through this same land-pressure pathway
-  (see sim.py's `SPRAWL_EXTRACTION_PENALTY_WEIGHT`), rather than adding a
-  second growth-rate lever next to pollution's.
-- **Resilience** — could it survive a bad season? Food buffer, tool stock,
-  and how diversified the workforce is; from Classical on, whether the
-  workforce has been hollowed out by overextending into administration;
-  and from Medieval on, whether the settlement has actually paid ahead of
-  time to blunt a shock (flood, disease, fire) rather than just being
-  lucky enough not to have hit one yet — see the Classical and Medieval
-  build notes in CLAUDE.md.
-
-Digital (Milestone 12) also adds a score-side equity adjustment: sprawling,
-unmanaged growth is what continuum-real-world-sources.md's ECLAC source
-frames as leaving a portion of a growing city's population behind in
-slum-like conditions even as the city as a whole grows — an equity story
-(some people worse-served, not everyone equally) rather than a resource-
-balance one, so it sits in `equity()` alongside Agrarian's surplus-hoarding
-penalty rather than doubling up on `balance()`'s existing pollution/land
-adjustments. See the Milestone 12 build notes in CLAUDE.md.
-
-Space Age (Milestone 13) is genuinely different in shape from every era
-before it, deliberately so: "post-scarcity off-world infrastructure"
-changes the KIND of tension this era asks about, not just its numbers, so
-it does not add another bolt-on penalty/bonus function the way Agrarian
-through Digital all did. Instead `habitat_usability()` becomes a brand-new
-FOURTH basic provision (alongside food/shelter/culture) once the settlement
-reaches Space Age — read straight into `provisions()`, the shared plumbing
-`livability()` averages and `equity()` bounds by the worst-off value. This
-is also the first time `livability` itself (as opposed to equity/balance/
-resilience) carries an era-specific mechanic at all — a deliberate choice
-for the game's final era, since the Dagstuhl/SpaceCHI source's whole point
-is about lived usability, not scarcity, resource balance, or shock
-resilience. See the Milestone 13 build notes in CLAUDE.md for the full
-reasoning, including why this is genuinely not a seventh copy of Industrial/
-Digital's growth-side stock mechanic.
-
-The Relay Age (R2-K26) is a third shape again. It adds no fourth provision
-and no growth stock: instead `equity()` gains a term that compares the
-outlying HOLDINGS with the core -- the first place the score looks at the
-settlement as a network rather than as one place. A holding whose supply
-line delivers less than the core enjoys costs equity by the gap; a network
-that is fair to its holdings costs nothing. See `_regional_gap_penalty()`.
-
-The four are weighted equally. That is a judgement call, not a finding;
-`COMPONENT_WEIGHTS` is the single place to revisit it.
+Four components, weighted equally (a judgement call; see COMPONENT_WEIGHTS):
+- Livability: fed, housed, part of something (the average of the basic provisions; habitat usability
+  joins them from Space Age).
+- Equity: bounded by the LEAST-met need and penalised for lopsidedness. Surplus hoarding (Agrarian+),
+  sprawl (Digital+) and the core/holdings gap (Relay) cost equity.
+- Resource balance: living inside what the land gives (land health, harvest against sustainable yield,
+  pollution from Industrial).
+- Resilience: food buffer, tools, spread of work; overextended administration (Classical+) and public
+  works (Medieval+).
 """
 
 import sim
@@ -165,21 +97,9 @@ def social_provision(state, effects=None):
     return _ratio(state.culture_capacity(effects), state.population)
 
 
-# --- Space Age+ : off-world habitat usability (Milestone 13) ------------
-# continuum-real-world-sources.md's Space Age sources -- most directly the
-# Dagstuhl/SpaceCHI 2025 source on how modular space habitat layouts affect
-# real usability "at scale" -- describe a genuinely different KIND of
-# problem from every prior era's adjustment: not scarcity, not an
-# imbalance to punish or a hedge to reward, just whether the settlement's
-# own layout actually works for the people living in it. That is a
-# LIVABILITY question in this file's own terms (are people housed somewhere
-# that functions?), not a resource-balance or resilience one, so this
-# becomes a fourth basic PROVISION -- see provisions() below -- rather than
-# another _xxx_penalty()/_xxx_bonus() function bolted onto an existing
-# component the way every prior era's mechanic was. `state.habitat_capacity()`
-# is already a 0..1-ratio-able quantity once divided by population (like
-# shelter_adequacy()/social_provision() above), so this needs no separate
-# per-capita adjustment either.
+# --- Space Age+ : off-world habitat usability ---------------------------
+# Whether the layout actually works for the people living in it is a livability question, so it is a
+# fourth basic provision (see provisions()), not another penalty or bonus.
 def habitat_usability(state, effects=None):
     """0..1 -- how much of the population is well-served by the layout of
     its off-world Habitat Rings, not merely housed by them. 1.0 (a neutral
@@ -222,15 +142,9 @@ def livability(state, effects=None):
     return _clamp(sum(values) / len(values))
 
 
-# --- Agrarian+ : surplus hoarding (Milestone 8) --------------------------
-# continuum-real-world-sources.md's Agrarian sources are explicit that
-# surplus is what created the first social hierarchies and property
-# accumulation (the TxWes Pressbooks source), so once a settlement can
-# actually accumulate `surplus` at all, banking a lot of it per person
-# costs equity here too — the same real-world link the era's own info
-# panel cites. Ratio-based like everything else in this file: surplus PER
-# CAPITA against a fixed "fair share" line, capped at 1, so a bigger
-# settlement isn't penalised just for having a bigger raw number of it.
+# --- Agrarian+ : surplus hoarding --------------------------------------
+# Surplus made the first hierarchies, so banking much of it PER PERSON costs equity, capped against a
+# fixed fair share.
 SURPLUS_FAIR_SHARE = 20.0  # surplus-per-capita above this reads as "hoarded"
 SURPLUS_HOARDING_PENALTY_WEIGHT = 0.3  # max equity knocked off at full pressure
 
@@ -248,19 +162,9 @@ def _surplus_hoarding_penalty(state):
     return pressure * SURPLUS_HOARDING_PENALTY_WEIGHT * _penalty_multiplier(state)
 
 
-# --- Digital+ : urban sprawl's equity cost (Milestone 12) ----------------
-# continuum-real-world-sources.md's ECLAC source gives a concrete present-
-# day figure for exactly this: 1.1 billion people currently live in slum or
-# slum-like conditions even as cities overall keep growing -- growth that
-# outpaces planning doesn't land on everyone equally, it leaves a portion
-# of the population under-served while the city as a whole looks fine on
-# average. That's an equity question in this file's own terms (bounded by
-# the worst-off, not the mean), the same shape Agrarian's surplus-hoarding
-# penalty already uses, so this reuses `equity()` rather than opening a
-# fourth kind of adjustment. `state.sprawl` is already a 0..1 ratio-like
-# stock by construction (see sim.py's own build-up/decay model), the same
-# reason Industrial's pollution penalty didn't need extra ratio work either
-# -- doubling population changes nothing about this penalty on its own.
+# --- Digital+ : urban sprawl's equity cost ------------------------------
+# Unplanned growth leaves part of a city badly served. state.sprawl is already a 0..1 stock, so no
+# per-capita work is needed.
 URBAN_SPRAWL_PENALTY_WEIGHT = 0.25  # max equity knocked off at full (1.0) sprawl
 
 
@@ -273,15 +177,9 @@ def _urban_sprawl_penalty(state):
     return _clamp(state.sprawl) * URBAN_SPRAWL_PENALTY_WEIGHT * _penalty_multiplier(state)
 
 
-# --- Relay Age+ : the core/holdings equity gap (R2-K26) ------------------
-# continuum-real-world-sources.md-style grounding lives in info_content.py's
-# "relay" entry (the core-periphery idea in economic geography: peripheral
-# regions supplying, or depending on, a core; and the UN's SDG 11 target 11.a
-# on links between urban, peri-urban and rural areas). This is an EQUITY
-# question in this file's own terms -- some people better served than
-# others -- but measured BETWEEN sites rather than within one: the holdings'
-# `outlying_served` (how much of their supply need last season's relay
-# delivery met) is compared with how well the core provides for itself.
+# --- Relay Age+ : the core/holdings equity gap --------------------------
+# Equity measured BETWEEN sites: the holdings' outlying_served against how well the core provides for
+# itself (sources in info_content.py's "relay" entry).
 REGIONAL_GAP_PENALTY_WEIGHT = 0.5  # share of the core-vs-holdings gap knocked off equity
 
 
@@ -350,25 +248,8 @@ def balance(state, effects=None):
     return _clamp(base)
 
 
-# --- Industrial+ : pollution's environmental cost (Milestone 11) --------
-# continuum-real-world-sources.md's Industrial sources describe a genuinely
-# different shape from every prior era-specific adjustment above: Agrarian's
-# hoarding penalty, Classical's overextension penalty and Medieval's
-# public-works bonus all worked purely through the sustainability score.
-# The Economic Journal (Oxford Academic) source is explicit that industrial
-# pollution had a real, PROVABLE GROWTH cost, not just a moral one -- so
-# pollution also gets a real growth-side consequence (see
-# sim.CityState.advance_season()'s population step, and
-# sim.POLLUTION_GROWTH_PENALTY_WEIGHT's own comment for why that's a soft
-# proportional slowdown rather than land_health's hard gate). This function
-# is only the SCORE-side half of the same mechanic: pollution also drags
-# down resource balance, the same way land overuse already does, since both
-# are forms of "the settlement taking more from its surroundings than it
-# puts back" -- Britannica's framing of industrial growth outpacing
-# planning and producing slums and disease is the real-world anchor for
-# treating this as an environmental-balance question rather than, say,
-# folding it into equity or resilience the way earlier eras' adjustments
-# were.
+# --- Industrial+ : pollution's cost to resource balance -----------------
+# Pollution also slows growth (CityState.advance_season()); this is the score side.
 INDUSTRIAL_POLLUTION_PENALTY_WEIGHT = 0.3  # max balance knocked off at full (1.0) pollution
 
 

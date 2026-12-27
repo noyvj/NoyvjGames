@@ -1,31 +1,15 @@
-"""Continuum -- K-7: neighbouring settlements (computer-controlled).
+"""Continuum -- neighbouring settlements.
 
-Three invented neighbours share a small region with yours. Each has its own era, its own
-needs and its own temper. You can **trade** with them (give what they need, take what they
-offer), **share a discovery** for knowledge in return, and **bid for the Salt Flats**, a
-contested site whose lease pays its holder every season. They never attack and never take
-anything from you: the competition is a bidding contest, the cooperation is trade.
+Three invented, computer-controlled neighbours (no server, no real players): you can trade with them, share a
+discovery for knowledge and bid for the leased Salt Flats. They never attack or take anything.
 
-**All three are computer-controlled.** The owner approved neighbours as computer-controlled
-only. Nothing here talks to a server and there is no real player on the other side.
+The region is a list of slots (n1..n3) with an id, a controller and a public view(). A controller only ever
+bids ("ai": ai_bid, registered in CONTROLLERS); trade and share are the player's, via apply_trade and
+apply_share, and resolve_auction settles the bids. A player controller could fill a slot the same way.
 
-**The slot interface.** The region is a list of *slots*. A slot has an id (`n1`..`n3`), a
-`controller` and a `view()` of its public state (name, era, population, what it needs and
-offers, its attitude toward you, its place on the map). Everything a controller can do is one
-of three *intents* (`bid`, plus the player-initiated `trade` and `share`) applied through
-`apply_trade`, `apply_share` and the auction in `resolve_auction`. The only controller that
-exists is `"ai"` (`ai_bid`, below, in the `CONTROLLERS` registry). A later multiplayer mode
-would add a `"player"` controller that supplies the same intents for the same slot; nothing
-else in this file would need to change.
-
-**No hidden randomness and nothing stored that can be derived.** A neighbour's era,
-population, need and offer are pure functions of the saved seed, the slot and the season, so
-the same save always shows the same neighbours. Only what *you* did is saved:
-`ui["neighbours"]` = {seed, per-slot attitude and cool-downs and shared discoveries, the
-lease, a short event log}. Every read is validated.
-
-Interactions give or take ordinary resources and nothing else; they are switched off during a
-Look Back and while a challenge run or consulting case is the active run (comparable runs).
+A neighbour's era, population, need and offer are pure functions of the seed, slot and season. Only what you
+did is saved, in ui["neighbours"], and validated on every read. All of it rests in a Look Back and during a
+challenge run or consulting case.
 """
 
 import math

@@ -14,7 +14,7 @@ import trajectory
 import views
 
 import continuum_runstate as runstate
-from continuum_base import _geo_seed, _resting, current_effects, year_and_season
+from continuum_base import _geo_seed, _resting, add_text, current_effects, year_and_season
 from continuum_extras import _extra_dashboard_sections
 from continuum_founders import format_play_time, play_seconds, settlement_name
 from continuum_peers import render_peers
@@ -92,10 +92,7 @@ def _fill_dashboard(container, effects):
     for section in sections:
         block = document.createElement("div")
         block.className = "views-dash-section"
-        heading = document.createElement("h3")
-        heading.className = "summary-eras-heading"
-        heading.innerText = section["title"]
-        block.appendChild(heading)
+        add_text(block, "h3", "summary-eras-heading", section["title"])
         for label, value in section["rows"]:
             block.appendChild(_dashboard_row(label, value, history, effects))
         container.appendChild(block)
@@ -119,10 +116,7 @@ def _dashboard_row(label, value, history, effects):
     """One dashboard row: label, K-27 sparkline, value, K-16 delta + hover waterfall."""
     row = document.createElement("p")
     row.className = "views-dash-row"
-    name = document.createElement("span")
-    name.className = "views-dash-name"
-    name.innerText = label
-    row.appendChild(name)
+    add_text(row, "span", "views-dash-name", label)
     key = views.spark_key(label)
     if key and history:
         kind_format = lambda v: statlog.format_value(key, v)  # noqa: E731
@@ -132,10 +126,7 @@ def _dashboard_row(label, value, history, effects):
             spark.className = "views-dash-spark"
             spark.innerHTML = svg
             row.appendChild(spark)
-    number = document.createElement("span")
-    number.className = "views-dash-value"
-    number.innerText = value
-    row.appendChild(number)
+    add_text(row, "span", "views-dash-value", value)
     if key and len(history) >= 2:
         change = explain.delta(history, key)
         if change is not None:
@@ -163,10 +154,7 @@ def _why_popover(explained):
     pop = document.createElement("span")
     pop.className = "why-pop"
     pop.setAttribute("role", "tooltip")
-    title = document.createElement("span")
-    title.className = "why-title"
-    title.innerText = f"Why {explained['label'].lower()} changed last season"
-    pop.appendChild(title)
+    add_text(pop, "span", "why-title", f"Why {explained['label'].lower()} changed last season")
     for step in explain.waterfall_geometry(explained):
         line = document.createElement("span")
         line.className = "why-line why-line--net" if step["kind"] == "net" else "why-line"
@@ -265,10 +253,7 @@ def render_insights(effects):
             row.className = "row challenge-row"
             top = document.createElement("div")
             top.className = "row-top"
-            name = document.createElement("span")
-            name.className = "row-name"
-            name.innerText = f"{spec['label']} ({spec['seasons']} seasons)"
-            top.appendChild(name)
+            add_text(top, "span", "row-name", f"{spec['label']} ({spec['seasons']} seasons)")
             row.appendChild(top)
             blurb = document.createElement("p")
             blurb.className = "row-blurb"

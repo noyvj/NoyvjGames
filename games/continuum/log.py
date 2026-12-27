@@ -1,56 +1,14 @@
-"""Continuum — the ongoing log: lightweight, milestone-triggered flavor text.
+"""Continuum — the ongoing log: short, skippable flavour lines, never a popup.
 
-Milestone 6 of Phase 2. Per the design doc's Core system 4, this is short,
-non-blocking, skippable prose tied to milestones within an era — a research
-unlock, a population threshold, a livability shift — appended to a log the
-player can glance at or ignore. It is deliberately never a popup or a
-blocking prompt: `game.py` only ever appends to a visible panel, it never
-interrupts input.
+Feedback lives here too, in the settlement's own voice, instead of survey prompts. Three triggers:
+  - a research node is studied (the moment it happens, not on season advance);
+  - population first crosses one of POPULATION_MILESTONES (loosely after the Dunbar layers cited in
+    continuum-real-world-sources.md);
+  - the sustainability score_label() changes between seasons; a downward line is picked by the weakest
+    component.
 
-**This is also where feedback now lives**, per the doc's own framing
-(replacing the climate quartet's end-of-session survey prompts): a
-livability shift produces a log entry reacting to it in the settlement's
-own voice — "word travels fast when people go hungry" rather than "did
-this feel effective?". `_livability_shift_entry()` below is that seam.
-Prose is deliberately generic/editable for now, per the doc's own note to
-"build the system first, refine prose during a dedicated pass" — nothing
-here is final copy.
-
-Three trigger conditions, matching the doc's own milestone description
-exactly:
-
-- **Research unlock** — fires the moment a node is researched (not tied to
-  season advance, since research can happen mid-season).
-- **Population threshold** — fires when population crosses one of
-  `POPULATION_MILESTONES` for the first time. Loosely inspired by Dunbar's
-  layered group-size thresholds (~5/15/50/150) that
-  `continuum-real-world-sources.md`'s Tribal sources cite for real
-  population/social-structure dynamics — not literal Dunbar numbers, but
-  the same idea that certain sizes change a settlement's *character*, not
-  just its number.
-- **Livability shift** — fires when `sustainability.score_label()` changes
-  between one season and the next. An upward shift gets a generic
-  improvement line; a downward shift's line is chosen by whichever
-  component is currently weakest, so the log names roughly *what* got
-  worse rather than only *that* something did.
-
-`Chronicle` is deliberately its own object rather than living on
-`CityState` or `ResearchTree`: it is the one place "has this already been
-logged" bookkeeping lives, and keeping it out of `sim.py`/`research.py`
-keeps those free of anything to do with narration — the same separation
-of concerns the rest of Phase 1 set up. `save.py`'s `Campaign` owns one
-`Chronicle` alongside its `CityState` and `ResearchTree`, and Milestone 7's
-era-transition beat system is expected to add a `"transition"` kind here
-by calling into `Chronicle` from `Campaign.advance_to_era()`.
-
-**Z11 (`planning/TODO.md`, site-wide goal): the append-and-cap bookkeeping
-below now delegates to `shared/narrative_log.py`**, the shared component
-this game's own pattern was generalized into (reused since by Thaw's
-scientist's-log and Le Champ de Mots' report log). This is a pure
-refactor, not a behavior change: `narrative_log.add_entry()` trims exactly
-the way `Chronicle._add()` always trimmed by hand (append, then drop from
-the front down to the cap), so `MAX_ENTRIES`, every trigger condition
-below, and the save schema are all unchanged.
+Chronicle is its own object (owned by save.Campaign) so sim.py and research.py know nothing of narration.
+The append-and-cap bookkeeping is shared/narrative_log.py.
 """
 
 import narrative_log

@@ -6,7 +6,7 @@ import ast
 import sys
 from pathlib import Path
 
-from .pagefiles import engine_module_list
+from .pagefiles import engine_module_list, pack_module_list
 
 GAME_DIR = Path(__file__).resolve().parent.parent
 FACADE_PARTS = ("continuum_sim_", "continuum_research_")
@@ -16,19 +16,21 @@ def _modules_on_disk():
     return sorted(path.stem for path in GAME_DIR.glob("continuum_*.py"))
 
 
-def _part_names_in_game_py():
+def _part_names_in_game_py(variable="_PART_NAMES"):
     tree = ast.parse((GAME_DIR / "game.py").read_text(encoding="utf-8"))
     for node in tree.body:
-        if isinstance(node, ast.Assign) and any(getattr(t, "id", None) == "_PART_NAMES" for t in node.targets):
+        if isinstance(node, ast.Assign) and any(getattr(t, "id", None) == variable for t in node.targets):
             return [elt.value for elt in node.value.elts]
-    raise AssertionError("_PART_NAMES not found in game.py")
+    raise AssertionError(f"{variable} not found in game.py")
 
 
 def test_every_module_on_disk_is_in_the_boot_list_and_game_py_lists_its_own_parts():
     on_disk = _modules_on_disk()
     boot = engine_module_list()
-    assert sorted(name[:-3] for name in boot if name.startswith("continuum_")) == on_disk
-    game_parts = _part_names_in_game_py()
+    packed = [name[:-3] for name in pack_module_list() if name.startswith("continuum_")]
+    assert sorted([name[:-3] for name in boot if name.startswith("continuum_")] + packed) == on_disk
+    assert sorted(packed) == sorted(_part_names_in_game_py("_PACKED_PARTS"))
+    game_parts = _part_names_in_game_py() + _part_names_in_game_py("_PACKED_PARTS")
     assert sorted(game_parts) == [name for name in on_disk if not name.startswith(FACADE_PARTS)]
     assert len(boot) == len(set(boot)), "a module is listed twice in ENGINE_MODULES"
     for name in boot:
@@ -41,7 +43,7 @@ def test_the_boot_list_and_game_py_use_the_same_order_for_the_game_parts():
 
 
 def test_a_module_only_imports_from_the_modules_before_it():
-    order = _part_names_in_game_py()
+    order = _part_names_in_game_py() + _part_names_in_game_py("_PACKED_PARTS")  # packs load after every boot part
     for index, name in enumerate(order):
         tree = ast.parse((GAME_DIR / f"{name}.py").read_text(encoding="utf-8"))
         for node in ast.walk(tree):

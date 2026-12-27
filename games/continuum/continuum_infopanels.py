@@ -5,10 +5,10 @@ import os
 
 from js import document
 
-import info_content
 import info_page
 
 import continuum_runstate as runstate
+from continuum_base import add_text
 
 
 # ===========================================================================
@@ -70,17 +70,46 @@ def update_changelog_display():
         card = document.createElement("div")
         card.className = "changelog-entry"
 
-        date = document.createElement("p")
-        date.className = "changelog-date"
-        date.innerText = entry["date"]
-        card.appendChild(date)
+        add_text(card, "p", "changelog-date", entry["date"])
 
-        text = document.createElement("p")
-        text.className = "changelog-text"
-        text.innerText = entry["entry"]
-        card.appendChild(text)
+        add_text(card, "p", "changelog-text", entry["entry"])
 
         panel.appendChild(card)
+
+
+# LZ-4: info_content.py (every era's sources and real-world example) is a lazy pack (modules.json): it is fetched the
+# first time the panel or the note is opened. Until then both show a short "loading" line; boot.js redraws them when
+# the file arrives. info_page_open is the only part of this a save holds, so saves are the same either way.
+LOADING_TEXT = "Loading the real-world page..."
+FAILED_TEXT = "The real-world page could not be loaded. Close it and open it again to retry."
+_pack = {"failed": False}  # changed in place only
+
+
+def _content():
+    try:
+        import info_content  # noqa: PLC0415 -- arrives later, see above
+    except ImportError:
+        return None
+    return info_content
+
+
+def _need_content(retry=False):
+    """Asks boot.js for the pack; retry is True only when the player has just opened the panel or the note."""
+    try:
+        from js import window  # noqa: PLC0415 -- Pyodide-only, deliberately lazy
+    except ImportError:
+        return
+    need = getattr(window, "continuumNeedPack", None)
+    if need is not None:
+        if retry:
+            _pack["failed"] = False
+        need("real-world", retry)
+
+
+def info_pack_failed():
+    """boot.js calls this when the pack could not be fetched."""
+    _pack["failed"] = True
+    render_info_page()
 
 
 def render_info_page():
@@ -93,7 +122,14 @@ def render_info_page():
     currently in (including while revisiting a completed one) without
     this function needing to change as later eras ship.
     """
-    info_page.render(info_content.era_info_page(runstate.state.era), runstate.info_page_open)
+    content = _content()
+    if content is not None:
+        page = content.era_info_page(runstate.state.era)
+    else:
+        if runstate.info_page_open:
+            _need_content()
+        page = {"framing": FAILED_TEXT if _pack["failed"] else LOADING_TEXT, "mechanic_tie_in": "", "sources": []}
+    info_page.render(page, runstate.info_page_open)
     _render_info_page_report()
     render_real_world()
 
@@ -102,18 +138,29 @@ def render_real_world():
     """W2-continuum: the collapsible "In the real world" note. Purely
     presentational (reads only state.era, changes no game number)."""
     box = document.getElementById("real-world-note")
-    example = info_content.real_world_example(runstate.state.era)
+    content = _content()
+    if content is None:  # every era has an example, so the closed note can be shown before its text is fetched
+        box.hidden = False
+        document.getElementById("real-world-text").innerText = FAILED_TEXT if _pack["failed"] else LOADING_TEXT
+        document.getElementById("real-world-source").hidden = True
+        if getattr(box, "open", False):
+            _need_content()
+        return
+    example = content.real_world_example(runstate.state.era)
     box.hidden = example is None
     if example is None:
         return
     document.getElementById("real-world-text").innerText = f"In the real world: {example['title']}. {example['text']}"
     link = document.getElementById("real-world-source")
-    link.innerText = f"Source: {example['source']} (read {info_content.REAL_WORLD_READ_DATE})"
+    link.innerText = f"Source: {example['source']} (read {content.REAL_WORLD_READ_DATE})"
     link.href = example["url"]
+    link.hidden = False
 
 
 def on_toggle_info_page(event=None):
     runstate.info_page_open = info_page.toggle(runstate.info_page_open)
+    if runstate.info_page_open and _content() is None:
+        _need_content(retry=True)
     render_info_page()
 
 
@@ -147,8 +194,10 @@ def _info_page_report_payload():
     if there's nothing worth reporting — an era with no real content yet
     (the _PENDING placeholder) has no sources, and flagging placeholder
     framing text as "wrong" would tell a human triager nothing useful."""
-    content = info_content.era_info_page(runstate.state.era)
-    sources = content.get("sources") or []
+    loaded = _content()
+    if loaded is None:
+        return None
+    sources = loaded.era_info_page(runstate.state.era).get("sources") or []
     if not sources:
         return None
     return {

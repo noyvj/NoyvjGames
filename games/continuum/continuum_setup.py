@@ -47,10 +47,6 @@ from continuum_scenario import (
 )
 from continuum_techdebt import on_toggle_quick_build, on_toggle_refactor
 from continuum_sprints import on_sprint_leave, on_sprints_click, on_toggle_sprints
-from continuum_timelapse import (
-    on_timelapse_next, on_timelapse_play, on_timelapse_prev, on_timelapse_scrub, on_timelapse_strip,
-    on_toggle_timelapse,
-)
 from continuum_views import VIEW_TABS, _make_views_tab_handler, on_toggle_views
 
 
@@ -185,17 +181,6 @@ def setup():
         ("challenge-abandon-button", on_challenge_abandon),
         ("challenge-code-copy-button", on_challenge_copy_code),
         ("challenge-code-load-button", on_challenge_load_code),
-    ):
-        document.getElementById(_id).addEventListener("click", create_proxy(_handler))
-    document.getElementById("timelapse-toggle-button").addEventListener(
-        "click", create_proxy(on_toggle_timelapse)
-    )
-    document.getElementById("timelapse-scrub").addEventListener("input", create_proxy(on_timelapse_scrub))
-    for _id, _handler in (
-        ("timelapse-prev-button", on_timelapse_prev),
-        ("timelapse-next-button", on_timelapse_next),
-        ("timelapse-play-button", on_timelapse_play),
-        ("timelapse-strip-button", on_timelapse_strip),
     ):
         document.getElementById(_id).addEventListener("click", create_proxy(_handler))
     document.getElementById("advisors-toggle-button").addEventListener(

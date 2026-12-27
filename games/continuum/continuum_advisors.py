@@ -6,7 +6,7 @@ from pyodide.ffi import create_proxy
 import advisors
 
 import continuum_runstate as runstate
-from continuum_base import current_effects, year_and_season
+from continuum_base import add_text, current_effects, year_and_season
 from continuum_panels import _make_assign_handler, _make_build_handler, _make_unassign_handler
 
 render = None  # placeholder: continuum_renderer fills this in when it is imported (it comes later)
@@ -102,16 +102,10 @@ def update_advisors_panel():
             node.innerText = text
             card.appendChild(node)
         if item is None:
-            node = document.createElement("p")
-            node.className = "row-blurb"
-            node.innerText = "Nothing to recommend this season."
-            card.appendChild(node)
+            add_text(card, "p", "row-blurb", "Nothing to recommend this season.")
         else:
             for css, text in (("advisor-advice status-line", item["text"]), ("advisor-claim row-blurb", advisors.claim_text(item))):
-                node = document.createElement("p")
-                node.className = css
-                node.innerText = text
-                card.appendChild(node)
+                add_text(card, "p", css, text)
             button = document.createElement("button")
             button.id = f"advisor-{advisor_id}-follow-button"
             button.className = "secondary"
@@ -123,18 +117,12 @@ def update_advisors_panel():
             _advisors_proxies.append(proxy)
             button.addEventListener("click", proxy)
             card.appendChild(button)
-        node = document.createElement("p")
-        node.className = "advisor-record row-blurb"
-        node.innerText = advisors.record_text(record["record"][advisor_id])
-        card.appendChild(node)
+        add_text(card, "p", "advisor-record row-blurb", advisors.record_text(record["record"][advisor_id]))
         holder.appendChild(card)
     history = document.getElementById("advisors-history")
     history.innerHTML = ""
     if not record["history"]:
-        node = document.createElement("p")
-        node.className = "row-blurb"
-        node.innerText = "No seasons judged yet. After each season the council's advice is scored and shown here."
-        history.appendChild(node)
+        add_text(history, "p", "row-blurb", "No seasons judged yet. After each season the council's advice is scored and shown here.")
     for entry in reversed(record["history"]):
         node = document.createElement("p")
         node.className = "status-line advisor-history-row"

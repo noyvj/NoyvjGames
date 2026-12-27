@@ -19,6 +19,7 @@ from continuum_achievements import (
     ACHIEVEMENTS, _display_toast, _seed_achievement_toast_baseline, achievement_ids_earned,
 )
 from continuum_base import (
+    add_text,
     DYNASTY_STORAGE_KEY, _bank_current, _dynasty_local_store, _inherited_era, _js_window, _resting,
 )
 from continuum_clock import set_speed
@@ -36,7 +37,6 @@ _dynasty_proxies = []
 
 _banner_proxies = []
 _doctrine_proxies = []
-_citizens_proxies = []
 _neighbour_proxies = []
 
 
@@ -203,10 +203,7 @@ def _render_banner_picker():
         ("Banners", "banner", banners.BANNERS, choice["banner"]),
         ("Skyline flourishes", "flourish", banners.FLOURISHES, choice["flourish"]),
     ):
-        title = document.createElement("h4")
-        title.className = "banner-heading"
-        title.innerText = heading
-        holder.appendChild(title)
+        add_text(holder, "h4", "banner-heading", heading)
         row = document.createElement("div")
         row.className = "banner-row"
         for item in catalog:
@@ -235,10 +232,7 @@ def _render_banner_picker():
             button.addEventListener("click", proxy)
             card.appendChild(button)
             if not unlocked:
-                hint = document.createElement("span")
-                hint.className = "banner-hint"
-                hint.innerText = banners.unlock_text(item, names, _rank_names())
-                card.appendChild(hint)
+                add_text(card, "span", "banner-hint", banners.unlock_text(item, names, _rank_names()))
             row.appendChild(card)
         holder.appendChild(row)
 
@@ -350,15 +344,9 @@ def update_doctrines_panel():
     history.innerHTML = ""
     rows = doctrines.history(runstate.campaign.ui)
     if not rows:
-        node = document.createElement("p")
-        node.className = "row-blurb"
-        node.innerText = "No doctrine adopted yet."
-        history.appendChild(node)
+        add_text(history, "p", "row-blurb", "No doctrine adopted yet.")
     for era, doctrine_id in rows:
-        node = document.createElement("p")
-        node.className = "status-line"
-        node.innerText = f"{sim.ERA_LABEL[era]} era: {doctrines.DOCTRINES[doctrine_id]['label']}"
-        history.appendChild(node)
+        add_text(history, "p", "status-line", f"{sim.ERA_LABEL[era]} era: {doctrines.DOCTRINES[doctrine_id]['label']}")
 
 
 # --- K-17 rewind ------------------------------------------------------------------------------------------

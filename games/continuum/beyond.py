@@ -1,37 +1,16 @@
-"""Continuum -- K-13: the endless "Beyond" mode, after the Relay Age.
+"""Continuum -- the endless "Beyond" mode, offered once the Relay Age is reached.
 
-The eight eras end at the Relay Age, but a settlement can go on. **The Beyond** is an
-optional mode, offered once the Relay Age is reached, that turns the years after it into a
-run of generated **Beyond eras**. Each one has a *theme*, a standing pressure on the
-settlement that is named, explained and has a stated remedy, and an **entropy** that
-rises as the run goes on, so each pressure bites harder than the last. The score is how
-many Beyond eras the settlement survives; the ladder (kept on this device) lists the
-furthest runs.
-
-The rules, all of them deterministic (no dice, no hidden events):
-
-* A Beyond era lasts `ERA_SEASONS` (12) seasons. It is **survived** if the sustainability
-  score was at or above the era's bar in at least `PASS_SEASONS` (10) of them. The bar
-  starts at `BASE_BAR` (40, "Strained") and rises 2 points an era, to at most `MAX_BAR` (75).
-* The pressure of the theme comes through the one research seam (the effects dict), so
-  it works exactly like a discovery that costs you something. Its strength is the theme's base
-  times `1 + entropy`, reduced by the theme's **remedy** (at most 60% in the first era, fading by
-  2 points an era to a floor of 20%), a measurable thing
-  about the settlement (how full the stores are, how well-tooled the people are, how
-  healthy the land is), so every theme can be answered by play and the answer is named.
-  A single pressure never takes more than 90% of what it touches.
-* Entropy is `ENTROPY_PER_ERA` (0.2) for every era past the first plus `ENTROPY_PER_SEASON`
-  (0.01) for every season in the current era, and a general decay takes 4% of food gathered for every
-  era past the first (to 70%), so it always rises and the run always gets
-  harder; how far a settlement gets is how well it kept up.
-* A run that misses a bar **ends** there: the eras survived so far are the result, written to
-  the ladder. Ending costs nothing else: the settlement carries on exactly as it is with the
-  pressure lifted, and you can begin a new run whenever you like. Nothing is ever lost.
-
-Where it plugs in. The run lives in `campaign.ui["beyond"]` (plain JSON, validated on every
-read by `clean()`, written only while a run is on or has banked a best result, so older saves
-have none). It rests in a Look Back (the pressure is not applied there). Pure functions
-only: no DOM, no storage, no clock. `game.py` owns the panel and the ladder's storage.
+A run of generated Beyond eras, each with a named theme (a standing pressure with a stated remedy) and an
+entropy that only rises. Deterministic. The score is how many eras are survived; a ladder is kept on the device.
+  - An era is ERA_SEASONS long and survived if the sustainability score reached the bar in PASS_SEASONS of
+    them. The bar starts at BASE_BAR and rises 2 an era to MAX_BAR.
+  - Pressure = theme base x (1 + entropy), reduced by the remedy (at most 60% in the first era, fading to a
+    floor of 20%); it goes through the research effects dict and never takes more than 90% of what it touches.
+  - Entropy = ENTROPY_PER_ERA per era past the first + ENTROPY_PER_SEASON per season of the current one; a
+    general decay also cuts food gathered 4% per era (to 70%).
+  - A missed bar ends the run, and only the run: the settlement carries on.
+The run is campaign.ui["beyond"] (validated by clean(), written only when there is something to keep); it
+rests in a Look Back. Pure functions only.
 """
 
 import json
@@ -87,7 +66,6 @@ THEMES = [
      "remedy_text": "keep the outlying holdings supplied",
      "blurb": "The roads between the holdings are longer than they were. Less gets through each season."},
 ]
-THEME_BY_ID = {t["id"]: t for t in THEMES}
 
 
 # --- validation -----------------------------------------------------------

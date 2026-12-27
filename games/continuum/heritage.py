@@ -1,31 +1,12 @@
-"""Continuum -- K-5: living ruins (heritage sites).
+"""Continuum -- living ruins (heritage sites).
 
-When the settlement moves on from an era, what it built there does not vanish: it
-stays standing at the edge of town as a **heritage site** (a stone circle, a broken
-colonnade, a cold chimney). There is one site for every era the settlement has left
-behind, so up to seven by the Relay Age. Each site is either:
-
-* **kept** (the default): the old place gives the settlement something to be proud of.
-  Every kept site adds `KEEP_BONUS` to the culture bonus, so the fire circles
-  (`sim.culture_capacity`) serve a little more of the people. Or
-* **demolished**: the player clears it and gets a one-off gift, materials
-  (`DEMOLISH_MATERIALS_BASE` plus a little more for later eras) and a small lift to
-  land health (`DEMOLISH_LAND`), at a standing cost: culture falls by `DEMOLISH_PENALTY`
-  for every site gone, so the settlement serves slightly fewer people socially, which
-  reaches the livability score through the same provision it already uses.
-
-Demolishing cannot be undone, so it is always a deliberate, two-step choice in the
-UI, never a side effect; keeping is the default and costs nothing. The numbers are
-small by design: heritage is a choice with a trade-off, not a lever that decides a run.
-
-No new simulation state. The sites are derived from `campaign.furthest_era`; the only
-thing saved is the list of demolished eras in `campaign.ui["heritage"]` (written only
-when non-empty, validated on every read, so an older save has none and every site starts
-kept). The bonus reaches the season loop through the one research seam (the effects dict).
-Sites rest, like every earned advantage, while a challenge run or consulting case is the
-active run (there are none, and so no bonus and no demolishing, so those stay comparable).
-
-Pure functions only: no DOM, no storage. `game.py` owns the panel.
+Each era left behind stays as a site at the edge of town, derived from campaign.furthest_era:
+  - kept (the default): adds KEEP_BONUS to the culture bonus;
+  - demolished: a one-off gift of materials (DEMOLISH_MATERIALS_BASE, more for later eras) and land health
+    (DEMOLISH_LAND), at a standing culture cost of DEMOLISH_PENALTY per site. It cannot be undone, so the
+    page asks twice.
+Only the demolished eras are saved, in campaign.ui["heritage"]. Bonuses go through the effects dict and rest
+during a challenge run or consulting case. Pure functions only.
 """
 
 import sim

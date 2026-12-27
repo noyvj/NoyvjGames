@@ -8,7 +8,7 @@ import beyond
 
 import continuum_runstate as runstate
 from continuum_archive import _today
-from continuum_base import _js_window, _resting, current_effects
+from continuum_base import _js_window, _resting, add_text, current_effects
 from continuum_dynasty import _rest_reason
 from continuum_founders import settlement_name
 
@@ -133,20 +133,11 @@ def update_beyond_panel():
     holder = document.getElementById("beyond-lines")
     holder.innerHTML = ""
     for line in beyond.status_lines(record, runstate.state, current_effects()):
-        node = document.createElement("p")
-        node.className = "row-blurb"
-        node.innerText = line
-        holder.appendChild(node)
+        add_text(holder, "p", "row-blurb", line)
     document.getElementById("beyond-status").innerText = runstate.beyond_status
     rows = document.getElementById("beyond-ladder")
     rows.innerHTML = ""
     if not ladder:
-        none = document.createElement("p")
-        none.className = "row-blurb"
-        none.innerText = "No finished runs yet. Your furthest runs on this device are listed here."
-        rows.appendChild(none)
+        add_text(rows, "p", "row-blurb", "No finished runs yet. Your furthest runs on this device are listed here.")
     for index, row in enumerate(ladder, start=1):
-        line = document.createElement("p")
-        line.className = "status-line"
-        line.innerText = beyond.ladder_text(row, index)
-        rows.appendChild(line)
+        add_text(rows, "p", "status-line", beyond.ladder_text(row, index))

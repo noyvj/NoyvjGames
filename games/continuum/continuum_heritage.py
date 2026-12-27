@@ -8,7 +8,7 @@ import sim
 
 import continuum_runstate as runstate
 from continuum_achievements import _check_new_achievements_for_toast
-from continuum_base import _resting
+from continuum_base import _resting, add_text
 from continuum_dynasty import _rest_reason
 
 render = None  # placeholder: continuum_renderer fills this in when it is imported (it comes later)
@@ -90,25 +90,13 @@ def update_heritage_panel():
     holder = document.getElementById("heritage-list")
     holder.innerHTML = ""
     if not sites:
-        empty = document.createElement("p")
-        empty.className = "row-blurb"
-        empty.innerText = "No heritage sites yet. The first appears when you leave the Tribal era."
-        holder.appendChild(empty)
+        add_text(holder, "p", "row-blurb", "No heritage sites yet. The first appears when you leave the Tribal era.")
     for site in sites:
         card = document.createElement("div")
         card.className = "heritage-card" + ("" if site["kept"] else " heritage-card--cleared")
-        head = document.createElement("h3")
-        head.className = "heritage-name"
-        head.innerText = f"{site['name']} ({sim.ERA_LABEL[site['era']]} era)"
-        card.appendChild(head)
-        blurb = document.createElement("p")
-        blurb.className = "row-blurb"
-        blurb.innerText = site["blurb"]
-        card.appendChild(blurb)
-        status = document.createElement("p")
-        status.className = "status-line"
-        status.innerText = heritage.status_text(site)
-        card.appendChild(status)
+        add_text(card, "h3", "heritage-name", f"{site['name']} ({sim.ERA_LABEL[site['era']]} era)")
+        add_text(card, "p", "row-blurb", site["blurb"])
+        add_text(card, "p", "status-line", heritage.status_text(site))
         if site["kept"]:
             era = site["era"]
             confirming = runstate.heritage_confirm == era

@@ -1,38 +1,14 @@
-"""Continuum -- K-10 daily challenge and K-11 scenario editor with share codes.
+"""Continuum -- the daily challenge and the scenario editor with share codes.
 
-Both are the same thing: a **challenge run**. A run is a starting position (the
-numbers the settlement opens with), an optional day-modifier (a boon with a
-price), Hard Mode on or off, and a length in seasons. The player settles in,
-plays the set number of seasons, and is scored. The score is compared with a
-**par** that the game works out for the same setup by running a plain autopilot
-on it, so the par moves honestly with any rebalance and is never a number
-somebody picked.
-
-* K-10, the daily challenge: one run per UTC day, derived from the date only
-  (no server) through `shared/seed.py`'s daily seed, so everybody gets the same
-  starting scenario, the same modifier and the same Hard Mode flag that day.
-* K-11, the scenario editor: the player picks the numbers (starting people,
-  food, materials, tools, land health, run length, Hard Mode, a modifier) and
-  gets a short **mod code** (`CNT-XXXX-XXXXX`) another player can type in to play
-  the same setup and try to beat the par.
-
-What is NOT in the editor, and why. Continuum's simulation has no random events
-(see `sim.py`) and eras are entered by the player, not on a timer, so "event
-frequency" and "era length" do not exist as dials. The closest honest dial is
-the run's length in seasons, which the editor offers.
-
-Where it plugs in. The run record lives in `campaign.ui["challenge_run"]` (plain
-JSON, validated on every read by `clean()`, so no save-schema change). The
-modifier reaches the season loop through the one research seam, the effects dict
-(`apply_effects`). A run can only be started on a fresh, untouched settlement
-(the same rule as a consulting case), and only one run is tracked at a time.
-
-Score. `10 x average sustainability score over the run + 5 x people at the end
-+ 20 x discoveries researched + 150 x eras entered`. It rewards a settlement that
-is both well run (the score term) and grown (people, research, eras), so neither
-raw growth nor careful stagnation wins on its own.
-
-Pure functions only: no DOM, no storage, no clock. `game.py` supplies the date.
+Both are a challenge run: opening numbers, an optional day-modifier, Hard Mode on or off and a length in
+seasons, scored against a par that a plain autopilot earns on the same setup (so it follows rebalances).
+  - Daily: one per UTC day, derived from the date with shared/seed.py, the same for everybody.
+  - Editor: the player picks the numbers and gets a code (CNT-XXXX-XXXXX) to share. There are no
+    random events or era timers to dial; run length is the nearest.
+The run is campaign.ui["challenge_run"] (validated by clean()); the modifier goes through the effects dict.
+Only a fresh settlement can start one, and only one is tracked at a time.
+Score = 10 x average sustainability + 5 x people at the end + 20 x discoveries + 150 x eras entered.
+Pure functions only; the caller supplies the date.
 """
 
 import math

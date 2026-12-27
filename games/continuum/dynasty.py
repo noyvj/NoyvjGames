@@ -1,33 +1,14 @@
-"""Continuum -- K-2: the Dynasty, a meta-progression carried from settlement to settlement.
+"""Continuum -- the Dynasty, a meta-progression carried from settlement to settlement.
 
-Every settlement you play can bank *Legacy points* when it ends (you found a new
-settlement, you press "Bank this settlement's Legacy", or it collapses). The points buy
-permanent perks from a skill tree (the shared `skill_tree` component), and the lifetime
-total sets your Dynasty rank, which the cosmetic banners (banners.py, K-20) read.
-
-Rules that keep it fair and honest:
-
-* **Points are earned, never random.** `run_points()` is a pure function of how far the
-  settlement got (eras reached, seasons lived, a well-run city), with Hard Mode paying
-  half again as much. A failed settlement still banks what it reached, with a small floor
-  ("the lessons") once it has lived 40 seasons. The numbers are deliberately tuned so an
-  idle Tribal settlement banks almost nothing: points per run are dominated by eras
-  reached.
-* **Banking is by the difference.** Each settlement remembers what it already banked
-  (`ui["dynasty_run"]["banked"]`), so pressing the button twice, or banking and then
-  founding anew, never pays the same points twice.
-* **Perks are starting stores and a few tiny standing bonuses, nothing that can break the
-  game.** The starting perks (food, tools, materials, knowledge, one extra person) are
-  delivered once, with the opening season, exactly like the founder's legacy. The standing
-  bonuses are two or three percent.
-* **They rest in comparable runs.** While a challenge run (the daily challenge, a
-  scenario-editor code) or a consulting case is the active run, no Dynasty perk applies
-  and nothing is delivered, so the par scores and the daily results stay comparable. The
-  switch "Dynasty perks: on/off" turns them off everywhere else.
-* **Respec is free.** Refunds are unlimited, as in Canopy's Seed Vault.
-
-Pure functions of a plain dict (`campaign.ui`): no DOM, no storage. All reads are validated
-(`clean()`), so a hand-edited save can never crash the game or mint points.
+A settlement that ends (founding anew, "Bank this settlement's Legacy", or collapse) banks Legacy points that
+buy perks from a shared skill_tree; the lifetime total sets the rank the banners read.
+  - run_points() is a pure function of eras reached, seasons lived and how well it was run (Hard Mode x1.5),
+    with a small floor after 40 seasons. An idle Tribal settlement earns almost nothing.
+  - Only the difference since the last banking is paid (ui["dynasty_run"]["banked"]).
+  - Perks are starting stores (delivered once, with the opening season) and a few 2 to 3% bonuses.
+  - None applies during a challenge run or consulting case, and they can be switched off.
+  - Refunds are free and unlimited.
+Pure functions of campaign.ui; every read is validated by clean(), so a save cannot mint points.
 """
 
 import math

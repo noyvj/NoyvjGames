@@ -56,7 +56,7 @@ def clean(raw):
         if not isinstance(item, dict):
             continue
         kind, era, season, text = item.get("kind"), item.get("era"), item.get("season"), item.get("text")
-        if kind not in KINDS or era not in sim.ERA_LABEL:
+        if kind not in KINDS or not isinstance(era, str) or era not in sim.ERA_LABEL:
             continue
         if isinstance(season, bool) or not isinstance(season, int) or season < 1:
             continue

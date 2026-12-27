@@ -5,9 +5,6 @@ Part of the split of the old single-file research.py: see "File map" in games/co
 
 import sim
 
-
-import sim
-
 # --- tier structure ----------------------------------------------------
 TIERS_PER_ERA = 2
 TOTAL_TIERS = len(sim.ERA_ORDER) * TIERS_PER_ERA
@@ -209,7 +206,7 @@ class ResearchTree:
         """
         if not isinstance(researched, list):
             researched = []
-        self.researched = [node_id for node_id in researched if node_id in self.nodes]
+        self.researched = [node_id for node_id in researched if isinstance(node_id, str) and node_id in self.nodes]
 
     # --- structural validation -------------------------------------------
     def validate(self):

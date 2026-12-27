@@ -2,6 +2,8 @@
 // into Pyodide's file system, then run game.py (the entry point), which imports them. Add a new Python module to
 // ENGINE_MODULES below (and to sw.js and offline-manifest.json) or the page cannot import it. continuum_* modules
 // must stay in the same order as _PART_NAMES in game.py (a test checks the list against the .py files on disk).
+// Files that are lazy packs (modules.json: the real-world pages, the time-lapse, the lantern keeper) are not listed
+// here; they are fetched the first time they are used (see "lazy packs" below).
 // Continuum is split into engine modules (see game.py's docstring), so
 // unlike the smaller hub games it fetches more than one Python file.
 // Each engine module is written into Pyodide's virtual filesystem (the
@@ -15,7 +17,6 @@ const ENGINE_MODULES = [
   "log.py",
   "transition.py",
   "save.py",
-  "info_content.py",
   "visual.py",
   "summary.py",
   "challenges.py",
@@ -36,7 +37,6 @@ const ENGINE_MODULES = [
   "par.py",
   "techdebt.py",
   "challengerun.py",
-  "timelapse.py",
   "advisors.py",
   "eastereggs.py",
   "dynasty.py",
@@ -53,7 +53,6 @@ const ENGINE_MODULES = [
   "sprints.py",
   "caretakers.py",
   "relics.py",
-  "lantern.py",
   "peers.py",
   "watch.py",
   "buildingfacts.py",
@@ -79,7 +78,6 @@ const ENGINE_MODULES = [
   "continuum_infopanels.py",
   "continuum_savestate.py",
   "continuum_sprints.py",
-  "continuum_timelapse.py",
   "continuum_citizens.py",
   "continuum_panels.py",
   "continuum_challenge.py",
@@ -92,7 +90,6 @@ const ENGINE_MODULES = [
   "continuum_scenario.py",
   "continuum_hamlet.py",
   "continuum_caretakers.py",
-  "continuum_lantern.py",
   "continuum_relics.py",
   "continuum_advance.py",
   "continuum_advisors.py",
@@ -112,60 +109,113 @@ const weeklyReady = new Promise((resolve) => {
   document.head.appendChild(tag);
 });
 
+// LZ-4: the lazy packs. Nothing here is fetched until the player opens the thing it belongs to; the loader itself
+// (shared/lazy-packs.js) and modules.json are fetched on the first such press. A save that used a pack loads and
+// saves the same without it. `part` is the Python module game.load_optional() imports once the files have arrived.
+const CONTINUUM_PACKS = {
+  "real-world": { ids: ["real-world"] },
+  timelapse: { ids: ["timelapse-rules", "timelapse-page"], part: "continuum_timelapse" },
+  lantern: { ids: ["lantern-rules", "lantern-page", "lantern-walk"], part: "continuum_lantern" },
+};
+const continuumPackJobs = {}; // one attempt at a time for each; a failed one can be made again
+
+function continuumPackLoader() {
+  if (window.NoyvjPacks) return Promise.resolve();
+  return new Promise((resolve, reject) => {
+    const tag = document.createElement("script");
+    tag.src = "../../shared/lazy-packs.js";
+    tag.setAttribute("data-game-id", "continuum");
+    tag.setAttribute("data-manifest", "modules.json");
+    tag.onload = () => resolve();
+    tag.onerror = () => { tag.remove(); reject(new Error("loader not fetched")); };
+    document.head.appendChild(tag);
+  });
+}
+
+function continuumLoadPack(name) {
+  if (continuumPackJobs[name]) return continuumPackJobs[name];
+  const spec = CONTINUUM_PACKS[name];
+  const job = (async () => {
+    await continuumPackLoader();
+    await window.NoyvjPacks.ready();
+    if (!window.NoyvjPacks.known(spec.ids[0])) await window.NoyvjPacks.register({ game: "continuum", manifest: "modules.json" }); // the list itself was not read
+    for (const id of spec.ids) await window.NoyvjPacks.load(id);
+    if (spec.part) window.pyodide.globals.get("load_optional")(spec.part);
+  })().catch((error) => { delete continuumPackJobs[name]; throw error; });
+  continuumPackJobs[name] = job;
+  return job;
+}
+
+// The real-world pages: asked for by continuum_infopanels.py. `retry` is true when the player has just opened the
+// panel or the note; a redraw alone never retries a failed download.
+let continuumRealWorldState = "";
+window.continuumNeedPack = function (name, retry) {
+  if (name !== "real-world" || continuumRealWorldState === "busy" || continuumRealWorldState === "done") return;
+  if (continuumRealWorldState === "failed" && !retry) return;
+  continuumRealWorldState = "busy";
+  // Python is inside render() here, so the redraw must wait for the next tick.
+  setTimeout(() => continuumLoadPack(name).then(
+    () => { continuumRealWorldState = "done"; window.pyodide.globals.get("render_info_page")(); },
+    () => { continuumRealWorldState = "failed"; window.pyodide.globals.get("info_pack_failed")(); },
+  ), 0);
+};
+
+// A button that belongs to a pack: the first press fetches it and then does what the press asked for. Later presses
+// are handled by the pack's own listener.
+function continuumPackButton(buttonId, name, then) {
+  const button = document.getElementById(buttonId);
+  if (!button) return;
+  let done = false;
+  button.addEventListener("click", async () => {
+    if (done || button.getAttribute("aria-busy")) return;
+    button.setAttribute("aria-busy", "true");
+    try {
+      await continuumLoadPack(name);
+      done = true;
+      then();
+    } catch (error) {
+      if (!window.NoyvjPacks && window.ContinuumUI) window.ContinuumUI.toast("That could not be loaded. Check your connection and press again.");
+    } finally {
+      button.removeAttribute("aria-busy");
+    }
+  });
+}
+
+function continuumWirePacks(pyodide) {
+  continuumPackButton("timelapse-toggle-button", "timelapse", () => pyodide.globals.get("on_toggle_timelapse")());
+  continuumPackButton("lantern-toggle-button", "lantern", () => window.ContinuumLantern.open());
+  const note = document.getElementById("real-world-note");
+  if (note) note.addEventListener("toggle", () => { if (note.open) window.continuumNeedPack("real-world", true); });
+}
+
+// The shared Python modules: the info-page widget, the narrative log, the skill-tree rules (the Dynasty tree), the
+// seeded-run module (the daily challenge), the comparison chart (trajectory.py) and the weekly challenge (FY-D6).
+const SHARED_PY = [
+  "../../shared/info_page.py",
+  "../../shared/narrative_log.py",
+  "../../shared/skill_tree.py",
+  "../../shared/seed.py",
+  "../../shared/comparison_chart.py",
+  "../../shared/weekly.py",
+];
+const fetchText = (url) => fetch(url).then((response) => response.text());
+
 async function main() {
+  // QA-4: every file is asked for at once, while Pyodide downloads.
+  const names = ENGINE_MODULES.concat(SHARED_PY.map((url) => url.split("/").pop()));
+  const sources = Promise.all(ENGINE_MODULES.concat(SHARED_PY).map(fetchText));
+  // The catalog and changelog become window globals before game.py runs (ACHIEVEMENTS-SYSTEM-DESIGN.md).
+  const data = Promise.all(["achievements.json", "changelog.json", "game.py"].map(fetchText));
   const pyodide = await loadPyodide();
   window.pyodide = pyodide; // exposed for the shared save widget
-  await Promise.all(ENGINE_MODULES.map(async (name) => {
-    const moduleSource = await (await fetch(name)).text();
-    pyodide.FS.writeFile(name, moduleSource, { encoding: "utf8" });
-  }));
-  // Shared info-page widget (see shared/info_page.py) -- written into
-  // Pyodide's virtual filesystem before game.py runs so `import
-  // info_page` resolves normally, same pattern used by all 8 climate
-  // quartet games (e.g. canopy's boot script).
-  const infoPageSource = await (await fetch("../../shared/info_page.py")).text();
-  pyodide.FS.writeFile("info_page.py", infoPageSource, { encoding: "utf8" });
-  // Shared narrative-log widget (Z11, see shared/narrative_log.py) --
-  // same fetch-then-writeFile pattern as info_page.py above, so both
-  // `log.py` and `game.py`'s own `import narrative_log` resolve
-  // normally. Continuum is this component's reference integration
-  // (its own pre-existing "Chronicle" log was generalized into this
-  // shared module); Thaw and Le Champ de Mots reuse it too.
-  const narrativeLogSource = await (await fetch("../../shared/narrative_log.py")).text();
-  pyodide.FS.writeFile("narrative_log.py", narrativeLogSource, { encoding: "utf8" });
-  // Shared skill-tree rules (shared/skill_tree.py): the Dynasty perk tree (dynasty.py) is validated and
-  // bought through them, the same way Canopy's Seed Vault is.
-  const skillTreeSource = await (await fetch("../../shared/skill_tree.py")).text();
-  pyodide.FS.writeFile("skill_tree.py", skillTreeSource, { encoding: "utf8" });
-  // Shared seeded-run module (shared/seed.py): challengerun.py derives the daily challenge
-  // from the UTC date with it, the same function the JavaScript side (seed.js) uses.
-  const seedSource = await (await fetch("../../shared/seed.py")).text();
-  pyodide.FS.writeFile("seed.py", seedSource, { encoding: "utf8" });
-  // Shared comparison-chart component (Z17, see
-  // shared/comparison_chart.py) -- same fetch-then-writeFile pattern
-  // as info_page.py/narrative_log.py above, so trajectory.py's
-  // `import comparison_chart` resolves normally. Continuum's K13
-  // "your city vs. history" chart (trajectory.py) is one of the
-  // three integrations this shared module was generalized for.
-  const comparisonChartSource = await (await fetch("../../shared/comparison_chart.py")).text();
-  pyodide.FS.writeFile("comparison_chart.py", comparisonChartSource, { encoding: "utf8" });
-  // ACHIEVEMENTS-SYSTEM-DESIGN.md's loading contract: fetch the static
-  // catalog and hand it to Python as a window global *before* game.py
-  // runs, same pattern SOL/Le Champ de Mots use for their own JSON
-  // assets (see those games' game.py `_read_achievements_json()`/
-  // `_read_json_asset()`).
-  const [achievementsJson, changelogJson, code] = await Promise.all([
-    fetch("achievements.json").then((response) => response.text()),
-    fetch("changelog.json").then((response) => response.text()),
-    fetch("game.py").then((response) => response.text()),
-  ]);
+  (await sources).forEach((source, index) => pyodide.FS.writeFile(names[index], source, { encoding: "utf8" }));
+  const [achievementsJson, changelogJson, code] = await data;
   window.ACHIEVEMENTS_JSON = achievementsJson;
   window.CHANGELOG_JSON = changelogJson;
-  // FY-D6: the shared weekly challenge (shared/weekly.py, and shared/weekly.js loaded above).
-  pyodide.FS.writeFile("weekly.py", await (await fetch("../../shared/weekly.py")).text(), { encoding: "utf8" });
   await weeklyReady;
   pyodide.runPython("import importlib; importlib.invalidate_caches()"); // files written just now must all be importable
   await pyodide.runPythonAsync(code);
+  continuumWirePacks(pyodide);
 
   if (window.GameTutorial) {
     GameTutorial.init(window.CONTINUUM_PC_TUTORIAL_STEPS || CONTINUUM_TUTORIAL_STEPS, { gameId: "continuum" });

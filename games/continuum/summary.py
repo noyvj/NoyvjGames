@@ -1,24 +1,7 @@
-"""Continuum — K5: the civilization summary report engine.
+"""Continuum — the civilization summary: key stats across every era played.
 
-planning/TODO.md's K5: "a summary screen/panel shown when the player
-reaches the end state (or opts to view it), recapping key stats across all
-seven eras played." Continuum has no forced end state by design — Space
-Age is the last era `transition.py` knows how to leave
-(`transition.next_era_for("space")` returns `None`), but nothing stops the
-player from continuing to play there indefinitely, the same "no hard
-fail/win state" shape Grid's own CLAUDE.md documents for its own Run
-Summary panel. Per K5's own instruction ("if there's no explicit end
-state... make it accessible as an on-demand summary/report panel
-instead"), this is exactly that: an on-demand toggle panel, the same
-hidden-until-opened idiom the achievements/changelog panels already use —
-not a forced end screen.
-
-A pure function of a `Campaign`'s own state (its live city, its era
-snapshots, its score history) — no DOM code, matching every other engine
-module's "pure function of state" rule (`visual.py` is the closest
-analogue: same statelessness, same plain-dict-out shape).
-`game.py`'s `update_summary_panel()` is the only thing that turns this
-into DOM.
+There is no forced end state, so this is an on-demand panel. A pure function of a Campaign (live city, era
+snapshots, score history), no DOM; update_summary_panel() draws it.
 """
 
 import sim
@@ -34,21 +17,26 @@ def _snapshot_row(era, snapshot):
         return None
     city = snapshot.get("city")
     city = city if isinstance(city, dict) else {}
-    score = snapshot.get("score")
+    score = _number(snapshot.get("score"))
     return {
         "era": era,
         "label": sim.ERA_LABEL.get(era, era.title()),
         "completed": True,
-        "season_reached": snapshot.get("season"),
+        "season_reached": _number(snapshot.get("season")),
         "score": score,
         "score_label": (
             sustainability.score_label(score, bool(city.get("hard_mode", False)))
             if isinstance(score, (int, float))
             else None
         ),
-        "population": city.get("population"),
-        "land_health": city.get("land_health"),
+        "population": _number(city.get("population")),
+        "land_health": _number(city.get("land_health")),
     }
+
+
+def _number(value):
+    """A snapshot rides in the save as it was written; a hand-edited field that is not a number reads as missing."""
+    return value if isinstance(value, (int, float)) and not isinstance(value, bool) else None
 
 
 def eras_played(campaign):

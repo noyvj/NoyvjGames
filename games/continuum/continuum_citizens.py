@@ -10,7 +10,7 @@ import neighbours
 import sim
 
 import continuum_runstate as runstate
-from continuum_base import _citizens_on, _resting, year_and_season
+from continuum_base import _citizens_on, _resting, add_text, year_and_season
 from continuum_dynasty import _neighbour_proxies, _rest_reason, _seed_hint
 from continuum_founders import settlement_name
 
@@ -72,24 +72,15 @@ def update_citizens_panel():
         stage = citizens.stage_of(citizen, runstate.state.era)
         card = document.createElement("div")
         card.className = "citizen-card"
-        title = document.createElement("h3")
-        title.className = "citizen-name"
-        title.innerText = f"{citizen['name']}, {stage['title']}"
-        card.appendChild(title)
+        add_text(card, "h3", "citizen-name", f"{citizen['name']}, {stage['title']}")
         for line in citizens.thread(citizen, runstate.state.era):
-            node = document.createElement("p")
-            node.className = "row-blurb citizen-thread"
-            node.innerText = line
-            card.appendChild(node)
+            add_text(card, "p", "row-blurb citizen-thread", line)
         holder.appendChild(card)
     spots = document.getElementById("citizens-spots")
     spots.innerHTML = ""
     for spot in reversed(record["spots"]) if on else []:
         year, season_name = year_and_season(max(1, spot["season"]))
-        node = document.createElement("p")
-        node.className = "status-line"
-        node.innerText = f"Year {year} {season_name}: {spot['name']}. {spot['line']}"
-        spots.appendChild(node)
+        add_text(spots, "p", "status-line", f"Year {year} {season_name}: {spot['name']}. {spot['line']}")
 
 
 def _citizens_after_season(report):
@@ -206,14 +197,8 @@ def update_neighbours_panel():
     for v in slot_views:
         card = document.createElement("div")
         card.className = "neighbour-card"
-        head = document.createElement("h3")
-        head.className = "neighbour-name"
-        head.innerText = f"{v['name']}: {v['era_label']} era, {v['population']} people, {v['attitude_word']}"
-        card.appendChild(head)
-        need = document.createElement("p")
-        need.className = "row-blurb"
-        need.innerText = f"Needs {v['need']}; offers {v['offer']}. A trade: you give {v['give']} {v['need']}, you receive {v['get']} {v['offer']}."
-        card.appendChild(need)
+        add_text(card, "h3", "neighbour-name", f"{v['name']}: {v['era_label']} era, {v['population']} people, {v['attitude_word']}")
+        add_text(card, "p", "row-blurb", f"Needs {v['need']}; offers {v['offer']}. A trade: you give {v['give']} {v['need']}, you receive {v['get']} {v['offer']}.")
         ok_trade, why_trade = neighbours.can_trade(record, v["id"], season, resources, era_index)
         _neighbour_button(
             card, f"neighbour-{v['id']}-trade-button", f"Trade with {v['name']}",

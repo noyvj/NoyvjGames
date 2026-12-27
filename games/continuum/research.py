@@ -1,49 +1,10 @@
-"""Continuum — research tree engine.
+"""Continuum — research tree: the facade over continuum_research_tree.py and the three node files.
 
-Milestone 3 of Phase 1. The design doc calls this the game's backbone and
-asks for the *shape* of the tree to be settled before nodes get written,
-so that six later eras extend it instead of forcing a retrofit. That shape
-is the first half of this file; the Tribal-era nodes at the bottom are
-deliberately few, and exist to prove the engine end to end.
-
-## The tier structure (the proposal the doc asks for)
-
-One continuous tree spanning all eight eras, cut into **two tiers per era**
-— an early and a late layer — for **16 tiers total**. Tier numbers are
-global and ascending, so "tier 7" means one thing forever and a node never
-has to be renumbered when a later era is written.
-
-A tier opens once `TIER_UNLOCK_REQUIREMENT` nodes in the tier immediately
-below it are researched. That's a soft gate, not a wall: it doesn't matter
-*which* nodes, so a player can specialise and still progress, while a
-player who researches nothing stays where they are. Era gating sits on top
-— a node from an era the settlement hasn't reached is never available,
-however much knowledge is banked.
-
-## The three branches
-
-Branches run the whole length of the tree rather than being per-era
-categories, which is what makes the doc's "early choices echo later"
-requirement mechanically true:
-
-- **provision** — food, materials, the business of getting things
-- **community** — social organisation, equity, culture
-- **craft** — tools, technique, infrastructure
-
-Two mechanisms carry an early emphasis forward. Ordinary `prerequisites`
-chain node to node, and `min_affinity` gates a node on how many nodes in a
-branch have been researched at all — so a settlement that has consistently
-invested in community unlocks things a settlement that dabbled cannot,
-without either path being blocked outright.
-
-## Effects
-
-A node's effects are always expressed as **deltas**, and the tree sums them
-onto `sim.NEUTRAL_EFFECTS`. Multiplicative keys sit at a 1.0 base, additive
-keys at 0.0, so `{"food_yield_mult": 0.2}` reads as "+20% food" and
-`{"housing_bonus": 4}` as "+4 people housed" with no other bookkeeping.
-That uniformity is what keeps effect aggregation from becoming a per-key
-special case as the tree grows.
+One tree spans all eight eras, TWO tiers per era, with global tier numbers so a node is never renumbered.
+A tier opens once TIER_UNLOCK_REQUIREMENT nodes of the tier below are studied (any nodes: a soft gate);
+era gating sits on top. Three branches run the whole length: provision, community and craft. Early
+emphasis carries forward through `prerequisites` and `min_affinity` (how many nodes of a branch are known).
+Effects are deltas summed onto sim.NEUTRAL_EFFECTS (multiplicative keys base 1.0, additive 0.0).
 """
 
 import sim

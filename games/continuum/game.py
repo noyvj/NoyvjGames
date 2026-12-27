@@ -25,6 +25,7 @@ systems land here too, since both are things the player reads.
 """
 
 import importlib
+import importlib.util
 import os
 import sys
 import types
@@ -58,7 +59,6 @@ _PART_NAMES = (
     "continuum_infopanels",
     "continuum_savestate",
     "continuum_sprints",
-    "continuum_timelapse",
     "continuum_citizens",
     "continuum_panels",
     "continuum_challenge",
@@ -71,7 +71,6 @@ _PART_NAMES = (
     "continuum_scenario",
     "continuum_hamlet",
     "continuum_caretakers",
-    "continuum_lantern",
     "continuum_relics",
     "continuum_advance",
     "continuum_advisors",
@@ -81,15 +80,35 @@ _PART_NAMES = (
     "continuum_inspect",
     "continuum_setup",
 )
+# LZ-4: these arrive later as lazy packs (modules.json). boot.js writes the files and calls load_optional(); where
+# the files are already there (the tests) they are loaded at the end of this file.
+_PACKED_PARTS = ("continuum_timelapse", "continuum_lantern")
 _PARTS = [importlib.import_module(_name) for _name in _PART_NAMES]
 _LIVE = frozenset(runstate.LIVE_NAMES)
 
-# Every name the old single-file game.py had is still reachable as game.<name> (tests and the page use them).
+
+def _export(part):
+    """Every name the old single-file game.py had is still reachable as game.<name> (tests and the page use them)."""
+    for name, value in vars(part).items():
+        if not name.startswith("__") and name not in _LIVE:
+            globals()[name] = value
+
+
 for _part in _PARTS:
-    for _name, _value in vars(_part).items():
-        if not _name.startswith("__") and _name not in _LIVE:
-            globals()[_name] = _value
-del _part, _name, _value
+    _export(_part)
+del _part
+
+
+def load_optional(name):
+    """Imports a packed part once its files are in the file system, and wires its buttons. Harmless to call twice."""
+    importlib.invalidate_caches()
+    part = importlib.import_module(name)
+    if part not in _PARTS:
+        _export(part)
+        _PARTS.append(part)
+        if hasattr(part, "wire"):
+            part.wire()
+    return True
 
 
 class _GameModule(types.ModuleType):
@@ -119,4 +138,8 @@ try:
     sys.modules[__name__].__class__ = _GameModule
 except TypeError:  # a host without module subclassing: plain names still work, only the forwarding is lost
     pass
+
+for _name in _PACKED_PARTS:
+    if importlib.util.find_spec(_name) is not None:
+        load_optional(_name)
 
