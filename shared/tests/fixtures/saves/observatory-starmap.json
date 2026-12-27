@@ -1,0 +1,49 @@
+{
+ "current": "b2",
+ "work": {
+  "a1": {
+   "line": [
+    3,
+    0,
+    10,
+    2,
+    6,
+    9
+   ]
+  },
+  "a2": {
+   "line": [
+    3,
+    0,
+    6,
+    1,
+    4,
+    7
+   ]
+  },
+  "b2": {
+   "line": [
+    10,
+    1,
+    13,
+    8
+   ]
+  }
+ },
+ "solved": [
+  "a1",
+  "a2"
+ ],
+ "rungs": {
+  "a1": 3,
+  "a2": 3,
+  "b2": 1
+ },
+ "full_hint": true,
+ "moves": 5,
+ "achievements_earned": [
+  "first_solve",
+  "second_opinion"
+ ],
+ "schema": 1
+}

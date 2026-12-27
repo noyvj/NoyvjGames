@@ -1,0 +1,24 @@
+/* Almanac Figures: the shared dark-forest look (shared/workshop.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+/* The sky: a square grid; stars are buttons, the lines are one drawing behind them. */
+.sky { position: relative; display: grid; grid-template-columns: repeat(var(--cols, 7), minmax(0, 1fr)); grid-template-rows: repeat(var(--rows, 7), minmax(0, 1fr));
+  aspect-ratio: var(--cols, 7) / var(--rows, 7); width: 100%; max-width: calc(var(--cols, 7) * 3.4rem); margin: 0 auto; background: #081018; border: 1px solid var(--ws-line); border-radius: 0.6rem; }
+.sky .lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.figure-line { stroke: #f2bb66; stroke-width: 0.08; stroke-linecap: round; fill: none; }
+.figure-line.closing { stroke-dasharray: 0.18 0.14; }
+.sky button.star { min-width: 0; min-height: 0; padding: 0; background: transparent; border: 0; border-radius: 50%; position: relative; z-index: 2; }
+.sky button.star.mark { outline: 3px dashed #ffd998; outline-offset: -2px; }
+.star-face { width: 100%; height: 100%; display: block; }
+.star-body { stroke: #081018; stroke-width: 1; }
+.kind0 .star-body { fill: #f4f4ee; } .kind1 .star-body { fill: #8fc3ff; } .kind2 .star-body { fill: #ffd25e; }
+.lamp-ring { fill: rgba(242, 187, 102, 0.25); stroke: #f2bb66; stroke-width: 2.5; }
+.visit-ring { fill: none; stroke: #ffffff; stroke-width: 1.6; stroke-dasharray: 3 3; }
+.end-ring { fill: none; stroke: #b8f0a8; stroke-width: 1.4; }
+.order { fill: #ffffff; font: 700 11px system-ui, sans-serif; text-anchor: middle; }
+.joined .star-body { stroke: #ffffff; }
+.rules { padding-left: 1.2rem; margin: 0; }
+.rule { margin: 0.3rem 0; }
+.rule-state { display: inline-block; margin-left: 0.4rem; font-size: 0.8rem; font-weight: 700; color: var(--ws-muted); white-space: nowrap; }
+.rule.holds .rule-state { color: var(--ws-good); } .rule.broken .rule-state { color: var(--ws-bad); }
+@media (max-width: 420px) { #board-panel { padding: 0.8rem 0.3rem; } }
