@@ -31286,7 +31286,7 @@
     },
     {
      "path": "games/trade-empire/boot.js",
-     "bytes": 6588,
+     "bytes": 6104,
      "precached": true
     },
     {
@@ -31316,17 +31316,17 @@
     },
     {
      "path": "games/trade-empire/index.html",
-     "bytes": 107823,
+     "bytes": 108625,
      "precached": true
     },
     {
      "path": "games/trade-empire/orders-ui.js",
-     "bytes": 27038,
+     "bytes": 27365,
      "precached": true
     },
     {
      "path": "games/trade-empire/orders.css",
-     "bytes": 2976,
+     "bytes": 3140,
      "precached": true
     },
     {
@@ -31336,7 +31336,7 @@
     },
     {
      "path": "games/trade-empire/pc-files.js",
-     "bytes": 5761,
+     "bytes": 6142,
      "precached": true
     },
     {
@@ -31351,7 +31351,7 @@
     },
     {
      "path": "games/trade-empire/pc.html",
-     "bytes": 111654,
+     "bytes": 112456,
      "precached": true
     },
     {
@@ -31361,7 +31361,7 @@
     },
     {
      "path": "games/trade-empire/phone-tools.js",
-     "bytes": 22646,
+     "bytes": 22426,
      "precached": true
     },
     {
@@ -31416,7 +31416,7 @@
     },
     {
      "path": "games/trade-empire/trade_achievements.py",
-     "bytes": 20830,
+     "bytes": 19630,
      "precached": true
     },
     {
@@ -31441,12 +31441,12 @@
     },
     {
      "path": "games/trade-empire/trade_bridge.py",
-     "bytes": 7072,
+     "bytes": 7619,
      "precached": true
     },
     {
      "path": "games/trade-empire/trade_captains.py",
-     "bytes": 4263,
+     "bytes": 4233,
      "precached": true
     },
     {
@@ -31456,7 +31456,7 @@
     },
     {
      "path": "games/trade-empire/trade_chain_logic.py",
-     "bytes": 27690,
+     "bytes": 27576,
      "precached": true
     },
     {
@@ -31466,7 +31466,7 @@
     },
     {
      "path": "games/trade-empire/trade_chain_ui.py",
-     "bytes": 11744,
+     "bytes": 11775,
      "precached": true
     },
     {
@@ -31521,12 +31521,12 @@
     },
     {
      "path": "games/trade-empire/trade_guild.py",
-     "bytes": 5416,
+     "bytes": 5371,
      "precached": true
     },
     {
      "path": "games/trade-empire/trade_handlers_core.py",
-     "bytes": 11291,
+     "bytes": 9852,
      "precached": true
     },
     {
@@ -31551,12 +31551,12 @@
     },
     {
      "path": "games/trade-empire/trade_loading.py",
-     "bytes": 16770,
+     "bytes": 18226,
      "precached": true
     },
     {
      "path": "games/trade-empire/trade_loadparts.py",
-     "bytes": 19959,
+     "bytes": 20021,
      "precached": true
     },
     {
@@ -31591,7 +31591,7 @@
     },
     {
      "path": "games/trade-empire/trade_orders.py",
-     "bytes": 7128,
+     "bytes": 7133,
      "precached": true
     },
     {
@@ -31606,7 +31606,7 @@
     },
     {
      "path": "games/trade-empire/trade_records.py",
-     "bytes": 1753,
+     "bytes": 2330,
      "precached": true
     },
     {
@@ -31616,7 +31616,7 @@
     },
     {
      "path": "games/trade-empire/trade_research.py",
-     "bytes": 7656,
+     "bytes": 7521,
      "precached": true
     },
     {
@@ -31631,12 +31631,12 @@
     },
     {
      "path": "games/trade-empire/trade_sandbox.py",
-     "bytes": 3805,
+     "bytes": 3834,
      "precached": true
     },
     {
      "path": "games/trade-empire/trade_savestate.py",
-     "bytes": 11428,
+     "bytes": 10663,
      "precached": true
     },
     {
@@ -31646,7 +31646,7 @@
     },
     {
      "path": "games/trade-empire/trade_ships.py",
-     "bytes": 17471,
+     "bytes": 16827,
      "precached": true
     },
     {
@@ -31656,12 +31656,12 @@
     },
     {
      "path": "games/trade-empire/trade_tick.py",
-     "bytes": 10056,
+     "bytes": 8718,
      "precached": true
     },
     {
      "path": "games/trade-empire/trade_uikit.py",
-     "bytes": 2358,
+     "bytes": 2687,
      "precached": true
     },
     {
@@ -31974,7 +31974,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15345570,
+   "bytes": 15344668,
    "bytes_complete": true
   }
  }
