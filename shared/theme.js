@@ -61,6 +61,44 @@
     toggle: () => set(current === "light" ? "dark" : "light"),
   };
   apply();
+
+  // The floating theme and story pills covered phone bottom sheets and text. On a narrow or short
+  // screen they sit in the game's own .game-toolbar, in the normal flow, so they cover nothing;
+  // on a wide screen they float at the bottom-left as before. shared/story-toggle.js uses this too.
+  const INLINE_QUERY = "(max-width: 820px), (max-height: 480px)";
+  const pills = [];
+  function place(pill) {
+    const narrow = Boolean(window.matchMedia && window.matchMedia(INLINE_QUERY).matches);
+    const toolbar = narrow ? document.querySelector(".game-toolbar") : null;
+    const home = toolbar || document.body;
+    if (pill.parentNode !== home) home.appendChild(pill);
+  }
+  window.NoyvjPills = {
+    adopt(pill) {
+      if (!pills.length) {
+        const style = document.createElement("style");
+        style.textContent = `.game-toolbar > #theme-toggle-floating, .game-toolbar > #story-toggle {
+          position: static !important; flex: 0 0 auto; width: auto !important; min-width: 44px; min-height: 44px;
+          margin: 0; align-self: center; }`;
+        document.head.appendChild(style);
+        if (window.matchMedia) {
+          const list = window.matchMedia(INLINE_QUERY);
+          const again = () => pills.forEach(place);
+          if (list.addEventListener) list.addEventListener("change", again);
+          else if (list.addListener) list.addListener(again);
+        }
+      }
+      pills.push(pill);
+      // A script at the top of <body> can run before the toolbar below it exists.
+      if (document.readyState === "loading") {
+        if (document.body) document.body.appendChild(pill);
+        document.addEventListener("DOMContentLoaded", () => place(pill));
+      } else {
+        place(pill);
+      }
+    },
+  };
+
   // Games have no shared nav, so a script tag with data-floating-toggle gets
   // a small fixed pill (bottom-left, above the story toggle).
   const script = document.currentScript;
@@ -71,7 +109,7 @@
       pill.type = "button";
       pill.id = "theme-toggle-floating";
       pill.className = "theme-toggle";
-      document.body.appendChild(pill);
+      window.NoyvjPills.adopt(pill);
     }
     refreshToggles();
     document.querySelectorAll("#theme-toggle, .theme-toggle").forEach((el) => {

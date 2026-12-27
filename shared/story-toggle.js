@@ -61,7 +61,8 @@
     apply();
   });
   apply();
-  const mount = () => document.body.appendChild(button);
+  // On narrow screens the button sits in the game toolbar instead of floating (shared/theme.js).
+  const mount = () => (window.NoyvjPills ? window.NoyvjPills.adopt(button) : document.body.appendChild(button));
   if (document.body) mount();
   else document.addEventListener("DOMContentLoaded", mount);
 })();
