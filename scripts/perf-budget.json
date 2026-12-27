@@ -193,6 +193,12 @@
    "pyodide_ms": 3697,
    "total_kb": 5999.1
   },
+  "mine-shoring": {
+   "first_interactive_ms": 3894,
+   "own_kb": 692.7,
+   "pyodide_ms": 3866,
+   "total_kb": 6137.4
+  },
   "mine-veins": {
    "first_interactive_ms": 4101,
    "own_kb": 702.3,
