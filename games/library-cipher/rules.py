@@ -30,7 +30,7 @@ ABOUT = {
         "Tap the key word on the page (or set the number), then press Read the note. Trying a key costs nothing.",
         "Each chapter uses its own cipher, described above the note.",
         "Finding it with the first key you try is the best result; Clear sets the count back if you want another go.",
-        "Keys: U undoes, C clears, N goes to the next note, H asks for a suggestion. Every word on the page is a button.",
+        "Keys: U undoes, C clears, N goes to the next note, H asks for a suggestion. Where the key is a word, every word on the page is a button.",
     ],
     "pledge": ["Nothing is timed.", "Nothing is lost: trying a key is free.", "No luck: every note is proved to read with one key only.",
                "Every note is open from the start."],

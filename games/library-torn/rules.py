@@ -102,7 +102,9 @@ def hint(level, work):
         "Corners have two straight edges: find the scrap for the first empty space."
     text = page.fragment(level, spot)
     lines = "; ".join("line %d reads “%s”" % (i + 1, line) for i, line in enumerate(level["text"]))
-    return {"nudge": nudge, "hint": "%s takes the scrap that begins “%s”." % (_where(level, spot).capitalize(), text[0].strip()),
+    words = next((row.strip() for row in text if row.strip()), None)   # a scrap from the foot of a page may start blank
+    which = "the scrap that begins “%s”" % words if words else "the blank scrap"
+    return {"nudge": nudge, "hint": "%s takes %s." % (_where(level, spot).capitalize(), which),
             "answer": "The finished page: %s." % lines, "marks": {"spot": spot, "piece": goal[spot]}}
 
 
