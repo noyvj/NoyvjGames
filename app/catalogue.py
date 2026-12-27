@@ -34,6 +34,7 @@ GAMES: dict = {
     "last-line": "a clipping of hedge",
     "lexis": "a glyph tile",
     "library-catalogue": "a catalogue sort token",
+    "library-cipher": "a margin cipher token",
     "library-torn": "a torn page token",
     "lighthouse": "a drop of lamp oil",
     "loadout-lab": "a packing tag",
