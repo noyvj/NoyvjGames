@@ -81,7 +81,7 @@ from champ_wateropts import (
     on_water_topic_change, on_water_topic_start, on_water_typed_start, on_water_wilting_start,
 )
 from champ_farm import build_farm, render_legend
-from champ_renderer import render
+from champ_renderer import render, render_keeping_typed
 
 
 def setup():
@@ -307,7 +307,7 @@ def setup():
         check_answer_fn=check_question_answer,
     )
     minigames.configure_speech(speak_french, speech_available)
-    minigames.on_amis_loaded = render
+    minigames.on_amis_loaded = render_keeping_typed
     render_growth_markers()
     minigames.setup()
     setup_extras()

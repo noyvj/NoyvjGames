@@ -203,12 +203,15 @@ def test_the_conjugation_matrix_is_filled_checked_and_finished_on_a_phone(base):
         page.wait_for_selector(".matrix-input")
         assert page.locator(".matrix-input").count() == 9
         assert page.evaluate(NO_SIDEWAYS_SCROLL)
-        for _ in range(9):
+        for turn in range(9):
             field = page.locator(".matrix-input").first
             cell = field.get_attribute("id").split("-")
             expected = page.evaluate(
                 f"pyodide.runPython('import __main__ as g; g.matrix[\"forms\"][{cell[3]}][{cell[2]}]')")
             field.fill(expected)
+            if turn == 0:  # the faux-amis list can arrive from the network at any moment: typed text must stay
+                page.evaluate("pyodide.runPython('import minigames; minigames.on_amis_loaded()')")
+                assert page.input_value("#" + "-".join(cell)) == expected
             page.click("#matrix-check-button")
         page.wait_for_selector("#matrix-again-button")
         assert "Grid finished" in page.inner_text("#matrix-panel")
