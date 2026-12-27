@@ -27,8 +27,8 @@
   "adopt": [],
   "zones": {
     "topbar": [".hub-back-link", "h1", ".game-toolbar"],
-    "stagebar": ["#planet-tabs", "#recap", ".completion", "#contact-goals", "#hail-panel", "#difficulty-slot", "#goal-line", "#method-tip", "#toast", "#engine-status"],
-    "stage": ["#planet-pulse", "#planet-compound", "#planet-bridge", "#planet-tally", "#planet-turning"],
+    "stagebar": ["#planet-tabs", "#recap", ".completion", "#contact-goals", "#hail-panel", "#difficulty-slot", "#goal-line", "#method-tip", "#hint-slot", "#toast", "#engine-status"],
+    "stage": ["#planet-pulse", "#planet-compound", "#planet-bridge", "#planet-tally", "#planet-turning", "#globe-container"],
     "side": [],
     "hidden": [".tagline", "#contact-line"]
   },
@@ -43,7 +43,6 @@
     ["Del", "Clear signal"],
     ["←→", "Along a row of buttons"],
     ["?", "All shortcuts"],
-    ["Ctrl+Z / Ctrl+Y", "Undo / redo in transmit line"],
     ["Esc", "Menu / close window"]
   ],
   "notify": null

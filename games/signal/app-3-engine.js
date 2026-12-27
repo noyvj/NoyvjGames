@@ -72,6 +72,7 @@
     }
     if (req && req.action === "share" && resp.text) A.lastShareText = resp.text;
     if (req && (req.action === "open" || req.action === "practice") && resp.ok) A.lastShareText = "";
+    if (req && req.action === "open" && resp.ok) $("practice-controls").hidden = true;   // a dated puzzle: the practice tools close
     (resp.new || []).forEach(function (a) { showToast("Achievement: " + a.label + " (" + a.description + ")"); });
     (resp.events || []).forEach(function (ev) {
       if (ev.type === "leaderboard" && window.NoyvjLeaderboard) window.NoyvjLeaderboard.report(ev.game, ev.board, ev.score, ev.detail);
@@ -157,18 +158,22 @@
     engineStarting = true;
     booting = true;
     try {
+      // The engine's files are asked for while Pyodide downloads, so they are not a second wait after it.
+      var sources = Promise.all(SIGNAL_PY_MODULES.map(async function (name) {
+        return [name, await (await fetch(name)).text()];
+      }));
+      // Z-14: the shared replay format (shared/replay.py) sits next to the engine; signal_replay.py imports it.
+      var replaySource = fetch("../../shared/replay.py").then(function (r) { return r.text(); });
+      var entrySource = fetch("game.py").then(function (r) { return r.text(); });
+      [sources, replaySource, entrySource].forEach(function (p) { p.catch(function () {}); });   // reported by the awaits
       await loadScript(PYODIDE_URL);
       var pyodide = await window.loadPyodide();
       window.pyodide = pyodide;
       timings.pyodide = Math.round(performance.now());
       await catalogPromise;
-      await Promise.all(SIGNAL_PY_MODULES.map(async function (name) {
-        var moduleSource = await (await fetch(name)).text();
-        pyodide.FS.writeFile(name, moduleSource, { encoding: "utf8" });
-      }));
-      // Z-14: the shared replay format (shared/replay.py) sits next to the engine; signal_replay.py imports it.
-      pyodide.FS.writeFile("replay.py", await (await fetch("../../shared/replay.py")).text(), { encoding: "utf8" });
-      var code = await (await fetch("game.py")).text();
+      (await sources).forEach(function (file) { pyodide.FS.writeFile(file[0], file[1], { encoding: "utf8" }); });
+      pyodide.FS.writeFile("replay.py", await replaySource, { encoding: "utf8" });
+      var code = await entrySource;
       pyodide.runPython(code);
       timings.game = Math.round(performance.now());
       api = pyodide.globals.get("handle");

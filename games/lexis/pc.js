@@ -57,62 +57,12 @@ window.LEXIS_PC_TUTORIAL_STEPS = [
   },
 ];
 
-/* Drag-and-drop notebook items into transmit bars (PC only) */
-document.addEventListener("DOMContentLoaded", function () {
-  var dragItem = null;
-
-  document.addEventListener("dragstart", function (e) {
-    if (e.target.closest(".notebook-list li")) {
-      dragItem = e.target.closest(".notebook-list li");
-      e.dataTransfer.setData("text/plain", dragItem.textContent.trim());
-      e.dataTransfer.effectAllowed = "copy";
-      setTimeout(function () { dragItem.classList.add("dragging"); }, 0);
-    }
-  });
-
-  document.addEventListener("dragend", function (e) {
-    if (dragItem) {
-      dragItem.classList.remove("dragging");
-      dragItem = null;
-    }
-  });
-
-  document.addEventListener("dragover", function (e) {
-    var target = e.target.closest("[data-builder] .signal");
-    if (!target) return;
-    e.preventDefault();
-    e.dataTransfer.dropEffect = "copy";
-
-    if (dragItem && dragItem.parentNode === target) {
-      var siblings = Array.from(target.children);
-      var closestChild = null;
-      var closestOffset = Number.NEGATIVE_INFINITY;
-      for (var i = 0; i < siblings.length; i++) {
-        var child = siblings[i];
-        if (child === dragItem) continue;
-        var box = child.getBoundingClientRect();
-        var offset = e.clientY - box.top - box.height / 2;
-        if (offset < 0 && offset > closestOffset) {
-          closestOffset = offset;
-          closestChild = child;
-        }
-      }
-      target.insertBefore(dragItem, closestChild);
-    }
-  });
-
-  document.addEventListener("drop", function (e) {
-    var target = e.target.closest("[data-builder] .signal");
-    if (target && e.dataTransfer.types.includes("text/plain")) {
-      e.preventDefault();
-      var text = e.dataTransfer.getData("text/plain");
-      var span = document.createElement("span");
-      span.className = "dropped-sign";
-      span.textContent = text;
-      target.appendChild(span);
-    }
-  });
-});
+/* What a notebook row holds: the sign as it is named on screen, and the player's own words for it. */
+function lexisNotebookRow(li) {
+  var sign = li.querySelector("[data-sign]"), input = li.querySelector("input[type=text]");
+  if (!input) return null;
+  return { sign: sign ? sign.getAttribute("aria-label") || "" : li.textContent.trim(), gloss: input.value.trim() };
+}
 
 /* Hover line on crew-log entries showing planet and scene (PC only) */
 document.addEventListener("DOMContentLoaded", function () {
@@ -137,7 +87,6 @@ document.addEventListener("DOMContentLoaded", function () {
   var searchInput = null;
   var matches = [];
   var matchIndex = -1;
-  var reducedMotion = false;
 
   function initSearch() {
     searchInput = document.createElement("input");
@@ -190,7 +139,8 @@ document.addEventListener("DOMContentLoaded", function () {
     matchIndex = -1;
 
     allItems.forEach(function(li) {
-      if (!query || li.textContent.toLowerCase().includes(query)) {
+      var row = lexisNotebookRow(li);
+      if (!query || (row && (row.sign + " " + row.gloss).toLowerCase().includes(query))) {
         li.style.display = "";
         matches.push(li);
       } else {
@@ -215,84 +165,14 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function highlightMatch() {
+    var still = document.documentElement.getAttribute("data-reduced-motion") === "true";
     matches.forEach(function(li, i) {
       li.classList.toggle("search-match", i === matchIndex);
-      if (i === matchIndex && !reducedMotion) {
-        li.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      } else if (i === matchIndex) {
-        li.scrollIntoView({ block: "nearest" });
-      }
+      if (i === matchIndex) li.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "nearest" });
     });
-  }
-
-  function checkReducedMotion() {
-    try {
-      var val = window.localStorage.getItem("lexis-reduced-motion");
-      reducedMotion = val === "true";
-    } catch(e) { reducedMotion = false; }
-    if (!reducedMotion && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      reducedMotion = true;
-    }
   }
 
   initSearch();
-  checkReducedMotion();
-});
-
-document.addEventListener("DOMContentLoaded", function () {
-  /* Right-click context menu for signs (PC only) */
-  var menu = null;
-  var currentTarget = null;
-
-  function createMenu() {
-    if (menu) return menu;
-    menu = document.createElement("div");
-    menu.id = "lexis-context-menu";
-    menu.className = "lexis-context-menu";
-    menu.setAttribute("role", "menu");
-    menu.hidden = true;
-    ["Add note", "Show scenes", "Copy to transmit"].forEach(function(label) {
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "lexis-context-menu-item";
-      btn.textContent = label;
-      btn.setAttribute("role", "menuitem");
-      btn.addEventListener("click", function (e) {
-        e.stopPropagation();
-        handleAction(label, currentTarget);
-        closeMenu();
-      });
-      menu.appendChild(btn);
-    });
-    document.body.appendChild(menu);
-    return menu;
-  }
-
-  function openMenu(e, target) {
-    e.preventDefault();
-    var m = createMenu();
-    currentTarget = target;
-    m.hidden = false;
-    m.style.left = e.clientX + "px";
-    m.style.top = e.clientY + "px";
-  }
-
-  function closeMenu() {
-    if (menu) menu.hidden = true;
-    currentTarget = null;
-  }
-
-  function handleAction(action, target) {
-    console.log("Context action:", action, "on", target);
-  }
-
-  document.addEventListener("contextmenu", function (e) {
-    var target = e.target.closest(".notebook-list li, .token-buttons button, [data-builder] .signal");
-    if (target) openMenu(e, target);
-  });
-
-  document.addEventListener("click", function () { closeMenu(); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenu(); });
 });
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -372,49 +252,6 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 
-document.addEventListener("DOMContentLoaded", function () {
-  /* Ctrl+Z / Ctrl+Y undo/redo for transmit lines (PC only) */
-  const history = {};
-
-  document.querySelectorAll("[data-builder] .signal").forEach(signal => {
-    const builder = signal.closest("[data-builder]").getAttribute("data-builder");
-    const key = `lexis-${builder}`;
-    if (!history[key]) history[key] = { undo: [], redo: [] };
-
-    let timer = null;
-    const observer = new MutationObserver(() => {
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        history[key].undo.push(signal.innerHTML);
-        if (history[key].undo.length > 50) history[key].undo.shift();
-        history[key].redo = [];
-      }, 120);
-    });
-    observer.observe(signal, { childList: true, subtree: true, characterData: true, attributes: true });
-  });
-
-  document.addEventListener("keydown", (e) => {
-    const signal = document.activeElement?.closest("[data-builder] .signal");
-    if (!signal) return;
-    const builder = signal.closest("[data-builder]").getAttribute("data-builder");
-    const key = `lexis-${builder}`;
-
-    if ((e.ctrlKey || e.metaKey) && e.key === "z") {
-      e.preventDefault();
-      if (history[key].undo.length > 0) {
-        history[key].redo.push(signal.innerHTML);
-        signal.innerHTML = history[key].undo.pop();
-      }
-    } else if ((e.ctrlKey || e.metaKey) && e.key === "y") {
-      e.preventDefault();
-      if (history[key].redo.length > 0) {
-        history[key].undo.push(signal.innerHTML);
-        signal.innerHTML = history[key].redo.pop();
-      }
-    }
-  });
-});
-
 /* R4-LEPC-1: hover any sign to light up every copy of it. app.js writes data-sign on each drawn sign (a pulse
    group, a glyph, a small sign); the story and crew log never show signs, so they have nothing to light. Only
    document-level listeners here, so it does not matter that this file loads before the page is built. */
@@ -443,77 +280,60 @@ document.addEventListener("DOMContentLoaded", function () {
 })();
 
 document.addEventListener("DOMContentLoaded", function () {
-  /* Double-click a scene to jump to its notebook entry (PC only) */
-  var reducedMotion = false;
-  function checkReducedMotion() {
-    try {
-      var val = window.localStorage.getItem("lexis-reduced-motion");
-      reducedMotion = val === "true";
-    } catch(e) { reducedMotion = false; }
-    if (!reducedMotion && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      reducedMotion = true;
-    }
-  }
-  checkReducedMotion();
-
+  /* Double-click a scene to jump to the notebook row of a sign in it (PC only) */
   document.addEventListener("dblclick", function (e) {
     var sceneLi = e.target.closest(".scene-list li");
     if (!sceneLi) return;
-    
-    var sceneList = sceneLi.parentElement;
-    var scenes = Array.from(sceneList.children);
-    var sceneIndex = scenes.indexOf(sceneLi);
-    if (sceneIndex === -1) return;
-
-    var notebookList = document.querySelector(".notebook-list");
-    if (!notebookList) return;
-    var notebookItems = Array.from(notebookList.children);
-    var targetNotebook = notebookItems[sceneIndex];
-    if (!targetNotebook) return;
-
-    var behavior = reducedMotion ? "auto" : "smooth";
-    targetNotebook.scrollIntoView({ behavior: behavior, block: "nearest" });
-    
-    targetNotebook.classList.add("notebook-jumped");
-    setTimeout(function() { targetNotebook.classList.remove("notebook-jumped"); }, 1500);
-
-    var focusTarget = targetNotebook.querySelector("input, textarea, [contenteditable]");
-    if (focusTarget) focusTarget.focus();
+    var list = sceneLi.closest('[id^="planet-"]').querySelector(".notebook-list");
+    var rows = list ? Array.from(list.children) : [];
+    var target = null;
+    Array.from(sceneLi.querySelectorAll("[data-sign]")).some(function (sign) {
+      target = rows.find(function (row) {
+        var own = row.querySelector("[data-sign]");
+        return own && own.dataset.sign === sign.dataset.sign;
+      });
+      return Boolean(target);
+    });
+    if (!target) return;
+    var still = document.documentElement.getAttribute("data-reduced-motion") === "true";
+    target.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "nearest" });
+    target.classList.add("notebook-jumped");
+    setTimeout(function () { target.classList.remove("notebook-jumped"); }, 1500);
+    var field = target.querySelector("input[type=text]");
+    if (field) field.focus();
   });
 });
 
 document.addEventListener("DOMContentLoaded", function () {
-  /* Print glossary (PC only) */
+  /* Print glossary (PC only): the signs you have written something for, one list per planet. */
   var printGlossary = document.createElement("div");
   printGlossary.id = "print-glossary";
   printGlossary.hidden = true;
   document.body.appendChild(printGlossary);
 
+  function add(parent, tag, text) {
+    var node = document.createElement(tag);
+    node.textContent = text;
+    parent.appendChild(node);
+    return node;
+  }
   function buildGlossary() {
-    var html = "<h2>Lexis Glossary</h2>";
-    var planets = [
-      ["notebook-list", "Planet 1: Pulse"],
-      ["c-notebook-list", "Planet 2: Compound"],
-      ["b-notebook-list", "Planet 3: Bridge"],
-      ["t-notebook-list", "Planet 4: Tally moon"],
-      ["u-notebook-list", "Planet 5: Turning world"]
-    ];
-    planets.forEach(function(p) {
-      var ul = document.getElementById(p[0]);
-      if (!ul) return;
-      html += "<h3>" + p[1] + "</h3><ol>";
-      Array.from(ul.children).forEach(function(li) {
-        var text = li.textContent.trim();
-        if (text) html += "<li>" + text + "</li>";
-      });
-      html += "</ol>";
+    printGlossary.textContent = "";
+    add(printGlossary, "h2", "Lexis Glossary");
+    [["notebook-list", "Planet 1: Pulse"], ["c-notebook-list", "Planet 2: Compound"], ["b-notebook-list", "Planet 3: Bridge"],
+     ["t-notebook-list", "Planet 4: Tally moon"], ["u-notebook-list", "Planet 5: Turning world"]].forEach(function (planet) {
+      var ul = document.getElementById(planet[0]);
+      var rows = ul ? Array.from(ul.children).map(lexisNotebookRow).filter(function (row) { return row && row.gloss; }) : [];
+      if (!rows.length) return;
+      add(printGlossary, "h3", planet[1]);
+      var ol = add(printGlossary, "ol", "");
+      rows.forEach(function (row) { add(ol, "li", row.sign + ": " + row.gloss); });
     });
-    printGlossary.innerHTML = html;
   }
 
   window.addEventListener("beforeprint", buildGlossary);
   window.addEventListener("afterprint", function () {
-    printGlossary.innerHTML = "";
+    printGlossary.textContent = "";
     printGlossary.hidden = true;
   });
 });

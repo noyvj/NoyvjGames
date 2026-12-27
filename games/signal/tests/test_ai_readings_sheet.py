@@ -68,7 +68,8 @@ def base():
     server.shutdown()
 
 
-# a waterfall as app.js draws it, fed straight into the page so the test needs no engine
+# a waterfall as app.js draws it, fed straight into the page. Wait for the engine first: its first answer redraws the
+# waterfall, which emptied the fed rows whenever it arrived in the middle of the test.
 FEED = """() => {
   const box = document.getElementById("waterfall");
   box.innerHTML = "";
@@ -87,6 +88,7 @@ def test_rows_sort_and_a_click_highlights_the_tile(base):
         page.goto(base + "pc.html#play")
         page.wait_for_selector("#readings-sheet:not([hidden])")
         page.wait_for_selector("#board .cell")
+        page.wait_for_function("window.SignalPage && window.SignalPage.engineReady", timeout=90000)
         assert page.eval_on_selector("#readings-sheet", "e => e.parentElement.id") == "pc-side"
         page.evaluate(FEED)
         page.wait_for_function("document.querySelectorAll('#readings-sheet tbody tr').length === 3")

@@ -338,9 +338,10 @@ def _view(planet):
     view["completion"] = _completion_view()
     view["talks"] = talks.view(state)
     view["museum"] = museum.get_museum_data(state)
+    view["sign_paths"] = all_paths()          # the museum draws its signs, never their internal code letters
     view["evidence"] = _evidence_view()
     view["senders"] = senders.view(state.flags, *_case_gates())
-    discovered = list(getattr(state, "discovered_stars", set()))
+    discovered = sorted(getattr(state, "discovered_stars", set()))
     view["star_map"] = star_map.STAR_MAP
     view["discovered_stars"] = discovered
     return view
@@ -620,6 +621,7 @@ def handle(request_json):
     elif action == "reset":
         state.__init__()
         state.evidence_pins = {}
+        state.discovered_stars = set()
         station = Station(0, "shut")
         tray = Tray()
         stock = Stock()
@@ -642,7 +644,7 @@ def get_state():
         data["rooms"] = json.loads(json.dumps(extras))
     disc = getattr(state, "discovered_stars", None)
     if disc:
-        data["discovered_stars"] = list(disc)
+        data["discovered_stars"] = sorted(disc)
     ev = getattr(state, "evidence_pins", None)
     if ev:
         data["evidence_pins"] = dict(ev)
@@ -681,7 +683,7 @@ def load_state(data):
     state.flags.update(incoming.flags)
     try:
         station = Station.from_dict((data or {}).get("station"))
-    except (KeyError, TypeError, ValueError, AttributeError):
+    except (KeyError, TypeError, ValueError, AttributeError, OverflowError):   # int(float("inf"))
         pass
     try:
         labels = [str(x) for x in ((data or {}).get("tray") or [])][-compound.MAX_TRAY:]
@@ -708,10 +710,9 @@ def load_state(data):
     except (TypeError, AttributeError):
         pass
     raw = (data.get("discovered_stars") if isinstance(data, dict) else None)
-    if isinstance(raw, list):
-        state.discovered_stars = set(raw)
-    elif not hasattr(state, "discovered_stars"):
-        state.discovered_stars = set()
+    known = {star["id"] for star in star_map.STAR_MAP}
+    tuned = {s for s in raw if isinstance(s, str) and s in known} if isinstance(raw, list) else set()
+    state.discovered_stars = tuned | (getattr(state, "discovered_stars", None) or set())   # a load only adds
     # Names already on the board win over a saved one for the same fragment (a save never deletes newer work).
     saved_pins = _clean_pins(data.get("evidence_pins") if isinstance(data, dict) else None)
     state.evidence_pins = {**saved_pins, **(getattr(state, "evidence_pins", None) or {})}

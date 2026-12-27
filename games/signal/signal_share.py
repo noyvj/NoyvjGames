@@ -1,4 +1,4 @@
-"""Readings as glyphs, the result label, the share text and the radio-room flavour lines."""
+"""Readings as glyphs, the share text and the radio-room flavour lines."""
 
 from signal_rules import ASCII_GLYPHS, GLYPHS, PRESETS
 
@@ -22,10 +22,6 @@ def glyph_for(level, ascii_mode=False):
     if ascii_mode:
         return ASCII_GLYPHS[level // 2]
     return GLYPHS[level]
-
-
-def result_label(rec):
-    return rec["result"]
 
 
 def build_share_text(rec, mode, number, ascii_mode=False):

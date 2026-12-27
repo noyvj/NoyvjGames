@@ -64,6 +64,7 @@
     request.planet = request.planet || A.currentPlanet;
     var result = JSON.parse(A.engine.handle(JSON.stringify(request)));
     if (result.error) { $("engine-status").textContent = "Something went wrong: " + result.error; return null; }
+    $("engine-status").textContent = "";
     if (result.right !== undefined) return result;   // a confirm: not a view
     A.view = result;
     render();
@@ -296,7 +297,7 @@
       A.currentBenchB = 0;
       renderBench();
     });
-    guard("bench-check-button", function () { renderBench(); });
+    guard("bench-check-button", function () { renderBench(true); });
     // Close the notebook sheet when turning to landscape so it doesn't overlap the scene.
     window.addEventListener("orientationchange", function () {
       if (window.matchMedia("(orientation: landscape)").matches) {
@@ -315,15 +316,34 @@
     ["next-scene-button", "check-button", "add-0", "add-1", "back-button", "clear-button", "send-button", "c-next-scene-button", "c-check-button", "c-back-button", "c-clear-button", "c-send-button", "b-next-scene-button", "b-check-button", "b-back-button", "b-clear-button", "b-send-button", "t-next-scene-button", "t-check-button", "t-back-button", "t-clear-button", "t-send-button", "u-next-scene-button", "u-check-button", "u-back-button", "u-clear-button", "u-send-button"].forEach(function (id) { $(id).disabled = busy; });
   }
 
+  var PYODIDE_URL = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js";
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement("script");
+      s.src = src;
+      s.onload = resolve;
+      s.onerror = function () { reject(new Error("could not load " + src)); };
+      document.head.appendChild(s);
+    });
+  }
+  function fetchText(name) {
+    return fetch(name).then(function (response) {
+      if (!response.ok) throw new Error(name + " " + response.status);
+      return response.text();
+    });
+  }
+
   async function boot() {
     setBusy(true);
     var changelog = loadChangelog();      // the panel and the shared what's-new banner do not need the engine
+    // The engine's files and Pyodide are asked for together: one after another, fifty round trips cost seconds.
+    var sources = Promise.all(ENGINE_MODULES.concat("game.py").map(fetchText));
+    sources.catch(function () {});        // reported by the await below
+    await loadScript(PYODIDE_URL);
     var pyodide = await window.loadPyodide();
-    for (var i = 0; i < ENGINE_MODULES.length; i++) {
-      var source = await (await fetch(ENGINE_MODULES[i])).text();
-      pyodide.FS.writeFile(ENGINE_MODULES[i], source, { encoding: "utf8" });
-    }
-    await pyodide.runPythonAsync(await (await fetch("game.py")).text());
+    var texts = await sources;
+    ENGINE_MODULES.forEach(function (name, i) { pyodide.FS.writeFile(name, texts[i], { encoding: "utf8" }); });
+    await pyodide.runPythonAsync(texts[ENGINE_MODULES.length]);
     window.pyodide = pyodide;   // the shared save widget (milestone 5) looks for it
     A.engine = { handle: pyodide.globals.get("handle"), getState: pyodide.globals.get("get_state"), loadState: pyodide.globals.get("load_state"), globe_svg: pyodide.globals.get("globe_svg") };
     var saved = lsGet(STORE_KEY);

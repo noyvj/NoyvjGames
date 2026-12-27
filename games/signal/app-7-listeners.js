@@ -44,8 +44,10 @@
   }
 
   function join(code, seat) {
-    $("practice-controls").hidden = false;
-    act({ action: "practice", code: code, seat: seat }, { slow: true });
+    A.leaveHeldPractice(code, seat, function () {
+      $("practice-controls").hidden = false;
+      act({ action: "practice", code: code, seat: seat }, { slow: true });
+    });
   }
 
   function listenNote(resp, req) {
@@ -70,9 +72,11 @@
   });
   $("listen-start-button").addEventListener("click", function () {
     var mode = $("listen-preset").value;
-    $("practice-controls").hidden = false;
-    $("listen-text").value = "";
-    act({ action: "practice", mode: mode, seat: "a" }, { slow: true });
+    A.leaveHeldPractice(null, "a", function () {
+      $("practice-controls").hidden = false;
+      $("listen-text").value = "";
+      act({ action: "practice", mode: mode, seat: "a" }, { slow: true });
+    });
   });
   $("listen-join-button").addEventListener("click", function () {
     var code = $("listen-code").value.trim();

@@ -65,6 +65,7 @@ html[data-layout="pc"] #action-bar.mobile-docked { position: static; max-width: 
 html[data-theme="light"] #pc-side > #tool-toggle-button[aria-pressed="true"] { background: #8a4e00; color: #fff; }
 #pc-side > #pings-display { order: 3; font-size: 1.15rem; line-height: 1.3; }
 #pc-side > #action-bar { order: 4; }
+#pc-side > #hint-slot { order: 4; }
 #pc-side > #waterfall-section { order: 5; }
 #pc-side > #result-panel { order: 6; }
 #pc-side #action-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; }
@@ -95,6 +96,18 @@ html[data-theme="light"] #pc-side > #tool-toggle-button[aria-pressed="true"] { b
 @media (max-height: 780px) {
   html[data-layout="pc"] #game { gap: 0.4rem; padding-top: 0.4rem; }
   #pc-topbar > h1 { margin-top: 0.8rem; font-size: 1.3rem; }
+}
+
+/* A window too narrow for the Desktop frame (pc.html opened on a phone): the page scrolls and everything stacks. */
+@media (max-width: 759px) {
+  html[data-layout="pc"], html[data-layout="pc"] body { height: auto; overflow: auto; }
+  html[data-layout="pc"] #game { height: auto; overflow: visible; }
+  html[data-layout="pc"] #pc-topbar { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "tools"; padding-right: 0; }
+  html[data-layout="pc"] #pc-topbar > .game-toolbar { justify-content: flex-start; }
+  html[data-layout="pc"] #pc-body { display: flex; flex-direction: column; }
+  html[data-layout="pc"] #pc-stage > .board-wrap { flex: 0 0 auto; height: calc(100vw - 1.5rem); }
+  html[data-layout="pc"] #pc-side { overflow: visible; }
+  html[data-layout="pc"] #pc-hintbar { display: none; }
 }
 
 /* Themes. */
@@ -156,8 +169,6 @@ html[data-reduced-motion="true"] #archive-panel .cal-day { transition: none; }
   background: var(--panel-bg-hover, rgba(30, 50, 40, 0.6));
   transform: translateY(-2px);
 }
-#archive-panel .cal-day .day-num { font-weight: bold; font-size: 0.9rem; }
-#archive-panel .cal-day .day-meta { font-size: 0.75rem; color: var(--muted, #aaa); margin-top: auto; }
 
 /* Hover preview */
 .cal-hover-preview {
@@ -224,7 +235,8 @@ html[data-reduced-motion="true"] #ruler-overlay { transition: none; }
 .history-panel {
   padding: 0.6rem 0.8rem;
   border-radius: 10px;
-  background: rgba(10, 18, 15, 0.4);
+  border: 1px solid var(--panel-edge);
+  background: var(--panel);
   font-size: 0.85rem;
 }
 .history-panel h3 { margin: 0 0 0.4rem; font-size: 0.9rem; color: var(--muted, #aaa); }
@@ -236,6 +248,8 @@ html[data-reduced-motion="true"] .hist-bar { transition: none; }
 #hist-streak { font-weight: 600; margin-bottom: 0.2rem; }
 
 /* R4-SIPC-3: Readings sheet (index.html holds it hidden; pc.js shows it once the Desktop shell has moved it into the side column) */
+#pc-side > #goals-panel { order: 8; }
+#pc-side > .history-panel { order: 9; }
 #pc-side > #readings-sheet { order: 5; }
 #pc-side > #result-panel { order: 7; }
 #readings-sheet[hidden] { display: none; }

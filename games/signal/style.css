@@ -9,7 +9,6 @@
   --ink: #e6efe9;
   --ink-dim: rgba(230, 239, 233, 0.68);
   --amber: #ffb347;
-  --amber-dim: #b9782a;
   --tile: #16261f;
   --tile-edge: rgba(255, 179, 71, 0.18);
   --fill: rgba(255, 179, 71, 0.38);
@@ -275,7 +274,7 @@ html[data-high-contrast="true"] .cell-num { color: #fff; text-shadow: 0 0 3px #0
 /* ---- radial menu (mobile long-press) ------------------------------- */
 @media (max-width: 600px) {
   #radial-menu {
-    position: absolute; z-index: 300; display: none; flex-direction: column; gap: 0.4rem;
+    position: fixed; z-index: 300; display: none; flex-direction: column; gap: 0.4rem;
     background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 12px;
     padding: 0.5rem; box-shadow: 0 4px 16px rgba(0,0,0,0.5);
     transition: opacity 0.15s ease;
@@ -317,7 +316,7 @@ html[data-reduced-motion="true"] #radial-menu, html[data-reduced-motion="true"] 
 /* ---- light theme (own tweaks on top of shared/theme-light-games.css) ---- */
 html[data-theme="light"] {
   --bg: #f3efe6; --panel: rgba(255, 255, 255, 0.9); --panel-edge: rgba(150, 95, 20, 0.35);
-  --ink: #1f2a24; --ink-dim: #4a5a52; --amber: #8a4e00; --amber-dim: #8a4e00;
+  --ink: #1f2a24; --ink-dim: #4a5a52; --amber: #8a4e00;
   --tile: #eef3ee; --tile-edge: rgba(60, 90, 70, 0.4); --fill: rgba(200, 125, 20, 0.35); --focus: #7a4300;
 }
 html[data-theme="light"] body { background: #f3efe6; color: var(--ink); }
