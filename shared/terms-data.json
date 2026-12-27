@@ -1,0 +1,60 @@
+{
+  "_readme": "R4-XG-1: words a game may mark with a one-line plain definition (shared/terms.js). \"*\" applies to every game; a game's own entry adds to it or replaces a definition. Keep each to one plain sentence.",
+  "*": {
+    "feedback loop": "A change that causes more of the same change (or pushes back against it).",
+    "resilience": "How well something copes with a shock and recovers from it.",
+    "emissions": "Gases released into the air, mostly from burning fuel and from farming.",
+    "biodiversity": "The variety of living things in one place."
+  },
+  "canopy": {
+    "carbon sink": "Something that takes in more carbon than it gives off, such as a growing forest.",
+    "wetland": "Ground that is soaked for much of the year, like a marsh or swamp.",
+    "reforestation": "Planting or regrowing trees where a forest was cleared.",
+    "succession": "The order in which plants take over bare ground, from weeds to old trees.",
+    "old growth": "A forest that has been left to age for a very long time."
+  },
+  "grid": {
+    "demand response": "Paying or asking users to use less power at busy times.",
+    "arbitrage": "Storing power when it is cheap and selling it when it is dear.",
+    "renewable": "Power from sources that do not run out, such as sun, wind and water.",
+    "baseload": "The amount of power that is needed all day and all night.",
+    "subsidy": "Money given to make something cheaper."
+  },
+  "tide": {
+    "acidification": "The sea turning more acid as it soaks up carbon dioxide, which harms shellfish.",
+    "storm surge": "Sea water pushed up over the land by a storm.",
+    "adaptation": "Changing how you live to cope with effects that are already coming.",
+    "aquaculture": "Farming fish or shellfish.",
+    "diversification": "Earning from more than one thing, so one bad year does not sink you.",
+    "dampening": "Weakening a change, so it grows more slowly."
+  },
+  "aftermath": {
+    "mitigation": "Acting to make a disaster or a warming effect smaller before it arrives.",
+    "adaptation": "Changing how you live to cope with effects that are already coming."
+  },
+  "herd": {
+    "methane": "A gas that warms the air far more strongly than carbon dioxide, much of it from cattle.",
+    "enteric": "Made inside an animal's gut.",
+    "decoupling": "Getting one thing to grow without the other growing with it.",
+    "biofilter": "A bed of living material that cleans the air passed through it.",
+    "certification": "An outside check that says a farm meets a set of rules."
+  },
+  "thaw": {
+    "permafrost": "Ground that has stayed frozen for years; when it thaws it releases gas.",
+    "tipping point": "The point after which a change keeps going by itself.",
+    "dampening": "Weakening a feedback loop, so warming feeds itself less.",
+    "methane": "A gas that warms the air far more strongly than carbon dioxide."
+  },
+  "loop": {
+    "circularity": "How much of what you make comes back as material instead of waste.",
+    "extraction": "Taking new raw material out of the ground or nature.",
+    "landfill": "A place where rubbish is buried.",
+    "remanufacture": "Taking a used product apart and building it back up as good as new."
+  },
+  "drift": {
+    "credentialing": "Getting skills and qualifications from elsewhere officially recognised.",
+    "sponsorship": "A local person or group agreeing to support newcomers as they settle.",
+    "cohesion": "How well people in a place get along and help each other.",
+    "integration": "Newcomers becoming part of work, school and daily life."
+  }
+}
