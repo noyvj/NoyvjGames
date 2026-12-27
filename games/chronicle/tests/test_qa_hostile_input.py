@@ -78,3 +78,13 @@ def test_the_writers_lens_names_dates_readably(g):
     text = json.dumps(tree._lens_writers(cset))
     assert "Written: None" not in text and "1863-11-19" not in text
     assert "undated web page" in text and "19 November 1863" in text
+
+
+def test_the_pages_report_reasons_match_the_engines():
+    import re
+    from pathlib import Path
+
+    import report
+    page = (Path(report.__file__).parent / "app-4-panels.js").read_text(encoding="utf-8")
+    block = page.split("var reasons = [", 1)[1].split("];", 1)[0]
+    assert tuple(re.findall(r'\["(\w+)", "([^"]+)"\]', block)) == report.REASONS

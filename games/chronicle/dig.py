@@ -7,7 +7,7 @@ lie is a pure function of the set and the century, so there is no luck."""
 import progress
 from actions import _Bad
 from core import S, SETS, _cur_set, _prog, event_start_text
-from puzzle import Rng
+from puzzle import Rng, span_words
 from setdata import format_date, year_of
 
 SHAPES = 4
@@ -77,7 +77,7 @@ def view(cset):
             tiles.append(tile)
         found = sum(1 for t in tiles if t["artefact"])
         found_all, total_all = found_all + found, total_all + len(finds)
-        out.append({"century": century, "label": "The %ds" % century, "open": open_layer, "found": found,
+        out.append({"century": century, "label": span_words(century, 100).replace("the ", "The "), "open": open_layer, "found": found,
                     "total": len(finds), "tiles": tiles if open_layer else []})
         open_layer = open_layer and _cleared(cset, century, finds)
     return {"dig": {"layers": out, "found": found_all, "total": total_all}}
@@ -89,9 +89,7 @@ def saved():
 
 def merge(data):
     raw = data.get("dug") if isinstance(data.get("dug"), list) else []
-    real = {set_id: {(c, t) for c, _finds, size in layers(SETS[set_id]) for t in range(size)} for set_id in SETS}
+    real = {_key(SETS[i], c, t) for i in SETS for c, _finds, size in layers(SETS[i]) for t in range(size)}
     for key in raw[:MAX_DUG]:
-        parts = key.split(":") if isinstance(key, str) else []
-        if (len(parts) == 3 and parts[0] in real and parts[1].isdigit() and parts[2].isdigit()
-                and (int(parts[1]), int(parts[2])) in real[parts[0]]):
+        if isinstance(key, str) and key in real:       # centuries before the common era are negative
             S["dug"].add(key)
