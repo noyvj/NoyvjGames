@@ -1,6 +1,6 @@
 """The dream-game puzzle sets on a 360px phone: the shared chrome (back link, Main menu, save pill, legend toggle and the
 Desktop page's icon buttons) is at least 44 x 44. One game per set, on both pages, plus a check that every game in every set
-takes its chrome from shared/workshop.css. The Python engine is not needed, so the CDN is blocked."""
+takes its chrome from shared/workshop.css and that the save pill covers no title. The Python engine is not needed, so the CDN is blocked."""
 
 import contextlib
 import functools
@@ -75,6 +75,26 @@ def test_the_shared_chrome_is_44px_on_a_360px_phone(site, name, page_name):
         assert "a.hub-back-link" in sizes and "#save-widget .save-widget-toggle" in sizes
         assert "details.legend > summary" in sizes
         assert {s: v for s, v in sizes.items() if min(v) < 43.9} == {}
+
+
+TITLE_UNDER_PILL = """() => {
+  const pill = document.querySelector('#save-widget').getBoundingClientRect();
+  const range = document.createRange(); range.selectNodeContents(document.querySelector('h1'));
+  return [...range.getClientRects()].some((r) => r.left < pill.right && r.right > pill.left && r.top < pill.bottom && r.bottom > pill.top);
+}"""
+
+
+@pytest.mark.parametrize("page_name", ["index.html", "pc.html"])
+def test_the_save_pill_covers_no_title_on_a_360px_phone(site, page_name):
+    with opened(site, "/games/%s/%s" % (GAMES["workshop"][0], page_name), 360, 740) as page:
+        covered = []
+        for game in [g for s in SETS for g in GAMES[s]]:
+            page.goto("%s/games/%s/%s#play" % (site, game, page_name))
+            page.wait_for_selector("#save-widget .save-widget-toggle")
+            page.wait_for_function("document.querySelector('#save-widget').style.getPropertyValue('--save-widget-right') !== ''")
+            if page.evaluate(TITLE_UNDER_PILL):
+                covered.append(game)
+        assert covered == []
 
 
 def test_a_desktop_window_keeps_the_small_pill_and_back_link(site):
