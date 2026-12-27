@@ -826,6 +826,8 @@ Why: the local AI reads a whole file to edit it and holds about 24k tokens, so e
 
 ## Splitting a big game (recipe from the Loop pilot, SP-0a, 2026-10-18)
 
+The step-by-step version of the section above (which holds the rules and each game's notes). Every split is done; the `scratchpad/` scripts both sections name were one-off tools and are not in the repository.
+
 Goal: every file the personal AI may edit stays under about 12,000 estimated tokens (bytes / 4), with no behaviour change. Loop went from `game.py` 64k tokens, `style.css` 20k, `index.html` 15k to 23 Python modules (largest 7.0k), 7 CSS files (largest 5.0k) and 5 small scripts; `index.html` ended at 13.0k (markup alone; see pitfall 8). Loop's 744 tests, flake8, `static_check.py`, the shared suite and a scripted Playwright pass gave identical results before and after. Reference: `games/loop/` (branch `split/loop`, commit "Loop: split game.py, index.html and style.css ...").
 
 ### Steps (about one long session per game; most of Loop's time went into the tooling, which can be reused)

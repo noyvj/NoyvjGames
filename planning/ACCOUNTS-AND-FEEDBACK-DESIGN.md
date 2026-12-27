@@ -170,6 +170,8 @@ Continuum K30 confusion concern: ship it off by default as a small labelled pane
 
 **Shared JS/Python modules** (dropped unchanged into every game, same as `save-widget.js`): `shared/seed.py` plus `shared/seed.js` (string seed to PRNG, date-to-seed helper; every game routes randomness through it), `shared/mp-client.js` (the client SDK: `mpSubmitScore`, `mpLeaderboard`, `mpChallenge`, `mpGhost`, `mpEvent`, built on `hubAuthHeaders()` from `hub-auth.js`, degrades silently when offline or signed out), `shared/trace.py` (compact per-turn recorder), `shared/ghost-overlay.js`, and a small `shared/mp-panel.js` UI (board table, "copy challenge link", opt-in toggle).
 
+*These are the names as planned. What was built: `shared/seed.py` and `seed.js`, `shared/leaderboard.js`, `shared/ghost.py` and `ghost.js`, `shared/replay.py` and `replay.js`, `shared/run_code.py`; see `SHARED-COMPONENTS.md`.*
+
 **Seeded-run contract:** a run declares `{game, mode, seed, version, inputs}`. `version` is the game's content version; boards are partitioned by it so a balance change never mixes old and new scores. Daily seed = hash(game + UTC date). All randomness comes from the seed-derived PRNG only.
 
 **Submission/verification contract:** `POST /scores {game, board, seed, version, score, meta, trace?, inputs?}`; the server validates against `SCORE_BOARDS`, applies rate limits, upserts best-only, and returns rank plus percentile. `verified` is set only by the replay checker.
