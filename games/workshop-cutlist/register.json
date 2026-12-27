@@ -1,0 +1,102 @@
+{
+  "name": "Cut List",
+  "working_title": true,
+  "blurb": "Cut every plank on the builder's order slip from the logs in the yard, felling as little timber as you can. 20 slips, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#f2bb66",
+  "bg": [
+    "#14241c",
+    "#06100c"
+  ],
+  "status": "All folder milestones complete: cut the ordered planks from the yard's logs across 20 slips, with a proved least-waste result for each (saw cuts and knots later, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "c2"
+    },
+    {
+      "action": "level",
+      "id": "d5"
+    },
+    {
+      "action": "move",
+      "do": "cut",
+      "size": 9,
+      "slot": 0
+    },
+    {
+      "action": "move",
+      "do": "cut",
+      "size": 5,
+      "slot": 1
+    },
+    {
+      "action": "move",
+      "do": "cut",
+      "size": 3,
+      "slot": 2
+    },
+    {
+      "action": "move",
+      "do": "cut",
+      "size": 2,
+      "slot": 0
+    },
+    {
+      "action": "move",
+      "do": "cut",
+      "size": 4,
+      "slot": 3
+    },
+    {
+      "action": "move",
+      "do": "cut",
+      "size": 6,
+      "slot": 4
+    },
+    {
+      "action": "move",
+      "do": "return",
+      "size": 5,
+      "slot": 1
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    }
+  ],
+  "smoke_steps": 300
+}
