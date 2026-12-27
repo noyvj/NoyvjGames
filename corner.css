@@ -5,7 +5,7 @@
 .corner-card h2 { margin: 0 0 0.5rem; font-size: 1.1rem; }
 .corner-card h3 { margin: 0.8rem 0 0.3rem; font-size: 0.95rem; }
 .corner-card p, .corner-card li { font-size: 0.9rem; line-height: 1.5; }
-.corner-big { font-size: clamp(2rem, 10vw, 3.4rem); font-weight: 700; margin: 0.2rem 0; font-variant-numeric: tabular-nums;
+.corner-card p.corner-big { font-size: clamp(2rem, 10vw, 3.4rem); font-weight: 700; margin: 0.2rem 0; font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere; }
 .corner-card ul { padding-left: 1.2rem; }
 .corner-card ul.plain { list-style: none; padding-left: 0; }

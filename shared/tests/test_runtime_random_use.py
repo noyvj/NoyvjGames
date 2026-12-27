@@ -63,6 +63,7 @@ EXEMPT = {
     "games/signal/signal_puzzle.py": "entropy for a NEW practice code only; every puzzle is a pure function of its code or date",
     "games/trade-empire/trade_charter.py": "random.Random(seed) from the saved founding_seed integer: deterministic",
     "shared/save-widget.js": "random suffix of a local snapshot or file id, no gameplay",
+    "shared/pw-note.js": "makes a local note id, not part of a run",
     "shared/seed.js": "the entropy fallback of newSeed when crypto is missing",
 }
 

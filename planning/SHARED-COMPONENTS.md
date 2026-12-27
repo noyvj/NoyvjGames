@@ -939,3 +939,23 @@ The owner answered these on the ideas sheet; "yes" means the recommended answer 
 | XG-17 same corner | `site-extras.js` | nothing | Settings, Help, Tools first in every toolbar (Classic layout; Desktop keeps its menus) |
 
 **Floating theme and story buttons:** below 820px wide or 480px tall they sit in the toolbar, not over the page (`window.NoyvjPills` in `theme.js`). A game's own CSS that hid them to keep them off a board should hide only `body > #theme-toggle-floating` / `body > #story-toggle`.
+
+## "Made for you" pieces (section PW of TODO-NEXT, 2026-12-27)
+
+Loaded by `shared/site-extras.js` like the XG pieces; each is optional and switchable off, and none needs anything from a game.
+
+| Piece | Files | Notes |
+|---|---|---|
+| Shared core | `pw-core.js` | `NoyvjPW`: preferences (`noyvj-extras:pw-*`), the corner notice cards (`notice(id, {...})`), the device ledger `noyvj-ledger` (achievements, actions, levels, help), ranks, comfort and preset choices |
+| Suggestion, 100% checklist, comfort, presets | `pw-game.js` | Tools entries; reads each game's achievements |
+| Note for tomorrow, session goal, overlay, stuck helper, stopping points, played together | `pw-session.js` | `NoyvjSession` |
+| Three goals in every game | `pw-goals.js` | reuses `goals-panel.js` for games without their own |
+| People helped | `pw-care.js` | `RULES` reads a key of `get_state()`; add a line for a new care game |
+| Owner note button | `pw-note.js` | only when signed in as the owner |
+| Two-player room | `pw-room.js` | words must match `app/rooms.py` |
+| Robot companion | `pw-robot.js` | inline SVG; parts open with achievement totals |
+| Finds | `pw-finds.js` | `RULES` per game over `get_state()`; a new find is one line |
+| Host voice (hub) | `pw-host.js` | off by default |
+
+Hub pages: `corner.html` (totals, ranks, perks, robot, factions, finds, friends), `doodle.html`, `impostor.html`; `hub-pw.js` fills the "Made for you" section of `index.html`.
+

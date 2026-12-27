@@ -1,6 +1,6 @@
 /*
- * The hub's "made for you" strip (planning/TODO-NEXT.md section PW), loaded on index.html after script.js. It fills
- * #pw-hub with small optional things, each with its own off switch (here or on corner.html, localStorage
+ * The hub's "made for you" pieces (planning/TODO-NEXT.md section PW), loaded on index.html after script.js. It fills
+ * #pw-hub (above the games, kept short) and #pw-more (inside its own closed fold) with small optional things, each with its own off switch (here or on corner.html, localStorage
  * "noyvj-extras:pw-*"):
  *   comfort   R4-PW-20: on a first visit, four ticks (text size, motion, contrast, simple words) for every game
  *   host      R4-PW-24: the optional dry-voiced host (shared/pw-host.js; off until chosen on corner.html)
@@ -33,7 +33,8 @@
     return band.lines[(when.getDate() + when.getMonth()) % band.lines.length];
   }
 
-  const host = () => document.getElementById("pw-hub");
+  // The longer pieces sit in a closed fold, so the games stay near the top of the page.
+  const host = (name) => document.getElementById(name === "picks" || name === "shelf" ? "pw-more" : "pw-hub");
   const sections = {};
   const ORDER = ["comfort", "greeting", "notes", "host", "picks", "shelf"];
 
@@ -132,16 +133,17 @@
 
   // Puts a section into the strip (or takes it out), keeping the fixed order.
   function place(name, node) {
-    const root = host();
+    const root = host(name);
     if (!root) return;
     if (sections[name]) sections[name].remove();
     delete sections[name];
     if (node) {
       sections[name] = node;
-      const after = ORDER.slice(ORDER.indexOf(name) + 1).find((other) => sections[other]);
+      const after = ORDER.slice(ORDER.indexOf(name) + 1).find((other) => sections[other] && sections[other].parentNode === root);
       root.insertBefore(node, after ? sections[after] : null);
     }
     root.hidden = !root.children.length;
+    if (root.id === "pw-more") root.parentElement.hidden = root.hidden;
   }
 
   function greeting() {
@@ -198,8 +200,11 @@
     place("shelf", section);
   }
 
+  // A first visit: nothing has been played on this device yet.
+  const firstVisit = () => { try { return !Object.keys(localStorage).some((k) => k.indexOf("last-played:") === 0); } catch (e) { return false; } };
+
   function comfort() {
-    if (pw.get("comfort-done", false)) return place("comfort", null);
+    if (pw.get("comfort-done", false) || !firstVisit()) return place("comfort", null);
     const section = pw.el("section", { class: "pw-comfort", "aria-label": "Comfort settings" });
     section.appendChild(pw.el("h2", {}, "Make the site comfortable"));
     section.appendChild(pw.el("p", { class: "pw-note" }, "Tick anything that helps. It applies to every game, and you can change it later on the Settings page."));

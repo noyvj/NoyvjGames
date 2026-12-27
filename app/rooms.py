@@ -84,4 +84,5 @@ def delete_for(db: Session, user_id: str) -> int:
     rows = rooms_of(db, user_id)
     for room in rows:
         leave(db, room, user_id)
+    db.flush()      # before the account row goes (the rooms point at it)
     return len(rows)
