@@ -1,0 +1,50 @@
+{
+  "game": "library-torn",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Mending",
+      "description": "Solve your first page."
+    },
+    {
+      "id": "five_solves",
+      "label": "Paste and Patience",
+      "description": "Solve 5 pages."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Whole Quire",
+      "description": "Solve every page in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Half the Ledger",
+      "description": "Solve 10 pages."
+    },
+    {
+      "id": "all_solved",
+      "label": "Bound Again",
+      "description": "Solve all 20 pages."
+    },
+    {
+      "id": "own_hands",
+      "label": "Sharp Eyes",
+      "description": "Solve 5 pages without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one page."
+    },
+    {
+      "id": "every_chapter",
+      "label": "A Page from Each Quire",
+      "description": "Solve a page in every chapter."
+    },
+    {
+      "id": "two_chapters",
+      "label": "Two Quires Whole",
+      "description": "Finish every page in two chapters."
+    }
+  ]
+}

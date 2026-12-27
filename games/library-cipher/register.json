@@ -1,0 +1,92 @@
+{
+  "name": "Margin Cipher",
+  "working_title": true,
+  "blurb": "Read the coded notes in the margins of an old ledger, with each key hidden in another book. 20 notes, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#f2bb66",
+  "bg": [
+    "#14241c",
+    "#06100c"
+  ],
+  "status": "All folder milestones complete: decode margin notes with a key hidden in another book (20 notes, each proved to read with one key only, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "b2"
+    },
+    {
+      "action": "level",
+      "id": "d5"
+    },
+    {
+      "action": "move",
+      "do": "try",
+      "shift": 3
+    },
+    {
+      "action": "move",
+      "do": "try",
+      "shift": 7
+    },
+    {
+      "action": "move",
+      "do": "try",
+      "word": 2
+    },
+    {
+      "action": "move",
+      "do": "try",
+      "word": 9
+    },
+    {
+      "action": "move",
+      "do": "try",
+      "word": 4,
+      "shift": 5
+    },
+    {
+      "action": "move",
+      "do": "try",
+      "word": 11,
+      "shift": 2
+    }
+  ],
+  "smoke_steps": 300
+}

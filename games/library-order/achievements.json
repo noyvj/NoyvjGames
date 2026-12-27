@@ -1,0 +1,50 @@
+{
+  "game": "library-order",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Bundle",
+      "description": "Solve your first bundle."
+    },
+    {
+      "id": "five_solves",
+      "label": "Tied with String",
+      "description": "Solve 5 bundles."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Whole Drawer",
+      "description": "Solve every bundle in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Halfway through the Years",
+      "description": "Solve 10 bundles."
+    },
+    {
+      "id": "all_solved",
+      "label": "Keeper of the Years",
+      "description": "Solve all 20 bundles."
+    },
+    {
+      "id": "own_hands",
+      "label": "Good Memory",
+      "description": "Solve 5 bundles without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one bundle."
+    },
+    {
+      "id": "every_chapter",
+      "label": "Something from Every Drawer",
+      "description": "Sort a bundle in every chapter."
+    },
+    {
+      "id": "two_chapters",
+      "label": "Two Drawers in Order",
+      "description": "Finish every bundle in two chapters."
+    }
+  ]
+}
