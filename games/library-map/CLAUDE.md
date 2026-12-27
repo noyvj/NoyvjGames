@@ -27,4 +27,4 @@ Lay the fragments of an old map back so coastlines and roads carry straight on.
 - Save keys (only non-default): `current work solved best unaided rungs full_hint moves achievements_earned schema`.
 - After editing a level run `python3 -m pytest -q tests` in this folder: every level is proved to have exactly one answer.
 - Do not: invent a view key or action, add a clock, randomness or timer, or tell anything by colour alone.
-- A fragment is corners (land/water) plus road points per side (`chart.py`); `tools/make_levels.py` cuts maps from a seeded coast.\n
+- A fragment is corners (land/water) plus road points per side (`chart.py`); `tools/make_levels.py` cuts maps from a seeded coast.

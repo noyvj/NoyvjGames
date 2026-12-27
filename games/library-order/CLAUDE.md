@@ -27,4 +27,5 @@ Stack undated letters and journal pages oldest first, using the details inside t
 - Save keys (only non-default): `current work solved best unaided rungs full_hint moves achievements_earned schema`.
 - After editing a level run `python3 -m pytest -q tests` in this folder: every level is proved to have exactly one answer.
 - Do not: invent a view key or action, add a clock, randomness or timer, or tell anything by colour alone.
-- The threads, their four stages and both wordings of each are in `timeline.py`; a paper stores `marks` [thread, stage] and `ways`. Every\n  stage must be impossible to mistake for another stage of its thread.\n
+- The threads, their four stages and both wordings of each are in `timeline.py`; a paper stores `marks` [thread, stage] and `ways`. Every
+  stage must be impossible to mistake for another stage of its thread.

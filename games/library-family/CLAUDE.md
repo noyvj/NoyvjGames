@@ -27,4 +27,5 @@ Put every name in its place on a family tree using scattered records; a finished
 - Save keys (only non-default): `current work solved best unaided rungs full_hint moves achievements_earned schema`.
 - After editing a level run `python3 -m pytest -q tests` in this folder: every level is proved to have exactly one answer.
 - Do not: invent a view key or action, add a clock, randomness or timer, or tell anything by colour alone.
-- Tree shapes, families and quest lines are in `tools/make_levels.py`; record kinds are in `kin.py` (`relation`, `words`). Nobody has a gender:\n  keep it that way.\n
+- Tree shapes, families and quest lines are in `tools/make_levels.py`; record kinds are in `kin.py` (`relation`, `words`). Nobody has a gender:
+  keep it that way.
