@@ -115,7 +115,7 @@ button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visibl
 .cell:focus-visible { z-index: 3; }
 .cell-art, .cell-item { position: absolute; inset: 0; pointer-events: none; }
 .cell-art svg { display: block; width: 100%; height: 100%; }
-.cell-item { inset: 45% 2% 2% 45%; }
+.cell-item { inset: 55% 1% 1% 55%; }
 .cell-item:not(:empty) { background: var(--surface); border: 1px solid var(--line); border-radius: 50%; }
 .cell-item svg { display: block; width: 100%; height: 100%; }
 .cell.stuck { outline: 3px dashed var(--warn); outline-offset: -3px; z-index: 2; }
@@ -242,8 +242,20 @@ html[data-fx-stamp="off"] .stamp { display: none; }
 html[data-reduced-motion="true"] .stamp.on { animation: none; }
 html[data-reduced-motion="true"] .rider { transition: none; }
 
+/* On a narrow screen the pieces are one row that scrolls sideways, just above the floor, so choosing and placing need no page scrolling. */
+@media (max-width: 640px) {
+  .work { flex-direction: column; flex-wrap: nowrap; gap: 0.4rem; }
+  .work-left, .work-right { flex: 0 0 auto; }
+  .work-right { order: -1; }
+  .work-right h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .palette { display: flex; overflow-x: auto; padding: 3px 3px 0.35rem; }
+  .tool { flex: 0 0 4.9rem; }
+  .tool-art { width: 1.9rem; height: 1.9rem; }
+  #tool-about { font-size: 0.85rem; margin: 0.1rem 0; }
+  .dir-bar { margin-top: 0.25rem; flex-wrap: nowrap; }
+  .dir { min-width: 0; flex: 1 1 0; padding-left: 0.2rem; padding-right: 0.2rem; }
+}
 @media (max-width: 480px) {
   .panel { padding: 0.4rem; }
-  .palette { grid-template-columns: repeat(auto-fill, minmax(4.6rem, 1fr)); }
   .order-art { flex-basis: 3rem; height: 3rem; }
 }
