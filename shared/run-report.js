@@ -133,6 +133,12 @@
     }
     const fresh = past.filter((run) => !known.has(run.id));
     past.forEach((run) => known.add(run.id));
+    // R4-XG-9: a finished run's score is the best result on the difficulty it was played at, if it beats it.
+    const difficulty = window.NoyvjDifficulty;
+    if (fresh.length === 1 && difficulty) {
+      const score = fresh[0].metrics.filter((m) => m.label === "Score")[0];
+      if (score) difficulty.recordBest(extras.slug, difficulty.get(extras.slug), score.value, { label: `score ${score.value}` });
+    }
     if (fresh.length === 1 && enabled()) offer(fresh[0]);      // a loaded save brings many at once: no offer then
   }
 
