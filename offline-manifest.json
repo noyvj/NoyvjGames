@@ -779,7 +779,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -915,7 +915,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15448490,
+   "bytes": 15448642,
    "bytes_complete": true
   },
   "canopy": {
@@ -1794,7 +1794,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -1945,7 +1945,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15824041,
+   "bytes": 15824193,
    "bytes_complete": true
   },
   "grid": {
@@ -3008,7 +3008,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -3164,7 +3164,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15745323,
+   "bytes": 15745475,
    "bytes_complete": true
   },
   "tide": {
@@ -3886,7 +3886,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -4037,7 +4037,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15670296,
+   "bytes": 15670448,
    "bytes_complete": true
   },
   "aftermath": {
@@ -4604,7 +4604,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -4750,7 +4750,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15523330,
+   "bytes": 15523482,
    "bytes_complete": true
   },
   "herd": {
@@ -5358,7 +5358,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -5514,7 +5514,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15316539,
+   "bytes": 15316691,
    "bytes_complete": true
   },
   "thaw": {
@@ -6104,7 +6104,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -6245,7 +6245,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15385003,
+   "bytes": 15385155,
    "bytes_complete": true
   },
   "loop": {
@@ -6915,7 +6915,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -7056,7 +7056,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15344959,
+   "bytes": 15345111,
    "bytes_complete": true
   },
   "drift": {
@@ -7621,7 +7621,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -7742,7 +7742,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15325635,
+   "bytes": 15325787,
    "bytes_complete": true
   },
   "champ-de-mots": {
@@ -8691,7 +8691,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -8802,7 +8802,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 16523055,
+   "bytes": 16523207,
    "bytes_complete": true
   },
   "continuum": {
@@ -8814,7 +8814,7 @@
     },
     {
      "path": "games/continuum/advisors.py",
-     "bytes": 16830,
+     "bytes": 15295,
      "precached": true
     },
     {
@@ -8834,12 +8834,12 @@
     },
     {
      "path": "games/continuum/beyond.py",
-     "bytes": 15306,
+     "bytes": 13868,
      "precached": true
     },
     {
      "path": "games/continuum/boot.js",
-     "bytes": 10794,
+     "bytes": 12750,
      "precached": true
     },
     {
@@ -8859,12 +8859,12 @@
     },
     {
      "path": "games/continuum/challengerun.py",
-     "bytes": 23372,
+     "bytes": 22122,
      "precached": true
     },
     {
      "path": "games/continuum/challenges.py",
-     "bytes": 9863,
+     "bytes": 9121,
      "precached": true
     },
     {
@@ -8889,7 +8889,7 @@
     },
     {
      "path": "games/continuum/continuum_achievements.py",
-     "bytes": 15311,
+     "bytes": 14739,
      "precached": true
     },
     {
@@ -8899,22 +8899,22 @@
     },
     {
      "path": "games/continuum/continuum_advisors.py",
-     "bytes": 6292,
+     "bytes": 5890,
      "precached": true
     },
     {
      "path": "games/continuum/continuum_archive.py",
-     "bytes": 34918,
+     "bytes": 33376,
      "precached": true
     },
     {
      "path": "games/continuum/continuum_base.py",
-     "bytes": 13876,
+     "bytes": 14289,
      "precached": true
     },
     {
      "path": "games/continuum/continuum_beyond.py",
-     "bytes": 6283,
+     "bytes": 6011,
      "precached": true
     },
     {
@@ -8924,12 +8924,12 @@
     },
     {
      "path": "games/continuum/continuum_challenge.py",
-     "bytes": 13928,
+     "bytes": 13644,
      "precached": true
     },
     {
      "path": "games/continuum/continuum_citizens.py",
-     "bytes": 11730,
+     "bytes": 11254,
      "precached": true
     },
     {
@@ -8939,7 +8939,7 @@
     },
     {
      "path": "games/continuum/continuum_dynasty.py",
-     "bytes": 16375,
+     "bytes": 15962,
      "precached": true
     },
     {
@@ -8949,27 +8949,27 @@
     },
     {
      "path": "games/continuum/continuum_founders.py",
-     "bytes": 6329,
+     "bytes": 5991,
      "precached": true
     },
     {
      "path": "games/continuum/continuum_geography.py",
-     "bytes": 4199,
+     "bytes": 4115,
      "precached": true
     },
     {
      "path": "games/continuum/continuum_hamlet.py",
-     "bytes": 28078,
+     "bytes": 27070,
      "precached": true
     },
     {
      "path": "games/continuum/continuum_heritage.py",
-     "bytes": 5805,
+     "bytes": 5423,
      "precached": true
     },
     {
      "path": "games/continuum/continuum_infopanels.py",
-     "bytes": 8425,
+     "bytes": 10367,
      "precached": true
     },
     {
@@ -8979,17 +8979,18 @@
     },
     {
      "path": "games/continuum/continuum_lantern.py",
-     "bytes": 5364,
-     "precached": true
+     "bytes": 5512,
+     "precached": true,
+     "pack": "lantern-page"
     },
     {
      "path": "games/continuum/continuum_orders.py",
-     "bytes": 12038,
+     "bytes": 11668,
      "precached": true
     },
     {
      "path": "games/continuum/continuum_panels.py",
-     "bytes": 13544,
+     "bytes": 12978,
      "precached": true
     },
     {
@@ -8999,7 +9000,7 @@
     },
     {
      "path": "games/continuum/continuum_progress.py",
-     "bytes": 14506,
+     "bytes": 14292,
      "precached": true
     },
     {
@@ -9009,12 +9010,12 @@
     },
     {
      "path": "games/continuum/continuum_renderer.py",
-     "bytes": 6784,
+     "bytes": 6775,
      "precached": true
     },
     {
      "path": "games/continuum/continuum_research_nodes_early.py",
-     "bytes": 12503,
+     "bytes": 11096,
      "precached": true
     },
     {
@@ -9029,7 +9030,7 @@
     },
     {
      "path": "games/continuum/continuum_research_tree.py",
-     "bytes": 10807,
+     "bytes": 10823,
      "precached": true
     },
     {
@@ -9049,22 +9050,22 @@
     },
     {
      "path": "games/continuum/continuum_setup.py",
-     "bytes": 12425,
+     "bytes": 11687,
      "precached": true
     },
     {
      "path": "games/continuum/continuum_sim_city.py",
-     "bytes": 33214,
+     "bytes": 32405,
      "precached": true
     },
     {
      "path": "games/continuum/continuum_sim_numbers.py",
-     "bytes": 19242,
+     "bytes": 12919,
      "precached": true
     },
     {
      "path": "games/continuum/continuum_sim_tables.py",
-     "bytes": 17594,
+     "bytes": 16938,
      "precached": true
     },
     {
@@ -9079,12 +9080,13 @@
     },
     {
      "path": "games/continuum/continuum_timelapse.py",
-     "bytes": 6365,
-     "precached": true
+     "bytes": 7155,
+     "precached": true,
+     "pack": "timelapse-page"
     },
     {
      "path": "games/continuum/continuum_views.py",
-     "bytes": 13379,
+     "bytes": 12919,
      "precached": true
     },
     {
@@ -9114,12 +9116,12 @@
     },
     {
      "path": "games/continuum/doctrines.py",
-     "bytes": 7199,
+     "bytes": 7167,
      "precached": true
     },
     {
      "path": "games/continuum/dynasty.py",
-     "bytes": 20666,
+     "bytes": 19548,
      "precached": true
     },
     {
@@ -9144,12 +9146,12 @@
     },
     {
      "path": "games/continuum/game.py",
-     "bytes": 4716,
+     "bytes": 5453,
      "precached": true
     },
     {
      "path": "games/continuum/geography.py",
-     "bytes": 11667,
+     "bytes": 10475,
      "precached": true
     },
     {
@@ -9159,42 +9161,50 @@
     },
     {
      "path": "games/continuum/hamlet.py",
-     "bytes": 10264,
+     "bytes": 8813,
      "precached": true
     },
     {
      "path": "games/continuum/heritage.py",
-     "bytes": 6386,
+     "bytes": 5137,
      "precached": true
     },
     {
      "path": "games/continuum/index.html",
-     "bytes": 69719,
+     "bytes": 69395,
      "precached": true
     },
     {
      "path": "games/continuum/info_content.py",
      "bytes": 46112,
-     "precached": true
+     "precached": true,
+     "pack": "real-world"
     },
     {
      "path": "games/continuum/lantern.js",
      "bytes": 12291,
-     "precached": true
+     "precached": true,
+     "pack": "lantern-walk"
     },
     {
      "path": "games/continuum/lantern.py",
      "bytes": 5054,
-     "precached": true
+     "precached": true,
+     "pack": "lantern-rules"
     },
     {
      "path": "games/continuum/log.py",
-     "bytes": 14175,
+     "bytes": 11770,
      "precached": true
     },
     {
      "path": "games/continuum/minutes.py",
-     "bytes": 2972,
+     "bytes": 3000,
+     "precached": true
+    },
+    {
+     "path": "games/continuum/modules.json",
+     "bytes": 1073,
      "precached": true
     },
     {
@@ -9209,12 +9219,12 @@
     },
     {
      "path": "games/continuum/neighbours.py",
-     "bytes": 20128,
+     "bytes": 18988,
      "precached": true
     },
     {
      "path": "games/continuum/orders.py",
-     "bytes": 19414,
+     "bytes": 18336,
      "precached": true
     },
     {
@@ -9274,7 +9284,7 @@
     },
     {
      "path": "games/continuum/pc.html",
-     "bytes": 74753,
+     "bytes": 74429,
      "precached": true
     },
     {
@@ -9289,7 +9299,7 @@
     },
     {
      "path": "games/continuum/peers.py",
-     "bytes": 11817,
+     "bytes": 10688,
      "precached": true
     },
     {
@@ -9374,7 +9384,7 @@
     },
     {
      "path": "games/continuum/research.py",
-     "bytes": 6530,
+     "bytes": 4901,
      "precached": true
     },
     {
@@ -9389,7 +9399,7 @@
     },
     {
      "path": "games/continuum/save.py",
-     "bytes": 25333,
+     "bytes": 23354,
      "precached": true
     },
     {
@@ -9434,42 +9444,43 @@
     },
     {
      "path": "games/continuum/style-2-console.css",
-     "bytes": 29135,
+     "bytes": 29083,
      "precached": true
     },
     {
      "path": "games/continuum/style.css",
-     "bytes": 36945,
+     "bytes": 36905,
      "precached": true
     },
     {
      "path": "games/continuum/summary.py",
-     "bytes": 8852,
+     "bytes": 8173,
      "precached": true
     },
     {
      "path": "games/continuum/sustainability.py",
-     "bytes": 28374,
+     "bytes": 20710,
      "precached": true
     },
     {
      "path": "games/continuum/techdebt.py",
-     "bytes": 9825,
+     "bytes": 8559,
      "precached": true
     },
     {
      "path": "games/continuum/timelapse.py",
      "bytes": 11499,
-     "precached": true
+     "precached": true,
+     "pack": "timelapse-rules"
     },
     {
      "path": "games/continuum/trajectory.py",
-     "bytes": 8300,
+     "bytes": 7099,
      "precached": true
     },
     {
      "path": "games/continuum/transition.py",
-     "bytes": 20101,
+     "bytes": 18105,
      "precached": true
     },
     {
@@ -9494,7 +9505,7 @@
     },
     {
      "path": "games/continuum/visual.py",
-     "bytes": 6017,
+     "bytes": 3064,
      "precached": true
     },
     {
@@ -9656,7 +9667,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -9802,7 +9813,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 16564317,
+   "bytes": 16518381,
    "bytes_complete": true
   },
   "signal": {
@@ -10106,7 +10117,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -10212,7 +10223,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14647944,
+   "bytes": 14648096,
    "bytes_complete": true
   },
   "lexis": {
@@ -10721,7 +10732,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -10827,7 +10838,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14754047,
+   "bytes": 14754199,
    "bytes_complete": true
   },
   "heist-committee": {
@@ -11186,7 +11197,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -11297,7 +11308,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14767912,
+   "bytes": 14768064,
    "bytes_complete": true
   },
   "lighthouse": {
@@ -11681,7 +11692,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -11807,7 +11818,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14799075,
+   "bytes": 14799227,
    "bytes_complete": true
   },
   "pocket-bazaar": {
@@ -12116,7 +12127,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -12232,7 +12243,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14585634,
+   "bytes": 14585786,
    "bytes_complete": true
   },
   "dead-reckoning": {
@@ -12710,7 +12721,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -12826,7 +12837,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14891813,
+   "bytes": 14891965,
    "bytes_complete": true
   },
   "logic-gates": {
@@ -13170,7 +13181,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -13281,7 +13292,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14566642,
+   "bytes": 14566794,
    "bytes_complete": true
   },
   "robot-script": {
@@ -13655,7 +13666,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -13761,7 +13772,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14573566,
+   "bytes": 14573718,
    "bytes_complete": true
   },
   "hull-repair": {
@@ -14040,7 +14051,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -14146,7 +14157,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14508637,
+   "bytes": 14508789,
    "bytes_complete": true
   },
   "station-medic": {
@@ -14518,7 +14529,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -14635,7 +14646,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14673042,
+   "bytes": 14673194,
    "bytes_complete": true
   },
   "stranded": {
@@ -14894,7 +14905,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -15000,7 +15011,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14435256,
+   "bytes": 14435408,
    "bytes_complete": true
   },
   "evidence-hunt": {
@@ -15314,7 +15325,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -15425,7 +15436,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14557012,
+   "bytes": 14557164,
    "bytes_complete": true
   },
   "reaction-bench": {
@@ -15699,7 +15710,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -15800,7 +15811,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14458772,
+   "bytes": 14458924,
    "bytes_complete": true
   },
   "rule-finder": {
@@ -16084,7 +16095,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -16190,7 +16201,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14436403,
+   "bytes": 14436555,
    "bytes_complete": true
   },
   "constellations": {
@@ -16494,7 +16505,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -16595,7 +16606,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14649279,
+   "bytes": 14649431,
    "bytes_complete": true
   },
   "mirror-lab": {
@@ -16884,7 +16895,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -16990,7 +17001,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14432573,
+   "bytes": 14432725,
    "bytes_complete": true
   },
   "picture-grid": {
@@ -17264,7 +17275,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -17365,7 +17376,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14448152,
+   "bytes": 14448304,
    "bytes_complete": true
   },
   "teach-the-machine": {
@@ -17659,7 +17670,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -17760,7 +17771,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14584031,
+   "bytes": 14584183,
    "bytes_complete": true
   },
   "zero-g-shift": {
@@ -18074,7 +18085,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -18180,7 +18191,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14413587,
+   "bytes": 14413739,
    "bytes_complete": true
   },
   "slingshot": {
@@ -18694,7 +18705,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -18795,7 +18806,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14563631,
+   "bytes": 14563783,
    "bytes_complete": true
   },
   "radio-decode": {
@@ -19104,7 +19115,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -19210,7 +19221,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14415722,
+   "bytes": 14415874,
    "bytes_complete": true
   },
   "robot-repair-shop": {
@@ -19529,7 +19540,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -19635,7 +19646,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14417690,
+   "bytes": 14417842,
    "bytes_complete": true
   },
   "ai-mistakes": {
@@ -19949,7 +19960,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -20050,7 +20061,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14474717,
+   "bytes": 14474869,
    "bytes_complete": true
   },
   "binary-bakery": {
@@ -20359,7 +20370,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -20470,7 +20481,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14423575,
+   "bytes": 14423727,
    "bytes_complete": true
   },
   "circuit-playground": {
@@ -20804,7 +20815,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -20905,7 +20916,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14421236,
+   "bytes": 14421388,
    "bytes_complete": true
   },
   "last-line": {
@@ -21324,7 +21335,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -21425,7 +21436,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14539550,
+   "bytes": 14539702,
    "bytes_complete": true
   },
   "material-match": {
@@ -21744,7 +21755,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -21850,7 +21861,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14500262,
+   "bytes": 14500414,
    "bytes_complete": true
   },
   "orbit-maths": {
@@ -22164,7 +22175,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -22275,7 +22286,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14451528,
+   "bytes": 14451680,
    "bytes_complete": true
   },
   "overclock": {
@@ -22654,7 +22665,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -22775,7 +22786,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14565989,
+   "bytes": 14566141,
    "bytes_complete": true
   },
   "pattern-match": {
@@ -23064,7 +23075,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -23165,7 +23176,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14399601,
+   "bytes": 14399753,
    "bytes_complete": true
   },
   "query-the-archive": {
@@ -23474,7 +23485,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -23580,7 +23591,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14406950,
+   "bytes": 14407102,
    "bytes_complete": true
   },
   "repair-the-ships-code": {
@@ -23904,7 +23915,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -24005,7 +24016,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14432993,
+   "bytes": 14433145,
    "bytes_complete": true
   },
   "fog-rescue": {
@@ -24289,7 +24300,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -24390,7 +24401,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14374965,
+   "bytes": 14375117,
    "bytes_complete": true
   },
   "water-works": {
@@ -24694,7 +24705,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -24795,7 +24806,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14418643,
+   "bytes": 14418795,
    "bytes_complete": true
   },
   "derelict-garden": {
@@ -25084,7 +25095,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -25185,7 +25196,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14413391,
+   "bytes": 14413543,
    "bytes_complete": true
   },
   "memory-archivist": {
@@ -25459,7 +25470,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -25560,7 +25571,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14401302,
+   "bytes": 14401454,
    "bytes_complete": true
   },
   "anomaly-catalogue": {
@@ -25864,7 +25875,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -25965,7 +25976,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14410908,
+   "bytes": 14411060,
    "bytes_complete": true
   },
   "food-bank": {
@@ -26274,7 +26285,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -26375,7 +26386,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14463663,
+   "bytes": 14463815,
    "bytes_complete": true
   },
   "housing-board": {
@@ -26679,7 +26690,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -26780,7 +26791,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14404831,
+   "bytes": 14404983,
    "bytes_complete": true
   },
   "shared-station": {
@@ -27034,7 +27045,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -27135,7 +27146,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14360238,
+   "bytes": 14360390,
    "bytes_complete": true
   },
   "saboteur-puzzle": {
@@ -27434,7 +27445,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -27535,7 +27546,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14420703,
+   "bytes": 14420855,
    "bytes_complete": true
   },
   "keep-talking": {
@@ -27789,7 +27800,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -27890,7 +27901,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14366397,
+   "bytes": 14366549,
    "bytes_complete": true
   },
   "undersleep": {
@@ -28379,7 +28390,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -28480,7 +28491,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14600430,
+   "bytes": 14600582,
    "bytes_complete": true
   },
   "terminal-logs": {
@@ -28764,7 +28775,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -28870,7 +28881,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14375148,
+   "bytes": 14375300,
    "bytes_complete": true
   },
   "loadout-lab": {
@@ -29169,7 +29180,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -29270,7 +29281,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14364943,
+   "bytes": 14365095,
    "bytes_complete": true
   },
   "glitch-hunter": {
@@ -29544,7 +29555,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -29650,7 +29661,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14388139,
+   "bytes": 14388291,
    "bytes_complete": true
   },
   "space-museum": {
@@ -29964,7 +29975,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -30065,7 +30076,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14588976,
+   "bytes": 14589128,
    "bytes_complete": true
   },
   "the-quiet-program": {
@@ -30379,7 +30390,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -30485,7 +30496,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14441051,
+   "bytes": 14441203,
    "bytes_complete": true
   },
   "night-cameras": {
@@ -30804,7 +30815,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -30905,7 +30916,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14434534,
+   "bytes": 14434686,
    "bytes_complete": true
   },
   "three-sides-of-the-story": {
@@ -31199,7 +31210,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -31300,7 +31311,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14397975,
+   "bytes": 14398127,
    "bytes_complete": true
   },
   "trade-empire": {
@@ -31854,7 +31865,7 @@
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23081,
+     "bytes": 23233,
      "precached": true
     },
     {
@@ -32000,7 +32011,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15344668,
+   "bytes": 15344820,
    "bytes_complete": true
   }
  }

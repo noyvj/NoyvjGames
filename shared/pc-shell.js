@@ -453,7 +453,9 @@
     stage.appendChild(stack);
     const seen = new Set();
     let armed = false;
-    const rows = () => [...list.children].map((row) => row.innerText.replace(/\s+/g, " ").trim()).filter(Boolean);
+    // A ".row-blurb" row is a log's own placeholder ("Nothing to report yet."), not news.
+    const rows = () => [...list.children].filter((row) => !row.classList.contains("row-blurb"))
+      .map((row) => row.innerText.replace(/\s+/g, " ").trim()).filter(Boolean);
     const arm = () => setTimeout(() => { rows().forEach((t) => seen.add(t)); armed = true; }, 1500);
     const choice = window.NoyvjOpeningScreen && window.NoyvjOpeningScreen.choice;
     if (choice) choice.then(arm); else arm();
