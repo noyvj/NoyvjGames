@@ -27,7 +27,7 @@ Second pass:
 
 - **Checks that could not fail or never ran:** seven `or True` or empty asserts, and about thirty tests whose loop was empty, branch never taken, or which always skipped, now exercise what they name. All pass, so none hid a game bug.
 - **Stale tests:** circuit-playground, mirror-lab, robot-repair-shop and zero-g-shift still expected no play tracking. The resident catalogue and `sitemap.xml` were stale again.
-- **Bloat:** 57 identical `browser_helpers.py` files are now 8-line shims over `shared/tests/game_browser.py` (about 3,900 lines gone); unused imports removed.
+- **Bloat:** 56 identical `browser_helpers.py` files are now 8-line shims over `shared/tests/game_browser.py` (about 3,800 lines gone; chronicle's copy was left, another pass was working there); unused imports removed.
 - **Running tests:** new `python3 scripts/run-tests.py` runs suites side by side (`--no-browser`, `-j`, suite names); README explains it.
 - **New test:** the oral exam guide is checked for drift.
 - **Docs:** stale lines in the README, the agent brief and the achievements, accounts and shared-components docs; nine built games' plans no longer read as unbuilt.
