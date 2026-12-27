@@ -32,13 +32,23 @@
     if (shown && at === -1) {
       placeFrame(frame);
       open.push(frame);
-      lastOpener.set(frame, document.activeElement);
+      // Opened from the Menu: the Menu closes, so remember what the Menu itself was opened from.
+      let opener = document.activeElement;
+      const menu = document.getElementById("pc-menu-panel");
+      if (menu && frame._panel !== menu && menu.contains(opener)) {
+        const before = lastOpener.get(menu.parentNode);
+        opener = before && before !== document.body ? before : document.getElementById("pc-menu-button");
+      }
+      lastOpener.set(frame, opener);
       const bar = frame.querySelector(".pc-window-close");
       if (bar) bar.focus({ preventScroll: true });
     } else if (!shown && at !== -1) {
       open.splice(at, 1);
       const back = lastOpener.get(frame);
-      if (back && document.contains(back) && !back.hidden) back.focus({ preventScroll: true });
+      // Only if the keyboard is still ours: closing the Menu must not steal it from the window it opened.
+      const now = document.activeElement;
+      const ours = !now || now === document.body || frame.contains(now);
+      if (ours && back && document.contains(back) && !back.hidden) back.focus({ preventScroll: true });
     }
     open.forEach((f, i) => { f.style.zIndex = String(900 + i); });
     backdrop.hidden = open.length === 0;

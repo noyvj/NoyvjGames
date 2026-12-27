@@ -142,11 +142,18 @@
   // subtree per call.
   let pendingId = null;
   let pendingOnConfirm = null;
+  let returnTo = null; // what had the keyboard before the dialog opened
 
   function close() {
+    const inside = overlay.contains(document.activeElement) || document.activeElement === document.body;
     overlay.hidden = true;
     pendingId = null;
     pendingOnConfirm = null;
+    // Hand the keyboard back, so Enter/Space and a board's own shortcuts act where they did before.
+    if (inside && returnTo && returnTo !== document.body && returnTo.isConnected && returnTo.focus) {
+      returnTo.focus({ preventScroll: true });
+    }
+    returnTo = null;
   }
 
   function ensureBuilt() {
@@ -187,6 +194,16 @@
       .forEach(([el, id]) => { if (el && !el.hasAttribute("data-testid")) el.setAttribute("data-testid", id); });
 
     cancelButton.addEventListener("click", close);
+    // Keys pressed in the dialog are the dialog's own: the game behind must not act on them,
+    // and Tab stays among its controls.
+    overlay.addEventListener("keydown", (event) => {
+      event.stopPropagation();
+      if (event.key !== "Tab") return;
+      const stops = [skipCheckbox, cancelButton, confirmButton].filter((el) => !el.closest("[hidden]"));
+      const next = stops.indexOf(document.activeElement) + (event.shiftKey ? -1 : 1);
+      event.preventDefault();
+      stops[(next + stops.length) % stops.length].focus();
+    });
     // Escape is Cancel. Capture phase, and the key goes no further, so a game's own Escape handler
     // does not also close whatever sits behind the dialog.
     window.addEventListener("keydown", (event) => {
@@ -223,6 +240,7 @@
         return;
       }
       ensureBuilt();
+      if (overlay.hidden) returnTo = document.activeElement;
       pendingId = id;
       pendingOnConfirm = onConfirm;
       messageEl.textContent = message || tr("confirm.areYouSure", "Are you sure?");
@@ -242,6 +260,10 @@
         }
       }
       overlay.hidden = false;
+      // Cancel takes the keyboard. Inside a keydown that waits a tick, or the same Enter would press it.
+      const takeFocus = () => { if (!overlay.hidden) cancelButton.focus({ preventScroll: true }); };
+      if (window.event && window.event.type === "keydown") setTimeout(takeFocus, 0);
+      else takeFocus();
     },
 
     // Lets a settings/reset UI clear a specific "don't ask again" flag,
