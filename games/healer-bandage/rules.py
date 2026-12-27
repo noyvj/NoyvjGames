@@ -84,8 +84,24 @@ def clean(level, data):
     return {"path": list(path)}
 
 
+def _shared(a, b):
+    n = 0
+    while n < min(len(a), len(b)) and a[n] == b[n]:
+        n += 1
+    return n
+
+
+def _goal(level, path):
+    """The fewest-turn wrap that keeps the most of `path`: there can be more than one, and the stored one is preferred."""
+    goal = level["answer"]
+    if path == goal[:len(path)]:
+        return goal
+    best = [p for p in wrap.solutions(level) if wrap.turns(p) == level["par"]] or [goal]
+    return max(best, key=lambda p: (_shared(path, p), p == goal))
+
+
 def answer(level, work):
-    return {"path": list(level["answer"])}
+    return {"path": list(_goal(level, work["path"]))}
 
 
 def score(level, work):
@@ -124,10 +140,9 @@ def _directions(level, path):
 
 
 def hint(level, work):
-    goal, path = level["answer"], work["path"]
-    same = 0
-    while same < min(len(path), len(goal)) and path[same] == goal[same]:
-        same += 1
+    path = work["path"]
+    goal = _goal(level, path)
+    same = _shared(path, goal)
     near = wrap.neighbours(level)
     ends = [s for s in level["cells"] if len(near[s]) == 1 and s != level["start"]]
     if ends:
@@ -137,9 +152,9 @@ def hint(level, work):
     else:
         nudge = "Cover the edges and corners as you pass: a square left behind is hard to get back to."
     step = goal[min(same, len(goal) - 1)]
-    lead = "Your first %d square%s follow a best wrap. " % (same, "" if same == 1 else "s")
+    lead = "Your first %s a best wrap. " % ("square follows" if same == 1 else "%d squares follow" % same)
     if same < len(path):
-        lead += "Then it goes wrong: unwind to %s. " % where(level, goal[same - 1])
+        lead += "To finish with the fewest turns, unwind to %s. " % where(level, goal[same - 1])
     return {"nudge": nudge, "hint": lead + "The next square is %s." % where(level, step),
             "answer": "From the pin: %s." % _directions(level, goal), "marks": {"cell": step}}
 

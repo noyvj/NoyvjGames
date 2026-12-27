@@ -124,10 +124,16 @@ def hint(level, work):
     p = min(range(len(signs)), key=lambda i: (_ways(level, i), i))
     n = _ways(level, p)
     nudge = "Look first at the %s in place %d: the knots leave it only %d way%s to be joined." % (signs[p], p + 1, n, "" if n == 1 else "s")
-    missing = [t for t in goal if t not in held] or goal
-    a, b, side = missing[0]
+    pairs = [t[:2] for t in goal]
+    wrong = [t for t in held if t[:2] not in pairs]     # every dream settles one way only, so such a thread has to go
+    if wrong:
+        a, b, side = wrong[0]
+        words = "The thread between places %d and %d does not belong in the settled dream: cut it." % (a + 1, b + 1)
+    else:
+        a, b, side = ([t for t in goal if t not in held] or goal)[0]
+        words = "In a settled dream, place %d joins place %d on the %s." % (a + 1, b + 1, threads.SIDES[side])
     lines = "; ".join("%d and %d on the %s" % (x + 1, y + 1, threads.SIDES[s]) for x, y, s in goal)
-    return {"nudge": nudge, "hint": "In a settled dream, place %d joins place %d on the %s." % (a + 1, b + 1, threads.SIDES[side]),
+    return {"nudge": nudge, "hint": words,
             "answer": "Join places %s." % lines, "marks": {"a": a, "b": b, "side": side}}
 
 

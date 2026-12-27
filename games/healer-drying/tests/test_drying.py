@@ -44,3 +44,19 @@ def test_shade_air_strong_smells_and_moves():
                 {"do": "place", "item": 1, "spot": True}, {"do": "lift", "item": 1}, {"do": "swing", "item": 0, "spot": 1}):
         assert rules.move(level, hung, bad)[0] is None, bad
     assert rules.clean(level, {"at": [0, 0]}) is None and rules.clean(level, {"at": [3, None]}) is None
+
+
+def test_the_suggestion_keeps_a_content_arrangement_other_than_the_stored_one():
+    seen = 0
+    for chapter in rules.CHAPTERS:
+        for level in chapter["levels"]:
+            for other in loft.solutions(level, cap=50):
+                if other == level["answer"]:
+                    continue
+                seen += 1
+                half = {"at": [other[0]] + other[1:-1] + [None]}
+                agreeing = rules.answer(level, half)["at"]
+                assert all(s is None or s == agreeing[i] for i, s in enumerate(half["at"])), (level["id"], other)
+                told = rules.hint(level, half)["marks"]
+                assert half["at"][told["item"]] != told["spot"]
+    assert seen, "no loft has a second arrangement, so this proves nothing"

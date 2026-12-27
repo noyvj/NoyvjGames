@@ -40,3 +40,17 @@ def test_marking_telling_and_the_best_result():
                 {"do": "mark", "item": 0, "to": 0}, {"do": "shout"}):
         assert rules.move(case, work, bad)[0] is None, bad
     assert rules.clean(case, dict(work, told=True)) is None and rules.clean(case, dict(work, marks=[3] * len(work["marks"]))) is None
+
+
+def test_the_suggestion_from_a_half_marked_casebook_says_what_to_do_next():
+    case = rules.CHAPTERS[1]["levels"][0]
+    goal = case["answer"]
+    work = rules.start(case)
+    for i in goal:
+        work["marks"][i] = rules.HAVE
+    assert rules.hint(case, work)["hint"] == "Your marks are right. Press Tell the visitor."
+    spare = [i for i in range(len(case["ailments"])) if i not in goal][0]
+    work["marks"][spare] = rules.HAVE
+    told = rules.hint(case, work)
+    assert told["hint"] == "%s is not part of the answer." % case["ailments"][spare]["name"].capitalize()
+    assert told["marks"] == {"item": spare}

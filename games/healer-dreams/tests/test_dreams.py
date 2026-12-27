@@ -63,3 +63,17 @@ def test_crossing_knots_depth_and_moves():
         assert rules.move(dream, one, bad)[0] is None, bad
     assert rules.clean(dream, {"threads": [[2, 0, 0]]}) is None and rules.clean(dream, {"threads": [[0, 1, 0]]}) is None
     assert rules.clean(dream, {"threads": [[0, 2, 0], [0, 2, 1]]}) is None
+
+
+def test_the_suggestion_cuts_a_thread_that_cannot_stay():
+    seen = 0
+    for chapter in rules.CHAPTERS:
+        for level in chapter["levels"]:
+            pairs = [t[:2] for t in level["answer"]]
+            for a, b in ((a, b) for a in range(len(level["signs"])) for b in range(a + 1, len(level["signs"]))):
+                if level["signs"][a] != level["signs"][b] or [a, b] in pairs:
+                    continue
+                seen += 1
+                told = rules.hint(level, {"threads": [[a, b, 0]]})
+                assert told["hint"].startswith("The thread between places %d and %d" % (a + 1, b + 1)), (level["id"], told["hint"])
+    assert seen, "no dream has a wrong pairing, so this proves nothing"
