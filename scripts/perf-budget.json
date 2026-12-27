@@ -25,6 +25,12 @@
    "pyodide_ms": 4008,
    "total_kb": 6013.4
   },
+  "assembly-line": {
+   "first_interactive_ms": 3594,
+   "own_kb": 729.8,
+   "pyodide_ms": 3564,
+   "total_kb": 6170.2
+  },
   "binary-bakery": {
    "first_interactive_ms": 4353,
    "own_kb": 592.0,

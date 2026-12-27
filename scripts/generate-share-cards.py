@@ -108,6 +108,7 @@ THEMES = {
     "salvage-yard": (["#1b1826", "#0a0b12"], "stars", "#ffcc80", "#141a24", ("letter", "S", "#ffffff")),
     "sonar-archive": (["#0a2234", "#03070d"], "stars", "#7ee8d6", "#141a24", ("letter", "S", "#ffffff")),
     "fogwalk": (["#1a2338", "#080b14"], "stars", "#ffcf7a", "#141a24", ("letter", "F", "#ffffff")),
+    "assembly-line": (["#3a2a18", "#120d08"], "stars", "#ffc15e", "#141a24", ("letter", "A", "#ffffff")),
     "trade-empire": (["#1a1f3a", "#0d0f1e"], "network", "#e0c34c", "#171b30", ("letter", "$", "#e0c34c")),
 }
 FALLBACK_THEME = (["#1a1f3a", "#0d0f1e"], "stars", "#8fb0e8", "#2c4a7c", ("letter", "?", "#ffffff"))

@@ -126,6 +126,7 @@
     "airlock-sorter": [["#stat-patches", "patches "]],
     "salvage-yard": [["#stat-shelf", "shelf "]],
     "sonar-archive": [["#stat-charts", "charts "]],
+    "assembly-line": [["#stat-medals", "medals "]],
     "fogwalk": [["#stat-entries", "landmarks "]],
   };
   // Headings that only name the panel, not anything in it.

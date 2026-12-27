@@ -10,6 +10,7 @@ GAMES: dict = {
     "airlock-sorter": "a brass parcel tag",
     "ai-mistakes": "a little Pip badge",
     "anomaly-catalogue": "a survey stamp",
+    "assembly-line": "a tin wind-up toy",
     "binary-bakery": "a warm bun",
     "canopy": "a seedling",
     "champ-de-mots": "a sprig of lavender",
