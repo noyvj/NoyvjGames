@@ -106,6 +106,18 @@ html[data-theme="light"] .panel { box-shadow: 0 4px 14px rgba(20, 40, 25, 0.12);
 .wood5 { --wood: #a8583c; } .wood6 { --wood: #8f8a5a; } .wood7 { --wood: #dcc9a3; } .wood8 { --wood: #c07a63; } .wood9 { --wood: #7f9a72; }
 .grid button.cell.wood, .mini span.wood { background: var(--wood); color: #1b1006; border-color: var(--wood); }
 
+/* ---- phones: the shared chrome is a real 44px box (TODO Z-23) ----
+   touch-targets.css and the save widget only widen these controls' invisible hit areas. Here the boxes themselves are 44px,
+   on narrow windows only. The back link's negative margin keeps the title row where it was. */
+@media (max-width: 640px) {
+  html a.hub-back-link { display: inline-flex; align-items: center; min-height: 44px; margin-block: -11px; }
+  html:root #save-widget .save-widget-header .save-widget-toggle,
+  html:root #save-widget .save-widget-header #noyvj-menu-button { min-height: 44px; }
+  html:root #save-widget .save-widget-header .save-widget-toggle::after,
+  html:root #save-widget .save-widget-header #noyvj-menu-button::after { inset: 0 -3px; }
+  html:root[data-layout="pc"] #pc-topbar button { min-width: 44px; }
+}
+
 /* ---- the level list, collection and achievements ---- */
 .chapter { margin-bottom: 0.6rem; }
 .level-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 0.4rem; list-style: none; margin: 0.3rem 0; padding: 0; }
