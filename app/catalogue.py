@@ -56,6 +56,7 @@ GAMES: dict = {
     "salvage-yard": "a mended brass cog",
     "mine-air": "an air way token",
     "mine-assay": "an assay stamp token",
+    "mine-bunker": "a bunker door token",
     "mine-cart": "a cart line token",
     "mine-shoring": "a shoring token",
     "mine-veins": "a vein survey token",

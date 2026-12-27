@@ -205,6 +205,12 @@
    "pyodide_ms": 3671,
    "total_kb": 6140.2
   },
+  "mine-bunker": {
+   "first_interactive_ms": 4154,
+   "own_kb": 709.5,
+   "pyodide_ms": 4121,
+   "total_kb": 6149.9
+  },
   "mine-cart": {
    "first_interactive_ms": 3899,
    "own_kb": 703.3,
