@@ -9,7 +9,7 @@
   "use strict";
   if (window.NoyvjCare) return;
 
-  // count: "size" (entries of a list or object), "sum" (entries of every value), "first" (entries of each value's
+  // within: the key is inside this object of the state. count: "size" (entries of a list or object), "sum" (entries of every value), "first" (entries of each value's
   // first item) or "number".
   const RULES = {
     "food-bank": { key: "served", count: "sum", label: "household boxes packed" },
@@ -21,12 +21,16 @@
     "sol": { key: "relief_done", count: "size", label: "relief requests answered" },
     "aftermath": { key: "event_index", count: "number", label: "disasters seen through with a town" },
     "stranded": { key: "endings", count: "size", label: "stories with an engineer seen to an ending" },
+    "tide": { key: "relocated_total", count: "number", label: "townspeople rehoused before the water came" },
+    "drift": { key: "integrated_population", count: "number", label: "new arrivals helped to settle" },
+    "lighthouse": { key: "ships_passed", within: "meta", count: "number", label: "ships brought past your light" },
   };
 
   const sizeOf = (value) => (Array.isArray(value) ? value.length : value && typeof value === "object" ? Object.keys(value).length : 0);
 
   function count(rule, state) {
-    const value = state && state[rule.key];
+    const holder = rule.within ? state && state[rule.within] : state;
+    const value = holder && holder[rule.key];
     if (rule.count === "number") return Number.isFinite(value) && value > 0 ? Math.floor(value) : 0;
     if (rule.count === "size") return sizeOf(value);
     const values = value && typeof value === "object" ? Object.values(value) : [];

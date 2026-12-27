@@ -1,5 +1,6 @@
 """R4-PW-27: every care rule reads a key the game really writes."""
 
+import json
 import re
 from pathlib import Path
 
@@ -27,7 +28,7 @@ def test_each_find_reads_only_keys_its_game_saves():
     slug = None
     seen = 0
     for line in rules.splitlines():
-        head = re.match(r"^    ([a-z-]+): \[", line)
+        head = re.match(r"""^    "?([a-z-]+)"?: \[""", line)
         if head:
             slug = head.group(1)
             continue
@@ -39,3 +40,31 @@ def test_each_find_reads_only_keys_its_game_saves():
             assert re.search(rf'["\']{key}["\']', code), f"{slug}: no saved key {key}"
             seen += 1
     assert seen >= 15
+
+
+FINDS = {
+    "thaw": {"region": {"round_number": 22, "tipping_events": 0, "capacity": {"output": 0}}},
+    "drift": {"round_number": 20, "ever_critical_strain": False},
+    "aftermath": {"event_log": [{}] * 5, "growth_capacity": 0, "resilience_capacity": 0, "resources": 3},
+    "sol": {"lifetime_generators_built": 0, "lifetime_recyclers_built": 0, "visited_bodies": ["Earth", "Moon"]},
+    "heist-committee": {"history": [{"cls": "clean", "gear": []}]},
+    "signal": {"days": {"d:easy": {"result": "won", "pings_used": 3, "par": 4}}},
+    "last-line": {"run": {"wave": 9, "towers": {"1": ["pebble", 1], "2": ["pebble", 2], "3": ["pebble", 1]}}},
+    "trade-empire": {"total_sales_count": 30, "unlocked_research": []},
+    "evidence-hunt": {"best": {str(i): 3 for i in range(5)}, "tally": {"accusations": 5}},
+    "station-medic": {"best": {str(i): 3 for i in range(8)}, "tally": {"treats": 9}},
+    "lighthouse": {"meta": {"ships_passed": 25}},
+}
+
+
+def test_each_newer_find_is_noticed_and_a_fresh_save_finds_nothing(chromium):
+    page = chromium.new_page()
+    page.set_content("<p></p>")
+    page.add_script_tag(content="window.NoyvjPW = {get: () => ({}), set() {}};")
+    page.add_script_tag(path=str(ROOT / "shared" / "pw-finds.js"))
+    for slug, state in FINDS.items():
+        assert page.evaluate("([s, st]) => NoyvjFinds.check(s, st)", [slug, state]), slug
+    for slug in page.evaluate("Object.keys(NoyvjFinds.RULES)"):
+        fresh = json.loads((ROOT / "shared" / "tests" / "fixtures" / "saves" / f"{slug}.fresh.json").read_text(encoding="utf-8"))
+        assert page.evaluate("([s, st]) => NoyvjFinds.check(s, st)", [slug, fresh]) == [], slug
+    page.close()
