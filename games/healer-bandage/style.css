@@ -5,7 +5,7 @@
 .wrap-board .grid { max-width: none; }
 html[data-layout="pc"] #board .wrap-board { max-width: min(calc(var(--cols) * 4rem), calc((100vh - 400px) * var(--cols) / var(--rows))); }
 html[data-layout="pc"] #board .wrap-board .grid { max-width: none; }
-.wrap-board .grid button.cell { font-size: 1.1rem; }
+.wrap-board .grid button.cell { font-size: 1.05rem; display: flex; align-items: flex-start; justify-content: flex-start; padding: 3px 5px; }
 .wrap-board .grid button.cell.bare { background: var(--ws-surface-2); }
 .wrap-board .grid button.cell.wrapped { background: var(--ws-cell); border-color: var(--ws-accent); }
 .wrap-board .grid button.cell.head { outline: 3px solid var(--ws-good); outline-offset: -3px; }

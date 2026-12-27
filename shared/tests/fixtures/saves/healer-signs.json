@@ -1,0 +1,78 @@
+{
+ "achievements_earned": [
+  "first_solve",
+  "second_opinion",
+  "best_one"
+ ],
+ "best": [
+  "a1",
+  "a2",
+  "b1"
+ ],
+ "current": "c2",
+ "full_hint": true,
+ "moves": 6,
+ "rungs": {
+  "b1": 3,
+  "c2": 2
+ },
+ "schema": 1,
+ "solved": [
+  "a1",
+  "a2",
+  "b1"
+ ],
+ "unaided": [
+  "a1",
+  "a2"
+ ],
+ "work": {
+  "a1": {
+   "marks": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "told": true,
+   "tries": 1
+  },
+  "a2": {
+   "marks": [
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "told": true,
+   "tries": 1
+  },
+  "b1": {
+   "marks": [
+    0,
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "told": true,
+   "tries": 1
+  },
+  "c2": {
+   "marks": [
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "told": false,
+   "tries": 0
+  }
+ }
+}
