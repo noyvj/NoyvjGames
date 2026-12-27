@@ -5,6 +5,7 @@
  *   greeting  R4-PW-18: a friendly line by the time of day, never about how often or how long you play
  *   shelf     R4-PW-17: the low-energy shelf, one row of games you can play half asleep
  *   picks     R4-PW-7: a three-stop route for a long night (one calm, one thinking, one building)
+ *             R4-PW-19: "Would you like a suggestion?", answered only when you press it
  * Nothing is timed, nothing counts days, and nothing is sent anywhere.
  */
 (function () {
@@ -78,8 +79,23 @@
     area.appendChild(another);
   }
 
+  let suggestTurn = 0;
+
+  function suggestPanel(area) {
+    area.textContent = "";
+    const list = freshFirst(cards());
+    if (!list.length) { area.appendChild(pw.el("p", {}, "The game list could not be read just now.")); return; }
+    const game = list[suggestTurn % Math.min(list.length, 12)];
+    const text = pw.el("p", { class: "pw-suggestion" }, "How about ");
+    text.append(pw.el("a", { href: game.href }, game.name),
+      document.createTextNode(playedAt(game.slug) ? "? You have not been back in a while." : "? You have not opened it here yet."));
+    const another = pw.el("button", { type: "button" }, "Another");
+    another.addEventListener("click", () => { suggestTurn += 1; suggestPanel(area); area.querySelector("button").focus(); });
+    area.append(text, another);
+  }
+
   // The quick-pick buttons. Pressing one opens its answer under the row; pressing it again closes it.
-  const PICKS = [["route", "Plan a long night", routePanel]];
+  const PICKS = [["suggest", "Would you like a suggestion?", suggestPanel], ["route", "Plan a long night", routePanel]];
 
   function picks() {
     if (!pw.get("picks", true)) return place("picks", null);

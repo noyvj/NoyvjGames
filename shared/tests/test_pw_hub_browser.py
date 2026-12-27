@@ -48,3 +48,13 @@ def test_long_night_route_has_three_different_stops_and_no_timer(harness):
     h.page.click("#pw-hub [data-pick=route]")
     assert h.page.query_selector(".pw-route") is None
     assert overflow(h.page) <= 0 and not h.errors
+
+
+def test_suggestion_only_appears_when_asked(harness):
+    h = open_hub(harness)
+    assert h.page.query_selector(".pw-suggestion") is None
+    h.page.click("#pw-hub [data-pick=suggest]")
+    first = h.page.inner_text(".pw-suggestion")
+    assert first.startswith("How about ")
+    h.page.click(".pw-answer button")
+    assert h.page.inner_text(".pw-suggestion") != first
