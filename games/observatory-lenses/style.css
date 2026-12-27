@@ -1,0 +1,35 @@
+/* Lens Stack: the shared dark-forest look (shared/workshop.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+/* The tube drawn from the side, the slots under it (seven equal columns that line up with the drawing) and the lens tray. */
+.bench { max-width: 32rem; margin: 0 auto; }
+.tube { display: block; width: 100%; height: auto; background: #07101a; border-radius: 0.5rem; }
+.level { stroke: #1c2c38; stroke-width: 1; }
+.middle { stroke: #3d5c6c; stroke-width: 1; stroke-dasharray: 6 5; }
+.wall { stroke: #6c7f8c; stroke-width: 3; }
+.height { fill: #9fb4c0; font: 700 10px system-ui, sans-serif; text-anchor: end; }
+.screen { stroke: #56646e; stroke-width: 4; }
+.sensor { stroke: #9fdc94; stroke-width: 8; }
+.ring-stop { stroke: #0a0a0a; stroke-width: 9; }
+.ring-stop { filter: drop-shadow(0 0 2px #c9b37a); }
+.ray { fill: none; stroke: #ffd25e; stroke-width: 2.5; }
+.ray1 { stroke: #8fd8ff; stroke-dasharray: 7 4; }
+.ray-end { stroke: none; fill: #ffd25e; } .ray-end.ray1 { fill: #8fd8ff; stroke: none; }
+.glass { fill: rgba(160, 215, 255, 0.28); stroke: #bfe2ff; stroke-width: 1.6; }
+.glass.wedge { fill: rgba(242, 187, 102, 0.28); stroke: #f2bb66; }
+.slots { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-top: 0.3rem; }
+.slots button.slot { min-width: 0; min-height: 52px; padding: 0.1rem; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; }
+.slots button.full { background: var(--ws-surface-2); border-color: var(--ws-accent); }
+.slots button.mark, .glasses button.mark { outline: 3px dashed var(--ws-accent); outline-offset: -4px; }
+.slot-number { font-size: 0.65rem; color: var(--ws-muted); }
+.slot-lens { font-size: 0.7rem; font-weight: 700; overflow-wrap: anywhere; }
+.sensor-label { align-self: center; justify-self: center; font-size: 0.65rem; color: var(--ws-muted); }
+.glasses button.lens { width: 7rem; }
+.glasses svg { width: 2.2rem; height: 2.6rem; }
+.glasses .glass { stroke: var(--ws-text); }
+.lens-name { font-size: 0.8rem; line-height: 1.2; } .lens-count { font-size: 0.72rem; color: var(--ws-muted); }
+.rules { padding-left: 1.2rem; margin: 0; }
+.rule { margin: 0.3rem 0; }
+.rule-state { display: inline-block; margin-left: 0.4rem; font-size: 0.8rem; font-weight: 700; color: var(--ws-muted); white-space: nowrap; }
+.rule.holds .rule-state { color: var(--ws-good); }
+@media (max-width: 420px) { #board-panel { padding: 0.8rem 0.25rem; } }

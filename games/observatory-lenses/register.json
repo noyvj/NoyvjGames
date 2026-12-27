@@ -1,0 +1,148 @@
+{
+  "name": "Lens Stack",
+  "working_title": true,
+  "blurb": "Put lenses and wedges into the old telescope tubes so the beam lands on the sensor. 20 tubes, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#8fd8ff",
+  "bg": [
+    "#0c1826",
+    "#040a12"
+  ],
+  "status": "All folder milestones complete: fill a telescope tube with lenses and wedges so two edge rays land on the sensor (20 tubes, each proved possible with its fewest lenses, exact fraction optics, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "b2"
+    },
+    {
+      "action": "level",
+      "id": "d5"
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "slot": 0,
+      "lens": "s"
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "slot": 0,
+      "lens": "g"
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "slot": 1,
+      "lens": "s"
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "slot": 1,
+      "lens": "g"
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "slot": 2,
+      "lens": "s"
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "slot": 2,
+      "lens": "g"
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "slot": 3,
+      "lens": "s"
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "slot": 3,
+      "lens": "g"
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "slot": 4,
+      "lens": "s"
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "slot": 4,
+      "lens": "g"
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "slot": 5,
+      "lens": "s"
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "slot": 5,
+      "lens": "g"
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "slot": 3,
+      "lens": "n"
+    },
+    {
+      "action": "move",
+      "do": "lift",
+      "slot": 1
+    },
+    {
+      "action": "move",
+      "do": "lift",
+      "slot": 4
+    }
+  ],
+  "smoke_steps": 300
+}
