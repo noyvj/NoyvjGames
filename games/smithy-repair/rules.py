@@ -214,7 +214,7 @@ def hint(level, work):
                      for i, p in sorted(goal.items()))
     plan = plan[0].upper() + plan[1:] + "."
     for p in work["placed"]:
-        if goal.get(p[0]) is None or _covered(level, p) != _covered(level, goal[p[0]]):
+        if goal.get(p[0]) is None or laid(level, [p]) != laid(level, [goal[p[0]]]):     # the breaks count, not only the squares
             return {"nudge": nudge, "hint": "Lift fragment %d: it does not belong there." % (p[0] + 1), "answer": plan, "marks": {"piece": p[0]}}
     board = laid(level, work["placed"])
     waiting = [p for p in level["answer"] if p[0] not in {q[0] for q in work["placed"]}]

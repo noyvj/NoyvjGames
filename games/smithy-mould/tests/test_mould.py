@@ -60,3 +60,33 @@ def test_drilling_casting_turning_and_refusals():
     for bad in ({"do": "drill", "r": 9, "c": 9}, {"do": "drill", "r": "0", "c": 0}, {"do": "fill"}, {}):
         assert rules.move(level, work, bad)[0] is None, bad
     assert rules.clean(level, dict(done, pour=[1, 0])) is None and rules.clean(level, dict(work, cast=True)) is None
+
+
+def _follow(level, work):
+    """Do what the hint says, one step at a time, until the casting is clean."""
+    for _ in range(20):
+        if rules.solved(level, work):
+            return True
+        told = rules.hint(level, work)
+        if told["marks"].get("turn"):
+            request = {"do": "turn"}
+        elif "cell" in told["marks"]:
+            request = {"do": "drill", "r": told["marks"]["cell"][0], "c": told["marks"]["cell"][1]}
+        else:
+            request = {"do": "cast"}
+        new, why = rules.move(level, work, request)
+        assert new is not None, (level["id"], told["hint"], why)
+        work = new
+    return False
+
+
+def test_the_hint_leads_to_a_clean_casting_even_when_the_pour_hole_is_on_a_planned_vent():
+    for chapter in levels.CHAPTERS:
+        for level in chapter["levels"]:
+            for spot in level["answer"][1:]:
+                work = dict(rules.start(level), turn=level["turn"])
+                drilled, _ = rules.move(level, work, {"do": "drill", "r": spot[0], "c": spot[1]})
+                if drilled is not None:
+                    assert _follow(level, drilled), (level["id"], spot)
+            other = dict(rules.start(level), turn=(level["turn"] + 1) % 4)
+            assert _follow(level, other), level["id"]

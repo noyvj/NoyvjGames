@@ -43,3 +43,24 @@ def test_fitting_refusing_and_lifting():
                 {"do": "place", "piece": 7, "turn": 0, "r": 0, "c": 0}, {"do": "melt", "piece": 0}, {}):
         assert rules.move(level, work, bad)[0] is None, bad
     assert rules.clean(level, {"placed": [[1, 0, 1, 0], [0, 0, 0, 0]]}) is None and rules.clean(level, {"placed": [[0, 0, -1, 0]]}) is None
+
+
+def test_the_hint_lifts_a_fragment_on_the_right_squares_but_turned_the_wrong_way():
+    seen = 0
+    for chapter in levels.CHAPTERS:
+        for level in chapter["levels"]:
+            shape = rules.tool_cells(level)
+            for i, turn, top, left in level["answer"]:
+                right = rules.laid(level, [[i, turn, top, left]])
+                for other in range(4):
+                    for t in range(len(level["shape"])):
+                        for c in range(len(level["shape"][0])):
+                            p = [i, other, t, c]
+                            if rules.why_not(shape, {}, level["pieces"][i], other, t, c):
+                                continue
+                            got = rules.laid(level, [p])
+                            if set(got) == set(right) and got != right:
+                                seen += 1
+                                said = rules.hint(level, {"placed": [p]})
+                                assert said["hint"].startswith("Lift fragment %d" % (i + 1)), (level["id"], p)
+    assert seen, "no level has such a placement, so this proves nothing"
