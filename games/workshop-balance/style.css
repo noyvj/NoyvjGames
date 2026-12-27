@@ -14,3 +14,5 @@
 .plan button.post.over { border-color: var(--ws-bad); background: var(--ws-surface-2); }
 .plan button.footing { border-style: dashed; background: transparent; }
 .plan button.mark { outline: 3px dashed var(--ws-accent); outline-offset: 1px; }
+/* On a phone a post is about 32px wide; a load such as 11.8/13 still has to fit inside it. */
+@media (max-width: 420px) { .plan button.post .tiny { font-size: 0.56rem; letter-spacing: -0.03em; } }

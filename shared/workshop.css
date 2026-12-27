@@ -157,6 +157,8 @@ html[data-layout="pc"] #story-toggle { top: 0.6rem !important; bottom: auto !imp
   html[data-layout="pc"] #pc-stage > #board-panel { flex: 0 0 auto; overflow: visible; }
   html[data-layout="pc"] #pc-side { overflow: visible; }
   html[data-layout="pc"] #pc-hintbar { display: none; }
+  /* the page scrolls here, so the window's height no longer limits the board */
+  html[data-layout="pc"][data-layout] #board > .grid { max-width: calc(var(--cols, 6) * 3.6rem); }
   html[data-layout="pc"] #board.beside { display: block; }
   html[data-layout="pc"] #board.beside > .tray { max-height: none; }
 }
