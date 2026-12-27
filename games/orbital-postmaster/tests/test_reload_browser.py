@@ -66,3 +66,23 @@ def test_keys_still_work_after_a_confirm_dialog_has_closed(base):
             assert page.page_errors == []
         finally:
             browser.close()
+
+
+@pytest.mark.parametrize("width,height", [(1440, 900), (1280, 720)])
+def test_a_suggestion_can_be_seen_on_desktop(base, width, height):
+    """The words were under the pinned buttons (and the hint line off the screen), so a suggestion seemed to do nothing."""
+    with playwright.sync_playwright() as p:
+        browser, page = open_game(p, base, width, height)
+        try:
+            page.goto(base + "pc.html#play")
+            page.wait_for_function(READY, timeout=90000)
+            skip = page.locator("#tutorial-overlay button", has_text="Skip")
+            if skip.count() and skip.first.is_visible():
+                skip.first.click()
+            page.click("#idle-start-button")
+            page.click("#hint-button")
+            assert page.text_content("#feedback") != ""
+            assert page.evaluate("""() => { const e = document.querySelector('#feedback'), r = e.getBoundingClientRect();
+                return e.contains(document.elementFromPoint(r.x + 20, r.y + 8)); }""")
+        finally:
+            browser.close()

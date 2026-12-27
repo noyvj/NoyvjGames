@@ -295,6 +295,8 @@
   }
 
   A.wireDesk = function () {
+    // Desktop: under the map the pinned buttons cover what just happened (a suggestion is shown there too), so it is said at the head of the plan.
+    if (document.documentElement.getAttribute("data-layout") === "pc" && window.innerWidth >= 960) $("stop-list").parentNode.insertBefore($("feedback"), $("stop-list"));
     $("idle-start-button").addEventListener("click", function () { A.startRound($("idle-start-button").getAttribute("data-round")); });
     $("done-next-button").addEventListener("click", function () { A.startRound($("done-next-button").getAttribute("data-round")); });
     $("done-close-button").addEventListener("click", function () { send({ action: "leave" }); });
