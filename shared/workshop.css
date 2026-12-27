@@ -143,7 +143,8 @@ html[data-theme="light"] .panel { box-shadow: 0 4px 14px rgba(20, 40, 25, 0.12);
 .hint-line { border-left: 3px solid var(--ws-accent); padding-left: 0.6rem; }
 
 /* ---- Desktop layout (pc.html): the board is the stage, the level list and suggestions sit in the side column ---- */
-html[data-layout="pc"] #game { padding-bottom: 0.4rem; max-width: none; }
+/* z-index: auto, or #game is its own layer and the shell's window backdrop (on <body>) covers every window. */
+html[data-layout="pc"] #game { padding-bottom: 0.4rem; max-width: none; z-index: auto; }
 html[data-layout="pc"] #forest { z-index: 0; }
 html[data-layout="pc"] #pc-topbar { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "title tools"; padding-right: 9rem; }
 html[data-layout="pc"] #pc-topbar > .game-toolbar { justify-content: flex-end; }
