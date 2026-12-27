@@ -1,0 +1,34 @@
+/* Sealed Doors: the shared dark-forest look (shared/workshop.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+.door { display: block; width: 8rem; height: auto; margin: 0 auto 0.5rem; }
+.door .frame { fill: #3b332a; stroke: var(--ws-line); stroke-width: 2; }
+.door .beyond { fill: #ffd998; opacity: 0.25; }
+.door.open .beyond { opacity: 0.95; }
+.door .slab { fill: #6f6a60; stroke: #2a241d; stroke-width: 2; }
+.door .wheel { fill: none; stroke: #f2bb66; stroke-width: 4; }
+.door .spoke { stroke: #f2bb66; stroke-width: 2.5; fill: none; }
+.lock-shape { width: 2rem; height: 2rem; flex: 0 0 auto; }
+.lock-shape path { fill: var(--ws-accent); }
+.tries, .notes { margin: 0.3rem 0 0.7rem; padding-left: 1.4rem; }
+.tries li { margin-bottom: 0.45rem; }
+.try-shapes { display: inline-flex; gap: 0.25rem; vertical-align: middle; margin-right: 0.6rem; }
+.try-shapes .lock-shape { width: 1.6rem; height: 1.6rem; }
+.try-words { font-size: 0.9rem; color: var(--ws-muted); }
+.dials { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.6rem; }
+.shape-dial, .shelf-item { display: flex; flex-direction: column; align-items: center; min-width: 4rem; }
+.dial-word { font-size: 0.75rem; color: var(--ws-muted); }
+.suggested { outline: 3px dashed var(--ws-accent); outline-offset: 2px; }
+.plates { display: flex; flex-wrap: wrap; gap: 0.35rem; list-style: none; padding: 0; margin: 0.3rem 0 0.6rem; }
+.plates li { min-width: 2.8rem; text-align: center; padding: 0.45rem 0.4rem; border: 1px solid var(--ws-line); border-radius: 0.35rem; background: var(--ws-surface-2); font-weight: 700; font-variant-numeric: tabular-nums; }
+.plates li.missing { border: 2px dashed var(--ws-accent); }
+.stepper { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.25rem; margin-bottom: 0.6rem; }
+.stepper button { padding: 0.3rem 0; min-width: 0; font-variant-numeric: tabular-nums; }
+.stepper-value { grid-column: 1 / -1; margin: 0; font-weight: 700; }
+.lamps { display: flex; flex-wrap: wrap; gap: 0.35rem; list-style: none; padding: 0; margin: 0.3rem 0 0.6rem; }
+.lamps li { display: flex; flex-direction: column; align-items: center; min-width: 2.8rem; padding: 0.3rem 0.2rem; border-radius: 50% 50% 0.5rem 0.5rem; border: 2px dashed var(--ws-line); font-size: 0.75rem; color: var(--ws-muted); }
+.lamps li.on { border-style: solid; border-color: #f2bb66; background: #f2bb66; color: #1d1305; box-shadow: 0 0 0.8rem rgba(242, 187, 102, 0.6); }
+.levers { display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: 0.4rem; }
+.lever { display: flex; flex-direction: column; align-items: flex-start; }
+.lever.up { border-color: var(--ws-accent); background: var(--ws-surface-2); }
+html[data-layout="pc"] #board .door { width: 6rem; }

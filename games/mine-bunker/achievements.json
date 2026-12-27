@@ -1,0 +1,85 @@
+{
+  "game": "mine-bunker",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Door",
+      "description": "Solve your first door."
+    },
+    {
+      "id": "five_solves",
+      "label": "Lock Listener",
+      "description": "Solve 5 doors."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Whole Section",
+      "description": "Solve every door in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Halfway In",
+      "description": "Solve 15 doors."
+    },
+    {
+      "id": "all_solved",
+      "label": "Keeper of the Bunker",
+      "description": "Solve all 30 doors."
+    },
+    {
+      "id": "own_hands",
+      "label": "Unprompted",
+      "description": "Solve 5 doors without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one door."
+    },
+    {
+      "id": "best_one",
+      "label": "Clean Opening",
+      "description": "Solve one door cleanly."
+    },
+    {
+      "id": "best_ten",
+      "label": "Ten Quiet Locks",
+      "description": "Solve 10 doors cleanly."
+    },
+    {
+      "id": "best_all",
+      "label": "Not One Rattle",
+      "description": "Solve every door cleanly."
+    },
+    {
+      "id": "spec_pumps",
+      "label": "Pumpwright",
+      "description": "Open all 5 Pump Gallery doors."
+    },
+    {
+      "id": "spec_seeds",
+      "label": "Seed Keeper",
+      "description": "Open all 5 Seed Store doors."
+    },
+    {
+      "id": "spec_lamps",
+      "label": "Lamp Maker",
+      "description": "Open all 5 Lamp Works doors."
+    },
+    {
+      "id": "spec_maps",
+      "label": "Map Reader",
+      "description": "Open all 5 Map Room doors."
+    },
+    {
+      "id": "spec_medic",
+      "label": "Field Medic",
+      "description": "Open all 5 Infirmary doors."
+    },
+    {
+      "id": "spec_archive",
+      "label": "Archivist",
+      "description": "Open all 5 Deep Archive doors."
+    }
+  ]
+}

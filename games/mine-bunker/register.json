@@ -1,0 +1,155 @@
+{
+  "name": "Sealed Doors",
+  "working_title": true,
+  "blurb": "Open a sealed bunker door by door: shape codes, shelf orders, lever banks and number plates. 30 doors, each with one answer, nothing timed. Working title.",
+  "tags": [
+    "puzzle"
+  ],
+  "tag_labels": [
+    "Puzzle"
+  ],
+  "glow": "#f2bb66",
+  "bg": [
+    "#14241c",
+    "#06100c"
+  ],
+  "status": "All folder milestones complete: open a bunker door by door (30 doors in six sections: shape codes, shelf orders, lever banks and number plates, each proved to have one answer, a specialisation achievement per section, a suggestion ladder, undo, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "medium",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "a2"
+    },
+    {
+      "action": "level",
+      "id": "a3"
+    },
+    {
+      "action": "level",
+      "id": "a4"
+    },
+    {
+      "action": "level",
+      "id": "c3"
+    },
+    {
+      "action": "level",
+      "id": "f3"
+    },
+    {
+      "action": "move",
+      "do": "dial",
+      "i": 0,
+      "by": 1
+    },
+    {
+      "action": "move",
+      "do": "dial",
+      "i": 1,
+      "by": 1
+    },
+    {
+      "action": "move",
+      "do": "dial",
+      "i": 2,
+      "by": -1
+    },
+    {
+      "action": "move",
+      "do": "dial",
+      "i": 0,
+      "by": 10
+    },
+    {
+      "action": "move",
+      "do": "dial",
+      "i": 1,
+      "by": -100
+    },
+    {
+      "action": "move",
+      "do": "swap",
+      "i": 0,
+      "j": 1
+    },
+    {
+      "action": "move",
+      "do": "swap",
+      "i": 1,
+      "j": 2
+    },
+    {
+      "action": "move",
+      "do": "swap",
+      "i": 0,
+      "j": 3
+    },
+    {
+      "action": "move",
+      "do": "lever",
+      "i": 0
+    },
+    {
+      "action": "move",
+      "do": "lever",
+      "i": 1
+    },
+    {
+      "action": "move",
+      "do": "lever",
+      "i": 2
+    },
+    {
+      "action": "move",
+      "do": "lever",
+      "i": 3
+    },
+    {
+      "action": "move",
+      "do": "lever",
+      "i": 4
+    },
+    {
+      "action": "move",
+      "do": "try"
+    },
+    {
+      "action": "move",
+      "do": "try"
+    },
+    {
+      "action": "move",
+      "do": "try"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    }
+  ],
+  "smoke_steps": 300
+}

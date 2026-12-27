@@ -1,0 +1,26 @@
+/* Vein Survey: the shared dark-forest look (shared/workshop.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+.modes { display: flex; gap: 0.4rem; margin-bottom: 0.5rem; flex-wrap: wrap; }
+.face { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 2px; max-width: calc(var(--n, 6) * 3.4rem + 2rem); margin: 0 auto; }
+.col-totals { display: grid; grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr)); gap: 2px; }
+.row-totals { display: grid; grid-template-rows: repeat(var(--n, 6), minmax(0, 1fr)); gap: 2px; }
+.face button.total { min-width: 0; min-height: 2rem; padding: 0; font-weight: 700; background: var(--ws-surface-2); }
+.col-totals button.total { min-height: 2.75rem; }
+.face button.total.met { color: var(--ws-good); border-color: var(--ws-good); text-decoration: underline; }
+.face button.total.over { color: var(--ws-bad); border: 2px dashed var(--ws-bad); }
+.face .grid { max-width: none; grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr)); }
+.grid button.cell.stone.unknown { background: repeating-linear-gradient(135deg, #3a332c 0 6px, #443c33 6px 12px); border-color: #5d5246; }
+.grid button.cell.stone.ore { background: #4a3a1c; border-color: #f2bb66; }
+.grid button.cell.stone.rock { background: var(--ws-cell); }
+.grid button.cell.stone.given { border: 3px double var(--ws-text); }
+html[data-theme="light"] .grid button.cell.stone.unknown { background: repeating-linear-gradient(135deg, #c9bfae 0 6px, #d6cdbd 6px 12px); border-color: #8a7d69; }
+html[data-theme="light"] .grid button.cell.stone.ore { background: #f3ddab; border-color: #754604; }
+.mark-icon { width: 80%; height: 80%; }
+.mark-icon path { fill: none; stroke: var(--ws-muted); stroke-width: 2.5; stroke-linecap: round; }
+.ore .mark-icon path { fill: #f2bb66; stroke: #5a3b12; stroke-width: 1.5; }
+@media (max-width: 420px) {
+  #game { padding-left: 0.35rem; padding-right: 0.35rem; }
+  #board-panel { padding-left: 0.35rem; padding-right: 0.35rem; }
+}
+html[data-layout="pc"] #board .face { max-width: min(calc(var(--n, 6) * 3.2rem + 2rem), calc(100vh - 510px)); min-width: 16rem; }

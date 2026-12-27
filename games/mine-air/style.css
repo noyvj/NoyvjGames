@@ -1,0 +1,26 @@
+/* Air Ways: the shared dark-forest look (shared/workshop.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+.modes { display: flex; gap: 0.4rem; margin-bottom: 0.5rem; flex-wrap: wrap; }
+.grid button.cell.air-cell { background: #171310; border-color: #4a4034; }
+.grid button.cell.air-cell.lit { background: #17323c; border-color: #4f8ea3; }
+.grid button.cell.air-cell.rock { background: repeating-linear-gradient(135deg, #2b251f 0 5px, #352e27 5px 10px); border-color: #2b251f; cursor: default; }
+html[data-theme="light"] .grid button.cell.air-cell { background: #e7dccb; border-color: #a5937a; }
+html[data-theme="light"] .grid button.cell.air-cell.lit { background: #cfeaf2; border-color: #2b7288; }
+html[data-theme="light"] .grid button.cell.air-cell.rock { background: repeating-linear-gradient(135deg, #8d8272 0 5px, #9a9080 5px 10px); border-color: #8d8272; }
+.duct-art { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.duct-art .shell { stroke: #8b7a62; stroke-width: 11; fill: none; stroke-linecap: round; }
+.duct-art .core { stroke: #2a241d; stroke-width: 5; fill: none; stroke-linecap: round; }
+.lit .duct-art .shell { stroke: #9fd6ea; }
+.lit .duct-art .core { stroke: #e8f8ff; stroke-dasharray: 3 3; }
+html[data-theme="light"] .lit .duct-art .shell { stroke: #2b7288; }
+html[data-theme="light"] .lit .duct-art .core { stroke: #ffffff; }
+.duct-art .hub { fill: #2a241d; stroke: #f2bb66; stroke-width: 2; }
+.duct-art .blade { fill: #f2bb66; }
+.duct-art .room { fill: #3a3127; stroke: #e7f0e8; stroke-width: 1.5; }
+.duct-art .lamp { fill: #6d6254; }
+.lit .duct-art .room { fill: #23515f; }
+.lit .duct-art .lamp { fill: #ffd998; }
+.duct-art .leak { fill: #f29a86; stroke: #2a0a04; stroke-width: 1; }
+.duct-art .pin { fill: #f2bb66; stroke: #2a1a02; stroke-width: 0.8; }
+.breeze { position: absolute; right: 2px; bottom: 0; font-size: 0.85rem; color: #ffffff; text-shadow: 0 0 3px #000; pointer-events: none; }
