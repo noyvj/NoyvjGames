@@ -136,3 +136,27 @@ def test_stuck_help_is_offered_once_and_never_by_the_clock(chromium):
     h.page.evaluate("for (let i = 0; i < NoyvjSession.STUCK_AFTER + 5; i++) NoyvjSession.act()")
     assert h.page.query_selector("[data-notice=stuck]") is None
     h.close()
+
+
+def test_every_game_gets_three_goals_from_its_achievements(chromium):
+    h = open_game(chromium)
+    h.page.wait_for_selector(".noyvj-pw-goals .noyvj-goals-item")
+    goals = h.page.eval_on_selector_all(".noyvj-pw-goals .noyvj-goals-text", "els => els.map(e => e.textContent)")
+    assert goals == ["Ten Trees (Grow 10 trees): 3 of 10", "Fifty Trees (Grow 50 trees): 1 of 50"]   # no secrets
+    assert h.page.eval_on_selector(".noyvj-pw-goals", "e => e.open")
+    open_tools(h)
+    h.page.uncheck("#noyvj-toggle-goals3")
+    assert h.page.query_selector(".noyvj-pw-goals") is None
+    h.page.reload()
+    h.page.wait_for_function("window.NoyvjPWGoals")
+    assert h.page.query_selector(".noyvj-pw-goals") is None
+    assert not h.errors
+    h.close()
+
+
+def test_the_goals_box_starts_folded_on_a_phone(chromium):
+    h = open_game(chromium, size=(360, 700))
+    h.page.wait_for_selector(".noyvj-pw-goals summary")
+    assert not h.page.eval_on_selector(".noyvj-pw-goals", "e => e.open")
+    assert h.page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth") <= 0
+    h.close()
