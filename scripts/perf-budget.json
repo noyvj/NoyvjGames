@@ -97,6 +97,42 @@
    "pyodide_ms": 1704,
    "total_kb": 6122.5
   },
+  "farm-bees": {
+   "first_interactive_ms": 3887,
+   "own_kb": 733.1,
+   "pyodide_ms": 3869,
+   "total_kb": 6177.7
+  },
+  "farm-frost": {
+   "first_interactive_ms": 4394,
+   "own_kb": 730.8,
+   "pyodide_ms": 4370,
+   "total_kb": 6175.4
+  },
+  "farm-jars": {
+   "first_interactive_ms": 4036,
+   "own_kb": 744.9,
+   "pyodide_ms": 4019,
+   "total_kb": 6189.6
+  },
+  "farm-rotation": {
+   "first_interactive_ms": 3987,
+   "own_kb": 735.6,
+   "pyodide_ms": 3981,
+   "total_kb": 6176.1
+  },
+  "farm-seeds": {
+   "first_interactive_ms": 3894,
+   "own_kb": 743.8,
+   "pyodide_ms": 3872,
+   "total_kb": 6188.5
+  },
+  "farm-water": {
+   "first_interactive_ms": 3898,
+   "own_kb": 727.5,
+   "pyodide_ms": 3871,
+   "total_kb": 6168.0
+  },
   "fog-rescue": {
    "first_interactive_ms": 4199,
    "own_kb": 526.3,

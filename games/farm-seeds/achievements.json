@@ -1,0 +1,50 @@
+{
+ "game": "farm-seeds",
+ "achievements": [
+  {
+   "id": "first_solve",
+   "label": "First Shoot",
+   "description": "Solve your first tray."
+  },
+  {
+   "id": "five_solves",
+   "label": "Seed Sorter",
+   "description": "Solve 5 trays."
+  },
+  {
+   "id": "one_chapter",
+   "label": "A Whole Shelf",
+   "description": "Solve every tray in one chapter."
+  },
+  {
+   "id": "half_way",
+   "label": "Halfway Through Spring",
+   "description": "Solve 10 trays."
+  },
+  {
+   "id": "all_solved",
+   "label": "Every Seed at Home",
+   "description": "Solve all 20 trays."
+  },
+  {
+   "id": "own_hands",
+   "label": "Your Own Green Thumb",
+   "description": "Solve 5 trays without opening a suggestion."
+  },
+  {
+   "id": "second_opinion",
+   "label": "Second Opinion",
+   "description": "Open all three suggestion steps on one tray."
+  },
+  {
+   "id": "every_shelf",
+   "label": "A Bit of Everything",
+   "description": "Solve a tray from every chapter."
+  },
+  {
+   "id": "full_houses",
+   "label": "Eight at a Time",
+   "description": "Solve 3 eight-bed trays."
+  }
+ ]
+}

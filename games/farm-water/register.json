@@ -1,0 +1,144 @@
+{
+  "name": "Dry Furrows",
+  "working_title": true,
+  "blurb": "Dig channels from one spring so every bed gets water, with limited channel. 20 plots with terraces, leanest ways proved, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#7fd0ea",
+  "bg": [
+    "#14241c",
+    "#06100c"
+  ],
+  "status": "All folder milestones complete: dig channels from a spring so every bed is watered within a set length of channel (20 plots in four chapters with rock and terraces where water only runs level or down, each with a shortest way proved by a solver, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "c2"
+    },
+    {
+      "action": "level",
+      "id": "d5"
+    },
+    {
+      "action": "move",
+      "do": "dig",
+      "r": 0,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "dig",
+      "r": 0,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "dig",
+      "r": 0,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "dig",
+      "r": 1,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "dig",
+      "r": 1,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "dig",
+      "r": 1,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "dig",
+      "r": 2,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "dig",
+      "r": 2,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "dig",
+      "r": 2,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "dig",
+      "r": 3,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "dig",
+      "r": 3,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "dig",
+      "r": 4,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "dig",
+      "r": 3,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "dig",
+      "r": 1,
+      "c": 3
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    }
+  ],
+  "smoke_steps": 300
+}

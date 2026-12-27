@@ -1,0 +1,141 @@
+{
+  "name": "Seed Trays",
+  "working_title": true,
+  "blurb": "Match seed packets to beds from light, soil, season and neighbour clues. 20 trays, each with exactly one answer, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#e8c46a",
+  "bg": [
+    "#14241c",
+    "#06100c"
+  ],
+  "status": "All folder milestones complete: sow each seed packet in the one bed that suits it from light, soil, season and neighbour clues (20 trays in four chapters from four beds to eight, each proved to have exactly one answer, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "c2"
+    },
+    {
+      "action": "level",
+      "id": "d5"
+    },
+    {
+      "action": "move",
+      "do": "sow",
+      "seed": 0,
+      "bed": 0
+    },
+    {
+      "action": "move",
+      "do": "sow",
+      "seed": 1,
+      "bed": 1
+    },
+    {
+      "action": "move",
+      "do": "sow",
+      "seed": 2,
+      "bed": 2
+    },
+    {
+      "action": "move",
+      "do": "sow",
+      "seed": 3,
+      "bed": 3
+    },
+    {
+      "action": "move",
+      "do": "sow",
+      "seed": 4,
+      "bed": 4
+    },
+    {
+      "action": "move",
+      "do": "sow",
+      "seed": 5,
+      "bed": 5
+    },
+    {
+      "action": "move",
+      "do": "sow",
+      "seed": 0,
+      "bed": 1
+    },
+    {
+      "action": "move",
+      "do": "sow",
+      "seed": 1,
+      "bed": 0
+    },
+    {
+      "action": "move",
+      "do": "sow",
+      "seed": 6,
+      "bed": 6
+    },
+    {
+      "action": "move",
+      "do": "sow",
+      "seed": 7,
+      "bed": 7
+    },
+    {
+      "action": "move",
+      "do": "sow",
+      "seed": 2,
+      "bed": 3
+    },
+    {
+      "action": "move",
+      "do": "lift",
+      "bed": 0
+    },
+    {
+      "action": "move",
+      "do": "lift",
+      "bed": 1
+    },
+    {
+      "action": "move",
+      "do": "lift",
+      "bed": 3
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    }
+  ],
+  "smoke_steps": 300
+}

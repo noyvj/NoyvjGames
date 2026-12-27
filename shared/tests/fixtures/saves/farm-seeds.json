@@ -1,0 +1,31 @@
+{
+ "achievements_earned": [
+  "second_opinion"
+ ],
+ "full_hint": true,
+ "moves": 2,
+ "rungs": {
+  "a1": 3
+ },
+ "schema": 1,
+ "work": {
+  "a1": {
+   "at": [
+    0,
+    null,
+    null,
+    null
+   ]
+  },
+  "c2": {
+   "at": [
+    null,
+    null,
+    null,
+    null,
+    4,
+    null
+   ]
+  }
+ }
+}

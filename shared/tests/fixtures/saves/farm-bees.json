@@ -1,0 +1,36 @@
+{
+ "achievements_earned": [
+  "second_opinion"
+ ],
+ "full_hint": true,
+ "moves": 6,
+ "rungs": {
+  "b3": 3
+ },
+ "schema": 1,
+ "work": {
+  "a1": {
+   "flights": [
+    [
+     0,
+     3,
+     4
+    ],
+    [
+     0,
+     4,
+     4
+    ]
+   ]
+  },
+  "b3": {
+   "flights": [
+    [
+     0,
+     1,
+     2
+    ]
+   ]
+  }
+ }
+}
