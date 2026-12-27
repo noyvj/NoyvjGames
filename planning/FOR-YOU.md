@@ -753,3 +753,11 @@ Recommended: yes, since nothing is shown unless you ask.
 
 Recommended: yes, nothing is lost by exploring and the record still rewards reading.
 
+
+### HQ19. 24 games log an error if the offline helper cannot start (for example when opened with no connection). Add the one-line handling to all 24 game pages? Auto mode blocked my bulk edit, so it needs your yes.
+
+Recommended: yes. It is the same line six other games already have and changes nothing you see.
+
+### HQ20. A Python process from 8 October (`drive.py pc.html highdef light`, process 98012) has been using a full processor core ever since. May I stop it?
+
+Recommended: yes, unless you started it on purpose. It looks like a leftover browser-test script.
