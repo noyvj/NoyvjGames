@@ -1,0 +1,52 @@
+{
+ "achievements_earned": [
+  "first_solve",
+  "best_one"
+ ],
+ "best": [
+  "a1",
+  "a2"
+ ],
+ "current": "b2",
+ "moves": 2,
+ "rungs": {
+  "b2": 2
+ },
+ "schema": 1,
+ "solved": [
+  "a1",
+  "a2"
+ ],
+ "unaided": [
+  "a1",
+  "a2"
+ ],
+ "work": {
+  "a1": {
+   "beams": [
+    [
+     1,
+     4
+    ],
+    [
+     4,
+     6
+    ]
+   ],
+   "props": []
+  },
+  "a2": {
+   "beams": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "props": []
+  }
+ }
+}
