@@ -1,0 +1,21 @@
+/* Overheard at the Stove: the shared dark-forest look (shared/workshop.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+.regulars { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.2rem, 1fr)); gap: 0.3rem; margin-bottom: 0.5rem; }
+.regulars button { min-width: 0; padding: 0.3rem; font-weight: 700; overflow-wrap: anywhere; }
+.regulars button.placed { opacity: 0.65; }
+.regulars button[aria-pressed="true"] { border: 3px solid var(--ws-accent); opacity: 1; }
+.regulars button.mark, button.remark.mark { outline: 3px dashed var(--ws-accent); outline-offset: -3px; }
+.heard { list-style: none; margin: 0; padding: 0; }
+.heard li { margin: 0.3rem 0; }
+button.remark { width: 100%; display: flex; gap: 0.6rem; align-items: center; text-align: left; padding: 0.4rem 0.6rem; background: var(--ws-surface-2); line-height: 1.3; }
+.remark .place { font-weight: 700; color: var(--ws-accent); }
+.remark .body { display: flex; flex-direction: column; min-width: 0; }
+.said-text { font-style: italic; }
+.who { font-size: 0.85rem; color: var(--ws-muted); }
+.notes-heading { margin: 0.75rem 0 0.25rem; font-size: 1.05rem; }
+.notes { list-style: none; margin: 0 0 0.5rem; padding: 0; }
+.notes li { padding: 0.3rem 0; border-bottom: 1px solid var(--ws-line); }
+.note-state { display: inline-block; min-width: 4.5rem; font-size: 0.85rem; color: var(--ws-muted); }
+.notes li.kept .note-state { color: var(--ws-good); font-weight: 700; }
+.notes li.broken .note-state { color: var(--ws-bad); font-weight: 700; }

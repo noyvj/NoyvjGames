@@ -1,0 +1,166 @@
+{
+  "name": "Overheard at the Stove",
+  "working_title": true,
+  "blurb": "Match overheard remarks to the regulars by their speaking habits: who asks, who counts, who talks of weather. 20 evenings, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#f2bb66",
+  "bg": [
+    "#241a12",
+    "#0d0906"
+  ],
+  "status": "All folder milestones complete: match statements to speakers from a few hints about how they talk (20 evenings, each proved to have exactly one answer and no spare hint, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "b2"
+    },
+    {
+      "action": "level",
+      "id": "d5"
+    },
+    {
+      "do": "put",
+      "speaker": 0,
+      "remark": 0,
+      "action": "move"
+    },
+    {
+      "do": "put",
+      "speaker": 0,
+      "remark": 1,
+      "action": "move"
+    },
+    {
+      "do": "put",
+      "speaker": 0,
+      "remark": 2,
+      "action": "move"
+    },
+    {
+      "do": "put",
+      "speaker": 0,
+      "remark": 3,
+      "action": "move"
+    },
+    {
+      "do": "put",
+      "speaker": 1,
+      "remark": 0,
+      "action": "move"
+    },
+    {
+      "do": "put",
+      "speaker": 1,
+      "remark": 1,
+      "action": "move"
+    },
+    {
+      "do": "put",
+      "speaker": 1,
+      "remark": 2,
+      "action": "move"
+    },
+    {
+      "do": "put",
+      "speaker": 1,
+      "remark": 3,
+      "action": "move"
+    },
+    {
+      "do": "put",
+      "speaker": 2,
+      "remark": 0,
+      "action": "move"
+    },
+    {
+      "do": "put",
+      "speaker": 2,
+      "remark": 1,
+      "action": "move"
+    },
+    {
+      "do": "put",
+      "speaker": 2,
+      "remark": 2,
+      "action": "move"
+    },
+    {
+      "do": "put",
+      "speaker": 2,
+      "remark": 3,
+      "action": "move"
+    },
+    {
+      "do": "put",
+      "speaker": 3,
+      "remark": 0,
+      "action": "move"
+    },
+    {
+      "do": "put",
+      "speaker": 3,
+      "remark": 1,
+      "action": "move"
+    },
+    {
+      "do": "put",
+      "speaker": 3,
+      "remark": 2,
+      "action": "move"
+    },
+    {
+      "do": "put",
+      "speaker": 3,
+      "remark": 3,
+      "action": "move"
+    },
+    {
+      "do": "lift",
+      "remark": 0,
+      "action": "move"
+    },
+    {
+      "do": "lift",
+      "remark": 2,
+      "action": "move"
+    }
+  ],
+  "smoke_steps": 300
+}
