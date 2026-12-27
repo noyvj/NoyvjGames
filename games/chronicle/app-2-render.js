@@ -26,6 +26,8 @@
       setStatus("No sets could be loaded. " + (A.view.problems || []).join(" "));
       return;
     }
+    // one set can fail while the others load: say so instead of leaving it silently out of the picker
+    if (A.view.problems && A.view.problems.length) setStatus("A set could not be loaded. " + A.view.problems.join(" "));
     renderMeterAndPicker();
     renderModeTabs();
     renderSections();
@@ -80,6 +82,7 @@
     badge.textContent = A.view.set.status_label;
     badge.className = "badge" + (A.view.set.draft ? "" : " reviewed");
     $("draft-banner").hidden = !A.view.set.draft;
+    $("draft-banner").textContent = A.view.set.status_label + ": the facts below have three sources each, but the owner has not yet checked them.";
     $("set-summary").textContent = A.view.set.description;
     $("meter").value = A.view.set.percent;
     $("meter-text").textContent = A.view.set.found + " of " + A.view.set.total + " found (" + A.view.set.percent + "%)";

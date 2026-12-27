@@ -78,7 +78,7 @@ def test_highlights_join_are_saved_and_need_the_passage_to_be_open(p):
 
 def test_the_jump_list_names_sets_and_only_found_moments_and_people(p):
     before = p.call("index")["index"]
-    assert [e["kind"] for e in before] == ["set"]
+    assert [e["kind"] for e in before] == ["set"] * len(p.m.SET_ORDER)
     p.solve()
     after = p.call("index")["index"]
     learned = p.m._prog("presidents-sample")["learned"]

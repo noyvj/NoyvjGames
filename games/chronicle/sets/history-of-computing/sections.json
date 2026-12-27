@@ -1,0 +1,85 @@
+[
+  {
+    "id": "s1",
+    "title": "Before electronics",
+    "blurb": "Looms, engines, punched cards and an idea about what a machine can work out.",
+    "difficulty": 1,
+    "size": 3,
+    "min_gap_years": 5,
+    "events": [
+      "e-jacquard",
+      "e-analytical-engine",
+      "e-lovelace-notes",
+      "e-hollerith",
+      "e-turing-machine"
+    ],
+    "requires": [],
+    "clear": {
+      "type": "learn_all"
+    }
+  },
+  {
+    "id": "s2",
+    "title": "The first electronic computers",
+    "blurb": "Four moments from two busy years after the Second World War.",
+    "difficulty": 2,
+    "size": 3,
+    "min_gap_years": 1,
+    "events": [
+      "e-eniac",
+      "e-moth",
+      "e-transistor",
+      "e-baby"
+    ],
+    "requires": [
+      "s1"
+    ],
+    "clear": {
+      "type": "learn_all"
+    }
+  },
+  {
+    "id": "s3",
+    "title": "Networks and the web",
+    "blurb": "From one message between two universities to a web anyone can use.",
+    "difficulty": 2,
+    "size": 4,
+    "min_gap_years": 2,
+    "events": [
+      "e-arpanet",
+      "e-email",
+      "e-tcp-paper",
+      "e-ibm-pc",
+      "e-switch",
+      "e-web-proposal",
+      "e-web-free"
+    ],
+    "requires": [
+      "s1"
+    ],
+    "clear": {
+      "type": "learn_all"
+    }
+  },
+  {
+    "id": "s4",
+    "title": "All together",
+    "blurb": "Five cards at a time, drawn from every earlier section.",
+    "difficulty": 3,
+    "size": 5,
+    "min_gap_years": 0,
+    "from_sections": [
+      "s1",
+      "s2",
+      "s3"
+    ],
+    "requires": [
+      "s2",
+      "s3"
+    ],
+    "clear": {
+      "type": "solves",
+      "n": 3
+    }
+  }
+]

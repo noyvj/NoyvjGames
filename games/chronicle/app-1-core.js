@@ -218,7 +218,7 @@
     window.GameTutorial.init(TUTORIAL_STEPS, { gameId: GAME });
   }
   var TUTORIAL_STEPS = [
-    { title: "Pick a set", selector: "#set-picker", text: "A set is a topic. Today there is one: a sample of the American presidency. The meter shows how much of its archive you have found." },
+    { title: "Pick a set", selector: "#set-picker", text: "A set is a topic: a sample of the American presidency, or the history of computing. The meter shows how much of the chosen set's archive you have found." },
     { title: "Sections unlock in order", selector: "#sections", text: "Each section is a group of moments with its own difficulty. Clear one to open the next. Locked sections say what unlocks them." },
     { title: "Order the cards", selector: "#slots", text: "Pick up a card from the tray, then tap a slot. The slots run from earliest to latest. You can also drag cards, or use the number keys." },
     { title: "Check your order", selector: "#check-button", text: "When every slot is full, press Check. Cards in the right place lock and are added to your archive; the others tell you whether to move earlier or later." },

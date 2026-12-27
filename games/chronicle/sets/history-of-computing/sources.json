@@ -1,0 +1,429 @@
+{
+  "sim-jacquard": {
+    "title": "The story of the Jacquard loom",
+    "institution": "Science and Industry Museum",
+    "url": "https://www.scienceandindustrymuseum.org.uk/objects-and-stories/jacquard-loom",
+    "read": "2026-12-27",
+    "kind": "museum"
+  },
+  "lindahall-jacquard": {
+    "title": "Joseph-Marie Jacquard",
+    "institution": "The Linda Hall Library",
+    "url": "https://www.lindahall.org/about/news/scientist-of-the-day/joseph-marie-jacquard/",
+    "read": "2026-12-27",
+    "kind": "library"
+  },
+  "chm-jacquard": {
+    "title": "1801: Punched cards control Jacquard loom",
+    "institution": "Computer History Museum",
+    "url": "https://www.computerhistory.org/storageengine/punched-cards-control-jacquard-loom/",
+    "read": "2026-12-27",
+    "kind": "museum"
+  },
+  "chm-engines": {
+    "title": "The Engines (Babbage Engine)",
+    "institution": "Computer History Museum",
+    "url": "https://www.computerhistory.org/babbage/engines/",
+    "read": "2026-12-27",
+    "kind": "museum"
+  },
+  "smg-babbage": {
+    "title": "Charles Babbage's Difference Engines and the Science Museum",
+    "institution": "Science Museum",
+    "url": "https://www.sciencemuseum.org.uk/objects-and-stories/charles-babbages-difference-engines-and-science-museum",
+    "read": "2026-12-27",
+    "kind": "museum"
+  },
+  "mactutor-babbage": {
+    "title": "Charles Babbage biography (MacTutor)",
+    "institution": "University of St Andrews",
+    "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Babbage/",
+    "read": "2026-12-27",
+    "kind": "university"
+  },
+  "chm-lovelace": {
+    "title": "Ada Lovelace (Babbage Engine)",
+    "institution": "Computer History Museum",
+    "url": "https://www.computerhistory.org/babbage/adalovelace/",
+    "read": "2026-12-27",
+    "kind": "museum"
+  },
+  "bodleian-lovelace": {
+    "title": "Ada Lovelace and the Analytical Engine",
+    "institution": "Bodleian Libraries, University of Oxford",
+    "url": "https://blogs.bodleian.ox.ac.uk/adalovelace/2018/07/26/ada-lovelace-and-the-analytical-engine/",
+    "read": "2026-12-27",
+    "kind": "library"
+  },
+  "census-hollerith": {
+    "title": "The Hollerith Machine",
+    "institution": "United States Census Bureau",
+    "url": "https://www.census.gov/about/history/bureau-history/census-innovations/technology/hollerith-machine.html",
+    "read": "2026-12-27",
+    "kind": "government"
+  },
+  "chm-census-cards": {
+    "title": "Making Sense of the Census: Hollerith's Punched Card Solution",
+    "institution": "Computer History Museum",
+    "url": "https://www.computerhistory.org/revolution/punched-cards/2/2",
+    "read": "2026-12-27",
+    "kind": "museum"
+  },
+  "ibm-tabulator": {
+    "title": "The punched card tabulator",
+    "institution": "IBM",
+    "url": "https://www.ibm.com/history/punched-card-tabulator",
+    "read": "2026-12-27",
+    "kind": "company"
+  },
+  "sep-turing-machine": {
+    "title": "Turing Machines",
+    "institution": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/turing-machine/",
+    "read": "2026-12-27",
+    "kind": "encyclopedia"
+  },
+  "mactutor-turing": {
+    "title": "Alan Turing biography (MacTutor)",
+    "institution": "University of St Andrews",
+    "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Turing/",
+    "read": "2026-12-27",
+    "kind": "university"
+  },
+  "turing-scrapbook": {
+    "title": "The Alan Turing Internet Scrapbook: Computable Numbers",
+    "institution": "Andrew Hodges, turing.org.uk",
+    "url": "https://www.turing.org.uk/scrapbook/machine.html",
+    "read": "2026-12-27",
+    "kind": "archive"
+  },
+  "penn-eniac": {
+    "title": "Celebrating Penn Engineering History: ENIAC",
+    "institution": "Penn Engineering, University of Pennsylvania",
+    "url": "https://www.seas.upenn.edu/about/history-heritage/eniac/",
+    "read": "2026-12-27",
+    "kind": "university"
+  },
+  "chm-feb14": {
+    "title": "February 14: John Mauchly and J. Presper Eckert unveil the ENIAC",
+    "institution": "Computer History Museum",
+    "url": "https://www.computerhistory.org/tdih/february/14/",
+    "read": "2026-12-27",
+    "kind": "museum"
+  },
+  "chm-eniac": {
+    "title": "ENIAC (Revolution: Birth of the Computer)",
+    "institution": "Computer History Museum",
+    "url": "https://www.computerhistory.org/revolution/birth-of-the-computer/4/78",
+    "read": "2026-12-27",
+    "kind": "museum"
+  },
+  "chm-moth": {
+    "title": "September 9: First instance of actual computer bug being found",
+    "institution": "Computer History Museum",
+    "url": "https://www.computerhistory.org/tdih/september/9/",
+    "read": "2026-12-27",
+    "kind": "museum"
+  },
+  "navy-moth": {
+    "title": "NH 96566-KN, The First Computer Bug",
+    "institution": "Naval History and Heritage Command",
+    "url": "https://www.history.navy.mil/our-collections/photography/numerical-list-of-images/nhhc-series/nh-series/NH-96000/NH-96566-KN.html",
+    "read": "2026-12-27",
+    "kind": "government"
+  },
+  "ieee-bug": {
+    "title": "Did You Know? Edison Coined the Term Bug",
+    "institution": "IEEE Spectrum",
+    "url": "https://spectrum.ieee.org/did-you-know-edison-coined-the-term-bug",
+    "read": "2026-12-27",
+    "kind": "magazine"
+  },
+  "chm-transistor": {
+    "title": "1947: Invention of the point-contact transistor",
+    "institution": "Computer History Museum",
+    "url": "https://www.computerhistory.org/siliconengine/invention-of-the-point-contact-transistor/",
+    "read": "2026-12-27",
+    "kind": "museum"
+  },
+  "pbs-transistor": {
+    "title": "Transistorized! The miracle month",
+    "institution": "PBS",
+    "url": "https://www.pbs.org/transistor/background1/events/miraclemo.html",
+    "read": "2026-12-27",
+    "kind": "magazine"
+  },
+  "nokia-history": {
+    "title": "Bell Labs history",
+    "institution": "Nokia Bell Labs",
+    "url": "https://www.bell-labs.com/about/history/",
+    "read": "2026-12-27",
+    "kind": "company"
+  },
+  "sim-baby": {
+    "title": "Baby and modern computing",
+    "institution": "Science and Industry Museum",
+    "url": "https://www.scienceandindustrymuseum.org.uk/objects-and-stories/baby-and-modern-computing",
+    "read": "2026-12-27",
+    "kind": "museum"
+  },
+  "manchester-cs": {
+    "title": "History and heritage, Department of Computer Science",
+    "institution": "The University of Manchester",
+    "url": "https://www.cs.manchester.ac.uk/about-us/history/",
+    "read": "2026-12-27",
+    "kind": "university"
+  },
+  "chm-1948": {
+    "title": "Timeline of Computer History: 1948",
+    "institution": "Computer History Museum",
+    "url": "https://www.computerhistory.org/timeline/1948/",
+    "read": "2026-12-27",
+    "kind": "museum"
+  },
+  "chm-net-60s": {
+    "title": "Internet History: 1960s",
+    "institution": "Computer History Museum",
+    "url": "https://www.computerhistory.org/internethistory/1960s/",
+    "read": "2026-12-27",
+    "kind": "museum"
+  },
+  "sri-arpanet": {
+    "title": "ARPANET",
+    "institution": "SRI International",
+    "url": "https://www.sri.com/hoi/arpanet/",
+    "read": "2026-12-27",
+    "kind": "company"
+  },
+  "ucla-internet50": {
+    "title": "Internet50",
+    "institution": "UCLA Samueli School of Engineering",
+    "url": "https://samueli.ucla.edu/internet50/",
+    "read": "2026-12-27",
+    "kind": "university"
+  },
+  "lemelson-tomlinson": {
+    "title": "Ray Tomlinson",
+    "institution": "Lemelson-MIT",
+    "url": "https://lemelson.mit.edu/resources/ray-tomlinson",
+    "read": "2026-12-27",
+    "kind": "university"
+  },
+  "gwr-email": {
+    "title": "1971: First ever email",
+    "institution": "Guinness World Records",
+    "url": "https://guinnessworldrecords.com/news/2015/8/60/1971-first-ever-email-392973",
+    "read": "2026-12-27",
+    "kind": "magazine"
+  },
+  "cch-email": {
+    "title": "Ray Tomlinson sends the first email",
+    "institution": "Centre for Computing History",
+    "url": "https://www.computinghistory.org.uk/det/6116/first-e-mail-sent-by-ray-tomlinson/",
+    "read": "2026-12-27",
+    "kind": "museum"
+  },
+  "chm-net-70s": {
+    "title": "Internet History: 1970s",
+    "institution": "Computer History Museum",
+    "url": "https://www.computerhistory.org/internethistory/1970s/",
+    "read": "2026-12-27",
+    "kind": "museum"
+  },
+  "isoc-history": {
+    "title": "A Brief History of the Internet",
+    "institution": "Internet Society",
+    "url": "https://www.internetsociety.org/internet/history-internet/brief-history-internet/",
+    "read": "2026-12-27",
+    "kind": "archive"
+  },
+  "li-cerf": {
+    "title": "Vinton Cerf, TCP/IP co-designer",
+    "institution": "Living Internet",
+    "url": "https://www.livinginternet.com/i/ii_cerf.htm",
+    "read": "2026-12-27",
+    "kind": "archive"
+  },
+  "ibm-pc": {
+    "title": "The IBM PC",
+    "institution": "IBM",
+    "url": "https://www.ibm.com/history/personal-computer",
+    "read": "2026-12-27",
+    "kind": "company"
+  },
+  "chm-1981": {
+    "title": "Timeline of Computer History: 1981",
+    "institution": "Computer History Museum",
+    "url": "https://www.computerhistory.org/timeline/1981/",
+    "read": "2026-12-27",
+    "kind": "museum"
+  },
+  "chm-ibm-pc": {
+    "title": "The IBM PC (Revolution: Personal Computers)",
+    "institution": "Computer History Museum",
+    "url": "https://www.computerhistory.org/revolution/personal-computers/17/301",
+    "read": "2026-12-27",
+    "kind": "museum"
+  },
+  "rfc801": {
+    "title": "RFC 801: NCP/TCP transition plan",
+    "institution": "RFC Editor",
+    "url": "https://www.rfc-editor.org/rfc/rfc801",
+    "read": "2026-12-27",
+    "kind": "archive"
+  },
+  "chm-net-80s": {
+    "title": "Internet History: 1980s",
+    "institution": "Computer History Museum",
+    "url": "https://www.computerhistory.org/internethistory/1980s/",
+    "read": "2026-12-27",
+    "kind": "museum"
+  },
+  "w3c-proposal": {
+    "title": "Information Management: A Proposal",
+    "institution": "World Wide Web Consortium",
+    "url": "https://www.w3.org/History/1989/proposal.html",
+    "read": "2026-12-27",
+    "kind": "archive"
+  },
+  "w3c-history": {
+    "title": "A Little History of the World Wide Web",
+    "institution": "World Wide Web Consortium",
+    "url": "https://www.w3.org/History.html",
+    "read": "2026-12-27",
+    "kind": "archive"
+  },
+  "cern-born": {
+    "title": "Where the web was born",
+    "institution": "CERN",
+    "url": "https://home.cern/science/computing/the-birth-of-the-web/where-web-was-born/",
+    "read": "2026-12-27",
+    "kind": "government"
+  },
+  "cern-30": {
+    "title": "30 years of a free and open Web",
+    "institution": "CERN",
+    "url": "https://home.cern/30-years-free-and-open-web/",
+    "read": "2026-12-27",
+    "kind": "government"
+  },
+  "sciam-web": {
+    "title": "Happy 20th Birthday to the free, open web",
+    "institution": "Scientific American",
+    "url": "https://www.scientificamerican.com/blog/basic-space/happy-20th-birthday-to-the-free-open-web/",
+    "read": "2026-12-27",
+    "kind": "magazine"
+  },
+  "nasa-sputnik": {
+    "title": "Sputnik and the dawn of the Space Age",
+    "institution": "NASA",
+    "url": "https://www.nasa.gov/history/sputnik/index.html",
+    "read": "2026-12-27",
+    "kind": "government"
+  },
+  "mof-sputnik": {
+    "title": "Sputnik",
+    "institution": "The Museum of Flight",
+    "url": "https://museumofflight.org/spacecraft/sputnik",
+    "read": "2026-12-27",
+    "kind": "museum"
+  },
+  "aip-sputnik": {
+    "title": "Launch of Sputnik 1",
+    "institution": "American Institute of Physics",
+    "url": "https://physicstoday.aip.org/news/launch-of-sputnik-1",
+    "read": "2026-12-27",
+    "kind": "magazine"
+  },
+  "esa-vostok": {
+    "title": "The flight of Vostok 1",
+    "institution": "European Space Agency",
+    "url": "https://www.esa.int/About_Us/ESA_history/50_years_of_humans_in_space/The_flight_of_Vostok_1",
+    "read": "2026-12-27",
+    "kind": "government"
+  },
+  "un-spaceflight": {
+    "title": "International Day of Human Space Flight",
+    "institution": "United Nations",
+    "url": "https://www.un.org/en/observances/human-spaceflight-day",
+    "read": "2026-12-27",
+    "kind": "government"
+  },
+  "history-gagarin": {
+    "title": "Soviet cosmonaut Yuri Gagarin becomes the first man in space",
+    "institution": "HISTORY",
+    "url": "https://www.history.com/this-day-in-history/april-12/first-man-in-space",
+    "read": "2026-12-27",
+    "kind": "magazine"
+  },
+  "parkes-apollo11": {
+    "title": "On eagle's wings: the Parkes Observatory's support of Apollo 11",
+    "institution": "CSIRO Parkes Observatory",
+    "url": "https://www.parkes.atnf.csiro.au/news_events/apollo11/introduction.html",
+    "read": "2026-12-27",
+    "kind": "government"
+  },
+  "history-moon": {
+    "title": "JFK asks Congress to support the space program",
+    "institution": "HISTORY",
+    "url": "https://www.history.com/this-day-in-history/may-25/jfk-asks-congress-to-support-the-space-program",
+    "read": "2026-12-27",
+    "kind": "magazine"
+  },
+  "sciam-khrushchev": {
+    "title": "Sergei Khrushchev on the Soviet side of the Moon landing",
+    "institution": "Scientific American",
+    "url": "https://www.scientificamerican.com/article/apollo-moon-khrushchev/",
+    "read": "2026-12-27",
+    "kind": "magazine"
+  },
+  "sep-history": {
+    "title": "The Modern History of Computing",
+    "institution": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/computing-history/",
+    "read": "2026-12-27",
+    "kind": "encyclopedia"
+  },
+  "tnmoc-colossus": {
+    "title": "Colossus",
+    "institution": "The National Museum of Computing",
+    "url": "https://www.tnmoc.org/colossus",
+    "read": "2026-12-27",
+    "kind": "museum"
+  },
+  "twobit-noteg": {
+    "title": "What Did Ada Lovelace's Program Actually Do?",
+    "institution": "Two-Bit History",
+    "url": "https://twobithistory.org/2018/08/18/ada-lovelace-note-g.html",
+    "read": "2026-12-27",
+    "kind": "magazine"
+  },
+  "mactutor-lovelace": {
+    "title": "Ada Lovelace biography (MacTutor)",
+    "institution": "University of St Andrews",
+    "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Lovelace/",
+    "read": "2026-12-27",
+    "kind": "university"
+  },
+  "computerworld-bug": {
+    "title": "Moth in the machine: debugging the origins of bug",
+    "institution": "Computerworld",
+    "url": "https://www.computerworld.com/article/1537941/moth-in-the-machine-debugging-the-origins-of-bug.html",
+    "read": "2026-12-27",
+    "kind": "magazine"
+  },
+  "wired-baran": {
+    "title": "Founding Father (interview with Paul Baran)",
+    "institution": "WIRED",
+    "url": "https://www.cs.tufts.edu/comp/117/ReadingArchive/Founding%20Father%20_%20WIRED.htm",
+    "read": "2026-12-27",
+    "kind": "magazine"
+  },
+  "ihof-baran": {
+    "title": "How Pacific Island Missile Tests Helped Launch the Internet",
+    "institution": "Internet Hall of Fame",
+    "url": "https://internethalloffame.org/?p=267",
+    "read": "2026-12-27",
+    "kind": "archive"
+  }
+}

@@ -234,7 +234,7 @@
     var i = resp.info;
     var box = clear($("info-dynamic"));
     box.appendChild(el("h3", null, "This set: " + i.set.title));
-    box.appendChild(el("p", "note", i.set.status_label + " · version " + i.set.version + (i.set.drafted ? " · drafted " + i.set.drafted : "") + " · " + i.counts.events + " events (presidential moments plus things that happened elsewhere), " + i.counts.claims + " claims (" + i.counts.levels.documented + " documented, " + i.counts.levels.disputed + " disputed, " + i.counts.levels["traditional-but-doubtful"] + " traditional but doubtful), " + i.counts.relations + " cause links, " + i.counts.passages + " passages to weigh in " + i.counts.accounts + " accounts, " + i.counts.decisions + " decision points, " + i.counts.sources + " different sources."));
+    box.appendChild(el("p", "note", i.set.status_label + " · version " + i.set.version + (i.set.drafted ? " · drafted " + i.set.drafted : "") + " · " + i.counts.events + " events (the set's own moments plus things that happened elsewhere), " + i.counts.claims + " claims (" + i.counts.levels.documented + " documented, " + i.counts.levels.disputed + " disputed, " + i.counts.levels["traditional-but-doubtful"] + " traditional but doubtful), " + i.counts.relations + " cause links, " + i.counts.passages + " passages to weigh in " + i.counts.accounts + " accounts, " + i.counts.decisions + " decision points, " + i.counts.sources + " different sources."));
     box.appendChild(el("h3", null, "How sure are the sources?"));
     var ul = el("ul", "info-list");
     i.legend.forEach(function (l) { var li = el("li"); li.appendChild(el("strong", null, l.symbol + " " + l.label + ": ")); li.appendChild(document.createTextNode(l.meaning)); ul.appendChild(li); });
