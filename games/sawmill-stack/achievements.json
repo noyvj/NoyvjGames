@@ -1,0 +1,55 @@
+{
+  "game": "sawmill-stack",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Stack",
+      "description": "Solve your first woodpile."
+    },
+    {
+      "id": "five_solves",
+      "label": "Steady Stacker",
+      "description": "Solve 5 woodpiles."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Full Row",
+      "description": "Solve every woodpile in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Halfway through Winter",
+      "description": "Solve 10 woodpiles."
+    },
+    {
+      "id": "all_solved",
+      "label": "Master Stacker",
+      "description": "Solve all 20 woodpiles."
+    },
+    {
+      "id": "own_hands",
+      "label": "Good Eye",
+      "description": "Solve 5 woodpiles without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one woodpile."
+    },
+    {
+      "id": "best_one",
+      "label": "Low and Steady",
+      "description": "Solve one woodpile as low as it can go."
+    },
+    {
+      "id": "best_ten",
+      "label": "Ten Tidy Piles",
+      "description": "Solve 10 woodpiles as low as it can go."
+    },
+    {
+      "id": "best_all",
+      "label": "Nothing to Spare",
+      "description": "Solve every woodpile as low as it can go."
+    }
+  ]
+}
