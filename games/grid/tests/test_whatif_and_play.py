@@ -177,7 +177,7 @@ def test_streak_display_and_save(game_env):
     assert data["perfect_streak"] == 2 and data["best_perfect_streak"] == 2
     g.load_state(dict(data, perfect_streak=-3, best_perfect_streak="x"))
     assert game_env.state.perfect_streak == 0 and game_env.state.best_perfect_streak == 0
-    assert "Perfect Round bonus" in g.round_recap_text()[1] or True
+    assert "Perfect Round bonus: +11" in g.round_recap_text()[1]
 
 
 def test_recap_mentions_the_bonus(game_env):

@@ -550,7 +550,6 @@ def test_a_long_run_keeps_its_first_seasons_and_says_so(game_env):
     p = m.decode_run_code(code)["params"]
     assert p["played"] == 45 and 8 <= p["shown"] < 45
     assert p["buys"] == [list(r) for r in m.state.season_buys[:p["shown"]]]
-    assert f"first {p['shown']} seasons" in game_env.elements["run-code-status"].innerText or True
     m.library_open = True
     m.render_library()
     assert f"first {p['shown']} seasons" in game_env.elements["run-code-status"].innerText

@@ -128,10 +128,11 @@ def test_results_mark_finished_cells_only(g):
     build_plan(g)
     g(action="start_heist")
     view = g(action="step")["view"]
-    for key in view["playback"]["results"]:
-        lane, start = map(int, key.split(":"))
-        assert start <= 0 or True
-        assert view["playback"]["results"][key]["label"]
+    results, cursor = view["playback"]["results"], view["playback"]["cursor"]
+    assert results and cursor == 1
+    for key in results:
+        assert results[key]["beat"] < cursor, "only beats already played are marked"
+        assert results[key]["label"]
 
 
 def test_writeup_is_deterministic_and_mentions_the_outcome(C):

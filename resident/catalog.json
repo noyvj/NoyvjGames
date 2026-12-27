@@ -21,6 +21,15 @@
   {
    "adapter": false,
    "built": true,
+   "how": "Read a short rule card and send each parcel to the Stores, the Lab or out of the airlock. Choose a quick clock, a slower one or none. 12 shifts, mission patches.",
+   "listed": true,
+   "name": "Airlock Sorter",
+   "pitch": "Read a short rule card and send each parcel to the Stores, the Lab or out of the airlock. Choose a quick clock, a slower one or none. 12 shifts, mission patches.",
+   "slug": "airlock-sorter"
+  },
+  {
+   "adapter": false,
+   "built": true,
    "how": "A room is a scene description: objects with a shape, position, scale, light and a state. The Now scene is the Last Survey scene with a list of changes.",
    "listed": true,
    "name": "Anomaly Catalogue",

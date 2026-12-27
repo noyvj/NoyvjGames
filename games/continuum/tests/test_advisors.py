@@ -165,7 +165,7 @@ def test_trust_stays_between_zero_and_ten():
         adv.settle(ui, state, effects)
         record = adv.get(ui)
         assert all(0 <= v <= 10 for v in record["trust"].values())
-    assert adv.get(ui)["trust"]["teodor"] == 10 or adv.get(ui)["trust"]["teodor"] == 0 or True
+    assert adv.get(ui)["trust"]["teodor"] == 10  # 14 sound seasons: held at the ceiling
     assert len(adv.get(ui)["history"]) <= adv.HISTORY_MAX
 
 
