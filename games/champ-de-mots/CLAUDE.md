@@ -62,21 +62,21 @@ Working title: *Le Champ de Mots* ("The Field of Words") — open to renaming.
 | 34 | L4a: remove the row-unlock pacing gate | Every row unlocked unconditionally from the start; repaired the test suite a session-limit interruption left broken | Done |
 | 35 | R2-L1b: practice-progress ledger | Every practice mode (4 minigames, gender drill, liaison, proficiency tests, bonus sentences) feeds one capped, saved ledger shown as a header "Practice score" tile + dashboard section; never touches SRS | Done |
 | 36 | V-AB-1: first-run visual-style picker | Four-option dialog shown once when no style is stored (desktop only), skippable to High-def, honest that three styles are CSS chrome | Done |
-| 38 | Study tools batch 1 (Round 3 L-9, L-28, L-24, L-20): exam-date planner + header exam countdown, farm filter/sort, on-screen accent bar | Done (2026-10-07) — see "Study tools batch 1" at the end of this file; L-18, L-19, L-13, L-8, L-29, L-21, L-26, L-27, L-17, L-25 NOT built yet |
-| 37 | Desktop boot (PC version plan): `pc.html` generated from `index.html`, the farm as a self-scrolling stage, readout chips, a side column of watering, study and practice-game buttons, every question flow and minigame as a window | Done (2026-10-07) — see "Desktop boot" at the end of this file |
-| 39 | Watering rule (2026-10-08): the first correct answer for a plot each in-game day, from any plot-linked activity, waters it; later ones nudge | Done — see "Watering versus nudging" at the end of this file |
-| 40 | Water options chooser: next plot, a week, a topic, wilting first, quick multiple choice, typing, listening, by minigame (each with a live count) | Done — see "Water options" |
-| 41 | Minigame audit: every game names the plot each answer waters, waters at least two plots a play, feeds the ledger | Done — see "Minigame audit and coverage" |
-| 42 | Four new minigames (Word Match, Grammar Gaps, Listening Pick, Word Order Race) so every plot has an arcade game | Done — see "New minigames" |
-| 43 | Slower / Normal / Faster for all nine minigames | Done — see "Minigame difficulty" |
-| 44 | Progressive question format: multiple choice for a new plot, typed answers more and more as it grows; "Always multiple choice" setting | Done — see "Progressive question format" |
-| 45 | Round 2 batch (2026-10-09): answer-report sweep (FY-8, FY-14), the full 16-combination contrast scan (LC-1), Farm shop with coins and plot skins (L-1 part), Faux Amis false-friends game and farm badge (L-15, L-16) | Done — see "Round 2 batch (2026-10-09)" at the end of this file |
+| 38 | Study tools batch 1 (Round 3 L-9, L-28, L-24, L-20): exam-date planner + header exam countdown, farm filter/sort, on-screen accent bar | Done (2026-10-07); L-18, L-19, L-13, L-8, L-29, L-21, L-26, L-27, L-17, L-25 NOT built yet |
+| 37 | Desktop boot (PC version plan): `pc.html` generated from `index.html`, the farm as a self-scrolling stage, readout chips, a side column of watering, study and practice-game buttons, every question flow and minigame as a window | Done (2026-10-07) |
+| 39 | Watering rule (2026-10-08): the first correct answer for a plot each in-game day, from any plot-linked activity, waters it; later ones nudge | Done at the end of this file |
+| 40 | Water options chooser: next plot, a week, a topic, wilting first, quick multiple choice, typing, listening, by minigame (each with a live count) | Done |
+| 41 | Minigame audit: every game names the plot each answer waters, waters at least two plots a play, feeds the ledger | Done |
+| 42 | Four new minigames (Word Match, Grammar Gaps, Listening Pick, Word Order Race) so every plot has an arcade game | Done |
+| 43 | Slower / Normal / Faster for all nine minigames | Done |
+| 44 | Progressive question format: multiple choice for a new plot, typed answers more and more as it grows; "Always multiple choice" setting | Done |
+| 45 | Round 2 batch (2026-10-09): answer-report sweep (FY-8, FY-14), the full 16-combination contrast scan (LC-1), Farm shop with coins and plot skins (L-1 part), Faux Amis false-friends game and farm badge (L-15, L-16) | Done |
 
 ## File map (read this before editing; the game is split into small files, 2026-10-18)
 
 The big files were cut into files a small model can read whole. Nothing the AI may edit passes about 14,000 estimated tokens (bytes divided by 4) except `index.html` (about 75 KB of markup, capped by `tests/test_file_sizes.py`); that test fails if a file grows past its limit (the generated `pc.html` and `study-table.html`, `.json` data and this notes file are exempt). Every name is still `game.<name>` / `minigames.<name>`. To find a function, `grep -n "def name" champ_*.py`.
 
-**Python, the farm.** `game.py` is only the entry point: it imports the modules, re-exports every name (`game.get_state`, `game.render`, `game.FarmState` ... tests and the page use them) and calls `setup()`. The modules below are listed in dependency order (a module only imports from the ones before it). **The module list lives in two places that must match**: `_PART_NAMES` in `game.py` (and in `minigames.py` for the minigames' modules) and `CHAMP_PY_MODULES` at the top of `boot.js` (the page fetches each file and writes it into Pyodide's file system before it runs `game.py`); a new module also goes into `sw.js` and `offline-manifest.json`. `tests/test_module_list.py` checks the files on disk, the lists and the import order.
+**Python, the farm.** `game.py` is only the entry point: it imports the modules, re-exports every name (`game.get_state`, `game.render`, `game.FarmState` ... tests and the page use them) and calls `setup()`. The modules below are listed in dependency order (a module only imports from the ones before it). **The boot module list lives in two places that must match** (a lazy game module goes into `_PACK_PART_NAMES` and `modules.json` instead): `_PART_NAMES` in `game.py` (and in `minigames.py`) and `CHAMP_PY_MODULES` at the top of `boot.js` (the page fetches each file and writes it into Pyodide's file system before it runs `game.py`); a new module also goes into `sw.js` and `offline-manifest.json`. `tests/test_module_list.py` checks the files on disk, the lists and the import order.
 
 | File | Size | What it holds, and when to ask for it |
 |------|------|---------------------------------------|
@@ -127,7 +127,7 @@ The big files were cut into files a small model can read whole. Nothing the AI m
 | `champ_savegame.py` | 9 KB | Saving: get_state() and load_state() (the shared save widget's contract) and resume_note(). |
 | `game.py` | 6 KB | Entry point and wiring: the minigames/formats imports, the tick aliases the page calls by name, `_PART_NAMES`, the re-export loop, `_GameModule`, and the `setup()` call. Ask for it to add a module. |
 
-**Python, the arcade minigames** (`champ_minigames_*.py`, written by `minigames.py` the same way):
+**Python, the arcade minigames** (`champ_minigames_*.py`, via `minigames.py`). The games are a lazy pack (LZ-4: `_PACK_PART_NAMES`, `modules.json`, fetched by boot.js on the first press of a game or Water options button); `rules runstate reel core clock amislist` load at boot, and farm code may only use those or the stubs in `minigames.py`:
 
 | File | Size | What it holds, and when to ask for it |
 |------|------|---------------------------------------|
@@ -141,8 +141,9 @@ The big files were cut into files a small model can read whole. Nothing the AI m
 | `champ_minigames_sprint.py` | 13 KB | Passé Composé Sprint (weeks 21-23): a timed fill-the-gap game with lives and a combo. |
 | `champ_minigames_arcade.py` | 9 KB | The base class the four newer games share (panel, start and close, timer, difficulty, summary) plus the speech hooks. |
 | `champ_minigames_games.py` | 24 KB | Word Match, Grammar Gaps, Listening Pick and Word Order Race, each a small subclass of the shared base class. |
-| `champ_minigames_amis.py` | 16 KB | Faux Amis: reading the false-friends list from the live page, caching it, and the game built on it. |
-| `champ_minigames_registry.py` | 8 KB | render() and setup() for all minigames, the list of newer games, the tick functions the page calls every second, and the 'water by minigame' helpers. |
+| `champ_minigames_amislist.py` | 8 KB | Faux Amis: reading and caching the live false-friends list, and the farm's badge. |
+| `champ_minigames_amis.py` | 6 KB | The Faux Amis game. |
+| `champ_minigames_registry.py` | 8 KB | render() and setup_games() for all minigames, the list of newer games, the tick functions the page calls every second, and the 'water by minigame' helpers. |
 | `minigames.py` | 6 KB | Entry point of the arcade games: `_PART_NAMES`, the re-export loop and `_MinigamesModule`. `game.py` imports it and calls `configure()`, `configure_speech()` and `setup()` on it. |
 | `formats.py` | 20 KB | The exam practice formats' questions (pure, no page). Not split. |
 

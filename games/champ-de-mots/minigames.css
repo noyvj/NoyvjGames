@@ -300,3 +300,10 @@
 /* Faux Amis: the link to the published list the game reads. Pale on the dark glass, dark blue on the light panels. */
 .minigame-panel a { color: #bcd7ff; text-decoration: underline; }
 html[data-theme="light"] .minigame-panel a { color: #1d4f9c; }
+
+/* LZ-4: the note shown while the game files are fetched (a direct child of body, so no panel clips it). */
+.minigames-loading {
+  position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 850;
+  width: max-content; max-width: calc(100vw - 24px); margin: 0; padding: 10px 16px;
+  background: #1f2a1c; color: #f4f1e4; border: 1px solid #8fae6b; border-radius: 8px; font-size: 0.95rem;
+}

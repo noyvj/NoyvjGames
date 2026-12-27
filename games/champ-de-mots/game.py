@@ -57,18 +57,28 @@ except ImportError:  # pragma: no cover -- pytest-harness fallback, same as mini
     if _GAME_DIR2 not in _sys2.path:
         _sys2.path.insert(0, _GAME_DIR2)
     import formats
-blitz_tick = minigames.blitz_tick
-racer_tick = minigames.racer_tick
-boutique_tick = minigames.boutique_tick
-cafe_tick = minigames.cafe_tick
-sprint_tick = minigames.sprint_tick
-pairs_tick = minigames.pairs_tick
-gaps_tick = minigames.gaps_tick
-listenpick_tick = minigames.listenpick_tick
-wordorder_tick = minigames.wordorder_tick
-amis_tick = minigames.amis_tick
 clock_tick = minigames.clock_tick
 minigame_run_active = minigames.any_timed_run_active
+
+
+def adopt_minigame_packs():
+    """LZ-4: boot.js calls this once the game files of modules.json are written. Gives each tick its name here (that is
+    where the page looks them up) and redraws. False, and nothing changes, while a file is missing."""
+    if not minigames.adopt_packs():
+        return False
+    _bind_minigame_ticks()
+    if "render" in globals():
+        globals()["render"]()
+    return True
+
+
+def _bind_minigame_ticks():
+    for name in minigames._TICK_NAMES:
+        if hasattr(minigames, name):
+            globals()[name] = getattr(minigames, name)
+
+
+_bind_minigame_ticks()
 
 # ---------------------------------------------------------------------------
 # File map: this file is the entry point and the wiring. Everything else lives in the modules named in

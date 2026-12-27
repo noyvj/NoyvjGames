@@ -1,6 +1,7 @@
-// Boot: load Pyodide, write the shared Python helper and every champ_*.py module (the game's and the minigames') plus
-// minigames.py and formats.py into Pyodide's file system, then run game.py (the entry point), which imports them.
-// Add a new Python module to CHAMP_PY_MODULES below (and to sw.js and offline-manifest.json) or the page cannot import it.
+// Boot: load Pyodide, write the shared Python helper and every champ_*.py module (the game's and the minigames' core)
+// plus minigames.py and formats.py into Pyodide's file system, then run game.py (the entry point), which imports them.
+// Add a new Python module to CHAMP_PY_MODULES below (and to sw.js and offline-manifest.json) or the page cannot import
+// it. The arcade games are not in this list: they are the lazy pack in modules.json (see "LZ-4" below).
 const CHAMP_PY_MODULES = [
   "champ_rules.py",
   "champ_runstate.py",
@@ -90,19 +91,73 @@ const CHAMP_PY_MODULES = [
   "champ_minigames_runstate.py",
   "champ_minigames_reel.py",
   "champ_minigames_core.py",
-  "champ_minigames_blitz.py",
-  "champ_minigames_racer.py",
-  "champ_minigames_boutique.py",
-  "champ_minigames_cafe.py",
-  "champ_minigames_sprint.py",
-  "champ_minigames_arcade.py",
-  "champ_minigames_games.py",
-  "champ_minigames_amis.py",
   "champ_minigames_clock.py",
-  "champ_minigames_registry.py",
+  "champ_minigames_amislist.py",
   "minigames.py",
   "formats.py",
 ];
+
+// LZ-4: the arcade games are a lazy pack (modules.json), fetched the first time a game button or Water options is
+// pressed. The Python buttons are wired only once the pack is in (minigames.adopt_packs()), so this listener presses
+// the button again then. If a fetch goes wrong the farm and the save are as they were; pressing again retries.
+const CHAMP_GAME_BUTTONS = ["blitz", "racer", "boutique", "cafe", "sprint", "pairs", "gaps", "listenpick", "wordorder", "amis"]
+  .map((key) => key + "-toggle-button");
+let champGamesReady = false;
+let champGamesLoading = null;
+let champWantedButton = null;
+
+function champGamesNote(text) {
+  let note = document.getElementById("minigames-loading");
+  if (!note) { // a direct child of body, so no panel with a backdrop-filter can carry it off screen
+    note = document.createElement("p");
+    note.id = note.className = "minigames-loading";
+    note.setAttribute("role", "status");
+    document.body.appendChild(note);
+  }
+  note.textContent = text;
+  note.hidden = !text;
+}
+
+async function champFetchGames() {
+  if (!window.NoyvjPacks) return false;
+  await NoyvjPacks.ready();
+  if (!NoyvjPacks.list().length) await NoyvjPacks.register({ game: "champ-de-mots", manifest: "modules.json" });
+  await Promise.all(NoyvjPacks.list().map((pack) => NoyvjPacks.load(pack.id, { ui: false })));
+  const adopt = window.pyodide.globals.get("adopt_minigame_packs");
+  try { return Boolean(adopt()); } finally { adopt.destroy(); }
+}
+
+function champLoadGames() {
+  if (champGamesReady) return Promise.resolve(true);
+  if (!champGamesLoading) {
+    champGamesNote("Loading the practice games\u2026");
+    champGamesLoading = champFetchGames()
+      .catch(() => false)
+      .then((ok) => {
+        champGamesReady = ok;
+        champGamesLoading = null;
+        champGamesNote(ok ? "" : "The practice games could not be loaded. Check your connection and press the button again.");
+        return ok;
+      });
+  }
+  return champGamesLoading;
+}
+
+function champWireLazyGames() {
+  CHAMP_GAME_BUTTONS.concat("water-options-toggle-button").forEach((id) => {
+    const button = document.getElementById(id);
+    if (!button) return;
+    button.addEventListener("click", () => {
+      if (champGamesReady) return;
+      if (CHAMP_GAME_BUTTONS.includes(id)) champWantedButton = id;
+      champLoadGames().then((ok) => {
+        const wanted = champWantedButton; // only the last game pressed opens, and only once
+        champWantedButton = null;
+        if (ok && wanted) document.getElementById(wanted).click();
+      });
+    });
+  });
+}
 
 async function main() {
   const pyodide = await loadPyodide();
@@ -154,6 +209,7 @@ async function main() {
   }));
   pyodide.FS.writeFile("narrative_log.py", narrativeLogCode);
   await pyodide.runPythonAsync(code);
+  champWireLazyGames();
 
   // Milestones 27-30: each minigame's on-screen countdown is Python
   // state (a plain counter), never a Python clock -- see minigames.py's

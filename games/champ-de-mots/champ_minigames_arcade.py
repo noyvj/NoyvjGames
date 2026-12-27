@@ -18,13 +18,6 @@ from champ_minigames_core import (
 render = None
 
 
-def configure_speech(speak_fn=None, speech_ok_fn=None):
-    """game.py hands in its speak_french / speech_available (they use the
-    page's own voices; both are quiet no-ops without them)."""
-    runstate._speak = speak_fn
-    runstate._speech_ok = speech_ok_fn
-
-
 def _can_hear():
     return bool(runstate._speech_ok()) if runstate._speech_ok is not None else False
 

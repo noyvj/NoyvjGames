@@ -18,6 +18,13 @@ from champ_minigames_reel import note_answer, note_word, reel_text, start_run
 render = None
 
 
+def configure_speech(speak_fn=None, speech_ok_fn=None):
+    """game.py hands in its speak_french / speech_available (they use the
+    page's own voices; both are quiet no-ops without them)."""
+    runstate._speak = speak_fn
+    runstate._speech_ok = speech_ok_fn
+
+
 def _credit(question, mode):
     """A correct answer on a real plot: hand it to game.py's plot-growth
     credit (water_plot: the first correct answer for a plot each in-game day
