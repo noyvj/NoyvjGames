@@ -1,0 +1,47 @@
+{
+ "current": "b2",
+ "work": {
+  "a1": {
+   "dials": [
+    8,
+    7
+   ],
+   "clicks": 9
+  },
+  "a2": {
+   "dials": [
+    2,
+    6
+   ],
+   "clicks": 7
+  },
+  "b2": {
+   "dials": [
+    9,
+    1
+   ],
+   "clicks": 2
+  }
+ },
+ "solved": [
+  "a1",
+  "a2"
+ ],
+ "best": [
+  "a1",
+  "a2"
+ ],
+ "rungs": {
+  "a1": 3,
+  "a2": 3,
+  "b2": 1
+ },
+ "full_hint": true,
+ "moves": 4,
+ "achievements_earned": [
+  "first_solve",
+  "second_opinion",
+  "best_one"
+ ],
+ "schema": 1
+}

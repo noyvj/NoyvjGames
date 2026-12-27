@@ -1,0 +1,27 @@
+/* Two Needles: the shared dark-forest look (shared/workshop.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+/* The receiver: two needle meters, the card that says what each follows, and two knobs. */
+.receiver { display: grid; gap: 0.6rem; max-width: 26rem; margin: 0 auto; border: 2px solid var(--ws-line); border-radius: 1rem; padding: 0.6rem; background: var(--ws-surface-2); }
+.receiver.tuned { border-color: var(--ws-good); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+.meter { display: flex; flex-direction: column; align-items: center; text-align: center; background: var(--ws-cell); border-radius: 0.6rem; padding: 0.3rem; }
+.meter svg { width: 100%; max-width: 11rem; }
+.meter-arc { fill: none; stroke: var(--ws-cell-line); stroke-width: 2; }
+.tick { fill: none; stroke: var(--ws-muted); stroke-width: 1.5; }
+.tick.lit { fill: var(--ws-accent); stroke: var(--ws-accent); }
+.pointer { stroke: var(--ws-text); stroke-width: 3; stroke-linecap: round; transition: all 0.2s; }
+.hub { fill: var(--ws-accent); }
+.setting { font-size: 0.82rem; color: var(--ws-muted); }
+.mix-card { margin: 0; padding: 0.3rem 0.5rem 0.3rem 1.4rem; font-size: 0.9rem; border: 1px dashed var(--ws-line); border-radius: 0.5rem; }
+.knob { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; border-radius: 0.6rem; padding: 0.2rem; }
+.knob.mark { outline: 2px dashed var(--ws-accent); }
+.knob svg { width: 6rem; }
+.knob-face { fill: #3a2b1a; stroke: #c89a58; stroke-width: 3; }
+.knob-tick { fill: var(--ws-muted); }
+.knob-mark { stroke: #ffd998; stroke-width: 4; stroke-linecap: round; }
+.knob-value { fill: #fff3da; font: 700 22px system-ui, sans-serif; text-anchor: middle; }
+.knob-buttons { display: flex; gap: 0.6rem; }
+.knob-buttons button { min-width: 48px; min-height: 48px; font-size: 1.5rem; }
+.knob-buttons button.mark { border: 2px dashed var(--ws-accent); }
+html[data-reduced-motion="true"] .pointer { transition: none; }

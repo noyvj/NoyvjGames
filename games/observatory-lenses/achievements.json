@@ -1,0 +1,65 @@
+{
+  "game": "observatory-lenses",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Light",
+      "description": "Solve your first tube."
+    },
+    {
+      "id": "five_solves",
+      "label": "Five Clear Views",
+      "description": "Solve 5 tubes."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Whole Rack",
+      "description": "Solve every tube in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Halfway down the Tube",
+      "description": "Solve 10 tubes."
+    },
+    {
+      "id": "all_solved",
+      "label": "Master of the Glass",
+      "description": "Solve all 20 tubes."
+    },
+    {
+      "id": "own_hands",
+      "label": "By Eye",
+      "description": "Solve 5 tubes without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Look Again",
+      "description": "Open all three suggestion steps on one tube."
+    },
+    {
+      "id": "best_one",
+      "label": "Thrifty Glass",
+      "description": "Solve one tube with the fewest lenses."
+    },
+    {
+      "id": "best_ten",
+      "label": "Light Bag",
+      "description": "Solve 10 tubes with the fewest lenses."
+    },
+    {
+      "id": "best_all",
+      "label": "Not One Lens Extra",
+      "description": "Solve every tube with the fewest lenses."
+    },
+    {
+      "id": "every_chapter",
+      "label": "Every Rack Opened",
+      "description": "Light a tube in every rack."
+    },
+    {
+      "id": "two_chapters",
+      "label": "Two Full Racks",
+      "description": "Light every tube in two racks."
+    }
+  ]
+}

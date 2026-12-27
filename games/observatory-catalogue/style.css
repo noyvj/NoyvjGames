@@ -1,0 +1,23 @@
+/* Night Plates: the shared dark-forest look (shared/workshop.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+/* The plate: a 7 by 7 grid of sky; dots are the night's stars, dashed rings are night 1's, letters are the marks. */
+.nights { display: flex; flex-wrap: wrap; gap: 0.3rem; justify-content: center; margin-bottom: 0.4rem; }
+.nights button[aria-pressed="true"] { background: var(--ws-surface-2); }
+.nights button.mark { outline: 3px dashed var(--ws-accent); outline-offset: -4px; }
+.plate .grid { max-width: 24rem; }
+.grid button.cell.sky-square { min-height: 40px; background: #050b14; border-color: #1d3047; border-radius: 2px; }
+html[data-theme="light"] .grid button.cell.sky-square { background: #101a28; }
+.sky-square svg { width: 100%; height: 100%; display: block; }
+.dot { fill: #f2f4ff; }
+.ghost { fill: none; stroke: #f2bb66; stroke-width: 2; stroke-dasharray: 4 3; }
+.grid button.cell.tagged { border: 2px solid #9fdc94; }
+.grid button.cell.tagB { border-color: #d3b3ff; border-style: double; border-width: 4px; }
+.grid button.cell.tagV { border-color: #8fd8ff; border-style: dashed; }
+.tag-letter { position: absolute; top: 1px; right: 3px; font-size: 0.75rem; font-weight: 800; color: #ffffff; text-shadow: 0 0 3px #000; }
+.slides { display: flex; gap: 0.4rem; justify-content: center; }
+.slides button { min-width: 48px; min-height: 48px; }
+.plate-controls { text-align: center; margin: 0.4rem 0; }
+.chips { justify-content: center; }
+.marked { font-size: 0.88rem; padding-left: 1.2rem; }
+@media (max-width: 420px) { #board-panel { padding: 0.8rem 0.2rem; } }

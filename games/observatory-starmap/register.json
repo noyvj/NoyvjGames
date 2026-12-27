@@ -1,0 +1,130 @@
+{
+  "name": "Almanac Figures",
+  "working_title": true,
+  "blurb": "Redraw the faded almanac's figures: one unbroken line through the stars, following each figure's rules. 20 figures, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#9ec5ff",
+  "bg": [
+    "#10182c",
+    "#05080f"
+  ],
+  "status": "All folder milestones complete: redraw constellation figures as one line by rules about reach, star shapes, crossing and ringed stars (20 figures, each proved to have exactly one line, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "b2"
+    },
+    {
+      "action": "level",
+      "id": "d5"
+    },
+    {
+      "action": "move",
+      "do": "join",
+      "star": 0
+    },
+    {
+      "action": "move",
+      "do": "join",
+      "star": 1
+    },
+    {
+      "action": "move",
+      "do": "join",
+      "star": 2
+    },
+    {
+      "action": "move",
+      "do": "join",
+      "star": 3
+    },
+    {
+      "action": "move",
+      "do": "join",
+      "star": 4
+    },
+    {
+      "action": "move",
+      "do": "join",
+      "star": 5
+    },
+    {
+      "action": "move",
+      "do": "join",
+      "star": 6
+    },
+    {
+      "action": "move",
+      "do": "join",
+      "star": 7
+    },
+    {
+      "action": "move",
+      "do": "join",
+      "star": 8
+    },
+    {
+      "action": "move",
+      "do": "join",
+      "star": 9
+    },
+    {
+      "action": "move",
+      "do": "join",
+      "star": 10
+    },
+    {
+      "action": "move",
+      "do": "join",
+      "star": 11
+    },
+    {
+      "action": "move",
+      "do": "join",
+      "star": 12
+    },
+    {
+      "action": "move",
+      "do": "join",
+      "star": 13
+    }
+  ],
+  "smoke_steps": 300
+}

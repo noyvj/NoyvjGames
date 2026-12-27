@@ -1,0 +1,50 @@
+{
+  "game": "observatory-starmap",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Figure",
+      "description": "Solve your first figure."
+    },
+    {
+      "id": "five_solves",
+      "label": "A Week of Clear Nights",
+      "description": "Solve 5 figures."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Whole Season",
+      "description": "Solve every figure in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Half the Sky",
+      "description": "Solve 10 figures."
+    },
+    {
+      "id": "all_solved",
+      "label": "The Full Almanac",
+      "description": "Solve all 20 figures."
+    },
+    {
+      "id": "own_hands",
+      "label": "No Chart Needed",
+      "description": "Solve 5 figures without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Look",
+      "description": "Open all three suggestion steps on one figure."
+    },
+    {
+      "id": "every_chapter",
+      "label": "Every Season Seen",
+      "description": "Draw a figure in every season."
+    },
+    {
+      "id": "two_chapters",
+      "label": "Two Full Seasons",
+      "description": "Draw every figure in two seasons."
+    }
+  ]
+}

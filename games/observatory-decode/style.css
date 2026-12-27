@@ -1,0 +1,26 @@
+/* Loop Listener: the shared dark-forest look (shared/workshop.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+/* The loop: square slots read left to right, groups shaded in turn; snatches below, each drawn as shapes. */
+.ring .grid { max-width: calc(var(--cols, 6) * 3.4rem); }
+.grid button.cell.slot { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 44px; }
+.grid button.cell.slot.odd { background: var(--ws-surface-2); }
+.grid button.cell.shown { outline: 3px solid var(--ws-accent); outline-offset: -3px; }
+.slot-number { position: absolute; top: 2px; left: 4px; font-size: 0.6rem; font-weight: 400; color: var(--ws-muted); }
+.pulse { width: 1.5rem; height: 1.5rem; fill: var(--ws-text); flex: 0 0 auto; }
+.pulse.p1 { fill: var(--ws-accent); }
+.pulse.p2 { fill: var(--ws-good); }
+.pulse .q { font: 700 20px system-ui, sans-serif; text-anchor: middle; fill: var(--ws-muted); }
+.reading { text-align: center; font-size: 1.1rem; } .reading strong { font-family: Georgia, serif; letter-spacing: 0.2em; font-size: 1.3rem; }
+.snatches { flex-direction: column; }
+.snatch { display: flex; gap: 0.4rem; align-items: stretch; }
+.snatch.mark { outline: 2px dashed var(--ws-accent); border-radius: 0.5rem; }
+.tray .snatch button.snatch-button { flex: 1 1 auto; flex-direction: row; flex-wrap: wrap; justify-content: flex-start; align-items: center; gap: 0.3rem 0.6rem; }
+.snatch-button:disabled { opacity: 0.85; }
+.snatch-name { font-weight: 700; font-size: 0.9rem; }
+.snatch-where { font-size: 0.78rem; color: var(--ws-muted); }
+.pulses { display: inline-flex; gap: 0; }
+.pulses .pulse { width: 1.15rem; height: 1.15rem; }
+.key-card { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: 0.3rem; }
+.key-card li { display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--ws-line); border-radius: 0.4rem; padding: 0.2rem 0.45rem; }
+@media (max-width: 420px) { #board-panel { padding: 0.8rem 0.4rem; } }

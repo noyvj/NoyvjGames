@@ -1,0 +1,132 @@
+{
+  "name": "Two Needles",
+  "working_title": true,
+  "blurb": "Turn two coupled knobs until both needles of the tower's receiver are full, by ear and by sums. 20 stations, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#f2bb66",
+  "bg": [
+    "#1d160c",
+    "#0a0704"
+  ],
+  "status": "All folder milestones complete: tune two coupled knobs by two needles (20 stations, each with exactly one knob setting that fills both, a careful click count, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "b2"
+    },
+    {
+      "action": "level",
+      "id": "d5"
+    },
+    {
+      "action": "move",
+      "do": "turn",
+      "knob": 0,
+      "by": 1
+    },
+    {
+      "action": "move",
+      "do": "turn",
+      "knob": 0,
+      "by": -1
+    },
+    {
+      "action": "move",
+      "do": "turn",
+      "knob": 1,
+      "by": 1
+    },
+    {
+      "action": "move",
+      "do": "turn",
+      "knob": 1,
+      "by": -1
+    },
+    {
+      "action": "move",
+      "do": "turn",
+      "knob": 0,
+      "by": 1
+    },
+    {
+      "action": "move",
+      "do": "turn",
+      "knob": 0,
+      "by": -1
+    },
+    {
+      "action": "move",
+      "do": "turn",
+      "knob": 1,
+      "by": 1
+    },
+    {
+      "action": "move",
+      "do": "turn",
+      "knob": 1,
+      "by": -1
+    },
+    {
+      "action": "move",
+      "do": "turn",
+      "knob": 0,
+      "by": 1
+    },
+    {
+      "action": "move",
+      "do": "turn",
+      "knob": 0,
+      "by": -1
+    },
+    {
+      "action": "move",
+      "do": "turn",
+      "knob": 1,
+      "by": 1
+    },
+    {
+      "action": "move",
+      "do": "turn",
+      "knob": 1,
+      "by": -1
+    }
+  ],
+  "smoke_steps": 300
+}

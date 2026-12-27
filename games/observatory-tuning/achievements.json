@@ -1,0 +1,65 @@
+{
+  "game": "observatory-tuning",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Voice",
+      "description": "Solve your first station."
+    },
+    {
+      "id": "five_solves",
+      "label": "Five Frequencies",
+      "description": "Solve 5 stations."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Whole Band",
+      "description": "Solve every station in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Halfway up the Dial",
+      "description": "Solve 10 stations."
+    },
+    {
+      "id": "all_solved",
+      "label": "Every Station Heard",
+      "description": "Solve all 20 stations."
+    },
+    {
+      "id": "own_hands",
+      "label": "By Ear Alone",
+      "description": "Solve 5 stations without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Listener",
+      "description": "Open all three suggestion steps on one station."
+    },
+    {
+      "id": "best_one",
+      "label": "Careful Fingers",
+      "description": "Solve one station within the careful count."
+    },
+    {
+      "id": "best_ten",
+      "label": "Light Touch",
+      "description": "Solve 10 stations within the careful count."
+    },
+    {
+      "id": "best_all",
+      "label": "Never a Wasted Click",
+      "description": "Solve every station within the careful count."
+    },
+    {
+      "id": "every_chapter",
+      "label": "Every Band Tried",
+      "description": "Find a station in every band."
+    },
+    {
+      "id": "two_chapters",
+      "label": "Two Clear Bands",
+      "description": "Find every station in two bands."
+    }
+  ]
+}

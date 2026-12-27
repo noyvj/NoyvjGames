@@ -1,0 +1,183 @@
+{
+  "name": "Loop Listener",
+  "working_title": true,
+  "blurb": "Lay overlapping snatches of a repeating signal round its loop until they agree, then read the message with the key card. 20 loops, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#8fe0c4",
+  "bg": [
+    "#0f1f1c",
+    "#050c0a"
+  ],
+  "status": "All folder milestones complete: piece a looping signal together from overlapping snatches and read it with a key card (20 loops, each proved to have exactly one reading, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "b2"
+    },
+    {
+      "action": "level",
+      "id": "d5"
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "snatch": 1,
+      "at": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "snatch": 1,
+      "at": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "snatch": 1,
+      "at": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "snatch": 1,
+      "at": 5
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "snatch": 1,
+      "at": 7
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "snatch": 1,
+      "at": 9
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "snatch": 2,
+      "at": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "snatch": 2,
+      "at": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "snatch": 2,
+      "at": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "snatch": 2,
+      "at": 5
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "snatch": 2,
+      "at": 7
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "snatch": 2,
+      "at": 9
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "snatch": 3,
+      "at": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "snatch": 3,
+      "at": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "snatch": 3,
+      "at": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "snatch": 3,
+      "at": 5
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "snatch": 3,
+      "at": 7
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "snatch": 3,
+      "at": 9
+    },
+    {
+      "action": "move",
+      "do": "lift",
+      "snatch": 1
+    },
+    {
+      "action": "move",
+      "do": "lift",
+      "snatch": 2
+    },
+    {
+      "action": "move",
+      "do": "lift",
+      "snatch": 3
+    }
+  ],
+  "smoke_steps": 300
+}

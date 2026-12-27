@@ -1,0 +1,35 @@
+{
+ "current": "b2",
+ "work": {
+  "a1": {
+   "plan": "HHRRRDLL"
+  },
+  "a2": {
+   "plan": "RRUUHHRR"
+  },
+  "b2": {
+   "plan": "HDDL"
+  }
+ },
+ "solved": [
+  "a1",
+  "a2"
+ ],
+ "best": [
+  "a1",
+  "a2"
+ ],
+ "rungs": {
+  "a1": 3,
+  "a2": 3,
+  "b2": 1
+ },
+ "full_hint": true,
+ "moves": 6,
+ "achievements_earned": [
+  "first_solve",
+  "second_opinion",
+  "best_one"
+ ],
+ "schema": 1
+}
