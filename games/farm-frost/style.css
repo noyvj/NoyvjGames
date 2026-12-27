@@ -1,0 +1,32 @@
+/* Frost Cloths: the shared dark-forest look (shared/workshop.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+.sheets button { font-size: 0.82rem; }
+.mini span.cloth { background: #cfe1ee; }
+html[data-theme="light"] .mini span.cloth { background: #3f6c8c; }
+.grid button.cell.ground { background: #38291c; border-color: #5d4a36; }
+.grid button.cell.ground.tender { background: #2f3f24; }
+.grid button.cell.ground.hardy { background: #1f3a40; }
+.grid button.cell.ground.cane { background: #2a2320; }
+html[data-theme="light"] .grid button.cell.ground { background: #e9dcc4; border-color: #a5937a; }
+html[data-theme="light"] .grid button.cell.ground.tender { background: #d9ebc9; }
+html[data-theme="light"] .grid button.cell.ground.hardy { background: #cfe3e8; }
+html[data-theme="light"] .grid button.cell.ground.cane { background: #d8d0c4; }
+.art { position: absolute; inset: 8%; width: 84%; height: 84%; pointer-events: none; }
+.art path { fill: none; stroke-linecap: round; stroke-width: 2.2; }
+.tender-art .leaf { stroke: #9fdc94; }
+.tender-art .bloom { fill: #f29a86; }
+.hardy-art .kale { fill: #4f9a8a; stroke: #bfe8dc; stroke-width: 1.4; }
+.hardy-art .flake { stroke: #eaf8ff; stroke-width: 1.3; }
+.cane-art .stick { stroke: #d9b370; stroke-width: 2.6; }
+html[data-theme="light"] .tender-art .leaf { stroke: #2b7a22; }
+html[data-theme="light"] .hardy-art .flake { stroke: #15566e; }
+html[data-theme="light"] .cane-art .stick { stroke: #754604; }
+.laid { position: absolute; inset: 3px; border-radius: 8px; pointer-events: none; z-index: 2; border: 2px solid #dbeaf5; background: rgba(215, 234, 248, 0.22); }
+.laid.tone1 { border-style: dashed; inset: 5px; }
+.laid.tone2 { border-style: double; border-width: 4px; inset: 2px; }
+.laid.tone3 { border-style: dotted; inset: 7px; }
+html[data-theme="light"] .laid { border-color: #2d5a7a; background: rgba(80, 140, 190, 0.2); }
+.tick-mark { position: absolute; bottom: 2px; right: 4px; font-size: 0.75rem; color: #fff; z-index: 3; text-shadow: 0 0 3px #000; }
+html[data-theme="light"] .tick-mark { color: #12300e; text-shadow: none; }
+#board .grid { position: relative; }
