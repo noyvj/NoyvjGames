@@ -146,9 +146,10 @@ html[data-layout="pc"] #pc-body.pc-has-side { grid-template-columns: minmax(0, 1
 html[data-layout="pc"] #pc-side { min-width: 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; padding-right: 0.2rem; position: relative; }
 html[data-layout="pc"] #pc-side > * { margin-top: 0; margin-bottom: 0; flex: 0 0 auto; }
 html[data-layout="pc"] #story-toggle { top: 0.6rem !important; bottom: auto !important; left: auto !important; right: 12rem !important; }
+/* pc-shell.css loads after this file, so the page and #game rules below need the extra selector to win. */
 @media (max-width: 959px) {
-  html[data-layout="pc"], html[data-layout="pc"] body { height: auto; overflow: auto; }
-  html[data-layout="pc"] #game { height: auto; overflow: visible; }
+  html[data-layout="pc"][data-layout], html[data-layout="pc"][data-layout] body { height: auto; overflow: auto; }
+  html[data-layout="pc"][data-layout] #game { height: auto; overflow: visible; }
   html[data-layout="pc"] #pc-topbar { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "tools"; padding-right: 0; }
   html[data-layout="pc"] #pc-topbar > .game-toolbar { justify-content: flex-start; }
   html[data-layout="pc"] #pc-stagebar { grid-template-columns: minmax(0, 1fr); }

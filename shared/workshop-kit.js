@@ -118,7 +118,8 @@
       var proxy = engine.getState();
       var obj = proxy.toJs({ dict_converter: Object.fromEntries });
       if (proxy.destroy) proxy.destroy();
-      lsSet(cfg.slug + ":state", JSON.stringify(obj));
+      // toJs turns Python's None into undefined, which JSON.stringify would drop with its key; keep it as null.
+      lsSet(cfg.slug + ":state", JSON.stringify(obj, function (k, v) { return v === undefined ? null : v; }));
     } catch (e) { /* the save widget keeps the real copy */ }
   }
   function send(request) {
@@ -299,7 +300,7 @@
     if (!view.goals.length) goals.appendChild(el("li", null, "Every achievement is yours."));
     var button = $("hint-button");
     button.disabled = !hint.can_ask;
-    button.textContent = hint.rung === 0 ? "Would you like a suggestion?" : hint.can_ask ? "A little more" : "That is every suggestion";
+    button.textContent = hint.rung === 0 ? "Would you like a suggestion?" : hint.can_ask ? "A little more" : hint.rung < hint.max ? "Solved, nothing to suggest" : "That is every suggestion";
     ["nudge", "hint", "answer"].forEach(function (name) {
       var p = $("hint-" + name);
       p.hidden = !hint.shown || !hint[name];
@@ -336,7 +337,8 @@
       });
     });
     if (window.NoyvjSfx && window.NoyvjSfx.control) $("sfx-slot").appendChild(window.NoyvjSfx.control());
-    window.workshopRefresh = function () { if (engine) { knownEarned = null; send({ action: "open" }); } };
+    // Python calls this after a save is loaded: draw it, and keep it for the next reload.
+    window.workshopRefresh = function () { if (engine) { knownEarned = null; send({ action: "open" }); persist(); } };
     document.addEventListener("keydown", function (event) {
       if (!engine || !view || event.ctrlKey || event.metaKey || event.altKey || event.defaultPrevented) return;
       var tag = event.target && event.target.tagName;
