@@ -1,0 +1,53 @@
+[
+  {
+    "id": "r-s1",
+    "section": "s1",
+    "title": "Who went first at what",
+    "text": "The Soviet Union put up the first satellite, then a dog, then a person. The United States answered with Explorer 1 and Shepard's short flight, and Kennedy set a goal beyond both. Open Whose account? to see how Moscow, Washington and others told the same days.",
+    "claims": [
+      "c-e-sputnik-date",
+      "c-e-laika-date",
+      "c-e-explorer-date",
+      "c-e-gagarin-date",
+      "c-e-shepard-date",
+      "c-e-moon-speech-date"
+    ]
+  },
+  {
+    "id": "r-s2",
+    "section": "s2",
+    "title": "Further out, then together",
+    "text": "Tereshkova flew, Leonov stepped outside, Apollo 11 landed, and six years later an Apollo and a Soyuz docked so two crews could shake hands.",
+    "claims": [
+      "c-e-tereshkova-date",
+      "c-e-leonov-date",
+      "c-e-apollo11-date",
+      "c-e-astp-date"
+    ]
+  },
+  {
+    "id": "r-s3",
+    "section": "s3",
+    "title": "Not just two countries",
+    "text": "Space was never only two countries. Canada's satellite rode an American rocket and India's a Soviet one, while France, Japan and China launched their own first satellites between 1965 and 1970.",
+    "claims": [
+      "c-e-alouette-date",
+      "c-e-asterix-date",
+      "c-e-ohsumi-date",
+      "c-e-dongfanghong-date",
+      "c-e-aryabhata-date"
+    ]
+  },
+  {
+    "id": "r-s4",
+    "section": "s4",
+    "title": "Stories worth checking",
+    "text": "Some space stories are only partly true. Laika did not live for days, Gagarin did not come down inside the capsule, and the Great Wall cannot be picked out from the Moon. Even the length of the first crewed flight is argued about.",
+    "claims": [
+      "c-laika-days",
+      "c-gagarin-capsule",
+      "c-great-wall",
+      "c-gagarin-minutes"
+    ]
+  }
+]

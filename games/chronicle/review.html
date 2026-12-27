@@ -214,7 +214,7 @@
         var s = set.sources[p.source] || {};
         var tr = el("tr");
         var link = el("td"); var an = el("a", null, (s.title || p.source)); an.href = s.url || "#"; an.target = "_blank"; an.rel = "noopener noreferrer"; link.appendChild(an); link.appendChild(document.createTextNode(" (" + (s.institution || s.author || "") + ", read " + (s.read || "missing") + ")"));
-        var cells = [p.id, p.author, p.written ? fmt(p.written) : "undated web page", p.kind, p.vantage, p.purpose + ": " + p.purpose_note];
+        var cells = [p.id, p.author + (p.nation ? " (" + p.nation + ")" : ""), p.written ? fmt(p.written) : (p.written_text || "undated web page"), p.kind, p.vantage, p.purpose + ": " + p.purpose_note];
         cells.forEach(function (v) { tr.appendChild(el("td", null, v)); });
         tr.appendChild(link);
         tr.appendChild(el("td", null, p.mentions.map(function (m) { return pts[m] ? pts[m].label : m; }).join("; ")));

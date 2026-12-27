@@ -237,7 +237,7 @@ def test_settings_hints_toggle_is_saved_and_validated(p):
 
 def test_choose_set_and_the_picker(p):
     v = p.call("choose_set", set="presidents-sample")["view"]
-    assert [s["id"] for s in v["sets"]] == ["presidents-sample", "history-of-computing"] and v["sets"][0]["status"] == "sample-draft"
+    assert [s["id"] for s in v["sets"]] == ["presidents-sample", "history-of-computing", "space-race"] and v["sets"][0]["status"] == "sample-draft"
     assert p.call("choose_set", set="nope")["ok"] is False
 
 
@@ -249,7 +249,7 @@ def test_a_second_set_can_be_added_without_engine_changes(g, raw, sample):
     files["meta"]["id"], files["meta"]["title"] = "presidents-copy", "Copy of the sample"
     g.register_set(setdata.load_set_dict(files))
     v = g.handle_dict({"action": "choose_set", "set": "presidents-copy"})["view"]
-    assert [s["id"] for s in v["sets"]] == ["presidents-sample", "history-of-computing", "presidents-copy"]
+    assert [s["id"] for s in v["sets"]] == ["presidents-sample", "history-of-computing", "space-race", "presidents-copy"]
     assert v["puzzle"]["id"].startswith("presidents-copy/")
     assert g.handle_dict({"action": "archive", "set": "presidents-sample"})["archive"]["found"] == 0
 

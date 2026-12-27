@@ -12,8 +12,8 @@ import pytest
 import core
 from setdata import load_set, read_set_files, validate
 
-IDS = ['history-of-computing', 'ancient-greece', 'history-of-food']
-COUNTS = {'history-of-computing': 27, 'ancient-greece': 7, 'history-of-food': 3}
+IDS = ['history-of-computing', 'ancient-greece', 'history-of-food', 'space-race']
+COUNTS = {'history-of-computing': 27, 'ancient-greece': 7, 'history-of-food': 3, 'space-race': 35}
 SETS_DIR = Path(__file__).resolve().parent.parent / 'sets'
 BUILT = [i for i in IDS if (SETS_DIR / i / 'meta.json').exists()]
 

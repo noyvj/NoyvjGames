@@ -1,0 +1,84 @@
+[
+  {
+    "id": "s1",
+    "title": "First into orbit",
+    "blurb": "From a beeping satellite to a promise about the Moon.",
+    "difficulty": 1,
+    "size": 3,
+    "min_gap_years": 1,
+    "events": [
+      "e-sputnik",
+      "e-laika",
+      "e-explorer",
+      "e-gagarin",
+      "e-shepard",
+      "e-moon-speech"
+    ],
+    "requires": [],
+    "clear": {
+      "type": "learn_all"
+    }
+  },
+  {
+    "id": "s2",
+    "title": "Reaching further",
+    "blurb": "New kinds of flight, up to two crews from rival nations meeting.",
+    "difficulty": 2,
+    "size": 3,
+    "min_gap_years": 2,
+    "events": [
+      "e-tereshkova",
+      "e-leonov",
+      "e-apollo11",
+      "e-astp"
+    ],
+    "requires": [
+      "s1"
+    ],
+    "clear": {
+      "type": "learn_all"
+    }
+  },
+  {
+    "id": "s3",
+    "title": "More nations in orbit",
+    "blurb": "Canada, France, Japan, China and India put their first satellites up.",
+    "difficulty": 2,
+    "size": 3,
+    "min_gap_years": 1,
+    "events": [
+      "e-alouette",
+      "e-asterix",
+      "e-ohsumi",
+      "e-dongfanghong",
+      "e-aryabhata"
+    ],
+    "requires": [
+      "s1"
+    ],
+    "clear": {
+      "type": "learn_all"
+    }
+  },
+  {
+    "id": "s4",
+    "title": "All together",
+    "blurb": "Five cards at a time, drawn from every earlier section.",
+    "difficulty": 3,
+    "size": 5,
+    "min_gap_years": 0,
+    "from_sections": [
+      "s1",
+      "s2",
+      "s3"
+    ],
+    "requires": [
+      "s2",
+      "s3"
+    ],
+    "clear": {
+      "type": "solves",
+      "n": 3
+    }
+  }
+]

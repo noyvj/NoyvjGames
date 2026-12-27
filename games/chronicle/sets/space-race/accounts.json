@@ -1,0 +1,267 @@
+{
+  "accounts": [
+    {
+      "id": "a-sputnik",
+      "event": "e-sputnik",
+      "title": "Sputnik, October 1957",
+      "blurb": "The same launch as told in Moscow, in Washington and in London.",
+      "points": [
+        {
+          "id": "date",
+          "label": "The day of the launch",
+          "claim": "c-e-sputnik-date"
+        },
+        {
+          "id": "igy",
+          "label": "That it was tied to the International Geophysical Year",
+          "claim": "c-a-sputnik-igy"
+        },
+        {
+          "id": "size",
+          "label": "Roughly how much the satellite weighed",
+          "claim": "c-a-sputnik-size"
+        },
+        {
+          "id": "radio",
+          "label": "That its radio signals could be picked up",
+          "claim": "c-a-sputnik-radio"
+        },
+        {
+          "id": "us-plan",
+          "label": "That the United States had a satellite project of its own",
+          "claim": "c-a-sputnik-us-plan"
+        }
+      ],
+      "passages": [
+        {
+          "id": "tass",
+          "source": "nasa-sputnik-tass",
+          "nation": "Soviet Union",
+          "text": "The Soviet news agency reports that after much research work the first artificial satellite was launched on 4 October, as part of the International Geophysical Year programme. It gives the size, 58 centimetres across, and the weight, 83.6 kilograms, and says amateurs can hear its two radio transmitters.",
+          "author_id": "tass",
+          "author": "TASS, the Soviet news agency",
+          "written": "1957-10-05",
+          "kind": "primary",
+          "vantage": "took-part",
+          "purpose": "announce",
+          "purpose_note": "It is the official announcement of the launch, printed in Pravda the next day.",
+          "mentions": [
+            "date",
+            "igy",
+            "size",
+            "radio"
+          ]
+        },
+        {
+          "id": "whitehouse",
+          "source": "ike-statement",
+          "nation": "United States",
+          "text": "The White House sets out how the United States came to plan its own satellite for the International Geophysical Year, Project Vanguard. It congratulates the Soviet scientists and says the satellite work was kept apart from missile work so that science would come first.",
+          "author_id": "white-house",
+          "author": "President Eisenhower's White House",
+          "written": "1957-10-09",
+          "kind": "primary",
+          "vantage": "watched",
+          "purpose": "persuade",
+          "purpose_note": "It answers the Soviet launch by arguing that the American pace was chosen to put science first.",
+          "mentions": [
+            "igy",
+            "us-plan"
+          ]
+        },
+        {
+          "id": "bbc",
+          "source": "bbc-sputnik",
+          "nation": "United Kingdom",
+          "text": "A later BBC look back says the Soviet satellite went up on 4 October 1957, during the International Geophysical Year, when both the Soviet Union and the United States had promised satellites. It gives the weight as 83.5 kilograms and says some American experts worried about what the rocket could carry.",
+          "author_id": "bbc",
+          "author": "BBC News, On This Day",
+          "written": null,
+          "kind": "secondary",
+          "vantage": "later",
+          "purpose": "explain",
+          "purpose_note": "It is an anniversary page that retells the day for later readers.",
+          "mentions": [
+            "date",
+            "igy",
+            "size",
+            "us-plan"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a-gagarin",
+      "event": "e-gagarin",
+      "title": "Gagarin, April 1961",
+      "blurb": "One flight as told from Moscow, from Washington and, years later, by Europe's space agency.",
+      "points": [
+        {
+          "id": "date",
+          "label": "The day of the flight",
+          "claim": "c-e-gagarin-date"
+        },
+        {
+          "id": "vostok",
+          "label": "The name of the spacecraft",
+          "claim": "c-a-gagarin-vostok"
+        },
+        {
+          "id": "orbit",
+          "label": "That the flight went into orbit",
+          "claim": "c-a-gagarin-orbit"
+        },
+        {
+          "id": "safe",
+          "label": "That the cosmonaut got back safely",
+          "claim": "c-a-gagarin-safe"
+        }
+      ],
+      "passages": [
+        {
+          "id": "tass",
+          "source": "tass-vostok",
+          "nation": "Soviet Union",
+          "text": "Announcements on the day say that on 12 April a ship called Vostok was put into orbit round the Earth with Major Gagarin aboard. They give the orbit, the radio frequencies and the cosmonaut's messages that all is well, and last report that braking has started and the descent has begun.",
+          "author_id": "tass",
+          "author": "TASS, the Soviet news agency",
+          "written": "1961-04-12",
+          "kind": "primary",
+          "vantage": "took-part",
+          "purpose": "announce",
+          "purpose_note": "These are the news agency's bulletins put out while the flight was under way.",
+          "mentions": [
+            "date",
+            "vostok",
+            "orbit"
+          ]
+        },
+        {
+          "id": "kennedy",
+          "source": "jfk-gagarin",
+          "nation": "United States",
+          "text": "The President calls the Soviet orbiting of a man and return to the ground an outstanding technical feat, congratulates the Soviet scientists and engineers, and says exploring the solar system is an ambition all people share. He adds that the American Mercury programme aims the same way.",
+          "author_id": "kennedy",
+          "author": "President John F. Kennedy",
+          "written": "1961-04-12",
+          "kind": "primary",
+          "vantage": "watched",
+          "purpose": "commemorate",
+          "purpose_note": "It is a formal statement of congratulation issued the same day.",
+          "mentions": [
+            "orbit",
+            "safe"
+          ]
+        },
+        {
+          "id": "esa",
+          "source": "esa-vostok",
+          "nation": "Europe",
+          "text": "Fifty years on, Europe's space agency walks through the morning of 12 April 1961 hour by hour: Gagarin boards Vostok 1, lifts off, circles the Earth, leaves the capsule by ejection seat on the way down and lands safely under his own parachute.",
+          "author_id": "esa",
+          "author": "European Space Agency history pages",
+          "written": "2011-03-21",
+          "kind": "secondary",
+          "vantage": "later",
+          "purpose": "explain",
+          "purpose_note": "It is a timeline written for an anniversary to explain how the flight went.",
+          "mentions": [
+            "date",
+            "vostok",
+            "orbit",
+            "safe"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a-apollo",
+      "event": "e-apollo11",
+      "title": "Apollo 11, July 1969",
+      "blurb": "One landing as seen from the White House, from a radio telescope in Australia and from the Soviet side.",
+      "points": [
+        {
+          "id": "date",
+          "label": "The day of the landing",
+          "claim": "c-e-apollo11-date"
+        },
+        {
+          "id": "walkers",
+          "label": "Which two astronauts were on the surface",
+          "claim": "c-a-apollo-walkers"
+        },
+        {
+          "id": "place",
+          "label": "Where on the Moon they landed",
+          "claim": "c-a-apollo-place"
+        },
+        {
+          "id": "tv",
+          "label": "How many people watched on television",
+          "claim": "c-a-apollo-tv"
+        },
+        {
+          "id": "goal",
+          "label": "That it met Kennedy's goal",
+          "claim": "c-a-apollo-goal"
+        }
+      ],
+      "passages": [
+        {
+          "id": "nixon",
+          "source": "nixon-call",
+          "nation": "United States",
+          "text": "Speaking by telephone to Neil and Buzz at the Sea of Tranquility, the President tells them every American is proud and that people everywhere will join them, and hopes it inspires work for peace. Armstrong answers that they stand for peaceable nations as well as their own.",
+          "author_id": "nixon",
+          "author": "President Richard Nixon, by telephone",
+          "written": "1969-07-20",
+          "kind": "primary",
+          "vantage": "watched",
+          "purpose": "commemorate",
+          "purpose_note": "He called to honour the astronauts while they were still on the Moon.",
+          "mentions": [
+            "walkers",
+            "place"
+          ]
+        },
+        {
+          "id": "parkes",
+          "source": "parkes-apollo11",
+          "nation": "Australia",
+          "text": "An Australian radio astronomer's later report says Neil Armstrong took the first step just before one in the afternoon on Monday 21 July, Australian time, and that the Parkes telescope helped carry the pictures to some 600 million viewers. Armstrong and Aldrin had landed in the Sea of Tranquillity.",
+          "author_id": "sarkissian",
+          "author": "John Sarkissian, CSIRO Parkes Observatory",
+          "written": null,
+          "written_text": "October 2000",
+          "kind": "secondary",
+          "vantage": "later",
+          "purpose": "explain",
+          "purpose_note": "It is a refereed account of how the Australian dish supported the broadcast.",
+          "mentions": [
+            "date",
+            "walkers",
+            "place",
+            "tv"
+          ]
+        },
+        {
+          "id": "khrushchev",
+          "source": "sciam-khrushchev",
+          "nation": "Soviet Union, recalled",
+          "text": "Forty years later, the son of a former Soviet premier recalls watching from Ukraine with friends, pointing a small telescope at the Moon and seeing nothing. He says the Soviet press gave the flight of Armstrong and Aldrin little room. The interview opens by recalling Kennedy's promise of a landing.",
+          "author_id": "khrushchev",
+          "author": "Sergei Khrushchev, interviewed by Scientific American",
+          "written": "2009-07-16",
+          "kind": "secondary",
+          "vantage": "later",
+          "purpose": "explain",
+          "purpose_note": "He is explaining, decades on, what the event looked like from the Soviet side.",
+          "mentions": [
+            "walkers",
+            "goal"
+          ]
+        }
+      ]
+    }
+  ]
+}

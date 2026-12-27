@@ -1,0 +1,11 @@
+{
+  "id": "space-race",
+  "title": "The space race",
+  "status": "draft",
+  "status_label": "Draft until reviewed",
+  "version": 1,
+  "drafted": "2026-12-27",
+  "language": "en",
+  "nuance_window_years": 30,
+  "description": "Satellites, cosmonauts and astronauts, with the same milestones told by several nations side by side."
+}
