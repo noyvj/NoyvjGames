@@ -6,8 +6,8 @@ Findings live here; the dev logs were not appended to.
 
 | Area | QA-1 review | QA-2 bugs | QA-3 bloat | QA-4 load time |
 |---|---|---|---|---|
-| Scripts and test infrastructure | part (tests checked by tools, not read) | done | done (candidate below) | measured; little to cut without losing coverage |
-| Service worker and offline | done | done | done (little to cut) | measured only |
+| Scripts and test infrastructure | done (third pass, 2026-12-28) | done | done (candidate below) | measured; little to cut without losing coverage |
+| Service worker and offline | done | done | done (little to cut) | done (third pass, 2026-12-28) |
 | Planning docs and dev logs | done for live and design docs | done | done (moving files is an owner call) | done (nothing worth changing) |
 
 How the tests were checked: every suite run; a syntax check for tests with no assert, duplicate names and asserts that cannot fail; a tracer for `assert` lines that never execute (browser tests excluded); a lint for unused imports; a hash check for copied files. The thousands of test files were not read one by one.
@@ -52,3 +52,22 @@ Seen failing only under load, each passing when run alone (not loosened): canopy
 - Service worker first-visit cost: the worker precaches about 3 MB while the first game is still booting. A throttled comparison was inconclusive on a busy machine; re-measure when idle before changing anything.
 - `whats-new.html` downloads both dev logs whole (about 600 KB raw, 215 KB gzipped, renders in 0.3 s at 4x CPU throttle); they are append-only, so this only grows.
 - Game-owned, left for a game pass: Le Champ de Mots' Desktop stage overlaps itself at 360px; in a profile of Canopy, most of each render is the stakeholder panel recomputing `projected_value`, which is also why its long tests are slow.
+
+## Third pass (2026-12-28): QA-1 scripts and tests, QA-4 service worker
+
+QA-1:
+- The smoke harness repeated every newer game twice (a list entry, a generated request function and a branch), which is how merges left two `ENGINE_GAMES` lists. The list now comes from the folders in `games/` and the requests and steps from each `register.json`; `register_game.py` no longer edits the harness (1,778 to about 680 lines). Undersleep's `register.json` had 9 newer actions the copy lacked.
+- `shared/tests/test_no_duplicate_definitions.py` fails on a name, method, test or dict key defined twice in any script, backend or test file.
+- "A combined `app/tests scripts/tests shared/tests` run prints nothing": the run is over 40 minutes on a busy machine (mostly browser tests), and `-q` piped into `tail` shows nothing until the end, so a tool time limit leaves no output. pytest also took `app/` as its rootdir (because of `app/pyproject.toml`); a root `pytest.ini` fixes that and registers the `browser` marker. Use `python3 scripts/run-tests.py shared scripts app`, which runs them side by side.
+
+QA-4 (`sw.js`, SW 247):
+- Every `?v=...` address was stored as its own copy (the Warframe page adds 10 a visit) and carried over on each update. One copy per file now.
+- A file the site answers 404 or 410 for is dropped from the offline copy.
+- The update carry-over lists each cache once instead of looking up 3,400 files; page loads wait for it. Activation: 1.35 s before, 1.12 s after (busy machine, one run each).
+- The refresh behind a cached cross-origin answer is kept alive with `waitUntil`.
+- Offline, `achievements.html`, `terms.html`, `roadmap.html` and `whats-new.html` did not open, friends and leaderboards lacked `shared/social.js`, and the codex and source pages lacked 23 games' `sources.json`. Now precached (32 files; a test covers hub-linked pages). All 68 listed games booted offline before and after.
+- Precache: 3,419 entries (about 31 MB, 9.5 MB gzipped). Trimming it is HQ10, not done.
+
+Left alone:
+- `games/aftermath/index.html` registers the worker without `.catch`, so opening it offline logs an unhandled error (game code, another pass owned `games/`).
+- A downloaded game's lazy packs stay at the old version after an update until fetched online.
