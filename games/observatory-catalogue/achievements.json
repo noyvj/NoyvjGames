@@ -1,0 +1,50 @@
+{
+  "game": "observatory-catalogue",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Entry",
+      "description": "Solve your first survey."
+    },
+    {
+      "id": "five_solves",
+      "label": "Five Pages Filled",
+      "description": "Solve 5 surveys."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Whole Section",
+      "description": "Solve every survey in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Halfway through the Survey",
+      "description": "Solve 15 surveys."
+    },
+    {
+      "id": "all_solved",
+      "label": "The Sky Catalogue",
+      "description": "Solve all 30 surveys."
+    },
+    {
+      "id": "own_hands",
+      "label": "Sharp Eyes",
+      "description": "Solve 5 surveys without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Pass",
+      "description": "Open all three suggestion steps on one survey."
+    },
+    {
+      "id": "every_chapter",
+      "label": "Every Section Begun",
+      "description": "Finish a survey in every section."
+    },
+    {
+      "id": "two_chapters",
+      "label": "Two Full Sections",
+      "description": "Finish every survey in two sections."
+    }
+  ]
+}

@@ -1,0 +1,300 @@
+{
+  "name": "Night Plates",
+  "working_title": true,
+  "blurb": "Slide each night's sky plate into line with the first, then mark what moved and what flickers. 30 surveys, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#c4c9ff",
+  "bg": [
+    "#0d1022",
+    "#04050c"
+  ],
+  "status": "All folder milestones complete: slide each night's plate onto the first, then mark the wanderers and the flickering star (30 surveys, each proved to have exactly one answer, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "b2"
+    },
+    {
+      "action": "level",
+      "id": "e6"
+    },
+    {
+      "action": "move",
+      "do": "slide",
+      "night": 1,
+      "way": "left"
+    },
+    {
+      "action": "move",
+      "do": "slide",
+      "night": 1,
+      "way": "right"
+    },
+    {
+      "action": "move",
+      "do": "slide",
+      "night": 1,
+      "way": "up"
+    },
+    {
+      "action": "move",
+      "do": "slide",
+      "night": 1,
+      "way": "down"
+    },
+    {
+      "action": "move",
+      "do": "slide",
+      "night": 2,
+      "way": "left"
+    },
+    {
+      "action": "move",
+      "do": "slide",
+      "night": 2,
+      "way": "right"
+    },
+    {
+      "action": "move",
+      "do": "slide",
+      "night": 2,
+      "way": "up"
+    },
+    {
+      "action": "move",
+      "do": "slide",
+      "night": 2,
+      "way": "down"
+    },
+    {
+      "action": "move",
+      "do": "tag",
+      "night": 0,
+      "r": 1,
+      "c": 1,
+      "as": "A"
+    },
+    {
+      "action": "move",
+      "do": "tag",
+      "night": 0,
+      "r": 1,
+      "c": 2,
+      "as": "A"
+    },
+    {
+      "action": "move",
+      "do": "tag",
+      "night": 0,
+      "r": 1,
+      "c": 3,
+      "as": "A"
+    },
+    {
+      "action": "move",
+      "do": "tag",
+      "night": 0,
+      "r": 1,
+      "c": 4,
+      "as": "A"
+    },
+    {
+      "action": "move",
+      "do": "tag",
+      "night": 0,
+      "r": 2,
+      "c": 1,
+      "as": "A"
+    },
+    {
+      "action": "move",
+      "do": "tag",
+      "night": 0,
+      "r": 2,
+      "c": 2,
+      "as": "A"
+    },
+    {
+      "action": "move",
+      "do": "tag",
+      "night": 0,
+      "r": 2,
+      "c": 3,
+      "as": "A"
+    },
+    {
+      "action": "move",
+      "do": "tag",
+      "night": 0,
+      "r": 2,
+      "c": 4,
+      "as": "A"
+    },
+    {
+      "action": "move",
+      "do": "tag",
+      "night": 0,
+      "r": 3,
+      "c": 1,
+      "as": "A"
+    },
+    {
+      "action": "move",
+      "do": "tag",
+      "night": 0,
+      "r": 3,
+      "c": 2,
+      "as": "A"
+    },
+    {
+      "action": "move",
+      "do": "tag",
+      "night": 0,
+      "r": 3,
+      "c": 3,
+      "as": "A"
+    },
+    {
+      "action": "move",
+      "do": "tag",
+      "night": 0,
+      "r": 3,
+      "c": 4,
+      "as": "A"
+    },
+    {
+      "action": "move",
+      "do": "tag",
+      "night": 1,
+      "r": 1,
+      "c": 1,
+      "as": "A"
+    },
+    {
+      "action": "move",
+      "do": "tag",
+      "night": 1,
+      "r": 1,
+      "c": 2,
+      "as": "A"
+    },
+    {
+      "action": "move",
+      "do": "tag",
+      "night": 1,
+      "r": 1,
+      "c": 3,
+      "as": "A"
+    },
+    {
+      "action": "move",
+      "do": "tag",
+      "night": 1,
+      "r": 1,
+      "c": 4,
+      "as": "A"
+    },
+    {
+      "action": "move",
+      "do": "tag",
+      "night": 1,
+      "r": 2,
+      "c": 1,
+      "as": "A"
+    },
+    {
+      "action": "move",
+      "do": "tag",
+      "night": 1,
+      "r": 2,
+      "c": 2,
+      "as": "A"
+    },
+    {
+      "action": "move",
+      "do": "tag",
+      "night": 1,
+      "r": 2,
+      "c": 3,
+      "as": "A"
+    },
+    {
+      "action": "move",
+      "do": "tag",
+      "night": 1,
+      "r": 2,
+      "c": 4,
+      "as": "A"
+    },
+    {
+      "action": "move",
+      "do": "tag",
+      "night": 1,
+      "r": 3,
+      "c": 1,
+      "as": "A"
+    },
+    {
+      "action": "move",
+      "do": "tag",
+      "night": 1,
+      "r": 3,
+      "c": 2,
+      "as": "A"
+    },
+    {
+      "action": "move",
+      "do": "tag",
+      "night": 1,
+      "r": 3,
+      "c": 3,
+      "as": "A"
+    },
+    {
+      "action": "move",
+      "do": "tag",
+      "night": 1,
+      "r": 3,
+      "c": 4,
+      "as": "A"
+    }
+  ],
+  "smoke_steps": 300
+}
