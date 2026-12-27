@@ -1,0 +1,50 @@
+{
+  "game": "library-family",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Branch",
+      "description": "Solve your first family."
+    },
+    {
+      "id": "five_solves",
+      "label": "Five Hearths",
+      "description": "Solve 5 families."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Whole Grove",
+      "description": "Solve every family in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Half the Forest's Names",
+      "description": "Solve 15 families."
+    },
+    {
+      "id": "all_solved",
+      "label": "Every Name Remembered",
+      "description": "Solve all 30 families."
+    },
+    {
+      "id": "own_hands",
+      "label": "Long Memory",
+      "description": "Solve 5 families without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one family."
+    },
+    {
+      "id": "every_chapter",
+      "label": "Old and Young",
+      "description": "Finish a tree in every chapter."
+    },
+    {
+      "id": "two_chapters",
+      "label": "Two Groves",
+      "description": "Finish every tree in two chapters."
+    }
+  ]
+}
