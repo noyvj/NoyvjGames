@@ -267,9 +267,14 @@
     A.sound("tap");
   }
 
+  // The confirm dialog and the tutorial stay in the page, hidden, after their first use: only one that is showing takes the keys.
+  function covered() {
+    return Boolean(document.querySelector("#opening-screen, #confirm-dialog-overlay:not([hidden]), #tutorial-overlay:not([hidden])"));
+  }
+
   function onKey(e) {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
-    if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || document.querySelector("#confirm-dialog-overlay, #opening-screen, .tutorial-overlay")) return;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || covered()) return;
     var key = e.key.toLowerCase();
     if (replay) {
       if (key === "arrowright") { stopPlaying(); step(1); }

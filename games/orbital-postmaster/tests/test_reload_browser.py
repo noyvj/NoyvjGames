@@ -42,3 +42,27 @@ def test_no_narrow_touch_targets_in_settings_at_360(base):
             assert narrow == []
         finally:
             browser.close()
+
+
+def test_keys_still_work_after_a_confirm_dialog_has_closed(base):
+    """The dialog stays in the page, hidden, once it has been shown: that must not switch the keyboard off."""
+    with playwright.sync_playwright() as p:
+        browser, page = open_game(p, base)
+        try:
+            skip = page.locator("#tutorial-overlay button", has_text="Skip")
+            if skip.count() and skip.first.is_visible():
+                skip.first.click()
+            page.click("#idle-start-button")
+            stops = page.locator("#stop-list li.stop")
+            page.keyboard.press("1")
+            page.keyboard.press("1")
+            assert stops.count() == 3
+            page.click("#restart-button")
+            page.locator("#confirm-dialog-overlay").get_by_role("button", name="Cancel").click()
+            page.keyboard.press("u")
+            assert stops.count() == 2
+            page.keyboard.press("1")
+            assert stops.count() == 3
+            assert page.page_errors == []
+        finally:
+            browser.close()
