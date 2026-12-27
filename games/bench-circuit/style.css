@@ -1,0 +1,24 @@
+/* Circuit Bench: the shared dark-forest look (shared/workshop.css and bench.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+@import url("../../shared/bench.css");
+[hidden] { display: none !important; }
+.pegboard { position: relative; margin: 0 auto; }
+.pegboard .peg { fill: var(--ws-muted); }
+.pegboard .wire { stroke: var(--ws-accent); stroke-width: 5; stroke-linecap: round; }
+.pegboard .plate { stroke: var(--ws-text); stroke-width: 3; stroke-linecap: round; }
+.pegboard .plate.thick { stroke-width: 6; }
+.pegboard .body { fill: var(--ws-cell); stroke: var(--ws-text); stroke-width: 2; }
+.pegboard .part.live .body { fill: #ffd998; stroke: #7a4a06; }
+.pegboard .part.live.lamp, .pegboard .part.live.bell { filter: drop-shadow(0 0 6px #ffd998); }
+.pegboard .part.live text { fill: #1d1305; }
+.pegboard .part.contact.live text { fill: var(--ws-text); }
+.pegboard .symbol { stroke: var(--ws-muted); stroke-width: 2.5; }
+.pegboard .part.live .symbol { stroke: #7a4a06; }
+.pegboard .symbol-fill { fill: var(--ws-text); }
+.pegboard .burnt { stroke: var(--ws-bad); stroke-width: 2.5; fill: none; opacity: 0.6; }
+.pegboard button.gap { position: absolute; aspect-ratio: 1; min-width: 0; min-height: 0; padding: 0; transform: translate(-50%, -50%) rotate(45deg); background: transparent; border: 1px dashed var(--ws-line); border-radius: 6px; opacity: 1; }
+.pegboard button.gap.mark { outline: 3px dashed var(--ws-accent); border-color: var(--ws-accent); }
+.table-scroll { overflow-x: auto; }
+.bench-table tr.now { background: var(--ws-surface-2); }
+.tray button { flex: 1 1 8rem; font-size: 0.82rem; line-height: 1.25; }
+html[data-layout="pc"] .pegboard { max-width: calc((100vh - 370px) * var(--ratio)) !important; min-width: 15rem; }

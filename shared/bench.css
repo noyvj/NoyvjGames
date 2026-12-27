@@ -1,0 +1,14 @@
+/* What the bench puzzles add to the shared dark-forest look (shared/workshop.css): the workbench drawing area and small controls. */
+.bench-svg { display: block; width: 100%; height: auto; margin: 0 auto; background: var(--ws-surface-2); border: 1px solid var(--ws-line); border-radius: 0.6rem; }
+.bench-svg text { font: 700 13px system-ui, sans-serif; fill: var(--ws-text); }
+.rows { list-style: none; margin: 0.4rem 0; padding: 0; }
+.rows li { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--ws-line); padding: 0.35rem 0; }
+.bench-table { border-collapse: collapse; margin: 0.4rem 0; font-size: 0.85rem; max-width: 100%; }
+.bench-table th, .bench-table td { border: 1px solid var(--ws-line); padding: 0.2rem 0.45rem; text-align: left; }
+.ok-mark { color: var(--ws-good); font-weight: 700; }
+.no-mark { color: var(--ws-bad); font-weight: 700; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.4rem 0; }
+.cog-icon { width: 100%; height: auto; }
+.collection li:not(.got) .cog-icon { filter: grayscale(1); opacity: 0.25; }
+.done-card .cog-icon { width: 2.75rem; height: 2.75rem; }
+button.suggested, .suggested > button { outline: 3px dashed var(--ws-accent); outline-offset: 1px; }

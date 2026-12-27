@@ -1,0 +1,142 @@
+{
+  "name": "Circuit Bench",
+  "working_title": true,
+  "blurb": "Lay wire and sensor contacts on a peg board so lamps, motors and bells behave for every sensor setting. 30 boards, undo, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#f2bb66",
+  "bg": [
+    "#14241c",
+    "#06100c"
+  ],
+  "status": "All folder milestones complete: lay wire and sensor contacts so lamps, motors and bells behave (30 boards in five chapters including AND/OR, break contacts and motor reversing, each with a working plan, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "b3"
+    },
+    {
+      "action": "level",
+      "id": "c2"
+    },
+    {
+      "action": "level",
+      "id": "d6"
+    },
+    {
+      "action": "level",
+      "id": "e3"
+    },
+    {
+      "action": "level",
+      "id": "e6"
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "edge": "h-0-0",
+      "part": "wire"
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "edge": "h-0-1",
+      "part": "wire"
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "edge": "v-0-0",
+      "part": "wire"
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "edge": "v-0-1",
+      "part": "wire"
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "edge": "h-1-1",
+      "part": "wire"
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "edge": "v-1-0",
+      "part": "make-button"
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "edge": "h-2-0",
+      "part": "make-dark"
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "edge": "v-2-2",
+      "part": "break-button"
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "edge": "h-3-1",
+      "part": "make-warm"
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "edge": "v-1-2",
+      "part": "break-dark"
+    },
+    {
+      "action": "move",
+      "do": "take",
+      "edge": "h-0-0"
+    },
+    {
+      "action": "move",
+      "do": "take",
+      "edge": "v-0-1"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    }
+  ],
+  "smoke_steps": 300
+}
