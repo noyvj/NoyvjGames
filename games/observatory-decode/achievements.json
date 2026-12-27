@@ -1,0 +1,50 @@
+{
+  "game": "observatory-decode",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Message",
+      "description": "Solve your first loop."
+    },
+    {
+      "id": "five_solves",
+      "label": "Five Loops Closed",
+      "description": "Solve 5 loops."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Full Night",
+      "description": "Solve every loop in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Halfway round",
+      "description": "Solve 10 loops."
+    },
+    {
+      "id": "all_solved",
+      "label": "Nothing Left Unheard",
+      "description": "Solve all 20 loops."
+    },
+    {
+      "id": "own_hands",
+      "label": "Trained Ear",
+      "description": "Solve 5 loops without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Replay the Tape",
+      "description": "Open all three suggestion steps on one loop."
+    },
+    {
+      "id": "every_chapter",
+      "label": "Every Night Listened",
+      "description": "Close a loop on every night."
+    },
+    {
+      "id": "two_chapters",
+      "label": "Two Full Nights",
+      "description": "Close every loop on two nights."
+    }
+  ]
+}
