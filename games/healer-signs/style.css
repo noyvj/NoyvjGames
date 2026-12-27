@@ -1,0 +1,23 @@
+/* Fog Casebook: the shared dark-forest look (shared/workshop.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+.visitor { background: var(--ws-surface-2); border-radius: 0.5rem; padding: 0.5rem 0.75rem; }
+.signs { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.signs th, .signs td { text-align: left; padding: 0.25rem 0.35rem; border-bottom: 1px solid var(--ws-cell-line); }
+.signs th[scope="row"] { font-weight: 400; }
+.signs .shown-strongly { font-weight: 800; color: var(--ws-accent); }
+.signs .shown-faintly, .signs .shown-yes { font-weight: 700; }
+.signs .shown-not-at-all, .signs .shown-cannot-say { color: var(--ws-muted); }
+.signs tr.wrong { outline: 2px solid var(--ws-bad); outline-offset: -2px; }
+.tell { min-height: 44px; margin: 0.6rem 0; width: 100%; max-width: 20rem; font-weight: 700; }
+.casebook { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.5rem; }
+.ailment { border: 2px solid var(--ws-cell-line); border-radius: 0.5rem; padding: 0.5rem 0.6rem; background: var(--ws-cell); }
+.ailment strong { text-transform: capitalize; }
+.ailment.have { border-color: var(--ws-accent); }
+.ailment.not { opacity: 0.6; border-style: dashed; }
+.ailment.mark { outline: 3px dashed var(--ws-accent); outline-offset: 2px; }
+.ailment .facts { margin: 0.2rem 0; font-size: 0.9rem; }
+.ailment .hush { font-weight: 700; }
+.choices { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.choices button { min-height: 44px; flex: 1 1 6rem; }
+.choices button[aria-pressed="true"] { border: 3px solid var(--ws-accent); }

@@ -1,0 +1,65 @@
+{
+  "game": "healer-signs",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Visitor",
+      "description": "Solve your first case."
+    },
+    {
+      "id": "five_solves",
+      "label": "A Steady Manner",
+      "description": "Solve 5 cases."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Full Chapter",
+      "description": "Solve every case in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Half the Casebook",
+      "description": "Solve 10 cases."
+    },
+    {
+      "id": "all_solved",
+      "label": "Keeper of the Casebook",
+      "description": "Solve all 20 cases."
+    },
+    {
+      "id": "own_hands",
+      "label": "Trust My Own Eyes",
+      "description": "Solve 5 cases without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one case."
+    },
+    {
+      "id": "best_one",
+      "label": "Heard Properly",
+      "description": "Solve one case right the first time."
+    },
+    {
+      "id": "best_ten",
+      "label": "Few Questions",
+      "description": "Solve 10 cases right the first time."
+    },
+    {
+      "id": "best_all",
+      "label": "Never a Wrong Word",
+      "description": "Solve every case right the first time."
+    },
+    {
+      "id": "every_chapter",
+      "label": "All Kinds of Weather",
+      "description": "Solve a case in every chapter."
+    },
+    {
+      "id": "quiet_one",
+      "label": "The Quiet Sign",
+      "description": "Solve 5 cases where a sign can be hushed."
+    }
+  ]
+}
