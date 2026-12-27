@@ -1,6 +1,6 @@
 # Next TODO list (from the Round 4 ideas, started 2026-10-12)
 
-**Progress: 908/999 items checked off (90.9%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
+**Progress: 914/999 items checked off (91.5%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
 
 How it is built: one section per Round 4 section on the ideas sheet (`planning/IMPROVEMENT-IDEAS-ROUND-4.md`), in the sheet's order, ids `R4-<section code>-<number>`. Only ideas you answered "yes" to are items, with your note where you wrote one. A section that is not fully answered keeps its heading and ends with one item to add the rest once you have answered them. "No" answers are dropped (listed under the heading); "later" answers are parked in `planning/LATER.md`.
 
@@ -25,7 +25,7 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | PU. Signal: made for you | 5/6 | 83% | ████████░░ |
 | CHMG. Le Champ de Mots: minigame ideas by week | 4/5 | 80% | ████████░░ |
 | PH. Herd: made for you | 4/6 | 67% | ███████░░░ |
-| DP. Dream game puzzles | 24/66 | 36% | ████░░░░░░ |
+| DP. Dream game puzzles | 30/66 | 45% | █████░░░░░ |
 | Moved from the current list | 0/5 | 0% | ░░░░░░░░░░ |
 | AF. Aftermath: general ideas | 0/1 | 0% | ░░░░░░░░░░ |
 | HE. Herd: general ideas | 0/1 | 0% | ░░░░░░░░░░ |
@@ -54,7 +54,7 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | AU. Sound | 0/1 | 0% | ░░░░░░░░░░ |
 | Y8. Carried over: site search listing | 0/1 | 0% | ░░░░░░░░░░ |
 | **Done: 61 sections at 100%** (SO, PS, SOPC, SOMO, CA, CAPC, CAMO, GR, PG, GRPC, GRMO, TI, TIPC, TIMO, AFPC, AFMO, HEPC, HEMO, THPC, THMO, LOPC, LOMO, DRPC, DRMO, TEPC, TEMO, COPC, COMO, PN, CHPC, CHMO, SIPC, SIMO, PX, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, CLPC, CLMO, UNPC, UNMO, LLPC, LLMO, OCPC, OCMO, LGPC, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO, M) | 700/700 | 100% | ██████████ |
-| **All sections** | **908/999** | **90.9%** | █████████░ |
+| **All sections** | **914/999** | **91.5%** | █████████░ |
 
 <!-- PROGRESS-CHART:END -->
 
@@ -1560,12 +1560,12 @@ All 66 were marked yes on the "Dream game" round (ideas in `planning/DREAM-GAME-
 
 ### Farm and greenhouse (FA)
 
-- [ ] DP-FA-1: [SMALL] Crop rotation: plan which crop goes in which bed over seasons so the soil recovers. [Claude: not one game]
-- [ ] DP-FA-2: [SMALL] Watering paths: lay channels to reach every bed with limited pipe. [Claude: not one game]
-- [ ] DP-FA-3: [SMALL] Seed matching: pair seeds to beds by light, soil and season clues. [Claude: not one game]
-- [ ] DP-FA-4: [SMALL] Frost cover: place covers on beds so every tender plant is covered with the fewest sheets. [Claude: not one game]
-- [ ] DP-FA-5: [SMALL] Pollination: guide a few bees through flowers in an order that reaches all of them. [Claude: not one game]
-- [ ] DP-FA-6: [SMALL] Preserving: pack jars into a shelf so they fit and can be reached. [Claude: not one game]
+- [x] DP-FA-1: [SMALL] Crop rotation: plan which crop goes in which bed over seasons so the soil recovers. [Claude: not one game]
+- [x] DP-FA-2: [SMALL] Watering paths: lay channels to reach every bed with limited pipe. [Claude: not one game]
+- [x] DP-FA-3: [SMALL] Seed matching: pair seeds to beds by light, soil and season clues. [Claude: not one game]
+- [x] DP-FA-4: [SMALL] Frost cover: place covers on beds so every tender plant is covered with the fewest sheets. [Claude: not one game]
+- [x] DP-FA-5: [SMALL] Pollination: guide a few bees through flowers in an order that reaches all of them. [Claude: not one game]
+- [x] DP-FA-6: [SMALL] Preserving: pack jars into a shelf so they fit and can be reached. [Claude: not one game]
 
 ### Apothecary and kitchen (AP)
 
