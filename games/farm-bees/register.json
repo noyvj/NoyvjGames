@@ -1,0 +1,256 @@
+{
+  "name": "Bee Rounds",
+  "working_title": true,
+  "blurb": "Fly a few bees in straight lines so every flower gets one visit, in an order that works. 20 gardens, shortest rounds proved, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#f2d566",
+  "bg": [
+    "#14241c",
+    "#06100c"
+  ],
+  "status": "All folder milestones complete: fly one to three bees in straight lines so every flower is visited once, past hedges and flowers that wait for a partner's pollen (20 gardens in four chapters, each with a shortest round proved by a solver, suggestions that say when to undo, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "b3"
+    },
+    {
+      "action": "level",
+      "id": "d5"
+    },
+    {
+      "action": "move",
+      "do": "fly",
+      "bee": 0,
+      "r": 0,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "fly",
+      "bee": 0,
+      "r": 0,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "fly",
+      "bee": 0,
+      "r": 1,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "fly",
+      "bee": 0,
+      "r": 1,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "fly",
+      "bee": 0,
+      "r": 1,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "fly",
+      "bee": 0,
+      "r": 3,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "fly",
+      "bee": 0,
+      "r": 4,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "fly",
+      "bee": 0,
+      "r": 4,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "fly",
+      "bee": 0,
+      "r": 2,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "fly",
+      "bee": 0,
+      "r": 5,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "fly",
+      "bee": 0,
+      "r": 0,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "fly",
+      "bee": 0,
+      "r": 4,
+      "c": 5
+    },
+    {
+      "action": "move",
+      "do": "fly",
+      "bee": 0,
+      "r": 3,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "fly",
+      "bee": 0,
+      "r": 2,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "fly",
+      "bee": 1,
+      "r": 0,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "fly",
+      "bee": 1,
+      "r": 0,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "fly",
+      "bee": 1,
+      "r": 1,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "fly",
+      "bee": 1,
+      "r": 1,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "fly",
+      "bee": 1,
+      "r": 1,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "fly",
+      "bee": 1,
+      "r": 3,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "fly",
+      "bee": 1,
+      "r": 4,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "fly",
+      "bee": 1,
+      "r": 4,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "fly",
+      "bee": 1,
+      "r": 2,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "fly",
+      "bee": 1,
+      "r": 5,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "fly",
+      "bee": 1,
+      "r": 0,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "fly",
+      "bee": 1,
+      "r": 4,
+      "c": 5
+    },
+    {
+      "action": "move",
+      "do": "fly",
+      "bee": 1,
+      "r": 3,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "fly",
+      "bee": 1,
+      "r": 2,
+      "c": 4
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    }
+  ],
+  "smoke_steps": 300
+}
