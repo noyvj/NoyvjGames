@@ -175,7 +175,6 @@ html:not([data-level-effects="off"]) .level-box--spirit .spirit-line { animation
   .level-box--spirit .spirit-line { animation: none !important; }
 }
 
-.vault-title { margin: 0 0 0.4rem; font-size: 1.1rem; }
 .vault-summary, .vault-crews, .vault-note { margin: 0 0 0.5rem; font-size: 0.85rem; opacity: 0.92; }
 .vault-note:empty { display: none; }
 .vault-tree { margin-top: 0.4rem; }
@@ -448,20 +447,7 @@ html[data-reduced-motion="true"] .fire-mark { animation: none; }
 [data-reduced-motion="true"] .plot-tile.plot-fog { animation: none; }
 @media (prefers-reduced-motion: reduce) { .plot-tile.plot-fog { animation: none; } }
 
-/* ============================================================
-   Light theme (Y11b, 2026-09-27). shared/theme-light-games.css already
-   restyles the shared chrome (panels, buttons, inputs, HUD readouts);
-   these rules cover Canopy's own colours a contrast scan flagged, or that
-   vanish on a light panel: the recessed dark readouts and nameplates, the
-   plot-tile borders/selection/focus/hover/flood/mature rings and the
-   floating "+X" pop (all picked for a dark page), the (i) info toggle, the
-   feedback "selected" chip, the LED on every switch, faint low-opacity
-   captions, and the session-summary graph lines. Every rule is under
-   html[data-theme="light"], so the default dark theme is untouched. Colours
-   only: layout, icons and the redundant pattern/icon channel per plot state
-   (B9) are unchanged. Plot fill colours themselves (game.py's inline
-   gradient) are deliberately left alone: they carry the state, and each tile
-   still has its pattern overlay and its icon. */
+/* Light theme (Y11b): shared/theme-light-games.css restyles the shared chrome; these rules cover Canopy's own panels. */
 html[data-theme="light"] .hub-back-link { opacity: 1; color: #3a4468; }
 
 /* Recessed readouts and mounted nameplates: light, with a visible edge. */

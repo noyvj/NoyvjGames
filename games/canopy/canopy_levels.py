@@ -19,24 +19,9 @@ from canopy_worldvars import (
 )
 
 
-# ===========================================================================
-# GB batch 3 (2026-10-08): the level select (W-1) with Canopy's modes, and the
-# Seed Vault skill tree (W-3) with idle ranger crews.
-#
-#   * GB-13 Poacher Patrol, GB-15 Storm Front and GB-16 The Spirit's Walk are
-#     levels in `levels.json` (every fifth entry), not part of the base game.
-#     The four challenge runs from batch 2 are levels too (modes).
-#   * GB-10 Seed Vault and GB-26 ranger crews are ONE skill tree (`VAULT_TREE`),
-#     drawn by shared/skill-tree.js and validated/bought through
-#     shared/skill_tree.py. Seed points are earned from play (never bought,
-#     never random); perks are switched off during a challenge run so those
-#     stay comparable.
-# Same rules as batches 1 and 2: no RNG (hash picks), everything timed rides the
-# 1 s tick, new save keys written only when non-default and validated on load.
-# Meta-progress (levels done, bests, vault) survives Reset Session: it is kept
-# per browser in localStorage and mirrored into every save, and loading a save
-# merges it (more progress never gets lost).
-# ===========================================================================
+# Level select (W-1) and the Seed Vault (GB-10/GB-26, one skill tree with ranger crews). Levels are in levels.json.
+# No RNG, everything timed rides the 1 s tick, new save keys only when non-default. Meta-progress lives in this browser
+# and in every save; loading merges it, so progress is never lost. Perks are off during a challenge run.
 
 META_STORAGE_KEY = "canopy_meta_v1"
 LEVEL_MODE_POACHER = "poacher"

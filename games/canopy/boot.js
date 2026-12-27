@@ -369,25 +369,9 @@ async function main() {
     stakeholderPanel.scrollIntoView({ behavior: "smooth", block: "center" });
   });
 
-  // B16: arrow-key navigation across the plot grid (Enter/Space to
-  // act on the focused tile is already native <button> behavior, so
-  // there's nothing to add for that half). Plain JS for the same
-  // reason as the tooltip above -- pure focus-management, no game
-  // state. Reads the grid's real column count from the `data-cols`
-  // attribute game.py's render_grid() sets, rather than hardcoding it
-  // a second time here.
-  //
-  // UX-3 (2026-10-07): this used to listen on #plot-grid and only act
-  // when a tile was the focused element, but render_grid() rebuilds
-  // every tile each second (and on every click), which silently drops
-  // focus to <body>: so after clicking a plot, or one second after
-  // tabbing to one, the arrow keys did nothing. Now (a) the listener is
-  // on the document and starts from the focused tile, else the plot the
-  // keyboard/pointer last touched, else the selected plot (on the
-  // Desktop boot, where the page never scrolls, plot 0); and (b) a
-  // childList observer puts focus back on the same tile after every
-  // rebuild, so focus survives the tick. With no plot in play on the
-  // Classic page the arrows keep their normal job of scrolling it.
+  // B16/UX-3: arrow keys move between plots. render_grid() rebuilds every tile each second, so the listener sits on
+  // the document and starts from the focused tile, else the last one touched, else the selected plot (Desktop: plot 0),
+  // and an observer puts focus back after each rebuild. With no plot in play the arrows scroll the Classic page.
   // R4-CAPC-7: the Desktop boot lets every key be changed (desktop-keys.js); elsewhere a key is itself.
   const gameKey = (e) => (window.CanopyKeys ? window.CanopyKeys.canonical(e) : e.key);
   const ARROW_DELTA = {

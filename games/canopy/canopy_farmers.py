@@ -38,7 +38,6 @@ FARMERS = (
         "checks": ("corridor", "flowers", "path"),
     },
 )
-FARM_IDS = tuple(farmer["id"] for farmer in FARMERS)
 COLS = 6
 PLANS_KEY = "farm_plans"  # browser storage (grove): {farmer id: {square: plant}}
 SUITED_KEY = "farm_suited"  # farmers whose whole checklist has been met once

@@ -1,28 +1,6 @@
 /*
- * Canopy — settings panel: text-scale + reduced-motion toggle.
- *
- * Deliberately independent of Pyodide entirely, same discipline Continuum's
- * Phase 5 accessibility.js already established (see games/continuum/
- * CLAUDE.md's Phase 5 build notes) -- this file has no Python dependency,
- * so the panel works even if game.py never boots, and it's wired up before
- * game.py's own <script> runs.
- *
- * Consolidates text-scale (A-/A/A+, same clamp/step shape as Continuum's
- * control) and a reduced-motion checkbox into one panel, per
- * planning/TODO.md's "per-game settings panel" site-wide goal (origin A9).
- * Deliberately NO sound toggle -- this hub has no audio system built
- * anywhere yet (see planning/LATER.md's "what can you actually do with
- * audio" standing question), so a sound control here would control
- * nothing real.
- *
- * Both settings are browser-level UI preferences, not game state -- same
- * category champ-de-mots' ACCENT_SENSITIVE toggle and Continuum's own
- * text-scale/view-mode settings already established for this hub (see
- * Continuum's K15 build note): persisted to localStorage so they survive a
- * reload, but deliberately never touching get_state()/load_state(), since
- * a save code is meant to be portable across devices/browsers and a local
- * browser's accessibility preference shouldn't silently override another
- * device's.
+ * Canopy settings panel: text scale and reduced motion. No Pyodide dependency, so it works even if game.py never
+ * boots. Both are browser preferences kept in localStorage, never part of a save.
  */
 // B30: purely decorative seasonal tint on the backdrop, keyed off the
 // real calendar month (northern-hemisphere meteorological seasons). Only

@@ -1,11 +1,5 @@
 /* Canopy styles, part 1 of 4: text scale, plot tiles and states, stats, legend, info toggles and the forest-hero page shell. Loaded in order by index.html: style-1-base.css, style-2-visuals.css, style-3-features.css, then style.css. */
-/* Settings panel: text scaling. settings.js sets --text-scale on the root
-   element and persists it to localStorage; every font-size in this file is
-   already in rem (confirmed by grep before relying on this), so scaling
-   the root font-size scales the whole game uniformly with zero other
-   changes -- same approach Continuum's Phase 5 accessibility.js already
-   established (see games/continuum/CLAUDE.md). Default 1 here means a page
-   that never runs settings.js still renders at exactly today's size. */
+/* Text scaling: settings.js sets --text-scale on the root; every font size here is in rem. */
 :root {
   --text-scale: 1;
 }
@@ -150,21 +144,7 @@ h1 {
   100% { box-shadow: 0 0 0 0 rgba(139, 195, 74, 0); filter: brightness(1); }
 }
 
-/* B9 (colorblind-safety, planning/TODO.md's per-game Canopy section): a
-   pattern overlay per plot state, independent of hue, on top of
-   game.py's inline gradient `backgroundColor`. Preserved/Recovered
-   already share the same green gradient function (plot_display_color())
-   at any given maturity, so hue alone can't tell them apart even for
-   full-color vision at a glance -- these patterns plus each state's own
-   icon (STATE_ICON, now including Bare) are the redundant, non-color
-   channel. Not a straight Okabe-Ito hue swap (Continuum's own audit
-   note's method) because there's no discrete red/green confusion *pair*
-   here to re-pick -- these are continuous brown-to-green gradients, so
-   the fix is redundant coding (pattern + icon) rather than a different
-   palette. Kept faint (low opacity) so it reads as texture, not noise,
-   and never obscures the wildlife icon/tooltip/value-pop layered above
-   it (z-index order relies on later-declared rules winning, same stack
-   context via `position: relative`). */
+/* B9 colorblind safety: a pattern per plot state, independent of hue, over game.py's inline background colour. */
 .plot-tile::before {
   content: "";
   position: absolute;
@@ -527,19 +507,7 @@ button.secondary:disabled {
   text-decoration: underline;
 }
 
-/* Icon labels — pure CSS, no markup/game.py change. Canopy has no
-   repeated-per-instance label pattern the way SOL repeats labels across
-   parallel planet panels (this game has one shared #plot-grid and one
-   set of stat/panel elements, not N copies), so these are plain per-id
-   or per-class rules rather than SOL's [id$="..."] attribute-suffix
-   selectors. Breaks up the plain-text stat/panel rows — income figures,
-   the stakeholder request, the action buttons, the feedback prompt —
-   with a small icon per concept, so "what kind of thing is this row" no
-   longer requires reading the label text first. Deliberately does not
-   touch the plot-tile emoji/colors (STATE_ICON in game.py, and the
-   .plot-preserved/.plot-bare/.plot-replanting/.plot-recovered/
-   .plot-has-wildlife rules above) — those are already this game's core
-   iconographic layer. */
+/* Icon labels, pure CSS: no markup or game.py change. */
 #income-display::before {
   content: "💰 ";
 }
@@ -636,13 +604,7 @@ button.secondary:disabled {
   content: "📨 ";
 }
 
-/* Legend entries mirror the plot-tile state icons (STATE_ICON in
-   game.py: preserved/replanting/recovered already carry an emoji, bare
-   carries none) in their fixed render order — preserved, bare,
-   replanting, recovered — so the legend key itself becomes iconographic
-   instead of just a color swatch plus a word. Bare gets its own icon
-   here (an axe, echoing #clear-button) since the plot tile itself
-   intentionally shows no icon for that state. */
+/* Legend icons mirror STATE_ICON (game.py) in the fixed legend order: preserved, bare (none), replanting, recovered. */
 .legend-item:nth-of-type(1)::before {
   content: "🌲 ";
 }
@@ -659,15 +621,7 @@ button.secondary:disabled {
   content: "🌳 ";
 }
 
-/* Info toggles — plain <details>/<summary>, zero JS. For a mechanic that
-   isn't self-explanatory from its label alone (why did clearing get
-   worse over time? what does that wildlife icon mean?), a small "ⓘ"
-   disclosure sits next to the label; clicking it reveals a short plain-
-   language explanation, collapsed by default so it never competes with
-   the numbers for attention. Native <details> handles open/closed state
-   entirely in the browser — no proxy, no event handler, no game.py
-   involvement at all. Verbatim copy of SOL's block (games/sol/style.css)
-   — same violet-tinted glass-panel palette this game already uses. */
+/* Info toggles: a plain <details> "i" beside a mechanic whose label does not explain itself. */
 .info-toggle {
   display: inline-block;
   margin-left: 0.4rem;

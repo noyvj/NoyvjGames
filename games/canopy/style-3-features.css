@@ -1,16 +1,5 @@
 /* Canopy styles, part 3 of 4: toasts, the session summary, Highland and Wetland regions, achievements, motion and the first feature batches (golden seedling, tend, Heart Tree, almanac ...). Loaded in order by index.html: style-1-base.css, style-2-visuals.css, style-3-features.css, then style.css. */
-/* ============================================================
-   Mobile docked stats + legend (B15, planning/TODO.md). Same
-   shared/mobile-dock.js mechanism #action-panel already uses, applied to
-   #mobile-info-dock (the wrapper around #stats + .legend in index.html)
-   so both panels move together as one unit. Unlike #action-panel --
-   which a player needs open at all times to act on a selected plot --
-   stats/legend are reference info the player *checks*, not something
-   they act through every click, so this collapses behind one toggle
-   button by default rather than permanently occupying screen space on
-   top of the already-docked action panel. Desktop (`.mobile-info-dock`
-   with no `.mobile-docked` class) is untouched: the toggle is hidden and
-   #stats/.legend render exactly as any other `.section` in normal flow. */
+/* Mobile docked stats + legend (B15): #mobile-info-dock uses the same shared/mobile-dock.js as the action panel. */
 .mobile-info-dock-toggle {
   display: none;
 }
@@ -69,15 +58,7 @@
    the existing `.section` glass treatment (achievements-panel carries
    both classes in index.html); this just styles the per-achievement
    cards, the hub-dashboard link, and the unlock toast. */
-/* :not([hidden]), not a bare class selector -- an author-stylesheet
-   `display` declaration always beats the browser's own `[hidden] {
-   display: none }` UA rule regardless of selector specificity (origin
-   order, not specificity, decides between UA and author rules), so a
-   bare `.achievements-panel { display: flex }` would silently defeat
-   `panel.hidden = true` and leave an empty glass-panel box visible
-   before Python ever populates or re-hides it. Found live in a real
-   browser while verifying the B1 session-summary panel below, which had
-   the identical bug -- fixed both here rather than just the new one. */
+/* Written as :not([hidden]): an author `display` beats the browser's [hidden] rule whatever the specificity. */
 .achievements-panel:not([hidden]) {
   display: flex;
   flex-direction: column;
@@ -291,14 +272,7 @@
   text-decoration: underline;
 }
 
-/* Unlock toast: fixed near the top of the viewport so it's visible
-   regardless of scroll position (including while #action-panel is
-   mobile-docked at the bottom), auto-hidden by game.py's own timeout
-   after ACHIEVEMENT_TOAST_DURATION_MS. Hidden by default via the
-   `hidden` attribute in index.html; game.py also explicitly sets
-   `.hidden = True` in setup() since -- unlike every panel here -- it's
-   otherwise only ever touched by the show/hide calls themselves, never
-   re-derived on every render(). */
+/* Unlock toast: fixed near the top so it shows while the action panel is docked; game.py hides it on a timer. */
 .achievement-toast {
   position: fixed;
   top: 12px;
@@ -376,19 +350,7 @@
   cursor: pointer;
 }
 
-/* Reduced-motion override: a manual, persisted toggle independent of the
-   OS-level `prefers-reduced-motion` media query already gating several
-   animations in this file (wildlife-flutter, plot-sparkle, value-pop-float,
-   stakeholder-badge-pulse, forest-visual-sway). Rather than duplicating
-   every individual @keyframes/animation/transition rule with a second
-   selector, this one blanket rule (applied only when settings.js sets the
-   attribute) collapses every animation/transition on the page to
-   effectively instant -- the same standard "force-disable" pattern used
-   site-wide for this kind of manual override, and strictly additive to the
-   existing media-query-gated rules elsewhere in this file (an OS-level
-   reduced-motion user gets the same effect either way; this just also
-   covers a player whose OS setting is untouched but who wants motion off
-   in-game). */
+/* Reduced motion: a saved toggle beside the OS media query, which already gates the animations in this file. */
 html[data-reduced-motion="true"] *,
 html[data-reduced-motion="true"] *::before,
 html[data-reduced-motion="true"] *::after {

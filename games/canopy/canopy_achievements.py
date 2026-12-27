@@ -19,26 +19,9 @@ from canopy_worldvars import (
 )
 
 
-# ===========================================================================
-# Achievements (planning/ACHIEVEMENTS-SYSTEM-DESIGN.md) — SOL is the
-# reference integration for the hub-wide achievements framework; this is
-# Canopy's own catalog, grounded in its actual mechanics (plot management,
-# soil degradation, biodiversity, stakeholder relations, income vs.
-# standing-value playstyle) rather than generic filler.
-# ===========================================================================
-#
-# Every achievement's earned status is a pure function of state that
-# already exists elsewhere in this module, recomputed fresh on every call
-# — never a separately hand-maintained "earned" flag ("derive, don't
-# track", same discipline SOL's own achievements follow). Five checks
-# genuinely needed new tracked state (see the module-level declarations
-# above, `total_replants` through `community_relations_min_ever`) because
-# the thing they measure ("this ever happened") isn't recoverable from
-# state that only reflects the *current* moment — e.g. a plot's
-# biodiversity resets to 0 the instant it's cleared, so "has any plot ever
-# shown wildlife" has no live signal to read without `plots_with_wildlife_
-# ever`. Every other check below reads plots/total_income/community_
-# relations directly.
+# Achievements (planning/ACHIEVEMENTS-SYSTEM-DESIGN.md). Each check is derived from state the game already holds, never
+# a separate "earned" flag; the few "this ever happened" facts have their own counters (total_replants through
+# community_relations_min_ever), because current state cannot show them.
 ACHIEVEMENTS_FILENAME = "achievements.json"
 
 
@@ -236,8 +219,6 @@ def achievements_summary():
         )
     return summary
 
-
-_toast_hide_proxy = None
 
 ACHIEVEMENT_TOAST_DURATION_MS = 4000
 
