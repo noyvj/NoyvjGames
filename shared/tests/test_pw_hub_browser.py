@@ -33,3 +33,18 @@ def test_low_energy_shelf_lists_calm_games_and_hides(harness):
     h.page.reload()
     h.page.wait_for_selector("#pw-greeting-text")
     assert h.page.query_selector("#pw-hub .pw-shelf") is None
+
+
+def test_long_night_route_has_three_different_stops_and_no_timer(harness):
+    h = open_hub(harness, init=["localStorage.setItem('last-played:canopy', String(Date.now()))"])
+    h.page.click("#pw-hub [data-pick=route]")
+    stops = h.page.eval_on_selector_all(".pw-route li", "els => els.map(e => e.textContent)")
+    assert [s.split(":")[0] for s in stops] == ["Calm", "Thinking", "Building"]
+    first = h.page.eval_on_selector_all(".pw-route a", "els => els.map(a => a.getAttribute('href'))")
+    assert len(set(first)) == 3
+    assert "games/canopy/index.html" != first[0]          # already played, so it is not the first calm stop
+    h.page.click(".pw-answer button")
+    assert h.page.eval_on_selector_all(".pw-route a", "els => els.map(a => a.getAttribute('href'))") != first
+    h.page.click("#pw-hub [data-pick=route]")
+    assert h.page.query_selector(".pw-route") is None
+    assert overflow(h.page) <= 0 and not h.errors

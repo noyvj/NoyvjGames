@@ -4,6 +4,7 @@
  * "noyvj-extras:pw-*"):
  *   greeting  R4-PW-18: a friendly line by the time of day, never about how often or how long you play
  *   shelf     R4-PW-17: the low-energy shelf, one row of games you can play half asleep
+ *   picks     R4-PW-7: a three-stop route for a long night (one calm, one thinking, one building)
  * Nothing is timed, nothing counts days, and nothing is sent anywhere.
  */
 (function () {
@@ -29,7 +30,79 @@
 
   const host = () => document.getElementById("pw-hub");
   const sections = {};
-  const ORDER = ["greeting", "shelf"];
+  const ORDER = ["greeting", "picks", "shelf"];
+
+  // The kinds of stop on a long-night route. A game only counts if the lobby lists it.
+  const THINKING = ["signal", "lexis", "logic-gates", "rule-finder", "mirror-lab", "picture-grid", "constellations",
+    "saboteur-puzzle", "evidence-hunt", "station-medic", "query-the-archive", "pattern-match", "repair-the-ships-code",
+    "reaction-bench", "radio-decode", "hull-repair", "robot-script", "zero-g-shift", "slingshot", "night-cameras",
+    "memory-archivist", "orbit-maths", "keep-talking"];
+  const BUILDING = ["sol", "canopy", "grid", "tide", "loop", "continuum", "trade-empire", "herd", "thaw",
+    "derelict-garden", "water-works", "housing-board", "circuit-playground", "space-museum", "binary-bakery",
+    "shared-station", "food-bank", "pocket-bazaar", "last-line"];
+
+  const playedAt = (slug) => { try { return Number(localStorage.getItem("last-played:" + slug)) || 0; } catch (e) { return 0; } };
+
+  // Games you have not opened here come first, then the ones left longest.
+  const freshFirst = (list) => list.slice().sort((a, b) => playedAt(a.slug) - playedAt(b.slug));
+
+  /** Three stops: one calm, one thinking, one building. `turn` steps to another choice of each. */
+  function routeFor(list, calm, turn) {
+    const used = new Set();
+    return [["Calm", calm], ["Thinking", THINKING], ["Building", BUILDING]].map(([kind, slugs]) => {
+      const choices = freshFirst(list.filter((g) => slugs.indexOf(g.slug) >= 0 && !used.has(g.slug)));
+      if (!choices.length) return null;
+      const game = choices[(turn || 0) % choices.length];
+      used.add(game.slug);
+      return { kind, game };
+    }).filter(Boolean);
+  }
+
+  let routeTurn = 0;
+  let openPick = null;
+
+  function routePanel(area) {
+    area.textContent = "";
+    const stops = routeFor(cards(), calmSlugs(), routeTurn);
+    if (!stops.length) { area.appendChild(pw.el("p", {}, "The game list could not be read just now.")); return; }
+    area.appendChild(pw.el("p", { class: "pw-note" }, "A route for a long night. No timers: stay as long as each stop is good."));
+    const list = pw.el("ol", { class: "pw-route" });
+    stops.forEach((stop) => {
+      const item = pw.el("li");
+      item.append(pw.el("strong", {}, `${stop.kind}: `), pw.el("a", { href: stop.game.href }, stop.game.name));
+      list.appendChild(item);
+    });
+    area.appendChild(list);
+    const another = pw.el("button", { type: "button" }, "Another route");
+    another.addEventListener("click", () => { routeTurn += 1; routePanel(area); area.querySelector("button").focus(); });
+    area.appendChild(another);
+  }
+
+  // The quick-pick buttons. Pressing one opens its answer under the row; pressing it again closes it.
+  const PICKS = [["route", "Plan a long night", routePanel]];
+
+  function picks() {
+    if (!pw.get("picks", true)) return place("picks", null);
+    const section = pw.el("div", { class: "pw-picks" });
+    const row = pw.el("div", { class: "pw-actions" });
+    const area = pw.el("div", { class: "pw-answer", "aria-live": "polite" });
+    PICKS.forEach(([name, label, fill]) => {
+      const button = pw.el("button", { type: "button", "aria-expanded": "false", "data-pick": name }, label);
+      button.addEventListener("click", () => {
+        const open = openPick !== name;
+        openPick = open ? name : null;
+        row.querySelectorAll("button[data-pick]").forEach((other) => other.setAttribute("aria-expanded", String(other === button && open)));
+        if (open) fill(area); else area.textContent = "";
+      });
+      row.appendChild(button);
+    });
+    const off = pw.el("button", { type: "button", class: "pw-quiet", "aria-label": "Hide these quick picks" }, "Hide");
+    off.addEventListener("click", () => { pw.set("picks", false); picks(); });
+    row.appendChild(off);
+    section.append(row, area);
+    openPick = null;
+    place("picks", section);
+  }
 
   // Puts a section into the strip (or takes it out), keeping the fixed order.
   function place(name, node) {
@@ -98,9 +171,10 @@
 
   function render() {
     greeting();
+    picks();
     shelf();
   }
 
-  window.HubPW = { render, place, greetingFor, cards, block, calmSlugs };
+  window.HubPW = { render, place, greetingFor, cards, block, calmSlugs, routeFor };
   pw.ready(render);
 })();
