@@ -107,8 +107,10 @@ def speeds(speed, state):
     out = []
     for sid in belt.SPEEDS:
         ms = belt.limit_ms(shift_id, sid)
-        clock = "%g seconds a parcel on this card" % (ms / 1000.0) if ms else "no time limit"
-        out.append({"id": sid, "word": belt.SPEED_WORDS[sid], "note": "%s %s" % (belt.SPEED_NOTES[sid], clock.capitalize() + "."), "current": sid == speed})
+        note = belt.SPEED_NOTES[sid]
+        if ms:
+            note += " %g seconds a parcel on this card." % (ms / 1000.0)
+        out.append({"id": sid, "word": belt.SPEED_WORDS[sid], "note": note, "current": sid == speed})
     return out
 
 

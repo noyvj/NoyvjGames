@@ -8,8 +8,9 @@ import parcels
 _BODIES = {
     # a round tin
     "food": '<rect x="38" y="30" width="84" height="72" rx="30" fill="#e8c98f"/><rect x="38" y="52" width="84" height="28" fill="#f7ecd2"/>',
-    # a square crate with braces
-    "parts": '<rect x="36" y="28" width="88" height="76" rx="4" fill="#b9c4d0"/><path d="M40 32 L120 100 M120 32 L40 100" stroke="#7d8b9c" stroke-width="6"/>',
+    # a square crate with bolted corners
+    "parts": ('<rect x="36" y="28" width="88" height="76" rx="4" fill="#b9c4d0"/><rect x="46" y="38" width="68" height="56" fill="none" stroke="#7d8b9c" stroke-width="4"/>'
+              '<g fill="#566476"><circle cx="41" cy="33" r="3.5"/><circle cx="119" cy="33" r="3.5"/><circle cx="41" cy="99" r="3.5"/><circle cx="119" cy="99" r="3.5"/></g>'),
     # a flat envelope
     "mail": '<rect x="26" y="38" width="108" height="62" rx="6" fill="#efe8da"/><path d="M28 42 L80 76 L132 42" fill="none" stroke="#a89c86" stroke-width="4"/>',
     # a tied pouch
