@@ -725,3 +725,15 @@ Recommended: yes. It is just as fresh and uses far less data. A test currently r
 
 Recommended: yes.
 
+### HQ12. Twelve dream-game puzzles are built (six for the builder's workshop, six for the sawmill) but are not listed on the hub. Will you try a few and say whether to list them?
+
+Recommended: yes, try them after your next push at `games/workshop-joinery/` and `games/sawmill-stack/` (the other folders start with the same two words). List them only if the feel is right, since the dream game will reuse them.
+
+### HQ13. Two of the dream-game puzzles (Floor Plan's big houses and Forest Survey's biggest woods) have squares a bit small for a finger on a narrow phone. Is that acceptable?
+
+Recommended: yes, they are still tappable and shrinking the puzzles would lose the harder levels.
+
+### HQ14. In the sawmill's Grain Reading puzzle, each face is also described in words under the picture, which helps screen readers but makes it easier. Keep the words always shown?
+
+Recommended: no, show them only when a "describe pictures" setting is on.
+

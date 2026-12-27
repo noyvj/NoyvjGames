@@ -1,6 +1,6 @@
 # Next TODO list (from the Round 4 ideas, started 2026-10-12)
 
-**Progress: 852/998 items checked off (85.4%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
+**Progress: 864/998 items checked off (86.6%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
 
 How it is built: one section per Round 4 section on the ideas sheet (`planning/IMPROVEMENT-IDEAS-ROUND-4.md`), in the sheet's order, ids `R4-<section code>-<number>`. Only ideas you answered "yes" to are items, with your note where you wrote one. A section that is not fully answered keeps its heading and ends with one item to add the rest once you have answered them. "No" answers are dropped (listed under the heading); "later" answers are parked in `planning/LATER.md`.
 
@@ -25,7 +25,7 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | CHMG. Le Champ de Mots: minigame ideas by week | 4/5 | 80% | ████████░░ |
 | PH. Herd: made for you | 4/6 | 67% | ███████░░░ |
 | M. Five new game concepts | 1/5 | 20% | ██░░░░░░░░ |
-| DP. Dream game puzzles | 0/66 | 0% | ░░░░░░░░░░ |
+| DP. Dream game puzzles | 12/66 | 18% | ██░░░░░░░░ |
 | PW. Whole site: made for you | 0/29 | 0% | ░░░░░░░░░░ |
 | Moved from the current list | 0/5 | 0% | ░░░░░░░░░░ |
 | AF. Aftermath: general ideas | 0/1 | 0% | ░░░░░░░░░░ |
@@ -55,7 +55,7 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | AU. Sound | 0/1 | 0% | ░░░░░░░░░░ |
 | Y8. Carried over: site search listing | 0/1 | 0% | ░░░░░░░░░░ |
 | **Done: 60 sections at 100%** (SO, PS, SOPC, SOMO, CA, CAPC, CAMO, GR, PG, GRPC, GRMO, TI, TIPC, TIMO, AFPC, AFMO, HEPC, HEMO, THPC, THMO, LOPC, LOMO, DRPC, DRMO, TEPC, TEMO, COPC, COMO, PN, CHPC, CHMO, SIPC, SIMO, PX, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, CLPC, CLMO, UNPC, UNMO, LLPC, LLMO, OCPC, OCMO, LGPC, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 695/695 | 100% | ██████████ |
-| **All sections** | **852/998** | **85.4%** | █████████░ |
+| **All sections** | **864/998** | **86.6%** | █████████░ |
 
 <!-- PROGRESS-CHART:END -->
 
@@ -1515,21 +1515,21 @@ All 66 were marked yes on the "Dream game" round (ideas in `planning/DREAM-GAME-
 
 ### Builder's workshop (BU)
 
-- [ ] DP-BU-1: [SMALL] Joinery: fit differently shaped timber pieces into a frame outline with no gaps; each solved frame unlocks a new building type. [Claude: not one game]
-- [ ] DP-BU-2: [SMALL] Blueprint balance: place beams so the load on every support stays under its limit; a good result gives sturdier buildings. [Claude: not one game]
-- [ ] DP-BU-3: [SMALL] Cut list: cut planks from a log to fill a list of orders with the least waste. [Claude: not one game]
-- [ ] DP-BU-4: [SMALL] Scaffold climb: build a path of plank pieces from the ground to a roof gap within a fixed number of planks. [Claude: not one game]
-- [ ] DP-BU-5: [SMALL] Tool tidy: sort tools into a rack by size and use so everything fits; a tidy rack makes building faster. [Claude: not one game]
-- [ ] DP-BU-6: [BIG] Floor plan puzzle: lay out rooms inside a building outline so every room touches the doors and light it needs. [Claude: not one game]
+- [x] DP-BU-1: [SMALL] Joinery: fit differently shaped timber pieces into a frame outline with no gaps; each solved frame unlocks a new building type. [Claude: not one game]
+- [x] DP-BU-2: [SMALL] Blueprint balance: place beams so the load on every support stays under its limit; a good result gives sturdier buildings. [Claude: not one game]
+- [x] DP-BU-3: [SMALL] Cut list: cut planks from a log to fill a list of orders with the least waste. [Claude: not one game]
+- [x] DP-BU-4: [SMALL] Scaffold climb: build a path of plank pieces from the ground to a roof gap within a fixed number of planks. [Claude: not one game]
+- [x] DP-BU-5: [SMALL] Tool tidy: sort tools into a rack by size and use so everything fits; a tidy rack makes building faster. [Claude: not one game]
+- [x] DP-BU-6: [BIG] Floor plan puzzle: lay out rooms inside a building outline so every room touches the doors and light it needs. [Claude: not one game]
 
 ### Sawmill and woodcutters (SA)
 
-- [ ] DP-SA-1: [SMALL] Log stack: stack uneven logs so the pile does not tip, using a simple balance rule. [Claude: not one game]
-- [ ] DP-SA-2: [SMALL] Grain reading: match a cut's ring pattern to the right tool and angle. [Claude: not one game]
-- [ ] DP-SA-3: [SMALL] Sorting belt: route logs by type on a short conveyor with switches. [Claude: not one game]
-- [ ] DP-SA-4: [SMALL] Replanting map: choose where to replant so the forest edge keeps a clear path to the cabin. [Claude: not one game]
-- [ ] DP-SA-5: [SMALL] Sharpening: line up a blade's angle by feel (a dial and a visible sparks gauge, no timer). [Claude: not one game]
-- [ ] DP-SA-6: [BIG] Forest survey: reveal and mark trees on a fog grid using clues from neighbouring counts (a minesweeper-like deduction). [Claude: not one game]
+- [x] DP-SA-1: [SMALL] Log stack: stack uneven logs so the pile does not tip, using a simple balance rule. [Claude: not one game]
+- [x] DP-SA-2: [SMALL] Grain reading: match a cut's ring pattern to the right tool and angle. [Claude: not one game]
+- [x] DP-SA-3: [SMALL] Sorting belt: route logs by type on a short conveyor with switches. [Claude: not one game]
+- [x] DP-SA-4: [SMALL] Replanting map: choose where to replant so the forest edge keeps a clear path to the cabin. [Claude: not one game]
+- [x] DP-SA-5: [SMALL] Sharpening: line up a blade's angle by feel (a dial and a visible sparks gauge, no timer). [Claude: not one game]
+- [x] DP-SA-6: [BIG] Forest survey: reveal and mark trees on a fog grid using clues from neighbouring counts (a minesweeper-like deduction). [Claude: not one game]
 
 ### Mine and bunker (MI)
 
