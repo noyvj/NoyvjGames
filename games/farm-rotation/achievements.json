@@ -1,0 +1,55 @@
+{
+ "game": "farm-rotation",
+ "achievements": [
+  {
+   "id": "first_solve",
+   "label": "First Sowing",
+   "description": "Solve your first plan."
+  },
+  {
+   "id": "five_solves",
+   "label": "Field Hand",
+   "description": "Solve 5 plans."
+  },
+  {
+   "id": "one_chapter",
+   "label": "A Whole Field",
+   "description": "Solve every plan in one chapter."
+  },
+  {
+   "id": "half_way",
+   "label": "Halfway Through the Year",
+   "description": "Solve 10 plans."
+  },
+  {
+   "id": "all_solved",
+   "label": "Keeper of the Beds",
+   "description": "Solve all 20 plans."
+  },
+  {
+   "id": "own_hands",
+   "label": "Your Own Almanac",
+   "description": "Solve 5 plans without opening a suggestion."
+  },
+  {
+   "id": "second_opinion",
+   "label": "Second Opinion",
+   "description": "Open all three suggestion steps on one plan."
+  },
+  {
+   "id": "best_one",
+   "label": "Black Earth",
+   "description": "Solve one plan with the richest soil."
+  },
+  {
+   "id": "best_ten",
+   "label": "Ten Rich Fields",
+   "description": "Solve 10 plans with the richest soil."
+  },
+  {
+   "id": "best_all",
+   "label": "The Richest Farm",
+   "description": "Solve every plan with the richest soil."
+  }
+ ]
+}
