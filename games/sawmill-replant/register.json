@@ -1,0 +1,144 @@
+{
+  "name": "Replanting Map",
+  "working_title": true,
+  "blurb": "Plant saplings on the stumps without closing the cabin's paths to the forest edge. 20 clearings, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#f2bb66",
+  "bg": [
+    "#14241c",
+    "#06100c"
+  ],
+  "status": "All folder milestones complete: plant saplings so the cabin keeps a path to every trail flag, none stand side by side and post stones are met (20 clearings, each proved plantable with its most-saplings best by a solver, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "c3"
+    },
+    {
+      "action": "level",
+      "id": "d5"
+    },
+    {
+      "do": "toggle",
+      "r": 0,
+      "c": 0,
+      "action": "move"
+    },
+    {
+      "do": "toggle",
+      "r": 0,
+      "c": 1,
+      "action": "move"
+    },
+    {
+      "do": "toggle",
+      "r": 0,
+      "c": 2,
+      "action": "move"
+    },
+    {
+      "do": "toggle",
+      "r": 1,
+      "c": 0,
+      "action": "move"
+    },
+    {
+      "do": "toggle",
+      "r": 1,
+      "c": 1,
+      "action": "move"
+    },
+    {
+      "do": "toggle",
+      "r": 1,
+      "c": 2,
+      "action": "move"
+    },
+    {
+      "do": "toggle",
+      "r": 1,
+      "c": 3,
+      "action": "move"
+    },
+    {
+      "do": "toggle",
+      "r": 2,
+      "c": 0,
+      "action": "move"
+    },
+    {
+      "do": "toggle",
+      "r": 2,
+      "c": 2,
+      "action": "move"
+    },
+    {
+      "do": "toggle",
+      "r": 2,
+      "c": 4,
+      "action": "move"
+    },
+    {
+      "do": "toggle",
+      "r": 3,
+      "c": 1,
+      "action": "move"
+    },
+    {
+      "do": "toggle",
+      "r": 3,
+      "c": 3,
+      "action": "move"
+    },
+    {
+      "do": "toggle",
+      "r": 4,
+      "c": 0,
+      "action": "move"
+    },
+    {
+      "do": "toggle",
+      "r": 4,
+      "c": 4,
+      "action": "move"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    }
+  ],
+  "smoke_steps": 300
+}
