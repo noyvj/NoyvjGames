@@ -938,6 +938,15 @@
         ? `${n}${activeSlot === n ? " ●" : ""} ${row.slot_name || tr("save.slotName", "Save {n}", { n })} · ${timeAgo(row.updated_at || row.created_at)}`
         : `${n}${activeSlot === n ? " ●" : ""} ${tr("save.slotEmpty", "Empty")}`;
       line.appendChild(label);
+      // R4-XG-14: the one-line note the player wrote for this save (shared/runs.js).
+      const note = row && window.NoyvjRuns ? window.NoyvjRuns.noteForCode(row.save_code) : "";
+      if (note) {
+        const hint = document.createElement("small");
+        hint.className = "save-widget-slot-note";
+        hint.textContent = note;
+        label.appendChild(document.createElement("br"));
+        label.appendChild(hint);
+      }
       if (row) {
         const load = document.createElement("button");
         load.type = "button";
