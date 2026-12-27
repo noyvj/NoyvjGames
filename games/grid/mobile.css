@@ -85,3 +85,9 @@
   html:not([data-layout="pc"]) .m-bubble.m-only:not([hidden]) { display: block !important; position: absolute; top: 0; max-width: 100%; box-sizing: border-box; padding: 0.3rem 0.6rem; border-radius: 10px; border: 1px solid rgba(216, 164, 92, 0.6); background: #16151d; color: #f2f2f7; font-size: 0.78rem; line-height: 1.3; pointer-events: none; width: 15rem; }
   .sc-cursor { stroke: currentColor; stroke-width: 1.5; stroke-dasharray: 2 3; }
 }
+
+/* The toasts are pinned to the window, so on a phone they sit below the top strip and the save pill. */
+@media (max-width: 640px) {
+  html:not([data-layout="pc"]) .achievement-toast { top: 5.75rem; }
+  html:not([data-layout="pc"]) .disruption-toast { top: 8.6rem; }
+}

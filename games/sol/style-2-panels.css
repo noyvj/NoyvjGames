@@ -177,10 +177,11 @@ button.priority-option.selected::after {
    out everywhere" — the two things every game needs on top of the base
    panel). Same glass-panel language as .achievement-card, just fixed to
    the viewport so it's visible regardless of which planet's view is open. */
+/* Pinned to the window: kept above the ad bar (and, on phones, the collapsed save widget). */
 .achievement-toast {
   position: fixed;
   left: 50%;
-  bottom: 1.25rem;
+  bottom: 4.5rem;
   transform: translateX(-50%);
   z-index: 40;
   max-width: min(92vw, 420px);
@@ -892,9 +893,6 @@ html[data-reduced-motion="true"] .floater { display: none; }
   padding-left: 1.2rem;
   font-size: 0.85rem;
 }
-
-/* Audit 2026-10-06 (S5): on phones keep the toast above the ad bar and the collapsed save widget. */
-@media (max-width: 600px) { .achievement-toast { bottom: 4.5rem; } }
 
 /* AN-17: Hard gives less help (the goals panel is cut to one goal by goals-mount.js). Easy's suggested opening sits under the goals. */
 html[data-sol-difficulty="hard"] #build-plan-suggest-button,

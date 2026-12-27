@@ -273,7 +273,6 @@
       </div>
     </div>
     <div id="achievements-panel" class="section achievements-panel grove-wall" hidden></div>
-    <div id="achievement-toast" class="achievement-toast" hidden></div>
     <p id="rival-status" class="rival-status" role="status" hidden></p>
     <p id="layout-banner" class="layout-banner" role="status" hidden></p>
     <p id="fire-status" class="fire-status" role="status" hidden></p>
@@ -532,7 +531,6 @@
     <div id="sr-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
     <div id="rescue-strip" class="rescue-strip" role="group" aria-label="Animals waiting for a new home" hidden></div>
     <div id="plot-grid" class="plot-grid"></div>
-    <div id="plot-tooltip" class="plot-tooltip" hidden></div>
 
     <div id="mobile-info-dock" class="mobile-info-dock">
       <button id="mobile-info-dock-toggle" class="secondary mobile-info-dock-toggle" type="button">📊 Stats &amp; Legend ▾</button>
@@ -574,7 +572,6 @@
         <option value="meadow">Meadow</option>
       </select>
     </div>
-    <button id="stakeholder-badge" class="stakeholder-badge" type="button" hidden>🏘️ Pending request</button>
 
     <div id="stakeholder-panel" class="section stakeholder-panel" hidden>
       <div class="settlement-visual" aria-hidden="true">
@@ -696,6 +693,11 @@
       <p id="feedback-status" class="feedback-status"></p>
     </div>
   </div>
+
+  <!-- Outside #game on purpose: its backdrop-filter would pin a fixed overlay to the panel instead of the window. -->
+  <div id="plot-tooltip" class="plot-tooltip" hidden></div>
+  <div id="achievement-toast" class="achievement-toast" hidden></div>
+  <button id="stakeholder-badge" class="stakeholder-badge" type="button" hidden>🏘️ Pending request</button>
 
   <div class="ad-bar ad-bar--bottom">
     <span class="ad-bar-label ad-bar-label-full">Advertisement — not part of the game</span>

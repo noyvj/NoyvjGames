@@ -344,3 +344,9 @@
 
 /* The opening screen covers the game; the top strip must not sit over it. */
 html.opening-screen-open #view-strip { visibility: hidden; }
+
+/* The toasts are pinned to the window, so on a phone they sit below the top strip and the save pill. */
+@media (max-width: 640px) {
+  html:not([data-layout="pc"]) .achievement-toast { top: 80px; }
+  html:not([data-layout="pc"]) .skill-unlock-toast { top: 132px; }
+}

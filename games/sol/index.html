@@ -328,13 +328,6 @@
       <button id="epilogue-close-button" class="secondary" type="button">Close</button>
     </div>
 
-    <!-- A12/A30: floating sparks/icons layer, never intercepts clicks. -->
-    <div id="spark-layer" class="spark-layer" aria-hidden="true"></div>
-
-    <div id="achievement-toast" class="achievement-toast" hidden>
-      <p id="achievement-toast-text"></p>
-    </div>
-
     <div id="win-banner" class="section" hidden>
       <p id="win-banner-heading" class="win-banner-heading">100% COMPLETE</p>
       <p id="win-banner-subtext" class="win-banner-subtext">Every world in the solar system has been fully terraformed. The simulation continues in sandbox mode.</p>
@@ -1353,6 +1346,13 @@
 
       <button id="return-to-earth-button" class="secondary">Return</button>
     </div>
+  </div>
+
+  <!-- Outside #game on purpose: its backdrop-filter would pin a fixed overlay to the panel instead of the window. -->
+  <!-- A12/A30: floating sparks/icons layer, never intercepts clicks. -->
+  <div id="spark-layer" class="spark-layer" aria-hidden="true"></div>
+  <div id="achievement-toast" class="achievement-toast" hidden>
+    <p id="achievement-toast-text"></p>
   </div>
 
   <div class="ad-bar ad-bar--bottom">

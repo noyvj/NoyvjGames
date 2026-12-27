@@ -305,22 +305,6 @@
     </div>
     <div id="changelog-panel" class="section changelog-panel" hidden></div>
 
-    <!-- Achievement-unlock toast (ACHIEVEMENTS-SYSTEM-DESIGN.md's
-         site-wide "on top of the base rollout" requirement) -- fixed near
-         the top of the viewport so it's visible regardless of scroll
-         position, including while #actions-dock is mobile-docked at the
-         bottom. Hidden by default via the `hidden` attribute; game.py
-         also explicitly sets `.hidden = True` in setup(). -->
-    <div id="achievement-toast" class="achievement-toast" hidden>
-      <p id="achievement-toast-text"></p>
-    </div>
-    <!-- E14: a dedicated toast for a skill's real-world grounding text,
-         shown prominently at the moment it's unlocked. Same fixed
-         placement/styling family as the achievement toast above. -->
-    <div id="skill-unlock-toast" class="achievement-toast skill-unlock-toast" hidden>
-      <p id="skill-unlock-toast-text"></p>
-    </div>
-
     <div id="status" class="section">
       <!-- E-4: shown while a friend's run code is being played. -->
       <p id="challenge-banner" class="challenge-banner" hidden></p>
@@ -753,6 +737,23 @@
       <button id="feedback-submit-button" class="secondary" disabled>Select Yes or No first</button>
       <p id="feedback-status" class="feedback-status"></p>
     </div>
+  </div>
+
+  <!-- Outside #game on purpose: its backdrop-filter would pin a fixed overlay to the panel instead of the window. -->
+  <!-- Achievement-unlock toast (ACHIEVEMENTS-SYSTEM-DESIGN.md's
+       site-wide "on top of the base rollout" requirement) -- fixed near
+       the top of the viewport so it's visible regardless of scroll
+       position, including while #actions-dock is mobile-docked at the
+       bottom. Hidden by default via the `hidden` attribute; game.py
+       also explicitly sets `.hidden = True` in setup(). -->
+  <div id="achievement-toast" class="achievement-toast" hidden>
+    <p id="achievement-toast-text"></p>
+  </div>
+  <!-- E14: a dedicated toast for a skill's real-world grounding text,
+       shown prominently at the moment it's unlocked. Same fixed
+       placement/styling family as the achievement toast above. -->
+  <div id="skill-unlock-toast" class="achievement-toast skill-unlock-toast" hidden>
+    <p id="skill-unlock-toast-text"></p>
   </div>
 
   <div class="ad-bar ad-bar--bottom">
