@@ -42,14 +42,19 @@ Then open `http://localhost:8073`.
 
 ## Tests
 
-Each game has its own pytest suite (a fake-DOM/Pyodide harness runs `game.py` headlessly under plain CPython) — run per game, not from the repo root (every game's `tests/conftest.py` shares the same module path, so a root-level `pytest` run fails to collect across games):
+Each game has its own pytest suite (engine modules under plain CPython, `game.py` against a fake DOM, and Playwright browser tests). Run them one folder at a time, not from the repo root: every game's `tests/conftest.py` shares the same module path, so a root-level `pytest` run fails to collect across games.
 
 ```bash
 cd games/<slug> && python3 -m pytest
+cd app && python3 -m pytest          # the backend
 ```
 
-The backend has its own suite too:
+To run many suites at once, or all of them:
 
 ```bash
-cd app && python3 -m pytest
+python3 scripts/run-tests.py                  # every game, shared, scripts and app, several at a time
+python3 scripts/run-tests.py canopy shared    # only these
+python3 scripts/run-tests.py --no-browser     # skip the files that open a browser (much quicker)
 ```
+
+Browser tests need Playwright with Chromium, and network access for Pyodide; without them they are skipped. The browser set-up the games share is `shared/tests/game_browser.py`.
