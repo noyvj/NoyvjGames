@@ -154,6 +154,17 @@ def _slide_words(off):
     return " and ".join(parts) or "no slide at all"
 
 
+def _step_words(level, track):
+    """A wanderer's nightly step as it is in the sky. `track` is plate positions, so each night's slide is added back."""
+    across, down = (track[1][k] + level["offs"][1][k] - track[0][k] - level["offs"][0][k] for k in (0, 1))
+    parts = []
+    if across:
+        parts.append("%d %s" % (abs(across), "right" if across > 0 else "left"))
+    if down:
+        parts.append("%d %s" % (abs(down), "down" if down > 0 else "up"))
+    return " and ".join(parts) or "nowhere"
+
+
 def _next_mark(level, work):
     """(night, row, column, letter) still to be marked, following the letters already used; or None."""
     used = []
@@ -175,8 +186,8 @@ def hint(level, work):
     now = offsets(work)
     wrong = next((n for n, off in enumerate(level["offs"]) if now[n] != tuple(off)), None)
     listed = "; ".join("night %d: %s" % (n + 1, _slide_words(off)) for n, off in enumerate(level["offs"]) if n)
-    moved = "; ".join("wanderer %s steps %s across and %s down each night, from row %d, column %d" % (
-        "AB"[i], t[1][0] - t[0][0], t[1][1] - t[0][1], t[0][1] + 1, t[0][0] + 1) for i, t in enumerate(level["movers"]))
+    moved = "; ".join("wanderer %s steps %s each night in the sky, from row %d, column %d on night 1" % (
+        "AB"[i], _step_words(level, t), t[0][1] + 1, t[0][0] + 1) for i, t in enumerate(level["movers"]))
     full = "Slides from no slide: %s. Then %s." % (listed, moved)
     if wrong is not None:
         return {"nudge": "Night %d is not lined up with night 1 yet." % (wrong + 1),

@@ -56,3 +56,18 @@ def test_sliding_and_marking():
                 {"do": "tag", "night": 0, "r": 99, "c": 0, "as": "A"}, {"do": "tag", "night": 0, "r": y, "c": x, "as": "Z"}, {"do": "slide", "night": 1, "way": ["up"]}):
         assert rules.move(level, work, bad)[0] is None, bad
     assert rules.clean(level, {"off": [[3, 1]] * (len(level["plates"]) - 1), "tags": []}) is None
+
+
+def test_the_suggested_answer_gives_each_wanderers_step_in_the_sky_not_on_the_slid_plates():
+    for chapter in levels.CHAPTERS:
+        for level in chapter["levels"]:
+            said = rules.hint(level, rules.start(level))["answer"]
+            for letter, track in zip("AB", level["movers"]):
+                sky = [(x + o[0], y + o[1]) for (x, y), o in zip(track, level["offs"])]
+                across, down = sky[1][0] - sky[0][0], sky[1][1] - sky[0][1]
+                parts = []
+                if across:
+                    parts.append("%d %s" % (abs(across), "right" if across > 0 else "left"))
+                if down:
+                    parts.append("%d %s" % (abs(down), "down" if down > 0 else "up"))
+                assert "wanderer %s steps %s each night" % (letter, " and ".join(parts)) in said, level["id"]
