@@ -275,10 +275,6 @@
       <p class="settings-note">Saved in this browser only — a display preference, not part of your save code.</p>
     </div>
 
-    <div id="achievement-toast" class="achievement-toast" hidden>
-      <p id="achievement-toast-text"></p>
-    </div>
-
     <p class="tagline">Manage a receiving region as displacement pressure rises. Whether that pressure becomes a crisis or a manageable transition comes down to how well the region prepared.</p>
     <p class="context-blurb" data-real>Institutional preparedness, not the scale of arrivals alone, is what determines outcomes. Uganda's refugee policy — granting land access and the right to work and move freely, integrated alongside host communities — is widely cited by policy researchers as a model of how institutional capacity can turn large-scale displacement into manageable, even mutually beneficial, coexistence.</p>
 
@@ -789,6 +785,11 @@
         <button id="neighbor-support-button" class="secondary" type="button" hidden>Send support</button>
       </div>
     </div>
+  </div>
+
+  <!-- Outside #game on purpose: its backdrop-filter would pin a fixed overlay to the panel instead of the window. -->
+  <div id="achievement-toast" class="achievement-toast" hidden>
+    <p id="achievement-toast-text"></p>
   </div>
 
   <div id="night-watch" class="night-watch" role="dialog" aria-modal="true" aria-label="Night watch" tabindex="-1" hidden><div id="night-watch-body" class="night-watch-inner"></div></div>
