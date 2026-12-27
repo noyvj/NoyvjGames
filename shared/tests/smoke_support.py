@@ -1016,6 +1016,36 @@ def engine_game(slug):
             import game as module                    # noqa: PLC0415 -- resolved through that path
             module.handle(json.dumps({"action": "reset"}))
             yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, tavern_rumours_request
+        elif slug == "healer-bandage":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, healer_bandage_request
+        elif slug == "healer-candles":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, healer_candles_request
+        elif slug == "healer-dreams":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, healer_dreams_request
+        elif slug == "healer-drying":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, healer_drying_request
+        elif slug == "healer-garden":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, healer_garden_request
+        elif slug == "healer-signs":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, healer_signs_request
         elif slug == "library-catalogue":
             load_conftest(slug)
             import game as module                    # noqa: PLC0415 -- resolved through that path
@@ -1592,9 +1622,39 @@ def apothecary_remedy_request(rng, last):
     return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'c2'}, {'action': 'level', 'id': 'f5'}, {'action': 'move', 'do': 'pick', 'slot': 0, 'item': 0}, {'action': 'move', 'do': 'pick', 'slot': 0, 'item': 1}, {'action': 'move', 'do': 'pick', 'slot': 1, 'item': 0}, {'action': 'move', 'do': 'pick', 'slot': 1, 'item': 2}, {'action': 'move', 'do': 'pick', 'slot': 2, 'item': 0}, {'action': 'move', 'do': 'pick', 'slot': 3, 'item': 1}, {'action': 'move', 'do': 'drop', 'slot': 0}]))
 
 
+def healer_bandage_request(rng, last):
+    """Neat Wrap: one of the requests listed in games/healer-bandage/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'b2'}, {'action': 'level', 'id': 'd5'}, {'action': 'move', 'do': 'tap', 'cell': 0}, {'action': 'move', 'do': 'tap', 'cell': 1}, {'action': 'move', 'do': 'tap', 'cell': 2}, {'action': 'move', 'do': 'tap', 'cell': 3}, {'action': 'move', 'do': 'tap', 'cell': 4}, {'action': 'move', 'do': 'tap', 'cell': 5}, {'action': 'move', 'do': 'tap', 'cell': 6}, {'action': 'move', 'do': 'tap', 'cell': 7}, {'action': 'move', 'do': 'tap', 'cell': 8}, {'action': 'move', 'do': 'tap', 'cell': 9}, {'action': 'move', 'do': 'tap', 'cell': 10}, {'action': 'move', 'do': 'tap', 'cell': 11}, {'action': 'move', 'do': 'tap', 'cell': 12}, {'action': 'move', 'do': 'tap', 'cell': 13}]))
+
+
+def healer_candles_request(rng, last):
+    """Candle Evening: one of the requests listed in games/healer-candles/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'b2'}, {'action': 'level', 'id': 'd5'}, {'action': 'move', 'do': 'light', 'candle': 0}, {'action': 'move', 'do': 'light', 'candle': 1}, {'action': 'move', 'do': 'light', 'candle': 2}, {'action': 'move', 'do': 'light', 'candle': 3}, {'action': 'move', 'do': 'light', 'candle': 4}, {'action': 'move', 'do': 'light', 'candle': 5}, {'action': 'move', 'do': 'light', 'candle': 6}, {'action': 'move', 'do': 'light', 'candle': 7}, {'action': 'move', 'do': 'snuff', 'candle': 0}, {'action': 'move', 'do': 'snuff', 'candle': 2}]))
+
+
+def healer_dreams_request(rng, last):
+    """Dream Threads: one of the requests listed in games/healer-dreams/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'b2'}, {'action': 'level', 'id': 'd5'}, {'action': 'move', 'do': 'join', 'a': 0, 'b': 2, 'side': 1}, {'action': 'move', 'do': 'join', 'a': 1, 'b': 9, 'side': 0}, {'action': 'move', 'do': 'join', 'a': 3, 'b': 5, 'side': 1}, {'action': 'move', 'do': 'join', 'a': 4, 'b': 8, 'side': 0}, {'action': 'move', 'do': 'join', 'a': 6, 'b': 7, 'side': 0}, {'action': 'move', 'do': 'flip', 'at': 0}, {'action': 'move', 'do': 'cut', 'at': 1}, {'action': 'move', 'do': 'cut', 'at': 5}]))
+
+
+def healer_drying_request(rng, last):
+    """Drying Loft: one of the requests listed in games/healer-drying/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'b2'}, {'action': 'level', 'id': 'd5'}, {'action': 'move', 'do': 'place', 'item': 0, 'spot': 0}, {'action': 'move', 'do': 'place', 'item': 1, 'spot': 1}, {'action': 'move', 'do': 'place', 'item': 2, 'spot': 4}, {'action': 'move', 'do': 'place', 'item': 3, 'spot': 6}, {'action': 'move', 'do': 'place', 'item': 0, 'spot': 8}, {'action': 'move', 'do': 'place', 'item': 4, 'spot': 9}, {'action': 'move', 'do': 'place', 'item': 5, 'spot': 13}, {'action': 'move', 'do': 'lift', 'item': 0}, {'action': 'move', 'do': 'lift', 'item': 2}]))
+
+
+def healer_garden_request(rng, last):
+    """Stones and Stems: one of the requests listed in games/healer-garden/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'b2'}, {'action': 'level', 'id': 'd5'}, {'action': 'move', 'do': 'place', 'item': 0, 'spot': 0}, {'action': 'move', 'do': 'place', 'item': 1, 'spot': 1}, {'action': 'move', 'do': 'place', 'item': 2, 'spot': 2}, {'action': 'move', 'do': 'place', 'item': 3, 'spot': 3}, {'action': 'move', 'do': 'place', 'item': 4, 'spot': 5}, {'action': 'move', 'do': 'place', 'item': 5, 'spot': 6}, {'action': 'move', 'do': 'place', 'item': 0, 'spot': 7}, {'action': 'move', 'do': 'place', 'item': 1, 'spot': 9}, {'action': 'move', 'do': 'place', 'item': 2, 'spot': 12}, {'action': 'move', 'do': 'lift', 'item': 0}, {'action': 'move', 'do': 'lift', 'item': 1}]))
+
+
+def healer_signs_request(rng, last):
+    """Fog Casebook: one of the requests listed in games/healer-signs/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'b2'}, {'action': 'level', 'id': 'd5'}, {'action': 'move', 'do': 'mark', 'item': 0, 'to': 1}, {'action': 'move', 'do': 'mark', 'item': 1, 'to': 1}, {'action': 'move', 'do': 'mark', 'item': 2, 'to': 1}, {'action': 'move', 'do': 'mark', 'item': 3, 'to': 2}, {'action': 'move', 'do': 'mark', 'item': 0, 'to': 0}, {'action': 'move', 'do': 'mark', 'item': 4, 'to': 1}, {'action': 'move', 'do': 'mark', 'item': 1, 'to': 0}, {'action': 'move', 'do': 'tell'}, {'action': 'move', 'do': 'tell'}]))
+
+
 FAKE_DOM_GAMES = ["aftermath", "canopy", "champ-de-mots", "continuum", "drift", "grid", "herd", "loop",
                   "sol", "thaw", "tide", "trade-empire"]
-ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine", "zero-g-shift", "slingshot", "radio-decode", "robot-repair-shop", "ai-mistakes", "binary-bakery", "circuit-playground", "last-line", "material-match", "orbit-maths", "overclock", "pattern-match", "query-the-archive", "repair-the-ships-code", "fog-rescue", "water-works", "derelict-garden", "memory-archivist", "anomaly-catalogue", "food-bank", "housing-board", "shared-station", "saboteur-puzzle", "keep-talking", "undersleep", "terminal-logs", "loadout-lab", "glitch-hunter", "space-museum", "the-quiet-program", "night-cameras", "three-sides-of-the-story", "airlock-sorter", "salvage-yard", "workshop-joinery", "workshop-balance", "workshop-cutlist", "workshop-scaffold", "workshop-toolrack", "workshop-floorplan", "sawmill-stack", "sawmill-grain", "sawmill-belt", "sawmill-replant", "sawmill-sharpen", "sawmill-survey", "sonar-archive", "fogwalk", "assembly-line", "mine-veins", "mine-shoring", "mine-cart", "mine-air", "mine-assay", "mine-bunker", "orbital-postmaster", "library-catalogue", "library-torn", "library-cipher", "library-order", "library-family", "library-map", "farm-rotation", "farm-water", "farm-seeds", "farm-frost", "farm-bees", "farm-jars", "apothecary-boil", "apothecary-feast", "apothecary-labels", "apothecary-pantry", "apothecary-recipe", "apothecary-remedy", "bench-circuit", "bench-gears", "bench-salvage", "bench-calibrate", "bench-line", "bench-wiring", "observatory-starmap", "observatory-tuning", "observatory-decode", "observatory-aiming", "observatory-lenses", "observatory-catalogue", "tavern-seating", "tavern-tales", "tavern-voices", "tavern-table", "tavern-verse", "tavern-rumours"]
+ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine", "zero-g-shift", "slingshot", "radio-decode", "robot-repair-shop", "ai-mistakes", "binary-bakery", "circuit-playground", "last-line", "material-match", "orbit-maths", "overclock", "pattern-match", "query-the-archive", "repair-the-ships-code", "fog-rescue", "water-works", "derelict-garden", "memory-archivist", "anomaly-catalogue", "food-bank", "housing-board", "shared-station", "saboteur-puzzle", "keep-talking", "undersleep", "terminal-logs", "loadout-lab", "glitch-hunter", "space-museum", "the-quiet-program", "night-cameras", "three-sides-of-the-story", "airlock-sorter", "salvage-yard", "workshop-joinery", "workshop-balance", "workshop-cutlist", "workshop-scaffold", "workshop-toolrack", "workshop-floorplan", "sawmill-stack", "sawmill-grain", "sawmill-belt", "sawmill-replant", "sawmill-sharpen", "sawmill-survey", "sonar-archive", "fogwalk", "assembly-line", "mine-veins", "mine-shoring", "mine-cart", "mine-air", "mine-assay", "mine-bunker", "orbital-postmaster", "library-catalogue", "library-torn", "library-cipher", "library-order", "library-family", "library-map", "farm-rotation", "farm-water", "farm-seeds", "farm-frost", "farm-bees", "farm-jars", "apothecary-boil", "apothecary-feast", "apothecary-labels", "apothecary-pantry", "apothecary-recipe", "apothecary-remedy", "bench-circuit", "bench-gears", "bench-salvage", "bench-calibrate", "bench-line", "bench-wiring", "observatory-starmap", "observatory-tuning", "observatory-decode", "observatory-aiming", "observatory-lenses", "observatory-catalogue", "tavern-seating", "tavern-tales", "tavern-voices", "tavern-table", "tavern-verse", "tavern-rumours", "healer-bandage", "healer-candles", "healer-dreams", "healer-drying", "healer-garden", "healer-signs"]
 def bench_circuit_request(rng, last):
     """Circuit Bench: one of the requests listed in games/bench-circuit/register.json (scripts/register_game.py)."""
     return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'b3'}, {'action': 'level', 'id': 'c2'}, {'action': 'level', 'id': 'd6'}, {'action': 'level', 'id': 'e3'}, {'action': 'level', 'id': 'e6'}, {'action': 'move', 'do': 'place', 'edge': 'h-0-0', 'part': 'wire'}, {'action': 'move', 'do': 'place', 'edge': 'h-0-1', 'part': 'wire'}, {'action': 'move', 'do': 'place', 'edge': 'v-0-0', 'part': 'wire'}, {'action': 'move', 'do': 'place', 'edge': 'v-0-1', 'part': 'wire'}, {'action': 'move', 'do': 'place', 'edge': 'h-1-1', 'part': 'wire'}, {'action': 'move', 'do': 'place', 'edge': 'v-1-0', 'part': 'make-button'}, {'action': 'move', 'do': 'place', 'edge': 'h-2-0', 'part': 'make-dark'}, {'action': 'move', 'do': 'place', 'edge': 'v-2-2', 'part': 'break-button'}, {'action': 'move', 'do': 'place', 'edge': 'h-3-1', 'part': 'make-warm'}, {'action': 'move', 'do': 'place', 'edge': 'v-1-2', 'part': 'break-dark'}, {'action': 'move', 'do': 'take', 'edge': 'h-0-0'}, {'action': 'move', 'do': 'take', 'edge': 'v-0-1'}, {'action': 'difficulty', 'level': 'easy'}]))

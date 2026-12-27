@@ -1,0 +1,50 @@
+{
+  "game": "healer-dreams",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Sleeper",
+      "description": "Solve your first dream."
+    },
+    {
+      "id": "five_solves",
+      "label": "Night Sitter",
+      "description": "Solve 5 dreams."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Week of Nights",
+      "description": "Solve every dream in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Small Hours",
+      "description": "Solve 10 dreams."
+    },
+    {
+      "id": "all_solved",
+      "label": "Everyone Sleeps",
+      "description": "Solve all 20 dreams."
+    },
+    {
+      "id": "own_hands",
+      "label": "Untangled Alone",
+      "description": "Solve 5 dreams without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one dream."
+    },
+    {
+      "id": "every_chapter",
+      "label": "Every Kind of Night",
+      "description": "Settle a dream in every chapter."
+    },
+    {
+      "id": "long_dream",
+      "label": "The Long Dream",
+      "description": "Settle 5 dreams of 14 signs or more."
+    }
+  ]
+}

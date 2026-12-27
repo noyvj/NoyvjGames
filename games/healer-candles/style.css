@@ -1,0 +1,23 @@
+/* Candle Evening: the shared dark-forest look (shared/workshop.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+.table { position: relative; width: min(100%, 23rem); aspect-ratio: 1; margin: 0 auto; border-radius: 50%; background: radial-gradient(circle, rgba(242, 187, 102, 0.12), transparent 60%); border: 2px solid var(--ws-cell-line); }
+html[data-layout="pc"] #board .table { width: min(100%, 23rem, calc(100vh - 420px)); min-width: 17rem; }
+.table button.candle { position: absolute; transform: translate(-50%, -50%); width: 19%; min-width: 46px; min-height: 68px; padding: 2px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 1px; background: var(--ws-surface-2); border-radius: 0.6rem; font-size: 0.68rem; line-height: 1.1; }
+.flame { width: 9px; height: 13px; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; background: transparent; border: 1px dashed var(--ws-muted); }
+.candle.burning .flame { background: radial-gradient(circle at 50% 70%, #fff8d6, #ffc14d 55%, #e56a2b); border-color: transparent; box-shadow: 0 0 10px 4px rgba(255, 193, 77, 0.55); animation: flicker 2.2s ease-in-out infinite; }
+@keyframes flicker { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(0.88, 1.1); } }
+html[data-reduced-motion="true"] .candle.burning .flame, html[data-effects="off"] .candle.burning .flame { animation: none; }
+html[data-effects="off"] .candle.burning .flame { box-shadow: none; }
+.stick { display: block; width: 12px; border: 1px solid #1b1006; border-radius: 2px; }
+.candle.short .stick { height: 14px; }
+.candle.middle .stick { height: 22px; }
+.candle.tall .stick { height: 32px; }
+.table button.candle.burning { border: 2px solid var(--ws-accent); }
+.table button.candle.mark { outline: 3px dashed var(--ws-accent); outline-offset: 2px; }
+.customs { list-style: none; padding: 0; margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.3rem; }
+.custom { display: flex; gap: 0.5rem; border: 1px solid var(--ws-cell-line); border-radius: 0.4rem; padding: 0.35rem 0.6rem; }
+.custom .tick { font-weight: 800; min-width: 1.2rem; }
+.custom.kept .tick { color: var(--ws-good); }
+.custom.broken { border-color: var(--ws-bad); font-weight: 700; }
+.custom.broken .tick { color: var(--ws-bad); }

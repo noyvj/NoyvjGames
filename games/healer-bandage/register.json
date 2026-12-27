@@ -1,0 +1,130 @@
+{
+  "name": "Neat Wrap",
+  "working_title": true,
+  "blurb": "Wrap every square of each shape once, past splints, joints and knots, with as few turns as you can. 20 wraps, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#efe3c4",
+  "bg": [
+    "#221d17",
+    "#0c0a07"
+  ],
+  "status": "All folder milestones complete: wrap every square past splints, joints and knots (20 wraps, each proved solvable with its fewest-turns result, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "b2"
+    },
+    {
+      "action": "level",
+      "id": "d5"
+    },
+    {
+      "action": "move",
+      "do": "tap",
+      "cell": 0
+    },
+    {
+      "action": "move",
+      "do": "tap",
+      "cell": 1
+    },
+    {
+      "action": "move",
+      "do": "tap",
+      "cell": 2
+    },
+    {
+      "action": "move",
+      "do": "tap",
+      "cell": 3
+    },
+    {
+      "action": "move",
+      "do": "tap",
+      "cell": 4
+    },
+    {
+      "action": "move",
+      "do": "tap",
+      "cell": 5
+    },
+    {
+      "action": "move",
+      "do": "tap",
+      "cell": 6
+    },
+    {
+      "action": "move",
+      "do": "tap",
+      "cell": 7
+    },
+    {
+      "action": "move",
+      "do": "tap",
+      "cell": 8
+    },
+    {
+      "action": "move",
+      "do": "tap",
+      "cell": 9
+    },
+    {
+      "action": "move",
+      "do": "tap",
+      "cell": 10
+    },
+    {
+      "action": "move",
+      "do": "tap",
+      "cell": 11
+    },
+    {
+      "action": "move",
+      "do": "tap",
+      "cell": 12
+    },
+    {
+      "action": "move",
+      "do": "tap",
+      "cell": 13
+    }
+  ],
+  "smoke_steps": 300
+}

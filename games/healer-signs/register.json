@@ -1,0 +1,110 @@
+{
+  "name": "Fog Casebook",
+  "working_title": true,
+  "blurb": "Work out which made-up forest ailments together leave exactly the signs a visitor shows. 20 cases, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#a9c8e8",
+  "bg": [
+    "#17212e",
+    "#080d14"
+  ],
+  "status": "All folder milestones complete: deduce invented ailments from signs (20 cases, each proved to have exactly one answer, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "b2"
+    },
+    {
+      "action": "level",
+      "id": "d5"
+    },
+    {
+      "action": "move",
+      "do": "mark",
+      "item": 0,
+      "to": 1
+    },
+    {
+      "action": "move",
+      "do": "mark",
+      "item": 1,
+      "to": 1
+    },
+    {
+      "action": "move",
+      "do": "mark",
+      "item": 2,
+      "to": 1
+    },
+    {
+      "action": "move",
+      "do": "mark",
+      "item": 3,
+      "to": 2
+    },
+    {
+      "action": "move",
+      "do": "mark",
+      "item": 0,
+      "to": 0
+    },
+    {
+      "action": "move",
+      "do": "mark",
+      "item": 4,
+      "to": 1
+    },
+    {
+      "action": "move",
+      "do": "mark",
+      "item": 1,
+      "to": 0
+    },
+    {
+      "action": "move",
+      "do": "tell"
+    },
+    {
+      "action": "move",
+      "do": "tell"
+    }
+  ],
+  "smoke_steps": 300
+}

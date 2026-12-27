@@ -1,0 +1,61 @@
+{
+ "achievements_earned": [
+  "first_solve",
+  "second_opinion"
+ ],
+ "current": "c2",
+ "full_hint": true,
+ "moves": 6,
+ "rungs": {
+  "b1": 3,
+  "c2": 2
+ },
+ "schema": 1,
+ "solved": [
+  "a1",
+  "a2",
+  "b1"
+ ],
+ "unaided": [
+  "a1",
+  "a2"
+ ],
+ "work": {
+  "a1": {
+   "at": [
+    14,
+    7,
+    13,
+    1
+   ]
+  },
+  "a2": {
+   "at": [
+    15,
+    5,
+    6,
+    2
+   ]
+  },
+  "b1": {
+   "at": [
+    11,
+    4,
+    19,
+    14,
+    17,
+    13
+   ]
+  },
+  "c2": {
+   "at": [
+    0,
+    1,
+    2,
+    null,
+    null,
+    null
+   ]
+  }
+ }
+}
