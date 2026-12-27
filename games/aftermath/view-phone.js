@@ -47,10 +47,13 @@
   let top = null;
   function topStack() {
     if (!top) {
-      top = V.el("div");
-      top.id = "view-top";
-      const game = V.byId("game");
-      game.insertBefore(top, game.querySelector(".game-toolbar"));
+      top = V.byId("view-top"); // the page's placeholder, which has kept its room since the start
+      if (!top) {
+        top = V.el("div");
+        top.id = "view-top";
+        const game = V.byId("game");
+        game.insertBefore(top, game.querySelector(".game-toolbar"));
+      }
     }
     return top;
   }

@@ -294,3 +294,10 @@ html[data-high-contrast="true"][data-theme="light"] .founding-skill { background
 .district-button[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: 2px; font-weight: 700; }
 .districts-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .districts-actions button { min-height: 44px; flex: 1 1 10rem; white-space: normal; }
+
+/* Phones: view-phone.js fills #view-top (threat, coming events, home card) with a download that lands after the game has
+   started. Its room is kept from the start, or the toolbar and every panel jumped down by most of a screen. */
+@media (max-width: 640px) {
+  html:not([data-layout="pc"]) #view-top:empty { min-height: 34rem; margin: 0.6rem 0; }
+  html:not([data-layout="pc"]) #view-top:empty::before { content: "Loading the coming disaster\2026"; font-size: 0.85rem; }
+}
