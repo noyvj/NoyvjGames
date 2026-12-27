@@ -923,16 +923,16 @@ The owner answered these on the ideas sheet; "yes" means the recommended answer 
 
 | Item | Files | A game adds data by | Fed so far |
 |---|---|---|---|
-| XG-1 word popovers | `terms.js`, `terms-data.json` | a `"<slug>"` entry, `data-term="word"`, or `NoyvjTerms.define()` | every game (`*` words), plus Canopy, Grid, Tide, Aftermath, Herd, Thaw, Loop, Drift |
+| XG-1 word popovers | `terms.js`, `terms-data.json` | a `"<slug>"` entry, `data-term="word"`, or `NoyvjTerms.define()` | every game (`*` words); own lists for the eight climate games and about 30 more |
 | XG-2 replay tips | `tips-replay.js` | `NoyvjTips.register("key")` for its own seen mark | tutorial and first-visit notes everywhere (callouts stored inside saves are not reset) |
-| XG-3 / XG-4 / XG-14 runs | `runs.js`, `run-adapters.js`, `run-compare.js`, `run-report.js` | `NoyvjRuns.adapter(slug, state => ({current, past}))` | Herd, Thaw, Tide, Drift, Grid, Loop, Aftermath. Save notes work everywhere. Not yet: Canopy and every other game |
-| XG-5 text view | `text-view.js` | `NoyvjTextView.add(() => ({title, lines, rows}))` | generic in every game; no game-specific descriptions yet (canvas pictures with no label: Trade Empire, Continuum, Champ) |
+| XG-3 / XG-4 / XG-14 runs | `runs.js`, `run-adapters.js`, `run-compare.js`, `run-report.js` | `NoyvjRuns.adapter(slug, state => ({current, past}))` | Climate games, Canopy, Continuum (archive), Heist, Signal, Dead Reckoning; current run only: SOL, Trade Empire, Undersleep, Pocket Bazaar, Lighthouse, Last Line. A run with `series: null` gets numbers only. Save notes work everywhere |
+| XG-5 text view | `text-view.js` | `NoyvjTextView.add(() => ({title, lines, rows}))` | generic in every game; `text-adapters.js` adds words for Grid, Loop, Drift, Thaw, Tide, Aftermath, Trade Empire, Continuum, SOL, Last Line, Lighthouse (add a line to `RULES`) |
 | XG-6 / XG-12 colours | `theme.js`, `settings.html` | nothing | every page |
 | XG-7 new dots | `feature-dots.js` | `data-feature="id"` for a non-toolbar control | every game |
 | XG-8 try next | `try-next.js` | nothing (reads the hub's title cards) | every game |
 | XG-9 best per tier | `difficulty.js`, `sfx-cues.js` | `NoyvjDifficulty.recordBest(slug, level, value, {label, better})` | levels finished: games with the shared level cue; best score: Loop, Aftermath |
 | XG-10 controller | `gamepad.js` | nothing | every game |
-| XG-11 plain words | `plain-words.js`, `plain-words.json` | a `"<slug>"` entry or `data-plain="..."` | word swaps everywhere; sentences for the eight climate games |
+| XG-11 plain words | `plain-words.js`, `plain-words.json` | a `"<slug>"` entry or `data-plain="..."` | word swaps everywhere; sentences for almost every game |
 | XG-13 loading tips | `loading-tips.js`, `loading-tips.json` | a `"<slug>"` list | 31 games; the rest share four general tips |
 | XG-15 photo mode | `photo-mode.js` | add a selector to `HIDDEN` for a new floating piece | every game |
 | XG-16 help search | `help-search.js`, `keyboard-shortcuts.js` | a panel id ending `-guide-panel`, `-help-panel` or `-legend-panel` is searched | every game |

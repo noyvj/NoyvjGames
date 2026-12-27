@@ -70,6 +70,7 @@
     "salvage-yard": "Salvage Yard",
     "sonar-archive": "Sonar Archive",
     "fogwalk": "Fogwalk",
+    "assembly-line": "Assembly Line",
   };
   let games = [];                       // [{slug, name, href}] from the lobby page
   let ownData = null;                   // the owner's own profile data, when viewing it

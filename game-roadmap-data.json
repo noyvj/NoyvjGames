@@ -36,6 +36,15 @@
         "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4"
       ]
     },
+    "assembly-line": {
+      "commit_count": 5,
+      "last_updated": "2026-12-27",
+      "recent_commits": [
+        "Assembly Line: put the Quick tag first so it sits in the Quick row on the hub",
+        "Milestone 5: Assembly Line Desktop boot, docs, register.json and checks (R4-M-3)",
+        "Milestone 4: Assembly Line standard kit checks and browser tests"
+      ]
+    },
     "binary-bakery": {
       "commit_count": 14,
       "last_updated": "2026-12-27",
@@ -152,12 +161,12 @@
       ]
     },
     "fogwalk": {
-      "commit_count": 5,
+      "commit_count": 6,
       "last_updated": "2026-12-27",
       "recent_commits": [
+        "Register Fogwalk on the hub; tick R4-M-1",
         "Fogwalk milestone 5: Desktop boot, docs, register.json",
-        "Fogwalk milestone 4: standard kit",
-        "Fogwalk milestone 3: Landmark Book, Great Map, marks, Night walks, achievements"
+        "Fogwalk milestone 4: standard kit"
       ]
     },
     "food-bank": {
@@ -710,5 +719,5 @@
     }
   },
   "generated_at": "2026-12-27",
-  "total_commits": 4395
+  "total_commits": 4402
 }

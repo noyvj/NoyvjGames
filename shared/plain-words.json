@@ -59,6 +59,171 @@
     "drift": {
       ".tagline": "Run a place that many people are moving to. Get ready well and it goes well.",
       "#game .context-blurb": "What matters most is being ready, not how many arrive. Uganda gives newcomers land and the right to work, and it is often praised for this."
+    },
+    "ai-mistakes": {
+      ".tagline": "Pip is a small machine that learned from a few examples. Is its guess right or wrong? Say why. No clock."
+    },
+    "airlock-sorter": {
+      ".tagline": "Read the rule card and send each parcel to the right place. You can turn the clock off."
+    },
+    "anomaly-catalogue": {
+      ".tagline": "Compare each room with how it looked before. Mark what changed. No clock."
+    },
+    "binary-bakery": {
+      ".tagline": "Fill bakery orders using trays of 1, 2, 4, 8 and more. No clock."
+    },
+    "champ-de-mots": {
+      ".tagline": "Each plot is one French fact. Water it by remembering it.",
+      "#game .context-blurb": "This farm follows the French course in order. When you remember something, its plant grows and it asks again later. Nothing dies."
+    },
+    "chronicle": {
+      ".tagline": "Put history in order, see what led to what, and check which stories are true. Sources are named."
+    },
+    "circuit-playground": {
+      ".tagline": "Join parts with wires and read the numbers. Nothing breaks. No clock."
+    },
+    "constellations": {
+      ".tagline": "Draw lines between stars. A star's number says how many lines touch it. Lines must not cross."
+    },
+    "continuum": {
+      ".tagline": "Grow one town over many ages. Make it a good place to live, not just a big one.",
+      "#game .context-blurb": "A bigger city is not always a better one. This game tracks both."
+    },
+    "dead-reckoning": {
+      ".tagline": "Steer a ship with only speed, direction and time. Plan, sail, then see how far off you were."
+    },
+    "derelict-garden": {
+      ".tagline": "Look after a ship's garden. Place lamps, pipes and soil so plants grow. No clock."
+    },
+    "evidence-hunt": {
+      ".tagline": "Search a dark house, take readings and work out which made-up ghost is there. No clock."
+    },
+    "fog-rescue": {
+      ".tagline": "Light lamps in the right order to lead lost animals home. No clock."
+    },
+    "food-bank": {
+      ".tagline": "Pack food boxes for your neighbours. No clock."
+    },
+    "glitch-hunter": {
+      ".tagline": "Each room has rules. Find ways to break them, and write them down. No clock."
+    },
+    "heist-committee": {
+      ".tagline": "Pick a team, plan the job and watch it go wrong in funny ways."
+    },
+    "housing-board": {
+      ".tagline": "Give free homes to families, then hear what people think. No clock."
+    },
+    "hull-repair": {
+      ".tagline": "Join matching dots with lines that do not cross. No clock."
+    },
+    "keep-talking": {
+      ".tagline": "One player sees the lock. One player has the guide. Talk to open it. No clock."
+    },
+    "last-line": {
+      ".tagline": "Place towers in a hedge maze that changes. Check what will change, then start the wave. No clock."
+    },
+    "lexis": {
+      ".tagline": "A planet is sending a message. Work out what it means, then answer."
+    },
+    "lighthouse": {
+      ".tagline": "Run a lighthouse. Keep the light going and get every ship past safely."
+    },
+    "loadout-lab": {
+      ".tagline": "Pick four parts so the numbers match the job. No clock."
+    },
+    "logic-gates": {
+      ".tagline": "Wire simple switches together to rebuild a computer, one part at a time."
+    },
+    "material-match": {
+      ".tagline": "Pick the right material for each job, using its numbers. No clock."
+    },
+    "memory-archivist": {
+      ".tagline": "Put a robot's memories back in the right order. No clock."
+    },
+    "mirror-lab": {
+      ".tagline": "Place mirrors so one beam of light hits every sensor. No clock."
+    },
+    "night-cameras": {
+      ".tagline": "Look through the cameras and work out who did it, and when. No clock. No scares."
+    },
+    "orbit-maths": {
+      ".tagline": "Solve short sums to get a rocket ready. No clock."
+    },
+    "overclock": {
+      ".tagline": "Set up your ship, see what the enemy will do, then fire."
+    },
+    "pattern-match": {
+      ".tagline": "Write a short pattern that picks out the real messages. No clock."
+    },
+    "picture-grid": {
+      ".tagline": "Use the numbers by each row and column to fill in a hidden picture. No clock."
+    },
+    "pocket-bazaar": {
+      ".tagline": "Run a small market stall. Join goods and sell them. No clock."
+    },
+    "query-the-archive": {
+      ".tagline": "Answer each request by writing a question the computer understands. No clock."
+    },
+    "radio-decode": {
+      ".tagline": "Tune the radio and crack each coded message. No clock."
+    },
+    "reaction-bench": {
+      ".tagline": "Turn the dials until both sides have the same atoms. No clock."
+    },
+    "repair-the-ships-code": {
+      ".tagline": "Fix broken code to get the ship working again. No clock."
+    },
+    "robot-repair-shop": {
+      ".tagline": "Test each robot and move its wires to the right places. No clock."
+    },
+    "robot-script": {
+      ".tagline": "Give the robot a short list of steps to clean the room. No clock."
+    },
+    "rule-finder": {
+      ".tagline": "A gate lets some things through. Test it, then say what the rule is. No clock."
+    },
+    "saboteur-puzzle": {
+      ".tagline": "Read what the crew said and work out who broke things. No clock."
+    },
+    "shared-station": {
+      ".tagline": "Finish things in other games to light up rooms here. No light ever goes out."
+    },
+    "slingshot": {
+      ".tagline": "Plan when and how hard to push a space probe, so it reaches planets without running out of fuel."
+    },
+    "space-museum": {
+      ".tagline": "Set out a small space museum the way you like. No clock."
+    },
+    "station-medic": {
+      ".tagline": "Look at the signs, run tests and treat the crew with limited supplies. A made-up story, not medical advice."
+    },
+    "stranded": {
+      ".tagline": "Text with an astronaut stuck on a moon and help them. You can go back and change any choice."
+    },
+    "teach-the-machine": {
+      ".tagline": "Choose what a small machine may look at, train it, and see why it gets things wrong. No clock."
+    },
+    "terminal-logs": {
+      ".tagline": "Read the files on an empty ship's computer and work out what happened. No clock."
+    },
+    "the-quiet-program": {
+      ".tagline": "Help an old program deliver mail across a broken network. No clock."
+    },
+    "three-sides-of-the-story": {
+      ".tagline": "A town has no rain. Live the same week as a farmer, an engineer and a nurse."
+    },
+    "trade-empire": {
+      ".tagline": "Buy and sell goods between planets with your ships.",
+      "#game .context-blurb": "Five planets each sell one thing and need another. Your ships carry goods between them, and you pick the routes."
+    },
+    "undersleep": {
+      ".tagline": "Plan one person's day, keep a steady routine and make their home cosy. No clock."
+    },
+    "water-works": {
+      ".tagline": "Bring water to a dry valley, then hear what each person thinks. No clock."
+    },
+    "zero-g-shift": {
+      ".tagline": "Push crates into place with no gravity. Things slide until they hit something. No clock."
     }
   }
 }

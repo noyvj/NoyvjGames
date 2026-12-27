@@ -51,14 +51,17 @@
     const numbers = extras.el("ul");
     run.metrics.forEach((m) => numbers.appendChild(extras.el("li", {}, `${m.label}: ${m.value}`)));
     section("Where it stands", numbers);
-    section("Best moment", extras.el("p", { class: "noyvj-best" }, found.best || "No step stands out yet."));
-    section("Worst moment", extras.el("p", { class: "noyvj-worst" }, found.worst || "No step went backwards."));
-    if (found.redo.length) {
-      const redo = extras.el("ol", { class: "noyvj-redo" });
-      found.redo.forEach((text) => redo.appendChild(extras.el("li", {}, text)));
-      section(found.redo.length === 1 ? "One choice you might redo" : `${found.redo.length} choices you might redo`, redo);
-    } else {
-      section("Choices you might redo", extras.el("p", {}, "Nothing obvious: no step went backwards."));
+    if (!run.series) body.appendChild(extras.el("p", { class: "noyvj-nosteps" }, "This game keeps no turn-by-turn record, so there are no best or worst moments to pick out."));
+    else {
+      section("Best moment", extras.el("p", { class: "noyvj-best" }, found.best || "No step stands out yet."));
+      section("Worst moment", extras.el("p", { class: "noyvj-worst" }, found.worst || "No step went backwards."));
+      if (found.redo.length) {
+        const redo = extras.el("ol", { class: "noyvj-redo" });
+        found.redo.forEach((text) => redo.appendChild(extras.el("li", {}, text)));
+        section(found.redo.length === 1 ? "One choice you might redo" : `${found.redo.length} choices you might redo`, redo);
+      } else {
+        section("Choices you might redo", extras.el("p", {}, "Nothing obvious: no step went backwards."));
+      }
     }
     // A run still being played has no lasting id, so a note on it belongs to the copy you keep.
     if (run.source === "now") {

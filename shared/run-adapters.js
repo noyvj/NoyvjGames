@@ -1,7 +1,7 @@
 /*
  * What each game feeds into the run records (shared/runs.js). Each adapter only reads the game's own saved state (and,
- * for Aftermath, its run history on this device). First set: the eight climate games except Canopy, whose forest has
- * no turn-by-turn record.
+ * for Aftermath, Canopy and Continuum, the list of finished runs the game itself keeps on this device). A game with no
+ * turn-by-turn record gives numbers only: its series is null and the report card says so.
  */
 (function () {
   "use strict";
@@ -105,4 +105,128 @@
       ? describe(s.event_log, "This run", [["Resources", num(s.resources), "higher"]]) : null;
     return { past, current };
   }, { finishes: true });
+
+  // ---- games that keep their finished runs ----------------------------------------------------------------------
+
+  const stored = (key) => {
+    try {
+      const list = JSON.parse(localStorage.getItem(key));
+      return Array.isArray(list) ? list.filter(Boolean) : [];
+    } catch (e) { return []; }
+  };
+
+  // Canopy: "My Forests", the finished sessions the game banks itself.
+  runs.adapter("canopy", (s) => {
+    const past = stored("canopy_my_forests_v1").map((r) => ({
+      title: `Finished forest ${r.id}: ${r.name || words(r.difficulty)}`,
+      metrics: metrics([["Standing value", num(r.standing), "higher"], ["Harvested", num(r.income), "higher"],
+        ["Biodiversity", num(r.biodiversity), "higher"], ["Community relations", num(r.relations), "higher"],
+        ["Seasons survived", num(r.seasons), "higher"], ["Playstyle", r.badge]]),
+      series: series(r.series && r.series.standing, "Standing value", "stage", "higher"),
+    }));
+    const played = s && (s.total_income > 0 || s.total_replants > 0);
+    return { past, current: played ? { title: "This run",
+      metrics: metrics([["Standing value", num(s.standing_value), "higher"], ["Harvested", num(s.total_income), "higher"],
+        ["Community relations", num(s.community_relations), "higher"], ["Plots replanted", num(s.total_replants)]]) } : null };
+  }, { finishes: true });
+
+  // Continuum: the settlements filed in the settlement archive.
+  runs.adapter("continuum", (s) => {
+    const past = stored("continuum-archive-v1").map((r, i) => ({
+      title: `Archived settlement ${i + 1}: ${r.name || words(r.era)}`,
+      metrics: metrics([["Era reached", words(r.era)], ["Seasons", num(r.seasons)], ["Peak population", num(r.peak_population), "higher"],
+        ["Peak sustainability", num(r.peak_score), "higher"], ["Efficiency rank", r.rank], ["Achievements", num(r.achievements), "higher"]]),
+    }));
+    const city = s && s.current_state && s.current_state.city;
+    if (!city || !(city.season > 1)) return { past };
+    return { past, current: { title: "This run",
+      metrics: metrics([["Era", words(city.era)], ["Season", num(city.season)], ["Population", num(city.population), "higher"]]),
+      series: series((city.trajectory || []).map((p) => p && p[3]), "Livability", "recorded season", "higher") } };
+  }, { finishes: true });
+
+  // Heist Committee: the game keeps its last few jobs, newest first.
+  runs.adapter("heist-committee", (s) => {
+    const past = ((s && s.history) || []).slice().reverse().map((job) => ({
+      title: `Job: ${words(job.target)}, attempt ${job.attempt} (night ${job.seed})`,
+      metrics: metrics([["How it went", words(job.cls)], ["Money made", num(job.net), "higher"], ["Fees paid", num(job.fees), "lower"],
+        ["Gear taken", (job.gear || []).length]]),
+    }));
+    return { past };
+  }, { finishes: true });
+
+  // Signal: every finished daily or archive puzzle is in "days" under "date:mode".
+  runs.adapter("signal", (s) => {
+    const days = (s && s.days) || {};
+    const past = Object.keys(days).sort().filter((key) => days[key] && (days[key].result === "won" || days[key].result === "lost"))
+      .map((key) => {
+        const r = days[key];
+        return { title: `${r.kind === "archive" ? "Archive" : "Daily"} puzzle ${key.split(":")[0]}, ${words(r.mode)}`,
+          metrics: metrics([["Result", r.result === "won" ? "found them all" : "missed"], ["Pings used", num(r.pings_used), "lower"],
+            ["Par", num(r.par)]]) };
+      });
+    return { past };
+  }, { finishes: true });
+
+  // Dead Reckoning: the game keeps the best voyage of each chart, not every attempt.
+  runs.adapter("dead-reckoning", (s) => {
+    const charts = (s && s.meta && s.meta.charts) || {};
+    const past = Object.keys(charts).filter((id) => charts[id] && num(charts[id].best_error_nm) !== null).map((id) => ({
+      title: `Best voyage on chart ${id}`,
+      metrics: metrics([["Final error (nm)", num(charts[id].best_error_nm), "lower"], ["Stars", num(charts[id].stars), "higher"],
+        ["Attempts", num(charts[id].attempts)]]),
+    }));
+    return { past };
+  }, { finishes: true });
+
+  // ---- games where only the run being played can be read --------------------------------------------------------
+
+  const now = (rows, extra) => ({ current: Object.assign({ title: "This run", metrics: metrics(rows) }, extra || {}) });
+
+  runs.adapter("undersleep", (s) => {
+    if (!s || !s.runs) return {};
+    const mode = s.mode || "days";
+    const run = s.runs[mode === "shift" || mode === "jetlag" ? mode : `${mode}:${s.char || "you"}`];
+    const days = (run && run.history) || [];
+    if (!days.length) return {};
+    const last = days[days.length - 1];
+    // A leading 0 is the start line: each later value is one day's score, judged on its own.
+    return now([["Day", num(last.day)], ["Stars last day", num(last.stars), "higher"], ["Mood", num(last.mood), "higher"],
+      ["Energy", num(last.energy), "higher"]],
+    { series: days.length >= 2 ? series([0].concat(days.map((d) => d.score)), "Day score", "recent day", "higher", 1, "level") : null });
+  });
+
+  runs.adapter("sol", (s) => {
+    if (!s || !(s.total_manual_clicks > 0 || s.lifetime_generators_built > 0)) return {};
+    return now([["World", s.current_planet], ["Worlds visited", (s.visited_bodies || []).length, "higher"],
+      ["Research done", (s.researched_nodes || []).length, "higher"], ["Generators built", num(s.lifetime_generators_built), "higher"],
+      ["Sky cities built", num(s.lifetime_sky_cities_built), "higher"], ["Ticks", num(s.total_ticks)]]);
+  });
+
+  runs.adapter("trade-empire", (s) => {
+    if (!s || !(s.total_sales_count > 0)) return {};
+    return now([["Total profit", num(s.total_profit), "higher"], ["Sales", num(s.total_sales_count), "higher"],
+      ["Best single sale", num(s.max_profit_ever), "higher"], ["Trade posts", (s.trade_posts || []).length, "higher"],
+      ["Research done", (s.unlocked_research || []).length, "higher"]]);
+  });
+
+  runs.adapter("pocket-bazaar", (s) => {
+    const day = s && s.day;
+    if (!day || !(day.served > 0 || day.number > 1)) return {};
+    return now([["Market day", num(day.number)], ["Coins", num(s.coins), "higher"], ["Customers served today", num(day.served), "higher"],
+      ["Best streak today", num(day.best_streak), "higher"]]);
+  });
+
+  runs.adapter("lighthouse", (s) => {
+    const r = s && s.run;
+    if (!r || !(r.night > 1)) return {};
+    const meta = s.meta || {};
+    return now([["Night", num(r.night)], ["Reputation", num(r.reputation), "higher"], ["Oil left", num(r.oil), "higher"],
+      ["Ships passed (all keeps)", num(meta.ships_passed || 0), "higher"], ["Ships damaged (all keeps)", num(meta.ships_damaged || 0), "lower"]]);
+  });
+
+  runs.adapter("last-line", (s) => {
+    const r = s && s.run;
+    if (!r || !(r.wave > 1)) return {};
+    return now([["Wave", num(r.wave), "higher"], ["Lives", num(r.lives), "higher"], ["Gold", num(r.gold), "higher"]]);
+  });
 })();

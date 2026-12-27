@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 241;
+const SW_VERSION = 243;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -182,6 +182,7 @@ const PRECACHE_URLS = [
   "shared/runs.js",
   "shared/gamepad.js",
   "shared/text-view.js",
+  "shared/text-adapters.js",
   "shared/loading-tips.json",
   "shared/loading-tips.js",
   "shared/help-search.js",
@@ -551,6 +552,7 @@ const PRECACHE_URLS = [
   "games/herd/sources.json",
   "games/herd/story.json",
   "icons/favicon-herd.svg",
+  "icons/favicon-assembly-line.svg",
   "icons/favicon-fogwalk.svg",
   "icons/favicon-sonar-archive.svg",
   "games/salvage-yard/sources.json",
@@ -3193,6 +3195,30 @@ const PRECACHE_URLS = [
   "games/fogwalk/pc.html",
   "games/fogwalk/pc.css",
   "games/fogwalk/pc.js",
+  "games/assembly-line/index.html",
+  "games/assembly-line/style.css",
+  "games/assembly-line/game.py",
+  "games/assembly-line/app.js",
+  "games/assembly-line/settings.js",
+  "games/assembly-line/changelog.json",
+  "games/assembly-line/achievements.json",
+  "games/assembly-line/achievements.py",
+  "games/assembly-line/art.py",
+  "games/assembly-line/floors.py",
+  "games/assembly-line/hints.py",
+  "games/assembly-line/info.py",
+  "games/assembly-line/line.py",
+  "games/assembly-line/orders.py",
+  "games/assembly-line/parts.py",
+  "games/assembly-line/state.py",
+  "games/assembly-line/view.py",
+  "games/assembly-line/app-1-core.js",
+  "games/assembly-line/app-2-floor.js",
+  "games/assembly-line/app-3-panels.js",
+  "games/assembly-line/sources.json",
+  "games/assembly-line/pc.html",
+  "games/assembly-line/pc.css",
+  "games/assembly-line/pc.js",
   "games/signal/pc.html",
   "games/signal/pc.css",
   "games/signal/pc.js",

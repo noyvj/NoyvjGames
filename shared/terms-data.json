@@ -56,5 +56,157 @@
     "sponsorship": "A local person or group agreeing to support newcomers as they settle.",
     "cohesion": "How well people in a place get along and help each other.",
     "integration": "Newcomers becoming part of work, school and daily life."
+  },
+  "champ-de-mots": {
+    "liaison": "Saying a usually silent final consonant before a word that starts with a vowel.",
+    "elision": "Dropping a vowel before another vowel, as in l'eau.",
+    "conjugation": "How a verb changes for who does it and when.",
+    "gender": "In French, whether a noun counts as masculine or feminine."
+  },
+  "sol": {
+    "ecology": "How healthy a world's living systems are.",
+    "automation": "Machines doing the gathering so you do not have to.",
+    "prestige": "Starting over in exchange for a lasting bonus.",
+    "terraforming": "Changing a world so that people could live on it."
+  },
+  "continuum": {
+    "sustainability": "Living in a way that can keep going without using things up.",
+    "sprawl": "A town spreading outward and taking over more land.",
+    "pollution": "Harmful waste in the air, water or ground.",
+    "surplus": "What is left over after everyone has had what they need."
+  },
+  "trade-empire": {
+    "cartel": "Sellers who agree together to keep a price high.",
+    "charter": "A written permission to run a trading company."
+  },
+  "signal": {
+    "ping": "One test of a square, which answers with a number.",
+    "transmitter": "A hidden sender you are trying to find.",
+    "par": "The number of tries a good player would expect to need."
+  },
+  "dead-reckoning": {
+    "dead reckoning": "Working out where you are from speed, direction and time alone.",
+    "heading": "The direction the ship points, in degrees.",
+    "knot": "A speed of one nautical mile an hour.",
+    "current": "Water that moves and carries the ship with it.",
+    "tide": "The regular rise and fall of the sea, which also moves the water sideways."
+  },
+  "reaction-bench": {
+    "compound": "A substance made of two or more elements joined together.",
+    "element": "A substance made of one kind of atom.",
+    "coefficient": "The number in front of a formula: how many of it there are.",
+    "equation": "A line showing what goes into a reaction and what comes out.",
+    "product": "What a reaction makes.",
+    "reactant": "What a reaction starts with."
+  },
+  "logic-gates": {
+    "gate": "A tiny switch that turns one or two signals into one answer.",
+    "truth table": "A list of every input and the output it should give.",
+    "nand": "A gate that is off only when both inputs are on.",
+    "xor": "A gate that is on only when its two inputs differ.",
+    "register": "A small store that holds a value inside a computer."
+  },
+  "circuit-playground": {
+    "resistor": "A part that limits how much current flows.",
+    "capacitor": "A part that stores a little charge and lets it out later.",
+    "diode": "A part that lets current through one way only.",
+    "voltage": "The push that drives current, measured in volts.",
+    "current": "The flow of electric charge, measured in amps."
+  },
+  "query-the-archive": {
+    "query": "A question written so a database can answer it.",
+    "clause": "One part of a query, such as WHERE or ORDER BY.",
+    "join": "Matching rows from two tables on something they share.",
+    "column": "One kind of fact in a table, such as name or date.",
+    "row": "One record in a table."
+  },
+  "pattern-match": {
+    "regular expression": "A short code that describes which pieces of text match.",
+    "anchor": "A mark that ties a pattern to the start or end of the text."
+  },
+  "repair-the-ships-code": {
+    "function": "A named piece of code that takes values and gives one back.",
+    "loop": "Code that repeats.",
+    "variable": "A name that holds a value.",
+    "bug": "A mistake in code."
+  },
+  "radio-decode": {
+    "cipher": "A rule for scrambling a message so it can be unscrambled later.",
+    "morse": "Letters written as short and long signals.",
+    "hex": "Counting in sixteens, using 0 to 9 and A to F.",
+    "rail fence": "A cipher that writes letters in a zigzag, then reads each line."
+  },
+  "teach-the-machine": {
+    "feature": "One thing about an example that the machine is allowed to look at.",
+    "train": "To let the machine learn from examples.",
+    "bias": "A leaning that treats some cases unfairly or wrongly.",
+    "shortcut": "A clue that works on the examples but not for the right reason."
+  },
+  "ai-mistakes": {
+    "classifier": "A program that sorts things into named groups.",
+    "bias": "A leaning that treats some cases unfairly or wrongly.",
+    "label": "The name a person gave an example."
+  },
+  "slingshot": {
+    "gravity assist": "Flying close to a planet so its pull changes your speed and direction for free.",
+    "burn": "Firing the engine for a moment to change speed or direction.",
+    "orbit": "The path something takes while falling around a bigger body."
+  },
+  "orbit-maths": {
+    "ratio": "How many of one thing there are for each of another.",
+    "orbit": "The path something takes while falling around a bigger body.",
+    "burn": "Firing the engine for a time.",
+    "velocity": "Speed in a given direction."
+  },
+  "material-match": {
+    "density": "How heavy a piece is for its size.",
+    "conductivity": "How easily heat or electricity passes through.",
+    "melting point": "The temperature at which a solid turns liquid."
+  },
+  "station-medic": {
+    "scan": "A test that shows one more sign.",
+    "diagnosis": "Naming what is wrong from the signs."
+  },
+  "food-bank": {
+    "pantry": "A place where donated food is kept and shared out.",
+    "donation": "Something given for free.",
+    "allergy": "A body's bad reaction to a certain food."
+  },
+  "housing-board": {
+    "allocation": "Deciding who gets what."
+  },
+  "water-works": {
+    "reservoir": "A lake made to store water.",
+    "filter": "Something that cleans water as it passes through."
+  },
+  "three-sides-of-the-story": {
+    "reservoir": "A lake made to store water.",
+    "drought": "A long time with too little rain."
+  },
+  "night-cameras": {
+    "blind corner": "A spot no camera can see."
+  },
+  "mirror-lab": {
+    "prism": "A glass block that bends light and can split its colours.",
+    "splitter": "A part that sends one beam two ways.",
+    "filter": "A pane that lets only one colour of light through."
+  },
+  "binary-bakery": {
+    "binary": "Counting with only two digits, 0 and 1.",
+    "byte": "Eight bits together.",
+    "ascii": "A list that gives each letter a number.",
+    "hex": "Counting in sixteens, using 0 to 9 and A to F."
+  },
+  "undersleep": {
+    "body clock": "The inner daily rhythm that says when you feel sleepy or awake.",
+    "rhythm": "How steadily the days keep the same times."
+  },
+  "heist-committee": {
+    "reputation": "How well known and trusted your crew is.",
+    "fees": "What the hired specialists are paid."
+  },
+  "lighthouse": {
+    "clockwork": "Gears that turn the lamp once wound.",
+    "cistern": "A tank that collects water."
   }
 }
