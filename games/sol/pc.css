@@ -25,10 +25,12 @@ html[data-layout="pc"] #game { text-align: left; }
 #pc-stagebar > .away-report button, #pc-stagebar > #win-banner button { width: auto; flex: 0 0 auto; padding: 0.4rem 0.9rem; font-size: 0.82rem; margin: 0; border-radius: 10px; }
 #pc-stagebar > #win-banner .win-banner-subtext { flex: 1 1 18rem; font-size: 0.82rem; }
 
+#pc-stage { overflow-y: auto; }
+
 /* --- the world: hero on the left, cards on the right ----------------------------------------- */
 #pc-stage > [id$="-view"] {
   flex: 1 1 auto;
-  min-height: 0;
+  min-height: 24rem; /* on a short window the strips above must not squeeze the world away: the stage scrolls */
   display: grid;
   grid-template-columns: minmax(13rem, 0.75fr) minmax(0, 1fr) minmax(0, 1fr);
   grid-template-rows: repeat(6, auto);
