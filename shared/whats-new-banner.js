@@ -72,7 +72,7 @@
         opacity: 0.8;
         font-style: italic;
       }
-      #whats-new-banner-dismiss {
+      #whats-new-banner-read, #whats-new-banner-dismiss {
         flex: 0 0 auto;
         border: none;
         border-radius: 8px;
@@ -85,7 +85,21 @@
         color: #eef0ff;
         align-self: center;
       }
-      #whats-new-banner-dismiss:hover { background: rgba(0, 0, 0, 0.45); }
+      #whats-new-banner-read:hover, #whats-new-banner-dismiss:hover { background: rgba(0, 0, 0, 0.45); }
+      #whats-new-banner-read { display: none; }
+      /* On a phone the banner arrives a moment after the page and sits over it, so it is one short row:
+         the entries (long ones filled the whole screen) open only when asked for. */
+      @media (max-width: 600px) {
+        #whats-new-banner { padding: 0.35rem 0.5rem; gap: 0 0.5rem; align-items: center; }
+        #whats-new-banner-body { display: contents; }
+        #whats-new-banner-heading { flex: 1 1 0; min-width: 0; margin: 0; text-align: left; font-size: 0.8rem; }
+        #whats-new-banner-read, #whats-new-banner-dismiss { display: block; flex: 0 0 auto; min-width: 44px; min-height: 44px; margin: 0; width: auto; }
+        #whats-new-banner-read { order: 1; }
+        #whats-new-banner-dismiss { order: 2; }
+        #whats-new-banner-list, #whats-new-banner-more { display: none; order: 3; flex: 1 0 100%; box-sizing: border-box; text-align: left; }
+        #whats-new-banner.is-open #whats-new-banner-list { display: block; max-height: 45vh; overflow-y: auto; margin-top: 0.3rem; }
+        #whats-new-banner.is-open #whats-new-banner-more { display: block; }
+      }
       @media (prefers-reduced-motion: reduce) {
         #whats-new-banner { transition: none; }
       }
@@ -161,6 +175,20 @@
     }
 
     banner.appendChild(body);
+
+    // Phones only (the stylesheet hides it on wider screens, where the list is always shown).
+    const readButton = document.createElement("button");
+    readButton.id = "whats-new-banner-read";
+    readButton.type = "button";
+    readButton.textContent = "Read";
+    readButton.setAttribute("aria-expanded", "false");
+    readButton.setAttribute("aria-controls", "whats-new-banner-list");
+    readButton.addEventListener("click", () => {
+      const open = banner.classList.toggle("is-open");
+      readButton.textContent = open ? "Hide" : "Read";
+      readButton.setAttribute("aria-expanded", String(open));
+    });
+    banner.appendChild(readButton);
 
     const dismissButton = document.createElement("button");
     dismissButton.id = "whats-new-banner-dismiss";
