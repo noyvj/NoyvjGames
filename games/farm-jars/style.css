@@ -1,0 +1,35 @@
+/* Pantry Shelves: the shared dark-forest look (shared/workshop.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+.jar-tray button { flex-direction: row; gap: 0.35rem; text-align: left; line-height: 1.25; font-size: 0.82rem; padding: 0.25rem 0.5rem; }
+.jar-text { display: flex; flex-direction: column; }
+.jar-button .jar-art { width: 1.6rem; height: 2.1rem; }
+.facts { font-size: 0.72rem; color: var(--ws-muted); }
+.jar-tray button.stuck { border-color: var(--ws-bad); }
+.shelves { display: flex; flex-direction: column; gap: 0.6rem; }
+.shelf-name { font-size: 0.85rem; color: var(--ws-muted); text-align: center; margin: 0 0 0.2rem; }
+.shelf .grid { max-width: calc(var(--cols, 4) * 4.6rem); border-bottom: 8px solid #6a4a2a; padding-bottom: 2px; }
+.front-edge { font-size: 0.7rem; color: var(--ws-muted); text-align: center; margin: 0.1rem 0 0; }
+.grid button.cell.space { background: #2e2318; border-color: #5d4a36; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; color: #f4ead8; }
+.grid button.cell.space.filled { background: #3d3020; }
+.grid button.cell.space.stuck { border: 2px solid #f29a86; background: #4a241c; }
+.grid button.cell.space.wide-left { border-right-style: dotted; }
+.grid button.cell.space.wide-right { border-left-style: dotted; }
+html[data-theme="light"] .grid button.cell.space { background: #e9dcc4; border-color: #a5937a; color: #2a1e0c; }
+html[data-theme="light"] .grid button.cell.space.filled { background: #f3e7d0; }
+html[data-theme="light"] .grid button.cell.space.stuck { border: 2px solid #8a2410; background: #f6d3ca; }
+.space .jar-art { width: 45%; height: 65%; }
+.space-facts { font-size: 0.68rem; }
+.jar-art .glass { fill: #a8433c; stroke: #e8f4ff; stroke-width: 1; fill-opacity: 0.9; }
+.jar-art.tone1 .glass { fill: #c98a1e; }
+.jar-art.tone2 .glass { fill: #5f8a3a; }
+.jar-art.tone3 .glass { fill: #7a4a9a; }
+.jar-art.tone4 .glass { fill: #2f7f8a; }
+.jar-art.tone5 .glass { fill: #b0567a; }
+html[data-theme="light"] .jar-art .glass { stroke: #2a1e0c; }
+.jar-art .lid { fill: #d8d2c6; stroke: #4a3a2a; stroke-width: 0.6; }
+.jar-art .label-card { fill: #f4efe0; }
+html[data-layout="pc"] #board .shelf .grid { max-width: calc(var(--cols, 4) * 4.6rem); }
+.tray.jar-tray { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.6rem, 1fr)); gap: 0.35rem; }
+.jar-tray button { align-items: center; min-width: 0; }
+.jar-button .jar-art { flex: 0 0 auto; }

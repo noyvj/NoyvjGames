@@ -1,0 +1,27 @@
+{
+ "moves": 2,
+ "schema": 1,
+ "work": {
+  "a1": {
+   "at": [
+    null,
+    null,
+    null,
+    null,
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     2
+    ],
+    null,
+    null,
+    null
+   ]
+  }
+ }
+}
