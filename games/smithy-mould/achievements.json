@@ -1,0 +1,65 @@
+{
+  "game": "smithy-mould",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Cast",
+      "description": "Solve your first casting."
+    },
+    {
+      "id": "five_solves",
+      "label": "Warm Sand",
+      "description": "Solve 5 castings."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Full Flask Rack",
+      "description": "Solve every casting in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Half the Patterns",
+      "description": "Solve 10 castings."
+    },
+    {
+      "id": "all_solved",
+      "label": "Keeper of the Sand",
+      "description": "Solve all 20 castings."
+    },
+    {
+      "id": "own_hands",
+      "label": "Sound by Eye",
+      "description": "Solve 5 castings without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one casting."
+    },
+    {
+      "id": "best_one",
+      "label": "Clean Skin",
+      "description": "Solve one casting with the fewest holes."
+    },
+    {
+      "id": "best_ten",
+      "label": "Sparing Drill",
+      "description": "Solve 10 castings with the fewest holes."
+    },
+    {
+      "id": "best_all",
+      "label": "Not a Hole Extra",
+      "description": "Solve every casting with the fewest holes."
+    },
+    {
+      "id": "every_chapter",
+      "label": "Every Sort of Sand",
+      "description": "Cast something in every chapter."
+    },
+    {
+      "id": "turner",
+      "label": "Turned Right",
+      "description": "Cast 6 pieces that are turned to come out clean."
+    }
+  ]
+}
