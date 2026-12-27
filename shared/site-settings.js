@@ -128,6 +128,7 @@
     "sonar-archive": { scale: "sonar-archive-text-scale", motion: "sonar-archive-reduced-motion" },
     "fogwalk": { scale: "fogwalk-text-scale", motion: "fogwalk-reduced-motion" },
     "assembly-line": { scale: "assembly-line-text-scale", motion: "assembly-line-reduced-motion" },
+    "orbital-postmaster": { scale: "orbital-postmaster-text-scale", motion: "orbital-postmaster-reduced-motion" },
     "stranded": { scale: "stranded-text-scale", motion: "stranded-reduced-motion" },
     "station-medic": { scale: "station-medic-text-scale", motion: "station-medic-reduced-motion" },
     "hull-repair": { scale: "hull-repair-text-scale", motion: "hull-repair-reduced-motion" },

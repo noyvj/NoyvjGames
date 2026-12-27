@@ -1,0 +1,50 @@
+{
+ "game": "farm-jars",
+ "achievements": [
+  {
+   "id": "first_solve",
+   "label": "First Jar",
+   "description": "Solve your first larder."
+  },
+  {
+   "id": "five_solves",
+   "label": "Jam Maker",
+   "description": "Solve 5 larders."
+  },
+  {
+   "id": "one_chapter",
+   "label": "A Whole Cupboard",
+   "description": "Solve every larder in one chapter."
+  },
+  {
+   "id": "half_way",
+   "label": "Halfway Stocked",
+   "description": "Solve 10 larders."
+  },
+  {
+   "id": "all_solved",
+   "label": "Master of the Larder",
+   "description": "Solve all 20 larders."
+  },
+  {
+   "id": "own_hands",
+   "label": "Your Own Shelving",
+   "description": "Solve 5 larders without opening a suggestion."
+  },
+  {
+   "id": "second_opinion",
+   "label": "Second Opinion",
+   "description": "Open all three suggestion steps on one larder."
+  },
+  {
+   "id": "every_shelf",
+   "label": "A Bit of Everything",
+   "description": "Solve a larder from every chapter."
+  },
+  {
+   "id": "deep_shelves",
+   "label": "Three Deep",
+   "description": "Solve 3 larders from the last chapter."
+  }
+ ]
+}

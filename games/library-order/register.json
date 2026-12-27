@@ -1,0 +1,96 @@
+{
+  "name": "Reading Order",
+  "working_title": true,
+  "blurb": "Put undated letters and journal pages in the order they were written, from the small details inside them. 20 bundles, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#f2bb66",
+  "bg": [
+    "#14241c",
+    "#06100c"
+  ],
+  "status": "All folder milestones complete: put a set of letters and journals in the order they must have been written (20 bundles, each proved to have exactly one order, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "b2"
+    },
+    {
+      "action": "level",
+      "id": "d5"
+    },
+    {
+      "action": "move",
+      "do": "swap",
+      "a": 0,
+      "b": 1
+    },
+    {
+      "action": "move",
+      "do": "swap",
+      "a": 1,
+      "b": 2
+    },
+    {
+      "action": "move",
+      "do": "swap",
+      "a": 2,
+      "b": 3
+    },
+    {
+      "action": "move",
+      "do": "swap",
+      "a": 0,
+      "b": 3
+    },
+    {
+      "action": "move",
+      "do": "swap",
+      "a": 3,
+      "b": 4
+    },
+    {
+      "action": "move",
+      "do": "swap",
+      "a": 4,
+      "b": 5
+    }
+  ],
+  "smoke_steps": 300
+}

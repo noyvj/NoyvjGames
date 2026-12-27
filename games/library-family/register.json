@@ -1,0 +1,112 @@
+{
+  "name": "Family Tree",
+  "working_title": true,
+  "blurb": "Fill a family's tree from scattered records and open that family's quest. 30 families, down to four generations, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "deep"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Deep"
+  ],
+  "glow": "#f2bb66",
+  "bg": [
+    "#14241c",
+    "#06100c"
+  ],
+  "status": "All folder milestones complete: fill a family tree from scattered records, and a completed tree unlocks that family's quest (30 families, each proved to have exactly one answer, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "long",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "b2"
+    },
+    {
+      "action": "level",
+      "id": "e6"
+    },
+    {
+      "action": "move",
+      "do": "put",
+      "name": 0,
+      "slot": 0
+    },
+    {
+      "action": "move",
+      "do": "put",
+      "name": 1,
+      "slot": 1
+    },
+    {
+      "action": "move",
+      "do": "put",
+      "name": 2,
+      "slot": 2
+    },
+    {
+      "action": "move",
+      "do": "put",
+      "name": 3,
+      "slot": 3
+    },
+    {
+      "action": "move",
+      "do": "put",
+      "name": 0,
+      "slot": 2
+    },
+    {
+      "action": "move",
+      "do": "put",
+      "name": 1,
+      "slot": 0
+    },
+    {
+      "action": "move",
+      "do": "put",
+      "name": 4,
+      "slot": 4
+    },
+    {
+      "action": "move",
+      "do": "lift",
+      "slot": 0
+    },
+    {
+      "action": "move",
+      "do": "lift",
+      "slot": 2
+    }
+  ],
+  "smoke_steps": 300
+}

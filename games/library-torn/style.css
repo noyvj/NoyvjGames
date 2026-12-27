@@ -1,0 +1,23 @@
+/* Torn Page: the shared dark-forest look (shared/workshop.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+/* The frame and the scraps: paper drawn with its torn outline, the writing laid over it. */
+.frame { display: grid; grid-template-columns: repeat(var(--cols), minmax(44px, 1fr)); gap: 3px; max-width: calc(var(--cols) * 9rem); margin: 0 auto; }
+.frame button.space { position: relative; min-width: 0; aspect-ratio: 5 / 4; padding: 0; background: var(--ws-cell); border: 1px dashed var(--ws-cell-line); border-radius: 3px; }
+.frame button.space.filled { border-color: transparent; }
+.frame button.space.mark, .pile button.scrap.mark { outline: 3px dashed var(--ws-accent); outline-offset: -3px; }
+.scrap-paper { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.scrap-paper path { fill: #e8dcc0; stroke: #6b4a2a; stroke-width: 1.5; }
+.scrap-text { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center;
+  font: 600 0.74rem/1.5 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; color: #24180c; }
+.scrap-text span { white-space: pre; }
+.cross { position: absolute; font-size: 0.8rem; font-weight: 900; color: #8a1606; line-height: 1; }
+.cross-top { top: 1px; left: 50%; } .cross-bottom { bottom: 1px; left: 50%; } .cross-left { left: 1px; top: 45%; } .cross-right { right: 1px; top: 45%; }
+.pile { justify-content: center; }
+.pile button.scrap { position: relative; width: 7rem; height: 4.6rem; padding: 0; background: transparent; border: 1px solid transparent; }
+.pile.cols2 button.scrap { width: 9.5rem; }
+.pile.cols4 button.scrap { width: 5.6rem; }
+.pile button.scrap[aria-pressed="true"] { border: 2px solid var(--ws-accent); }
+.whole-page { font-family: Georgia, serif; background: #e8dcc0; color: #24180c; border-radius: 0.4rem; padding: 0.8rem 1rem; }
+@media (max-width: 420px) { #board-panel { padding: 0.8rem 0.4rem; } .scrap-text { font-size: 0.68rem; } }
+html[data-layout="pc"] .frame { width: 100%; max-width: min(calc(var(--cols) * 9rem), calc((100vh - 390px) * var(--cols) / var(--rows) * 1.25)); min-width: min(100%, 18rem); }

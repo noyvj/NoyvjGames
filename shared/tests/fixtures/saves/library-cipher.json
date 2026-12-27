@@ -1,0 +1,43 @@
+{
+ "achievements_earned": [
+  "first_solve",
+  "second_opinion",
+  "best_one"
+ ],
+ "best": [
+  "a1",
+  "a2"
+ ],
+ "current": "a4",
+ "full_hint": true,
+ "moves": 3,
+ "rungs": {
+  "a2": 3,
+  "a3": 2
+ },
+ "schema": 1,
+ "solved": [
+  "a1",
+  "a2"
+ ],
+ "unaided": [
+  "a1"
+ ],
+ "work": {
+  "a1": {
+   "shift": 7,
+   "tries": 1,
+   "word": null
+  },
+  "a2": {
+   "shift": 11,
+   "tries": 1,
+   "word": null
+  },
+  "a4": {
+   "shift": 3,
+   "tries": 1,
+   "word": null
+  }
+ }
+}

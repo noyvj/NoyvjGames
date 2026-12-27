@@ -1,0 +1,14 @@
+{
+ "bench": {
+  "failed": true,
+  "hinted": true,
+  "id": "r6-6",
+  "stops": [
+   [
+    "tansy",
+    []
+   ]
+  ]
+ },
+ "schema": 1
+}

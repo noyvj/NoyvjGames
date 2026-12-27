@@ -1,0 +1,122 @@
+{
+  "name": "Bed Turns",
+  "working_title": true,
+  "blurb": "Plan which crop grows in which bed, season by season, so the order is filled and the soil recovers. 20 plans, checked richest plans, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#a8d67a",
+  "bg": [
+    "#14241c",
+    "#06100c"
+  ],
+  "status": "All folder milestones complete: choose a crop for every bed and season so the order is filled, no family follows itself and the soil recovers (20 plans in four chapters, each with a richest plan found by a planner, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "b3"
+    },
+    {
+      "action": "level",
+      "id": "d5"
+    },
+    {
+      "action": "move",
+      "do": "plant",
+      "season": 0,
+      "bed": 0,
+      "crop": "bean"
+    },
+    {
+      "action": "move",
+      "do": "plant",
+      "season": 0,
+      "bed": 1,
+      "crop": "carrot"
+    },
+    {
+      "action": "move",
+      "do": "plant",
+      "season": 1,
+      "bed": 0,
+      "crop": "cabbage"
+    },
+    {
+      "action": "move",
+      "do": "plant",
+      "season": 1,
+      "bed": 1,
+      "crop": "bean"
+    },
+    {
+      "action": "move",
+      "do": "plant",
+      "season": 2,
+      "bed": 0,
+      "crop": "clover"
+    },
+    {
+      "action": "move",
+      "do": "plant",
+      "season": 2,
+      "bed": 1,
+      "crop": "cabbage"
+    },
+    {
+      "action": "move",
+      "do": "plant",
+      "season": 0,
+      "bed": 2,
+      "crop": "clover"
+    },
+    {
+      "action": "move",
+      "do": "plant",
+      "season": 3,
+      "bed": 3,
+      "crop": "onion"
+    },
+    {
+      "action": "move",
+      "do": "pull",
+      "season": 0,
+      "bed": 0
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    }
+  ],
+  "smoke_steps": 300
+}

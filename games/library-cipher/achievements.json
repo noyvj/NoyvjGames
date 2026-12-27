@@ -1,0 +1,55 @@
+{
+  "game": "library-cipher",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Margin",
+      "description": "Solve your first note."
+    },
+    {
+      "id": "five_solves",
+      "label": "Quiet Reader",
+      "description": "Solve 5 notes."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Whole Notebook",
+      "description": "Solve every note in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Halfway through the Margins",
+      "description": "Solve 10 notes."
+    },
+    {
+      "id": "all_solved",
+      "label": "Reader of Every Hand",
+      "description": "Solve all 20 notes."
+    },
+    {
+      "id": "own_hands",
+      "label": "Unprompted",
+      "description": "Solve 5 notes without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one note."
+    },
+    {
+      "id": "best_one",
+      "label": "Read the Riddle",
+      "description": "Solve one note with the first key you try."
+    },
+    {
+      "id": "best_ten",
+      "label": "Ten at First Sight",
+      "description": "Solve 10 notes with the first key you try."
+    },
+    {
+      "id": "best_all",
+      "label": "Never a Wrong Key",
+      "description": "Solve every note with the first key you try."
+    }
+  ]
+}

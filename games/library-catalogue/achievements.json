@@ -1,0 +1,50 @@
+{
+  "game": "library-catalogue",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Shelf",
+      "description": "Solve your first shelf."
+    },
+    {
+      "id": "five_solves",
+      "label": "Five Rows Tidy",
+      "description": "Solve 5 shelves."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Whole Bay",
+      "description": "Solve every shelf in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Halfway round the Room",
+      "description": "Solve 10 shelves."
+    },
+    {
+      "id": "all_solved",
+      "label": "Keeper of the Catalogue",
+      "description": "Solve all 20 shelves."
+    },
+    {
+      "id": "own_hands",
+      "label": "No Notes Needed",
+      "description": "Solve 5 shelves without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one shelf."
+    },
+    {
+      "id": "every_chapter",
+      "label": "Every Bay Visited",
+      "description": "Solve a shelf in every chapter."
+    },
+    {
+      "id": "two_chapters",
+      "label": "Two Full Bays",
+      "description": "Finish every shelf in two chapters."
+    }
+  ]
+}

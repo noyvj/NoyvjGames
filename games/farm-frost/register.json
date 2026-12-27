@@ -1,0 +1,142 @@
+{
+  "name": "Frost Cloths",
+  "working_title": true,
+  "blurb": "Lay sheets over every tender plant before the frost, using as few as you can. 20 beds with canes and hardy kale, fewest sheets proved. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#bfe0f2",
+  "bg": [
+    "#14241c",
+    "#06100c"
+  ],
+  "status": "All folder milestones complete: cover every tender plant with sheets while canes and hardy kale stay bare (20 beds in four chapters, each with a fewest-sheet covering proved by a solver, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "c2"
+    },
+    {
+      "action": "level",
+      "id": "d5"
+    },
+    {
+      "action": "move",
+      "do": "lay",
+      "kind": "square",
+      "turn": 0,
+      "r": 0,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "lay",
+      "kind": "square",
+      "turn": 0,
+      "r": 2,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "lay",
+      "kind": "strip",
+      "turn": 0,
+      "r": 0,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "lay",
+      "kind": "strip",
+      "turn": 1,
+      "r": 1,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "lay",
+      "kind": "pair",
+      "turn": 0,
+      "r": 3,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "lay",
+      "kind": "pair",
+      "turn": 1,
+      "r": 2,
+      "c": 5
+    },
+    {
+      "action": "move",
+      "do": "lay",
+      "kind": "wide",
+      "turn": 0,
+      "r": 0,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "lay",
+      "kind": "square",
+      "turn": 0,
+      "r": 4,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "lift",
+      "r": 0,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "lift",
+      "r": 2,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "lift",
+      "r": 1,
+      "c": 1
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    }
+  ],
+  "smoke_steps": 300
+}

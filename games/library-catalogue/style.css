@@ -1,0 +1,27 @@
+/* Catalogue Sort: the shared dark-forest look (shared/workshop.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+/* The shelf: standing spines, one place each. The colour is always written on the spine and the card too. */
+.shelf { display: grid; grid-template-columns: repeat(var(--places, 5), minmax(44px, 4.2rem)); gap: 1px; justify-content: center; overflow-x: auto;
+  border-bottom: 0.5rem solid #5a3b22; padding: 4px 2px 0; }
+.shelf button.place { min-width: 0; height: 12rem; padding: 0.3rem 0.1rem; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  gap: 0.25rem; border-radius: 0.3rem 0.3rem 0 0; overflow: hidden; }
+.shelf button.gap { border-style: dashed; background: var(--ws-cell); }
+.shelf button.mark { outline: 3px dashed var(--ws-accent); outline-offset: -4px; }
+.spine-colour { font-size: 0.65rem; font-weight: 700; }
+.spine-title { writing-mode: vertical-rl; flex: 1 1 auto; min-height: 0; overflow: hidden; font: 600 0.8rem/1.1 Georgia, serif; }
+.place-number { font-size: 0.75rem; font-weight: 700; }
+.ink-red { --ink: #e08a7d; } .ink-green { --ink: #9ccc92; } .ink-blue { --ink: #97b8e6; } .ink-ochre { --ink: #e2b661; }
+.ink-grey { --ink: #c2c8cc; } .ink-plum { --ink: #c7a2d6; } .ink-cream { --ink: #efe3c2; }
+.shelf button.spine, .swatch { background: var(--ink); color: #191007; border-color: #3a2617; }
+.swatch { display: inline-block; width: 0.8rem; height: 1.4rem; border: 1px solid #3a2617; border-radius: 2px; flex: 0 0 auto; }
+.subject-icon { width: 1.3rem; height: 1.3rem; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.cart button.card { align-items: flex-start; text-align: left; flex: 1 1 9.5rem; max-width: 16rem; }
+.card-head { display: flex; gap: 0.35rem; align-items: center; }
+.card-line { font-size: 0.82rem; color: var(--ws-muted); }
+.records { margin: 0; padding-left: 1.4rem; }
+.record { margin: 0.35rem 0; }
+.record-state { display: inline-block; margin-left: 0.4rem; font-size: 0.8rem; font-weight: 700; color: var(--ws-muted); white-space: nowrap; }
+.record.holds .record-state { color: var(--ws-good); }
+.record.broken .record-state { color: var(--ws-bad); }
+@media (max-width: 420px) { #board-panel { padding: 0.8rem 0.4rem; } }

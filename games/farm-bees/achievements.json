@@ -1,0 +1,55 @@
+{
+ "game": "farm-bees",
+ "achievements": [
+  {
+   "id": "first_solve",
+   "label": "First Pollen",
+   "description": "Solve your first round."
+  },
+  {
+   "id": "five_solves",
+   "label": "Bee Friend",
+   "description": "Solve 5 rounds."
+  },
+  {
+   "id": "one_chapter",
+   "label": "A Whole Meadow",
+   "description": "Solve every round in one chapter."
+  },
+  {
+   "id": "half_way",
+   "label": "Halfway Through Summer",
+   "description": "Solve 10 rounds."
+  },
+  {
+   "id": "all_solved",
+   "label": "Keeper of the Hives",
+   "description": "Solve all 20 rounds."
+  },
+  {
+   "id": "own_hands",
+   "label": "Your Own Waggle",
+   "description": "Solve 5 rounds without opening a suggestion."
+  },
+  {
+   "id": "second_opinion",
+   "label": "Second Opinion",
+   "description": "Open all three suggestion steps on one round."
+  },
+  {
+   "id": "best_one",
+   "label": "Beeline",
+   "description": "Solve one round with the shortest flying."
+  },
+  {
+   "id": "best_ten",
+   "label": "Ten Straight Ways",
+   "description": "Solve 10 rounds with the shortest flying."
+  },
+  {
+   "id": "best_all",
+   "label": "The Thriftiest Swarm",
+   "description": "Solve every round with the shortest flying."
+  }
+ ]
+}

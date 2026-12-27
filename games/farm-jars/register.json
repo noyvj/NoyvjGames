@@ -1,0 +1,161 @@
+{
+  "name": "Pantry Shelves",
+  "working_title": true,
+  "blurb": "Shelve the preserves so every jar can be reached in the week it is wanted. 20 pantries with deep shelves and wide crocks, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#f09a7a",
+  "bg": [
+    "#14241c",
+    "#06100c"
+  ],
+  "status": "All folder milestones complete: stand every jar on pantry shelves so each can be reached in its week, with low shelves, wide crocks and cupboards three deep (20 larders in four chapters, each built from a shelving that works and checked, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "c2"
+    },
+    {
+      "action": "level",
+      "id": "d5"
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "jar": 0,
+      "s": 0,
+      "d": 0,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "jar": 1,
+      "s": 0,
+      "d": 0,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "jar": 2,
+      "s": 0,
+      "d": 1,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "jar": 3,
+      "s": 1,
+      "d": 0,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "jar": 4,
+      "s": 1,
+      "d": 1,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "jar": 5,
+      "s": 0,
+      "d": 1,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "jar": 6,
+      "s": 1,
+      "d": 0,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "jar": 7,
+      "s": 0,
+      "d": 0,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "jar": 8,
+      "s": 1,
+      "d": 1,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "jar": 9,
+      "s": 1,
+      "d": 1,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "lift",
+      "s": 0,
+      "d": 0,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "lift",
+      "s": 1,
+      "d": 0,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "lift",
+      "s": 0,
+      "d": 1,
+      "c": 0
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    }
+  ],
+  "smoke_steps": 300
+}

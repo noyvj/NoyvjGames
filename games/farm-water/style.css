@@ -1,0 +1,36 @@
+/* Dry Furrows: the shared dark-forest look (shared/workshop.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+.grid button.cell.soilcell { background: #4a3724; border-color: #6a5236; }
+.grid button.cell.soilcell.h1 { background: #33251a; }
+.grid button.cell.soilcell.h2 { background: #433020; }
+.grid button.cell.soilcell.h3 { background: #553e28; }
+.grid button.cell.soilcell.h4 { background: #685034; }
+.grid button.cell.soilcell.rock { background: repeating-linear-gradient(135deg, #1a1613 0 5px, #2b2620 5px 10px); border-color: #1a1613; cursor: default; }
+.grid button.cell.soilcell.bed { border: 2px solid #c98f52; }
+.grid button.cell.soilcell.bed.watered { border-color: #9fdc94; }
+.grid button.cell.soilcell.spring { border: 2px solid #9fd6ea; }
+html[data-theme="light"] .grid button.cell.soilcell { background: #e7d8bd; border-color: #a5937a; }
+html[data-theme="light"] .grid button.cell.soilcell.h1 { background: #d2bf9e; }
+html[data-theme="light"] .grid button.cell.soilcell.h2 { background: #ddcbab; }
+html[data-theme="light"] .grid button.cell.soilcell.h3 { background: #e8d9bd; }
+html[data-theme="light"] .grid button.cell.soilcell.h4 { background: #f3e7d0; }
+html[data-theme="light"] .grid button.cell.soilcell.rock { background: repeating-linear-gradient(135deg, #8d8272 0 5px, #9a9080 5px 10px); border-color: #8d8272; }
+html[data-theme="light"] .grid button.cell.soilcell.bed { border: 2px solid #754604; }
+html[data-theme="light"] .grid button.cell.soilcell.bed.watered { border-color: #1f5e1a; }
+html[data-theme="light"] .grid button.cell.soilcell.spring { border: 2px solid #15566e; }
+.art { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.art path { fill: none; stroke-linecap: round; }
+.channel-art .bank { stroke: #231810; stroke-width: 13; }
+.channel-art .water { stroke: #8a6a42; stroke-width: 6; stroke-dasharray: 2 3; }
+.wet .channel-art .water { stroke: #5cc3e8; stroke-width: 8; stroke-dasharray: none; }
+html[data-theme="light"] .wet .channel-art .water { stroke: #1b7fa8; }
+.bed-art .soil { fill: #2c1d10; }
+.bed-art .sprout { stroke: #c2a46a; stroke-width: 2; }
+.watered .bed-art .sprout { stroke: #9fdc94; }
+html[data-theme="light"] .watered .bed-art .sprout { stroke: #2b7a22; }
+.spring-art .pool { fill: #2f7f9e; }
+.spring-art .ripple { stroke: #dff4fb; stroke-width: 2; }
+.height-tag { position: absolute; top: 1px; left: 3px; font-size: 0.7rem; color: #fff3dc; text-shadow: 0 0 3px #000; }
+.tick-mark { position: absolute; top: 1px; right: 3px; font-size: 0.75rem; color: var(--ws-good); }
+html[data-theme="light"] .height-tag { color: #2a1a02; text-shadow: none; }
