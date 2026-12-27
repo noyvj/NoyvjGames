@@ -1,0 +1,74 @@
+{
+  "achievements": [
+    {
+      "id": "first_light",
+      "label": "First Find",
+      "description": "Catalogue your first landmark."
+    },
+    {
+      "id": "half_catalogue",
+      "label": "Half the Book",
+      "description": "Catalogue 24 landmarks."
+    },
+    {
+      "id": "full_catalogue",
+      "label": "The Whole Book",
+      "description": "Catalogue all 48 landmarks."
+    },
+    {
+      "id": "tall_things",
+      "label": "Looking Up",
+      "description": "Catalogue all 12 tall landmarks."
+    },
+    {
+      "id": "wide_eyes",
+      "label": "Wide Eyes",
+      "description": "Catalogue all 8 wide landmarks."
+    },
+    {
+      "id": "both_of_them",
+      "label": "Both of Them",
+      "description": "Catalogue all 8 twin landmarks."
+    },
+    {
+      "id": "in_the_dark",
+      "label": "Kept in the Dark",
+      "description": "Catalogue all 8 faint landmarks."
+    },
+    {
+      "id": "first_valley",
+      "label": "A Valley Known",
+      "description": "Catalogue every landmark of one valley."
+    },
+    {
+      "id": "every_valley",
+      "label": "Every Valley",
+      "description": "Catalogue every landmark of all 12 valleys."
+    },
+    {
+      "id": "first_chart",
+      "label": "No Fog Left",
+      "description": "Chart every square of one valley."
+    },
+    {
+      "id": "whole_map",
+      "label": "The Great Map",
+      "description": "Chart every square of all 12 valleys."
+    },
+    {
+      "id": "light_step",
+      "label": "Light Step",
+      "description": "Catalogue three valleys within their lantern mark."
+    },
+    {
+      "id": "own_way",
+      "label": "My Own Way",
+      "description": "Catalogue five valleys with no suggestion."
+    },
+    {
+      "id": "night_walker",
+      "label": "Night Walker",
+      "description": "Finish a Night walk."
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+ "runs": {
+  "v1": {
+   "lamps": [
+    11,
+    12,
+    3,
+    10
+   ],
+   "moves": 7,
+   "found": [
+    "gatewarden_stone",
+    "kettle_well",
+    "three_board_sign",
+    "lark_tower"
+   ]
+  },
+  "v11": {
+   "lamps": [
+    50,
+    42,
+    57
+   ],
+   "pins": [
+    50
+   ],
+   "moves": 4,
+   "found": [
+    "horned_pillars"
+   ],
+   "hinted": true
+  }
+ },
+ "mapped": {
+  "v1": "70e3cf9f3e7c",
+  "v11": "381e1f1f8f0700000000"
+ },
+ "catalogue": [
+  "gatewarden_stone",
+  "kettle_well",
+  "three_board_sign",
+  "lark_tower",
+  "horned_pillars"
+ ],
+ "stars": {
+  "v1": {
+   "light": true,
+   "unaided": true
+  }
+ },
+ "walk": {
+  "lamps": [
+   43,
+   42,
+   50
+  ],
+  "moves": 3,
+  "found": [
+   "lark_tower"
+  ],
+  "hinted": true,
+  "code": 9,
+  "seen": "3e3e3e1e00000000"
+ },
+ "current": "v11",
+ "achievements_earned": [
+  "first_light",
+  "first_valley"
+ ],
+ "schema": 1
+}
