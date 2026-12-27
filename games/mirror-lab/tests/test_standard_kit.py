@@ -101,7 +101,8 @@ def test_the_hint_controls_say_it_in_words_and_never_in_colour_alone():
     assert "ml-ghost-frame" in CSS and "stroke-dasharray" in CSS.split(".ml-ghost-frame")[1].split("}")[0]
 
 
-def test_the_page_never_registers_a_service_worker_or_the_hub_only_includes_yet():
+def test_the_page_registers_no_service_worker_and_records_play():
     assert "serviceWorker" not in HTML + APP
-    assert "last-played.js" not in HTML                    # hub registration (QI-10-R) adds this
+    # QI-58 (play tracking) added the include once the game was on the hub.
+    assert 'shared/last-played.js" data-game-id="mirror-lab"' in HTML
     assert 'src="../../shared/layout-pref.js" data-game-id="mirror-lab" data-pc-page="pc.html" data-classic-page="index.html"' in HTML      # the Desktop boot (QI-10-7)
