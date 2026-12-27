@@ -106,6 +106,21 @@ def _book(s):
     return out
 
 
+def _places(valley, plan, arrived, year):
+    """The words the map writes beside each place, for the text view."""
+    return [render.node_words(valley, plan, node, arrived, year) for node in valley["order"]]
+
+
+def _river(valley, taken):
+    """The water in each stretch of river (and each stretch coming back to it), for the text view."""
+    line = layout.river(valley)
+    out = ["River from the %s to the %s: %d units" % (layout.name_of(valley, a), layout.name_of(valley, b), taken.get("river:" + a, 0))
+           for a, b in zip(line, line[1:])]
+    out += ["Water going back from the %s to the %s: %d units" % (layout.name_of(valley, node), layout.name_of(valley, valley["next"][node]),
+            taken.get("river:" + node, 0)) for node in valley["order"] if node not in line]
+    return out
+
+
 def build(s, year, level, message="", ok=True):
     valley = valleys.BY_ID[s.current]
     plan = s.plan()
@@ -133,6 +148,7 @@ def build(s, year, level, message="", ok=True):
             "items": _items(valley, plan, taken, ladder["ghosts"]), "voices": _voices(valley, plan, result, year), "stamp": result["stamp"],
             "stamp_name": model.STAMP_NAMES[result["stamp"]], "best": best, "best_name": model.STAMP_NAMES[best]},
         "map": render.map_svg(valley, plan, taken, arrived, year, ladder["ghosts"], index, spoken), "spoken": spoken,
+        "places": _places(valley, plan, arrived, year), "river": _river(valley, taken),
         "hint": ladder, "chapters": chapters, "totals": totals,
         "atlas": render.atlas_svg(valleys.CHAPTERS, s.stamps, [i for i, c in enumerate(chapters) if c["open"]],
                                   "Wall map: %d of %d valleys settled, %d Common ground, %d Fair share." % (

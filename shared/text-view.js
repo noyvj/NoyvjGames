@@ -7,7 +7,8 @@
  *   NoyvjTextView.add(() => ({title, lines?: [...], header?: [...], rows?: [[...], ...]}))
  *
  * lets a game describe a picture better than the page can (a canvas, or what positions mean); return null to add
- * nothing right now.
+ * nothing right now. It may return a list of such parts, and a part with `replaces: "<css selector>"` stands in for
+ * the page reading of that picture, so its labels are not listed a second time. Asked afresh every time the view opens.
  */
 (function () {
   "use strict";
@@ -17,10 +18,12 @@
   const CELLS = "button, [role=\"gridcell\"], [data-cell], .cell, .tile";
   const BOARD_NAME = /(grid|board|map|field|bench|ring|deck|floor|tray|chart|plots|coast|sky|room)/i;
   const added = [];
+  let replaced = "";                             // pictures a game has described itself: not read from the page too
   const clean = (text) => String(text || "").replace(/\s+/g, " ").trim();
 
   const visible = (node) => {
     if (node.closest("dialog, [hidden], #save-widget, .game-toolbar, .noyvj-help-search")) return false;
+    if (replaced && node.closest(replaced)) return false;
     const box = node.getBoundingClientRect();
     return box.width > 0 && box.height > 0 && getComputedStyle(node).visibility !== "hidden";
   };
@@ -104,7 +107,10 @@
   function describe() {
     const root = document.getElementById("game") || document.body;
     const sections = [];
-    added.forEach((fn) => { try { const part = fn(); if (part && part.title) sections.push(part); } catch (e) { /* one game's description failing */ } });
+    added.forEach((fn) => {
+      try { [].concat(fn() || []).forEach((part) => { if (part && part.title) sections.push(part); }); } catch (e) { /* one game's description failing */ }
+    });
+    replaced = sections.map((s) => s.replaces).filter(Boolean).join(", ");
     return sections.concat(boards(root, []), drawings(root), numbers(root));
   }
 

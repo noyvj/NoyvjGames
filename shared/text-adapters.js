@@ -1,6 +1,6 @@
 /*
  * R4-XG-18: what each game's drawn scene or map shows, in words, for the text view (shared/text-view.js). Every line
- * comes from the game's own get_state() (the same numbers its picture is drawn from). Read only.
+ * comes from the game's own get_state() or its view (the same numbers its picture is drawn from). Read only.
  *
  *   NoyvjTextAdapters.RULES        {slug: (state) => [line, ...]}
  *   NoyvjTextAdapters.describe(slug, state)   {title, lines} or null
@@ -72,9 +72,138 @@
     }
   }
 
-  window.NoyvjTextAdapters = { RULES, describe };
+  // Picture boards with no words of their own on the page. These read the engine's own view (what the page draws
+  // from), asked with its "open" action, which changes nothing: (view) => [{title, lines?, header?, rows?, replaces}].
+  const clue = (blocks) => (blocks.length && blocks.join(" ")) || "0";
+  const upTo = (count, make) => Array.from({ length: count }, (_, i) => make(i));
+  const column = (i) => "ABCDEFGHIJKLMNOPQRSTUVWXYZ".charAt(i);
+
+  const BOARDS = {
+    "picture-grid": (v) => {
+      const p = v.picture;
+      const wrong = new Set((v.wrong || []).map(([r, c]) => `${r},${c}`));
+      const mark = (ch, r, c) => ({ "#": "filled", x: "dot" }[ch] || "blank") + (wrong.has(`${r},${c}`) ? " (wrong)" : "");
+      const met = (ok) => (ok ? ", matched" : "");
+      return [{
+        title: "The frame in words", replaces: "#board-wrap",
+        lines: [`${p.gallery}, frame ${p.number}, ${p.width} wide and ${p.height} tall.${p.title ? ` Hung: ${p.title}.` : ""}`,
+          "Each clue lists the runs of filled cells in that line, in order. A dot is a cell you marked empty."],
+        header: ["Row clue"].concat(p.col_clues.map((c, i) => `Column ${i + 1}: ${clue(c)}${met(v.satisfied.cols[i])}`)),
+        rows: v.grid.map((row, r) => [clue(p.row_clues[r]) + met(v.satisfied.rows[r])].concat(row.split("").map((ch, c) => mark(ch, r, c)))),
+      }];
+    },
+    "mirror-lab": (v) => {
+      const b = v.bench;
+      const placed = new Map(b.placed.map((p) => [`${p.r},${p.c}`, p.words]));
+      const sensors = new Map(b.sensors.map((s) => [`${s.r},${s.c}`, s.words]));
+      const beams = {};
+      (b.beams || []).forEach(([r, c, kind]) => { (beams[`${r},${c}`] = beams[`${r},${c}`] || []).push({ W: "white" }[kind] || kind); });
+      const facing = { "^": "north", ">": "east", v: "south", "<": "west" };
+      const cell = (ch, r, c) => {
+        const at = `${r},${c}`;
+        let text = placed.get(at) || sensors.get(at) || { o: "empty slot", "#": "wall", "/": "fixed mirror, slash", "\\": "fixed mirror, backslash" }[ch] ||
+          (facing[ch] ? `emitter facing ${facing[ch]}` : "floor");
+        if (beams[at]) text += `, crossed by the ${beams[at].join(" and ")} beam`;
+        return text;
+      };
+      return [{
+        title: "The bench in words", replaces: "#bench-holder",
+        lines: [b.label].concat(b.emitters, b.sensors.map((s) => s.text)),
+        header: upTo(b.w, (i) => `Column ${i + 1}`),
+        rows: b.rows.map((row, r) => row.split("").map((ch, c) => cell(ch, r, c))),
+      }];
+    },
+    "water-works": (v) => {
+      const valley = v.valley;
+      const lines = [`${valley.name}, ${valley.year === "dry" ? "dry" : "normal"} year. Spring gives ${valley.year === "dry" ? valley.dry : valley.supply} units. ` +
+        `Works cost ${valley.cost} of a budget of ${valley.budget}.`];
+      (v.places || []).filter((place) => place.includes(":")).forEach((place) => lines.push(`${place} units.`));
+      (v.river || []).forEach((reach) => lines.push(`${reach}.`));
+      return [{
+        title: "The valley map in words", replaces: "#map-holder", lines,
+        header: ["Work", "Cost", "Bought", "Water in it now", "What it does"],
+        rows: valley.items.map((item) => [item.label, String(item.cost), item.bought ? "yes" : "no",
+          item.kind !== "channel" ? "" : item.bought ? `${item.water} units, share ${item.dial}%` : "none", item.detail]),
+      }];
+    },
+    "circuit-playground": (v) => {
+      const parts = v.cards.map((card) => {
+        const wires = card.ends.map((end) => `${end.name} (${end.volts}) to ${end.links.map((l) => l.label).join(", ") || "nothing"}`).join("; ");
+        const value = (card.values || []).find((x) => x.value === card.value);
+        const reading = [value ? value.text : card.value, card.word, card.volts && `${card.volts} across`, card.amps && `${card.amps} through`].filter(Boolean).join(", ");
+        return [card.label, `space ${card.slot + 1}`, reading, wires];
+      });
+      const lines = [`${v.used} of ${v.slots} spaces in use, ${v.wires} wire${v.wires === 1 ? "" : "s"}.`].concat(v.warnings || []);
+      if (v.no_ground) lines.push("There is a battery but no ground.");
+      const part = { title: "The board in words", replaces: "#board-holder", lines };
+      if (parts.length) Object.assign(part, { header: ["Part", "Where", "Reading", "Wires"], rows: parts });
+      return [part];
+    },
+    "fog-rescue": (v) => {
+      const wood = v.wood;
+      const at = (list, c, r) => list.filter((item) => item.col === c && item.row === r);
+      const has = (list, c, r) => (list || []).some((p) => p[0] === c && p[1] === r);
+      const cell = (c, r) => {
+        const words = [has(wood.open, c, r) ? (has(wood.lit, c, r) ? "lit path" : "path") : "trees"];
+        if (wood.cabin.col === c && wood.cabin.row === r) words.push("cabin");
+        at(wood.lanterns, c, r).forEach((l) => words.push(`lantern ${l.n + 1}${l.flame ? " (your flame)" : l.reach ? " (in reach)" : ""}`));
+        at(wood.creatures, c, r).forEach((x) => words.push(`${x.name}${x.home ? " (home)" : ""}`));
+        return words.join(", ");
+      };
+      return [{
+        title: "The wood in words", replaces: "#board",
+        lines: [`${wood.name}: ${wood.w} wide and ${wood.h} tall. Paths next to each other join up. Your flame jumps ${wood.reach} steps and ` +
+          `is seen from ${wood.glow} steps away.`],
+        header: upTo(wood.w, column),
+        rows: upTo(wood.h, (r) => upTo(wood.w, (c) => cell(c, r))),
+      }];
+    },
+    "hull-repair": (v) => {
+      const b = v.board;
+      const where = (cell) => `column ${cell[0] + 1}, row ${cell[1] + 1}`;
+      const drawn = b.lines.map((line) => {
+        const path = (b.paths || {})[line.c] || [];
+        const state = { connected: "joined", drawing: "not finished" }[line.state] || "not started";
+        return `${line.name} line, ${state}${path.length > 1 ? `, runs through ${path.map(where).join("; ")}` : ""}.`;
+      });
+      return [{ title: "The board in words", replaces: "#board-holder",
+        lines: [`${b.name}: ${b.w} wide and ${b.h} tall, ${b.empty} of ${b.cells} cells still empty.`].concat(b.words, drawn) }];
+    },
+    "orbital-postmaster": (v) => {
+      const desk = v.desk;
+      if (!desk) return [];
+      const names = {};
+      desk.stations.forEach((s) => { names[s.id] = s.name; });
+      const lanesFrom = (id) => desk.lanes.filter((l) => l.a === id || (!l.oneway && l.b === id))
+        .map((l) => `${names[l.a === id ? l.b : l.a]} (${l.cost} fuel${l.oneway ? ", one way" : ""})`).join(", ") || "nowhere";
+      const parcels = (name, key) => desk.parcels.filter((p) => p[key] === name).map((p) => `${p.letter} ${p.name}`).join(", ") || "none";
+      const plan = desk.stops.map((stop) => stop.name);
+      return [{
+        title: "The station network in words", replaces: "#map",
+        lines: [`Plan so far: ${plan.join(", then ")}.`, `Fuel used by the plan: ${desk.lane_fuel} from a tank of ${desk.tank}.`],
+        header: ["Station", "Kind", "Flies to", "Parcels waiting here", "Parcels wanted here"],
+        rows: desk.stations.map((s) => [s.name, s.kind_name, lanesFrom(s.id), parcels(s.name, "from"), parcels(s.name, "to")]),
+      }];
+    },
+  };
+
+  function describeBoard(slug) {
+    if (!BOARDS[slug] || !window.pyodide) return [];
+    let handle;
+    try {
+      handle = window.pyodide.globals.get("handle");
+      return handle ? BOARDS[slug](JSON.parse(handle(JSON.stringify({ action: "open" })))) : [];
+    } catch (e) {
+      return [];                                   // the game is still loading
+    } finally {
+      if (handle && typeof handle.destroy === "function") handle.destroy();
+    }
+  }
+
+  window.NoyvjTextAdapters = { RULES, BOARDS, describe, describeBoard };
 
   const view = window.NoyvjTextView;
   const extras = window.NoyvjExtras;
   if (view && extras && RULES[extras.slug]) view.add(() => describe(extras.slug, window.NoyvjRuns && window.NoyvjRuns.state()));
+  if (view && extras && BOARDS[extras.slug]) view.add(() => describeBoard(extras.slug));
 })();

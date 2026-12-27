@@ -365,6 +365,7 @@ class Game:
                 "home": home, "cleared": self.current in self.best, "best": len(self.best.get(self.current, ())),
                 "tag": self.current in self.tags, "cabin": {"col": cabin_col, "row": cabin_row},
                 "svg": render.board_svg(wd, state[0], label), "lanterns": lamps, "creatures": creatures,
+                "open": [[c % wd.w, c // wd.w] for c in sorted(wd.open)], "lit": [[c % wd.w, c // wd.w] for c in wd.lit_cells(state[0])],     # for the text view
                 "kinds": [{"kind": k, "label": cast.KINDS[k][0], "rule": cast.KINDS[k][1]} for k in wood.KINDS if k in wd.kinds],
                 "hint": self._hint_view(state)}
 
