@@ -1,6 +1,6 @@
 # Next TODO list (from the Round 4 ideas, started 2026-10-12)
 
-**Progress: 901/999 items checked off (90.2%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
+**Progress: 902/999 items checked off (90.3%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
 
 How it is built: one section per Round 4 section on the ideas sheet (`planning/IMPROVEMENT-IDEAS-ROUND-4.md`), in the sheet's order, ids `R4-<section code>-<number>`. Only ideas you answered "yes" to are items, with your note where you wrote one. A section that is not fully answered keeps its heading and ends with one item to add the rest once you have answered them. "No" answers are dropped (listed under the heading); "later" answers are parked in `planning/LATER.md`.
 
@@ -13,8 +13,8 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | PI. Tide: made for you | 29/30 | 97% | ██████████ |
 | CLP. Chronicle: made for you | 27/28 | 96% | ██████████ |
 | XG. Whole site: general ideas | 17/18 | 94% | █████████░ |
+| PW. Whole site: made for you | 28/30 | 93% | █████████░ |
 | PC. Canopy: made for you | 28/30 | 93% | █████████░ |
-| PW. Whole site: made for you | 27/30 | 90% | █████████░ |
 | DR. Drift: general ideas | 9/10 | 90% | █████████░ |
 | PA. Aftermath: made for you | 6/7 | 86% | █████████░ |
 | PD. Drift: made for you | 6/7 | 86% | █████████░ |
@@ -54,7 +54,7 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | AU. Sound | 0/1 | 0% | ░░░░░░░░░░ |
 | Y8. Carried over: site search listing | 0/1 | 0% | ░░░░░░░░░░ |
 | **Done: 61 sections at 100%** (SO, PS, SOPC, SOMO, CA, CAPC, CAMO, GR, PG, GRPC, GRMO, TI, TIPC, TIMO, AFPC, AFMO, HEPC, HEMO, THPC, THMO, LOPC, LOMO, DRPC, DRMO, TEPC, TEMO, COPC, COMO, PN, CHPC, CHMO, SIPC, SIMO, PX, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, CLPC, CLMO, UNPC, UNMO, LLPC, LLMO, OCPC, OCMO, LGPC, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO, M) | 700/700 | 100% | ██████████ |
-| **All sections** | **901/999** | **90.2%** | █████████░ |
+| **All sections** | **902/999** | **90.3%** | █████████░ |
 
 <!-- PROGRESS-CHART:END -->
 
@@ -92,7 +92,7 @@ Open items now: [local AI: yes] 363, [needs you] 87, [Claude: design] 83, [local
 - [x] R4-XG-15: (small) Photo mode: one shared button that hides all menus for a clean screenshot. You get nice pictures of your work from any game. [Claude: site-wide]
 - [x] R4-XG-16: (small) Help search: pressing the help key opens a search box over every help panel in the current game. You get an answer in seconds without scrolling. [Claude: site-wide]
 - [x] R4-XG-17: (small) Consistent menu corner: the menu, settings and help buttons sit in the same place in every game. You get less hunting when you switch between games. [Claude: site-wide]
-- [ ] R4-XG-18: Follow-up to the shared helpers (2026-12-27): feed them from more games. Run records and run report cards reach 7 climate games only; term popovers and plain-words sentences have data for 8 climate games only; game-specific text views are still to write. [Claude: site-wide] (2026-12-27: run reports now in 19 games, plain words and terms in about 58, text views in 11. Left: run records for most level-based puzzles, game-specific text views elsewhere.)
+- [ ] R4-XG-18: Follow-up to the shared helpers (2026-12-27): feed them from more games. Run records and run report cards reach 7 climate games only; term popovers and plain-words sentences have data for 8 climate games only; game-specific text views are still to write. [Claude: site-wide] (2026-12-27: run records in most games, terms and plain words in about 69. Left: picture-specific text views, which need the live boards.)
 
 ## PW. Whole site: made for you
 
@@ -128,7 +128,7 @@ Parked in LATER.md (you said later): PW-29.
 - [x] R4-PW-27: (small) People helped counter: a site-wide count of every relief, rescue and care action across games. You get proof of your helper role (your healer taste). [Claude: site-wide]
 - [x] R4-PW-28: (small) Doodle booth: a simple pad to draw your own stickers and icons for your profile. You get a hand-drawn touch (your willing-to-make-rough-art taste). Your note: "This also could be something we want to build in the owner only section so you can ask for a visual design for a game and I give a really bad and drawn rendition you can use. I don’t want you doing art but you can always ask me. You will just have to scale it and stuff for the game." [Claude: site-wide]
 - [x] R4-PW-30: (small) Fully reachable badge: each game shows a verified checklist of what 100 percent means. You get no hidden requirements (your reachable-100% taste). [Claude: site-wide]
-- [ ] R4-PW-31: Follow-up (2026-12-27): finds (R4-PW-4) are noticed in 5 games and the people-helped counter (R4-PW-27) counts 9 games; wire the rest. [Claude: site-wide] (2026-12-27: finds now in 16 games, people-helped in 12. Left: most level-based puzzles.)
+- [x] R4-PW-31: Follow-up (2026-12-27): finds (R4-PW-4) are noticed in 5 games and the people-helped counter (R4-PW-27) counts 9 games; wire the rest. [Claude: site-wide] (2026-12-27: finds now in 16 games, people-helped in 12. Left: most level-based puzzles.) (2026-12-27: finds now in 63 games; people-helped has no further honest counts.)
 
 ## SO. SOL: general ideas
 
