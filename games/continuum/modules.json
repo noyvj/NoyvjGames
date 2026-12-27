@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "game": "continuum",
+  "packs": [
+    {"id": "real-world", "label": "Real-world pages", "kind": "python", "url": "info_content.py", "bytes": 46112, "modes": "The Real Story panel and the In the real world note (all eight eras)"},
+    {"id": "timelapse-rules", "label": "Time-lapse: history", "kind": "python", "url": "timelapse.py", "bytes": 11499, "modes": "Time-lapse"},
+    {"id": "timelapse-page", "label": "Time-lapse: panel", "kind": "python", "url": "continuum_timelapse.py", "bytes": 7250, "modes": "Time-lapse", "needs": ["timelapse-rules"]},
+    {"id": "lantern-rules", "label": "Lantern Keeper: streets", "kind": "python", "url": "lantern.py", "bytes": 5054, "modes": "Lantern Keeper"},
+    {"id": "lantern-page", "label": "Lantern Keeper: walk", "kind": "python", "url": "continuum_lantern.py", "bytes": 5500, "modes": "Lantern Keeper", "needs": ["lantern-rules"]},
+    {"id": "lantern-walk", "label": "Lantern Keeper: view", "kind": "script", "url": "lantern.js", "bytes": 12291, "modes": "Lantern Keeper", "needs": ["lantern-page"]}
+  ]
+}

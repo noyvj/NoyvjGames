@@ -9,7 +9,7 @@ import continuum_runstate as runstate
 from continuum_achievements import update_achievements_display
 from continuum_advisors import update_advisors_panel
 from continuum_archive import update_found_display, update_postmortem_panel, update_summary_panel
-from continuum_base import _notify_visual_layer, current_effects, land_health_message, season_report_message
+from continuum_base import _notify_visual_layer, current_effects, land_health_message, optional_updates, season_report_message
 from continuum_beyond import update_beyond_panel
 from continuum_caretakers import update_caretakers_panel
 from continuum_relics import update_relics
@@ -27,7 +27,6 @@ from continuum_progress import render_buildings, render_era_progress, render_rev
 from continuum_scenario import update_consulting_display, update_hard_mode_display, update_scenario_display
 from continuum_sprints import update_sprints_panel
 from continuum_techdebt import update_techdebt_display
-from continuum_timelapse import update_timelapse_panel
 from continuum_views import render_insights, update_views_panel
 from continuum_weekly import sync_weekly
 
@@ -93,7 +92,8 @@ def render():
     update_hard_mode_display()
     update_techdebt_display()
     update_challenge_panel()
-    update_timelapse_panel()
+    for update in optional_updates:  # LZ-4: the panels of lazy packs that have arrived
+        update()
     update_advisors_panel()
     update_summary_panel()
     update_postmortem_panel()
@@ -138,7 +138,6 @@ import continuum_views
 import continuum_scenario
 import continuum_hamlet
 import continuum_caretakers
-import continuum_lantern
 import continuum_relics
 import continuum_advance
 import continuum_advisors
@@ -161,7 +160,6 @@ _RENDER_USERS = (
     continuum_scenario,
     continuum_hamlet,
     continuum_caretakers,
-    continuum_lantern,
     continuum_relics,
     continuum_advance,
     continuum_advisors,

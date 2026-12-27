@@ -2,6 +2,8 @@
 // into Pyodide's file system, then run game.py (the entry point), which imports them. Add a new Python module to
 // ENGINE_MODULES below (and to sw.js and offline-manifest.json) or the page cannot import it. continuum_* modules
 // must stay in the same order as _PART_NAMES in game.py (a test checks the list against the .py files on disk).
+// Files that are lazy packs (modules.json: the real-world pages, the time-lapse, the lantern keeper) are not listed
+// here; they are fetched the first time they are used (see "lazy packs" below).
 // Continuum is split into engine modules (see game.py's docstring), so
 // unlike the smaller hub games it fetches more than one Python file.
 // Each engine module is written into Pyodide's virtual filesystem (the
@@ -15,7 +17,6 @@ const ENGINE_MODULES = [
   "log.py",
   "transition.py",
   "save.py",
-  "info_content.py",
   "visual.py",
   "summary.py",
   "challenges.py",
@@ -36,7 +37,6 @@ const ENGINE_MODULES = [
   "par.py",
   "techdebt.py",
   "challengerun.py",
-  "timelapse.py",
   "advisors.py",
   "eastereggs.py",
   "dynasty.py",
@@ -53,7 +53,6 @@ const ENGINE_MODULES = [
   "sprints.py",
   "caretakers.py",
   "relics.py",
-  "lantern.py",
   "peers.py",
   "watch.py",
   "buildingfacts.py",
@@ -79,7 +78,6 @@ const ENGINE_MODULES = [
   "continuum_infopanels.py",
   "continuum_savestate.py",
   "continuum_sprints.py",
-  "continuum_timelapse.py",
   "continuum_citizens.py",
   "continuum_panels.py",
   "continuum_challenge.py",
@@ -92,7 +90,6 @@ const ENGINE_MODULES = [
   "continuum_scenario.py",
   "continuum_hamlet.py",
   "continuum_caretakers.py",
-  "continuum_lantern.py",
   "continuum_relics.py",
   "continuum_advance.py",
   "continuum_advisors.py",
@@ -111,6 +108,85 @@ const weeklyReady = new Promise((resolve) => {
   tag.onerror = () => resolve();
   document.head.appendChild(tag);
 });
+
+// LZ-4: the lazy packs. Nothing here is fetched until the player opens the thing it belongs to; the loader itself
+// (shared/lazy-packs.js) and modules.json are fetched on the first such press. A save that used a pack loads and
+// saves the same without it. `part` is the Python module game.load_optional() imports once the files have arrived.
+const CONTINUUM_PACKS = {
+  "real-world": { ids: ["real-world"] },
+  timelapse: { ids: ["timelapse-rules", "timelapse-page"], part: "continuum_timelapse" },
+  lantern: { ids: ["lantern-rules", "lantern-page", "lantern-walk"], part: "continuum_lantern" },
+};
+const continuumPackJobs = {}; // one attempt at a time for each; a failed one can be made again
+
+function continuumPackLoader() {
+  if (window.NoyvjPacks) return Promise.resolve();
+  return new Promise((resolve, reject) => {
+    const tag = document.createElement("script");
+    tag.src = "../../shared/lazy-packs.js";
+    tag.setAttribute("data-game-id", "continuum");
+    tag.setAttribute("data-manifest", "modules.json");
+    tag.onload = () => resolve();
+    tag.onerror = () => { tag.remove(); reject(new Error("loader not fetched")); };
+    document.head.appendChild(tag);
+  });
+}
+
+function continuumLoadPack(name) {
+  if (continuumPackJobs[name]) return continuumPackJobs[name];
+  const spec = CONTINUUM_PACKS[name];
+  const job = (async () => {
+    await continuumPackLoader();
+    await window.NoyvjPacks.ready();
+    if (!window.NoyvjPacks.known(spec.ids[0])) await window.NoyvjPacks.register({ game: "continuum", manifest: "modules.json" }); // the list itself was not read
+    for (const id of spec.ids) await window.NoyvjPacks.load(id);
+    if (spec.part) window.pyodide.globals.get("load_optional")(spec.part);
+  })().catch((error) => { delete continuumPackJobs[name]; throw error; });
+  continuumPackJobs[name] = job;
+  return job;
+}
+
+// The real-world pages: asked for by continuum_infopanels.py. `retry` is true when the player has just opened the
+// panel or the note; a redraw alone never retries a failed download.
+let continuumRealWorldState = "";
+window.continuumNeedPack = function (name, retry) {
+  if (name !== "real-world" || continuumRealWorldState === "busy" || continuumRealWorldState === "done") return;
+  if (continuumRealWorldState === "failed" && !retry) return;
+  continuumRealWorldState = "busy";
+  // Python is inside render() here, so the redraw must wait for the next tick.
+  setTimeout(() => continuumLoadPack(name).then(
+    () => { continuumRealWorldState = "done"; window.pyodide.globals.get("render_info_page")(); },
+    () => { continuumRealWorldState = "failed"; window.pyodide.globals.get("info_pack_failed")(); },
+  ), 0);
+};
+
+// A button that belongs to a pack: the first press fetches it and then does what the press asked for. Later presses
+// are handled by the pack's own listener.
+function continuumPackButton(buttonId, name, then) {
+  const button = document.getElementById(buttonId);
+  if (!button) return;
+  let done = false;
+  button.addEventListener("click", async () => {
+    if (done || button.getAttribute("aria-busy")) return;
+    button.setAttribute("aria-busy", "true");
+    try {
+      await continuumLoadPack(name);
+      done = true;
+      then();
+    } catch (error) {
+      if (!window.NoyvjPacks && window.ContinuumUI) window.ContinuumUI.toast("That could not be loaded. Check your connection and press again.");
+    } finally {
+      button.removeAttribute("aria-busy");
+    }
+  });
+}
+
+function continuumWirePacks(pyodide) {
+  continuumPackButton("timelapse-toggle-button", "timelapse", () => pyodide.globals.get("on_toggle_timelapse")());
+  continuumPackButton("lantern-toggle-button", "lantern", () => window.ContinuumLantern.open());
+  const note = document.getElementById("real-world-note");
+  if (note) note.addEventListener("toggle", () => { if (note.open) window.continuumNeedPack("real-world", true); });
+}
 
 async function main() {
   const pyodide = await loadPyodide();
@@ -166,6 +242,7 @@ async function main() {
   await weeklyReady;
   pyodide.runPython("import importlib; importlib.invalidate_caches()"); // files written just now must all be importable
   await pyodide.runPythonAsync(code);
+  continuumWirePacks(pyodide);
 
   if (window.GameTutorial) {
     GameTutorial.init(window.CONTINUUM_PC_TUTORIAL_STEPS || CONTINUUM_TUTORIAL_STEPS, { gameId: "continuum" });

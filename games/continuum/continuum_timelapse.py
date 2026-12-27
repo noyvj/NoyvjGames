@@ -1,4 +1,6 @@
-"""The time-lapse run replay (K-9): frames, scrubber, play and the panel."""
+"""The time-lapse run replay (K-9): frames, scrubber, play and the panel.
+
+A lazy pack (LZ-4, modules.json): imported by game.load_optional() the first time the button is pressed."""
 
 from js import document, setTimeout
 from pyodide.ffi import create_proxy
@@ -7,6 +9,7 @@ import timelapse
 
 import continuum_runstate as runstate
 from continuum_archive import _download_text
+from continuum_base import optional_updates
 from continuum_founders import settlement_name
 
 
@@ -176,3 +179,18 @@ def update_timelapse_panel():
         _tl_pin_proxies.append(proxy)
         button.addEventListener("click", proxy)
         pin_box.appendChild(button)
+
+
+def wire():
+    """The panel's buttons, and its place in the redraw. game.load_optional() calls this once."""
+    for element_id, event_name, handler in (
+        ("timelapse-toggle-button", "click", on_toggle_timelapse),
+        ("timelapse-scrub", "input", on_timelapse_scrub),
+        ("timelapse-prev-button", "click", on_timelapse_prev),
+        ("timelapse-next-button", "click", on_timelapse_next),
+        ("timelapse-play-button", "click", on_timelapse_play),
+        ("timelapse-strip-button", "click", on_timelapse_strip),
+    ):
+        document.getElementById(element_id).addEventListener(event_name, create_proxy(handler))
+    optional_updates.append(update_timelapse_panel)
+    update_timelapse_panel()

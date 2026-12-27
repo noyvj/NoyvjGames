@@ -5,6 +5,7 @@ render3d.js, boot.js, shortcuts.js, ...) are separate files; game.py is the entr
 research.py are facades over continuum_sim_*.py and continuum_research_*.py. Tests that check "the page has this rule / this wiring / this
 Python source" read the pieces together through these helpers, so a rule or function can move between part files without breaking them.
 """
+import json
 import re
 from pathlib import Path
 
@@ -50,3 +51,10 @@ def engine_module_list():
     text = (GAME_DIR / "boot.js").read_text(encoding="utf-8")
     block = re.search(r"const ENGINE_MODULES = \[(.*?)\];", text, re.S).group(1)
     return re.findall(r'"([A-Za-z_]+\.py)"', block)
+
+
+def pack_module_list():
+    """The .py files that are lazy packs (modules.json): fetched on first use instead of listed in ENGINE_MODULES."""
+    packs = json.loads((GAME_DIR / "modules.json").read_text(encoding="utf-8"))["packs"]
+    return [pack["url"] for pack in packs if pack["kind"] == "python"]
+

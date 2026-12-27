@@ -15,6 +15,8 @@ import visual
 
 import continuum_runstate as runstate
 
+optional_updates = []  # LZ-4: redraw functions of the lazy packs that have arrived (changed in place only)
+
 
 def current_effects():
     """The aggregate modifiers applied to the simulation this season.
