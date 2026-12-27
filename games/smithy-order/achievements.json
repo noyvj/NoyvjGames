@@ -1,0 +1,65 @@
+{
+  "game": "smithy-order",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "No Cracks",
+      "description": "Solve your first piece."
+    },
+    {
+      "id": "five_solves",
+      "label": "Steady Hammer",
+      "description": "Solve 5 pieces."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Full Bench",
+      "description": "Solve every piece in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Half the Rack",
+      "description": "Solve 10 pieces."
+    },
+    {
+      "id": "all_solved",
+      "label": "Master of the Order",
+      "description": "Solve all 20 pieces."
+    },
+    {
+      "id": "own_hands",
+      "label": "Own Reckoning",
+      "description": "Solve 5 pieces without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one piece."
+    },
+    {
+      "id": "best_one",
+      "label": "Short Step",
+      "description": "Solve one piece with the fewest walks."
+    },
+    {
+      "id": "best_ten",
+      "label": "Tidy Feet",
+      "description": "Solve 10 pieces with the fewest walks."
+    },
+    {
+      "id": "best_all",
+      "label": "Not a Step Wasted",
+      "description": "Solve every piece with the fewest walks."
+    },
+    {
+      "id": "every_chapter",
+      "label": "Every Kind of Work",
+      "description": "Finish a piece in every chapter."
+    },
+    {
+      "id": "long_job",
+      "label": "The Long Job",
+      "description": "Finish 3 pieces of eight jobs."
+    }
+  ]
+}

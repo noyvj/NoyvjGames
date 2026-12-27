@@ -1,0 +1,14 @@
+/* Hammer Order: the shared dark-forest look (shared/workshop.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+.line { list-style: none; padding: 0; margin: 0.3rem 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.line button, .jobs button { display: flex; flex-direction: column; align-items: flex-start; text-align: left; line-height: 1.3; padding: 0.35rem 0.6rem; }
+.jobs { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.4rem; margin: 0.5rem 0; }
+.jobs button { border-style: dashed; }
+.station { font-size: 0.8rem; font-style: italic; }
+.rules { list-style: none; padding: 0; margin: 0.3rem 0; }
+.rules li { border: 1px solid var(--ws-line); border-radius: 0.4rem; padding: 0.25rem 0.5rem; margin: 0.25rem 0; font-size: 0.92rem; }
+.rules li.broken { border: 2px solid var(--ws-bad); }
+.rules li.broken .rule-state { color: var(--ws-bad); }
+.rules li.kept .rule-state { color: var(--ws-good); }
+.line button.mark, .jobs button.mark { outline: 3px dashed var(--ws-accent); outline-offset: -3px; }

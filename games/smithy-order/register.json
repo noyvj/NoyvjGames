@@ -1,0 +1,120 @@
+{
+  "name": "Hammer Order",
+  "working_title": true,
+  "blurb": "Order the jobs on a piece so no rule of the iron is broken, walking the smithy as little as you can. 20 pieces, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#d98f6a",
+  "bg": [
+    "#2a1a10",
+    "#0c0704"
+  ],
+  "status": "All folder milestones complete: put forging jobs in an order that keeps every written rule (20 pieces, each proved to have a sound order with its fewest walks, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "b2"
+    },
+    {
+      "action": "level",
+      "id": "d5"
+    },
+    {
+      "action": "move",
+      "do": "add",
+      "step": 0
+    },
+    {
+      "action": "move",
+      "do": "add",
+      "step": 1
+    },
+    {
+      "action": "move",
+      "do": "add",
+      "step": 2
+    },
+    {
+      "action": "move",
+      "do": "add",
+      "step": 3
+    },
+    {
+      "action": "move",
+      "do": "add",
+      "step": 4
+    },
+    {
+      "action": "move",
+      "do": "add",
+      "step": 5
+    },
+    {
+      "action": "move",
+      "do": "add",
+      "step": 6
+    },
+    {
+      "action": "move",
+      "do": "add",
+      "step": 7
+    },
+    {
+      "action": "move",
+      "do": "remove",
+      "at": 0
+    },
+    {
+      "action": "move",
+      "do": "remove",
+      "at": 1
+    },
+    {
+      "action": "move",
+      "do": "remove",
+      "at": 2
+    },
+    {
+      "action": "move",
+      "do": "remove",
+      "at": 3
+    }
+  ],
+  "smoke_steps": 300
+}
