@@ -1,0 +1,65 @@
+{
+  "game": "apothecary-remedy",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Page",
+      "description": "Solve your first brew."
+    },
+    {
+      "id": "five_solves",
+      "label": "A Steady Ladle",
+      "description": "Solve 5 brews."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Chapter Written",
+      "description": "Solve every brew in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Half the Book",
+      "description": "Solve 15 brews."
+    },
+    {
+      "id": "all_solved",
+      "label": "The Whole Remedy Book",
+      "description": "Solve all 30 brews."
+    },
+    {
+      "id": "own_hands",
+      "label": "Listening Well",
+      "description": "Solve 5 brews without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one brew."
+    },
+    {
+      "id": "best_one",
+      "label": "Right First Time",
+      "description": "Solve one brew on the first tasting."
+    },
+    {
+      "id": "best_ten",
+      "label": "A Good Ear",
+      "description": "Solve 10 brews on the first tasting."
+    },
+    {
+      "id": "best_all",
+      "label": "The Healer's Equal",
+      "description": "Solve every brew on the first tasting."
+    },
+    {
+      "id": "every_chapter",
+      "label": "A Page from Every Season",
+      "description": "Write a brew in every chapter."
+    },
+    {
+      "id": "builds_on",
+      "label": "Old Pages, New Brews",
+      "description": "Write 5 brews that build on an earlier page."
+    }
+  ]
+}

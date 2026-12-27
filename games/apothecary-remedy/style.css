@@ -1,0 +1,19 @@
+/* Remedy Book: the shared dark-forest look (shared/workshop.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+.case { font-style: italic; font-size: 1.05rem; margin: 0 0 0.5rem; padding: 0.5rem 0.7rem; border-left: 4px solid var(--ws-accent); background: var(--ws-surface-2); }
+.heard { list-style: none; margin: 0 0 0.6rem; padding: 0; }
+.heard li { padding: 0.35rem 0; border-bottom: 1px solid var(--ws-line); }
+.line-state { white-space: nowrap; font-size: 0.85rem; color: var(--ws-muted); }
+.heard li.kept .line-state { color: var(--ws-good); font-weight: 700; }
+.heard li.unkept .line-state { color: var(--ws-bad); font-weight: 700; }
+.part h3 { margin: 0.6rem 0 0.3rem; font-size: 1.05rem; }
+.jars { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: 0.4rem; }
+.jars button { display: flex; flex-direction: column; align-items: center; min-height: 44px; padding: 0.4rem; }
+.jars button span { font-size: 0.82rem; }
+.jars button[aria-pressed="true"] { border: 3px solid var(--ws-accent); }
+.jars button.mark { outline: 3px dashed var(--ws-accent); outline-offset: -3px; }
+.remedy-book { margin-top: 0.8rem; border: 1px solid var(--ws-line); border-radius: 0.5rem; padding: 0 0.7rem; }
+.remedy-book summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; }
+.remedy-book dt { font-weight: 700; }
+.remedy-book dd { margin: 0 0 0.5rem; }
