@@ -1,0 +1,15 @@
+/* Reading Order: the shared dark-forest look (shared/workshop.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+/* The pile of papers, earliest on top. */
+.papers { list-style: none; margin: 0.3rem 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.paper { display: flex; gap: 0.4rem; align-items: stretch; }
+.paper button.paper-body { flex: 1 1 auto; text-align: left; display: flex; flex-direction: column; gap: 0.25rem; background: #e8dcc0; color: #24180c;
+  border-color: #a68a62; padding: 0.5rem 0.7rem; }
+.paper.chosen button.paper-body { border: 3px solid var(--ws-accent); background: #fff3d6; }
+.paper.mark button.paper-body { outline: 3px dashed var(--ws-accent); outline-offset: 2px; }
+.paper-head { display: flex; gap: 0.4rem; align-items: center; }
+.paper-icon { width: 1.3rem; height: 1.3rem; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+.paper-text { font-family: Georgia, serif; line-height: 1.4; }
+.arrows { display: flex; flex-direction: column; justify-content: center; gap: 0.3rem; }
+@media (max-width: 420px) { #board-panel { padding: 0.8rem 0.5rem; } }
