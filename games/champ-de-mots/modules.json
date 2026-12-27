@@ -2,14 +2,14 @@
   "version": 1,
   "game": "champ-de-mots",
   "packs": [
-    {"id": "mg-blitz", "label": "Greetings and Basics Blitz", "kind": "python", "url": "champ_minigames_blitz.py", "bytes": 13725, "modes": "the arcade games and Water options"},
-    {"id": "mg-racer", "label": "Verb Racer", "kind": "python", "url": "champ_minigames_racer.py", "bytes": 12796, "modes": "the arcade games and Water options"},
+    {"id": "mg-blitz", "label": "Greetings and Basics Blitz", "kind": "python", "url": "champ_minigames_blitz.py", "bytes": 13599, "modes": "the arcade games and Water options"},
+    {"id": "mg-racer", "label": "Verb Racer", "kind": "python", "url": "champ_minigames_racer.py", "bytes": 12670, "modes": "the arcade games and Water options"},
     {"id": "mg-boutique", "label": "Boutique Dash", "kind": "python", "url": "champ_minigames_boutique.py", "bytes": 16523, "modes": "the arcade games and Water options"},
-    {"id": "mg-cafe", "label": "Café Rush", "kind": "python", "url": "champ_minigames_cafe.py", "bytes": 20226, "modes": "the arcade games and Water options"},
-    {"id": "mg-sprint", "label": "Passé Composé Sprint", "kind": "python", "url": "champ_minigames_sprint.py", "bytes": 12557, "modes": "the arcade games and Water options"},
+    {"id": "mg-cafe", "label": "Café Rush", "kind": "python", "url": "champ_minigames_cafe.py", "bytes": 20090, "modes": "the arcade games and Water options"},
+    {"id": "mg-sprint", "label": "Passé Composé Sprint", "kind": "python", "url": "champ_minigames_sprint.py", "bytes": 12429, "modes": "the arcade games and Water options"},
     {"id": "mg-arcade", "label": "the shared arcade parts", "kind": "python", "url": "champ_minigames_arcade.py", "bytes": 8739, "modes": "the arcade games and Water options"},
     {"id": "mg-games", "label": "Word Match, Grammar Gaps, Listening Pick and Word Order Race", "kind": "python", "url": "champ_minigames_games.py", "bytes": 23926, "modes": "the arcade games and Water options"},
     {"id": "mg-amis", "label": "Faux Amis", "kind": "python", "url": "champ_minigames_amis.py", "bytes": 6028, "modes": "the arcade games and Water options"},
-    {"id": "mg-registry", "label": "the practice games", "kind": "python", "url": "champ_minigames_registry.py", "bytes": 7207, "modes": "the arcade games and Water options"}
+    {"id": "mg-registry", "label": "the practice games", "kind": "python", "url": "champ_minigames_registry.py", "bytes": 6913, "modes": "the arcade games and Water options"}
   ]
 }
