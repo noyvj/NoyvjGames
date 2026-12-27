@@ -838,6 +838,11 @@
        "n": "HQ7",
        "text": "**Le Champ de Mots: the five older minigames each have their own code. Should they be merged onto one shared base?** Recommended: no, not now, since they work and the change would not be visible to you.",
        "answered": false
+      },
+      {
+       "n": "HQ8",
+       "text": "**Chronicle: on phones, the \"Three goals\" strip stays on screen while you scroll and takes about an eighth of the height. Should it stay stuck to the top?** Recommended: no, let it scroll away, so the puzzle gets the whole screen.",
+       "answered": false
       }
      ]
     }

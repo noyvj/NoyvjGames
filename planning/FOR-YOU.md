@@ -709,3 +709,7 @@ Recommended: yes, since splitting it risks losing progress for little speed.
 
 Recommended: no, not now, since they work and the change would not be visible to you.
 
+### HQ8. Chronicle: on phones, the "Three goals" strip stays on screen while you scroll and takes about an eighth of the height. Should it stay stuck to the top?
+
+Recommended: no, let it scroll away, so the puzzle gets the whole screen.
+
