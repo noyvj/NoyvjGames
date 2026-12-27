@@ -1,0 +1,1995 @@
+{
+  "name": "Mend the Tool",
+  "working_title": true,
+  "blurb": "Fit a broken tool's fragments back so every break meets its own shape, and leave the strangers in the bin. 20 tools, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#9fc4e8",
+  "bg": [
+    "#2a1a10",
+    "#0c0704"
+  ],
+  "status": "All folder milestones complete: mend broken tools by matching break edges, with stray fragments in the bin (20 tools, each proved to have exactly one mend, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "b2"
+    },
+    {
+      "action": "level",
+      "id": "d5"
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 0,
+      "r": 0,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 0,
+      "r": 0,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 0,
+      "r": 0,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 0,
+      "r": 0,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 0,
+      "r": 0,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 0,
+      "r": 1,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 0,
+      "r": 1,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 0,
+      "r": 1,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 0,
+      "r": 1,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 0,
+      "r": 1,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 0,
+      "r": 2,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 0,
+      "r": 2,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 0,
+      "r": 2,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 0,
+      "r": 2,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 0,
+      "r": 2,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 0,
+      "r": 3,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 0,
+      "r": 3,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 0,
+      "r": 3,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 0,
+      "r": 3,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 0,
+      "r": 3,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 1,
+      "r": 0,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 1,
+      "r": 0,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 1,
+      "r": 0,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 1,
+      "r": 0,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 1,
+      "r": 0,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 1,
+      "r": 1,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 1,
+      "r": 1,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 1,
+      "r": 1,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 1,
+      "r": 1,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 1,
+      "r": 1,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 1,
+      "r": 2,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 1,
+      "r": 2,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 1,
+      "r": 2,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 1,
+      "r": 2,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 1,
+      "r": 2,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 1,
+      "r": 3,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 1,
+      "r": 3,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 1,
+      "r": 3,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 1,
+      "r": 3,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 1,
+      "r": 3,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 2,
+      "r": 0,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 2,
+      "r": 0,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 2,
+      "r": 0,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 2,
+      "r": 0,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 2,
+      "r": 0,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 2,
+      "r": 1,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 2,
+      "r": 1,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 2,
+      "r": 1,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 2,
+      "r": 1,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 2,
+      "r": 1,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 2,
+      "r": 2,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 2,
+      "r": 2,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 2,
+      "r": 2,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 2,
+      "r": 2,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 2,
+      "r": 2,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 2,
+      "r": 3,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 2,
+      "r": 3,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 2,
+      "r": 3,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 2,
+      "r": 3,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 2,
+      "r": 3,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 3,
+      "r": 0,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 3,
+      "r": 0,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 3,
+      "r": 0,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 3,
+      "r": 0,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 3,
+      "r": 0,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 3,
+      "r": 1,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 3,
+      "r": 1,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 3,
+      "r": 1,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 3,
+      "r": 1,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 3,
+      "r": 1,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 3,
+      "r": 2,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 3,
+      "r": 2,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 3,
+      "r": 2,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 3,
+      "r": 2,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 3,
+      "r": 2,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 3,
+      "r": 3,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 3,
+      "r": 3,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 3,
+      "r": 3,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 3,
+      "r": 3,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "turn": 3,
+      "r": 3,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 0,
+      "r": 0,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 0,
+      "r": 0,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 0,
+      "r": 0,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 0,
+      "r": 0,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 0,
+      "r": 0,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 0,
+      "r": 1,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 0,
+      "r": 1,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 0,
+      "r": 1,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 0,
+      "r": 1,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 0,
+      "r": 1,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 0,
+      "r": 2,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 0,
+      "r": 2,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 0,
+      "r": 2,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 0,
+      "r": 2,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 0,
+      "r": 2,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 0,
+      "r": 3,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 0,
+      "r": 3,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 0,
+      "r": 3,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 0,
+      "r": 3,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 0,
+      "r": 3,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 1,
+      "r": 0,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 1,
+      "r": 0,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 1,
+      "r": 0,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 1,
+      "r": 0,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 1,
+      "r": 0,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 1,
+      "r": 1,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 1,
+      "r": 1,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 1,
+      "r": 1,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 1,
+      "r": 1,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 1,
+      "r": 1,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 1,
+      "r": 2,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 1,
+      "r": 2,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 1,
+      "r": 2,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 1,
+      "r": 2,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 1,
+      "r": 2,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 1,
+      "r": 3,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 1,
+      "r": 3,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 1,
+      "r": 3,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 1,
+      "r": 3,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 1,
+      "r": 3,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 2,
+      "r": 0,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 2,
+      "r": 0,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 2,
+      "r": 0,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 2,
+      "r": 0,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 2,
+      "r": 0,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 2,
+      "r": 1,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 2,
+      "r": 1,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 2,
+      "r": 1,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 2,
+      "r": 1,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 2,
+      "r": 1,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 2,
+      "r": 2,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 2,
+      "r": 2,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 2,
+      "r": 2,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 2,
+      "r": 2,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 2,
+      "r": 2,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 2,
+      "r": 3,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 2,
+      "r": 3,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 2,
+      "r": 3,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 2,
+      "r": 3,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 2,
+      "r": 3,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 3,
+      "r": 0,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 3,
+      "r": 0,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 3,
+      "r": 0,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 3,
+      "r": 0,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 3,
+      "r": 0,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 3,
+      "r": 1,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 3,
+      "r": 1,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 3,
+      "r": 1,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 3,
+      "r": 1,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 3,
+      "r": 1,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 3,
+      "r": 2,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 3,
+      "r": 2,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 3,
+      "r": 2,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 3,
+      "r": 2,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 3,
+      "r": 2,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 3,
+      "r": 3,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 3,
+      "r": 3,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 3,
+      "r": 3,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 3,
+      "r": 3,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "turn": 3,
+      "r": 3,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 0,
+      "r": 0,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 0,
+      "r": 0,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 0,
+      "r": 0,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 0,
+      "r": 0,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 0,
+      "r": 0,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 0,
+      "r": 1,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 0,
+      "r": 1,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 0,
+      "r": 1,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 0,
+      "r": 1,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 0,
+      "r": 1,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 0,
+      "r": 2,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 0,
+      "r": 2,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 0,
+      "r": 2,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 0,
+      "r": 2,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 0,
+      "r": 2,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 0,
+      "r": 3,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 0,
+      "r": 3,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 0,
+      "r": 3,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 0,
+      "r": 3,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 0,
+      "r": 3,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 1,
+      "r": 0,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 1,
+      "r": 0,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 1,
+      "r": 0,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 1,
+      "r": 0,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 1,
+      "r": 0,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 1,
+      "r": 1,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 1,
+      "r": 1,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 1,
+      "r": 1,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 1,
+      "r": 1,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 1,
+      "r": 1,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 1,
+      "r": 2,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 1,
+      "r": 2,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 1,
+      "r": 2,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 1,
+      "r": 2,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 1,
+      "r": 2,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 1,
+      "r": 3,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 1,
+      "r": 3,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 1,
+      "r": 3,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 1,
+      "r": 3,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 1,
+      "r": 3,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 2,
+      "r": 0,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 2,
+      "r": 0,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 2,
+      "r": 0,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 2,
+      "r": 0,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 2,
+      "r": 0,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 2,
+      "r": 1,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 2,
+      "r": 1,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 2,
+      "r": 1,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 2,
+      "r": 1,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 2,
+      "r": 1,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 2,
+      "r": 2,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 2,
+      "r": 2,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 2,
+      "r": 2,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 2,
+      "r": 2,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 2,
+      "r": 2,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 2,
+      "r": 3,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 2,
+      "r": 3,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 2,
+      "r": 3,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 2,
+      "r": 3,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 2,
+      "r": 3,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 3,
+      "r": 0,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 3,
+      "r": 0,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 3,
+      "r": 0,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 3,
+      "r": 0,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 3,
+      "r": 0,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 3,
+      "r": 1,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 3,
+      "r": 1,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 3,
+      "r": 1,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 3,
+      "r": 1,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 3,
+      "r": 1,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 3,
+      "r": 2,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 3,
+      "r": 2,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 3,
+      "r": 2,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 3,
+      "r": 2,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 3,
+      "r": 2,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 3,
+      "r": 3,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 3,
+      "r": 3,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 3,
+      "r": 3,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 3,
+      "r": 3,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "turn": 3,
+      "r": 3,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "lift",
+      "piece": 0
+    },
+    {
+      "action": "move",
+      "do": "lift",
+      "piece": 1
+    },
+    {
+      "action": "move",
+      "do": "lift",
+      "piece": 2
+    }
+  ],
+  "smoke_steps": 300
+}

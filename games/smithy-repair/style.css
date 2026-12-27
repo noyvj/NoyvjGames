@@ -1,0 +1,20 @@
+/* Mend the Tool: the shared dark-forest look (shared/workshop.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+.grid button.cell.tool { background: var(--ws-cell); border: 0; border-radius: 0; }
+.grid button.cell.laid { background: var(--metal); }
+.laid0 { --metal: #3f5566; } .laid1 { --metal: #5d4a35; } .laid2 { --metal: #4b5a3c; } .laid3 { --metal: #5a3f55; }
+html[data-theme="light"] .laid0 { --metal: #b9d0e0; } html[data-theme="light"] .laid1 { --metal: #e3ccac; }
+html[data-theme="light"] .laid2 { --metal: #c8dab2; } html[data-theme="light"] .laid3 { --metal: #dfc3da; }
+.cell-art { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.smooth-line { fill: none; stroke: var(--ws-text); stroke-width: 4; }
+.break-line { fill: none; stroke: var(--ws-accent); stroke-width: 2.5; }
+.break-letter { fill: var(--ws-text); font: 800 11px system-ui, sans-serif; text-anchor: middle; }
+.frag-number { pointer-events: none; fill: var(--ws-text); font: 800 18px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
+.frag-number.small { font-size: 12px; opacity: 0.6; }
+.frag-fill { fill: var(--ws-surface-2); }
+.frag-art { display: block; max-width: 100%; height: auto; }
+.tray button.frag { justify-content: center; min-width: 4.5rem; padding: 0.35rem; }
+.frag-state { font-size: 0.75rem; font-style: italic; }
+html[data-layout="pc"] #board .grid { max-width: min(calc(var(--cols, 6) * 3.6rem), calc((100vh - 440px) * var(--cols, 6) / var(--rows, 6))); }
+@media (max-width: 400px) { #board .grid { width: calc(100% + 1.1rem); max-width: calc(100% + 1.1rem); margin: 0 -0.55rem; } }

@@ -1,0 +1,50 @@
+{
+  "game": "smithy-repair",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "Whole Again",
+      "description": "Solve your first tool."
+    },
+    {
+      "id": "five_solves",
+      "label": "Patient Hands",
+      "description": "Solve 5 tools."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Full Peg Row",
+      "description": "Solve every tool in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Half the Wall",
+      "description": "Solve 10 tools."
+    },
+    {
+      "id": "all_solved",
+      "label": "Mender of the Forge",
+      "description": "Solve all 20 tools."
+    },
+    {
+      "id": "own_hands",
+      "label": "By the Grain",
+      "description": "Solve 5 tools without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one tool."
+    },
+    {
+      "id": "every_chapter",
+      "label": "Every Bench",
+      "description": "Mend a tool in every chapter."
+    },
+    {
+      "id": "sorter",
+      "label": "Not That One",
+      "description": "Mend 6 tools that had strangers in the bin."
+    }
+  ]
+}
