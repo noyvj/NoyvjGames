@@ -3,6 +3,7 @@
  * (shared/pw-core.js, written while you play) joined with the achievements in your account's saves when you are signed
  * in. Nothing on this page is sent anywhere apart from reading your own saves.
  *
+ *   R4-PW-9   your account rank
  *   R4-PW-10  the lifetime counter
  *
  * window.Corner = { load(), section(name, title), model }
@@ -65,6 +66,23 @@
     card.appendChild(body);
     painters.push({ card, body, paint });
   }
+
+  // ---- R4-PW-9: account ranks ----------------------------------------------------------------------------------------
+
+  section("rank", "Account rank", (body, model) => {
+    const rank = pw.rankFor(model.earned);
+    body.appendChild(el("p", { class: "corner-big", id: "corner-rank-title" }, rank.title));
+    body.appendChild(el("p", {}, `Level ${rank.level} of ${pw.RANKS.length}, from ${fmt(model.earned)} achievements across all games.`
+      + (rank.next ? ` ${fmt(rank.next.need)} more makes you ${rank.next.title}.` : " That is the top rank.")));
+    const list = el("ol", { class: "corner-ranks" });
+    pw.RANKS.forEach(([at, title], i) => {
+      list.appendChild(el("li", {}, `${title}: ${at} achievement${at === 1 ? "" : "s"}${i + 1 <= rank.level ? " \u2713 reached" : ""}`));
+    });
+    const more = el("details");
+    more.append(el("summary", {}, "All the ranks"), list);
+    body.appendChild(more);
+    body.appendChild(el("p", {}, "Your rank also shows on your profile page. A rank is never taken away."));
+  });
 
   // ---- R4-PW-10: the lifetime counter ------------------------------------------------------------------------------
 

@@ -189,6 +189,17 @@
     });
   }
 
+  // R4-PW-9: the account rank rises with the achievements across all games (shared/pw-core.js).
+  const achievementTotal = (data) => (typeof data.total_achievements === "number" ? data.total_achievements
+    : ((data && data.games) || []).reduce((sum, g) => sum + (Number(g.achievements) || 0), 0));
+  function renderRank(data) {
+    const line = $("pf-rank");
+    if (!line || !window.NoyvjPW) return;
+    const rank = window.NoyvjPW.rankFor(achievementTotal(data));
+    line.hidden = false;
+    line.textContent = `Account rank: ${rank.title} (level ${rank.level} of ${window.NoyvjPW.RANKS.length})`;
+  }
+
   // Y-28: a progress bar per game. The total comes from the game's own achievements.json; without it
   // the row keeps just its count. The bar is drawn with borders, so it survives printing.
   async function addProgressBar(li, g) {
@@ -247,6 +258,7 @@
     $("pf-tools-status").textContent = "";
 
     renderTitles(data);
+    renderRank(data);
     showFollowed(isOwner);
 
     const badges = $("pf-badges");

@@ -32,3 +32,10 @@ def test_lifetime_counter_adds_everything_up_and_can_be_cleared(harness):
 def test_the_corner_fits_a_phone(harness):
     h = open_corner(harness, size=(360, 740))
     assert overflow(h.page) <= 0 and not h.errors
+
+
+def test_account_rank_comes_from_all_achievements(harness):
+    h = open_corner(harness)
+    assert h.page.inner_text("#corner-rank-title") == "Regular"                   # 5 achievements
+    assert "15 more makes you Tinkerer" in h.page.inner_text("#corner-rank")
+    assert not h.errors
