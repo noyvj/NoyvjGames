@@ -154,3 +154,8 @@
 .tend-all-sheet button { flex: 1 1 8rem; min-height: 48px; margin: 0; }
 .tend-all-sheet button[hidden] { display: none; }
 @media (prefers-reduced-motion: no-preference) { .tend-all-pull { transition: transform 0.12s ease-out; } }
+
+/* The toast and request badge are pinned to the window, so on a phone they sit below the top strip and the save pill. */
+@media (max-width: 640px) {
+  html:not([data-layout="pc"]) .achievement-toast, html:not([data-layout="pc"]) .stakeholder-badge { top: 80px; }
+}
