@@ -54,6 +54,7 @@ GAMES: dict = {
     "rule-finder": "a relay coil",
     "saboteur-puzzle": "a crew badge",
     "salvage-yard": "a mended brass cog",
+    "mine-cart": "a cart line token",
     "mine-shoring": "a shoring token",
     "mine-veins": "a vein survey token",
     "sawmill-belt": "a sorting belt token",

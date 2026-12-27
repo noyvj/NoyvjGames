@@ -1,0 +1,55 @@
+{
+  "game": "mine-cart",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Cart",
+      "description": "Solve your first line."
+    },
+    {
+      "id": "five_solves",
+      "label": "Track Layer",
+      "description": "Solve 5 lines."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Whole Level",
+      "description": "Solve every line in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Halfway to the Lift",
+      "description": "Solve 10 lines."
+    },
+    {
+      "id": "all_solved",
+      "label": "Master of the Road",
+      "description": "Solve all 20 lines."
+    },
+    {
+      "id": "own_hands",
+      "label": "By Your Own Route",
+      "description": "Solve 5 lines without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one line."
+    },
+    {
+      "id": "best_one",
+      "label": "No Wasted Rail",
+      "description": "Solve one line with the fewest pieces."
+    },
+    {
+      "id": "best_ten",
+      "label": "Ten Lean Lines",
+      "description": "Solve 10 lines with the fewest pieces."
+    },
+    {
+      "id": "best_all",
+      "label": "The Leanest Pit",
+      "description": "Solve every line with the fewest pieces."
+    }
+  ]
+}

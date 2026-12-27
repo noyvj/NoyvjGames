@@ -193,6 +193,12 @@
    "pyodide_ms": 3697,
    "total_kb": 5999.1
   },
+  "mine-cart": {
+   "first_interactive_ms": 3899,
+   "own_kb": 703.3,
+   "pyodide_ms": 3874,
+   "total_kb": 6148.1
+  },
   "mine-shoring": {
    "first_interactive_ms": 3894,
    "own_kb": 692.7,
