@@ -172,3 +172,26 @@ def test_help_given_is_counted_and_never_twice(chromium):
     h.page.evaluate("window.NoyvjRuns_state = {served: {w1: {a: {}}}}; NoyvjCare.look()")     # an older save
     assert h.page.evaluate(care) == 3
     h.close()
+
+
+def test_only_the_owner_gets_the_note_button_and_it_keeps_earlier_notes(chromium):
+    h = open_game(chromium)
+    open_tools(h)
+    assert h.page.query_selector("#noyvj-tool-owner-note") is None and not [c for c in h.api_calls if c[1] == "/users/me"]
+    h.close()
+    signed_in = "localStorage.setItem('hub_bearer_token','t'); localStorage.setItem('hub_account_username','noyvj')"
+    old = {"version": 1, "notes": {"nold": {"g": "site", "k": "bug", "m": "earlier", "c": 1, "u": 1}}}
+    h = open_game(chromium, init_scripts=[signed_in], responses={
+        ("GET", "/users/me"): (200, {"username": "noyvj"}),
+        ("GET", "/owner/notes/game-notes"): (200, {"value": old}),
+        ("PUT", "/owner/notes/game-notes"): (200, {"key": "game-notes"})})
+    h.page.wait_for_function("window.NoyvjOwnerNote")
+    h.page.wait_for_timeout(200)
+    open_tools(h)
+    h.page.click("#noyvj-tool-owner-note")
+    h.page.fill("#noyvj-note-text", "the door sticks")
+    h.page.click("#noyvj-note-save")
+    h.page.wait_for_function("document.getElementById('noyvj-note-status').textContent === 'Saved to your account.'")
+    put = [c for c in h.api_calls if c[0] == "PUT" and c[1] == "/owner/notes/game-notes"][0]
+    assert "earlier" in put[2] and "the door sticks" in put[2] and '"g":"demo"' in put[2]
+    h.close()

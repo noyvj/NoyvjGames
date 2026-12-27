@@ -19,8 +19,8 @@ CATALOG = {"achievements": [
 BODY = ROWS + '<script src="/shared/next-achievement-auto.js"></script>'
 
 
-def open_game(chromium, body=BODY, slug="demo", size=(1280, 800), init_scripts=(), script=""):
-    h = open_demo(chromium, body=body, slug=slug, size=size, init_scripts=init_scripts, script=script,
+def open_game(chromium, body=BODY, slug="demo", size=(1280, 800), init_scripts=(), script="", responses=None):
+    h = open_demo(chromium, body=body, slug=slug, size=size, init_scripts=init_scripts, script=script, responses=responses,
                   files={f"/games/{slug}/achievements.json": json.dumps(CATALOG)})
     h.page.wait_for_function("window.NoyvjPWGame")
     return h

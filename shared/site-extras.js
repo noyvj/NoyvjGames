@@ -27,7 +27,7 @@
   const SLUG = (SCRIPT && SCRIPT.dataset.gameId) || (location.pathname.match(/\/games\/([^/]+)\//) || [, ""])[1];
   const PREFIX = "noyvj-extras:";
   const MODULES = ["photo-mode.js", "tips-replay.js", "feature-dots.js", "terms.js", "plain-words.js", "help-search.js", "loading-tips.js", "text-view.js", "gamepad.js", "runs.js", "run-adapters.js", "run-compare.js", "run-report.js", "try-next.js",
-    "pw-core.js", "pw-game.js", "pw-session.js", "pw-goals.js", "pw-care.js"];
+    "pw-core.js", "pw-game.js", "pw-session.js", "pw-goals.js", "pw-care.js", "pw-note.js"];
   const entries = new Map();
   const memory = {};
   const loaded = {};
