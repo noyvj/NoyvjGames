@@ -1,0 +1,50 @@
+{
+  "game": "tavern-verse",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Verse",
+      "description": "Solve your first song."
+    },
+    {
+      "id": "five_solves",
+      "label": "In Good Voice",
+      "description": "Solve 5 songs."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Full Set",
+      "description": "Solve every song in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Half the Songbook",
+      "description": "Solve 10 songs."
+    },
+    {
+      "id": "all_solved",
+      "label": "Keeper of Songs",
+      "description": "Solve all 20 songs."
+    },
+    {
+      "id": "own_hands",
+      "label": "By Ear",
+      "description": "Solve 5 songs without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one song."
+    },
+    {
+      "id": "every_chapter",
+      "label": "Every Page Turned",
+      "description": "Restore a song in every chapter."
+    },
+    {
+      "id": "two_chapters",
+      "label": "Two Sets Sung",
+      "description": "Finish every song in two chapters."
+    }
+  ]
+}
