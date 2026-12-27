@@ -4,6 +4,7 @@
  *
  *   note      R4-PW-3: a sentence you write for yourself, shown on your next visit
  *   goal      R4-PW-2: your own goal for this visit (quick or all night), with a note when you reach it
+ *   overlay   R4-PW-11: a small corner panel with this visit's progress (off until you switch it on)
  *
  * A "visit" is one open tab: its counts live in memory, its goal in sessionStorage, and nothing is part of a save.
  */
@@ -223,7 +224,42 @@
   extras.tool({ id: "goal", label: "Set a goal for this visit", order: 26, run: openGoal });
   extras.toggle({ id: "goal-ask", label: "Offer me a goal when I open a game", order: 70, key: "pw-goal-ask", fallback: false });
 
-  window.NoyvjSession = { openNote, saveNote, savedNote, visit, take, act, listeners,
+  // ---- R4-PW-11: the corner panel ------------------------------------------------------------------------------------
+
+  let overlayList = null;
+
+  const overlayLines = () => {
+    const lines = [`New achievements: ${visit.earned.size}`, `Actions taken: ${visit.actions}`];
+    if (visit.levels) lines.push(`Levels finished: ${visit.levels}`);
+    if (goal) lines.push(`Your goal: ${goalText()}${goal.reached ? " \u2713" : ""}`);
+    const next = game.nearest(game.achievements(), 1)[0];
+    if (next) lines.push(`Closest: ${next.label}${game.progressText(next) ? ", " + game.progressText(next) : ""}`);
+    return lines;
+  };
+
+  function paintOverlay() {
+    if (!overlayList) return;
+    overlayList.textContent = "";
+    overlayLines().forEach((line) => overlayList.appendChild(extras.el("li", {}, line)));
+  }
+
+  function showOverlay(on) {
+    overlayList = null;
+    pw.clear("overlay");
+    if (!on) return;
+    overlayList = extras.el("ul", { class: "noyvj-overlay-list" });
+    overlayList.style.margin = "0.25rem 0 0";
+    overlayList.style.paddingLeft = "1.1rem";
+    pw.notice("overlay", { heading: "This visit", node: overlayList,
+      onClose: () => { pw.set("overlay", false); overlayList = null; } });
+    paintOverlay();
+  }
+  listeners.push(paintOverlay);
+
+  extras.toggle({ id: "overlay", label: "Session panel in the corner", order: 71, key: "pw-overlay", fallback: false,
+    onChange: showOverlay });
+
+  window.NoyvjSession = { showOverlay, openNote, saveNote, savedNote, visit, take, act, listeners,
     openGoal, setGoal, clearGoal, goalText, goal: () => goal };
-  extras.ready(() => { showNote(); offerGoal(); });
+  extras.ready(() => { showNote(); offerGoal(); if (pw.get("overlay", false)) showOverlay(true); });
 })();

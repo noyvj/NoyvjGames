@@ -91,3 +91,23 @@ def test_a_new_achievement_counts_but_a_loaded_save_does_not(chromium):
     h.page.evaluate("""NoyvjSession.take([{id: 'fresh', earned: true}])""")
     assert h.page.evaluate("NoyvjSession.visit.earned.size") == 1
     h.close()
+
+
+def test_session_panel_is_off_until_chosen_and_counts_this_visit(chromium):
+    h = open_game(chromium, size=(360, 700))
+    assert h.page.query_selector("[data-notice=overlay]") is None
+    open_tools(h)
+    h.page.check("#noyvj-toggle-overlay")
+    h.page.click("dialog.noyvj-dialog .noyvj-close")
+    h.page.click("#play-button")
+    panel = h.page.inner_text("[data-notice=overlay]")
+    assert "Actions taken: 1" in panel and "Closest: Ten Trees, 3 of 10" in panel
+    assert h.page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth") <= 0
+    h.page.reload()
+    h.page.wait_for_selector("[data-notice=overlay]")
+    h.page.click("[data-notice=overlay] .noyvj-pw-close")
+    h.page.reload()
+    h.page.wait_for_function("window.NoyvjSession")
+    assert h.page.query_selector("[data-notice=overlay]") is None
+    assert not h.errors
+    h.close()
