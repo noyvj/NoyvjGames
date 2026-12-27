@@ -39,3 +39,15 @@ def test_account_rank_comes_from_all_achievements(harness):
     assert h.page.inner_text("#corner-rank-title") == "Regular"                   # 5 achievements
     assert "15 more makes you Tinkerer" in h.page.inner_text("#corner-rank")
     assert not h.errors
+
+
+def test_finishing_games_unlocks_pins_and_frames(harness):
+    h = open_corner(harness)
+    assert h.page.is_disabled("[data-frame-pick=double]")                  # canopy 75%, signal 100%: two half games
+    assert h.page.is_enabled("[data-frame-pick=gold]")
+    h.page.click("[data-frame-pick=gold]")
+    h.page.click("[data-pin=signal]")
+    assert h.page.evaluate("JSON.parse(localStorage.getItem('noyvj-extras:pw-pin')).gold") is True
+    card = h.page.evaluate("(() => { const c = NoyvjPW.notice('t', {heading: 'Hi'}); return [c.dataset.frame, c.querySelector('.noyvj-pw-pin').textContent]; })()")
+    assert card == ["gold", "S"]
+    assert not h.errors

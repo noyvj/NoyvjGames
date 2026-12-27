@@ -71,6 +71,12 @@
       html[data-theme="light"] .noyvj-pw-card button, html[data-theme="light"] .noyvj-pw-card input,
       html[data-theme="light"] .noyvj-pw-card select { background: #e7ecfb; color: #1b2033; }
       dialog.noyvj-dialog .noyvj-row[hidden] { display: none; }
+      .noyvj-pw-card[data-frame="dotted"] { border: 3px dotted #9fb4ff; }
+      .noyvj-pw-card[data-frame="double"] { border: 6px double #9fb4ff; }
+      .noyvj-pw-card[data-frame="gold"] { border: 3px solid #e0c24c; box-shadow: 0 0 0 1px #6b5a16, 0 6px 22px rgba(0, 0, 0, 0.45); }
+      .noyvj-pw-pin { display: inline-block; margin-right: 0.35rem; padding: 0 0.3rem; border-radius: 6px; border: 1px solid currentColor;
+        font-size: 0.75rem; }
+      .noyvj-pw-pin[data-gold] { background: #e0c24c; color: #241d02; border-color: #e0c24c; }
       @media print { .noyvj-pw-stack { display: none !important; } }`;
     document.head.appendChild(node);
   }
@@ -85,6 +91,10 @@
     return node;
   }
 
+  // R4-PW-16: a frame for these cards, unlocked by finishing games (corner.js). Only the names listed here exist.
+  const FRAMES = ["plain", "dotted", "double", "gold"];
+  const frame = () => (FRAMES.indexOf(get("frame", "plain")) >= 0 ? get("frame", "plain") : "plain");
+
   const cards = new Map();
   function clear(id) {
     const card = cards.get(id);
@@ -95,9 +105,17 @@
   function notice(id, options) {
     const o = options || {};
     clear(id);
-    const card = el("section", { class: "noyvj-pw-card", role: "region", "aria-label": o.heading || "Note", "data-notice": id });
+    const card = el("section", { class: "noyvj-pw-card", role: "region", "aria-label": o.heading || "Note", "data-notice": id,
+      "data-frame": frame() });
     const head = el("div", { class: "noyvj-pw-head" });
-    head.appendChild(el("strong", {}, o.heading || "Note"));
+    const pin = get("pin", null);
+    const title = el("strong", {}, o.heading || "Note");
+    if (pin && typeof pin.text === "string") {
+      const badge = el("span", { class: "noyvj-pw-pin", "aria-hidden": "true" }, pin.text.slice(0, 2));
+      if (pin.gold) badge.setAttribute("data-gold", "");
+      title.prepend(badge);
+    }
+    head.appendChild(title);
     const close = el("button", { type: "button", class: "noyvj-pw-close", "aria-label": `Close: ${o.heading || "note"}` }, "\u00d7");
     close.addEventListener("click", () => { clear(id); if (o.onClose) o.onClose(); });
     head.appendChild(close);
@@ -299,5 +317,5 @@
     return box;
   }
 
-  window.NoyvjPW = { PRESETS, applyPreset, undoPreset, presetList, comfortList, comfortOn, setComfort, get, set, el, ready, notice, clear, ledger, record, game, totals, forget, rankFor, RANKS };
+  window.NoyvjPW = { FRAMES, frame, PRESETS, applyPreset, undoPreset, presetList, comfortList, comfortOn, setComfort, get, set, el, ready, notice, clear, ledger, record, game, totals, forget, rankFor, RANKS };
 })();

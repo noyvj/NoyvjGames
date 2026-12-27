@@ -5,6 +5,7 @@
  *
  *   R4-PW-9   your account rank
  *   R4-PW-10  the lifetime counter
+ *   R4-PW-16  completion perks: a pin for each game you are half way or all the way through, and card frames
  *
  * window.Corner = { load(), section(name, title), model }
  */
@@ -115,6 +116,58 @@
       load();
     });
     body.appendChild(clear);
+  });
+
+  // ---- R4-PW-16: completion perks ----------------------------------------------------------------------------------
+
+  const percent = (g) => (g.total ? Math.min(100, Math.floor((g.earned.length / g.total) * 100)) : 0);
+  const initials = (name) => name.replace(/[^A-Za-z0-9 ]/g, "").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("");
+  const FRAME_RULES = [
+    ["plain", "Plain", () => true, "always yours"],
+    ["dotted", "Dotted", (half) => half >= 1, "reach half of one game"],
+    ["double", "Double line", (half) => half >= 3, "reach half of three games"],
+    ["gold", "Gold", (half, full) => full >= 1, "finish one game completely"],
+  ];
+
+  function perks(model) {
+    const half = model.games.filter((g) => percent(g) >= 50);
+    const full = model.games.filter((g) => percent(g) >= 100);
+    return { half, full, frames: FRAME_RULES.filter(([, , ok]) => ok(half.length, full.length)).map(([id]) => id) };
+  }
+
+  section("perks", "Completion perks", (body, model) => {
+    const mine = perks(model);
+    body.appendChild(el("p", {}, `${mine.half.length} games half way or more, ${mine.full.length} finished. Half a game earns its pin, the whole game turns it gold. Wear one pin and one frame on your welcome cards.`));
+    body.appendChild(el("h3", {}, "Frame"));
+    const frames = el("div", { class: "corner-row", role: "group", "aria-label": "Card frame" });
+    FRAME_RULES.forEach(([id, label, , how]) => {
+      const open = mine.frames.indexOf(id) >= 0;
+      const button = el("button", { type: "button", "data-frame-pick": id, "aria-pressed": String(pw.frame() === id) },
+        open ? label : `${label} (${how})`);
+      button.disabled = !open;
+      button.addEventListener("click", () => { pw.set("frame", id); paintAll(); $("corner-perks").querySelector(`[data-frame-pick="${id}"]`).focus(); });
+      frames.appendChild(button);
+    });
+    body.appendChild(frames);
+    body.appendChild(el("h3", {}, "Pins"));
+    if (!mine.half.length) {
+      body.appendChild(el("p", {}, "No pins yet. A game gives one when you have half of its achievements."));
+      return;
+    }
+    const pins = el("div", { class: "corner-row", role: "group", "aria-label": "Pin" });
+    const worn = pw.get("pin", null);
+    const wear = (pin) => { pw.set("pin", pin); paintAll(); };
+    const none = el("button", { type: "button", "data-pin": "", "aria-pressed": String(!worn) }, "No pin");
+    none.addEventListener("click", () => wear(null));
+    pins.appendChild(none);
+    mine.half.forEach((g) => {
+      const gold = percent(g) >= 100;
+      const button = el("button", { type: "button", "data-pin": g.slug, "aria-pressed": String(Boolean(worn && worn.slug === g.slug)) },
+        `${initials(g.name)} ${g.name}${gold ? " \u2605 finished" : ""}`);
+      button.addEventListener("click", () => wear({ slug: g.slug, text: initials(g.name), gold }));
+      pins.appendChild(button);
+    });
+    body.appendChild(pins);
   });
 
   function paintAll() {
