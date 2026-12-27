@@ -5,6 +5,8 @@
  *   note      R4-PW-3: a sentence you write for yourself, shown on your next visit
  *   goal      R4-PW-2: your own goal for this visit (quick or all night), with a note when you reach it
  *   overlay   R4-PW-11: a small corner panel with this visit's progress (off until you switch it on)
+ *   stopping  R4-PW-26: when something finishes (a level, an achievement), a quiet "good place to stop"
+ *   stuck     R4-PW-25: after many actions with nothing new, one offer of a nudge, an easier setting or parking it
  *
  * A "visit" is one open tab: its counts live in memory, its goal in sessionStorage, and nothing is part of a save.
  */
@@ -259,7 +261,56 @@
   extras.toggle({ id: "overlay", label: "Session panel in the corner", order: 71, key: "pw-overlay", fallback: false,
     onChange: showOverlay });
 
-  window.NoyvjSession = { showOverlay, openNote, saveNote, savedNote, visit, take, act, listeners,
+  // ---- R4-PW-26 and R4-PW-25 ----------------------------------------------------------------------------------------
+
+  const STOP_GAP = 25;                          // actions between two stopping-point notes
+  const CLICKERS = ["sol", "trade-empire", "continuum", "canopy", "champ-de-mots", "pocket-bazaar"];
+  const STUCK_AFTER = CLICKERS.indexOf(slug) >= 0 ? 600 : 150;
+  const STUCK_KEY = "noyvj-stuck-offered:" + slug;
+  let lastStop = 0;
+  let lastProgress = 0;                         // visit.actions at the last new achievement or finished level
+
+  function stoppingPoint() {
+    if (!pw.get("stopping", true) || visit.actions - lastStop < STOP_GAP || (goal && goal.reached)) return;
+    lastStop = visit.actions;
+    pw.notice("stopping", { heading: "A good place to stop", text: "You just finished something. Stop here if you like, or carry on.",
+      actions: [{ label: "Carry on" }, { label: "Do not show these", run: () => pw.set("stopping", false) }] });
+  }
+
+  const offered = () => { try { return sessionStorage.getItem(STUCK_KEY) === "1"; } catch (e) { return false; } };
+
+  function easier() {
+    const settings = document.getElementById("settings-toggle-button");
+    if (settings) settings.click();
+    const control = document.querySelector(".noyvj-diff input:checked, .noyvj-diff select, [data-difficulty], #difficulty-select");
+    if (control && control.focus) control.focus();
+  }
+
+  function stuckCheck() {
+    if (!pw.get("stuck", true) || visit.actions - lastProgress < STUCK_AFTER || offered()) return;
+    try { sessionStorage.setItem(STUCK_KEY, "1"); } catch (e) { /* offered again after a reload */ }
+    lastProgress = visit.actions;
+    const actions = [{ label: "A nudge", run: () => game.openSuggestion() },
+      { label: "Park it with a note", run: openNote }];
+    if (document.getElementById("settings-toggle-button")) actions.splice(1, 0, { label: "Easier setting", run: easier });
+    actions.push({ label: "No thanks" }, { label: "Do not offer again", run: () => pw.set("stuck", false) });
+    pw.notice("stuck", { heading: "Want a hand?", text: "It has been a while since anything new. Only if it helps:", actions });
+  }
+
+  listeners.push((kind) => {
+    if (kind === "action") stuckCheck();
+    if (kind === "earned" || kind === "level") {
+      lastProgress = visit.actions;
+      pw.clear("stuck");
+      stoppingPoint();
+    }
+  });
+  extras.toggle({ id: "stopping", label: "Tell me about good places to stop", order: 72, key: "pw-stopping", fallback: true,
+    onChange: (on) => { if (!on) pw.clear("stopping"); } });
+  extras.toggle({ id: "stuck", label: "Offer help if I seem stuck", order: 73, key: "pw-stuck", fallback: true,
+    onChange: (on) => { if (!on) pw.clear("stuck"); } });
+
+  window.NoyvjSession = { STUCK_AFTER, STOP_GAP, showOverlay, openNote, saveNote, savedNote, visit, take, act, listeners,
     openGoal, setGoal, clearGoal, goalText, goal: () => goal };
   extras.ready(() => { showNote(); offerGoal(); if (pw.get("overlay", false)) showOverlay(true); });
 })();

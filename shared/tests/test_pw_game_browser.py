@@ -111,3 +111,28 @@ def test_session_panel_is_off_until_chosen_and_counts_this_visit(chromium):
     assert h.page.query_selector("[data-notice=overlay]") is None
     assert not h.errors
     h.close()
+
+
+def test_a_finished_level_offers_a_stopping_point_that_can_be_switched_off(chromium):
+    h = open_game(chromium)
+    h.page.evaluate("for (let i = 0; i < 25; i++) NoyvjSession.act()")
+    h.page.evaluate("document.dispatchEvent(new CustomEvent('noyvj-level-cue'))")
+    h.page.click("[data-notice=stopping] button:has-text('Do not show these')")
+    h.page.evaluate("for (let i = 0; i < 25; i++) NoyvjSession.act(); document.dispatchEvent(new CustomEvent('noyvj-level-cue'))")
+    assert h.page.query_selector("[data-notice=stopping]") is None
+    h.close()
+
+
+def test_stuck_help_is_offered_once_and_never_by_the_clock(chromium):
+    h = open_game(chromium)
+    h.page.evaluate("for (let i = 0; i < NoyvjSession.STUCK_AFTER - 1; i++) NoyvjSession.act()")
+    assert h.page.query_selector("[data-notice=stuck]") is None
+    h.page.evaluate("NoyvjSession.act()")
+    text = h.page.inner_text("[data-notice=stuck]")
+    assert "A nudge" in text and "Park it with a note" in text and "Easier setting" in text
+    h.page.click("[data-notice=stuck] button:has-text('A nudge')")
+    assert h.page.is_visible(".noyvj-suggestion")
+    h.page.click("dialog.noyvj-dialog .noyvj-close")
+    h.page.evaluate("for (let i = 0; i < NoyvjSession.STUCK_AFTER + 5; i++) NoyvjSession.act()")
+    assert h.page.query_selector("[data-notice=stuck]") is None
+    h.close()

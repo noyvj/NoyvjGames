@@ -116,5 +116,5 @@
   extras.tool({ id: "checklist", label: "What 100% means", order: 16, run: openChecklist,
     when: () => Boolean(document.getElementById("achievements-toggle-button")) });
 
-  window.NoyvjPWGame = { achievements, nearest, done, progressText, suggestions, catalog };
+  window.NoyvjPWGame = { openSuggestion, achievements, nearest, done, progressText, suggestions, catalog };
 })();
