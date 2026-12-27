@@ -1,0 +1,116 @@
+{
+  "name": "Calibration Bench",
+  "working_title": true,
+  "blurb": "Turn linked knobs until every needle sits on its mark. 20 instruments, each searched in full, fewest clicks for a best result, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#f2bb66",
+  "bg": [
+    "#14241c",
+    "#06100c"
+  ],
+  "status": "All folder milestones complete: turn linked knobs until every needle sits on its mark (20 instruments in five chapters with pins and cam knobs, each with a proved fewest-click setting, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "level",
+      "id": "a2"
+    },
+    {
+      "action": "level",
+      "id": "b3"
+    },
+    {
+      "action": "level",
+      "id": "c1"
+    },
+    {
+      "action": "level",
+      "id": "d4"
+    },
+    {
+      "action": "level",
+      "id": "e2"
+    },
+    {
+      "action": "move",
+      "do": "turn",
+      "knob": 0,
+      "by": 1
+    },
+    {
+      "action": "move",
+      "do": "turn",
+      "knob": 0,
+      "by": -1
+    },
+    {
+      "action": "move",
+      "do": "turn",
+      "knob": 1,
+      "by": 1
+    },
+    {
+      "action": "move",
+      "do": "turn",
+      "knob": 1,
+      "by": -1
+    },
+    {
+      "action": "move",
+      "do": "turn",
+      "knob": 2,
+      "by": 1
+    },
+    {
+      "action": "move",
+      "do": "turn",
+      "knob": 2,
+      "by": -1
+    },
+    {
+      "action": "move",
+      "do": "turn",
+      "knob": 3,
+      "by": 1
+    },
+    {
+      "action": "move",
+      "do": "turn",
+      "knob": 3,
+      "by": -1
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    }
+  ],
+  "smoke_steps": 300
+}
