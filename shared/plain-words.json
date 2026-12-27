@@ -1,0 +1,64 @@
+{
+  "_readme": "R4-XG-11: the Plain words setting (shared/plain-words.js). \"words\" are swapped in every game's explanation text; \"games\" gives a shorter, simpler sentence for one element (CSS selector). A game's own HTML may instead put data-plain=\"...\" on an element. A plain word must never contain a word it replaces.",
+  "words": {
+    "approximately": "about",
+    "utilise": "use",
+    "utilize": "use",
+    "in order to": "to",
+    "prior to": "before",
+    "subsequently": "later",
+    "consequently": "so",
+    "demonstrate": "show",
+    "demonstrates": "shows",
+    "additional": "extra",
+    "sufficient": "enough",
+    "insufficient": "not enough",
+    "commence": "start",
+    "terminate": "end",
+    "nevertheless": "still",
+    "furthermore": "also",
+    "therefore": "so",
+    "numerous": "many",
+    "a number of": "some",
+    "with regard to": "about",
+    "in the event that": "if",
+    "at this point in time": "now",
+    "disproportionately": "far more",
+    "intermittency": "stop-and-start supply",
+    "anthropogenic": "human-made"
+  },
+  "games": {
+    "canopy": {
+      ".tagline": "A forest. Cut it down for money now, or leave it to grow and earn more later.",
+      "#game .context-blurb": "Losing forests adds a lot of carbon to the air. Helping cut land grow back by itself is a cheap, real way to fix some of it."
+    },
+    "grid": {
+      ".tagline": "Run a power network. People want more power every round. Choose how to make it.",
+      "#game .context-blurb:not(.battery-context-blurb)": "Making power gives off more gas than almost anything else. What you build matters as much as how much.",
+      ".battery-context-blurb": "Batteries do not make power. They save spare wind and sun power for later. They only matter when Weather Variability is on."
+    },
+    "tide": {
+      ".tagline": "Run a town by the sea. Earn from fishing, keep the sea healthy, and watch the water rise.",
+      "#game .context-blurb": "Sea harm shows up years after the cause. That is why it is easy to ignore."
+    },
+    "aftermath": {
+      ".tagline": "Bad storms are coming to your town. Get ready for them, or grow first and prepare later.",
+      "#game .context-blurb": "Getting ready for disasters is worth doing on its own. Warnings and strong buildings save far more than they cost."
+    },
+    "herd": {
+      "#game .context-blurb": "Methane from farms warms the air much faster than carbon dioxide, so cutting it helps soon."
+    },
+    "thaw": {
+      ".tagline": "Run a northern land as the world warms. Watch for the point where warming starts to feed itself.",
+      "#game .context-blurb": "Frozen ground holds a lot of old gas. When it thaws, the gas gets out and warms the air more."
+    },
+    "loop": {
+      ".tagline": "Change how goods are made. At first: dig, make, use, throw away. You can do better.",
+      "#game .context-blurb": "Making new things from new material costs a lot and causes gas. That material will run out."
+    },
+    "drift": {
+      ".tagline": "Run a place that many people are moving to. Get ready well and it goes well.",
+      "#game .context-blurb": "What matters most is being ready, not how many arrive. Uganda gives newcomers land and the right to work, and it is often praised for this."
+    }
+  }
+}
