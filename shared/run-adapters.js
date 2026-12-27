@@ -72,7 +72,7 @@
       metrics: metrics([["Round", s.round_number], ["Funds", num(s.funds), "higher"], ["Total emissions", num(s.emissions), "lower"],
         ["Longest disruption-free streak", num(s.best_clean_streak), "higher"]]),
       series: series(clean, "Clean share of power (%)", "round", "higher", 100) } };
-  });
+  }, { finishes: true });
 
   runs.adapter("loop", (s) => {
     const past = ((s && s.past_chains) || []).map((r, i) => ({
@@ -86,7 +86,7 @@
       metrics: metrics([["Cycle", s.cycle_number], ["Funds", num(s.funds), "higher"], ["Raw material extracted", num(s.total_extracted), "lower"],
         ["Loop closed on cycle", num(s.first_loop_closed_cycle), "lower"]]),
       series: series(s.circular_fraction_log, "Share of material reused (%)", "cycle", "higher", 100) } };
-  });
+  }, { finishes: true });
 
   runs.adapter("aftermath", (s) => {
     const describe = (events, title, extra) => {
@@ -104,5 +104,5 @@
     const current = s && (s.event_log || []).length
       ? describe(s.event_log, "This run", [["Resources", num(s.resources), "higher"]]) : null;
     return { past, current };
-  });
+  }, { finishes: true });
 })();

@@ -127,7 +127,7 @@
   function check() {
     const past = runs.read().past;
     if (known === null) {
-      if (!window.pyodide) return;        // still loading: nothing to compare with yet
+      if (runs.state() === null) return;  // still loading: nothing to compare with yet
       known = new Set(past.map((run) => run.id));
       return;
     }
@@ -151,7 +151,8 @@
       "html[data-theme=\"light\"] #noyvj-report-offer button { background: #e7ecfb; color: #1b2033; }\n" +
       "html.noyvj-photo #noyvj-report-offer { visibility: hidden; }";
     document.head.appendChild(style);
-    if (!runs.supported()) return;
+    if (!runs.finishes()) return;
+    document.addEventListener("noyvj-save-loaded", () => { known = null; hide(); check(); });
     let timer = 0;
     const later = () => { clearTimeout(timer); timer = setTimeout(check, 900); };
     document.addEventListener("click", later, true);

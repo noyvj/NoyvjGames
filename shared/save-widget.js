@@ -1175,6 +1175,8 @@
     loadState(window.pyodide.toPy(data));
     widgetLoaded = true;
     noteSynced();
+    // A loaded save brings its own history: anything counting finished runs starts again from it (shared/run-report.js).
+    document.dispatchEvent(new CustomEvent("noyvj-save-loaded"));
   }
 
   function headlineOf(fields) {

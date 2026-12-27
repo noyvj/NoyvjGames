@@ -21,6 +21,7 @@
   const KEPT_MAX = 12;
   const NOTES_MAX = 100;
   const adapters = {};
+  const finishing = new Set();                   // games whose adapter lists finished runs
 
   function state() {
     if (!window.pyodide) return null;
@@ -118,8 +119,9 @@
   }
 
   window.NoyvjRuns = {
-    adapter: (name, fn) => { adapters[name] = fn; },
+    adapter: (name, fn, options) => { adapters[name] = fn; if (options && options.finishes) finishing.add(name); },
     supported: () => Boolean(adapters[slug]),
+    finishes: () => finishing.has(slug),
     state, read, list, keep, forget, kept, note, setNote, noteForCode, noteField,
   };
   extras.tool({ id: "savenote", label: "Note on this save", order: 24, run: openSaveNote });
