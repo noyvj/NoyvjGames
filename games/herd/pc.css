@@ -54,7 +54,7 @@ html[data-layout="pc"] #theme-toggle-floating { top: 0.7rem !important; bottom: 
 #pc-stage > #gauge-section {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-rows: repeat(7, min-content) minmax(0, 1fr);
+  grid-template-rows: repeat(7, min-content) minmax(min-content, 1fr); /* the last row holds an info button: never 0 */
   column-gap: 1.4rem;
   row-gap: 0.35rem;
   align-content: start;
