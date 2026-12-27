@@ -193,6 +193,12 @@
    "pyodide_ms": 3697,
    "total_kb": 5999.1
   },
+  "mine-air": {
+   "first_interactive_ms": 3748,
+   "own_kb": 700.0,
+   "pyodide_ms": 3726,
+   "total_kb": 6144.7
+  },
   "mine-cart": {
    "first_interactive_ms": 3899,
    "own_kb": 703.3,
