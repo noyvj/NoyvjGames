@@ -23,7 +23,7 @@ import sustainability
 
 import continuum_runstate as runstate
 from continuum_achievements import ACHIEVEMENTS, _seed_achievement_toast_baseline, achievement_ids_earned
-from continuum_base import SEASON_SECONDS, _bank_current, _citizens_on, _js_window, _resting, _rewind_clear
+from continuum_base import _bank_current, _citizens_on, _js_window, _resting, _rewind_clear, SEASON_SECONDS, add_text
 from continuum_founders import play_seconds, settlement_name, sync_name_input
 
 render = None  # placeholder: continuum_renderer fills this in when it is imported (it comes later)
@@ -167,15 +167,6 @@ def on_compare_clear(event=None):
     update_summary_panel()
 
 
-def _compare_cell(parent, tag, text, css=None):
-    cell = document.createElement(tag)
-    if css:
-        cell.className = css
-    cell.innerText = text
-    parent.appendChild(cell)
-    return cell
-
-
 def _render_compare_table(panel, records):
     """The side-by-side table for the two picked entries (nothing when fewer than two)."""
     picks = [i for i in _compare_picks if 0 <= i < len(records)]
@@ -188,34 +179,25 @@ def _render_compare_table(panel, records):
     box = document.createElement("div")
     box.className = "archive-compare"
     box.id = "archive-compare-box"
-    heading = document.createElement("h3")
-    heading.className = "summary-eras-heading"
-    heading.innerText = "Comparing two settlements"
-    box.appendChild(heading)
-    note = document.createElement("p")
-    note.className = "row-blurb"
-    note.innerText = "The difference column is B minus A. The settlement ahead on each row is in bold and underlined."
-    box.appendChild(note)
+    add_text(box, "h3", "summary-eras-heading", "Comparing two settlements")
+    add_text(box, "p", "row-blurb", "The difference column is B minus A. The settlement ahead on each row is in bold and underlined.")
     for letter, record, index in (("A", a, picks[0]), ("B", b, picks[1])):
-        who = document.createElement("p")
-        who.className = "row-blurb compare-who"
-        who.innerText = f"{letter}: {archive.record_label(record, index)}"
-        box.appendChild(who)
+        add_text(box, "p", "row-blurb compare-who", f"{letter}: {archive.record_label(record, index)}")
     table = document.createElement("table")
     table.className = "compare-table"
     head = document.createElement("tr")
-    _compare_cell(head, "th", "")
-    _compare_cell(head, "th", "A")
-    _compare_cell(head, "th", "B")
-    _compare_cell(head, "th", "Difference (B \u2212 A)")
+    add_text(head, "th", None, "")
+    add_text(head, "th", None, "A")
+    add_text(head, "th", None, "B")
+    add_text(head, "th", None, "Difference (B \u2212 A)")
     table.appendChild(head)
     for row in rows:
         line = document.createElement("tr")
         line.className = "compare-row compare-row--differs" if row["delta"] not in ("\u25AC same", "same", "no comparison") else "compare-row"
-        _compare_cell(line, "th", row["label"])
-        _compare_cell(line, "td", row["a"], "compare-cell compare-cell--lead" if row["lead"] == "a" else "compare-cell")
-        _compare_cell(line, "td", row["b"], "compare-cell compare-cell--lead" if row["lead"] == "b" else "compare-cell")
-        _compare_cell(line, "td", row["delta"], "compare-delta")
+        add_text(line, "th", None, row["label"])
+        add_text(line, "td", "compare-cell compare-cell--lead" if row["lead"] == "a" else "compare-cell", row["a"])
+        add_text(line, "td", "compare-cell compare-cell--lead" if row["lead"] == "b" else "compare-cell", row["b"])
+        add_text(line, "td", "compare-delta", row["delta"])
         table.appendChild(line)
     box.appendChild(table)
     actions = document.createElement("div")
@@ -335,10 +317,7 @@ def _found_button(parent, button_id):
 
 def _render_export_section(panel):
     """K-18: the three download buttons and their status line."""
-    heading = document.createElement("h3")
-    heading.className = "summary-eras-heading"
-    heading.innerText = "Export your data"
-    panel.appendChild(heading)
+    add_text(panel, "h3", "summary-eras-heading", "Export your data")
     note = document.createElement("p")
     note.className = "row-blurb"
     note.innerText = (
@@ -368,10 +347,7 @@ def _render_archive_section(panel):
     del _archive_proxies[:]
     records = archive_load()
 
-    heading = document.createElement("h3")
-    heading.className = "summary-eras-heading"
-    heading.innerText = f"Settlement archive ({len(records)} of {archive.MAX_RECORDS})"
-    panel.appendChild(heading)
+    add_text(panel, "h3", "summary-eras-heading", f"Settlement archive ({len(records)} of {archive.MAX_RECORDS})")
     note = document.createElement("p")
     note.className = "row-blurb"
     note.innerText = (
@@ -387,10 +363,7 @@ def _render_archive_section(panel):
     panel.appendChild(actions)
     _render_export_section(panel)
     if len(records) >= 2:
-        hint = document.createElement("p")
-        hint.className = "row-blurb"
-        hint.innerText = "Pick two filed settlements with their Compare buttons to see them side by side."
-        panel.appendChild(hint)
+        add_text(panel, "p", "row-blurb", "Pick two filed settlements with their Compare buttons to see them side by side.")
     _render_compare_table(panel, records)
 
     gallery = document.createElement("div")
@@ -408,19 +381,10 @@ def _render_archive_section(panel):
         text = document.createElement("div")
         text.className = "archive-text"
         if record.get("name"):
-            name_row = document.createElement("p")
-            name_row.className = "archive-line archive-line--name"
-            name_row.innerText = record["name"]
-            text.appendChild(name_row)
+            add_text(text, "p", "archive-line archive-line--name", record["name"])
         for i, line in enumerate(archive.card_lines(record)):
-            row = document.createElement("p")
-            row.className = "archive-line archive-line--head" if i == 0 else "archive-line"
-            row.innerText = line
-            text.appendChild(row)
-        stamp = document.createElement("p")
-        stamp.className = "archive-line archive-date"
-        stamp.innerText = f"Filed {record['saved_on']}"
-        text.appendChild(stamp)
+            add_text(text, "p", "archive-line archive-line--head" if i == 0 else "archive-line", line)
+        add_text(text, "p", "archive-line archive-date", f"Filed {record['saved_on']}")
         if record.get("banner") or record.get("flourish"):
             # K-20: the cosmetic banner and flourish, drawn from the catalogue and named in words.
             flair = document.createElement("div")
@@ -434,10 +398,7 @@ def _render_archive_section(panel):
             names = [banners.label_of(record["banner"])] if record.get("banner") else []
             if record.get("flourish"):
                 names.append(banners.flourish_label_of(record["flourish"]))
-            caption = document.createElement("span")
-            caption.className = "archive-line"
-            caption.innerText = " · ".join(names)
-            flair.appendChild(caption)
+            add_text(flair, "span", "archive-line", " · ".join(names))
             text.appendChild(flair)
         card.appendChild(text)
         buttons = document.createElement("div")
@@ -647,14 +608,6 @@ def _postmortem_button(parent, button_id, text, proxies):
     return button
 
 
-def _pm_text(parent, tag, css, text):
-    element = document.createElement(tag)
-    element.className = css
-    element.innerText = text
-    parent.appendChild(element)
-    return element
-
-
 def update_postmortem_panel():
     panel = document.getElementById("postmortem-panel")
     panel.hidden = not runstate.postmortem_open
@@ -665,8 +618,8 @@ def update_postmortem_panel():
     del _postmortem_proxies[:]
     panel.innerHTML = ""
     report = postmortem.build(runstate.campaign)
-    _pm_text(panel, "h2", "section-heading", "Post-mortem")
-    _pm_text(
+    add_text(panel, "h2", "section-heading", "Post-mortem")
+    add_text(
         panel, "p", "row-blurb",
         "A look back at this settlement in the style of an engineering post-mortem, written from the "
         "livability record, the per-season stats and your Council Minutes. The prompts are things to "
@@ -674,32 +627,32 @@ def update_postmortem_panel():
     )
     if not report["ready"]:
         for note in report["notes"]:
-            _pm_text(panel, "p", "status-line pm-line", note)
+            add_text(panel, "p", "status-line pm-line", note)
     else:
         for title, key, empty in (
             ("What went well", "went_well", "Nothing stood out yet."),
             ("What went wrong", "went_wrong", "Nothing went badly wrong."),
         ):
-            _pm_text(panel, "h3", "summary-eras-heading", title)
+            add_text(panel, "h3", "summary-eras-heading", title)
             for line in report[key] or [empty]:
-                _pm_text(panel, "p", "status-line pm-line", line)
-        _pm_text(panel, "h3", "summary-eras-heading", "Root cause of the biggest livability drop")
+                add_text(panel, "p", "status-line pm-line", line)
+        add_text(panel, "h3", "summary-eras-heading", "Root cause of the biggest livability drop")
         block = report["root_cause"]
-        _pm_text(panel, "p", "status-line pm-line pm-line--head", block["headline"])
+        add_text(panel, "p", "status-line pm-line pm-line--head", block["headline"])
         for line in block["lines"]:
-            _pm_text(panel, "p", "status-line pm-line", line)
-        _pm_text(panel, "h3", "summary-eras-heading", "Three decisions to redo")
+            add_text(panel, "p", "status-line pm-line", line)
+        add_text(panel, "h3", "summary-eras-heading", "Three decisions to redo")
         if report["redo"]:
             for item in report["redo"]:
                 row = document.createElement("div")
                 row.className = "pm-decision"
-                _pm_text(row, "p", "status-line pm-line pm-line--head", item["decision"])
-                _pm_text(row, "p", "row-blurb pm-line", f"{item['when']}. {item['hint']}")
+                add_text(row, "p", "status-line pm-line pm-line--head", item["decision"])
+                add_text(row, "p", "row-blurb pm-line", f"{item['when']}. {item['hint']}")
                 panel.appendChild(row)
         else:
-            _pm_text(panel, "p", "status-line pm-line", "None to show.")
+            add_text(panel, "p", "status-line pm-line", "None to show.")
         for note in report["notes"]:
-            _pm_text(panel, "p", "row-blurb pm-line", note)
+            add_text(panel, "p", "row-blurb pm-line", note)
     actions = document.createElement("div")
     actions.className = "archive-actions"
     _postmortem_button(actions, "postmortem-close-button", "Close post-mortem", _postmortem_proxies)
@@ -709,13 +662,6 @@ def update_postmortem_panel():
 def on_toggle_summary_panel(event=None):
     runstate.summary_panel_open = not runstate.summary_panel_open
     update_summary_panel()
-
-
-def _summary_stat_row(container, text):
-    row = document.createElement("p")
-    row.className = "status-line summary-line"
-    row.innerText = text
-    container.appendChild(row)
 
 
 def _detach_copy_result_holder(panel):
@@ -770,12 +716,9 @@ def update_summary_panel():
     data = summary.summary(runstate.campaign)
 
     # K7: in-character stakeholder-report framing, K17: efficiency rank.
-    statement = document.createElement("p")
-    statement.className = "row-blurb summary-statement"
-    statement.innerText = summary.stakeholder_statement(data, data["rank"], settlement_name())
-    panel.appendChild(statement)
+    add_text(panel, "p", "row-blurb summary-statement", summary.stakeholder_statement(data, data["rank"], settlement_name()))
     if data["rank"]:
-        _summary_stat_row(panel, f"Efficiency rank: {data['rank']} city.")
+        add_text(panel, "p", "status-line summary-line", f"Efficiency rank: {data['rank']} city.")
     # K-14: the post-mortem opens from here (its own proxy list, since the archive
     # section below destroys every proxy in `_archive_proxies` each time it rebuilds).
     for proxy in _postmortem_open_proxies:
@@ -789,13 +732,13 @@ def update_summary_panel():
         _postmortem_open_proxies,
     )
     panel.appendChild(pm_actions)
-    _summary_stat_row(
-        panel,
+    add_text(
+        panel, "p", "status-line summary-line",
         f"Furthest era reached: {data['furthest_era_label']} "
         f"({data['eras_completed']} of {data['eras_total']} eras completed).",
     )
-    _summary_stat_row(panel, f"Total seasons played: {data['total_seasons']}.")
-    _summary_stat_row(panel, f"Peak population ever reached: {data['peak_population']}.")
+    add_text(panel, "p", "status-line summary-line", f"Total seasons played: {data['total_seasons']}.")
+    add_text(panel, "p", "status-line summary-line", f"Peak population ever reached: {data['peak_population']}.")
     if data["peak_score"] is not None:
         # Labeled against the settlement's *current* hard-mode setting --
         # score_history is just raw numbers with no per-entry hard-mode
@@ -804,25 +747,22 @@ def update_summary_panel():
         # keeps this line consistent with every other score_label() call
         # on this same render (the sustainability panel, the era-by-era
         # rows below).
-        _summary_stat_row(
-            panel,
+        add_text(
+            panel, "p", "status-line summary-line",
             f"Peak sustainability score: {data['peak_score']:.0f} / 100 "
             f"({sustainability.score_label(data['peak_score'], sustainability.is_hard_mode(runstate.state))}).",
         )
     if data["journey_complete"]:
-        _summary_stat_row(panel, f"This settlement has carried its story all the way to the {sim.ERA_LABEL[sim.ERA_ORDER[-1]]}.")
+        add_text(panel, "p", "status-line summary-line", f"This settlement has carried its story all the way to the {sim.ERA_LABEL[sim.ERA_ORDER[-1]]}.")
     if consulting.get(runstate.campaign.ui) is None:
         for line in par.lines(runstate.state.scenario, SEASON_SECONDS, par.get(runstate.campaign.ui), data["total_seasons"], play_seconds()):
-            _summary_stat_row(panel, line)
+            add_text(panel, "p", "status-line summary-line", line)
     if data["has_revisited"]:
-        _summary_stat_row(panel, "You've looked back at least once during this playthrough.")
-    _summary_stat_row(panel, f"Achievements earned: {len(achievement_ids_earned())} of {len(ACHIEVEMENTS)}.")
+        add_text(panel, "p", "status-line summary-line", "You've looked back at least once during this playthrough.")
+    add_text(panel, "p", "status-line summary-line", f"Achievements earned: {len(achievement_ids_earned())} of {len(ACHIEVEMENTS)}.")
     _reattach_copy_result_holder(panel, holder)
 
-    heading = document.createElement("h3")
-    heading.className = "summary-eras-heading"
-    heading.innerText = "Era by era"
-    panel.appendChild(heading)
+    add_text(panel, "h3", "summary-eras-heading", "Era by era")
 
     for row in data["eras"]:
         entry = document.createElement("div")

@@ -9,7 +9,7 @@ import timelapse
 
 import continuum_runstate as runstate
 from continuum_archive import _download_text
-from continuum_base import optional_updates
+from continuum_base import add_text, optional_updates
 from continuum_founders import settlement_name
 
 
@@ -166,10 +166,7 @@ def update_timelapse_panel():
     document.getElementById("timelapse-map").innerHTML = timelapse.map_svg(frame)
     document.getElementById("timelapse-chart").innerHTML = timelapse.chart_svg(frame_list, runstate._tl_index, pin_list)
     if not pin_list:
-        row = document.createElement("p")
-        row.className = "row-blurb"
-        row.innerText = "No events pinned yet: study a discovery, raise a building or add a founder's note."
-        pin_box.appendChild(row)
+        add_text(pin_box, "p", "row-blurb", "No events pinned yet: study a discovery, raise a building or add a founder's note.")
     for pin in pin_list:
         button = document.createElement("button")
         button.className = "secondary timelapse-pin"

@@ -1,28 +1,13 @@
-"""Continuum -- K11: opt-in civic engineering challenges.
+"""Continuum -- opt-in civic engineering challenges.
 
-Planning/TODO.md K11: "periodic optional constraints (e.g. build the next
-tier using 20% less resource extraction) as opt-in mini-challenges within
-an ongoing playthrough."
+A player may take one constraint for a few seasons. Breaking it just ends the challenge; keeping it pays a
+modest knowledge bonus that grows with the era. One at a time, abandon any time.
 
-A challenge is never forced and never punishing. The player picks one from
-the (collapsed) Civic Challenges panel, and it runs for a few seasons under
-a constraint they chose to accept. Breaking the constraint just ends the
-challenge (no penalty beyond not getting the reward); keeping it to the end
-pays a modest knowledge bonus that scales with the era. Only one can run at
-a time, and the player can abandon it whenever they like.
-
-State lives on `CityState.challenge` so it rides the existing city snapshot
-(saves, era snapshots, revisit parking) with no new save plumbing; see
-`clean()` for the load-time validation, which follows the Phase 4 lesson
-(treat anything malformed exactly like a missing field, never trust it).
-
-Every definition is data plus three small pure functions:
-
-- `baseline(state, effects)`: the number the constraint is measured against,
-  captured when the challenge starts, or None if the challenge cannot be
-  offered right now (e.g. "recover the land" when the land is already fine).
-- `season_ok(state, report, effects, baseline)`: the per-season constraint.
-- `final_ok(state, effects, baseline)`: the end-of-window goal.
+State is CityState.challenge, so it rides the city snapshot; clean() treats anything malformed as missing.
+Each definition is data plus three pure functions:
+  - baseline(state, effects): the number the constraint is measured against, or None if not offered now.
+  - season_ok(state, report, effects, baseline): the per-season constraint.
+  - final_ok(state, effects, baseline): the end-of-window goal.
 """
 
 import math

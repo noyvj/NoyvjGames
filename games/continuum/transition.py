@@ -1,42 +1,8 @@
 """Continuum — the era-transition beat system.
 
-Milestone 7 of Phase 2. A generic framework, reusable across all six
-transitions the arc will eventually need (Tribal→Agrarian, Agrarian→
-Classical, ... Digital→Space), for the "bigger narrative moment when the
-city crosses into a new era" the design doc's Core system 4 asks for.
-This module is what finally calls `Campaign.advance_to_era()` — Milestone
-4 built and tested that method's own bookkeeping (snapshot the era being
-left, move `furthest_era`, retarget the research tree), but nothing called
-it until now. Read `save.Campaign.advance_to_era()` and its tests first;
-this module is deliberately thin on top of it.
-
-## Scope note — why this doesn't have a button yet
-
-This milestone builds and tests the *framework*: is a transition allowed
-right now, what happens to state/tree/chronicle when one fires, and how a
-transition beat differs from an ordinary `log.py` entry (longer text, its
-own "transition" kind, one per era crossing rather than per season). It
-deliberately does **not** wire a live "Advance to Agrarian" control into
-`index.html` yet, and only defines real requirements/beat text for the one
-transition that is even reachable right now (Tribal → Agrarian).
-
-The reason: `sim.py`'s roles/buildings/production constants are still
-Tribal-only module-level tables (see that module's own docstring — "Only
-the Tribal era is modelled so far"). Wiring a working transition control
-today would let a player flip `state.era` to `"agrarian"` while every
-role/building label and every production number stayed exactly what they
-were in Tribal — the header would say "Agrarian era" over content that is
-still, mechanically, Tribal. That is exactly the "looks shipped, isn't"
-gap the hub's own cadence rule warns against.
-
-Milestone 8 is where Agrarian gets real sim content, and per its own
-description this is the milestone that "exercises the full save/revisit
-and transition-beat systems end to end" — i.e. it is what wires this
-framework into the UI for real, once there is somewhere real to transition
-to. Until then, `attempt_transition()` is fully implemented, fully tested,
-and callable by name (from a test, or from Milestone 8's own button
-handler once it exists) — it just isn't reachable by clicking anything in
-the shipped page yet.
+Decides whether a transition is allowed now, what happens to state, tree and chronicle when one fires, and
+holds each beat's text (its own "transition" log kind, one per era crossing). It is deliberately thin over
+save.Campaign.advance_to_era(), which does the snapshot bookkeeping.
 """
 
 import research

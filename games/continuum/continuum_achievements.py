@@ -14,7 +14,7 @@ import sim
 import sustainability
 
 import continuum_runstate as runstate
-from continuum_base import SEASON_SECONDS, current_effects
+from continuum_base import SEASON_SECONDS, add_text, current_effects
 
 
 # ===========================================================================
@@ -247,32 +247,17 @@ def update_achievements_display():
         icon.innerHTML = monuments.icon_svg(kind, entry["earned"])
         card.appendChild(icon)
 
-        era_caption = document.createElement("p")
-        era_caption.className = "monument-caption"
-        era_caption.innerText = monuments.caption(kind)
-        card.appendChild(era_caption)
+        add_text(card, "p", "monument-caption", monuments.caption(kind))
 
-        label = document.createElement("p")
-        label.className = "achievement-card-label"
-        label.innerText = f"🏆 {entry['label']}" if entry["earned"] else entry["label"]
-        card.appendChild(label)
+        add_text(card, "p", "achievement-card-label", f"🏆 {entry['label']}" if entry["earned"] else entry["label"])
 
-        description = document.createElement("p")
-        description.className = "achievement-card-description"
-        description.innerText = entry["description"]
-        card.appendChild(description)
+        add_text(card, "p", "achievement-card-description", entry["description"])
 
-        state_text = document.createElement("p")
-        state_text.className = "monument-state"
-        state_text.innerText = "Earned" if entry["earned"] else "Not yet earned"
-        card.appendChild(state_text)
+        add_text(card, "p", "monument-state", "Earned" if entry["earned"] else "Not yet earned")
 
         if not entry["earned"] and entry["progress"] is not None:
             current, target = entry["progress"]
-            progress = document.createElement("p")
-            progress.className = "achievement-card-progress"
-            progress.innerText = f"{current} of {target}"
-            card.appendChild(progress)
+            add_text(card, "p", "achievement-card-progress", f"{current} of {target}")
 
         panel.appendChild(card)
 

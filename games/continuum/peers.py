@@ -1,31 +1,14 @@
-"""Continuum -- R-33 (the parked K30): the "another settlement" ghost.
+"""Continuum -- the "another settlement" ghost: one anonymous settlement's trajectory beside your own.
 
-An opt-in way to see ONE anonymous other settlement's per-season trajectory beside your own, so you can
-see how a similar settlement went without anyone being ranked or named. Everything here is pure (no DOM,
-no network); `game.py` draws the result and `peers.js` owns the fetch() calls, the Settings switch and
-the buttons. The backend half is `app/ghosts.py`.
-
-## What is shared
-
-Only when the player turns on "Publish my settlement's trajectory" in Settings (off by default, and only
-possible while signed in; the server refuses a publish that does not say `opt_in`): one compact row per
-season, `[season, era index, people, sustainability score]`, read from the per-season stat history the
-game already keeps (`statlog.py`). Never free text, the settlement's name, a username or the save. The
-server stores one such series per account, replaced each time, removable with one button.
-
-## What is read
-
-Pressing "Show another settlement" fetches ONE random published series from a similar band (the same
-starting scenario and hard-mode setting, and an era within one of yours), never your own. Until enough
-other players have published, the server returns nothing and the panel says so. The series is kept in
-memory only: it is never put in the save, and a page reload forgets it.
-
-## Why a separate chart rather than a third line on "Your city vs. history"
-
-That chart plots output per person on a log axis against a real-world curve. A published series carries
-people and a sustainability score, which are different quantities on different scales, so a line for
-them on that axis would be misleading. The ghost therefore gets its own small chart in the same
-disclosure, with a switch between the two quantities, and every number is also written out as text.
+Pure (no DOM, no network): peers.js does the fetch() calls, the Settings switch and the buttons; the backend
+is app/ghosts.py.
+  - Shared only when "Publish my settlement's trajectory" is on (off by default, signed in, explicit opt_in):
+    one [season, era index, people, sustainability score] row per season from statlog.py. Never text, names
+    or the save; one series per account, removable.
+  - Read: one random series from the same scenario and hard-mode setting, within one era, never your own.
+    Kept in memory only.
+It has its own chart because these are not the quantities on the output-per-person chart; every number is
+also written as text.
 """
 
 import json
@@ -39,7 +22,6 @@ MAX_SEASONS = 150        # the server's cap; statlog keeps at most 120
 REPUBLISH_EVERY = 5      # while publishing is on, re-send after this many new seasons (or an era change)
 ERA_TOP = 7
 MAX_PEOPLE = 10_000_000.0
-REPORT_REASONS = ("implausible", "offensive", "other")
 
 METRICS = ("score", "people")
 METRIC_LABEL = {"score": "Sustainability score", "people": "People"}

@@ -5,9 +5,6 @@ Part of the split of the old single-file research.py: see "File map" in games/co
 
 import sim
 
-
-import sim
-
 # --- tier structure ----------------------------------------------------
 TIERS_PER_ERA = 2
 TOTAL_TIERS = len(sim.ERA_ORDER) * TIERS_PER_ERA

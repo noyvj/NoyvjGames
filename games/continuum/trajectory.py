@@ -1,42 +1,14 @@
-"""Continuum -- K19/K13/K25/K8: the per-season trajectory record and its charts.
+"""Continuum -- the per-season trajectory record and its charts.
 
-One small, saved per-season record (`CityState.trajectory`) feeds three
-readouts, all pure functions of that record so they are testable without a
-DOM:
+One saved record per season (CityState.trajectory) feeds output-per-person, the line against a historical
+reference and the livability-vs-population scatter. All pure functions.
 
-- K8: an always-visible "output per person" number.
-- K19/K13: the settlement's output-per-person line, drawn against a real
-  historical reference curve (world GDP per person) for whatever era the
-  settlement was in that season.
-- K25: a livability-vs-population scatter across the whole playthrough.
-
-## What the numbers mean (be honest about this in the UI, too)
-
-The game's "output per person" is NOT money. It is what the settlement
-produced in a season (food + materials + tools + knowledge) divided by its
-population, then divided by `sim.FOOD_PER_PERSON` -- so 1.0 means "made
-just about what one person needs to eat", 2.0 means twice that. The
-reference line is a *multiple of the year-1 CE world level*, so both lines
-are dimensionless growth multiples and only their shape is comparable,
-never their absolute height. Plotted on a log axis for that reason.
-
-## The reference curve and where it comes from
-
-World GDP per person, Maddison Project Database long-run estimates (Angus
-Maddison's series, 1990 international dollars, rounded), divided by the
-year-1 CE value (about $470): about 1.0 at 1 CE, about 1.0 at 1000, about
-1.2 at 1500, about 1.4 at 1820, about 1.9 at 1870, about 2.7 at 1900, about
-4.5 at 1950, about 13 at 2000. The era mapping below is a modelling choice,
-not a measurement:
-
-- Tribal: Maddison starts at 1 CE; earlier is assumed to be at subsistence
-  (1.0). Growth before agriculture is not measured, only inferred.
-- Agrarian / Classical: 1 CE level (1.0), the earliest Maddison datum.
-- Medieval: c. 1500 (1.2).
-- Industrial: c. 1870 (1.9), the middle of the industrialising century.
-- Digital: c. 2000 (13.0).
-- Space Age and Relay Age: there is no data. Held at the 2000 level and
-  labelled as such; deliberately not extrapolated.
+"Output per person" is NOT money: season production (food + materials + tools + knowledge) divided by
+population and by sim.FOOD_PER_PERSON, so 1.0 means about what one person eats. The reference is world GDP
+per person (Maddison Project long-run estimates, rounded) as a multiple of the 1 CE level, so only the
+shapes compare, on a log axis. The era mapping is a modelling choice: Tribal to Classical 1.0, Medieval
+1.2 (c. 1500), Industrial 1.9 (c. 1870), Digital 13.0 (c. 2000); Space and Relay have no data and are held
+at the 2000 level, labelled as such.
 """
 
 import math

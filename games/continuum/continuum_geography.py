@@ -8,7 +8,7 @@ import founding
 import geography
 
 import continuum_runstate as runstate
-from continuum_base import _geo_seed
+from continuum_base import _geo_seed, add_text
 from continuum_dynasty import _seed_hint
 
 render = None  # placeholder: continuum_renderer fills this in when it is imported (it comes later)
@@ -95,10 +95,7 @@ def update_geography_panel():
     holder = document.getElementById("geography-list")
     holder.innerHTML = ""
     for line in geography.describe(grid):
-        node = document.createElement("p")
-        node.className = "row-blurb"
-        node.innerText = line
-        holder.appendChild(node)
+        add_text(holder, "p", "row-blurb", line)
     document.getElementById("geography-new-button").disabled = not editable
     document.getElementById("geography-new-button").innerText = "New map" if grid else "Draw a map"
     document.getElementById("geography-off-button").disabled = not editable or not grid

@@ -10,6 +10,7 @@ import sim
 import sustainability
 
 import continuum_runstate as runstate
+from continuum_base import add_text
 from continuum_achievements import _check_new_achievements_for_toast
 from continuum_founders import record_motion, update_minutes_panel
 from continuum_techdebt import _book_quick_build, _easter_egg
@@ -57,10 +58,7 @@ def _build_log_row(entry):
     top.appendChild(tag)
     row.appendChild(top)
 
-    text = document.createElement("p")
-    text.className = "row-blurb"
-    text.innerText = entry.text
-    row.appendChild(text)
+    add_text(row, "p", "row-blurb", entry.text)
 
     return row
 
@@ -184,29 +182,17 @@ def render_research():
         top.appendChild(cost)
         row.appendChild(top)
 
-        meta = document.createElement("p")
-        meta.className = "research-meta"
-        meta.innerText = f"{research.BRANCH_LABEL[node.branch]} · Tier {node.tier}"
-        row.appendChild(meta)
+        add_text(row, "p", "research-meta", f"{research.BRANCH_LABEL[node.branch]} · Tier {node.tier}")
 
-        blurb = document.createElement("p")
-        blurb.className = "row-blurb"
-        blurb.innerText = node.blurb
-        row.appendChild(blurb)
+        add_text(row, "p", "row-blurb", node.blurb)
 
         # K12: the exact numeric effect, on the row and as a tooltip.
         effect_text = research.describe_effects(node)
         row.title = f"Effect: {effect_text}"
-        effect_line = document.createElement("p")
-        effect_line.className = "research-effect"
-        effect_line.innerText = f"Effect: {effect_text}"
-        row.appendChild(effect_line)
+        add_text(row, "p", "research-effect", f"Effect: {effect_text}")
 
         if not researched and not available:
-            reasons = document.createElement("p")
-            reasons.className = "research-locked-reason"
-            reasons.innerText = " ".join(runstate.tree.missing_requirements(node.node_id))
-            row.appendChild(reasons)
+            reasons = add_text(row, "p", "research-locked-reason", " ".join(runstate.tree.missing_requirements(node.node_id)))
             # K23: a rough knowledge estimate when the tier gate is the blocker.
             estimate = research.unlock_estimate(runstate.tree, node.node_id)
             if estimate is not None:
@@ -246,10 +232,7 @@ def render_research():
 
     container = open_container
     if query and not any_rendered:
-        empty = document.createElement("p")
-        empty.className = "row-blurb"
-        empty.innerText = f'No research nodes match "{runstate.research_search_query.strip()}".'
-        container.appendChild(empty)
+        add_text(container, "p", "row-blurb", f'No research nodes match "{runstate.research_search_query.strip()}".')
 
     # Nodes that no longer need a Study button this render (just researched,
     # no longer visible, or filtered out by the search box) still have

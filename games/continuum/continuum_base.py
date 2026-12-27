@@ -2,6 +2,8 @@
 
 import json
 
+from js import document
+
 import beyond
 import challengerun
 import citizens
@@ -301,3 +303,14 @@ def _geo_seed():
     if challengerun.get(runstate.campaign.ui) is not None:
         return None
     return geography.chosen_seed(runstate.campaign.ui)
+
+
+def add_text(parent, tag, css, text):
+    """A new <tag> with a class and a line of text, added to parent."""
+    element = document.createElement(tag)
+    if css:
+        element.className = css
+    element.innerText = text
+    parent.appendChild(element)
+    return element
+

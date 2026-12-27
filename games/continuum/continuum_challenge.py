@@ -10,7 +10,7 @@ import sim
 
 import continuum_runstate as runstate
 from continuum_achievements import _display_toast, _seed_achievement_toast_baseline
-from continuum_base import _js_window
+from continuum_base import _js_window, add_text
 from continuum_founders import sync_name_input
 
 render = None  # placeholder: continuum_renderer fills this in when it is imported (it comes later)
@@ -274,10 +274,7 @@ def update_challenge_panel():
                 f"Average sustainability {res['avg_score']:.0f}, {res['population']} people, "
                 f"{res['discoveries']} discoveries, {res['eras']} eras entered.",
             ):
-                row = document.createElement("p")
-                row.className = "status-line"
-                row.innerText = line
-                result_box.appendChild(row)
+                add_text(result_box, "p", "status-line", line)
 
     # today's challenge
     today = _utc_today()
@@ -320,12 +317,6 @@ def update_challenge_panel():
     holder.innerHTML = ""
     entries = challenge_ledger_load()
     if not entries:
-        row = document.createElement("p")
-        row.className = "row-blurb"
-        row.innerText = "No finished runs yet. Each one you finish is listed here with its points and its par."
-        holder.appendChild(row)
+        add_text(holder, "p", "row-blurb", "No finished runs yet. Each one you finish is listed here with its points and its par.")
     for entry in reversed(entries):
-        row = document.createElement("p")
-        row.className = "status-line challenge-ledger-row"
-        row.innerText = challengerun.ledger_line(entry)
-        holder.appendChild(row)
+        add_text(holder, "p", "status-line challenge-ledger-row", challengerun.ledger_line(entry))

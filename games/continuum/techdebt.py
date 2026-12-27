@@ -1,37 +1,12 @@
-"""Continuum -- K-4: technical debt (Digital Age and later).
+"""Continuum -- technical debt (Digital Age and later).
 
-From the Digital Age on, the Build panel offers "Quick builds": every
-building costs a quarter less, but each one is thrown up with shortcuts and
-adds hidden **technical debt** to the settlement. Debt is a 0..1 stock that
-never decays on its own. While it is above zero it does two things:
-
-* **Upkeep**: every season the settlement pays materials to keep the old
-  shortcuts working, `debt x buildings x UPKEEP_PER_BUILDING`.
-* **Outages**: a share of the settlement's materials, tool and knowledge
-  output is lost, `min(OUTAGE_CAP, debt x OUTAGE_PER_DEBT)`. The simulation has
-  no random events (see `sim.py`), so the "failure odds" are an expected loss
-  applied to every season rather than a dice roll: the same city, the same
-  debt, the same result.
-
-The way out is a **refactor season**: the player schedules one, and the next
-season runs with output cut to `REFACTOR_OUTPUT` (the crews are rewriting
-things, not producing) while the debt falls by `REFACTOR_PAYDOWN`. Nothing
-else pays debt down, and slow, full-price builds never add any.
-
-It is the same trade the real world knows: cheap-now code or buildings that
-cost more every season they stay. The cost is the player's choice to make, not
-a hidden penalty, and the City Views dashboard and the civic map's hazard
-tint (see `views.py`) show where it stands.
-
-How it reaches the simulation. Debt rides in `campaign.ui["tech_debt"]`
-(plain JSON, validated on every read by `clean()`, so there is NO save-schema
-change and an older save simply has none). It reaches the season loop through
-the one research seam, the effects dict (`apply_effects`), plus a separate
-upkeep payment after each season (`after_season`). With no debt the effects are
-returned unchanged and nothing is paid, so a game that never uses Quick builds
-plays exactly as it did before.
-
-Pure functions only: no DOM, no storage. `game.py` owns the controls.
+"Quick builds" make every building a quarter cheaper but add technical debt, a 0..1 stock that never decays:
+  - Upkeep each season: debt x buildings x UPKEEP_PER_BUILDING materials.
+  - Outages: min(OUTAGE_CAP, debt x OUTAGE_PER_DEBT) of materials, tools and knowledge output is lost (an
+    expected loss every season, never a dice roll).
+  - A refactor season runs at REFACTOR_OUTPUT and pays REFACTOR_PAYDOWN off. Nothing else does.
+Debt is campaign.ui["tech_debt"] (validated by clean()); it reaches the season through the effects dict
+(apply_effects) and after_season(). With no debt nothing changes. Pure functions only.
 """
 
 import math

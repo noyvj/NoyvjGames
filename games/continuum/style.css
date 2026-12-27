@@ -390,7 +390,6 @@ html[data-theme="light"] .research-row--done { opacity: 0.85; }
 html[data-theme="light"] .research-row--locked { opacity: 0.92; }
 html[data-theme="light"] .research-effect,
 html[data-theme="light"] .challenge-active,
-html[data-theme="light"] .summary-rank,
 html[data-theme="light"] .achievements-hub-link { color: #7a4a12; }
 
 /* Buttons: a disabled control is exempt from the contrast rule, but the dark

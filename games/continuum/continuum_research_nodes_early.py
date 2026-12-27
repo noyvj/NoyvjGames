@@ -6,30 +6,9 @@ from continuum_research_tree import ResearchNode, era_tiers
 
 
 # --- the shipped tree --------------------------------------------------
-# Tribal (Phase 1), Agrarian (Milestone 8), Classical (Milestone 9),
-# Medieval (Milestone 10), Industrial (Milestone 11) and Digital
-# (Milestone 12) so far. Tribal's nine nodes, per Phase 1's "populate just
-# enough nodes to prove the system works", exercise every mechanism the
-# engine has: plain prerequisites, tier gating, branch affinity, and every
-# category of effect (yield multipliers, land regeneration, storage,
-# housing, and the equity/resilience bonuses that only the sustainability
-# score reads). Agrarian's six nodes prove the tree extends cleanly across
-# an era boundary: every one of them chains a prerequisite back into a
-# specific Tribal tier-2 node, so an early emphasis keeps echoing into a
-# second era exactly the way "Council of Elders" already proved it could
-# within one. Classical's six nodes repeat the same proof a second time,
-# this time chaining back into Agrarian's own late tier. Medieval's six
-# nodes repeat it a third time, chaining back into Classical's own late
-# tier. Industrial's six nodes repeat it a fourth time, chaining back into
-# Medieval's own late tier. Digital's six nodes repeat it a fifth time,
-# chaining back into Industrial's own late tier — each branch now has an
-# unbroken chain six eras deep (Tribal → Agrarian → Classical → Medieval →
-# Industrial → Digital), and the community branch's min_affinity keeps
-# compounding by exactly one at each step: `elders_council` (2),
-# `market_custom` (3), `civic_assembly` (4), `municipal_charter` (5),
-# `free_city_charter` (6), `factory_acts` (7), `public_health_acts` (8),
-# `participatory_planning` (9), `digital_commons_charter` (10) — an
-# emphasis that keeps compounding, not just echoing once.
+# Tribal's nine nodes use every mechanism (prerequisites, tier gating, branch affinity, every kind of effect).
+# Each later era's six nodes chain back into the previous era's late tier, so an early emphasis keeps
+# compounding: the community branch's min_affinity rises by one each era, from elders_council (2) on.
 _TRIBAL_TIERS = era_tiers("tribal")
 
 _NODES_TRIBAL_TO_CLASSICAL = [

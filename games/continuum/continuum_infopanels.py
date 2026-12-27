@@ -8,6 +8,7 @@ from js import document
 import info_page
 
 import continuum_runstate as runstate
+from continuum_base import add_text
 
 
 # ===========================================================================
@@ -69,15 +70,9 @@ def update_changelog_display():
         card = document.createElement("div")
         card.className = "changelog-entry"
 
-        date = document.createElement("p")
-        date.className = "changelog-date"
-        date.innerText = entry["date"]
-        card.appendChild(date)
+        add_text(card, "p", "changelog-date", entry["date"])
 
-        text = document.createElement("p")
-        text.className = "changelog-text"
-        text.innerText = entry["entry"]
-        card.appendChild(text)
+        add_text(card, "p", "changelog-text", entry["entry"])
 
         panel.appendChild(card)
 

@@ -1,36 +1,15 @@
-"""Continuum -- K-12: a generated map with biomes.
+"""Continuum -- a generated map with biomes, an optional start (off by default).
 
-An optional start (chosen before the first season of a fresh settlement, off by default)
-gives the settlement a **map**: a small grid of ground, `WIDTH` by `HEIGHT` cells, drawn from
-a number (the **seed**) that is shown and can be re-rolled until the first season has passed.
-The same seed always gives the same map on every device. Each cell is plains, or one of four
-biomes: **river**, **coast** (open water along one edge), **mountains** or **desert**.
-
-What a biome does. The more cells of it, the stronger its level (1 to 3); each biome has one
-boon and one price, both through the one research seam (the effects dict), so they work exactly
-like a discovery:
-
-* River: food gathered +4% and canals +6% per level; the land recovers 3% slower (flooding).
-* Coast: surplus kept as trade +5% and relay throughput +5% per level; food stores hold 3 less
-  (damp air).
-* Mountains: materials gathered +5% per level; food gathered 3% less (little farmland).
-* Desert: food stores hold 6 more (dry air); food gathered 5% less and land recovery 4%
-  slower per level.
-
-Small on purpose: the map is a flavour with a trade-off, not a lever that decides a run, and
-every number is shown in the Geography panel with where it comes from.
-
-What it does NOT do (the item asked for more, see CLAUDE.md): there are no disasters in
-Continuum's deterministic simulation, so none "hit" differently; building costs are
-fixed constants shared by the Build panel, the Hamlet view and the advisors, so the map
-changes yields rather than prices; and districts are not blocked from any ground (a canal
-without a river just gets no river bonus). Consulting cases carry a fixed inherited map.
-
-Where it plugs in. The seed lives in `campaign.ui["geography"] = {"seed": n}` (plain JSON,
-written only when a map is chosen, validated on every read by `clean_seed`). A consulting
-case's map comes from `CASE_SEEDS` and needs nothing saved. Pure functions only: no DOM, no
-storage, no clock; the generator uses its own small linear congruential generator so a
-seed means the same map in every browser.
+A seed gives a WIDTH x HEIGHT grid of plains, river, coast, mountains or desert; the same seed gives the same
+map everywhere (the generator is its own small congruential one). The seed can be re-rolled until the first
+season has passed. More cells of a biome give a higher level (1 to 3), one boon and one price, both through the
+effects dict, every number shown in the Geography panel:
+  - River: food +4%, canals +6% per level; land recovers 3% slower.
+  - Coast: surplus trade +5%, relay throughput +5% per level; food stores hold 3 less.
+  - Mountains: materials +5% per level; food 3% less.
+  - Desert: food stores hold 6 more; food 5% less and land recovery 4% slower per level.
+It changes yields, not prices, and blocks nothing. The seed is campaign.ui["geography"]["seed"]; a consulting
+case's map comes from CASE_SEEDS. Pure functions only.
 """
 
 import html

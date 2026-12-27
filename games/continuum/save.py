@@ -1,22 +1,7 @@
 """Continuum — save schema: one continuous save, with era revisits.
 
-Milestone 4 of Phase 1. The design doc asks for "one continuous save
-spanning the whole arc, with the ability to revisit/replay completed eras
-without losing forward progress", planned early because retrofitting it
-after several eras had been built linearly would be painful.
-
-## How this reaches the backend
-
-It doesn't — not directly. Per `planning/SAVE-BUTTON-INTEGRATION.md` the
-hub now has one shared `shared/save-widget.js` that every game includes
-unchanged, and the entire per-game contract is two functions:
-
-    get_state()   -> one plain, JSON-safe dict
-    load_state(d) -> restores it; the exact inverse
-
-The widget POSTs that dict to the existing FastAPI/Neon save endpoints and
-hands back a save code. It never looks *inside* the dict — so Continuum's
-more involved needs are met simply by making that one dict structured:
+The shared save widget's whole contract is get_state() -> one JSON-safe dict and load_state(d), its exact
+inverse (see planning/SAVE-BUTTON-INTEGRATION.md). The dict is:
 
     {
       "save_version": 1,
@@ -29,24 +14,13 @@ more involved needs are met simply by making that one dict structured:
       "parked_state":   null | {...},   # forward progress, held during a revisit
       "era_snapshots":  {era: {...}},   # how each completed era ended
       "ui":             {...},          # view toggles worth preserving
-      "log":            {...}           # the ongoing log (Milestone 6, see log.py)
+      "log":            {...}           # the ongoing log (log.py)
     }
 
-No bespoke save UI, no second bridge, no widget changes.
-
-## How revisits work
-
-`current_state` is always whatever is being played. When the player enters
-a revisit, the live forward state is snapshotted into `parked_state` and
-the requested era's snapshot is loaded into the live objects; leaving the
-revisit puts the parked state back, untouched. `furthest_era` never moves
-backwards, and a completed era's snapshot is never rewritten by a replay —
-the record of how an era actually went the first time is the thing the
-game's whole "what kind of city did you build" framing rests on.
-
-Everything here mutates the `CityState` and `ResearchTree` objects it was
-handed rather than replacing them, so references held elsewhere (game.py's
-module-level `state` and `tree`) stay valid across a load.
+`current_state` is always what is being played. A revisit parks the forward state and loads the era's
+snapshot; leaving puts the parked state back. `furthest_era` never moves backwards and a finished era's
+snapshot is never rewritten by a replay. The CityState and ResearchTree are changed in place, never
+replaced, so references held elsewhere stay valid across a load.
 """
 
 import copy
@@ -208,21 +182,9 @@ def city_snapshot(state):
 def restore_city(state, data):
     """Writes a city snapshot back into an existing CityState, in place.
 
-    Missing fields keep their current value, so a save written before a
-    field existed still loads — and, per CITY_KEYED_DICTS, that holds one
-    level down as well.
-
-    Phase 4 audit: every field that isn't a real, sane value for what it
-    represents is now treated exactly like a *missing* field (kept at its
-    current value) rather than trusted verbatim. Before this pass, a save
-    with `population: "not-a-number"`, a resource/allocation/building value
-    of `null`, a `land_health`/`pollution` outside its valid range, or an
-    `era` string this build doesn't recognise all loaded "successfully" and
-    then crashed or corrupted state on the very next season or render --
-    the exact "widget already reported success" failure shape the
-    Milestone 4 audit's own CITY_KEYED_DICTS fix was written to close for a
-    different field. See CLAUDE.md's Phase 4 build notes for the specific
-    cases this closes.
+    A missing field keeps its current value, so older saves load (also one level down, see CITY_KEYED_DICTS).
+    A field that is not a sane value for what it holds is treated as missing: a hand-edited save must not
+    load "successfully" and then crash on the next season.
     """
     if not isinstance(data, dict):
         data = {}
@@ -410,18 +372,8 @@ class Campaign:
         self.parked_state = snapshot_of(self.state, self.tree)
         self.has_revisited = True
         _restore_snapshot(self.era_snapshots[era], self.state, self.tree)
-        # Phase 4 audit: force the era explicitly rather than trusting
-        # whatever the snapshot's own "era" field says. In ordinary play
-        # they always agree (city_snapshot() always records the state's own
-        # current era), but era_snapshots rides in the save payload too --
-        # a hand-edited snapshot with a mismatched or invalid nested `era`
-        # used to leave `state.era` reading whatever that field said (or,
-        # since restore_city() now refuses an invalid one, whatever era the
-        # state happened to be in before this call) instead of the era the
-        # player actually asked to revisit. The era passed in here is the
-        # one thing this method has already validated twice over (against
-        # ERA_ORDER and against era_snapshots), so it's the one thing worth
-        # trusting over the snapshot's own copy of it.
+        # Force the era that was asked for (already checked above) instead of trusting the snapshot's own
+        # "era" field: era_snapshots rides in the save and may be hand-edited.
         self.state.era = era
         self.tree.current_era = era
         self.revisiting = era
@@ -522,18 +474,9 @@ class Campaign:
         snapshots = data.get("era_snapshots")
         self.era_snapshots = copy.deepcopy(snapshots) if isinstance(snapshots, dict) else {}
         if self.revisiting is not None and self.revisiting not in self.era_snapshots:
-            # Belt-and-suspenders, purely defensive: `enter_revisit()` never
-            # sets `revisiting` to an era without first confirming it has a
-            # snapshot, so a well-formed save can't actually hit this. The
-            # `parked_state`-is-missing guard above already catches a
-            # hand-edited save that drops `parked_state` too, but not one
-            # that keeps a (fabricated) `parked_state` while pointing
-            # `revisiting` at an era `era_snapshots` never recorded — cross-
-            # check against the schema's own source of truth rather than
-            # trusting the save file's word for it. Clear `parked_state` too,
-            # the same as the guard above does, so `revisiting is None`
-            # keeps meaning "no forward progress parked" rather than leaving
-            # it stranded with no `revisiting` era left to exit back from.
+            # A hand-edited save can point `revisiting` at an era with no snapshot (enter_revisit() never does).
+            # Treat it as ordinary play and drop `parked_state` too, so `revisiting is None` keeps meaning that no
+            # forward progress is parked.
             self.revisiting = None
             self.parked_state = None
 

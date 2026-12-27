@@ -12,7 +12,7 @@ import transition
 
 import continuum_runstate as runstate
 from continuum_achievements import _check_new_achievements_for_toast
-from continuum_base import _resting, _rewind_clear
+from continuum_base import _resting, _rewind_clear, add_text
 from continuum_founders import _tick_play_time, play_seconds, record_motion, update_minutes_panel
 from continuum_panels import _make_assign_handler, _make_build_handler, _make_unassign_handler
 from continuum_techdebt import _easter_egg
@@ -305,10 +305,7 @@ def render_revisit():
 
             top = document.createElement("div")
             top.className = "row-top"
-            name = document.createElement("span")
-            name.className = "row-name"
-            name.innerText = sim.ERA_LABEL[era]
-            top.appendChild(name)
+            add_text(top, "span", "row-name", sim.ERA_LABEL[era])
             row.appendChild(top)
 
             actions = document.createElement("div")
@@ -327,10 +324,7 @@ def render_revisit():
             row.appendChild(actions)
             hint = heritage.preview_text(era, runstate.campaign.ui)
             if hint and not _resting():
-                note = document.createElement("p")
-                note.className = "row-blurb heritage-preview"
-                note.innerText = hint
-                row.appendChild(note)
+                add_text(row, "p", "row-blurb heritage-preview", hint)
 
             container.appendChild(row)
 

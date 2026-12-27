@@ -1,35 +1,12 @@
-"""Continuum -- K-1: Standing Orders.
+"""Continuum -- Standing Orders: if/then rules the council keeps, chosen from menus.
 
-A **standing order** is an if/then rule the council keeps for you: "If the
-food store falls below 2 seasons of eating, move 1 person from Idle people to
-Foragers." Rules are chosen from menus (a trigger, below or above, a
-threshold, an action); nobody writes code. After each season is run the rules
-are checked in order; a rule whose condition holds carries out its action
-there and then, and every firing is minuted in the Council Minutes (the
-policy log, kind ``order``) so nothing the council does on its own is hidden.
-
-What research unlocks
----------------------
-* **Slots.** Five slots, each opened by a community-branch discovery
-  (`SLOT_UNLOCKS`): the first by Shared Hearth, which is among the very first
-  things you can learn.
-* **Trigger types.** Food stored and idle people are free; the others come
-  with the discovery that makes the thing worth watching (`TRIGGERS[..]["unlock"]`).
-* **Actions.** Moving people between jobs and a "log a notice" action are free;
-  the two technical-debt actions come with Smart Utilities.
-
-What an order can and cannot do
--------------------------------
-It only does what you could do by hand at that moment: move people between the
-roles the era has unlocked, schedule a refactor season, stop quick builds. It
-never spends resources, never builds, never researches. It can never make a
-season run differently than the same clicks would. If it cannot act (nobody to
-move) it says so once in the minutes and then stays quiet until it can.
-
-Where it plugs in. The record lives in `campaign.ui["standing_orders"]` (plain
-JSON, validated on every read by `clean()`, written only when non-default, so an
-older save simply has none). Pure functions only: no DOM, no storage. `game.py`
-owns the panel and calls `run(...)` once after each season.
+After each season the rules are checked in order; one that holds acts at once and is written in the Council
+Minutes (kind "order"). Slots (five) and most triggers are opened by community discoveries (SLOT_UNLOCKS,
+TRIGGERS[..]["unlock"]); the technical-debt actions come with Smart Utilities.
+An order only does what you could do by hand then: move people between unlocked roles, schedule a refactor,
+stop quick builds. It never spends, builds or researches. If it cannot act it says so once and stays quiet.
+The record is campaign.ui["standing_orders"] (validated by clean(), written only when not the default). Pure
+functions only; run() is called once a season.
 """
 
 import math

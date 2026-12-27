@@ -46,21 +46,9 @@ def era_index(era):
 
 
 # --- roles and buildings ------------------------------------------------
-# Population is allocated across roles; unassigned people are idle. Roles
-# are era-scoped (see ERA_ROLES below) but share one allocation dict, so a
-# later era's roster EXTENDS what's available rather than replacing it —
-# a role or building unlocked in an earlier era never goes away just
-# because the settlement has moved on. This is what Milestone 8's own
-# CLAUDE.md build notes call "one continuous, growing city" rather than
-# seven separate rosters swapped in and out.
-#
-# ERA_ROLES/ERA_BUILDINGS are the source of truth for WHICH roles/buildings
-# a settlement that has reached a given era can use (see roles_for_era()/
-# buildings_for_era() below); ROLES/BUILDINGS stay flat lists of every role
-# and building this build knows about at all, since the allocation/
-# buildings dicts, save.py's key-by-key restore, and clamp_allocation() all
-# need to reason about every key that could exist, not just the ones the
-# current era has unlocked.
+# People are allocated across roles; the unassigned are idle. ERA_ROLES / ERA_BUILDINGS say what each era
+# unlocks (later eras add, nothing is taken away). ROLES / BUILDINGS stay flat lists of every key there is,
+# because the dicts, save.py's restore and clamp_allocation() must cover them all.
 ERA_ROLES = {
     "tribal": ["foragers", "gatherers", "crafters", "keepers"],
     "agrarian": ["farmers"],

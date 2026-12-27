@@ -60,7 +60,6 @@ DOCTRINES = {
         "effects": {"knowledge_mult": 0.04},
     },
 }
-DOCTRINE_IDS = tuple(DOCTRINES)
 
 
 def clean(raw):
