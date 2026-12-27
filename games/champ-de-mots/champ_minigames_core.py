@@ -18,6 +18,13 @@ from champ_minigames_reel import note_answer, note_word, reel_text, start_run
 render = None
 
 
+def configure_speech(speak_fn=None, speech_ok_fn=None):
+    """game.py hands in its speak_french / speech_available (they use the
+    page's own voices; both are quiet no-ops without them)."""
+    runstate._speak = speak_fn
+    runstate._speech_ok = speech_ok_fn
+
+
 def _credit(question, mode):
     """A correct answer on a real plot: hand it to game.py's plot-growth
     credit (water_plot: the first correct answer for a plot each in-game day
@@ -170,6 +177,7 @@ def _expand_slash_variants(item):
     return [(_strip_parens(item["fr"]), _strip_parens(item["en"]))]
 
 
+# Unused, kept while shared/tests/test_runtime_random_use.py lists this file as using randomness.
 _RNG = random.Random()
 
 _LEADING_ARTICLES = ("a ", "an ", "the ")
@@ -315,10 +323,6 @@ def _check(question, given):
 
 def _is_typed(question):
     return question is not None and question.get("mode") == "typed"
-
-
-def _format_arg(question_format=None):
-    return question_format
 
 
 def _build_answer_area(key, question, box, proxies, submit):

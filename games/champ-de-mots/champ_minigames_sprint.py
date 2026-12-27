@@ -209,12 +209,6 @@ def on_toggle_sprint(event=None):
         render()
 
 
-def _make_sprint_choice_handler(choice):
-    def handler(event=None):
-        submit_sprint_choice(choice)
-    return handler
-
-
 SPRINT_SUMMARY_MESSAGE = "Time's up! Score: {score} (best this session: {best})."
 SPRINT_LIVES_MESSAGE = "Out of lives for this round. Score: {score} (best this session: {best})."
 

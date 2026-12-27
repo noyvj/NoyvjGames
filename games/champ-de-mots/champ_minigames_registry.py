@@ -1,5 +1,6 @@
-"""render() and setup() for all minigames, the list of newer games, the tick functions the page calls every second, and the
-'water by minigame' helpers.
+"""render() and setup_games() for all minigames, the list of newer games, the tick functions the page calls every second,
+and the 'water by minigame' helpers. The last module of the lazy minigame pack (modules.json): minigames.adopt_packs()
+uses it once every game file is in place.
 Part of the split of the old single-file minigames.py: see "File map" in games/champ-de-mots/CLAUDE.md.
 """
 
@@ -15,8 +16,7 @@ from champ_minigames_cafe import (
 from champ_minigames_sprint import _setup_sprint, _sprint_candidate_plots, render_sprint, sprint_available
 from champ_minigames_arcade import _can_water
 from champ_minigames_games import _GapsGame, _ListenGame, _OrderGame, _PairsGame
-from champ_minigames_amis import AMIS, amis_cache_is_stale, fetch_amis, load_amis_cache
-from champ_minigames_clock import any_clock_active, clock_tick  # noqa: F401 -- re-exported as minigames.clock_tick
+from champ_minigames_amis import AMIS
 import sys
 
 
@@ -35,13 +35,9 @@ def render():
         game.render()
 
 
-def setup():
-    """Called once from game.py's setup(), after configure(). Wires every
-    DOM listener this file needs -- fully self-contained, so game.py never
-    reaches into this module's internals beyond configure()/setup()/render()
-    and the handful of tick functions JS calls directly (aliased at the
-    bottom of game.py). Grows one _setup_<mode>() call per milestone, same
-    as render() above."""
+def setup_games():
+    """Wires every minigame's own buttons, once, after the pack is in place (minigames.setup() or adopt_packs()).
+    Fully self-contained: game.py reaches in only through configure(), setup(), render() and the tick functions."""
     _setup_blitz()
     _setup_racer()
     _setup_boutique()
@@ -49,11 +45,6 @@ def setup():
     _setup_sprint()
     for game in NEW_GAMES:
         game.setup()
-    # Faux Amis: show the last read list straight away (it feeds the farm's false-friend
-    # badges) and read the live page again in the background when there is none or it is old.
-    load_amis_cache()
-    if runstate.amis_status != "ready" or amis_cache_is_stale():
-        fetch_amis()
 
 
 PAIRS = _PairsGame()
@@ -85,34 +76,11 @@ def amis_tick(event=None):
     return AMIS.tick()
 
 
-def any_timed_run_active():
-    """True while any arcade minigame has a countdown running. The page's
-    one-second JS timer asks this when the tab is hidden (shared/pause-hidden.js),
-    so the "paused while the tab was hidden" note only shows when a run
-    really was held. Reads state only; never moves a clock."""
+def timed_games_active():
+    """True while any arcade game has a countdown running (minigames.any_timed_run_active() adds the study clocks)."""
     if runstate.blitz_active or runstate.racer_active or runstate.boutique_active or runstate.cafe_active or runstate.sprint_active:
         return True
-    return any(game.active for game in NEW_GAMES) or any_clock_active()
-
-
-def pairs_available():
-    return PAIRS.available()
-
-
-def start_pairs(event=None):
-    return PAIRS.start()
-
-
-def start_gaps(event=None):
-    return GAPS.start()
-
-
-def start_listenpick(event=None):
-    return LISTENPICK.start()
-
-
-def start_wordorder(event=None):
-    return WORDORDER.start()
+    return any(game.active for game in NEW_GAMES)
 
 
 # ---------------------------------------------------------------------------
@@ -228,6 +196,7 @@ for _name in (
     "champ_minigames_arcade",
     "champ_minigames_games",
     "champ_minigames_amis",
+    "champ_minigames_amislist",
 ):
     sys.modules[_name].render = render
 del _name

@@ -240,12 +240,6 @@ def on_toggle_blitz(event=None):
         render()
 
 
-def _make_blitz_choice_handler(choice):
-    def handler(event=None):
-        submit_blitz_choice(choice)
-    return handler
-
-
 BLITZ_SUMMARY_MESSAGE = "Time's up! Score: {score} (best this session: {best})."
 BLITZ_LIVES_MESSAGE = "Out of lives for this round. Score: {score} (best this session: {best})."
 

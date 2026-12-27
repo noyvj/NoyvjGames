@@ -1277,3 +1277,12 @@ Looks (farm look, robot, crow, fog, calm) are per-device preferences, not part o
 PN-3 (`champ_mine_student.py`, mode `student`) and PN-19 (`champ_mine_tree.py`, reads the farm only) follow the owner
 decisions La4 and La5 above. PN-13 and PN-14 were tagged for a backend and work with pasted codes instead.
 
+
+## LZ-4: the arcade games are a lazy pack (2026-12-27)
+
+`modules.json` lists nine python packs: the five timed games, the shared arcade class, the four smaller games, Faux Amis
+and the registry. They are not in `CHAMP_PY_MODULES`. `boot.js` fetches them all together the first time a game button or
+Water options is pressed, then calls `adopt_minigame_packs()` (game.py), which joins them (`minigames.adopt_packs()`),
+wires their buttons and redraws; the button is then pressed again. Farm code may only use the boot parts (rules,
+runstate, reel, core, clock, amislist) or the stubs in `minigames.py`. Under pytest all files are on disk, so they are
+joined at import. The catalogue is not split (see QA-NOTES.md).

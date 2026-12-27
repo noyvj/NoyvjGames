@@ -37,12 +37,12 @@ def page_text(page="index.html"):
     return html + "\n" + "\n".join((GAME_DIR / name).read_text(encoding="utf-8") for name in seen)
 
 
-def _part_names(entry):
+def _part_names(entry, name="_PART_NAMES"):
     tree = ast.parse((GAME_DIR / entry).read_text(encoding="utf-8"))
     for node in tree.body:
-        if isinstance(node, ast.Assign) and any(getattr(t, "id", None) == "_PART_NAMES" for t in node.targets):
+        if isinstance(node, ast.Assign) and any(getattr(t, "id", None) == name for t in node.targets):
             return [elt.value for elt in node.value.elts]
-    raise AssertionError(f"_PART_NAMES not found in {entry}")
+    raise AssertionError(f"{name} not found in {entry}")
 
 
 def game_source():
@@ -54,5 +54,6 @@ def game_source():
 
 def minigames_source():
     """minigames.py followed by every champ_minigames_*.py module: the Python the old single minigames.py held."""
-    names = ["minigames.py"] + [f"{name}.py" for name in _part_names("minigames.py")]
+    parts = _part_names("minigames.py") + _part_names("minigames.py", "_PACK_PART_NAMES")
+    names = ["minigames.py"] + [f"{name}.py" for name in parts]
     return "\n".join((GAME_DIR / name).read_text(encoding="utf-8") for name in names)

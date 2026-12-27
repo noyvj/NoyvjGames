@@ -344,12 +344,6 @@ def _make_cafe_item_choice_handler(choice):
     return handler
 
 
-def _make_cafe_twist_choice_handler(choice):
-    def handler(event=None):
-        submit_cafe_twist_choice(choice)
-    return handler
-
-
 CAFE_SUMMARY_MESSAGE = (
     "Service is over! Served {served} of {total} customers (missed {missed}) · Score: {score}."
 )

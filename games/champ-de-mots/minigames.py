@@ -26,6 +26,11 @@ module and re-exports only the handful of tick functions JS needs to reach
 by name (see the bottom of `game.py`); every other piece of DOM wiring is
 self-contained here via this module's own `setup()`.
 
+**The games are a lazy pack (LZ-4).** The page writes only the parts in `_PART_NAMES` at boot (the shared core, the
+study clocks and the false-friends list that badges the farm). The games in `_PACK_PART_NAMES` are listed in
+modules.json and fetched the first time a game or the Water options panel is opened (boot.js), then joined by
+`adopt_packs()`. Under pytest every file is on disk, so they are joined at import.
+
 **No circular import.** `game.py` imports this module, so this module never
 imports `game.py` back -- the catalog-access/question-generation machinery
 it reuses (`generate_question()`, `variants_for()`, the live `FarmState`)
@@ -56,16 +61,20 @@ import sys
 import types
 
 # ---------------------------------------------------------------------------
-# File map: this file is the entry point. Everything else lives in the modules named in _PART_NAMES, in dependency
-# order (a module only imports from the ones before it). See "File map" in games/champ-de-mots/CLAUDE.md for what each
-# one holds. The same list (as .py file names) is CHAMP_PY_MODULES in boot.js. game.py imports this module and
-# calls configure(), configure_speech() and setup() on it, exactly as before the split.
+# File map: this file is the entry point. Everything else lives in the modules named in _PART_NAMES (boot) and
+# _PACK_PART_NAMES (lazy), in dependency order (a module only imports from the ones before it). See "File map" in
+# games/champ-de-mots/CLAUDE.md for what each one holds. _PART_NAMES (as .py names) is CHAMP_PY_MODULES in boot.js;
+# _PACK_PART_NAMES is modules.json. game.py imports this module and calls configure(), configure_speech() and setup().
 # ---------------------------------------------------------------------------
 _PART_NAMES = (
     "champ_minigames_rules",
     "champ_minigames_runstate",
     "champ_minigames_reel",
     "champ_minigames_core",
+    "champ_minigames_clock",
+    "champ_minigames_amislist",
+)
+_PACK_PART_NAMES = (
     "champ_minigames_blitz",
     "champ_minigames_racer",
     "champ_minigames_boutique",
@@ -74,19 +83,97 @@ _PART_NAMES = (
     "champ_minigames_arcade",
     "champ_minigames_games",
     "champ_minigames_amis",
-    "champ_minigames_clock",
     "champ_minigames_registry",
 )
+_TICK_NAMES = ("blitz_tick", "racer_tick", "boutique_tick", "cafe_tick", "sprint_tick", "pairs_tick", "gaps_tick",
+               "listenpick_tick", "wordorder_tick", "amis_tick")
 _PARTS = [importlib.import_module(_name) for _name in _PART_NAMES]
 import champ_minigames_runstate as runstate
 _LIVE = frozenset(runstate.LIVE_NAMES)
 
-# Every name the old single-file minigames.py had is still reachable as minigames.<name> (game.py, tests and the page use them).
+
+def _expose(part):
+    """Every name the old single-file minigames.py had is still reachable as minigames.<name>."""
+    for name, value in vars(part).items():
+        # `render = None` is a part's placeholder for the registry's render(); it must never replace a working one
+        if not name.startswith("__") and name not in _LIVE and not (name == "render" and value is None):
+            globals()[name] = value
+
+
 for _part in _PARTS:
-    for _name, _value in vars(_part).items():
-        if not _name.startswith("__") and _name not in _LIVE:
-            globals()[_name] = _value
-del _part, _name, _value
+    _expose(_part)
+del _part
+
+_registry = None  # champ_minigames_registry once the games are in
+_setup_asked = False
+_games_wired = False
+
+
+def adopt_packs():
+    """LZ-4: join the game modules to this one. Safe to call again; False while any of them is not written yet."""
+    global _registry
+    if _registry is not None:
+        return True
+    importlib.invalidate_caches()
+    parts = []
+    for name in _PACK_PART_NAMES:
+        try:
+            parts.append(importlib.import_module(name))
+        except ModuleNotFoundError as error:
+            if error.name != name:
+                raise
+            return False
+    for part in parts:
+        _PARTS.append(part)
+        _expose(part)
+    _registry = parts[-1]
+    _wire_games()
+    return True
+
+
+def _wire_games():
+    global _games_wired
+    if _registry is not None and _setup_asked and not _games_wired:
+        _games_wired = True
+        _registry.setup_games()
+
+
+def setup():
+    """Called once from game.py's setup(), after configure()."""
+    global _setup_asked
+    _setup_asked = True
+    _wire_games()
+    # Faux Amis: show the last read list straight away (it feeds the farm's false-friend badges) and read the live
+    # page again in the background when there is none or it is old.
+    load_amis_cache()
+    if runstate.amis_status != "ready" or amis_cache_is_stale():
+        fetch_amis()
+
+
+def render():
+    if _registry is not None:
+        _registry.render()
+
+
+def water_game_rows():
+    return _registry.water_game_rows() if _registry is not None else []
+
+
+def open_game(key):
+    return _registry.open_game(key) if _registry is not None else False
+
+
+def game_pool(key):
+    return _registry.game_pool(key) if _registry is not None else []
+
+
+def any_timed_run_active():
+    """True while any arcade game or study clock is counting. The page asks when the tab is hidden
+    (shared/pause-hidden.js), so the "paused while the tab was hidden" note only shows when something really was held."""
+    return any_clock_active() or (_registry is not None and _registry.timed_games_active())
+
+
+adopt_packs()  # already on disk (the tests, a local run): join them now
 
 
 class _MinigamesModule(types.ModuleType):

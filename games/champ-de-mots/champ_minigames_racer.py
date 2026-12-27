@@ -221,12 +221,6 @@ def on_toggle_racer(event=None):
         render()
 
 
-def _make_racer_choice_handler(choice):
-    def handler(event=None):
-        submit_racer_choice(choice)
-    return handler
-
-
 RACER_PLAYER_WIN_MESSAGE = "You crossed the line first! {player} of {total} steps."
 RACER_RIVAL_WIN_MESSAGE = "Not this time — the rival crossed first. You reached {player} of {total}."
 

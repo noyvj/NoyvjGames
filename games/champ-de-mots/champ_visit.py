@@ -380,9 +380,5 @@ def on_close():
     close_quiz()
 
 
-def visit_open():
-    return is_open("visit")
-
-
 register_extra("visit", "Farm visits", "🚜", _render_body, on_open=on_open, on_close=on_close,
                growth_note="Grows plots only when you practise a care package (a right answer waters that plot once a day).")

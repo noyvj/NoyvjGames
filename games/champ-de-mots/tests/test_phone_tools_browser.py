@@ -288,3 +288,16 @@ def test_the_semester_map_shows_a_town_for_each_week(page):
     page.wait_for_selector("#semmap-card", state="visible")
     page.click("#champ-tabs [data-tab=farm]")
     page.click("#champ-tabs [data-tab=farm]")
+
+
+def test_the_close_button_stays_at_the_top_when_the_card_scrolls(page):
+    # QA-2: the panel's backdrop-filter made the fixed Close button scroll away with a long question
+    page.locator("#water-next-button").dispatch_event("click")
+    page.wait_for_selector("#practice-panel", state="visible")
+    page.set_viewport_size({"width": 320, "height": 420})
+    try:
+        before = box(page, "#practice-close-button")["y"]
+        moved = page.evaluate("() => { const c = document.getElementById('practice-panel'); c.scrollTop = 300; return c.scrollTop; }")
+        assert moved > 0 and abs(box(page, "#practice-close-button")["y"] - before) < 2
+    finally:
+        page.set_viewport_size({"width": 320, "height": 640})

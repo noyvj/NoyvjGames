@@ -7,6 +7,8 @@ html.champ-phone body > #review-panel:not([hidden]) {
   display: flex; flex-direction: column; align-items: stretch; gap: 0.45rem; overflow-y: auto; overscroll-behavior: contain;
   padding: calc(3.4rem + env(safe-area-inset-top, 0px)) 0.8rem calc(0.8rem + env(safe-area-inset-bottom, 0px));
   background: #f7f3e6; color: #2b2418;
+  /* the card is opaque, and a backdrop-filter would make its fixed Close button scroll away with the question */
+  backdrop-filter: none; -webkit-backdrop-filter: none;
 }
 html.champ-phone[data-theme="dark"] body > :is(#practice-panel, #review-panel):not([hidden]),
 html.champ-phone:not([data-theme="light"]) body > :is(#practice-panel, #review-panel):not([hidden]) { background: #171a14; color: #eef0ea; }

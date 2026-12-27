@@ -139,7 +139,7 @@ def load_voyage(raw):
         progress["cleared"] = max(0, min(cleared, len(CITIES)))
     best = raw.get("best")
     for key, value in (best.items() if isinstance(best, dict) else ()):
-        if isinstance(key, str) and key.isdigit() and int(key) < len(CITIES) and isinstance(value, int) \
+        if isinstance(key, str) and key.isdecimal() and len(key) < 4 and int(key) < len(CITIES) and isinstance(value, int) \
                 and not isinstance(value, bool) and 0 <= value <= ROUND_QUESTIONS:
             progress["best"][int(key)] = value
 

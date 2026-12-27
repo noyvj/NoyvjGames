@@ -42,7 +42,7 @@ def make_code(rng=None):
 def read_code(text):
     """The tidied code and its number of weeks, or None."""
     parts = str(text).strip().upper().split("-")
-    if len(parts) != 3 or parts[0] != "DUET" or not parts[1].isdigit() or len(parts[2]) != 5:
+    if len(parts) != 3 or parts[0] != "DUET" or not parts[1].isdecimal() or len(parts[1]) > 2 or len(parts[2]) != 5:
         return None
     if any(letter not in CODE_LETTERS for letter in parts[2]):
         return None
@@ -162,7 +162,7 @@ def cheer_code(number):
 
 def add_cheer(text):
     parts = str(text).strip().upper().split("-")
-    number = int(parts[1]) - 1 if len(parts) == 2 and parts[0] == "CHEER" and parts[1].isdigit() else -1
+    number = int(parts[1]) - 1 if len(parts) == 2 and parts[0] == "CHEER" and parts[1].isdecimal() and len(parts[1]) < 3 else -1
     if not 0 <= number < len(CHEERS):
         cheers["note"] = "That is not a cheer code. It looks like CHEER-1."
         return False
