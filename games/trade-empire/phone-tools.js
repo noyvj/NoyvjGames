@@ -388,6 +388,8 @@
   function swallowClick(e) { e.stopPropagation(); e.preventDefault(); }
   document.addEventListener("pointerdown", function (e) {
     cancelPress();
+    // A new press is a new gesture: its click must go through, however soon it follows the long-press.
+    document.removeEventListener("click", swallowClick, true);
     if (!radial.hidden && !radial.contains(e.target)) closeRadial();
     if (!phone.matches || e.pointerType === "mouse" || radial.contains(e.target)) return;
     var id = shipAt(e);
