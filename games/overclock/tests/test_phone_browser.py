@@ -67,6 +67,7 @@ def test_a_fight_fits_one_portrait_screen(base):
             browser, page = open_phone(p, base, width, height)
             try:
                 engage(page)
+                page.wait_for_selector(".noyvj-pw-goals", state="attached", timeout=30000)   # the shared goals box loads late
                 page.wait_for_timeout(300)
                 mission = page.locator("#mission-panel").bounding_box()
                 box = page.locator("#ring").bounding_box()

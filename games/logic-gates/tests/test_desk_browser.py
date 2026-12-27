@@ -215,6 +215,8 @@ def test_right_click_menu_opens_inside_duplicates_and_deletes(base):
 def test_gate_keys_put_the_chip_under_the_mouse(base):
     with desk(base) as page:
         page.evaluate(SOLVE_ALL)
+        # The shared "Next up" chip joins the bar above the board a few seconds after load and moves the board down.
+        page.wait_for_selector("#next-up-chip", state="visible", timeout=30000)
         box = page.locator("#lg-board").bounding_box()
         x, y = box["x"] + 300, box["y"] + 90
         page.mouse.move(x, y)

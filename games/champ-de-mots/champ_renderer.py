@@ -2,6 +2,8 @@
 Part of the split of the old single-file game.py: see "File map" in games/champ-de-mots/CLAUDE.md.
 """
 
+from js import document
+
 import minigames
 from champ_calendar import render_calendar
 from champ_reportlog import render_report_log
@@ -63,6 +65,22 @@ def render():
     render_extras()
     minigames.render()
     _after_render()
+
+
+def render_keeping_typed():
+    """A redraw nobody asked for (a list arriving from the network) must not wipe what the player is typing."""
+    typed = {}
+    try:
+        for field in document.querySelectorAll("input[type=text][id], textarea[id]"):
+            if field.value:
+                typed[field.id] = field.value
+    except AttributeError:  # the test page has no querySelectorAll
+        pass
+    render()
+    for element_id, value in typed.items():
+        field = document.getElementById(element_id)
+        if field is not None and not field.value:
+            field.value = value
 
 
 def _after_render():

@@ -121,6 +121,7 @@ def test_send_all_idle_ships_uses_each_route_and_lists_the_ones_without(base):
 def test_the_top_card_shows_profit_per_minute_slots_and_the_next_need(base, width):
     with phone(base, width) as page:
         card = page.locator("#te-empire-card")
+        page.wait_for_selector(".noyvj-pw-goals", state="attached", timeout=30000)   # shared blocks that load late and push content down
         assert card.is_visible() and card.bounding_box()["y"] < 740
         text = card.inner_text()
         assert "0 credits" in text and "0 of 2" in text and " needs " in text and "% met" in text
