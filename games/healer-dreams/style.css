@@ -1,0 +1,25 @@
+/* Dream Threads: the shared dark-forest look (shared/workshop.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+.sides { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; margin: 0.3rem 0; }
+.sides button { min-height: 44px; }
+.side-choice.side-0 { border-bottom: 4px solid #9fc4e8; }
+.side-choice.side-1 { border-bottom: 4px double #c9a7e8; }
+.sides button[aria-pressed="true"] { outline: 3px solid var(--ws-accent); outline-offset: -3px; font-weight: 700; }
+.dream { --row: 48px; display: grid; grid-template-columns: minmax(0, 1fr) 6.6rem minmax(0, 1fr); max-width: 30rem; margin: 0 auto; }
+html[data-layout="pc"] #board .dream { --row: 44px; }
+.wing { width: 100%; height: calc(var(--n) * var(--row)); background: rgba(159, 196, 232, 0.07); }
+.wing-1 { background: rgba(201, 167, 232, 0.07); }
+.thread { fill: none; stroke: #9fc4e8; stroke-width: 3; }
+.thread.side-1 { stroke: #c9a7e8; }
+.thread.bad { stroke: var(--ws-bad); stroke-dasharray: 3 4; stroke-width: 4; }
+.knot-line { fill: none; stroke: var(--ws-accent); stroke-width: 4; stroke-dasharray: 8 5; }
+.places { display: grid; grid-template-rows: repeat(var(--n), var(--row)); }
+.places button.place { min-width: 0; min-height: 44px; height: calc(var(--row) - 4px); margin: 2px 0; padding: 0 0.3rem; display: flex; align-items: center; justify-content: center; gap: 0.25rem; font-size: 0.75rem; border-radius: 999px; background: var(--ws-surface-2); }
+.place-number { color: var(--ws-muted); font-size: 0.7rem; min-width: 1rem; }
+.sign-icon { width: 1.4rem; height: 1.4rem; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.places button.place.joined.side-0 { border: 2px solid #9fc4e8; }
+.places button.place.joined.side-1 { border: 4px double #c9a7e8; }
+.places button.place.held { outline: 3px solid var(--ws-good); outline-offset: -2px; }
+.places button.place.mark { outline: 3px dashed var(--ws-accent); outline-offset: -2px; }
+.knot-list { padding-left: 1.2rem; }

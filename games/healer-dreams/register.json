@@ -1,0 +1,110 @@
+{
+  "name": "Dream Threads",
+  "working_title": true,
+  "blurb": "Join each sign in a sleeper's dream to its twin, with threads on two sides that never cross. 20 dreams, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#b9a9f0",
+  "bg": [
+    "#171533",
+    "#080716"
+  ],
+  "status": "All folder milestones complete: join dream signs without crossing (20 dreams, each proved to settle, knots and a depth limit, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "b2"
+    },
+    {
+      "action": "level",
+      "id": "d5"
+    },
+    {
+      "action": "move",
+      "do": "join",
+      "a": 0,
+      "b": 2,
+      "side": 1
+    },
+    {
+      "action": "move",
+      "do": "join",
+      "a": 1,
+      "b": 9,
+      "side": 0
+    },
+    {
+      "action": "move",
+      "do": "join",
+      "a": 3,
+      "b": 5,
+      "side": 1
+    },
+    {
+      "action": "move",
+      "do": "join",
+      "a": 4,
+      "b": 8,
+      "side": 0
+    },
+    {
+      "action": "move",
+      "do": "join",
+      "a": 6,
+      "b": 7,
+      "side": 0
+    },
+    {
+      "action": "move",
+      "do": "flip",
+      "at": 0
+    },
+    {
+      "action": "move",
+      "do": "cut",
+      "at": 1
+    },
+    {
+      "action": "move",
+      "do": "cut",
+      "at": 5
+    }
+  ],
+  "smoke_steps": 300
+}
