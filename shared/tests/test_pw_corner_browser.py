@@ -1,0 +1,34 @@
+"""TODO-NEXT section PW: corner.html, the page of totals and rewards."""
+
+import json
+
+from pw_support import QUIET, overflow
+
+LEDGER = {"games": {
+    "canopy": {"earned": ["a", "b", "c"], "total": 4, "actions": 1200, "levels": 2},
+    "signal": {"earned": ["x", "y"], "total": 2, "actions": 30, "levels": 0},
+}}
+SEED = f"sessionStorage.getItem('s') || (localStorage.setItem('noyvj-ledger', '{json.dumps(LEDGER)}'), sessionStorage.setItem('s','1'))"
+
+
+def open_corner(harness, init=(SEED,), size=(1280, 900)):
+    h = harness(size=size, init_scripts=[QUIET] + list(init))
+    h.goto("/corner.html")
+    h.page.wait_for_selector("body[data-corner-ready]")
+    return h
+
+
+def test_lifetime_counter_adds_everything_up_and_can_be_cleared(harness):
+    h = open_corner(harness)
+    assert h.page.inner_text("#corner-total") == "1,237"
+    assert "Canopy: 1,200 actions" in h.page.inner_text("#corner-counter")
+    h.page.click("#corner-clear")
+    assert h.page.inner_text("#corner-total") == "1,237"            # one press only arms it
+    h.page.click("#corner-clear")
+    h.page.wait_for_function("document.getElementById('corner-total').textContent === '0'")
+    assert not h.errors
+
+
+def test_the_corner_fits_a_phone(harness):
+    h = open_corner(harness, size=(360, 740))
+    assert overflow(h.page) <= 0 and not h.errors
