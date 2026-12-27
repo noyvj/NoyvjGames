@@ -1,0 +1,74 @@
+{
+  "achievements": [
+    {
+      "id": "first_parcel",
+      "label": "First Parcel",
+      "description": "Send your first parcel the right way."
+    },
+    {
+      "id": "hundred_parcels",
+      "label": "Hundred Parcels",
+      "description": "Send 100 parcels the right way."
+    },
+    {
+      "id": "first_patch",
+      "label": "First Patch",
+      "description": "Finish one shift."
+    },
+    {
+      "id": "early_watch",
+      "label": "Early Watch",
+      "description": "Earn all four Early watch patches."
+    },
+    {
+      "id": "middle_watch",
+      "label": "Middle Watch",
+      "description": "Earn all four Middle watch patches."
+    },
+    {
+      "id": "night_watch",
+      "label": "Night Watch",
+      "description": "Earn all four Night watch patches."
+    },
+    {
+      "id": "full_sleeve",
+      "label": "Full Sleeve",
+      "description": "Earn all twelve mission patches."
+    },
+    {
+      "id": "clean_shift",
+      "label": "Nothing in the Net",
+      "description": "Finish a shift without a miss, at any speed or in Practice."
+    },
+    {
+      "id": "six_stars",
+      "label": "Six Stars",
+      "description": "Put a star rim on six patches."
+    },
+    {
+      "id": "all_stars",
+      "label": "Starry Sleeve",
+      "description": "Put a star rim on all twelve patches."
+    },
+    {
+      "id": "on_the_clock",
+      "label": "On the Clock",
+      "description": "Finish a shift with a clock running for every parcel. Slower counts."
+    },
+    {
+      "id": "steady_hands",
+      "label": "Steady Hands",
+      "description": "Send 10 parcels in a row the right way."
+    },
+    {
+      "id": "drill_night",
+      "label": "Drill Night",
+      "description": "Send 50 parcels the right way in Practice."
+    },
+    {
+      "id": "safety_net",
+      "label": "Back on Your Feet",
+      "description": "After a miss, send the next parcel the right way."
+    }
+  ]
+}
