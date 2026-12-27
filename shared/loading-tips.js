@@ -1,6 +1,7 @@
 /*
  * R4-XG-13: while a game is still loading, a short tip and the last thing you did there (the note
- * shared/last-played.js keeps) appear at the bottom of the screen, and go as soon as the game is ready. The card
+ * shared/last-played.js keeps) appear under the opening screen's buttons (or at the bottom of the screen without
+ * one), and go as soon as the game is ready. The card
  * never takes a tap (pointer-events: none), so it cannot be in the way. Tips: shared/loading-tips.json. A game is
  * ready once it has set window.CHANGELOG_JSON, which every game's start-up does. Off switch under Tools.
  */
@@ -36,16 +37,22 @@
       " background: rgba(18, 21, 38, 0.95); color: #eaeaf0; border: 1px solid rgba(140, 160, 255, 0.45);" +
       " font-size: 0.85rem; line-height: 1.45; text-align: left; pointer-events: none; }\n" +
       "#noyvj-loading-tip p { margin: 0.1rem 0; }\n" +
+      // On the opening screen it takes its own place under the buttons, so it covers none of them.
+      "#opening-screen #noyvj-loading-tip { position: static; transform: none; width: auto; }\n" +
       "html[data-theme=\"light\"] #noyvj-loading-tip { background: #fff; color: #1b2033; }";
     document.head.appendChild(style);
     card = extras.el("div", { id: "noyvj-loading-tip", role: "note" });
     card.appendChild(extras.el("p", {}, "Loading. Tip: " + tips[Math.floor(Math.random() * tips.length)]));
     const note = lastNote();
     if (note) card.appendChild(extras.el("p", {}, "Last time: " + note));
-    document.body.appendChild(card);
+    const place = () => {
+      const host = document.querySelector("#opening-screen .opening-card") || document.body;
+      if (card.parentNode !== host) host.appendChild(card);
+    };
+    place();
     const started = Date.now();
     const timer = setInterval(() => {
-      if (!ready() && Date.now() - started < GIVE_UP_MS && card) return;
+      if (!ready() && Date.now() - started < GIVE_UP_MS && card) { place(); return; }
       clearInterval(timer);
       hide();
     }, 300);

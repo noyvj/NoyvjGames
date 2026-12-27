@@ -21,6 +21,17 @@ def test_the_card_shows_while_loading_never_takes_a_tap_and_goes_when_ready(chro
     harness.close()
 
 
+def test_on_the_opening_screen_it_sits_under_the_buttons(chromium):
+    body = '<div id="opening-screen" style="position:fixed;inset:0;z-index:9000"><div class="opening-card">' \
+           '<button type="button">Continue</button></div></div>'
+    harness = open_demo(chromium, body=body)
+    page = harness.page
+    page.wait_for_selector("#opening-screen .opening-card > #noyvj-loading-tip")
+    page.evaluate("document.getElementById('opening-screen').remove()")
+    page.wait_for_selector("body > #noyvj-loading-tip")
+    harness.close()
+
+
 def test_off_means_no_card(chromium):
     harness = open_demo(chromium)
     page = harness.page
