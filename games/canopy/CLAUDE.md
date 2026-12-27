@@ -121,6 +121,9 @@ Canopy has no `handle()` and no view dict: it is DOM-driven. The forest is `runs
 ## Phone layer (R4-CAMO, 2026-12-25)
 `phone-forest.js` (scrolling zoomable forest, row swipe, pull-down Tend All), `phone.js` (buzz, resume scroll, thumb arc, summary card, night forest, poacher banner, tab strip) and `phone.css`. All of it is built only at widths up to 640px, never on the Desktop page. Swipes: only a left-to-right swipe along a row may act (FY-D9); every other gesture changes the view or asks for a tap. The Python side: the Tend queue (`canopy_handlers_core.py`, never saved), `canopy-last-plot-v1` (`canopy_plotsheet.py`), `summary_card_json` / `night_view_json` (`canopy_sessionview.py`), `poacher_alert_json` (`canopy_levels.py`).
 
+## Fixed layers (QA-2)
+`#game` has a `backdrop-filter`, so a `position: fixed` element inside it is pinned to the box, not the screen: put overlays outside `#game` (as `#plot-sheet` is) or append them to `body`. In the folded phone dock anything new in `#action-panel` needs a fold rule in `style-2-visuals.css`.
+
 ## Long history
 The long history, per-item build notes and audit logs are in `NOTES.md` (same folder). Read only the section you are told to: `grep -n "^## " NOTES.md` lists them.
 
