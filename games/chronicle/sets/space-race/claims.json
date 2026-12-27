@@ -1,0 +1,793 @@
+[
+  {
+    "id": "c-e-sputnik-date",
+    "subject": "e-sputnik",
+    "field": "date",
+    "value": "1957-10-04",
+    "text": "On October 4, 1957, the Soviet Union launched Sputnik 1, the first artificial satellite.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "nasa-sputnik",
+        "note": "Gives October 4, 1957 for the launch of the first artificial satellite."
+      },
+      {
+        "source": "mof-sputnik",
+        "note": "Says the Soviet Union launched the first artificial satellite on October 4, 1957."
+      },
+      {
+        "source": "history-spacerace",
+        "note": "Says a Soviet rocket launched Sputnik on October 4, 1957."
+      }
+    ],
+    "short": "Sputnik launches"
+  },
+  {
+    "id": "c-e-laika-date",
+    "subject": "e-laika",
+    "field": "date",
+    "value": "1957-11-03",
+    "text": "On November 3, 1957, the Soviet Union sent a dog named Laika into orbit aboard Sputnik 2.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "aip-sputnik2",
+        "note": "Dates the Sputnik 2 flight with Laika to 3 November 1957."
+      },
+      {
+        "source": "spacecom-laika",
+        "note": "Says the Soviet Union launched Laika on Sputnik 2 on Nov. 3, 1957."
+      },
+      {
+        "source": "history-laika",
+        "note": "Heads its account of the dog in space November 3, 1957."
+      }
+    ]
+  },
+  {
+    "id": "c-e-explorer-date",
+    "subject": "e-explorer",
+    "field": "date",
+    "value": "1958-01-31",
+    "text": "On January 31, 1958, the United States launched Explorer 1, its first satellite.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "nasa-explorer",
+        "note": "Says Explorer 1 was launched as the first United States satellite on January 31, 1958."
+      },
+      {
+        "source": "redstone-explorer",
+        "note": "Says the Army Ballistic Missile Agency launched the first U.S. satellite on January 31, 1958."
+      },
+      {
+        "source": "spacecom-explorer",
+        "note": "Says Explorer 1 flew into space on Jan. 31, 1958."
+      }
+    ]
+  },
+  {
+    "id": "c-e-gagarin-date",
+    "subject": "e-gagarin",
+    "field": "date",
+    "value": "1961-04-12",
+    "text": "On April 12, 1961, Yuri Gagarin became the first human in space.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "esa-vostok",
+        "note": "Describes the Vostok 1 flight with Gagarin on 12 April 1961."
+      },
+      {
+        "source": "un-spaceflight",
+        "note": "Says 12 April 1961 was the date of the first human space flight."
+      },
+      {
+        "source": "history-gagarin",
+        "note": "Says Gagarin became the first human in space on April 12, 1961."
+      }
+    ],
+    "short": "Gagarin flies"
+  },
+  {
+    "id": "c-e-shepard-date",
+    "subject": "e-shepard",
+    "field": "date",
+    "value": "1961-05-05",
+    "text": "On May 5, 1961, Alan Shepard became the first American in space, on a short flight that did not go into orbit.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "nasa-shepard",
+        "note": "Says Shepard became the first American in space on May 5, 1961."
+      },
+      {
+        "source": "history-shepard",
+        "note": "Says Shepard was launched into space aboard Freedom 7 on May 5, 1961."
+      },
+      {
+        "source": "history-spacerace",
+        "note": "Says that on May 5 Shepard became the first American in space, though not in orbit."
+      }
+    ]
+  },
+  {
+    "id": "c-e-moon-speech-date",
+    "subject": "e-moon-speech",
+    "field": "date",
+    "value": "1961-05-25",
+    "text": "On May 25, 1961, President John F. Kennedy asked Congress to commit the country to landing a person on the Moon and bringing them back before the decade ended.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "app-moon",
+        "note": "The speech itself, dated May 25, 1961, with the goal of a Moon landing before the decade was out."
+      },
+      {
+        "source": "nasa-speech",
+        "note": "Says Kennedy delivered the speech to a joint session of Congress on May 25, 1961."
+      },
+      {
+        "source": "history-moon",
+        "note": "Says Kennedy announced to Congress on May 25, 1961 the goal of sending an American to the Moon."
+      }
+    ]
+  },
+  {
+    "id": "c-e-tereshkova-date",
+    "subject": "e-tereshkova",
+    "field": "date",
+    "value": "1963-06-16",
+    "text": "On June 16, 1963, the Soviet cosmonaut Valentina Tereshkova became the first woman in space.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "history-tereshkova",
+        "note": "Its page for June 16 tells of the first woman in space, Tereshkova."
+      },
+      {
+        "source": "astronomy-tereshkova",
+        "note": "Dates Tereshkova's flight as the first woman in space to June 16, 1963."
+      },
+      {
+        "source": "spacecom-tereshkova",
+        "note": "Says she launched on Vostok 6 on June 16, 1963."
+      }
+    ],
+    "short": "Tereshkova flies"
+  },
+  {
+    "id": "c-e-leonov-date",
+    "subject": "e-leonov",
+    "field": "date",
+    "value": "1965-03-18",
+    "text": "On March 18, 1965, Alexei Leonov left the Voskhod 2 spacecraft and made the first spacewalk.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "esa-leonov",
+        "note": "Says the first spacewalk took place on 18 March 1965."
+      },
+      {
+        "source": "spacecom-leonov",
+        "note": "Says Leonov became the first person to leave his spacecraft on March 18, 1965."
+      },
+      {
+        "source": "rsw-leonov",
+        "note": "Says Leonov exited Voskhod-2 on March 18, 1965."
+      }
+    ]
+  },
+  {
+    "id": "c-e-apollo11-date",
+    "subject": "e-apollo11",
+    "field": "date",
+    "value": "1969-07-20",
+    "text": "On July 20, 1969, Neil Armstrong and Buzz Aldrin landed on the Moon on the Apollo 11 mission.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "nasa-apollo11-overview",
+        "note": "NASA's mission account of Apollo 11 gives July 20, 1969 for the first step."
+      },
+      {
+        "source": "nixon-call",
+        "note": "The call to the astronauts at Tranquility Base is dated July 20, 1969."
+      },
+      {
+        "source": "history-moon",
+        "note": "Says Armstrong walked on the Moon on July 20, 1969."
+      }
+    ],
+    "short": "Apollo 11 lands"
+  },
+  {
+    "id": "c-e-astp-date",
+    "subject": "e-astp",
+    "field": "date",
+    "value": "1975-07-17",
+    "text": "On July 17, 1975, an American Apollo spacecraft and a Soviet Soyuz docked and their crews met in orbit.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "history-astp",
+        "note": "Dates the meeting of the two crews in space to July 17, 1975."
+      },
+      {
+        "source": "earthsky-astp",
+        "note": "Says the first joint docking of two nations took place on July 17, 1975."
+      },
+      {
+        "source": "spacecom-astp",
+        "note": "Says an Apollo spacecraft linked up with a Soyuz on July 17, 1975."
+      }
+    ]
+  },
+  {
+    "id": "c-e-alouette-date",
+    "subject": "e-alouette",
+    "field": "date",
+    "value": "1962-09-29",
+    "text": "On September 29, 1962, Canada's Alouette 1 satellite was launched from California on an American rocket.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "csa-alouette",
+        "note": "Says Alouette was flown to California and launched on September 29, 1962."
+      },
+      {
+        "source": "its-alouette",
+        "note": "Dates the launch of the Canadian ionosphere satellite to September 29, 1962."
+      },
+      {
+        "source": "ieee-alouette",
+        "note": "Lists the launch date of Alouette 1 as 1962-09-29."
+      }
+    ]
+  },
+  {
+    "id": "c-e-asterix-date",
+    "subject": "e-asterix",
+    "field": "date",
+    "value": "1965-11-26",
+    "text": "On November 26, 1965, France put its first satellite, Asterix, into orbit on a Diamant rocket from Hammaguir in Algeria.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "cnes-diamant",
+        "note": "In French: a Diamant rocket left Hammaguir, Algeria on 26 November 1965, making France the third space power."
+      },
+      {
+        "source": "cnes-asterix",
+        "note": "In French: on 26 November 1965 the first Diamant rocket put the satellite A1, called Asterix, into orbit."
+      },
+      {
+        "source": "cite-asterix",
+        "note": "In French: tells how a Diamant rocket from Hammaguir made France the third space power."
+      }
+    ]
+  },
+  {
+    "id": "c-e-ohsumi-date",
+    "subject": "e-ohsumi",
+    "field": "date",
+    "value": "1970-02-11",
+    "text": "On February 11, 1970, Japan put its first satellite, Ohsumi, into orbit from the Kagoshima Space Center.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "isas-ohsumi",
+        "note": "Lists the launch of OHSUMI on February 11, 1970 from Kagoshima."
+      },
+      {
+        "source": "utokyo-ohsumi",
+        "note": "Says Japan's first satellite was launched on February 11, 1970."
+      },
+      {
+        "source": "history-ohsumi",
+        "note": "Its February 11 page tells of Japan becoming the fourth space power with Ohsumi."
+      }
+    ]
+  },
+  {
+    "id": "c-e-dongfanghong-date",
+    "subject": "e-dongfanghong",
+    "field": "date",
+    "value": "1970-04-24",
+    "text": "On April 24, 1970, China launched Dongfanghong 1, its first satellite.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "cctv-dfh",
+        "note": "Says China launched its first satellite, Dong Fang Hong I, on April 24, 1970."
+      },
+      {
+        "source": "chinadaily-dfh",
+        "note": "Says Dongfanghong-1 entered orbit on April 24, 1970."
+      },
+      {
+        "source": "spacedaily-dfh",
+        "note": "Says Dongfanghong-1 was launched on April 24, 1970."
+      }
+    ]
+  },
+  {
+    "id": "c-e-aryabhata-date",
+    "subject": "e-aryabhata",
+    "field": "date",
+    "value": "1975-04-19",
+    "text": "On April 19, 1975, India's first satellite, Aryabhata, was launched on a Soviet rocket.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "isro-aryabhata",
+        "note": "Says Aryabhata was built in India and launched by a Soviet rocket on April 19, 1975."
+      },
+      {
+        "source": "heasarc-aryabhata",
+        "note": "Says India's first satellite was launched on 19 April 1975 from Kapustin Yar."
+      },
+      {
+        "source": "lowy-aryabhata",
+        "note": "Says India's first satellite, Aryabhata, was launched on 19 April 1975."
+      }
+    ]
+  },
+  {
+    "id": "c-c-ost-date",
+    "subject": "c-ost",
+    "field": "date",
+    "value": "1967-01-27",
+    "text": "In January 1967 the Outer Space Treaty was opened for signature; the United States, the Soviet Union and the United Kingdom are its depositary governments.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "state-ost",
+        "note": "Says the treaty was signed at Washington, London and Moscow on January 27, 1967."
+      },
+      {
+        "source": "unoosa-ost",
+        "note": "Says the treaty was opened for signature by the three depositary governments in January 1967."
+      },
+      {
+        "source": "aca-ost",
+        "note": "Describes the 1967 treaty that sets rules for the peaceful use of space."
+      }
+    ]
+  },
+  {
+    "id": "c-c-arpanet-date",
+    "subject": "c-arpanet",
+    "field": "date",
+    "value": "1969-10-29",
+    "text": "On October 29, 1969, the first message on the ARPANET was sent from UCLA to the Stanford Research Institute.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "chm-net-60s",
+        "note": "Says the first host-to-host connection, from UCLA to SRI, was made on October 29, 1969."
+      },
+      {
+        "source": "sri-arpanet",
+        "note": "Says the first ARPANET transmission was from UCLA to SRI on October 29, 1969."
+      },
+      {
+        "source": "ucla-internet50",
+        "note": "Marks October 29, 1969 at UCLA as the birthplace of the internet."
+      }
+    ]
+  },
+  {
+    "id": "c-laika-days",
+    "subject": "e-laika",
+    "field": "tradition",
+    "value": "Laika lived in orbit for days",
+    "text": "The old report that Laika lived for days in orbit does not hold: later evidence shows the dog died within hours of the launch.",
+    "confidence": "traditional-but-doubtful",
+    "sources": [
+      {
+        "source": "aip-sputnik2",
+        "note": "Says a week of survival was claimed at the time and later withdrawn: she likely died after a few hours."
+      },
+      {
+        "source": "bbc-laika",
+        "note": "Reports 2002 evidence that the dog died within hours."
+      },
+      {
+        "source": "history-laika",
+        "note": "Says Laika survived for a few hours."
+      }
+    ],
+    "short": "Did Laika live for days in orbit?",
+    "alternatives": [
+      "She died within hours, probably from overheating, as evidence made public decades later shows."
+    ]
+  },
+  {
+    "id": "c-gagarin-capsule",
+    "subject": "e-gagarin",
+    "field": "tradition",
+    "value": "Gagarin landed inside the capsule",
+    "text": "The story that Gagarin landed inside the capsule does not hold: the capsule came down on its own, and Gagarin ejected and landed by parachute.",
+    "confidence": "traditional-but-doubtful",
+    "sources": [
+      {
+        "source": "esa-vostok",
+        "note": "Says Gagarin used the ejection seat to leave the capsule and landed with his own parachute."
+      },
+      {
+        "source": "nasm-gagarin",
+        "note": "Says Gagarin ejected and landed safely, and that the Soviet record papers filed later left this out."
+      },
+      {
+        "source": "planetary-gagarin",
+        "note": "Says Gagarin ejected from Vostok 1 as planned and parachuted to the ground."
+      }
+    ],
+    "short": "Did Gagarin land inside the capsule?",
+    "alternatives": [
+      "He left the capsule by ejection seat and came down under his own parachute, which was made public later."
+    ]
+  },
+  {
+    "id": "c-gagarin-minutes",
+    "subject": "e-gagarin",
+    "field": "duration",
+    "value": "108 minutes, or 106 on a later reading",
+    "text": "The length of Gagarin's flight is usually given as 108 minutes, but a detailed Russian space history site argues that it was 106.",
+    "confidence": "disputed",
+    "sources": [
+      {
+        "source": "jfk-gagarin",
+        "note": "A note to the 1961 statement repeats the Soviet figure of one hour and 48 minutes."
+      },
+      {
+        "source": "tass-gagarin",
+        "note": "Shows a newspaper headline of the time giving a flight lasting 108 minutes."
+      },
+      {
+        "source": "rsw-vostok",
+        "note": "Says the flight lasted 106 minutes, not the 108 long reported."
+      }
+    ],
+    "short": "Gagarin flight: 108 or 106 minutes",
+    "alternatives": [
+      "108 minutes, the figure announced in 1961 and repeated for decades.",
+      "106 minutes, from a later reading of the flight records."
+    ]
+  },
+  {
+    "id": "c-great-wall",
+    "subject": "e-apollo11",
+    "field": "tradition",
+    "value": "the Great Wall can be seen from the Moon",
+    "text": "The story that astronauts can see the Great Wall of China from the Moon does not hold: it cannot be made out from there with the naked eye.",
+    "confidence": "traditional-but-doubtful",
+    "sources": [
+      {
+        "source": "nasa-wall",
+        "note": "Says that despite myths to the contrary the wall is not visible from the Moon."
+      },
+      {
+        "source": "sciam-wall",
+        "note": "Calls the claim that Apollo astronauts could see the wall from the Moon baloney, and explains why."
+      },
+      {
+        "source": "universetoday-wall",
+        "note": "Says the Apollo astronauts could not see it from the Moon, although the legend is widely repeated."
+      }
+    ],
+    "short": "Is the Great Wall visible from the Moon?",
+    "alternatives": [
+      "The wall is far too narrow to be seen with the naked eye from the Moon."
+    ]
+  },
+  {
+    "id": "c-r-sputnik-explorer",
+    "subject": "e-explorer",
+    "field": "relation",
+    "value": "e-sputnik>e-explorer",
+    "text": "Sputnik made an American satellite far more urgent, and Explorer 1 followed within four months.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "nasa-explorer",
+        "note": "Says that after Sputnik 1 launching an American satellite assumed much greater importance."
+      },
+      {
+        "source": "spacecom-explorer",
+        "note": "Links the launch of Explorer 1 to American confidence after the Soviet success with Sputnik."
+      },
+      {
+        "source": "redstone-explorer",
+        "note": "Says the Army was ordered to orbit a satellite after the two Sputniks, and that the result was Explorer I."
+      }
+    ]
+  },
+  {
+    "id": "c-r-gagarin-speech",
+    "subject": "e-moon-speech",
+    "field": "relation",
+    "value": "e-gagarin>e-moon-speech",
+    "text": "Gagarin's flight was one of the pressures that led Kennedy to propose a Moon landing six weeks later.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "nasa-decision",
+        "note": "Says Gagarin's flight embarrassed the United States and added to the pressure on Kennedy."
+      },
+      {
+        "source": "history-moon",
+        "note": "Puts Gagarin's and Shepard's flights before Kennedy's pledge."
+      },
+      {
+        "source": "sciam-khrushchev",
+        "note": "Says Kennedy promised the Moon landing while reeling from Soviet firsts, among them the first man in orbit."
+      }
+    ]
+  },
+  {
+    "id": "c-r-speech-apollo",
+    "subject": "e-apollo11",
+    "field": "relation",
+    "value": "e-moon-speech>e-apollo11",
+    "text": "Apollo 11 set out to meet the goal Kennedy had put to Congress in May 1961.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "nasa-apollo11",
+        "note": "Says the primary objective of Apollo 11 was the goal Kennedy set on May 25, 1961."
+      },
+      {
+        "source": "history-moon",
+        "note": "Says Kennedy's vision became a reality with the landing of July 1969."
+      },
+      {
+        "source": "sciam-khrushchev",
+        "note": "Says the promise Kennedy made came true on July 20, 1969."
+      }
+    ]
+  },
+  {
+    "id": "c-a-sputnik-igy",
+    "subject": "e-sputnik",
+    "field": "account",
+    "value": "a-sputnik:igy",
+    "text": "Sputnik was launched during the International Geophysical Year, a shared research year for which satellites had been planned.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "nasa-sputnik-tass",
+        "note": "The Soviet announcement places the launch in the research programme of the International Geophysical Year."
+      },
+      {
+        "source": "nasa-sputnik",
+        "note": "Says the research year from July 1957 was set up with satellites in mind."
+      },
+      {
+        "source": "bbc-sputnik",
+        "note": "Says both the Soviet Union and the USA had committed to satellites for that year."
+      }
+    ]
+  },
+  {
+    "id": "c-a-sputnik-size",
+    "subject": "e-sputnik",
+    "field": "account",
+    "value": "a-sputnik:size",
+    "text": "Sputnik weighed about 84 kilograms.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "nasa-sputnik",
+        "note": "Says the satellite weighed 83.6 kg."
+      },
+      {
+        "source": "nasa-sputnik-tass",
+        "note": "The announcement, as translated, gives 83.6 kilograms."
+      },
+      {
+        "source": "aip-sputnik",
+        "note": "Calls it an 84 kg satellite."
+      }
+    ]
+  },
+  {
+    "id": "c-a-sputnik-radio",
+    "subject": "e-sputnik",
+    "field": "account",
+    "value": "a-sputnik:radio",
+    "text": "Sputnik sent radio signals that listeners on the ground could pick up.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "mof-sputnik",
+        "note": "Says scientists and amateur radio operators picked up its beeps."
+      },
+      {
+        "source": "eisenhower-library",
+        "note": "Says radio listeners may have heard its beeping."
+      },
+      {
+        "source": "nasa-sputnik-tass",
+        "note": "The announcement says amateurs could receive its two transmitters."
+      }
+    ]
+  },
+  {
+    "id": "c-a-sputnik-us-plan",
+    "subject": "e-sputnik",
+    "field": "account",
+    "value": "a-sputnik:us-plan",
+    "text": "The United States had announced its own satellite project before Sputnik was launched.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "ike-statement",
+        "note": "Says the American satellite plan was announced at the White House on July 29, 1955."
+      },
+      {
+        "source": "nasa-sputnik-tass",
+        "note": "Notes that the United States had also been working on Project Vanguard."
+      },
+      {
+        "source": "bbc-sputnik",
+        "note": "Says both countries had committed to launching research satellites."
+      }
+    ]
+  },
+  {
+    "id": "c-a-gagarin-vostok",
+    "subject": "e-gagarin",
+    "field": "account",
+    "value": "a-gagarin:vostok",
+    "text": "Gagarin's spacecraft was called Vostok.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "tass-vostok",
+        "note": "The Soviet announcement names the ship Vostok."
+      },
+      {
+        "source": "esa-vostok",
+        "note": "Says Gagarin entered the Vostok 1 spacecraft."
+      },
+      {
+        "source": "history-gagarin",
+        "note": "Says he flew aboard the spacecraft Vostok 1."
+      }
+    ]
+  },
+  {
+    "id": "c-a-gagarin-orbit",
+    "subject": "e-gagarin",
+    "field": "account",
+    "value": "a-gagarin:orbit",
+    "text": "Gagarin's flight went into orbit around the Earth.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "tass-vostok",
+        "note": "The announcement says the ship was put into orbit round the Earth."
+      },
+      {
+        "source": "jfk-gagarin",
+        "note": "The American statement calls it the orbiting of a man."
+      },
+      {
+        "source": "history-spacerace",
+        "note": "Says Gagarin became the first person to orbit Earth."
+      }
+    ]
+  },
+  {
+    "id": "c-a-gagarin-safe",
+    "subject": "e-gagarin",
+    "field": "account",
+    "value": "a-gagarin:safe",
+    "text": "Gagarin came back to the ground alive and well.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "jfk-gagarin",
+        "note": "The statement speaks of returning him safely to ground."
+      },
+      {
+        "source": "esa-vostok",
+        "note": "Says Gagarin landed with his parachute."
+      },
+      {
+        "source": "spacecom-gagarin",
+        "note": "Says he parachuted back to Earth and became famous after the mission."
+      }
+    ]
+  },
+  {
+    "id": "c-a-apollo-walkers",
+    "subject": "e-apollo11",
+    "field": "account",
+    "value": "a-apollo:walkers",
+    "text": "The two astronauts on the surface were Neil Armstrong and Buzz Aldrin.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "nasa-apollo11",
+        "note": "Lists the crew, with Armstrong and Aldrin as the astronauts who landed."
+      },
+      {
+        "source": "parkes-apollo11",
+        "note": "Says Armstrong and Aldrin landed their module."
+      },
+      {
+        "source": "sciam-khrushchev",
+        "note": "Says Armstrong and Aldrin walked on the Moon."
+      }
+    ]
+  },
+  {
+    "id": "c-a-apollo-place",
+    "subject": "e-apollo11",
+    "field": "account",
+    "value": "a-apollo:place",
+    "text": "The landing was in the Sea of Tranquility.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "nasa-apollo11-overview",
+        "note": "Says the Eagle landed in the Sea of Tranquility."
+      },
+      {
+        "source": "parkes-apollo11",
+        "note": "Says they landed on the Sea of Tranquillity."
+      },
+      {
+        "source": "nixon-call",
+        "note": "The President speaks of the astronauts talking from the Sea of Tranquility."
+      }
+    ]
+  },
+  {
+    "id": "c-a-apollo-tv",
+    "subject": "e-apollo11",
+    "field": "account",
+    "value": "a-apollo:tv",
+    "text": "Hundreds of millions of people watched on television, with estimates from about 500 to 650 million.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "nasa-apollo11-overview",
+        "note": "Estimates that 650 million people watched."
+      },
+      {
+        "source": "parkes-apollo11",
+        "note": "Says six hundred million people watched."
+      },
+      {
+        "source": "sciam-khrushchev",
+        "note": "Says some 500 million television viewers watched."
+      }
+    ]
+  },
+  {
+    "id": "c-a-apollo-goal",
+    "subject": "e-apollo11",
+    "field": "account",
+    "value": "a-apollo:goal",
+    "text": "The landing met the goal Kennedy had set of a Moon landing before 1970.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "nasa-apollo11",
+        "note": "Says Apollo 11 was to complete the goal Kennedy set in 1961."
+      },
+      {
+        "source": "sciam-khrushchev",
+        "note": "Says Kennedy's promise came true with the landing."
+      },
+      {
+        "source": "nasa-speech",
+        "note": "Recalls the 1961 goal of a landing before the decade was out."
+      }
+    ]
+  }
+]

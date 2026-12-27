@@ -41,6 +41,13 @@ Desktop/phone extras (R4-CLPC, R4-CLMO) and the "made for you" features (R4-CLP)
 ## One-line pitch
 A history game built from sets. A set is a folder of JSON (events, people, places, claims); the same engine plays every set, so a new topic is new data, not new code. The first set is a small SAMPLE about American presidents, marked "sample, draft until reviewed".
 
+## Sets built since the sample (2026-12-27)
+`history-of-computing` (R4-CLP-5) and `space-race` (R4-CLP-6), both `draft` until the owner reviews them. Every source
+was opened on its `read` date; nothing is fetched at run time. Passages may carry `nation` (where the account speaks
+from; the passages then sit side by side) and `written_text` (a rough date when `written` is null). Still to do outside
+this folder: add `space-race` to `SET_IDS` in `app/badges.py` (at the end), then empty `NOT_ON_SERVER` in `badges.js`,
+which holds the set back from shared badge cards until the server knows it.
+
 ## Decisions that bind this folder
 - General players, not a classroom product. Timeline builder first, then the cause web. One game with a set picker.
 - **EVERY claim links at least three reputable sources** from at least two institutions, each with title, institution or author, URL and the date it was read. Validation fails the set otherwise (see `tests/test_set_format.py`).

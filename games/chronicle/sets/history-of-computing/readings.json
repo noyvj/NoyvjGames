@@ -1,0 +1,52 @@
+[
+  {
+    "id": "r-s1",
+    "section": "s1",
+    "title": "Instructions on cards",
+    "text": "Punched cards run through this part of the story: first to steer a loom, then in Babbage's plan for an engine, later to count a census. Lovelace wrote out steps for the engine, and Turing asked what any such machine could ever work out. The sources do not agree on the year of the loom, and the game says so.",
+    "claims": [
+      "c-e-jacquard-date",
+      "c-e-analytical-engine-date",
+      "c-e-hollerith-date",
+      "c-e-lovelace-notes-date",
+      "c-e-turing-machine-date"
+    ]
+  },
+  {
+    "id": "r-s2",
+    "section": "s2",
+    "title": "Room-sized machines and a tiny switch",
+    "text": "ENIAC was announced in Philadelphia, a moth went into a logbook at Harvard, Bell Labs made a transistor work and a small machine in Manchester ran a program from its own memory. Watch the word first: it depends on what exactly was first, and the sources say so.",
+    "claims": [
+      "c-e-eniac-date",
+      "c-e-moth-date",
+      "c-e-transistor-date",
+      "c-e-baby-date"
+    ]
+  },
+  {
+    "id": "r-s3",
+    "section": "s3",
+    "title": "Getting machines to talk",
+    "text": "A first message went from one campus to another, mail followed, and a shared set of rules let different networks join up. IBM's PC put a computer on many desks. Then a proposal at CERN became the web, and CERN gave its software away.",
+    "claims": [
+      "c-e-arpanet-date",
+      "c-e-email-date",
+      "c-e-switch-date",
+      "c-e-ibm-pc-date",
+      "c-e-web-free-date"
+    ]
+  },
+  {
+    "id": "r-s4",
+    "section": "s4",
+    "title": "Stories worth checking",
+    "text": "Some well-known computing stories are only partly true. The moth did not name the bug, and the ARPANET was not built to outlast a nuclear war. Who was first, ENIAC or Colossus, and whether Lovelace was the first programmer, are still argued about.",
+    "claims": [
+      "c-bug-word",
+      "c-arpanet-nuclear",
+      "c-eniac-first",
+      "c-lovelace-first"
+    ]
+  }
+]

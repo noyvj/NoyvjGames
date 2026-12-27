@@ -1,0 +1,219 @@
+{
+  "events": [
+    {
+      "id": "e-jacquard",
+      "kind": "event",
+      "title": "Jacquard's punched-card loom",
+      "date": "1804",
+      "section": "s1",
+      "people": [
+        "jacquard"
+      ],
+      "seq": 1
+    },
+    {
+      "id": "e-analytical-engine",
+      "kind": "event",
+      "title": "Babbage conceives the Analytical Engine",
+      "date": "1834",
+      "section": "s1",
+      "people": [
+        "babbage"
+      ],
+      "seq": 2
+    },
+    {
+      "id": "e-lovelace-notes",
+      "kind": "event",
+      "title": "Lovelace publishes her Notes on the Engine",
+      "date": "1843",
+      "section": "s1",
+      "people": [
+        "lovelace"
+      ],
+      "seq": 3
+    },
+    {
+      "id": "e-hollerith",
+      "kind": "event",
+      "title": "Hollerith's punched cards count a census",
+      "date": "1890",
+      "section": "s1",
+      "people": [
+        "hollerith"
+      ],
+      "seq": 4
+    },
+    {
+      "id": "e-turing-machine",
+      "kind": "event",
+      "title": "Turing describes a universal machine",
+      "date": "1936",
+      "section": "s1",
+      "people": [
+        "turing"
+      ],
+      "seq": 5
+    },
+    {
+      "id": "e-eniac",
+      "kind": "event",
+      "title": "ENIAC is announced",
+      "date": "1946-02-14",
+      "section": "s2",
+      "seq": 6
+    },
+    {
+      "id": "e-moth",
+      "kind": "event",
+      "title": "A moth is logged in a relay computer",
+      "date": "1947-09-09",
+      "section": "s2",
+      "seq": 7
+    },
+    {
+      "id": "e-transistor",
+      "kind": "event",
+      "title": "The point-contact transistor",
+      "date": "1947-12",
+      "section": "s2",
+      "place": "bell-labs",
+      "seq": 8
+    },
+    {
+      "id": "e-baby",
+      "kind": "event",
+      "title": "The Manchester Baby runs a stored program",
+      "date": "1948-06-21",
+      "section": "s2",
+      "place": "manchester",
+      "seq": 9
+    },
+    {
+      "id": "c-sputnik",
+      "kind": "context",
+      "title": "Sputnik 1 reaches orbit",
+      "date": "1957-10-04",
+      "region": "Soviet Union",
+      "seq": 10
+    },
+    {
+      "id": "c-gagarin",
+      "kind": "context",
+      "title": "Gagarin orbits the Earth",
+      "date": "1961-04-12",
+      "region": "Soviet Union",
+      "seq": 11
+    },
+    {
+      "id": "c-apollo",
+      "kind": "context",
+      "title": "People walk on the Moon",
+      "date": "1969-07-20",
+      "region": "United States",
+      "seq": 12
+    },
+    {
+      "id": "e-arpanet",
+      "kind": "event",
+      "title": "The first ARPANET message",
+      "date": "1969-10-29",
+      "section": "s3",
+      "seq": 13
+    },
+    {
+      "id": "e-email",
+      "kind": "event",
+      "title": "Network email on the ARPANET",
+      "date": "1971",
+      "section": "s3",
+      "seq": 14
+    },
+    {
+      "id": "e-tcp-paper",
+      "kind": "event",
+      "title": "Cerf and Kahn publish the TCP design",
+      "date": "1974-05",
+      "section": "s3",
+      "seq": 15
+    },
+    {
+      "id": "e-ibm-pc",
+      "kind": "event",
+      "title": "IBM unveils its Personal Computer",
+      "date": "1981-08-12",
+      "section": "s3",
+      "seq": 16
+    },
+    {
+      "id": "e-switch",
+      "kind": "event",
+      "title": "The ARPANET switches to TCP/IP",
+      "date": "1983-01-01",
+      "section": "s3",
+      "seq": 17
+    },
+    {
+      "id": "e-web-proposal",
+      "kind": "event",
+      "title": "Berners-Lee proposes the web",
+      "date": "1989-03",
+      "section": "s3",
+      "place": "cern",
+      "seq": 18
+    },
+    {
+      "id": "e-web-free",
+      "kind": "event",
+      "title": "CERN puts the web software in the public domain",
+      "date": "1993-04-30",
+      "section": "s3",
+      "place": "cern",
+      "seq": 19
+    }
+  ],
+  "people": [
+    {
+      "id": "jacquard",
+      "name": "Joseph Marie Jacquard",
+      "match": "Jacquard"
+    },
+    {
+      "id": "babbage",
+      "name": "Charles Babbage",
+      "match": "Babbage"
+    },
+    {
+      "id": "lovelace",
+      "name": "Ada Lovelace",
+      "match": "Lovelace"
+    },
+    {
+      "id": "hollerith",
+      "name": "Herman Hollerith",
+      "match": "Hollerith"
+    },
+    {
+      "id": "turing",
+      "name": "Alan Turing",
+      "match": "Turing"
+    }
+  ],
+  "places": [
+    {
+      "id": "bell-labs",
+      "name": "Bell Labs",
+      "match": "Bell Labs"
+    },
+    {
+      "id": "manchester",
+      "name": "The University of Manchester",
+      "match": "Manchester"
+    },
+    {
+      "id": "cern",
+      "name": "CERN, Geneva",
+      "match": "CERN"
+    }
+  ]
+}

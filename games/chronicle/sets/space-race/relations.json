@@ -1,0 +1,26 @@
+[
+  {
+    "id": "r-sputnik-explorer",
+    "from": "e-sputnik",
+    "to": "e-explorer",
+    "type": "led_to",
+    "strength": "contributing",
+    "claim": "c-r-sputnik-explorer"
+  },
+  {
+    "id": "r-gagarin-speech",
+    "from": "e-gagarin",
+    "to": "e-moon-speech",
+    "type": "led_to",
+    "strength": "contributing",
+    "claim": "c-r-gagarin-speech"
+  },
+  {
+    "id": "r-speech-apollo",
+    "from": "e-moon-speech",
+    "to": "e-apollo11",
+    "type": "led_to",
+    "strength": "direct",
+    "claim": "c-r-speech-apollo"
+  }
+]

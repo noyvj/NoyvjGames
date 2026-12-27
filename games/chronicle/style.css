@@ -213,6 +213,8 @@ dialog.report-dialog::backdrop { background: rgba(0, 0, 0, 0.55); }
 .passage.focus { border-style: double; border-width: 5px; border-color: var(--accent-ink); }
 .passage h3 { margin: 0 0 0.3rem; color: var(--accent-ink); }
 .passage p { margin: 0.2rem 0; }
+.passages.by-nation { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.nation { font-weight: 700; margin: 0.2rem 0; }
 .acct-questions { list-style: none; margin: 0.6rem 0; padding: 0; display: grid; gap: 0.7rem; }
 .acct-q { border: 2px solid var(--edge); border-radius: 10px; padding: 0.55rem 0.8rem; background: var(--surface); }
 .acct-q.right { border-style: double; border-width: 5px; }

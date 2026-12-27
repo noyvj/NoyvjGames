@@ -584,7 +584,9 @@ def _passage_reveal(cset, a, passage, letter):
     return {
         "id": passage["id"], "key": "%s/%s" % (a["id"], passage["id"]), "letter": letter, "text": passage["text"],
         "author": passage["author"], "kind": passage["kind"], "kind_label": KIND_LABELS[passage["kind"]],
-        "written_label": format_date(written) if written else "undated web page, read on %s" % format_date(src["read"]),
+        "written_label": (format_date(written) if written else passage.get("written_text")
+                          or "undated web page, read on %s" % format_date(src["read"])),
+        "nation": passage.get("nation"),
         "vantage_label": dict(VANTAGES)[passage["vantage"]], "purpose_label": dict(PURPOSES)[passage["purpose"]],
         "purpose_note": passage["purpose_note"],
         "source": {"id": passage["source"], "title": src["title"], "institution": src.get("institution") or src.get("author"),
@@ -605,7 +607,8 @@ def _account_view(sess):
     label = ("Puzzle %d of %d" % (sess["round"] + 1, main)) if sess["round"] < main else ("Practice puzzle %d" % (sess["round"] - main + 1))
     by_id = {p["id"]: p for p in a["passages"]}
     letters = {pid: _letter(i) for i, pid in enumerate(puz.order)}
-    passages = [{"id": pid, "letter": letters[pid], "text": by_id[pid]["text"], "focus": pid == puz.focus} for pid in puz.order]
+    passages = [{"id": pid, "letter": letters[pid], "text": by_id[pid]["text"], "focus": pid == puz.focus,
+                 "nation": by_id[pid].get("nation")} for pid in puz.order]
     questions = []
     for i, q in enumerate(puz.questions):
         prompt = ac.PROMPTS[q["id"]]

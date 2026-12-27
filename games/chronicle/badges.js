@@ -24,8 +24,11 @@
     "presidents-sample": "American presidency",
     "history-of-computing": "History of computing",
     "ancient-greece": "Ancient Greece",
-    "history-of-food": "History of food"
+    "history-of-food": "History of food",
+    "space-race": "Space race"
   };
+  // The server refuses a card naming a set it does not know. Remove an id here once app/badges.py SET_IDS has it.
+  var NOT_ON_SERVER = ["space-race"];
 
   var panel = document.getElementById("badges-panel");
   var toggle = document.getElementById("badges-toggle-button");
@@ -123,7 +126,8 @@
   async function publish() {
     var sets = finished();
     if (sets === null) throw new Error("The archive is still warming up. Try again in a moment.");
-    card = await call("PUT", "/users/me/badge-card", { emblem: emblem, sets: sets });
+    var known = sets.filter(function (id) { return NOT_ON_SERVER.indexOf(id) < 0; });
+    card = await call("PUT", "/users/me/badge-card", { emblem: emblem, sets: known });
   }
 
   function mySection() {

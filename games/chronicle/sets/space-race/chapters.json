@@ -1,0 +1,35 @@
+{
+  "web": [
+    {
+      "id": "w1",
+      "title": "The race to the Moon",
+      "blurb": "Which of these moments pushed another along?",
+      "size": 4,
+      "events": [
+        "e-sputnik",
+        "e-explorer",
+        "e-gagarin",
+        "e-moon-speech",
+        "e-apollo11",
+        "e-laika"
+      ]
+    }
+  ],
+  "myth": [
+    {
+      "id": "m1",
+      "title": "Space stories and records",
+      "blurb": "Sort each statement as documented, disputed, or a story the sources do not support.",
+      "size": 4,
+      "claims": [
+        "c-e-sputnik-date",
+        "c-laika-days",
+        "c-gagarin-capsule",
+        "c-gagarin-minutes",
+        "c-great-wall",
+        "c-e-apollo11-date",
+        "c-e-tereshkova-date"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,624 @@
+[
+  {
+    "id": "c-e-jacquard-date",
+    "subject": "e-jacquard",
+    "field": "date",
+    "value": "1804",
+    "text": "Joseph Marie Jacquard's loom, which used punched cards to control the pattern, is usually dated to 1804, though one major museum dates the card mechanism to 1801.",
+    "confidence": "disputed",
+    "sources": [
+      {
+        "source": "sim-jacquard",
+        "note": "Says Jacquard patented the invention in 1804 and that its punched cards inspired the design of early computers."
+      },
+      {
+        "source": "lindahall-jacquard",
+        "note": "Says Jacquard unveiled what is now called the Jacquard loom in 1804."
+      },
+      {
+        "source": "chm-jacquard",
+        "note": "Heads its page 1801 and says Jacquard demonstrated the punched-card loom in Lyon then."
+      }
+    ],
+    "short": "Jacquard loom: 1801 or 1804",
+    "alternatives": [
+      "1801, the year the Computer History Museum gives for a demonstration in Lyon."
+    ]
+  },
+  {
+    "id": "c-e-analytical-engine-date",
+    "subject": "e-analytical-engine",
+    "field": "date",
+    "value": "1834",
+    "text": "Charles Babbage conceived the Analytical Engine, a general-purpose mechanical computer that would take its instructions from punched cards, in 1834.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "chm-engines",
+        "note": "Says the Analytical Engine was conceived in 1834 and borrowed the punched-card idea from the Jacquard loom."
+      },
+      {
+        "source": "smg-babbage",
+        "note": "Says Babbage's Analytical Engine design dates from 1834 and was programmable with punched cards."
+      },
+      {
+        "source": "mactutor-babbage",
+        "note": "Says the first drawings of the Analytical Engine date from 1834."
+      }
+    ]
+  },
+  {
+    "id": "c-e-lovelace-notes-date",
+    "subject": "e-lovelace-notes",
+    "field": "date",
+    "value": "1843",
+    "text": "In 1843 Ada Lovelace published a translation of an article about the Analytical Engine with her own Notes, which included a step-by-step sequence of operations for the machine.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "chm-lovelace",
+        "note": "Gives 1843 for Lovelace's translation and Notes, with a stepwise sequence of operations."
+      },
+      {
+        "source": "bodleian-lovelace",
+        "note": "Says her translation and notes appeared in Taylor's Scientific Memoirs in August 1843."
+      },
+      {
+        "source": "smg-babbage",
+        "note": "Refers to Lovelace's 1843 account of the Analytical Engine."
+      }
+    ]
+  },
+  {
+    "id": "c-e-hollerith-date",
+    "subject": "e-hollerith",
+    "field": "date",
+    "value": "1890",
+    "text": "Herman Hollerith's punched-card tabulating machines were used to process the 1890 United States census.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "census-hollerith",
+        "note": "Says Hollerith won the contract to process and tabulate the 1890 census data."
+      },
+      {
+        "source": "chm-census-cards",
+        "note": "Says 60 million cards punched in the 1890 census were fed into Hollerith's machines."
+      },
+      {
+        "source": "ibm-tabulator",
+        "note": "Describes the tabulator's success in the 1890 census."
+      }
+    ]
+  },
+  {
+    "id": "c-e-turing-machine-date",
+    "subject": "e-turing-machine",
+    "field": "date",
+    "value": "1936",
+    "text": "In 1936 Alan Turing's paper On Computable Numbers described simple abstract machines, now called Turing machines, to study what can be computed.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "sep-turing-machine",
+        "note": "Says Turing machines were first described by Turing in 1936-7."
+      },
+      {
+        "source": "mactutor-turing",
+        "note": "Says Turing published On Computable Numbers in 1936."
+      },
+      {
+        "source": "turing-scrapbook",
+        "note": "Turing's biographer's page on Computable Numbers and the Turing machine, 1936."
+      }
+    ]
+  },
+  {
+    "id": "c-e-eniac-date",
+    "subject": "e-eniac",
+    "field": "date",
+    "value": "1946-02-14",
+    "text": "ENIAC, a general-purpose electronic computer built at the University of Pennsylvania, was publicly announced on February 14, 1946.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "penn-eniac",
+        "note": "Says ENIAC was originally announced on February 14, 1946."
+      },
+      {
+        "source": "chm-feb14",
+        "note": "Says Mauchly and Eckert unveiled ENIAC on February 14, 1946."
+      },
+      {
+        "source": "chm-eniac",
+        "note": "Says ENIAC became front-page news in The New York Times on February 15, 1946."
+      }
+    ],
+    "short": "ENIAC announced"
+  },
+  {
+    "id": "c-e-moth-date",
+    "subject": "e-moth",
+    "field": "date",
+    "value": "1947-09-09",
+    "text": "On September 9, 1947, operators of the Harvard Mark II calculator taped a moth found in a relay into their logbook.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "chm-moth",
+        "note": "Says a moth was caught between relay contacts of the Harvard Mark II and taped into the logbook."
+      },
+      {
+        "source": "navy-moth",
+        "note": "Describes the log page with the moth, dated 9 September 1947."
+      },
+      {
+        "source": "ieee-bug",
+        "note": "Says the dead moth was found in a relay of the Harvard Mark II in 1947."
+      }
+    ]
+  },
+  {
+    "id": "c-e-transistor-date",
+    "subject": "e-transistor",
+    "field": "date",
+    "value": "1947-12",
+    "text": "In December 1947 John Bardeen and Walter Brattain at Bell Labs made the first point-contact transistor work.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "chm-transistor",
+        "note": "Says Bardeen and Brattain achieved transistor action in December 1947."
+      },
+      {
+        "source": "pbs-transistor",
+        "note": "Calls November 17 to December 23, 1947 the month the first transistor was made."
+      },
+      {
+        "source": "nokia-history",
+        "note": "Says Bell Labs researchers invented the transistor in 1947."
+      }
+    ]
+  },
+  {
+    "id": "c-e-baby-date",
+    "subject": "e-baby",
+    "field": "date",
+    "value": "1948-06-21",
+    "text": "On June 21, 1948, the Manchester Baby, built at The University of Manchester, ran its first program from its own electronic memory.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "sim-baby",
+        "note": "Says Baby ran the first of its programs, written by Kilburn, on 21 June 1948."
+      },
+      {
+        "source": "manchester-cs",
+        "note": "Says the Baby made its first successful program run on 21 June 1948."
+      },
+      {
+        "source": "chm-1948",
+        "note": "Says the first program ran on June 21st, 1948."
+      }
+    ]
+  },
+  {
+    "id": "c-e-arpanet-date",
+    "subject": "e-arpanet",
+    "field": "date",
+    "value": "1969-10-29",
+    "text": "On October 29, 1969, the first host-to-host message on the ARPANET was sent from UCLA to the Stanford Research Institute (SRI).",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "chm-net-60s",
+        "note": "Says the first host-to-host connection, from UCLA to SRI, was made on October 29, 1969."
+      },
+      {
+        "source": "sri-arpanet",
+        "note": "Says the first ARPANET transmission was from UCLA to SRI on October 29, 1969."
+      },
+      {
+        "source": "ucla-internet50",
+        "note": "Marks October 29, 1969 at UCLA as the birthplace of the internet."
+      }
+    ]
+  },
+  {
+    "id": "c-e-email-date",
+    "subject": "e-email",
+    "field": "date",
+    "value": "1971",
+    "text": "Ray Tomlinson's program for sending mail between computers on the ARPANET is usually dated to 1971, though the Internet Society dates his mail software to March 1972.",
+    "confidence": "disputed",
+    "sources": [
+      {
+        "source": "lemelson-tomlinson",
+        "note": "Says Tomlinson developed the first network email application for ARPANET in 1971."
+      },
+      {
+        "source": "gwr-email",
+        "note": "Records the first ever email as sent by Tomlinson in 1971."
+      },
+      {
+        "source": "cch-email",
+        "note": "Says Tomlinson sent the first email in 1971, a test message to himself."
+      }
+    ],
+    "short": "Network email: 1971 or 1972",
+    "alternatives": [
+      "March 1972, the date the Internet Society history gives for Tomlinson's mail software."
+    ]
+  },
+  {
+    "id": "c-e-tcp-paper-date",
+    "subject": "e-tcp-paper",
+    "field": "date",
+    "value": "1974-05",
+    "text": "In May 1974 Vint Cerf and Bob Kahn published their design for a protocol to connect different networks, which became the basis of TCP/IP.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "chm-net-70s",
+        "note": "Says Kahn and Cerf published their packet network protocol in the May 1974 issue of an IEEE journal."
+      },
+      {
+        "source": "isoc-history",
+        "note": "Cites the paper by Cerf and Kahn on packet network intercommunication, dated May 1974."
+      },
+      {
+        "source": "li-cerf",
+        "note": "Says the design was finalized and published in an IEEE journal in May 1974."
+      }
+    ]
+  },
+  {
+    "id": "c-e-ibm-pc-date",
+    "subject": "e-ibm-pc",
+    "field": "date",
+    "value": "1981-08-12",
+    "text": "IBM unveiled the IBM PC on August 12, 1981, at the Waldorf hotel in New York.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "ibm-pc",
+        "note": "Says Estridge unveiled the IBM PC on August 12, 1981 at the Waldorf Hotel."
+      },
+      {
+        "source": "chm-1981",
+        "note": "Lists IBM introducing its Personal Computer under 1981."
+      },
+      {
+        "source": "chm-ibm-pc",
+        "note": "Says IBM introduced its PC in 1981."
+      }
+    ]
+  },
+  {
+    "id": "c-e-switch-date",
+    "subject": "e-switch",
+    "field": "date",
+    "value": "1983-01-01",
+    "text": "On January 1, 1983, the ARPANET changed its host protocol from NCP to TCP/IP.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "isoc-history",
+        "note": "Says the ARPANET transition from NCP to TCP/IP was as of January 1, 1983."
+      },
+      {
+        "source": "rfc801",
+        "note": "The transition plan set a complete switch from NCP to IP/TCP by 1 January 1983."
+      },
+      {
+        "source": "chm-net-80s",
+        "note": "Says that in January 1983 the ARPANET standardized on TCP/IP."
+      }
+    ]
+  },
+  {
+    "id": "c-e-web-proposal-date",
+    "subject": "e-web-proposal",
+    "field": "date",
+    "value": "1989-03",
+    "text": "In March 1989 Tim Berners-Lee at CERN wrote a proposal for a system of linked information that became the World Wide Web.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "w3c-proposal",
+        "note": "The proposal itself, marked as written in March 1989."
+      },
+      {
+        "source": "w3c-history",
+        "note": "Lists the proposal under March 1989."
+      },
+      {
+        "source": "cern-born",
+        "note": "Says Berners-Lee invented the web while working at CERN in 1989."
+      }
+    ]
+  },
+  {
+    "id": "c-e-web-free-date",
+    "subject": "e-web-free",
+    "field": "date",
+    "value": "1993-04-30",
+    "text": "On April 30, 1993, CERN put the World Wide Web software in the public domain, free for anyone to use.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "cern-born",
+        "note": "Says CERN put the web software in the public domain on 30 April 1993."
+      },
+      {
+        "source": "cern-30",
+        "note": "CERN's 30th anniversary page for the 30 April 1993 release."
+      },
+      {
+        "source": "sciam-web",
+        "note": "Says CERN published a letter on 30 April 1993 putting the web technology in the public domain."
+      }
+    ],
+    "short": "The web goes public"
+  },
+  {
+    "id": "c-c-sputnik-date",
+    "subject": "c-sputnik",
+    "field": "date",
+    "value": "1957-10-04",
+    "text": "On October 4, 1957, the Soviet Union launched Sputnik 1, the first artificial satellite.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "nasa-sputnik",
+        "note": "Gives October 4, 1957 for the launch of the first artificial satellite."
+      },
+      {
+        "source": "mof-sputnik",
+        "note": "Gives the date of the Sputnik 1 launch."
+      },
+      {
+        "source": "aip-sputnik",
+        "note": "Marks the anniversary of the Sputnik 1 launch."
+      }
+    ]
+  },
+  {
+    "id": "c-c-gagarin-date",
+    "subject": "c-gagarin",
+    "field": "date",
+    "value": "1961-04-12",
+    "text": "On April 12, 1961, Yuri Gagarin of the Soviet Union became the first human to travel into space.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "esa-vostok",
+        "note": "Describes the Vostok 1 flight on the morning of 12 April 1961."
+      },
+      {
+        "source": "un-spaceflight",
+        "note": "Says 12 April 1961 was the date of the first human space flight."
+      },
+      {
+        "source": "history-gagarin",
+        "note": "Says Gagarin became the first human in space on April 12, 1961."
+      }
+    ]
+  },
+  {
+    "id": "c-c-apollo-date",
+    "subject": "c-apollo",
+    "field": "date",
+    "value": "1969-07-20",
+    "text": "On July 20, 1969, the Apollo 11 astronauts Neil Armstrong and Buzz Aldrin landed on the Moon.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "parkes-apollo11",
+        "note": "Gives the landing as 21 July Australian Eastern time, which is July 20 in the United States."
+      },
+      {
+        "source": "history-moon",
+        "note": "Gives July 20, 1969 for Armstrong walking on the Moon."
+      },
+      {
+        "source": "sciam-khrushchev",
+        "note": "Says Armstrong and Aldrin walked on the Moon on July 20, 1969."
+      }
+    ]
+  },
+  {
+    "id": "c-eniac-first",
+    "subject": "e-eniac",
+    "field": "tradition",
+    "value": "ENIAC was the first electronic computer",
+    "text": "The often-repeated line that ENIAC was the first electronic computer is argued: Britain's Colossus was working in 1944, although it was built for one kind of code-breaking job.",
+    "confidence": "disputed",
+    "sources": [
+      {
+        "source": "sep-history",
+        "note": "Says the first fully functioning electronic digital computer was Colossus, used from February 1944."
+      },
+      {
+        "source": "tnmoc-colossus",
+        "note": "Calls Colossus the world's first electronic computer, built for one purpose."
+      },
+      {
+        "source": "penn-eniac",
+        "note": "Claims for ENIAC the narrower title of first general-purpose electronic computer."
+      }
+    ],
+    "short": "Was ENIAC the first electronic computer?",
+    "alternatives": [
+      "ENIAC was the first general-purpose electronic computer, the narrower claim Penn Engineering makes.",
+      "Colossus, in use from February 1944, was the first working electronic digital computer."
+    ]
+  },
+  {
+    "id": "c-lovelace-first",
+    "subject": "e-lovelace-notes",
+    "field": "tradition",
+    "value": "Lovelace was the first computer programmer",
+    "text": "Ada Lovelace is often called the first computer programmer, and historians still debate how much of the work in her Notes was her own.",
+    "confidence": "disputed",
+    "sources": [
+      {
+        "source": "chm-lovelace",
+        "note": "Says Lovelace is often called the first programmer and that biographers debate her contribution."
+      },
+      {
+        "source": "twobit-noteg",
+        "note": "Says not everyone agrees her program should be called the first and that her legacy is debated."
+      },
+      {
+        "source": "mactutor-lovelace",
+        "note": "Says her Notes gave what many consider the first computer program."
+      }
+    ],
+    "short": "Was Lovelace the first programmer?",
+    "alternatives": [
+      "Her Notes held the first published step-by-step program for a general-purpose machine.",
+      "Babbage had worked out earlier programs for the engine, so the title is argued."
+    ]
+  },
+  {
+    "id": "c-bug-word",
+    "subject": "e-moth",
+    "field": "tradition",
+    "value": "the word bug comes from the 1947 moth",
+    "text": "The story that the word bug comes from this moth does not hold: engineers, Thomas Edison among them, were using bug for faults long before 1947.",
+    "confidence": "traditional-but-doubtful",
+    "sources": [
+      {
+        "source": "chm-moth",
+        "note": "Says the term bug for a fault goes back to Edison in the 1800s."
+      },
+      {
+        "source": "ieee-bug",
+        "note": "Says Edison was using bug for technical problems by 1878."
+      },
+      {
+        "source": "computerworld-bug",
+        "note": "Quotes an 1878 letter in which Edison calls small faults bugs."
+      }
+    ],
+    "short": "Did the moth give us the word bug?",
+    "alternatives": [
+      "The word was already engineering slang, and the 1947 log joked about finding an actual one."
+    ]
+  },
+  {
+    "id": "c-arpanet-nuclear",
+    "subject": "e-arpanet",
+    "field": "tradition",
+    "value": "ARPANET was built to survive a nuclear war",
+    "text": "The story that the ARPANET was built to survive a nuclear war is not supported: that aim belonged to a separate RAND study by Paul Baran.",
+    "confidence": "traditional-but-doubtful",
+    "sources": [
+      {
+        "source": "isoc-history",
+        "note": "Calls it a false rumor, and says the nuclear war aim belonged only to the unrelated RAND study."
+      },
+      {
+        "source": "wired-baran",
+        "note": "In this interview Paul Baran agrees that it is wrong that the ARPANET was built to withstand nuclear strikes."
+      },
+      {
+        "source": "ihof-baran",
+        "note": "Says it is not true that the ARPANET was built to survive a nuclear attack."
+      }
+    ],
+    "short": "Was the ARPANET built for nuclear war?",
+    "alternatives": [
+      "The ARPANET was set up so researchers could share computers; Baran's RAND work on surviving attack was separate."
+    ]
+  },
+  {
+    "id": "c-r-jacquard-engine",
+    "subject": "e-analytical-engine",
+    "field": "relation",
+    "value": "e-jacquard>e-analytical-engine",
+    "text": "The punched cards of the Jacquard loom gave Babbage the idea for how to feed instructions to the Analytical Engine.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "chm-engines",
+        "note": "Says using punched cards was an idea borrowed from the Jacquard loom."
+      },
+      {
+        "source": "smg-babbage",
+        "note": "Says the punched-card technique was the one used in the Jacquard loom."
+      },
+      {
+        "source": "sim-jacquard",
+        "note": "Says the loom's punch cards inspired the design of early computers."
+      }
+    ]
+  },
+  {
+    "id": "c-r-arpanet-email",
+    "subject": "e-email",
+    "field": "relation",
+    "value": "e-arpanet>e-email",
+    "text": "The ARPANET gave people at different computers a network to write to each other over, and network email was built for it.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "isoc-history",
+        "note": "Says Tomlinson wrote email software because ARPANET developers needed an easy way to coordinate."
+      },
+      {
+        "source": "chm-net-70s",
+        "note": "Says Tomlinson wrote a program to send electronic mail over the ARPANET."
+      },
+      {
+        "source": "lemelson-tomlinson",
+        "note": "Calls it the first application for network email on ARPANET."
+      }
+    ]
+  },
+  {
+    "id": "c-r-tcp-switch",
+    "subject": "e-switch",
+    "field": "relation",
+    "value": "e-tcp-paper>e-switch",
+    "text": "The protocols that grew from Cerf and Kahn's design work were the TCP/IP that the ARPANET moved to in 1983.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "isoc-history",
+        "note": "Follows the Kahn and Cerf protocol work through to the 1983 ARPANET transition."
+      },
+      {
+        "source": "rfc801",
+        "note": "The transition plan says TCP and IP came from work started in 1973 and the hosts must move to them."
+      },
+      {
+        "source": "chm-net-70s",
+        "note": "Says DARPA then funded work to implement the Kahn-Cerf TCP protocol."
+      }
+    ]
+  },
+  {
+    "id": "c-r-proposal-free",
+    "subject": "e-web-free",
+    "field": "relation",
+    "value": "e-web-proposal>e-web-free",
+    "text": "The system Berners-Lee proposed at CERN was built there, and CERN later released its software for anyone to use.",
+    "confidence": "documented",
+    "sources": [
+      {
+        "source": "cern-born",
+        "note": "Tells how the web was invented at CERN and then put in the public domain."
+      },
+      {
+        "source": "sciam-web",
+        "note": "Says it took four years from the web's creation until CERN declared it free for all."
+      },
+      {
+        "source": "w3c-history",
+        "note": "Lists the March 1989 proposal and the April 30 declaration that the technology was free to use."
+      }
+    ]
+  }
+]

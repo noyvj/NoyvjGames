@@ -1,0 +1,485 @@
+{
+  "nasa-sputnik": {
+    "title": "Sputnik and the dawn of the Space Age",
+    "institution": "NASA",
+    "url": "https://www.nasa.gov/history/sputnik/index.html",
+    "read": "2026-12-27",
+    "kind": "government"
+  },
+  "mof-sputnik": {
+    "title": "Sputnik",
+    "institution": "The Museum of Flight",
+    "url": "https://museumofflight.org/spacecraft/sputnik",
+    "read": "2026-12-27",
+    "kind": "museum"
+  },
+  "history-spacerace": {
+    "title": "The Space Race",
+    "institution": "HISTORY",
+    "url": "https://www.history.com/topics/cold-war/space-race",
+    "read": "2026-12-27",
+    "kind": "magazine"
+  },
+  "aip-sputnik2": {
+    "title": "Sputnik 2 launched",
+    "institution": "American Institute of Physics",
+    "url": "https://physicstoday.aip.org/news/sputnik-2-launched",
+    "read": "2026-12-27",
+    "kind": "magazine"
+  },
+  "spacecom-laika": {
+    "title": "Laika the space dog",
+    "institution": "Space.com",
+    "url": "https://www.space.com/laika-space-dog",
+    "read": "2026-12-27",
+    "kind": "magazine"
+  },
+  "history-laika": {
+    "title": "Soviet Union launches a dog into space",
+    "institution": "HISTORY",
+    "url": "https://history.com/this-day-in-history/the-soviet-space-dog",
+    "read": "2026-12-27",
+    "kind": "magazine"
+  },
+  "nasa-explorer": {
+    "title": "Explorer 1",
+    "institution": "NASA",
+    "url": "https://science.nasa.gov/mission/explorer-1/",
+    "read": "2026-12-27",
+    "kind": "government"
+  },
+  "redstone-explorer": {
+    "title": "Explorer I",
+    "institution": "U.S. Army Redstone Arsenal Historical Information",
+    "url": "https://history.redstone.army.mil/space-explorer.html",
+    "read": "2026-12-27",
+    "kind": "government"
+  },
+  "spacecom-explorer": {
+    "title": "Explorer 1: The First U.S. Satellite",
+    "institution": "Space.com",
+    "url": "https://www.space.com/17825-explorer-1.html",
+    "read": "2026-12-27",
+    "kind": "magazine"
+  },
+  "esa-vostok": {
+    "title": "The flight of Vostok 1",
+    "institution": "European Space Agency",
+    "url": "https://www.esa.int/About_Us/ESA_history/50_years_of_humans_in_space/The_flight_of_Vostok_1",
+    "read": "2026-12-27",
+    "kind": "government"
+  },
+  "un-spaceflight": {
+    "title": "International Day of Human Space Flight",
+    "institution": "United Nations",
+    "url": "https://www.un.org/en/observances/human-spaceflight-day",
+    "read": "2026-12-27",
+    "kind": "government"
+  },
+  "history-gagarin": {
+    "title": "Soviet cosmonaut Yuri Gagarin becomes the first man in space",
+    "institution": "HISTORY",
+    "url": "https://www.history.com/this-day-in-history/april-12/first-man-in-space",
+    "read": "2026-12-27",
+    "kind": "magazine"
+  },
+  "nasa-shepard": {
+    "title": "60 years ago: Alan Shepard becomes the first American in space",
+    "institution": "NASA",
+    "url": "https://www.nasa.gov/history/60-years-ago-alan-shepard-becomes-the-first-american-in-space/",
+    "read": "2026-12-27",
+    "kind": "government"
+  },
+  "history-shepard": {
+    "title": "Alan Shepard becomes the first American in space",
+    "institution": "HISTORY",
+    "url": "https://www.history.com/this-day-in-history/may-5/the-first-american-in-space",
+    "read": "2026-12-27",
+    "kind": "magazine"
+  },
+  "app-moon": {
+    "title": "Special message to the Congress on urgent national needs",
+    "institution": "The American Presidency Project",
+    "url": "https://www.presidency.ucsb.edu/documents/special-message-the-congress-urgent-national-needs",
+    "read": "2026-12-27",
+    "kind": "library"
+  },
+  "nasa-speech": {
+    "title": "60 years ago: President Kennedy proposes Moon landing goal",
+    "institution": "NASA",
+    "url": "https://www.nasa.gov/history/60-years-ago-president-kennedy-proposes-moon-landing-goal-in-speech-to-congress/",
+    "read": "2026-12-27",
+    "kind": "government"
+  },
+  "history-moon": {
+    "title": "JFK asks Congress to support the space program",
+    "institution": "HISTORY",
+    "url": "https://www.history.com/this-day-in-history/may-25/jfk-asks-congress-to-support-the-space-program",
+    "read": "2026-12-27",
+    "kind": "magazine"
+  },
+  "history-tereshkova": {
+    "title": "First woman in space",
+    "institution": "HISTORY",
+    "url": "https://www.history.com/this-day-in-history/june-16/first-woman-in-space",
+    "read": "2026-12-27",
+    "kind": "magazine"
+  },
+  "astronomy-tereshkova": {
+    "title": "June 16, 1963: Valentina Tereshkova is the first woman in space",
+    "institution": "Astronomy magazine",
+    "url": "https://www.astronomy.com/today-in-the-history-of-astronomy/june-16-1963-valentina-tereshkova-is-the-first-woman-in-space",
+    "read": "2026-12-27",
+    "kind": "magazine"
+  },
+  "spacecom-tereshkova": {
+    "title": "Valentina Tereshkova: first woman in space",
+    "institution": "Space.com",
+    "url": "https://www.space.com/21571-valentina-tereshkova.html",
+    "read": "2026-12-27",
+    "kind": "magazine"
+  },
+  "esa-leonov": {
+    "title": "18 March",
+    "institution": "European Space Agency",
+    "url": "https://www.esa.int/Science_Exploration/Space_Science/18_March",
+    "read": "2026-12-27",
+    "kind": "government"
+  },
+  "spacecom-leonov": {
+    "title": "Cosmonaut Alexei Leonov took the first spacewalk 50 years ago",
+    "institution": "Space.com",
+    "url": "https://www.space.com/28858-first-spacewalk-alexei-leonov-50th-anniversary.html",
+    "read": "2026-12-27",
+    "kind": "magazine"
+  },
+  "rsw-leonov": {
+    "title": "Voskhod-2 achieves the world's first spacewalk",
+    "institution": "RussianSpaceWeb.com (Anatoly Zak)",
+    "url": "https://russianspaceweb.com/voskhod2.html",
+    "read": "2026-12-27",
+    "kind": "magazine"
+  },
+  "nasa-apollo11-overview": {
+    "title": "Apollo 11 mission overview",
+    "institution": "NASA",
+    "url": "https://www.nasa.gov/history/apollo-11-mission-overview/",
+    "read": "2026-12-27",
+    "kind": "government"
+  },
+  "nixon-call": {
+    "title": "Telephone conversation with the Apollo 11 astronauts on the Moon",
+    "institution": "The American Presidency Project",
+    "url": "https://www.presidency.ucsb.edu/documents/telephone-conversation-with-the-apollo-11-astronauts-the-moon",
+    "read": "2026-12-27",
+    "kind": "library"
+  },
+  "history-astp": {
+    "title": "Superpowers meet in space",
+    "institution": "HISTORY",
+    "url": "https://www.history.com/this-day-in-history/july-17/superpowers-meet-in-space",
+    "read": "2026-12-27",
+    "kind": "magazine"
+  },
+  "earthsky-astp": {
+    "title": "America and Russia meet in space",
+    "institution": "EarthSky",
+    "url": "https://earthsky.org/space/this-date-in-science-america-and-russia-meet-in-space/",
+    "read": "2026-12-27",
+    "kind": "magazine"
+  },
+  "spacecom-astp": {
+    "title": "Apollo-Soyuz spawned the first handshake in space",
+    "institution": "Space.com",
+    "url": "https://www.space.com/29979-apollo-soyuz-test-project-40th-anniversary.html",
+    "read": "2026-12-27",
+    "kind": "magazine"
+  },
+  "csa-alouette": {
+    "title": "Alouette I and II",
+    "institution": "Canadian Space Agency",
+    "url": "https://www.asc-csa.gc.ca/eng/satellites/alouette.asp",
+    "read": "2026-12-27",
+    "kind": "government"
+  },
+  "its-alouette": {
+    "title": "This month in ITS history: September 1962",
+    "institution": "Institute for Telecommunication Sciences (NTIA)",
+    "url": "https://its.ntia.gov/this-month-in-its-history/september-1962/",
+    "read": "2026-12-27",
+    "kind": "government"
+  },
+  "ieee-alouette": {
+    "title": "Alouette facts",
+    "institution": "IEEE",
+    "url": "https://ewh.ieee.org/reg/7/millennium/alouette/alouette_facts.html",
+    "read": "2026-12-27",
+    "kind": "archive"
+  },
+  "cnes-diamant": {
+    "title": "Il y a 60 ans, l'avenement de la France spatiale",
+    "institution": "CNES",
+    "url": "https://cnes.fr/actualites/y-60-ans-lavenement-de-france-spatiale-diamant-asterix",
+    "read": "2026-12-27",
+    "kind": "government"
+  },
+  "cnes-asterix": {
+    "title": "Il y a 50 ans, Diamant lancait Asterix",
+    "institution": "CNES",
+    "url": "https://cnes.fr/en/node/753",
+    "read": "2026-12-27",
+    "kind": "government"
+  },
+  "cite-asterix": {
+    "title": "Asterix: la France, troisieme puissance spatiale",
+    "institution": "Cite de l'espace",
+    "url": "https://www.cite-espace.com/centre_ressources/asterix-la-france-troisieme-puissance-spatiale/",
+    "read": "2026-12-27",
+    "kind": "museum"
+  },
+  "isas-ohsumi": {
+    "title": "OHSUMI",
+    "institution": "JAXA Institute of Space and Astronautical Science",
+    "url": "https://www.isas.jaxa.jp/en/missions/spacecraft/past/ohsumi.html",
+    "read": "2026-12-27",
+    "kind": "government"
+  },
+  "utokyo-ohsumi": {
+    "title": "Ohsumi, Japan's first satellite",
+    "institution": "The University of Tokyo",
+    "url": "https://www.u-tokyo.ac.jp/en/whyutokyo/hongo_hi_009.html",
+    "read": "2026-12-27",
+    "kind": "university"
+  },
+  "history-ohsumi": {
+    "title": "The world's fourth space power",
+    "institution": "HISTORY",
+    "url": "https://www.history.com/this-day-in-history/february-11/the-worlds-fourth-space-power",
+    "read": "2026-12-27",
+    "kind": "magazine"
+  },
+  "cctv-dfh": {
+    "title": "China's first man-made satellite",
+    "institution": "CCTV",
+    "url": "https://www.cctv.com/english/special/60anni/20090907/110323.shtml",
+    "read": "2026-12-27",
+    "kind": "magazine"
+  },
+  "chinadaily-dfh": {
+    "title": "China recollects first satellite stories",
+    "institution": "China Daily",
+    "url": "https://www.chinadaily.com.cn/a/202004/24/WS5ea28bf0a310a8b2411516e9.html",
+    "read": "2026-12-27",
+    "kind": "magazine"
+  },
+  "spacedaily-dfh": {
+    "title": "China's long march into space",
+    "institution": "SpaceDaily",
+    "url": "https://www.spacedaily.com/reports/Chinas_long_march_into_space_999.html",
+    "read": "2026-12-27",
+    "kind": "magazine"
+  },
+  "isro-aryabhata": {
+    "title": "Aryabhata",
+    "institution": "Indian Space Research Organisation",
+    "url": "https://www.isro.gov.in/aryabhata_1.html",
+    "read": "2026-12-27",
+    "kind": "government"
+  },
+  "heasarc-aryabhata": {
+    "title": "The Aryabhata satellite",
+    "institution": "NASA HEASARC",
+    "url": "https://heasarc.gsfc.nasa.gov/docs/heasarc/missions/aryabhata.html",
+    "read": "2026-12-27",
+    "kind": "government"
+  },
+  "lowy-aryabhata": {
+    "title": "Aryabhata: remembering India's first satellite",
+    "institution": "Lowy Institute",
+    "url": "https://www.lowyinstitute.org/the-interpreter/aryabhata-remembering-india-s-first-satellite",
+    "read": "2026-12-27",
+    "kind": "magazine"
+  },
+  "state-ost": {
+    "title": "Outer Space Treaty",
+    "institution": "United States Department of State",
+    "url": "https://2009-2017.state.gov/t/isn/5181.htm",
+    "read": "2026-12-27",
+    "kind": "government"
+  },
+  "unoosa-ost": {
+    "title": "The Outer Space Treaty",
+    "institution": "United Nations Office for Outer Space Affairs",
+    "url": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/treaties/introouterspacetreaty.html",
+    "read": "2026-12-27",
+    "kind": "government"
+  },
+  "aca-ost": {
+    "title": "The Outer Space Treaty at a glance",
+    "institution": "Arms Control Association",
+    "url": "https://www.armscontrol.org/factsheets/outer-space-treaty-glance",
+    "read": "2026-12-27",
+    "kind": "archive"
+  },
+  "chm-net-60s": {
+    "title": "Internet History: 1960s",
+    "institution": "Computer History Museum",
+    "url": "https://www.computerhistory.org/internethistory/1960s/",
+    "read": "2026-12-27",
+    "kind": "museum"
+  },
+  "sri-arpanet": {
+    "title": "ARPANET",
+    "institution": "SRI International",
+    "url": "https://www.sri.com/hoi/arpanet/",
+    "read": "2026-12-27",
+    "kind": "company"
+  },
+  "ucla-internet50": {
+    "title": "Internet50",
+    "institution": "UCLA Samueli School of Engineering",
+    "url": "https://samueli.ucla.edu/internet50/",
+    "read": "2026-12-27",
+    "kind": "university"
+  },
+  "bbc-laika": {
+    "title": "First dog in space died within hours",
+    "institution": "BBC News",
+    "url": "https://news.bbc.co.uk/2/hi/science/nature/2367681.stm",
+    "read": "2026-12-27",
+    "kind": "magazine"
+  },
+  "nasm-gagarin": {
+    "title": "Why Yuri Gagarin remains the first man in space",
+    "institution": "Smithsonian National Air and Space Museum",
+    "url": "https://airandspace.si.edu/stories/editorial/why-yuri-gagarin-remains-first-man-space-even-though-he-did-not-land-inside-his",
+    "read": "2026-12-27",
+    "kind": "museum"
+  },
+  "planetary-gagarin": {
+    "title": "Yuri Gagarin and Vostok 1",
+    "institution": "The Planetary Society",
+    "url": "https://planetary.org/space-missions/vostok-1",
+    "read": "2026-12-27",
+    "kind": "magazine"
+  },
+  "jfk-gagarin": {
+    "title": "Statement by the President on the orbiting of a Soviet astronaut",
+    "institution": "The American Presidency Project",
+    "url": "https://www.presidency.ucsb.edu/documents/statement-the-president-the-orbiting-soviet-astronaut",
+    "read": "2026-12-27",
+    "kind": "library"
+  },
+  "tass-gagarin": {
+    "title": "Yuri Gagarin: first man in space",
+    "institution": "TASS",
+    "url": "https://tass.com/science/868892",
+    "read": "2026-12-27",
+    "kind": "magazine"
+  },
+  "rsw-vostok": {
+    "title": "The Vostok (3A No. 3) mission",
+    "institution": "RussianSpaceWeb.com (Anatoly Zak)",
+    "url": "https://russianspaceweb.com/vostok1.html",
+    "read": "2026-12-27",
+    "kind": "magazine"
+  },
+  "nasa-wall": {
+    "title": "Great Wall",
+    "institution": "NASA",
+    "url": "https://www.nasa.gov/image-article/great-wall/",
+    "read": "2026-12-27",
+    "kind": "government"
+  },
+  "sciam-wall": {
+    "title": "No, you can't see the Great Wall of China from space",
+    "institution": "Scientific American",
+    "url": "https://www.scientificamerican.com/article/no-you-cant-see-the-great-wall-of-china-from-space/",
+    "read": "2026-12-27",
+    "kind": "magazine"
+  },
+  "universetoday-wall": {
+    "title": "Can you see the Great Wall of China from space?",
+    "institution": "Universe Today",
+    "url": "https://www.universetoday.com/86004/can-you-see-the-great-wall-of-china-from-space/",
+    "read": "2026-12-27",
+    "kind": "magazine"
+  },
+  "nasa-decision": {
+    "title": "The decision to go to the Moon",
+    "institution": "NASA",
+    "url": "https://www.nasa.gov/history/the-decision-to-go-to-the-moon/",
+    "read": "2026-12-27",
+    "kind": "government"
+  },
+  "sciam-khrushchev": {
+    "title": "Sergei Khrushchev on the Soviet side of the Moon landing",
+    "institution": "Scientific American",
+    "url": "https://www.scientificamerican.com/article/apollo-moon-khrushchev/",
+    "read": "2026-12-27",
+    "kind": "magazine"
+  },
+  "nasa-apollo11": {
+    "title": "Apollo 11",
+    "institution": "NASA",
+    "url": "https://www.nasa.gov/mission/apollo-11/",
+    "read": "2026-12-27",
+    "kind": "government"
+  },
+  "nasa-sputnik-tass": {
+    "title": "Announcement of the first satellite, from Pravda of 5 October 1957 (NASA translation)",
+    "institution": "NASA",
+    "url": "https://www.nasa.gov/history/sputnik/14.html",
+    "read": "2026-12-27",
+    "kind": "government"
+  },
+  "bbc-sputnik": {
+    "title": "1957: Sputnik satellite blasts into space (On This Day)",
+    "institution": "BBC News",
+    "url": "https://news.bbc.co.uk/onthisday/hi/dates/stories/october/4/newsid_2685000/2685115.stm",
+    "read": "2026-12-27",
+    "kind": "magazine"
+  },
+  "aip-sputnik": {
+    "title": "Launch of Sputnik 1",
+    "institution": "American Institute of Physics",
+    "url": "https://physicstoday.aip.org/news/launch-of-sputnik-1",
+    "read": "2026-12-27",
+    "kind": "magazine"
+  },
+  "eisenhower-library": {
+    "title": "Sputnik and the Space Race",
+    "institution": "Dwight D. Eisenhower Presidential Library",
+    "url": "https://www.eisenhowerlibrary.gov/research/online-documents/sputnik-and-space-race",
+    "read": "2026-12-27",
+    "kind": "library"
+  },
+  "ike-statement": {
+    "title": "Statement by the President summarizing facts in the development of an earth satellite",
+    "institution": "The American Presidency Project",
+    "url": "https://www.presidency.ucsb.edu/node/233713",
+    "read": "2026-12-27",
+    "kind": "library"
+  },
+  "tass-vostok": {
+    "title": "TASS announcements during the flight of Vostok, 12 April 1961 (courtesy Roscosmos)",
+    "institution": "Orbital Focus (Robert Christy)",
+    "url": "https://orbitalfocus.uk/Diaries/Vostok/VostokTASS.php",
+    "read": "2026-12-27",
+    "kind": "archive"
+  },
+  "spacecom-gagarin": {
+    "title": "Yuri Gagarin: facts about the first human in space",
+    "institution": "Space.com",
+    "url": "https://www.space.com/16159-first-man-in-space.html",
+    "read": "2026-12-27",
+    "kind": "magazine"
+  },
+  "parkes-apollo11": {
+    "title": "On eagle's wings: the Parkes Observatory's support of Apollo 11",
+    "institution": "CSIRO Parkes Observatory",
+    "url": "https://www.parkes.atnf.csiro.au/news_events/apollo11/introduction.html",
+    "read": "2026-12-27",
+    "kind": "government"
+  }
+}

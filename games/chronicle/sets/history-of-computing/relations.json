@@ -1,0 +1,34 @@
+[
+  {
+    "id": "r-jacquard-engine",
+    "from": "e-jacquard",
+    "to": "e-analytical-engine",
+    "type": "led_to",
+    "strength": "contributing",
+    "claim": "c-r-jacquard-engine"
+  },
+  {
+    "id": "r-arpanet-email",
+    "from": "e-arpanet",
+    "to": "e-email",
+    "type": "led_to",
+    "strength": "direct",
+    "claim": "c-r-arpanet-email"
+  },
+  {
+    "id": "r-tcp-switch",
+    "from": "e-tcp-paper",
+    "to": "e-switch",
+    "type": "led_to",
+    "strength": "contributing",
+    "claim": "c-r-tcp-switch"
+  },
+  {
+    "id": "r-proposal-free",
+    "from": "e-web-proposal",
+    "to": "e-web-free",
+    "type": "led_to",
+    "strength": "direct",
+    "claim": "c-r-proposal-free"
+  }
+]

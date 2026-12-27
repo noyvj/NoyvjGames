@@ -1,0 +1,48 @@
+{
+  "web": [
+    {
+      "id": "w1",
+      "title": "Cards and machines",
+      "blurb": "Which earlier invention helped which later one? Look for the thread of punched cards.",
+      "size": 3,
+      "events": [
+        "e-jacquard",
+        "e-analytical-engine",
+        "e-hollerith",
+        "e-turing-machine"
+      ]
+    },
+    {
+      "id": "w2",
+      "title": "From network to web",
+      "blurb": "How one networked step opened the way to the next.",
+      "size": 4,
+      "events": [
+        "e-arpanet",
+        "e-email",
+        "e-tcp-paper",
+        "e-switch",
+        "e-web-proposal",
+        "e-web-free"
+      ]
+    }
+  ],
+  "myth": [
+    {
+      "id": "m1",
+      "title": "Computing stories and records",
+      "blurb": "Sort each statement as documented, disputed, or a story the sources do not support.",
+      "size": 4,
+      "claims": [
+        "c-e-eniac-date",
+        "c-eniac-first",
+        "c-lovelace-first",
+        "c-bug-word",
+        "c-arpanet-nuclear",
+        "c-e-jacquard-date",
+        "c-e-email-date",
+        "c-e-web-free-date"
+      ]
+    }
+  ]
+}

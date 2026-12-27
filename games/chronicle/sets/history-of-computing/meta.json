@@ -1,0 +1,11 @@
+{
+  "id": "history-of-computing",
+  "title": "History of computing",
+  "status": "draft",
+  "status_label": "Draft until reviewed",
+  "version": 1,
+  "drafted": "2026-12-27",
+  "language": "en",
+  "nuance_window_years": 30,
+  "description": "From punched cards to the web: machines, networks and a few stories worth checking."
+}

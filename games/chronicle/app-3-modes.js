@@ -241,9 +241,12 @@
     }
     $("account-board").hidden = false;
     $("account-meta").textContent = a.account_title + " · " + a.round_label + " · about: " + a.event_title + " (" + a.event_date + ")" + (a.checks ? " · " + a.checks + (a.checks === 1 ? " check" : " checks") : "");
+    // accounts told from different countries sit side by side when there is room, each labelled with where it speaks from
+    $("account-passages").classList.toggle("by-nation", a.passages.some(function (ps) { return !!ps.nation; }));
     a.passages.forEach(function (ps) {
       var li = el("li", "passage" + (ps.focus ? " focus" : ""));
       li.appendChild(el("h3", null, "Passage " + ps.letter + (ps.focus ? " ◆ the questions are about this one" : "")));
+      if (ps.nation) li.appendChild(el("p", "nation", "Told from: " + ps.nation));
       li.appendChild(el("p", null, ps.text));
       plist.appendChild(li);
     });
@@ -287,6 +290,7 @@
     var box = el("div", "reveal passage-reveal" + (p.letter === focusLetter ? " focus" : ""));
     box.appendChild(el("div", "when", "Passage " + p.letter + (p.letter === focusLetter ? " ◆" : "")));
     box.appendChild(el("h3", null, p.author + ", " + p.written_label));
+    if (p.nation) box.appendChild(el("p", "nation", "Told from: " + p.nation));
     box.appendChild(el("p", "note", p.kind_label));
     box.appendChild(el("p", null, "What the writer could see: " + p.vantage_label + "."));
     box.appendChild(el("p", null, "What the writer was trying to do: " + p.purpose_label + "."));

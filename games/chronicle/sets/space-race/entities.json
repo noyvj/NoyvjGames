@@ -1,0 +1,204 @@
+{
+  "events": [
+    {
+      "id": "e-sputnik",
+      "kind": "event",
+      "title": "The Soviet Union launches Sputnik",
+      "date": "1957-10-04",
+      "section": "s1",
+      "seq": 1
+    },
+    {
+      "id": "e-laika",
+      "kind": "event",
+      "title": "A dog named Laika goes into orbit",
+      "date": "1957-11-03",
+      "section": "s1",
+      "seq": 2
+    },
+    {
+      "id": "e-explorer",
+      "kind": "event",
+      "title": "The United States orbits Explorer 1",
+      "date": "1958-01-31",
+      "section": "s1",
+      "seq": 3
+    },
+    {
+      "id": "e-gagarin",
+      "kind": "event",
+      "title": "Yuri Gagarin orbits the Earth",
+      "date": "1961-04-12",
+      "section": "s1",
+      "people": [
+        "gagarin"
+      ],
+      "seq": 4
+    },
+    {
+      "id": "e-shepard",
+      "kind": "event",
+      "title": "Alan Shepard flies into space",
+      "date": "1961-05-05",
+      "section": "s1",
+      "people": [
+        "shepard"
+      ],
+      "seq": 5
+    },
+    {
+      "id": "e-moon-speech",
+      "kind": "event",
+      "title": "Kennedy asks Congress for a Moon landing",
+      "date": "1961-05-25",
+      "section": "s1",
+      "people": [
+        "kennedy"
+      ],
+      "seq": 6
+    },
+    {
+      "id": "e-alouette",
+      "kind": "event",
+      "title": "Canada's Alouette goes up",
+      "date": "1962-09-29",
+      "section": "s3",
+      "seq": 7
+    },
+    {
+      "id": "e-tereshkova",
+      "kind": "event",
+      "title": "Valentina Tereshkova flies",
+      "date": "1963-06-16",
+      "section": "s2",
+      "people": [
+        "tereshkova"
+      ],
+      "seq": 8
+    },
+    {
+      "id": "e-leonov",
+      "kind": "event",
+      "title": "Alexei Leonov walks in space",
+      "date": "1965-03-18",
+      "section": "s2",
+      "people": [
+        "leonov"
+      ],
+      "seq": 9
+    },
+    {
+      "id": "e-asterix",
+      "kind": "event",
+      "title": "France launches its first satellite",
+      "date": "1965-11-26",
+      "section": "s3",
+      "place": "hammaguir",
+      "seq": 10
+    },
+    {
+      "id": "c-ost",
+      "kind": "context",
+      "title": "The Outer Space Treaty is signed",
+      "date": "1967-01-27",
+      "region": "United Nations",
+      "seq": 11
+    },
+    {
+      "id": "e-apollo11",
+      "kind": "event",
+      "title": "Apollo 11 lands on the Moon",
+      "date": "1969-07-20",
+      "section": "s2",
+      "people": [
+        "armstrong",
+        "aldrin"
+      ],
+      "seq": 12
+    },
+    {
+      "id": "c-arpanet",
+      "kind": "context",
+      "title": "The first ARPANET message",
+      "date": "1969-10-29",
+      "region": "United States",
+      "seq": 13
+    },
+    {
+      "id": "e-ohsumi",
+      "kind": "event",
+      "title": "Japan launches Ohsumi",
+      "date": "1970-02-11",
+      "section": "s3",
+      "seq": 14
+    },
+    {
+      "id": "e-dongfanghong",
+      "kind": "event",
+      "title": "China launches its first satellite",
+      "date": "1970-04-24",
+      "section": "s3",
+      "seq": 15
+    },
+    {
+      "id": "e-aryabhata",
+      "kind": "event",
+      "title": "India's first satellite is launched",
+      "date": "1975-04-19",
+      "section": "s3",
+      "seq": 16
+    },
+    {
+      "id": "e-astp",
+      "kind": "event",
+      "title": "Apollo and Soyuz dock",
+      "date": "1975-07-17",
+      "section": "s2",
+      "seq": 17
+    }
+  ],
+  "people": [
+    {
+      "id": "gagarin",
+      "name": "Yuri Gagarin",
+      "match": "Gagarin"
+    },
+    {
+      "id": "shepard",
+      "name": "Alan Shepard",
+      "match": "Shepard"
+    },
+    {
+      "id": "kennedy",
+      "name": "John F. Kennedy",
+      "match": "Kennedy"
+    },
+    {
+      "id": "tereshkova",
+      "name": "Valentina Tereshkova",
+      "match": "Tereshkova"
+    },
+    {
+      "id": "leonov",
+      "name": "Alexei Leonov",
+      "match": "Leonov"
+    },
+    {
+      "id": "armstrong",
+      "name": "Neil Armstrong",
+      "match": "Armstrong"
+    },
+    {
+      "id": "aldrin",
+      "name": "Buzz Aldrin",
+      "match": "Aldrin"
+    }
+  ],
+  "places": [
+    {
+      "id": "hammaguir",
+      "name": "Hammaguir, Algeria",
+      "match": "Hammaguir"
+    }
+  ]
+}

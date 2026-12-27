@@ -69,7 +69,7 @@
     var select = el("select");
     select.setAttribute("data-fk", "compare-select-" + side);
     passages.forEach(function (p, i) {
-      var o = el("option", null, "Passage " + p.letter + (p.focus ? " \u25c6 asked about" : ""));
+      var o = el("option", null, "Passage " + p.letter + (p.nation ? " (" + p.nation + ")" : "") + (p.focus ? " \u25c6 asked about" : ""));
       o.value = String(i);
       select.appendChild(o);
     });

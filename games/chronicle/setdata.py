@@ -42,6 +42,7 @@ MIN_INSTITUTIONS = 2
 STRENGTHS = ("direct", "contributing")
 CHAPTER_SIZE = (3, 6)
 MAX_SHORT = 60
+MAX_NATION = 40
 # Claims in these fields are not "about" an event in the ordinary way: several may share one subject, so the
 # contradiction check keys them by value too, and the event reveal / Info page keep them out of the plain claim list.
 KEYED_BY_VALUE = ("relation", "account", "decision")
@@ -859,6 +860,9 @@ def _check_accounts(data, event_ids, claim_ids, sources, bad):
                 bad("E_ACCOUNT_TEXT", "passage %s uses quotation marks; passages are original paraphrases, never quoted sentences" % pid)
             if not _is_str(p.get("purpose_note")):
                 bad("E_ACCOUNT_TEXT", "passage %s needs a purpose_note saying where the purpose comes from" % pid)
+            for key in ("nation", "written_text"):   # optional: whose side it speaks from; a date known only roughly
+                if key in p and not (_is_str(p[key]) and len(p[key]) <= MAX_NATION):
+                    bad("E_ACCOUNT_TEXT", "passage %s `%s` must be a short non-empty string" % (pid, key))
             mentions = p.get("mentions")
             if not (isinstance(mentions, list) and mentions and len(set(mentions)) == len(mentions) and all(m in point_ids for m in mentions)):
                 bad("E_ACCOUNT_MENTIONS", "passage %s `mentions` must list one or more distinct points of the account" % pid)
