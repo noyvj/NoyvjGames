@@ -1,0 +1,19 @@
+/* Pantry Fit: the shared dark-forest look (shared/workshop.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+.broken { color: var(--ws-bad); font-weight: 700; }
+.larder { display: grid; grid-template-columns: 3.2rem repeat(var(--cols), minmax(44px, 1fr)); gap: 3px; max-width: calc(var(--cols) * 6rem + 3.4rem); margin: 0 auto; padding: 4px; border: 4px solid #6b4a2a; border-radius: 0.4rem; background: var(--ws-cell); }
+.reach { align-self: center; font-size: 0.75rem; color: var(--ws-muted); text-align: center; line-height: 1.2; }
+.larder button.square { min-width: 0; min-height: 3.2rem; padding: 2px; background: var(--ws-surface-2); border: 1px dashed var(--ws-cell-line); border-radius: 3px; font-size: 0.72rem; line-height: 1.15; overflow: hidden; }
+.larder button.square.cool { border-bottom: 4px double #7fb5d6; }
+.larder button.square.full { border: 2px solid #f4e7c6; color: #fff; text-shadow: 0 1px 2px #000, 0 0 3px #000; font-weight: 700; overflow-wrap: anywhere; }
+.larder button.square.join-left { border-left-color: transparent; margin-left: -3px; }
+.larder button.square.join-up { border-top-color: transparent; margin-top: -3px; }
+.larder button.square.mark, .basket button.mark { outline: 3px dashed var(--ws-accent); outline-offset: -3px; }
+.basket { display: flex; flex-direction: column; gap: 0.3rem; margin: 0.75rem 0 0.25rem; }
+.basket button { min-height: 44px; text-align: left; padding: 0.4rem 0.6rem; }
+.basket button strong { text-transform: capitalize; }
+.basket button.placed { opacity: 0.75; }
+.basket button[aria-pressed="true"] { border: 3px solid var(--ws-accent); opacity: 1; }
+.swatch { display: inline-block; width: 0.9rem; height: 0.9rem; margin-right: 0.4rem; border-radius: 3px; vertical-align: -1px; }
+.thing-facts { font-size: 0.9rem; }

@@ -1,0 +1,106 @@
+{
+  "name": "Pantry Fit",
+  "working_title": true,
+  "blurb": "Pack each larder so the things used most are within reach. 20 larders, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#f2bb66",
+  "bg": [
+    "#14241c",
+    "#06100c"
+  ],
+  "status": "All folder milestones complete: pack larders so the most-used things are within reach (20 larders, each with a proved least-stretch layout, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "b2"
+    },
+    {
+      "action": "level",
+      "id": "d5"
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "item": 0,
+      "spot": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "item": 1,
+      "spot": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "item": 2,
+      "spot": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "item": 3,
+      "spot": 4
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "item": 4,
+      "spot": 6
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "item": 0,
+      "spot": 8
+    },
+    {
+      "action": "move",
+      "do": "lift",
+      "item": 0
+    },
+    {
+      "action": "move",
+      "do": "lift",
+      "item": 2
+    }
+  ],
+  "smoke_steps": 300
+}

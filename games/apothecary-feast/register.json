@@ -1,0 +1,95 @@
+{
+  "name": "Feast Plan",
+  "working_title": true,
+  "blurb": "Plan courses so every guest at the table is pleased and nobody is served what they avoid. 20 feasts, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#f2bb66",
+  "bg": [
+    "#14241c",
+    "#06100c"
+  ],
+  "status": "All folder milestones complete: plan courses around guests' likes and dislikes (20 feasts, each proved to have a menu and a happiest one, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "b2"
+    },
+    {
+      "action": "level",
+      "id": "d5"
+    },
+    {
+      "action": "move",
+      "do": "serve",
+      "course": 0,
+      "dish": 0
+    },
+    {
+      "action": "move",
+      "do": "serve",
+      "course": 0,
+      "dish": 1
+    },
+    {
+      "action": "move",
+      "do": "serve",
+      "course": 1,
+      "dish": 2
+    },
+    {
+      "action": "move",
+      "do": "serve",
+      "course": 1,
+      "dish": 3
+    },
+    {
+      "action": "move",
+      "do": "serve",
+      "course": 2,
+      "dish": 0
+    },
+    {
+      "action": "move",
+      "do": "remove",
+      "course": 0
+    }
+  ],
+  "smoke_steps": 300
+}

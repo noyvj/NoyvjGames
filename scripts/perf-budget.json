@@ -25,6 +25,42 @@
    "pyodide_ms": 4008,
    "total_kb": 6013.4
   },
+  "apothecary-boil": {
+   "first_interactive_ms": 3000,
+   "own_kb": 756.4,
+   "pyodide_ms": 2967,
+   "total_kb": 6196.7
+  },
+  "apothecary-feast": {
+   "first_interactive_ms": 3099,
+   "own_kb": 785.8,
+   "pyodide_ms": 3073,
+   "total_kb": 6226.1
+  },
+  "apothecary-labels": {
+   "first_interactive_ms": 3850,
+   "own_kb": 771.2,
+   "pyodide_ms": 3817,
+   "total_kb": 6216.0
+  },
+  "apothecary-pantry": {
+   "first_interactive_ms": 3755,
+   "own_kb": 768.6,
+   "pyodide_ms": 3728,
+   "total_kb": 6213.3
+  },
+  "apothecary-recipe": {
+   "first_interactive_ms": 3996,
+   "own_kb": 758.3,
+   "pyodide_ms": 3964,
+   "total_kb": 6202.9
+  },
+  "apothecary-remedy": {
+   "first_interactive_ms": 3947,
+   "own_kb": 780.4,
+   "pyodide_ms": 3915,
+   "total_kb": 6225.1
+  },
   "assembly-line": {
    "first_interactive_ms": 3594,
    "own_kb": 729.8,

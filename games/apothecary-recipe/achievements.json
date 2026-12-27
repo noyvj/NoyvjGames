@@ -1,0 +1,65 @@
+{
+  "game": "apothecary-recipe",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Taste",
+      "description": "Solve your first pot."
+    },
+    {
+      "id": "five_solves",
+      "label": "Good Palate",
+      "description": "Solve 5 pots."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Whole Menu",
+      "description": "Solve every pot in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Half the Recipes",
+      "description": "Solve 10 pots."
+    },
+    {
+      "id": "all_solved",
+      "label": "Kitchen Keeper",
+      "description": "Solve all 20 pots."
+    },
+    {
+      "id": "own_hands",
+      "label": "By Tongue Alone",
+      "description": "Solve 5 pots without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one pot."
+    },
+    {
+      "id": "best_one",
+      "label": "Not a Spoon Spare",
+      "description": "Solve one pot with the fewest spoons."
+    },
+    {
+      "id": "best_ten",
+      "label": "Thrifty Cook",
+      "description": "Solve 10 pots with the fewest spoons."
+    },
+    {
+      "id": "best_all",
+      "label": "Every Spoon Counted",
+      "description": "Solve every pot with the fewest spoons."
+    },
+    {
+      "id": "every_chapter",
+      "label": "A Taste of Everything",
+      "description": "Cook a pot in every chapter."
+    },
+    {
+      "id": "blender",
+      "label": "Happy Pairs",
+      "description": "Cook 5 pots that have a blending pair."
+    }
+  ]
+}

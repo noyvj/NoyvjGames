@@ -1,0 +1,50 @@
+{
+  "game": "apothecary-labels",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Label",
+      "description": "Solve your first shelf."
+    },
+    {
+      "id": "five_solves",
+      "label": "Neat Hand",
+      "description": "Solve 5 shelves."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Whole Cupboard",
+      "description": "Solve every shelf in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Half the Pantry",
+      "description": "Solve 10 shelves."
+    },
+    {
+      "id": "all_solved",
+      "label": "Keeper of Jars",
+      "description": "Solve all 20 shelves."
+    },
+    {
+      "id": "own_hands",
+      "label": "Sharp Nose",
+      "description": "Solve 5 shelves without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one shelf."
+    },
+    {
+      "id": "every_chapter",
+      "label": "Every Cupboard Opened",
+      "description": "Label a shelf in every chapter."
+    },
+    {
+      "id": "two_chapters",
+      "label": "Two Cupboards Done",
+      "description": "Finish every shelf in two chapters."
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "name": "Remedy Book",
+  "working_title": true,
+  "blurb": "Combine what the keepers remember to write down each made-up brew in the Remedy Book. 30 brews, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#f2bb66",
+  "bg": [
+    "#14241c",
+    "#06100c"
+  ],
+  "status": "All folder milestones complete: combine the keepers' clues into invented brews (30 brews, each with exactly one answer and no spare clue, later ones building on earlier pages, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "c2"
+    },
+    {
+      "action": "level",
+      "id": "f5"
+    },
+    {
+      "action": "move",
+      "do": "pick",
+      "slot": 0,
+      "item": 0
+    },
+    {
+      "action": "move",
+      "do": "pick",
+      "slot": 0,
+      "item": 1
+    },
+    {
+      "action": "move",
+      "do": "pick",
+      "slot": 1,
+      "item": 0
+    },
+    {
+      "action": "move",
+      "do": "pick",
+      "slot": 1,
+      "item": 2
+    },
+    {
+      "action": "move",
+      "do": "pick",
+      "slot": 2,
+      "item": 0
+    },
+    {
+      "action": "move",
+      "do": "pick",
+      "slot": 3,
+      "item": 1
+    },
+    {
+      "action": "move",
+      "do": "drop",
+      "slot": 0
+    }
+  ],
+  "smoke_steps": 300
+}

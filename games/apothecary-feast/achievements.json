@@ -1,0 +1,65 @@
+{
+  "game": "apothecary-feast",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Supper",
+      "description": "Solve your first feast."
+    },
+    {
+      "id": "five_solves",
+      "label": "Warm Table",
+      "description": "Solve 5 feasts."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Season of Suppers",
+      "description": "Solve every feast in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Half the Year",
+      "description": "Solve 10 feasts."
+    },
+    {
+      "id": "all_solved",
+      "label": "Keeper of the Table",
+      "description": "Solve all 20 feasts."
+    },
+    {
+      "id": "own_hands",
+      "label": "Knows Every Guest",
+      "description": "Solve 5 feasts without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one feast."
+    },
+    {
+      "id": "best_one",
+      "label": "Seconds All Round",
+      "description": "Solve one feast with the table as happy as it can be."
+    },
+    {
+      "id": "best_ten",
+      "label": "The Talk of the Town",
+      "description": "Solve 10 feasts with the table as happy as it can be."
+    },
+    {
+      "id": "best_all",
+      "label": "Feasts to Remember",
+      "description": "Solve every feast with the table as happy as it can be."
+    },
+    {
+      "id": "every_chapter",
+      "label": "A Guest at Every Table",
+      "description": "Plan a feast in every chapter."
+    },
+    {
+      "id": "honour",
+      "label": "Seat of Honour",
+      "description": "Plan 3 feasts with a guest of honour."
+    }
+  ]
+}
