@@ -78,3 +78,18 @@ def test_each_section_gives_a_specialisation():
     every = [level["id"] for level in doors()]
     assert rules.specialisations(every) == [c["title"] for c in levels.CHAPTERS]
     assert rules.specialisations(every[:5]) == ["Pump Gallery"] and rules.specialisations(every[:4]) == []
+
+
+def test_the_hint_names_the_plate_that_is_still_wrong():
+    level = next(lv for lv in doors() if lv["kind"] == "sequence" and lv["solution"][0] != lv["solution"][1])
+    work = dict(rules.start(level), dials=[level["solution"][0], level["terms"][-1]])
+    hint = rules.hint(level, work)
+    assert hint["marks"] == {"dial": 1}
+    assert hint["hint"] == "The plate after that is %d." % level["solution"][1]
+
+
+def test_a_lock_set_right_but_not_tried_suggests_trying_the_door():
+    for level in doors():
+        if level["kind"] != "lamps":
+            work = dict(rules.start(level), dials=list(level["solution"]))
+            assert rules.hint(level, work)["hint"] == "Everything is set right. Press Try the door.", level["id"]
