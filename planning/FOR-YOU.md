@@ -761,3 +761,15 @@ Recommended: yes. It is the same line six other games already have and changes n
 ### HQ20. A Python process from 8 October (`drive.py pc.html highdef light`, process 98012) has been using a full processor core ever since. May I stop it?
 
 Recommended: yes, unless you started it on purpose. It looks like a leftover browser-test script.
+
+### HQ21. When a signed-in player has newer progress on this device than in their account, loading still brings in the older account save (a copy of the newer one is kept to restore). Should the newer one win instead?
+
+Recommended: yes, keep whichever is newer and say which one was loaded.
+
+### HQ22. In some games (Zero-G Shift for one), pressing New Game and then reloading brings the old progress back. Should New Game stay new after a reload?
+
+Recommended: yes, and keep a copy of the old progress that can be restored.
+
+### HQ23. Signing out or switching accounts leaves the progress and save code in the browser, so the next person on that computer could continue or save it. Should signing out clear them?
+
+Recommended: yes, ask first and clear both, which protects shared computers.
