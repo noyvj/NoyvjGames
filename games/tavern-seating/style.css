@@ -1,0 +1,22 @@
+/* The Long Table: the shared dark-forest look (shared/workshop.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+.ends { display: flex; justify-content: space-between; gap: 0.3rem; font-size: 0.8rem; color: var(--ws-muted); }
+.end-note { text-align: center; }
+.long-table { display: grid; grid-template-columns: repeat(var(--per-side), minmax(0, 1fr)); gap: 3px; margin: 0.3rem 0 0.6rem; }
+.long-table.with-heads { grid-template-columns: repeat(calc(var(--per-side) + 2), minmax(0, 1fr)); }
+.long-table button.seat { min-width: 0; min-height: 48px; padding: 0.2rem 0.1rem; font-weight: 700; font-size: 0.9rem; overflow-wrap: anywhere; }
+.long-table button.seat.empty { border-style: dashed; color: var(--ws-muted); }
+.tabletop { grid-row: 2; height: 2.4rem; border-radius: 0.4rem; background: repeating-linear-gradient(90deg, #7a5431, #7a5431 2.6rem, #5e3f23 2.6rem, #5e3f23 2.75rem); }
+button.seat.mark, .guests button.mark { outline: 3px dashed var(--ws-accent); outline-offset: -3px; }
+.guests { display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: 0.3rem; margin: 0.5rem 0; }
+.guests button { display: flex; flex-direction: column; align-items: flex-start; text-align: left; line-height: 1.25; }
+.guests button span { font-size: 0.78rem; color: var(--ws-muted); }
+.guests button.placed { opacity: 0.7; }
+.guests button[aria-pressed="true"] { border: 3px solid var(--ws-accent); opacity: 1; }
+.notes-heading { margin: 0.5rem 0 0.25rem; font-size: 1.05rem; }
+.notes { list-style: none; margin: 0 0 0.5rem; padding: 0; }
+.notes li { padding: 0.3rem 0; border-bottom: 1px solid var(--ws-line); }
+.note-state { display: inline-block; min-width: 5rem; font-size: 0.85rem; color: var(--ws-muted); }
+.notes li.kept .note-state { color: var(--ws-good); font-weight: 700; }
+.notes li.broken .note-state { color: var(--ws-bad); font-weight: 700; }

@@ -1,0 +1,65 @@
+{
+  "game": "tavern-seating",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Supper",
+      "description": "Solve your first table."
+    },
+    {
+      "id": "five_solves",
+      "label": "Good Host",
+      "description": "Solve 5 tables."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Full Week",
+      "description": "Solve every table in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Well Known Here",
+      "description": "Solve 10 tables."
+    },
+    {
+      "id": "all_solved",
+      "label": "Keeper of the Long Table",
+      "description": "Solve all 20 tables."
+    },
+    {
+      "id": "own_hands",
+      "label": "Reads a Room",
+      "description": "Solve 5 tables without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one table."
+    },
+    {
+      "id": "best_one",
+      "label": "Not One Sour Face",
+      "description": "Solve one table with the happiest seating."
+    },
+    {
+      "id": "best_ten",
+      "label": "Warm Room",
+      "description": "Solve 10 tables with the happiest seating."
+    },
+    {
+      "id": "best_all",
+      "label": "The Happiest House",
+      "description": "Solve every table with the happiest seating."
+    },
+    {
+      "id": "every_chapter",
+      "label": "Every Night Served",
+      "description": "Seat a table in every chapter."
+    },
+    {
+      "id": "two_chapters",
+      "label": "Two Weeks Seated",
+      "description": "Finish every table in two chapters."
+    }
+  ]
+}
