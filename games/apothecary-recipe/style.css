@@ -1,0 +1,21 @@
+/* Taste Pot: the shared dark-forest look (shared/workshop.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+.gauges, .jars { list-style: none; margin: 0 0 0.75rem; padding: 0; }
+.gauges li { display: grid; grid-template-columns: 4.5rem 1fr 6rem; align-items: center; gap: 0.5rem; padding: 0.2rem 0; }
+.gauge-name { font-weight: 700; text-transform: capitalize; }
+.gauge-bar { position: relative; display: block; height: 0.9rem; background: var(--ws-cell); border: 1px solid var(--ws-cell-line); border-radius: 0.45rem; overflow: hidden; }
+.gauge-fill { position: absolute; top: 0; bottom: 0; left: 0; background: var(--ws-muted); }
+.gauges li.ok .gauge-fill { background: var(--ws-good); }
+.gauge-mark { position: absolute; top: 0; bottom: 0; border: 2px solid var(--ws-accent); background: repeating-linear-gradient(45deg, transparent 0 3px, var(--ws-accent) 3px 5px); min-width: 4px; }
+.gauge-words { font-variant-numeric: tabular-nums; font-size: 0.9rem; }
+.jars li { border: 1px solid var(--ws-line); border-radius: 0.5rem; padding: 0.5rem; margin-bottom: 0.5rem; background: var(--ws-surface-2); }
+.jars li.mark { outline: 3px dashed var(--ws-accent); }
+.jar-head { margin: 0 0 0.35rem; }
+.jar-head strong { text-transform: capitalize; }
+.jar-row { display: grid; grid-template-columns: 2.9rem 1fr 2.9rem 1.8rem; align-items: center; gap: 0.5rem; }
+.jar-row button.step { min-width: 44px; min-height: 44px; font-size: 1.3rem; padding: 0; }
+.jar-row input[type="range"] { width: 100%; min-width: 0; min-height: 44px; accent-color: var(--ws-accent); }
+.count { font-size: 1.25rem; font-weight: 700; text-align: center; }
+.blends h3 { margin: 0.5rem 0 0.25rem; font-size: 1rem; }
+.blends li.on { color: var(--ws-accent); font-weight: 700; }
