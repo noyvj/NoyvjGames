@@ -1,0 +1,19 @@
+/* Feast Plan: the shared dark-forest look (shared/workshop.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+.guests { list-style: none; margin: 0 0 0.5rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.4rem; }
+.guests li { display: flex; flex-direction: column; gap: 0.1rem; padding: 0.45rem 0.55rem; border: 2px solid var(--ws-line); border-radius: 0.5rem; background: var(--ws-surface-2); font-size: 0.9rem; }
+.guests li.happy { border-color: var(--ws-good); }
+.guests li.upset { border-color: var(--ws-bad); border-style: dashed; }
+.guest-mood { font-weight: 700; }
+.course h3, .rules-heading { margin: 0.6rem 0 0.3rem; font-size: 1.05rem; }
+.dishes { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.4rem; }
+.dishes button { display: flex; flex-direction: column; align-items: flex-start; min-height: 44px; padding: 0.45rem 0.55rem; text-align: left; }
+.dishes button span { font-size: 0.85rem; }
+.dishes button[aria-pressed="true"] { border: 3px solid var(--ws-accent); background: var(--ws-surface-2); }
+.dishes button.mark { outline: 3px dashed var(--ws-accent); outline-offset: -3px; }
+.feast-rules { list-style: none; margin: 0 0 0.5rem; padding: 0; }
+.feast-rules li { padding: 0.3rem 0; border-bottom: 1px solid var(--ws-line); }
+.rule-state { display: inline-block; min-width: 4.5rem; font-size: 0.85rem; color: var(--ws-muted); }
+.feast-rules li.kept .rule-state { color: var(--ws-good); font-weight: 700; }
+.feast-rules li.broken .rule-state { color: var(--ws-bad); font-weight: 700; }
