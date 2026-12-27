@@ -5,6 +5,7 @@
  *
  *   R4-PW-9   your account rank
  *   R4-PW-10  the lifetime counter
+ *   R4-PW-24  the switch for the hub's host voice
  *   R4-PW-27  people helped, counted from the care, relief and rescue games (shared/pw-care.js)
  *   R4-PW-16  completion perks: a pin for each game you are half way or all the way through, and card frames
  *
@@ -133,6 +134,22 @@
     model.games.filter((g) => g.helped).forEach((g) => list.appendChild(el("li", {}, `${g.name}: ${fmt(g.helped)} ${window.NoyvjCare.RULES[g.slug].label}`)));
     if (list.children.length) body.appendChild(list);
     else body.appendChild(el("p", {}, "Nothing yet. Food Bank, Station Medic, Fog Rescue, the repair shop and others count here as you play."));
+  });
+
+  // ---- R4-PW-24: the host --------------------------------------------------------------------------------------------
+
+  let hostTurn = 0;
+  section("host", "The host", (body, model) => {
+    body.appendChild(el("p", {}, "An optional voice on the hub that makes dry remarks about your totals. Off unless you switch it on. It never comments on you, only on the numbers."));
+    const row = el("label", { class: "corner-check" });
+    const box = el("input", { type: "checkbox", id: "corner-host-on" });
+    box.checked = window.NoyvjHost.on();
+    const sample = el("p", { id: "corner-host-line" });
+    const say = () => { sample.textContent = box.checked ? window.NoyvjHost.line(model, hostTurn) : ""; };
+    box.addEventListener("change", () => { window.NoyvjHost.setOn(box.checked); hostTurn += 1; say(); });
+    row.append(box, el("span", {}, "Let the host talk"));
+    say();
+    body.append(row, sample);
   });
 
   // ---- R4-PW-16: completion perks ----------------------------------------------------------------------------------

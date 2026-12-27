@@ -159,6 +159,7 @@ const PRECACHE_URLS = [
   "shared/info-footer.js",
   "shared/site-extras.js",
   "shared/pw-core.js",
+  "shared/pw-host.js",
   "shared/pw-game.js",
   "shared/pw-session.js",
   "shared/pw-goals.js",

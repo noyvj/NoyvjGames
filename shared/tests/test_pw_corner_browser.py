@@ -51,3 +51,17 @@ def test_finishing_games_unlocks_pins_and_frames(harness):
     card = h.page.evaluate("(() => { const c = NoyvjPW.notice('t', {heading: 'Hi'}); return [c.dataset.frame, c.querySelector('.noyvj-pw-pin').textContent]; })()")
     assert card == ["gold", "S"]
     assert not h.errors
+
+
+def test_the_host_is_off_until_chosen_and_keeps_to_the_numbers(harness):
+    h = open_corner(harness)
+    assert h.page.inner_text("#corner-host-line") == ""
+    words = h.page.evaluate("NoyvjHost.BANDS.flatMap(b => b.lines).join(' ').toLowerCase()")
+    for banned in ("kill", "die", "death", "sad", "lonely", "depress", "sleep", "therapy", "worthless", "alone"):
+        assert not __import__("re").search(rf"\b{banned}\w*", words), banned
+    h.page.check("#corner-host-on")
+    assert h.page.inner_text("#corner-host-line")
+    h.goto("/index.html")
+    h.page.wait_for_selector("#pw-host-line")
+    h.page.click("#pw-hub .pw-host .pw-quiet")
+    assert h.page.query_selector("#pw-host-line") is None and not h.errors

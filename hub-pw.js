@@ -3,6 +3,7 @@
  * #pw-hub with small optional things, each with its own off switch (here or on corner.html, localStorage
  * "noyvj-extras:pw-*"):
  *   comfort   R4-PW-20: on a first visit, four ticks (text size, motion, contrast, simple words) for every game
+ *   host      R4-PW-24: the optional dry-voiced host (shared/pw-host.js; off until chosen on corner.html)
  *   greeting  R4-PW-18: a friendly line by the time of day, never about how often or how long you play
  *   shelf     R4-PW-17: the low-energy shelf, one row of games you can play half asleep
  *   picks     R4-PW-7: a three-stop route for a long night (one calm, one thinking, one building)
@@ -33,7 +34,7 @@
 
   const host = () => document.getElementById("pw-hub");
   const sections = {};
-  const ORDER = ["comfort", "greeting", "picks", "shelf"];
+  const ORDER = ["comfort", "greeting", "host", "picks", "shelf"];
 
   // The kinds of stop on a long-night route. A game only counts if the lobby lists it.
   const THINKING = ["signal", "lexis", "logic-gates", "rule-finder", "mirror-lab", "picture-grid", "constellations",
@@ -205,9 +206,26 @@
     place("comfort", section);
   }
 
+  let hostTurn = 0;
+
+  function host_() {
+    const voice = window.NoyvjHost;
+    if (!voice || !voice.on()) return place("host", null);
+    const totals = pw.totals();
+    const section = pw.el("div", { class: "pw-host" });
+    const text = pw.el("p", { id: "pw-host-line" }, voice.line(totals, hostTurn));
+    const another = pw.el("button", { type: "button" }, "Another remark");
+    another.addEventListener("click", () => { hostTurn += 1; text.textContent = voice.line(totals, hostTurn); });
+    const mute = pw.el("button", { type: "button", class: "pw-quiet" }, "Mute the host");
+    mute.addEventListener("click", () => { voice.setOn(false); host_(); });
+    section.append(pw.el("strong", {}, "Host"), text, another, mute);
+    place("host", section);
+  }
+
   function render() {
     comfort();
     greeting();
+    host_();
     picks();
     shelf();
   }
