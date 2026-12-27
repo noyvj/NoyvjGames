@@ -126,9 +126,21 @@
     function setOpen(open) {
       panel.hidden = !open;
       backdrop.style.display = open ? "block" : "none";
+      // R4-XG-16: a search box over every help panel (shared/help-search.js, when the page has it).
+      if (open && window.NoyvjHelpSearch) {
+        window.NoyvjHelpSearch.mount(panel, function () { setOpen(false); }).focus();
+      }
     }
     backdrop.addEventListener("click", function () {
       setOpen(false);
+    });
+    // Esc also closes from the search box, where the shortcuts themselves are paused.
+    panel.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        event.stopPropagation();
+        setOpen(false);
+      }
     });
 
     return { panel: panel, setOpen: setOpen };
