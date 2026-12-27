@@ -42,3 +42,23 @@ def test_no_narrow_touch_targets_in_settings_at_360(base):
             assert narrow == []
         finally:
             browser.close()
+
+
+@pytest.mark.parametrize("page_name,width,height", [("index.html", 360, 740), ("pc.html", 1440, 900), ("pc.html", 1280, 720)])
+def test_a_suggestion_is_brought_into_view(base, page_name, width, height):
+    """The button is under the whole bench and the words were above it, off the screen."""
+    with playwright.sync_playwright() as p:
+        browser, page = open_game(p, base, width, height)
+        try:
+            page.goto(base + page_name + "#play")
+            page.wait_for_function(READY, timeout=90000)
+            skip = page.locator("#tutorial-overlay button", has_text="Skip")
+            if skip.count() and skip.first.is_visible():
+                skip.first.click()
+            page.click("#idle-start-button")
+            page.click("#hint-button")
+            assert page.text_content("#feedback") != ""
+            assert page.evaluate("""() => { const e = document.querySelector('#feedback'), r = e.getBoundingClientRect();
+                return e.contains(document.elementFromPoint(r.x + 20, r.y + 8)); }""")
+        finally:
+            browser.close()

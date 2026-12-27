@@ -167,6 +167,8 @@
       var line = $("feedback");
       setText(line, v.message);
       line.className = "feedback " + (v.ok ? "right" : "wrong");
+      // "Suggestion?" sits under the whole bench and its answer above it: bring the answer to the player.
+      if (A.lastAction === "hint") line.scrollIntoView({ block: "nearest" });
     }
     if (v.refused) {
       if (fx("wobble")) replay($("bench-run").querySelector(".work-left"), "wobble");
