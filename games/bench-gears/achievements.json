@@ -1,0 +1,55 @@
+{
+  "game": "bench-gears",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Mesh",
+      "description": "Solve your first drive."
+    },
+    {
+      "id": "five_solves",
+      "label": "Wheel Hand",
+      "description": "Solve 5 drives."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Full Rack",
+      "description": "Solve every drive in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Half Geared",
+      "description": "Solve 10 drives."
+    },
+    {
+      "id": "all_solved",
+      "label": "Master of Trains",
+      "description": "Solve all 20 drives."
+    },
+    {
+      "id": "own_hands",
+      "label": "By Eye",
+      "description": "Solve 5 drives without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one drive."
+    },
+    {
+      "id": "best_one",
+      "label": "No Spare Wheel",
+      "description": "Solve one drive with the fewest wheels."
+    },
+    {
+      "id": "best_ten",
+      "label": "Ten Tidy Trains",
+      "description": "Solve 10 drives with the fewest wheels."
+    },
+    {
+      "id": "best_all",
+      "label": "Every Tooth Counted",
+      "description": "Solve every drive with the fewest wheels."
+    }
+  ]
+}

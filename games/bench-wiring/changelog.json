@@ -1,0 +1,8 @@
+{
+  "changelog": [
+    {
+      "date": "2026-12-27",
+      "entry": "Wiring Diagram opens: twenty tangled boards to rewire from their schematics, including flat boards where wires may not cross, least-wire results, undo and nothing timed."
+    }
+  ]
+}

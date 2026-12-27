@@ -1,0 +1,55 @@
+{
+  "game": "bench-salvage",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Screw",
+      "description": "Solve your first machine."
+    },
+    {
+      "id": "five_solves",
+      "label": "Steady Hands",
+      "description": "Solve 5 machines."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Full Tray",
+      "description": "Solve every machine in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Half the Scrap",
+      "description": "Solve 10 machines."
+    },
+    {
+      "id": "all_solved",
+      "label": "Master Stripper",
+      "description": "Solve all 20 machines."
+    },
+    {
+      "id": "own_hands",
+      "label": "By Eye",
+      "description": "Solve 5 machines without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one machine."
+    },
+    {
+      "id": "best_one",
+      "label": "No Wasted Motion",
+      "description": "Solve one machine with the fewest moves."
+    },
+    {
+      "id": "best_ten",
+      "label": "Ten Clean Jobs",
+      "description": "Solve 10 machines with the fewest moves."
+    },
+    {
+      "id": "best_all",
+      "label": "Every Move Counted",
+      "description": "Solve every machine with the fewest moves."
+    }
+  ]
+}

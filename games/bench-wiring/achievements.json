@@ -1,0 +1,55 @@
+{
+  "game": "bench-wiring",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Join",
+      "description": "Solve your first board."
+    },
+    {
+      "id": "five_solves",
+      "label": "Tidy Screws",
+      "description": "Solve 5 boards."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Full Crate",
+      "description": "Solve every board in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Half the Looms",
+      "description": "Solve 10 boards."
+    },
+    {
+      "id": "all_solved",
+      "label": "Master Fitter",
+      "description": "Solve all 20 boards."
+    },
+    {
+      "id": "own_hands",
+      "label": "By Eye",
+      "description": "Solve 5 boards without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one board."
+    },
+    {
+      "id": "best_one",
+      "label": "Short and Sweet",
+      "description": "Solve one board with the least wire."
+    },
+    {
+      "id": "best_ten",
+      "label": "Ten Neat Looms",
+      "description": "Solve 10 boards with the least wire."
+    },
+    {
+      "id": "best_all",
+      "label": "Not an Inch Spare",
+      "description": "Solve every board with the least wire."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+/* Strip Down: the shared dark-forest look (shared/workshop.css and bench.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+@import url("../../shared/bench.css");
+[hidden] { display: none !important; }
+.machine { max-width: 22rem; margin: 0 auto; }
+.machine .plate { cursor: pointer; --tone: #c98f52; }
+.machine .tone1 { --tone: #8fb8a4; } .machine .tone2 { --tone: #b7b0d8; } .machine .tone3 { --tone: #e3b978; } .machine .tone4 { --tone: #c97f6a; } .machine .tone5 { --tone: #9fb6cf; }
+.machine .shadow { fill: rgba(0, 0, 0, 0.35); }
+.machine .face { fill: var(--tone); stroke: #2b1b0e; stroke-width: 1.5; }
+.machine .screw { fill: #2b1b0e; }
+.machine .plate text { fill: #1b1006; font-size: 16px; }
+.machine .plate.mark .face { stroke: var(--ws-focus); stroke-width: 5; stroke-dasharray: 8 5; }
+.tray.parts button { flex: 1 1 9rem; align-items: flex-start; text-align: left; line-height: 1.25; }

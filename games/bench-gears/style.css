@@ -1,0 +1,15 @@
+/* Gear Train: the shared dark-forest look (shared/workshop.css and bench.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+@import url("../../shared/bench.css");
+[hidden] { display: none !important; }
+.gear-picture { max-width: 34rem; margin: 0 auto; }
+.gears .wheel { fill: #c98f52; stroke: #2b1b0e; stroke-width: 1; }
+.gears .wheel.coarse { fill: #8fb8a4; }
+.gears .wheel.end { fill: #b7b0d8; }
+.gears .wheel.far { opacity: 0.7; stroke-width: 2; }
+.gears .hub { fill: #2b1b0e; }
+.gears .axle.turn { animation: bench-spin 6s linear infinite; }
+@keyframes bench-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+html[data-reduced-motion="true"] .gears .axle.turn, html[data-effects="off"] .gears .axle.turn, html[data-lite="true"] .gears .axle.turn { animation: none; }
+.train-rows li span:first-child { flex: 1 1 8rem; }
+.tray button { flex: 1 1 8rem; line-height: 1.25; }

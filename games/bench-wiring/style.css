@@ -1,0 +1,23 @@
+/* Wiring Diagram: the shared dark-forest look (shared/workshop.css and bench.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+@import url("../../shared/bench.css");
+[hidden] { display: none !important; }
+.board-face { position: relative; margin: 0 auto; }
+.board-face .body { fill: var(--ws-cell); stroke: var(--ws-line); stroke-width: 2; }
+.board-face .body.battery { fill: var(--ws-surface); stroke: var(--ws-accent); }
+.board-face .sym, .schematic .sym { fill: none; stroke: var(--ws-muted); stroke-width: 2; }
+.board-face .label text { fill: var(--ws-muted); font-size: 11px; }
+.board-face .dot, .schematic .dot { fill: var(--ws-text); }
+.board-face .wire { fill: none; stroke: var(--ws-accent); stroke-width: 5; stroke-linecap: round; }
+.board-face .wire.plan { stroke: var(--ws-good); stroke-dasharray: 9 7; }
+.board-face .wire.cut-mark { stroke: var(--ws-bad); stroke-dasharray: 9 7; }
+.board-face button.screw { position: absolute; transform: translate(-50%, -50%); width: 44px; height: 44px; min-width: 0; padding: 0; border-radius: 50%; font-size: 0.75rem; font-weight: 700; background: var(--ws-btn); border-width: 2px; }
+.board-face button.screw[aria-pressed="true"] { background: var(--ws-btn-primary); color: var(--ws-on-primary); }
+.board-face button.screw.mark { outline: 3px dashed var(--ws-good); outline-offset: 2px; }
+.tray.diagram { display: block; }
+.schematic .rail { stroke: var(--ws-accent); stroke-width: 3; }
+.schematic .rail.r1 { stroke: #8fb8a4; } .schematic .rail.r2 { stroke: #b7b0d8; } .schematic .rail.r3 { stroke: #c97f6a; }
+.schematic .lead { fill: none; stroke: var(--ws-text); stroke-width: 1.5; }
+.schematic .pin-name { fill: var(--ws-muted); font-size: 11px; }
+.net-words summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+html[data-layout="pc"] .board-face { max-width: calc((100vh - 390px) * var(--ratio)) !important; min-width: 16rem; }

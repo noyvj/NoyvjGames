@@ -1,0 +1,123 @@
+{
+  "name": "Gear Train",
+  "working_title": true,
+  "blurb": "Choose, order and flip wheels so the output turns at the asked speed and direction. 20 drives, fewest wheels for a best result, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#f2bb66",
+  "bg": [
+    "#14241c",
+    "#06100c"
+  ],
+  "status": "All folder milestones complete: choose, order and flip wheels so the output turns at the asked speed and direction (20 drives in five chapters including two pitches and a tooth limit, each with a proved fewest-wheel train, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "level",
+      "id": "a2"
+    },
+    {
+      "action": "level",
+      "id": "b3"
+    },
+    {
+      "action": "level",
+      "id": "c4"
+    },
+    {
+      "action": "level",
+      "id": "d2"
+    },
+    {
+      "action": "level",
+      "id": "e4"
+    },
+    {
+      "action": "move",
+      "do": "add",
+      "wheel": 0
+    },
+    {
+      "action": "move",
+      "do": "add",
+      "wheel": 1
+    },
+    {
+      "action": "move",
+      "do": "add",
+      "wheel": 2
+    },
+    {
+      "action": "move",
+      "do": "add",
+      "wheel": 3
+    },
+    {
+      "action": "move",
+      "do": "add",
+      "wheel": 4
+    },
+    {
+      "action": "move",
+      "do": "add",
+      "wheel": 5
+    },
+    {
+      "action": "move",
+      "do": "add",
+      "wheel": 6
+    },
+    {
+      "action": "move",
+      "do": "flip",
+      "at": 0
+    },
+    {
+      "action": "move",
+      "do": "flip",
+      "at": 1
+    },
+    {
+      "action": "move",
+      "do": "remove",
+      "at": 0
+    },
+    {
+      "action": "move",
+      "do": "remove",
+      "at": 1
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    }
+  ],
+  "smoke_steps": 300
+}

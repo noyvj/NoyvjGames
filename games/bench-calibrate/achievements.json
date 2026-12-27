@@ -1,0 +1,55 @@
+{
+  "game": "bench-calibrate",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Reading",
+      "description": "Solve your first instrument."
+    },
+    {
+      "id": "five_solves",
+      "label": "Fine Fingers",
+      "description": "Solve 5 instruments."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Full Panel",
+      "description": "Solve every instrument in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Half Calibrated",
+      "description": "Solve 10 instruments."
+    },
+    {
+      "id": "all_solved",
+      "label": "Master Calibrator",
+      "description": "Solve all 20 instruments."
+    },
+    {
+      "id": "own_hands",
+      "label": "By Eye",
+      "description": "Solve 5 instruments without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one instrument."
+    },
+    {
+      "id": "best_one",
+      "label": "Not a Click Wasted",
+      "description": "Solve one instrument with the fewest clicks."
+    },
+    {
+      "id": "best_ten",
+      "label": "Ten Clean Settings",
+      "description": "Solve 10 instruments with the fewest clicks."
+    },
+    {
+      "id": "best_all",
+      "label": "Every Click Counted",
+      "description": "Solve every instrument with the fewest clicks."
+    }
+  ]
+}

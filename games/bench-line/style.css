@@ -1,0 +1,21 @@
+/* Robot Line: the shared dark-forest look (shared/workshop.css and bench.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+@import url("../../shared/bench.css");
+[hidden] { display: none !important; }
+.belt-picture { max-width: 34rem; }
+.belt-picture .band { fill: var(--ws-muted); opacity: 0.6; }
+.belt-picture .roller { fill: none; stroke: var(--ws-muted); stroke-width: 2; }
+.belt-picture .machine { fill: var(--ws-accent); }
+.belt-picture .machine.over { fill: var(--ws-bad); }
+.belt-picture .machine + text { fill: var(--ws-on-primary); }
+.belt-picture .empty { fill: none; stroke: var(--ws-line); stroke-width: 2; stroke-dasharray: 5 4; }
+.belt-picture .product rect { fill: #8fb8a4; stroke: #14241c; }
+.belt-picture .product .eye { fill: #14241c; }
+.stations { list-style: none; margin: 0.4rem 0; padding: 0; display: flex; flex-direction: column; gap: 0.4rem; }
+.station { border: 1px solid var(--ws-line); border-left: 6px solid var(--ws-accent); border-radius: 0.6rem; padding: 0.4rem 0.6rem; }
+.station.over { border-color: var(--ws-bad); }
+.station.suggested-card { outline: 3px dashed var(--ws-accent); }
+.station .chips { margin: 0.25rem 0 0; }
+.station button.early { border: 2px solid var(--ws-bad); }
+.tray.jobs button { flex: 1 1 10rem; text-align: left; line-height: 1.25; }
+.tray.kinds button { flex: 1 1 9rem; line-height: 1.25; }

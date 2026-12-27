@@ -1,0 +1,55 @@
+{
+  "game": "bench-circuit",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Spark",
+      "description": "Solve your first board."
+    },
+    {
+      "id": "five_solves",
+      "label": "Bench Hand",
+      "description": "Solve 5 boards."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Full Drawer",
+      "description": "Solve every board in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Half the Shelf",
+      "description": "Solve 15 boards."
+    },
+    {
+      "id": "all_solved",
+      "label": "Master Wirer",
+      "description": "Solve all 30 boards."
+    },
+    {
+      "id": "own_hands",
+      "label": "By Eye",
+      "description": "Solve 5 boards without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one board."
+    },
+    {
+      "id": "best_one",
+      "label": "Neat Work",
+      "description": "Solve one board with as few parts as the bench plan."
+    },
+    {
+      "id": "best_ten",
+      "label": "Ten Neat Boards",
+      "description": "Solve 10 boards with as few parts as the bench plan."
+    },
+    {
+      "id": "best_all",
+      "label": "Nothing Spare",
+      "description": "Solve every board with as few parts as the bench plan."
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "name": "Robot Line",
+  "working_title": true,
+  "blurb": "Set up stations along a belt and share out the jobs to build a helper robot part by part at the lowest cost. 30 products, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#f2bb66",
+  "bg": [
+    "#14241c",
+    "#06100c"
+  ],
+  "status": "All folder milestones complete: set up stations on a belt and share out jobs to build a helper robot (30 products in five chapters with job order, skills, station prices and a short belt, each with a proved cheapest belt, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "level",
+      "id": "a3"
+    },
+    {
+      "action": "level",
+      "id": "b5"
+    },
+    {
+      "action": "level",
+      "id": "c4"
+    },
+    {
+      "action": "level",
+      "id": "d2"
+    },
+    {
+      "action": "level",
+      "id": "e6"
+    },
+    {
+      "action": "move",
+      "do": "add",
+      "kind": "bench"
+    },
+    {
+      "action": "move",
+      "do": "add",
+      "kind": "long"
+    },
+    {
+      "action": "move",
+      "do": "add",
+      "kind": "press"
+    },
+    {
+      "action": "move",
+      "do": "add",
+      "kind": "arm"
+    },
+    {
+      "action": "move",
+      "do": "add",
+      "kind": "twin"
+    },
+    {
+      "action": "move",
+      "do": "add",
+      "kind": "cell"
+    },
+    {
+      "action": "move",
+      "do": "add",
+      "kind": "post"
+    },
+    {
+      "action": "move",
+      "do": "add",
+      "kind": "mind"
+    },
+    {
+      "action": "move",
+      "do": "add",
+      "kind": "table"
+    },
+    {
+      "action": "move",
+      "do": "assign",
+      "job": "j0",
+      "at": 0
+    },
+    {
+      "action": "move",
+      "do": "assign",
+      "job": "j0",
+      "at": 1
+    },
+    {
+      "action": "move",
+      "do": "assign",
+      "job": "j0",
+      "at": 2
+    },
+    {
+      "action": "move",
+      "do": "assign",
+      "job": "j1",
+      "at": 0
+    },
+    {
+      "action": "move",
+      "do": "assign",
+      "job": "j1",
+      "at": 1
+    },
+    {
+      "action": "move",
+      "do": "assign",
+      "job": "j1",
+      "at": 2
+    },
+    {
+      "action": "move",
+      "do": "assign",
+      "job": "j2",
+      "at": 0
+    },
+    {
+      "action": "move",
+      "do": "assign",
+      "job": "j2",
+      "at": 1
+    },
+    {
+      "action": "move",
+      "do": "assign",
+      "job": "j2",
+      "at": 2
+    },
+    {
+      "action": "move",
+      "do": "assign",
+      "job": "j3",
+      "at": 0
+    },
+    {
+      "action": "move",
+      "do": "assign",
+      "job": "j3",
+      "at": 1
+    },
+    {
+      "action": "move",
+      "do": "assign",
+      "job": "j3",
+      "at": 2
+    },
+    {
+      "action": "move",
+      "do": "assign",
+      "job": "j4",
+      "at": 0
+    },
+    {
+      "action": "move",
+      "do": "assign",
+      "job": "j4",
+      "at": 1
+    },
+    {
+      "action": "move",
+      "do": "assign",
+      "job": "j4",
+      "at": 2
+    },
+    {
+      "action": "move",
+      "do": "assign",
+      "job": "j5",
+      "at": 0
+    },
+    {
+      "action": "move",
+      "do": "assign",
+      "job": "j5",
+      "at": 1
+    },
+    {
+      "action": "move",
+      "do": "assign",
+      "job": "j5",
+      "at": 2
+    },
+    {
+      "action": "move",
+      "do": "assign",
+      "job": "j6",
+      "at": 0
+    },
+    {
+      "action": "move",
+      "do": "assign",
+      "job": "j6",
+      "at": 1
+    },
+    {
+      "action": "move",
+      "do": "assign",
+      "job": "j6",
+      "at": 2
+    },
+    {
+      "action": "move",
+      "do": "assign",
+      "job": "j7",
+      "at": 0
+    },
+    {
+      "action": "move",
+      "do": "assign",
+      "job": "j7",
+      "at": 1
+    },
+    {
+      "action": "move",
+      "do": "assign",
+      "job": "j7",
+      "at": 2
+    },
+    {
+      "action": "move",
+      "do": "unassign",
+      "job": "j0"
+    },
+    {
+      "action": "move",
+      "do": "shift",
+      "at": 0,
+      "by": 1
+    },
+    {
+      "action": "move",
+      "do": "remove",
+      "at": 1
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    }
+  ],
+  "smoke_steps": 300
+}

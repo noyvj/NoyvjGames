@@ -1,0 +1,60 @@
+{
+  "game": "bench-line",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Off the Line",
+      "description": "Solve your first product."
+    },
+    {
+      "id": "five_solves",
+      "label": "Line Hand",
+      "description": "Solve 5 products."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Full Shift",
+      "description": "Solve every product in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Half a Robot",
+      "description": "Solve 15 products."
+    },
+    {
+      "id": "all_solved",
+      "label": "Master of the Line",
+      "description": "Solve all 30 products."
+    },
+    {
+      "id": "own_hands",
+      "label": "By Eye",
+      "description": "Solve 5 products without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one product."
+    },
+    {
+      "id": "best_one",
+      "label": "Lean Line",
+      "description": "Solve one product at the lowest cost."
+    },
+    {
+      "id": "best_ten",
+      "label": "Ten Lean Lines",
+      "description": "Solve 10 products at the lowest cost."
+    },
+    {
+      "id": "best_all",
+      "label": "Not a Coin Spare",
+      "description": "Solve every product at the lowest cost."
+    },
+    {
+      "id": "helper",
+      "label": "It Walks",
+      "description": "Finish the first walking helper."
+    }
+  ]
+}

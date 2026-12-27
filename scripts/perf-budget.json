@@ -67,6 +67,42 @@
    "pyodide_ms": 3564,
    "total_kb": 6170.2
   },
+  "bench-calibrate": {
+   "first_interactive_ms": 3650,
+   "own_kb": 732.8,
+   "pyodide_ms": 3623,
+   "total_kb": 6173.2
+  },
+  "bench-circuit": {
+   "first_interactive_ms": 3915,
+   "own_kb": 749.1,
+   "pyodide_ms": 3888,
+   "total_kb": 6189.5
+  },
+  "bench-gears": {
+   "first_interactive_ms": 3986,
+   "own_kb": 735.0,
+   "pyodide_ms": 3983,
+   "total_kb": 6175.5
+  },
+  "bench-line": {
+   "first_interactive_ms": 3680,
+   "own_kb": 763.4,
+   "pyodide_ms": 3674,
+   "total_kb": 6203.9
+  },
+  "bench-salvage": {
+   "first_interactive_ms": 4185,
+   "own_kb": 741.2,
+   "pyodide_ms": 4167,
+   "total_kb": 6181.7
+  },
+  "bench-wiring": {
+   "first_interactive_ms": 4856,
+   "own_kb": 742.0,
+   "pyodide_ms": 4829,
+   "total_kb": 6182.3
+  },
   "binary-bakery": {
    "first_interactive_ms": 4353,
    "own_kb": 592.0,
