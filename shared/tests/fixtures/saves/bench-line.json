@@ -1,0 +1,25 @@
+{
+ "current": "d2",
+ "moves": 7,
+ "schema": 1,
+ "work": {
+  "d2": {
+   "belt": [
+    {
+     "jobs": [
+      "j1"
+     ],
+     "kind": "arm"
+    }
+   ]
+  },
+  "e6": {
+   "belt": [
+    {
+     "jobs": [],
+     "kind": "arm"
+    }
+   ]
+  }
+ }
+}

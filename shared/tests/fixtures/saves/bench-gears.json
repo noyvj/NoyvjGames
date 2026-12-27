@@ -1,0 +1,27 @@
+{
+ "achievements_earned": [
+  "first_solve",
+  "best_one"
+ ],
+ "best": [
+  "a1"
+ ],
+ "moves": 1,
+ "schema": 1,
+ "solved": [
+  "a1"
+ ],
+ "unaided": [
+  "a1"
+ ],
+ "work": {
+  "a1": {
+   "train": [
+    [
+     2,
+     0
+    ]
+   ]
+  }
+ }
+}

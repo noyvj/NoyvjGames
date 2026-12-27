@@ -1,0 +1,19 @@
+{
+ "achievements_earned": [
+  "second_opinion"
+ ],
+ "current": "d4",
+ "full_hint": true,
+ "moves": 1,
+ "rungs": {
+  "a1": 3
+ },
+ "schema": 1,
+ "work": {
+  "a1": {
+   "out": [
+    "p2"
+   ]
+  }
+ }
+}

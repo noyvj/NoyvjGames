@@ -971,6 +971,36 @@ def engine_game(slug):
             import game as module                    # noqa: PLC0415 -- resolved through that path
             module.handle(json.dumps({"action": "reset"}))
             yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, assembly_line_request
+        elif slug == "bench-circuit":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, bench_circuit_request
+        elif slug == "bench-gears":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, bench_gears_request
+        elif slug == "bench-salvage":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, bench_salvage_request
+        elif slug == "bench-calibrate":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, bench_calibrate_request
+        elif slug == "bench-line":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, bench_line_request
+        elif slug == "bench-wiring":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, bench_wiring_request
         else:
             raise KeyError(slug)
 
@@ -1284,5 +1314,35 @@ def assembly_line_request(rng, last):
 
 FAKE_DOM_GAMES = ["aftermath", "canopy", "champ-de-mots", "continuum", "drift", "grid", "herd", "loop",
                   "sol", "thaw", "tide", "trade-empire"]
-ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine", "zero-g-shift", "slingshot", "radio-decode", "robot-repair-shop", "ai-mistakes", "binary-bakery", "circuit-playground", "last-line", "material-match", "orbit-maths", "overclock", "pattern-match", "query-the-archive", "repair-the-ships-code", "fog-rescue", "water-works", "derelict-garden", "memory-archivist", "anomaly-catalogue", "food-bank", "housing-board", "shared-station", "saboteur-puzzle", "keep-talking", "undersleep", "terminal-logs", "loadout-lab", "glitch-hunter", "space-museum", "the-quiet-program", "night-cameras", "three-sides-of-the-story", "airlock-sorter", "salvage-yard", "workshop-joinery", "workshop-balance", "workshop-cutlist", "workshop-scaffold", "workshop-toolrack", "workshop-floorplan", "sawmill-stack", "sawmill-grain", "sawmill-belt", "sawmill-replant", "sawmill-sharpen", "sawmill-survey", "sonar-archive", "fogwalk", "assembly-line", "mine-veins", "mine-shoring", "mine-cart", "mine-air", "mine-assay", "mine-bunker"]
+def bench_circuit_request(rng, last):
+    """Circuit Bench: one of the requests listed in games/bench-circuit/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'b3'}, {'action': 'level', 'id': 'c2'}, {'action': 'level', 'id': 'd6'}, {'action': 'level', 'id': 'e3'}, {'action': 'level', 'id': 'e6'}, {'action': 'move', 'do': 'place', 'edge': 'h-0-0', 'part': 'wire'}, {'action': 'move', 'do': 'place', 'edge': 'h-0-1', 'part': 'wire'}, {'action': 'move', 'do': 'place', 'edge': 'v-0-0', 'part': 'wire'}, {'action': 'move', 'do': 'place', 'edge': 'v-0-1', 'part': 'wire'}, {'action': 'move', 'do': 'place', 'edge': 'h-1-1', 'part': 'wire'}, {'action': 'move', 'do': 'place', 'edge': 'v-1-0', 'part': 'make-button'}, {'action': 'move', 'do': 'place', 'edge': 'h-2-0', 'part': 'make-dark'}, {'action': 'move', 'do': 'place', 'edge': 'v-2-2', 'part': 'break-button'}, {'action': 'move', 'do': 'place', 'edge': 'h-3-1', 'part': 'make-warm'}, {'action': 'move', 'do': 'place', 'edge': 'v-1-2', 'part': 'break-dark'}, {'action': 'move', 'do': 'take', 'edge': 'h-0-0'}, {'action': 'move', 'do': 'take', 'edge': 'v-0-1'}, {'action': 'difficulty', 'level': 'easy'}]))
+
+
+def bench_gears_request(rng, last):
+    """Gear Train: one of the requests listed in games/bench-gears/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'level', 'id': 'a2'}, {'action': 'level', 'id': 'b3'}, {'action': 'level', 'id': 'c4'}, {'action': 'level', 'id': 'd2'}, {'action': 'level', 'id': 'e4'}, {'action': 'move', 'do': 'add', 'wheel': 0}, {'action': 'move', 'do': 'add', 'wheel': 1}, {'action': 'move', 'do': 'add', 'wheel': 2}, {'action': 'move', 'do': 'add', 'wheel': 3}, {'action': 'move', 'do': 'add', 'wheel': 4}, {'action': 'move', 'do': 'add', 'wheel': 5}, {'action': 'move', 'do': 'add', 'wheel': 6}, {'action': 'move', 'do': 'flip', 'at': 0}, {'action': 'move', 'do': 'flip', 'at': 1}, {'action': 'move', 'do': 'remove', 'at': 0}, {'action': 'move', 'do': 'remove', 'at': 1}, {'action': 'difficulty', 'level': 'easy'}]))
+
+
+def bench_salvage_request(rng, last):
+    """Strip Down: one of the requests listed in games/bench-salvage/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'b2'}, {'action': 'level', 'id': 'c3'}, {'action': 'level', 'id': 'd4'}, {'action': 'level', 'id': 'e4'}, {'action': 'move', 'do': 'pull', 'part': 'p0'}, {'action': 'move', 'do': 'pull', 'part': 'p1'}, {'action': 'move', 'do': 'pull', 'part': 'p2'}, {'action': 'move', 'do': 'pull', 'part': 'p3'}, {'action': 'move', 'do': 'pull', 'part': 'p4'}, {'action': 'move', 'do': 'pull', 'part': 'p5'}, {'action': 'move', 'do': 'pull', 'part': 'p6'}, {'action': 'move', 'do': 'pull', 'part': 'p7'}, {'action': 'move', 'do': 'pull', 'part': 'p8'}, {'action': 'move', 'do': 'pull', 'part': 'p9'}, {'action': 'move', 'do': 'pull', 'part': 'p10'}, {'action': 'move', 'do': 'pull', 'part': 'p11'}, {'action': 'difficulty', 'level': 'easy'}]))
+
+
+def bench_calibrate_request(rng, last):
+    """Calibration Bench: one of the requests listed in games/bench-calibrate/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'level', 'id': 'a2'}, {'action': 'level', 'id': 'b3'}, {'action': 'level', 'id': 'c1'}, {'action': 'level', 'id': 'd4'}, {'action': 'level', 'id': 'e2'}, {'action': 'move', 'do': 'turn', 'knob': 0, 'by': 1}, {'action': 'move', 'do': 'turn', 'knob': 0, 'by': -1}, {'action': 'move', 'do': 'turn', 'knob': 1, 'by': 1}, {'action': 'move', 'do': 'turn', 'knob': 1, 'by': -1}, {'action': 'move', 'do': 'turn', 'knob': 2, 'by': 1}, {'action': 'move', 'do': 'turn', 'knob': 2, 'by': -1}, {'action': 'move', 'do': 'turn', 'knob': 3, 'by': 1}, {'action': 'move', 'do': 'turn', 'knob': 3, 'by': -1}, {'action': 'difficulty', 'level': 'easy'}]))
+
+
+def bench_line_request(rng, last):
+    """Robot Line: one of the requests listed in games/bench-line/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'level', 'id': 'a3'}, {'action': 'level', 'id': 'b5'}, {'action': 'level', 'id': 'c4'}, {'action': 'level', 'id': 'd2'}, {'action': 'level', 'id': 'e6'}, {'action': 'move', 'do': 'add', 'kind': 'bench'}, {'action': 'move', 'do': 'add', 'kind': 'long'}, {'action': 'move', 'do': 'add', 'kind': 'press'}, {'action': 'move', 'do': 'add', 'kind': 'arm'}, {'action': 'move', 'do': 'add', 'kind': 'twin'}, {'action': 'move', 'do': 'add', 'kind': 'cell'}, {'action': 'move', 'do': 'add', 'kind': 'post'}, {'action': 'move', 'do': 'add', 'kind': 'mind'}, {'action': 'move', 'do': 'add', 'kind': 'table'}, {'action': 'move', 'do': 'assign', 'job': 'j0', 'at': 0}, {'action': 'move', 'do': 'assign', 'job': 'j0', 'at': 1}, {'action': 'move', 'do': 'assign', 'job': 'j0', 'at': 2}, {'action': 'move', 'do': 'assign', 'job': 'j1', 'at': 0}, {'action': 'move', 'do': 'assign', 'job': 'j1', 'at': 1}, {'action': 'move', 'do': 'assign', 'job': 'j1', 'at': 2}, {'action': 'move', 'do': 'assign', 'job': 'j2', 'at': 0}, {'action': 'move', 'do': 'assign', 'job': 'j2', 'at': 1}, {'action': 'move', 'do': 'assign', 'job': 'j2', 'at': 2}, {'action': 'move', 'do': 'assign', 'job': 'j3', 'at': 0}, {'action': 'move', 'do': 'assign', 'job': 'j3', 'at': 1}, {'action': 'move', 'do': 'assign', 'job': 'j3', 'at': 2}, {'action': 'move', 'do': 'assign', 'job': 'j4', 'at': 0}, {'action': 'move', 'do': 'assign', 'job': 'j4', 'at': 1}, {'action': 'move', 'do': 'assign', 'job': 'j4', 'at': 2}, {'action': 'move', 'do': 'assign', 'job': 'j5', 'at': 0}, {'action': 'move', 'do': 'assign', 'job': 'j5', 'at': 1}, {'action': 'move', 'do': 'assign', 'job': 'j5', 'at': 2}, {'action': 'move', 'do': 'assign', 'job': 'j6', 'at': 0}, {'action': 'move', 'do': 'assign', 'job': 'j6', 'at': 1}, {'action': 'move', 'do': 'assign', 'job': 'j6', 'at': 2}, {'action': 'move', 'do': 'assign', 'job': 'j7', 'at': 0}, {'action': 'move', 'do': 'assign', 'job': 'j7', 'at': 1}, {'action': 'move', 'do': 'assign', 'job': 'j7', 'at': 2}, {'action': 'move', 'do': 'unassign', 'job': 'j0'}, {'action': 'move', 'do': 'shift', 'at': 0, 'by': 1}, {'action': 'move', 'do': 'remove', 'at': 1}, {'action': 'difficulty', 'level': 'easy'}]))
+
+
+def bench_wiring_request(rng, last):
+    """Wiring Diagram: one of the requests listed in games/bench-wiring/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'b3'}, {'action': 'level', 'id': 'c2'}, {'action': 'level', 'id': 'd3'}, {'action': 'level', 'id': 'e4'}, {'action': 'move', 'do': 'wire', 'a': 'B1:0', 'b': 'B1:1'}, {'action': 'move', 'do': 'wire', 'a': 'B1:0', 'b': 'S1:1'}, {'action': 'move', 'do': 'wire', 'a': 'B1:0', 'b': 'L1:1'}, {'action': 'move', 'do': 'wire', 'a': 'B1:0', 'b': 'M1:1'}, {'action': 'move', 'do': 'wire', 'a': 'B1:1', 'b': 'S1:1'}, {'action': 'move', 'do': 'wire', 'a': 'B1:1', 'b': 'L1:1'}, {'action': 'move', 'do': 'wire', 'a': 'B1:1', 'b': 'M1:1'}, {'action': 'move', 'do': 'wire', 'a': 'S1:0', 'b': 'L1:0'}, {'action': 'move', 'do': 'wire', 'a': 'S1:0', 'b': 'M1:0'}, {'action': 'move', 'do': 'wire', 'a': 'S1:1', 'b': 'L1:0'}, {'action': 'move', 'do': 'wire', 'a': 'S1:1', 'b': 'M1:0'}, {'action': 'move', 'do': 'wire', 'a': 'L1:0', 'b': 'L1:1'}, {'action': 'move', 'do': 'wire', 'a': 'L1:0', 'b': 'M1:1'}, {'action': 'move', 'do': 'wire', 'a': 'L1:1', 'b': 'M1:1'}, {'action': 'move', 'do': 'cut', 'a': 'B1:0', 'b': 'B1:1'}, {'action': 'move', 'do': 'cut', 'a': 'B1:0', 'b': 'M1:0'}, {'action': 'move', 'do': 'cut', 'a': 'B1:1', 'b': 'L1:1'}, {'action': 'move', 'do': 'cut', 'a': 'S1:0', 'b': 'L1:1'}, {'action': 'move', 'do': 'cut', 'a': 'S1:1', 'b': 'M1:0'}, {'action': 'move', 'do': 'cut', 'a': 'L1:1', 'b': 'M1:0'}, {'action': 'difficulty', 'level': 'easy'}]))
+
+
+ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine", "zero-g-shift", "slingshot", "radio-decode", "robot-repair-shop", "ai-mistakes", "binary-bakery", "circuit-playground", "last-line", "material-match", "orbit-maths", "overclock", "pattern-match", "query-the-archive", "repair-the-ships-code", "fog-rescue", "water-works", "derelict-garden", "memory-archivist", "anomaly-catalogue", "food-bank", "housing-board", "shared-station", "saboteur-puzzle", "keep-talking", "undersleep", "terminal-logs", "loadout-lab", "glitch-hunter", "space-museum", "the-quiet-program", "night-cameras", "three-sides-of-the-story", "airlock-sorter", "salvage-yard", "workshop-joinery", "workshop-balance", "workshop-cutlist", "workshop-scaffold", "workshop-toolrack", "workshop-floorplan", "sawmill-stack", "sawmill-grain", "sawmill-belt", "sawmill-replant", "sawmill-sharpen", "sawmill-survey", "sonar-archive", "fogwalk", "assembly-line", "mine-veins", "mine-shoring", "mine-cart", "mine-air", "mine-assay", "mine-bunker", "bench-circuit", "bench-gears", "bench-salvage", "bench-calibrate", "bench-line", "bench-wiring"]
 ALL_GAMES = sorted(FAKE_DOM_GAMES + ENGINE_GAMES)
