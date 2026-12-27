@@ -95,20 +95,7 @@
 <link rel="stylesheet" href="../../shared/difficulty.css">
 <!-- AdSense: placeholder client ID until application is approved -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<!--
-  Phase 5 (see CLAUDE.md's "Core system 7"): the low-poly/cartoonish 3D
-  rendering layer. This is the hub's first third-party JS library beyond
-  Pyodide itself -- pinned to an exact version, same discipline pyodide.js
-  above already follows, loaded from jsdelivr the same CDN pyodide already
-  uses. r128 is the last well-known release line to still ship a classic
-  global UMD build (window.THREE) rather than requiring an ES-module
-  import map, which keeps this consistent with the rest of the hub's
-  "plain <script> tags, no build step, no bundler" convention. See
-  render3d.js for what happens if this fails to load or WebGL isn't
-  available -- the 2D UI never depends on it.
--->
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<link rel="preload" href="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js" as="script">
 <script src="../../shared/seed.js"></script>
 <link rel="stylesheet" href="../../shared/skill-tree.css">
 <link rel="stylesheet" href="../../shared/sandbox-mode.css">
@@ -868,6 +855,12 @@
        settings.js has no Python dependency at all, and render3d.js only
        reaches into Pyodide once main() explicitly calls
        ContinuumVisual.init(pyodide) after game.py has booted. -->
+  <!--
+    QA-4: the CDN scripts come after the page, so a slow CDN does not hold up the first paint.
+    Three.js (Phase 5, render3d.js) is pinned to r128, the last line with a classic window.THREE build.
+    The 2D game never depends on it: render3d.js says what happens without it or without WebGL.
+  -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
   <script src="render3d-scenes.js"></script>
   <script src="phone-quality.js"></script>
   <script src="render3d.js"></script>
@@ -899,6 +892,7 @@
   <script src="phone-sleep.js"></script>
   <script src="phone-firstrun.js"></script>
   <script src="phone-flat.js"></script>
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
   <script src="boot.js"></script>
   <!--
     SAVE-BUTTON-INTEGRATION.md: shared save widget, the same drop-in used by

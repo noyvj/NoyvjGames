@@ -188,57 +188,30 @@ function continuumWirePacks(pyodide) {
   if (note) note.addEventListener("toggle", () => { if (note.open) window.continuumNeedPack("real-world", true); });
 }
 
+// The shared Python modules: the info-page widget, the narrative log, the skill-tree rules (the Dynasty tree), the
+// seeded-run module (the daily challenge), the comparison chart (trajectory.py) and the weekly challenge (FY-D6).
+const SHARED_PY = [
+  "../../shared/info_page.py",
+  "../../shared/narrative_log.py",
+  "../../shared/skill_tree.py",
+  "../../shared/seed.py",
+  "../../shared/comparison_chart.py",
+  "../../shared/weekly.py",
+];
+const fetchText = (url) => fetch(url).then((response) => response.text());
+
 async function main() {
+  // QA-4: every file is asked for at once, while Pyodide downloads.
+  const names = ENGINE_MODULES.concat(SHARED_PY.map((url) => url.split("/").pop()));
+  const sources = Promise.all(ENGINE_MODULES.concat(SHARED_PY).map(fetchText));
+  // The catalog and changelog become window globals before game.py runs (ACHIEVEMENTS-SYSTEM-DESIGN.md).
+  const data = Promise.all(["achievements.json", "changelog.json", "game.py"].map(fetchText));
   const pyodide = await loadPyodide();
   window.pyodide = pyodide; // exposed for the shared save widget
-  await Promise.all(ENGINE_MODULES.map(async (name) => {
-    const moduleSource = await (await fetch(name)).text();
-    pyodide.FS.writeFile(name, moduleSource, { encoding: "utf8" });
-  }));
-  // Shared info-page widget (see shared/info_page.py) -- written into
-  // Pyodide's virtual filesystem before game.py runs so `import
-  // info_page` resolves normally, same pattern used by all 8 climate
-  // quartet games (e.g. canopy's boot script).
-  const infoPageSource = await (await fetch("../../shared/info_page.py")).text();
-  pyodide.FS.writeFile("info_page.py", infoPageSource, { encoding: "utf8" });
-  // Shared narrative-log widget (Z11, see shared/narrative_log.py) --
-  // same fetch-then-writeFile pattern as info_page.py above, so both
-  // `log.py` and `game.py`'s own `import narrative_log` resolve
-  // normally. Continuum is this component's reference integration
-  // (its own pre-existing "Chronicle" log was generalized into this
-  // shared module); Thaw and Le Champ de Mots reuse it too.
-  const narrativeLogSource = await (await fetch("../../shared/narrative_log.py")).text();
-  pyodide.FS.writeFile("narrative_log.py", narrativeLogSource, { encoding: "utf8" });
-  // Shared skill-tree rules (shared/skill_tree.py): the Dynasty perk tree (dynasty.py) is validated and
-  // bought through them, the same way Canopy's Seed Vault is.
-  const skillTreeSource = await (await fetch("../../shared/skill_tree.py")).text();
-  pyodide.FS.writeFile("skill_tree.py", skillTreeSource, { encoding: "utf8" });
-  // Shared seeded-run module (shared/seed.py): challengerun.py derives the daily challenge
-  // from the UTC date with it, the same function the JavaScript side (seed.js) uses.
-  const seedSource = await (await fetch("../../shared/seed.py")).text();
-  pyodide.FS.writeFile("seed.py", seedSource, { encoding: "utf8" });
-  // Shared comparison-chart component (Z17, see
-  // shared/comparison_chart.py) -- same fetch-then-writeFile pattern
-  // as info_page.py/narrative_log.py above, so trajectory.py's
-  // `import comparison_chart` resolves normally. Continuum's K13
-  // "your city vs. history" chart (trajectory.py) is one of the
-  // three integrations this shared module was generalized for.
-  const comparisonChartSource = await (await fetch("../../shared/comparison_chart.py")).text();
-  pyodide.FS.writeFile("comparison_chart.py", comparisonChartSource, { encoding: "utf8" });
-  // ACHIEVEMENTS-SYSTEM-DESIGN.md's loading contract: fetch the static
-  // catalog and hand it to Python as a window global *before* game.py
-  // runs, same pattern SOL/Le Champ de Mots use for their own JSON
-  // assets (see those games' game.py `_read_achievements_json()`/
-  // `_read_json_asset()`).
-  const [achievementsJson, changelogJson, code] = await Promise.all([
-    fetch("achievements.json").then((response) => response.text()),
-    fetch("changelog.json").then((response) => response.text()),
-    fetch("game.py").then((response) => response.text()),
-  ]);
+  (await sources).forEach((source, index) => pyodide.FS.writeFile(names[index], source, { encoding: "utf8" }));
+  const [achievementsJson, changelogJson, code] = await data;
   window.ACHIEVEMENTS_JSON = achievementsJson;
   window.CHANGELOG_JSON = changelogJson;
-  // FY-D6: the shared weekly challenge (shared/weekly.py, and shared/weekly.js loaded above).
-  pyodide.FS.writeFile("weekly.py", await (await fetch("../../shared/weekly.py")).text(), { encoding: "utf8" });
   await weeklyReady;
   pyodide.runPython("import importlib; importlib.invalidate_caches()"); // files written just now must all be importable
   await pyodide.runPythonAsync(code);

@@ -80,7 +80,7 @@ The old 264 KB `game.py`, 73 KB `sim.py`, 54 KB `research.py`, 56 KB `render3d.j
 | File | Size | What it holds, and when to ask for it |
 |------|------|---------------------------------------|
 | `continuum_runstate.py` | 8 KB | The live state: every module variable that gets REPLACED while playing (`campaign`, `state`, `tree`, `chronicle`, `sim_speed`, the panel-open flags and status strings ...) plus `LIVE_NAMES`. Ask for it to add a new rebound variable. |
-| `continuum_base.py` | 14 KB | Small things many panels share: the season's effects and report text, the visual-state hook, the season calendar and clock constants, the Desktop-layout check, and the dynasty/rewind/citizen helpers that the archive and the save code also need. Ask for it to change the season report text, the effects, or a shared helper. |
+| `continuum_base.py` | 14 KB | Small things many panels share: the season's effects and report text, the visual-state hook, the season calendar and clock constants, the Desktop-layout check, `add_text(parent, tag, css, text)` (use it for any new line of text), and the dynasty/rewind/citizen helpers that the archive and the save code also need. Ask for it to change the season report text, the effects, or a shared helper. |
 | `continuum_founders.py` | 6 KB | The Founder's Log (notes, play time), the settlement name input, and the Minutes panel. |
 | `continuum_achievements.py` | 15 KB | Achievements: the checks, progress readouts, the earned list, the panel and the unlock toast. |
 | `continuum_clock.py` | 3 KB | The season clock: season length, speed buttons and the clock readout. The tick itself is in continuum_advance. |
@@ -121,7 +121,7 @@ The old 264 KB `game.py`, 73 KB `sim.py`, 54 KB `research.py`, 56 KB `render3d.j
 | File | What it holds |
 |------|---------------|
 | `index.html` | The page markup only (about 67 KB, the one file above the usual limit). Scripts are separate files loaded in the old order. `pc.html` is generated from it, never edit `pc.html`. |
-| `boot.js` | Pyodide boot: `ENGINE_MODULES` (the module list), writes the shared helpers and every module into Pyodide, runs `game.py`, starts the tutorial, mobile HUD, dock, the season clock and the 3D layer. |
+| `boot.js` | Pyodide boot: `ENGINE_MODULES` (the module list) and `SHARED_PY`, fetched while Pyodide loads (the CDN scripts sit at the end of the page, `tests/test_load_order.py`), writes them into Pyodide, runs `game.py`, starts the tutorial, mobile HUD, dock, the season clock and the 3D layer. |
 | `tutorial-steps.js` | The walkthrough text (`CONTINUUM_TUTORIAL_STEPS`). |
 | `render3d-scenes.js` | Three.js building blocks, lighting and one scene builder per era (`ERA_BUILDERS`); exports `window.ContinuumScenes`. Ask for it to change how an era looks. |
 | `render3d.js` | The renderer, camera and presets, drag controls, snapshot, screensaver, 2D/3D toggle and `ContinuumVisual` / `ContinuumScene`. Loaded after `render3d-scenes.js`. |
