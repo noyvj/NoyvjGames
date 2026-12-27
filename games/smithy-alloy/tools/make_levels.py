@@ -1,0 +1,119 @@
+"""Write levels.py. An order has `metals` (names), `pots` ({"name", "w": weight, "want": [[least, most] for each metal]}), `scraps` ({"name",
+"m": [units of each metal]}) and `answer` (the crucible 1 or 2 of each scrap, 0 for the bin) using as few scraps as any way does, found by trying every
+sharing. An order is kept only when few sharings work, at least one scrap is left over and taking the heaviest scrap first does not finish it.
+Run from the game folder: python3 tools/make_levels.py."""
+
+import json
+import random
+import sys
+from pathlib import Path
+
+GAME = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(GAME))
+
+SCRAPS = ["Bent spoon", "Cracked bell", "Old ladle", "Snapped hinge", "Kettle lid", "Door knob", "Broken buckle", "Lamp foot", "Pan handle",
+          "Gate latch", "Coin tray", "Worn tap", "Clock wheel", "Stove ring", "Saddle stud", "Candle cup", "Weather vane", "Key bunch",
+          "Harness ring", "Pipe end", "Chain link", "Scale pan"]
+# (title, blurb, metals, pots, scraps per level, [(id, name, reward)])
+CHAPTERS = [
+    ("Bronze", "Copper and tin, one crucible.", ["copper", "tin"], 1, (6, 7, 7, 8, 8), [
+        ("a1", "Door Plate", "Bronze door plate"), ("a2", "Hand Bell", "Bronze hand bell"), ("a3", "Lamp Base", "Bronze lamp base"),
+        ("a4", "Sundial", "Bronze sundial"), ("a5", "Gong", "Bronze gong")]),
+    ("Three metals", "Zinc joins the melt, and every metal has its own marks.", ["copper", "tin", "zinc"], 1, (8, 9, 9, 10, 10), [
+        ("b1", "Buckle", "Brass buckle"), ("b2", "Compass Ring", "Brass compass ring"), ("b3", "Tap", "Brass tap"),
+        ("b4", "Lantern Cage", "Brass lantern cage"), ("b5", "Spyglass Tube", "Brass spyglass tube")]),
+    ("Two fires", "Two orders from one bin. A scrap used once is gone.", ["iron", "copper"], 2, (8, 9, 9, 10, 10), [
+        ("c1", "Pot and Pan", "Matched pot and pan"), ("c2", "Twin Hinges", "Pair of hinges"), ("c3", "Horse Bits", "Pair of horse bits"),
+        ("c4", "Andirons", "Pair of andirons"), ("c5", "Well Gear", "Well gear and pin")]),
+    ("The great order", "Two orders, three metals, one bin.", ["copper", "tin", "lead"], 2, (9, 9, 10, 10, 11), [
+        ("d1", "Chimes", "Pair of door chimes"), ("d2", "Weights", "Set of weights"), ("d3", "Font and Cup", "Font and cup"),
+        ("d4", "Two Bells", "Two tower bells"), ("d5", "Founder's Piece", "Founder's piece")]),
+]
+
+
+def candidate(rng, rules, metals, n_pots, n_scraps, index):
+    n = len(metals)
+    names = rng.sample(SCRAPS, n_scraps)
+    scraps = []
+    for name in names:
+        m = [0] * n
+        main = rng.randrange(n) if rng.random() < 0.4 else 0
+        m[main] = rng.randint(2, 6)
+        for _ in range(rng.choice((0, 1, 1, 2) if n > 2 else (0, 1, 1))):
+            m[rng.randrange(n)] += rng.randint(1, 3)
+        scraps.append({"name": name, "m": m})
+    level = {"metals": metals, "scraps": scraps}
+    order = list(range(n_scraps))
+    rng.shuffle(order)
+    where = [0] * n_scraps
+    at = 0
+    for p in range(n_pots):
+        take = rng.randint(3, 3 + (index > 2)) if n_pots == 1 else rng.randint(2, 3 + (index > 2))
+        for i in order[at:at + take]:
+            where[i] = p + 1
+        at += take
+    if at >= n_scraps:
+        return None
+    pots = []
+    for p in range(n_pots):
+        have = rules.totals(dict(level), where, p)
+        want = []
+        for amount in have:
+            slack = 1 if amount else 0
+            low = max(0, amount - rng.randint(0, slack))
+            want.append([low, low + slack if amount - low <= slack else amount])
+        pots.append({"name": "Crucible " + "AB"[p], "w": sum(have), "want": want})
+    level["pots"] = pots
+    return level
+
+
+def heaviest_first(rules, level):
+    where = [0] * len(level["scraps"])
+    held = [0] * len(level["pots"])
+    for i in sorted(range(len(where)), key=lambda i: -rules.weight(level["scraps"][i])):
+        for p, pot in enumerate(level["pots"]):
+            if held[p] + rules.weight(level["scraps"][i]) <= pot["w"]:
+                where[i], held[p] = p + 1, held[p] + rules.weight(level["scraps"][i])
+                break
+    return all(rules.pot_right(level, where, p) for p in range(len(level["pots"])))
+
+
+def make(rng, rules, metals, n_pots, n_scraps, index):
+    for _ in range(100000):
+        level = candidate(rng, rules, metals, n_pots, n_scraps, index)
+        if level is None or (index > 0 and heaviest_first(rules, level)):
+            continue
+        found = rules.solutions(level, 9)
+        if not found or len(found) > (6 if n_pots > 1 else (4 if index < 2 else 2)):
+            continue
+        level["answer"] = min(found, key=rules.used)
+        return level
+    raise SystemExit("no order found")
+
+
+def main():
+    (GAME / "levels.py").write_text("CHAPTERS = []\n", encoding="utf-8")
+    import rules  # noqa: PLC0415 -- needs a levels module to import
+    rng = random.Random(9043)
+    lines = ['"""Scrap Crucible\'s orders. Generated by tools/make_levels.py: do not edit by hand. The fields are explained there."""', "", "CHAPTERS = ["]
+    for title, blurb, metals, n_pots, sizes, orders in CHAPTERS:
+        lines.append('    {"title": %s, "blurb": %s, "levels": [' % (json.dumps(title), json.dumps(blurb)))
+        for index, (lid, name, reward) in enumerate(orders):
+            level = make(rng, rules, metals, n_pots, sizes[index], index)
+            print(lid, [p["w"] for p in level["pots"]], level["answer"], flush=True)
+            lines.append('        {"id": %s, "name": %s, "reward": %s,' % (json.dumps(lid), json.dumps(name), json.dumps(reward)))
+            lines.append('         "metals": %s,' % json.dumps(metals))
+            lines.append('         "pots": [')
+            lines += ["             %s," % json.dumps(p) for p in level["pots"]]
+            lines.append("         ],")
+            lines.append('         "scraps": [')
+            lines += ["             %s," % json.dumps(s) for s in level["scraps"]]
+            lines.append("         ],")
+            lines.append('         "answer": %s},' % json.dumps(level["answer"]))
+        lines.append("    ]},")
+    lines.append("]")
+    (GAME / "levels.py").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

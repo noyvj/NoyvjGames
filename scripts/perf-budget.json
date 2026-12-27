@@ -613,6 +613,42 @@
    "pyodide_ms": 3666,
    "total_kb": 6096.7
   },
+  "smithy-alloy": {
+   "first_interactive_ms": 3144,
+   "own_kb": 764.3,
+   "pyodide_ms": 3121,
+   "total_kb": 6204.5
+  },
+  "smithy-heat": {
+   "first_interactive_ms": 4425,
+   "own_kb": 762.0,
+   "pyodide_ms": 4401,
+   "total_kb": 6206.7
+  },
+  "smithy-mould": {
+   "first_interactive_ms": 3645,
+   "own_kb": 759.1,
+   "pyodide_ms": 3615,
+   "total_kb": 6203.7
+  },
+  "smithy-order": {
+   "first_interactive_ms": 3647,
+   "own_kb": 769.2,
+   "pyodide_ms": 3631,
+   "total_kb": 6213.8
+  },
+  "smithy-repair": {
+   "first_interactive_ms": 3806,
+   "own_kb": 779.6,
+   "pyodide_ms": 3789,
+   "total_kb": 6224.3
+  },
+  "smithy-rivets": {
+   "first_interactive_ms": 4033,
+   "own_kb": 757.3,
+   "pyodide_ms": 4019,
+   "total_kb": 6202.0
+  },
   "sol": {
    "first_interactive_ms": 1698,
    "own_kb": 1473.0,

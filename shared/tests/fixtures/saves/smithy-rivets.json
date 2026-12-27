@@ -1,0 +1,111 @@
+{
+  "achievements_earned": [
+    "first_solve",
+    "five_solves",
+    "one_chapter",
+    "own_hands",
+    "second_opinion",
+    "best_one"
+  ],
+  "best": [
+    "a1",
+    "a2",
+    "a3",
+    "a4",
+    "a5",
+    "b1",
+    "b2"
+  ],
+  "current": "c2",
+  "full_hint": true,
+  "moves": 8,
+  "rungs": {
+    "b2": 3,
+    "c2": 2
+  },
+  "schema": 1,
+  "solved": [
+    "a1",
+    "a2",
+    "a3",
+    "a4",
+    "a5",
+    "b1",
+    "b2"
+  ],
+  "unaided": [
+    "a1",
+    "a2",
+    "a3",
+    "a4",
+    "a5",
+    "b1"
+  ],
+  "work": {
+    "a1": {
+      "rivets": [
+        0,
+        1,
+        4
+      ]
+    },
+    "a2": {
+      "rivets": [
+        0,
+        4,
+        5
+      ]
+    },
+    "a3": {
+      "rivets": [
+        0,
+        2,
+        3,
+        5,
+        7
+      ]
+    },
+    "a4": {
+      "rivets": [
+        0,
+        1,
+        2,
+        3,
+        6
+      ]
+    },
+    "a5": {
+      "rivets": [
+        0,
+        1,
+        2,
+        3,
+        6
+      ]
+    },
+    "b1": {
+      "rivets": [
+        0,
+        1,
+        2,
+        7,
+        8
+      ]
+    },
+    "b2": {
+      "rivets": [
+        0,
+        1,
+        2,
+        3,
+        6
+      ]
+    },
+    "c2": {
+      "rivets": [
+        0,
+        1
+      ]
+    }
+  }
+}

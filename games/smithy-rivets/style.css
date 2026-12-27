@@ -1,0 +1,20 @@
+/* Rivet Hold: the shared dark-forest look (shared/workshop.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+.frame { position: relative; width: 100%; max-width: calc(var(--cols) * 4rem); margin: 0.5rem auto; aspect-ratio: var(--cols) / var(--rows); }
+.frame svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+html[data-layout="pc"] .frame { max-width: min(calc(var(--cols) * 4rem), calc((100vh - 450px) * var(--cols) / var(--rows))); }
+.wall-art { fill: var(--ws-surface-2); stroke: var(--ws-text); stroke-width: 4; }
+.wall-hatch { stroke: var(--ws-muted); stroke-width: 3; opacity: 0.6; }
+.plate-art { fill-opacity: 0.22; stroke-width: 7; fill: var(--plate); stroke: var(--plate); }
+.plate0 { --plate: #e3b978; } .plate1 { --plate: #8fb8d8; } .plate2 { --plate: #d98f8f; } .plate3 { --plate: #9fdc94; } .plate4 { --plate: #c3a6e0; } .plate5 { --plate: #e8d35c; }
+html[data-theme="light"] .plate0 { --plate: #7a5312; } html[data-theme="light"] .plate1 { --plate: #1f5a85; } html[data-theme="light"] .plate2 { --plate: #93282a; }
+html[data-theme="light"] .plate3 { --plate: #1f6a1a; } html[data-theme="light"] .plate4 { --plate: #5a3590; } html[data-theme="light"] .plate5 { --plate: #6b5a00; }
+.plate-art.held { fill-opacity: 0.34; }
+.plate-letter { fill: var(--ws-text); font-size: 34px; font-weight: 800; paint-order: stroke; stroke: var(--ws-surface); stroke-width: 6px; }
+.frame button.hole { position: absolute; transform: translate(-50%, -50%); width: 44px; height: 44px; min-width: 0; min-height: 0; padding: 0; border: 0;
+  background: transparent; display: flex; align-items: center; justify-content: center; z-index: 1; }
+.hole .head { display: flex; align-items: center; justify-content: center; width: 31px; height: 31px; border-radius: 50%; background: var(--ws-cell);
+  border: 2px dashed var(--ws-text); font-size: 0.68rem; font-weight: 700; line-height: 1; }
+.frame button.hole.set .head { width: 36px; height: 36px; background: var(--ws-btn-primary); color: var(--ws-on-primary); border: 4px double var(--ws-on-primary); }
+.frame button.hole.mark .head { outline: 3px solid var(--ws-focus); outline-offset: 2px; }

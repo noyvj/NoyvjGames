@@ -1,0 +1,218 @@
+{
+  "name": "Rising Air",
+  "working_title": true,
+  "blurb": "Turn a sand mould and drill holes so the air can escape as the metal goes in. 20 castings, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#f2bb66",
+  "bg": [
+    "#2a1a10",
+    "#0c0704"
+  ],
+  "status": "All folder milestones complete: turn a sand mould and vent it so no air is trapped (20 castings, each proved clean with the fewest holes, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "b2"
+    },
+    {
+      "action": "level",
+      "id": "d5"
+    },
+    {
+      "action": "move",
+      "do": "turn"
+    },
+    {
+      "action": "move",
+      "do": "cast"
+    },
+    {
+      "action": "move",
+      "do": "drill",
+      "r": 0,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "drill",
+      "r": 0,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "drill",
+      "r": 0,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "drill",
+      "r": 0,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "drill",
+      "r": 0,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "drill",
+      "r": 1,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "drill",
+      "r": 1,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "drill",
+      "r": 1,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "drill",
+      "r": 1,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "drill",
+      "r": 1,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "drill",
+      "r": 2,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "drill",
+      "r": 2,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "drill",
+      "r": 2,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "drill",
+      "r": 2,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "drill",
+      "r": 2,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "drill",
+      "r": 3,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "drill",
+      "r": 3,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "drill",
+      "r": 3,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "drill",
+      "r": 3,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "drill",
+      "r": 3,
+      "c": 4
+    },
+    {
+      "action": "move",
+      "do": "drill",
+      "r": 4,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "drill",
+      "r": 4,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "drill",
+      "r": 4,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "drill",
+      "r": 4,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "drill",
+      "r": 4,
+      "c": 4
+    }
+  ],
+  "smoke_steps": 300
+}

@@ -1,0 +1,17 @@
+/* Rising Air: the shared dark-forest look (shared/workshop.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+.mould-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.4rem 0; }
+.grid button.cell.sand { background: #6b5a3c; border-color: #6b5a3c; cursor: default; opacity: 0.55; }
+.grid button.cell.metal { background: var(--ws-cell); border: 1px solid var(--ws-muted); }
+.grid button.cell.drill { border-top: 4px dashed var(--ws-text); }
+.grid button.cell.full { background: #b45a16; color: #fff; }
+.grid button.cell.hole { background: var(--ws-btn-primary); color: var(--ws-on-primary); font-size: 1.1rem; }
+.grid button.cell.gap { background: var(--ws-hole); color: var(--ws-bad); border: 2px solid var(--ws-bad); font-size: 0.75rem; }
+.grid button.cell.lump { border: 3px double var(--ws-bad); }
+.mould-buttons button.mark { outline: 3px dashed var(--ws-accent); outline-offset: -3px; }
+@media (max-width: 400px) { #board .grid { width: calc(100% + 1.1rem); max-width: calc(100% + 1.1rem); margin: 0 -0.55rem; } }
+html[data-layout="pc"] #board .grid { max-width: min(calc(var(--cols, 6) * 3.6rem), calc((100vh - 450px) * var(--cols, 6) / var(--rows, 6))); }
+html[data-layout="pc"] #board.beside > :not(.grid) { grid-column: 2; }
+html[data-layout="pc"] #board.beside > .grid { grid-column: 1; grid-row: 1 / span 4; }
+@media (max-width: 959px) { html[data-layout="pc"] #board.beside > * { grid-column: auto; grid-row: auto; } }

@@ -1,0 +1,120 @@
+{
+  "name": "Rivet Hold",
+  "working_title": true,
+  "blurb": "Set as few rivets as you can so that no plate can swing or slide. 20 iron frames, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#c9d1d8",
+  "bg": [
+    "#2a1a10",
+    "#0c0704"
+  ],
+  "status": "All folder milestones complete: rivet plates so a frame cannot move (20 frames, each proved to hold with its fewest rivets by a rigidity solver, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "b2"
+    },
+    {
+      "action": "level",
+      "id": "d5"
+    },
+    {
+      "action": "move",
+      "do": "rivet",
+      "hole": 0
+    },
+    {
+      "action": "move",
+      "do": "rivet",
+      "hole": 1
+    },
+    {
+      "action": "move",
+      "do": "rivet",
+      "hole": 2
+    },
+    {
+      "action": "move",
+      "do": "rivet",
+      "hole": 3
+    },
+    {
+      "action": "move",
+      "do": "rivet",
+      "hole": 4
+    },
+    {
+      "action": "move",
+      "do": "rivet",
+      "hole": 5
+    },
+    {
+      "action": "move",
+      "do": "rivet",
+      "hole": 6
+    },
+    {
+      "action": "move",
+      "do": "rivet",
+      "hole": 7
+    },
+    {
+      "action": "move",
+      "do": "rivet",
+      "hole": 8
+    },
+    {
+      "action": "move",
+      "do": "rivet",
+      "hole": 9
+    },
+    {
+      "action": "move",
+      "do": "rivet",
+      "hole": 10
+    },
+    {
+      "action": "move",
+      "do": "rivet",
+      "hole": 11
+    }
+  ],
+  "smoke_steps": 300
+}
