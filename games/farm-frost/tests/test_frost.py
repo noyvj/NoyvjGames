@@ -31,8 +31,7 @@ def test_canes_hardy_plants_the_shed_and_the_edges():
     level = levels.CHAPTERS[2]["levels"][0]
     plot = level["map"]
     blocked = next((r, c) for r, row in enumerate(plot) for c, ch in enumerate(row) if ch in "kx")
-    assert rules.move(level, rules.start(level), {"do": "lay", "kind": "pair", "turn": 0, "r": blocked[0], "c": blocked[1]})[0] is None \
-        or blocked[1] == len(plot[0]) - 1
+    assert rules.move(level, rules.start(level), {"do": "lay", "kind": "pair", "turn": 0, "r": blocked[0], "c": blocked[1]})[0] is None
     level = levels.CHAPTERS[0]["levels"][0]
     work = rules.move(level, rules.start(level), {"do": "lay", "kind": "square", "turn": 1, "r": 4, "c": 4})[0]
     assert work == {"sheets": [["square", 0, 3, 3]]}, "a sheet tapped at the edge slides back inside"

@@ -120,9 +120,9 @@ def hint(level, work):
     at, names = _placed(work), [j["name"] for j in level["jars"]]
     good = {i: list(p) for i, p in enumerate(level["solution"])}
     whole = "One way: %s." % "; ".join("%s on %s" % (names[i], _where(level, p)) for i, p in sorted(good.items()))
-    plan = jars.solve(level, at)
+    wrong = [i for i, p in at.items() if p != good[i]]
+    plan = jars.solve(level, at) if wrong else level["solution"]     # nothing astray: the checked shelving carries on
     if plan is None:
-        wrong = [i for i, p in at.items() if p != good[i]]
         jar = wrong[-1]
         return {"nudge": "The rest will not fit round one of your jars.", "hint": "Take %s down." % names[jar], "answer": whole,
                 "marks": {"squares": [list(q) for q in jars.squares(level, jar, at[jar])]}}

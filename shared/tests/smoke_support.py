@@ -961,6 +961,36 @@ def engine_game(slug):
             import game as module                    # noqa: PLC0415 -- resolved through that path
             module.handle(json.dumps({"action": "reset"}))
             yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, mine_bunker_request
+        elif slug == "farm-rotation":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, farm_rotation_request
+        elif slug == "farm-water":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, farm_water_request
+        elif slug == "farm-seeds":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, farm_seeds_request
+        elif slug == "farm-frost":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, farm_frost_request
+        elif slug == "farm-bees":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, farm_bees_request
+        elif slug == "farm-jars":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, farm_jars_request
         elif slug == "fogwalk":
             load_conftest(slug)
             import game as module                    # noqa: PLC0415 -- resolved through that path
@@ -1270,6 +1300,36 @@ def mine_bunker_request(rng, last):
     return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'a2'}, {'action': 'level', 'id': 'a3'}, {'action': 'level', 'id': 'a4'}, {'action': 'level', 'id': 'c3'}, {'action': 'level', 'id': 'f3'}, {'action': 'move', 'do': 'dial', 'i': 0, 'by': 1}, {'action': 'move', 'do': 'dial', 'i': 1, 'by': 1}, {'action': 'move', 'do': 'dial', 'i': 2, 'by': -1}, {'action': 'move', 'do': 'dial', 'i': 0, 'by': 10}, {'action': 'move', 'do': 'dial', 'i': 1, 'by': -100}, {'action': 'move', 'do': 'swap', 'i': 0, 'j': 1}, {'action': 'move', 'do': 'swap', 'i': 1, 'j': 2}, {'action': 'move', 'do': 'swap', 'i': 0, 'j': 3}, {'action': 'move', 'do': 'lever', 'i': 0}, {'action': 'move', 'do': 'lever', 'i': 1}, {'action': 'move', 'do': 'lever', 'i': 2}, {'action': 'move', 'do': 'lever', 'i': 3}, {'action': 'move', 'do': 'lever', 'i': 4}, {'action': 'move', 'do': 'try'}, {'action': 'move', 'do': 'try'}, {'action': 'move', 'do': 'try'}, {'action': 'difficulty', 'level': 'easy'}]))
 
 
+def farm_rotation_request(rng, last):
+    """Bed Turns: one of the requests listed in games/farm-rotation/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'b3'}, {'action': 'level', 'id': 'd5'}, {'action': 'move', 'do': 'plant', 'season': 0, 'bed': 0, 'crop': 'bean'}, {'action': 'move', 'do': 'plant', 'season': 0, 'bed': 1, 'crop': 'carrot'}, {'action': 'move', 'do': 'plant', 'season': 1, 'bed': 0, 'crop': 'cabbage'}, {'action': 'move', 'do': 'plant', 'season': 1, 'bed': 1, 'crop': 'bean'}, {'action': 'move', 'do': 'plant', 'season': 2, 'bed': 0, 'crop': 'clover'}, {'action': 'move', 'do': 'plant', 'season': 2, 'bed': 1, 'crop': 'cabbage'}, {'action': 'move', 'do': 'plant', 'season': 0, 'bed': 2, 'crop': 'clover'}, {'action': 'move', 'do': 'plant', 'season': 3, 'bed': 3, 'crop': 'onion'}, {'action': 'move', 'do': 'pull', 'season': 0, 'bed': 0}, {'action': 'difficulty', 'level': 'easy'}]))
+
+
+def farm_water_request(rng, last):
+    """Dry Furrows: one of the requests listed in games/farm-water/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'c2'}, {'action': 'level', 'id': 'd5'}, {'action': 'move', 'do': 'dig', 'r': 0, 'c': 0}, {'action': 'move', 'do': 'dig', 'r': 0, 'c': 1}, {'action': 'move', 'do': 'dig', 'r': 0, 'c': 2}, {'action': 'move', 'do': 'dig', 'r': 1, 'c': 0}, {'action': 'move', 'do': 'dig', 'r': 1, 'c': 1}, {'action': 'move', 'do': 'dig', 'r': 1, 'c': 2}, {'action': 'move', 'do': 'dig', 'r': 2, 'c': 1}, {'action': 'move', 'do': 'dig', 'r': 2, 'c': 2}, {'action': 'move', 'do': 'dig', 'r': 2, 'c': 3}, {'action': 'move', 'do': 'dig', 'r': 3, 'c': 1}, {'action': 'move', 'do': 'dig', 'r': 3, 'c': 3}, {'action': 'move', 'do': 'dig', 'r': 4, 'c': 2}, {'action': 'move', 'do': 'dig', 'r': 3, 'c': 2}, {'action': 'move', 'do': 'dig', 'r': 1, 'c': 3}, {'action': 'difficulty', 'level': 'easy'}]))
+
+
+def farm_seeds_request(rng, last):
+    """Seed Trays: one of the requests listed in games/farm-seeds/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'c2'}, {'action': 'level', 'id': 'd5'}, {'action': 'move', 'do': 'sow', 'seed': 0, 'bed': 0}, {'action': 'move', 'do': 'sow', 'seed': 1, 'bed': 1}, {'action': 'move', 'do': 'sow', 'seed': 2, 'bed': 2}, {'action': 'move', 'do': 'sow', 'seed': 3, 'bed': 3}, {'action': 'move', 'do': 'sow', 'seed': 4, 'bed': 4}, {'action': 'move', 'do': 'sow', 'seed': 5, 'bed': 5}, {'action': 'move', 'do': 'sow', 'seed': 0, 'bed': 1}, {'action': 'move', 'do': 'sow', 'seed': 1, 'bed': 0}, {'action': 'move', 'do': 'sow', 'seed': 6, 'bed': 6}, {'action': 'move', 'do': 'sow', 'seed': 7, 'bed': 7}, {'action': 'move', 'do': 'sow', 'seed': 2, 'bed': 3}, {'action': 'move', 'do': 'lift', 'bed': 0}, {'action': 'move', 'do': 'lift', 'bed': 1}, {'action': 'move', 'do': 'lift', 'bed': 3}, {'action': 'difficulty', 'level': 'easy'}]))
+
+
+def farm_frost_request(rng, last):
+    """Frost Cloths: one of the requests listed in games/farm-frost/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'c2'}, {'action': 'level', 'id': 'd5'}, {'action': 'move', 'do': 'lay', 'kind': 'square', 'turn': 0, 'r': 0, 'c': 0}, {'action': 'move', 'do': 'lay', 'kind': 'square', 'turn': 0, 'r': 2, 'c': 2}, {'action': 'move', 'do': 'lay', 'kind': 'strip', 'turn': 0, 'r': 0, 'c': 1}, {'action': 'move', 'do': 'lay', 'kind': 'strip', 'turn': 1, 'r': 1, 'c': 4}, {'action': 'move', 'do': 'lay', 'kind': 'pair', 'turn': 0, 'r': 3, 'c': 0}, {'action': 'move', 'do': 'lay', 'kind': 'pair', 'turn': 1, 'r': 2, 'c': 5}, {'action': 'move', 'do': 'lay', 'kind': 'wide', 'turn': 0, 'r': 0, 'c': 3}, {'action': 'move', 'do': 'lay', 'kind': 'square', 'turn': 0, 'r': 4, 'c': 4}, {'action': 'move', 'do': 'lift', 'r': 0, 'c': 0}, {'action': 'move', 'do': 'lift', 'r': 2, 'c': 2}, {'action': 'move', 'do': 'lift', 'r': 1, 'c': 1}, {'action': 'difficulty', 'level': 'easy'}]))
+
+
+def farm_bees_request(rng, last):
+    """Bee Rounds: one of the requests listed in games/farm-bees/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'b3'}, {'action': 'level', 'id': 'd5'}, {'action': 'move', 'do': 'fly', 'bee': 0, 'r': 0, 'c': 3}, {'action': 'move', 'do': 'fly', 'bee': 0, 'r': 0, 'c': 4}, {'action': 'move', 'do': 'fly', 'bee': 0, 'r': 1, 'c': 1}, {'action': 'move', 'do': 'fly', 'bee': 0, 'r': 1, 'c': 2}, {'action': 'move', 'do': 'fly', 'bee': 0, 'r': 1, 'c': 4}, {'action': 'move', 'do': 'fly', 'bee': 0, 'r': 3, 'c': 4}, {'action': 'move', 'do': 'fly', 'bee': 0, 'r': 4, 'c': 1}, {'action': 'move', 'do': 'fly', 'bee': 0, 'r': 4, 'c': 4}, {'action': 'move', 'do': 'fly', 'bee': 0, 'r': 2, 'c': 2}, {'action': 'move', 'do': 'fly', 'bee': 0, 'r': 5, 'c': 1}, {'action': 'move', 'do': 'fly', 'bee': 0, 'r': 0, 'c': 0}, {'action': 'move', 'do': 'fly', 'bee': 0, 'r': 4, 'c': 5}, {'action': 'move', 'do': 'fly', 'bee': 0, 'r': 3, 'c': 0}, {'action': 'move', 'do': 'fly', 'bee': 0, 'r': 2, 'c': 4}, {'action': 'move', 'do': 'fly', 'bee': 1, 'r': 0, 'c': 3}, {'action': 'move', 'do': 'fly', 'bee': 1, 'r': 0, 'c': 4}, {'action': 'move', 'do': 'fly', 'bee': 1, 'r': 1, 'c': 1}, {'action': 'move', 'do': 'fly', 'bee': 1, 'r': 1, 'c': 2}, {'action': 'move', 'do': 'fly', 'bee': 1, 'r': 1, 'c': 4}, {'action': 'move', 'do': 'fly', 'bee': 1, 'r': 3, 'c': 4}, {'action': 'move', 'do': 'fly', 'bee': 1, 'r': 4, 'c': 1}, {'action': 'move', 'do': 'fly', 'bee': 1, 'r': 4, 'c': 4}, {'action': 'move', 'do': 'fly', 'bee': 1, 'r': 2, 'c': 2}, {'action': 'move', 'do': 'fly', 'bee': 1, 'r': 5, 'c': 1}, {'action': 'move', 'do': 'fly', 'bee': 1, 'r': 0, 'c': 0}, {'action': 'move', 'do': 'fly', 'bee': 1, 'r': 4, 'c': 5}, {'action': 'move', 'do': 'fly', 'bee': 1, 'r': 3, 'c': 0}, {'action': 'move', 'do': 'fly', 'bee': 1, 'r': 2, 'c': 4}, {'action': 'difficulty', 'level': 'easy'}]))
+
+
+def farm_jars_request(rng, last):
+    """Pantry Shelves: one of the requests listed in games/farm-jars/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'c2'}, {'action': 'level', 'id': 'd5'}, {'action': 'move', 'do': 'place', 'jar': 0, 's': 0, 'd': 0, 'c': 0}, {'action': 'move', 'do': 'place', 'jar': 1, 's': 0, 'd': 0, 'c': 1}, {'action': 'move', 'do': 'place', 'jar': 2, 's': 0, 'd': 1, 'c': 0}, {'action': 'move', 'do': 'place', 'jar': 3, 's': 1, 'd': 0, 'c': 0}, {'action': 'move', 'do': 'place', 'jar': 4, 's': 1, 'd': 1, 'c': 1}, {'action': 'move', 'do': 'place', 'jar': 5, 's': 0, 'd': 1, 'c': 2}, {'action': 'move', 'do': 'place', 'jar': 6, 's': 1, 'd': 0, 'c': 2}, {'action': 'move', 'do': 'place', 'jar': 7, 's': 0, 'd': 0, 'c': 2}, {'action': 'move', 'do': 'place', 'jar': 8, 's': 1, 'd': 1, 'c': 0}, {'action': 'move', 'do': 'place', 'jar': 9, 's': 1, 'd': 1, 'c': 3}, {'action': 'move', 'do': 'lift', 's': 0, 'd': 0, 'c': 0}, {'action': 'move', 'do': 'lift', 's': 1, 'd': 0, 'c': 0}, {'action': 'move', 'do': 'lift', 's': 0, 'd': 1, 'c': 0}, {'action': 'difficulty', 'level': 'easy'}]))
+
+
 def fogwalk_request(rng, last):
     """Fogwalk: one of the requests listed in games/fogwalk/register.json (scripts/register_game.py)."""
     return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'difficulty', 'level': 'normal'}, {'action': 'difficulty', 'level': 'hard'}, {'action': 'start', 'valley': 'v1'}, {'action': 'start', 'valley': 'v4'}, {'action': 'start', 'valley': 'v12'}, {'action': 'start', 'valley': 'n-7'}, {'action': 'set', 'cell': 31}, {'action': 'set', 'cell': 24}, {'action': 'set', 'cell': 17}, {'action': 'set', 'cell': 10}, {'action': 'set', 'cell': 30}, {'action': 'set', 'cell': 58}, {'action': 'set', 'cell': 49}, {'action': 'lift', 'cell': 31}, {'action': 'lift', 'cell': 24}, {'action': 'lift', 'cell': 58}, {'action': 'pin', 'cell': 31}, {'action': 'pin', 'cell': 58}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'restart'}, {'action': 'leave'}]))
@@ -1284,5 +1344,5 @@ def assembly_line_request(rng, last):
 
 FAKE_DOM_GAMES = ["aftermath", "canopy", "champ-de-mots", "continuum", "drift", "grid", "herd", "loop",
                   "sol", "thaw", "tide", "trade-empire"]
-ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine", "zero-g-shift", "slingshot", "radio-decode", "robot-repair-shop", "ai-mistakes", "binary-bakery", "circuit-playground", "last-line", "material-match", "orbit-maths", "overclock", "pattern-match", "query-the-archive", "repair-the-ships-code", "fog-rescue", "water-works", "derelict-garden", "memory-archivist", "anomaly-catalogue", "food-bank", "housing-board", "shared-station", "saboteur-puzzle", "keep-talking", "undersleep", "terminal-logs", "loadout-lab", "glitch-hunter", "space-museum", "the-quiet-program", "night-cameras", "three-sides-of-the-story", "airlock-sorter", "salvage-yard", "workshop-joinery", "workshop-balance", "workshop-cutlist", "workshop-scaffold", "workshop-toolrack", "workshop-floorplan", "sawmill-stack", "sawmill-grain", "sawmill-belt", "sawmill-replant", "sawmill-sharpen", "sawmill-survey", "sonar-archive", "fogwalk", "assembly-line", "mine-veins", "mine-shoring", "mine-cart", "mine-air", "mine-assay", "mine-bunker"]
+ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine", "zero-g-shift", "slingshot", "radio-decode", "robot-repair-shop", "ai-mistakes", "binary-bakery", "circuit-playground", "last-line", "material-match", "orbit-maths", "overclock", "pattern-match", "query-the-archive", "repair-the-ships-code", "fog-rescue", "water-works", "derelict-garden", "memory-archivist", "anomaly-catalogue", "food-bank", "housing-board", "shared-station", "saboteur-puzzle", "keep-talking", "undersleep", "terminal-logs", "loadout-lab", "glitch-hunter", "space-museum", "the-quiet-program", "night-cameras", "three-sides-of-the-story", "airlock-sorter", "salvage-yard", "workshop-joinery", "workshop-balance", "workshop-cutlist", "workshop-scaffold", "workshop-toolrack", "workshop-floorplan", "sawmill-stack", "sawmill-grain", "sawmill-belt", "sawmill-replant", "sawmill-sharpen", "sawmill-survey", "sonar-archive", "fogwalk", "assembly-line", "mine-veins", "mine-shoring", "mine-cart", "mine-air", "mine-assay", "mine-bunker", "farm-rotation", "farm-water", "farm-seeds", "farm-frost", "farm-bees", "farm-jars"]
 ALL_GAMES = sorted(FAKE_DOM_GAMES + ENGINE_GAMES)
