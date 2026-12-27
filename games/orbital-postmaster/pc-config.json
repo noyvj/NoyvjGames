@@ -1,0 +1,42 @@
+{
+  "windows": [
+    ["album-panel", "album-toggle-button", "Postmark Album"],
+    ["register-panel", "register-toggle-button", "Station Register"],
+    ["achievements-panel", "achievements-toggle-button", "Achievements"],
+    ["changelog-panel", "changelog-toggle-button", "What's New"],
+    ["settings-panel", "settings-toggle-button", "Settings"],
+    ["info-page-panel", "info-page-toggle-button", "About Orbital Postmaster"]
+  ],
+  "toolbar": {
+    "icons": [
+      ["album-toggle-button", "📮"],
+      ["register-toggle-button", "🛰️"],
+      ["achievements-toggle-button", "🏆"],
+      ["settings-toggle-button", "⚙️"]
+    ],
+    "menu": [
+      {"heading": "Help", "ids": ["tutorial-restart-button", "info-page-toggle-button", "credits-link"]},
+      {"heading": "Records", "ids": ["changelog-toggle-button"]}
+    ]
+  },
+  "composites": [],
+  "adopt": [],
+  "zones": {
+    "topbar": [".hub-back-link", "h1", ".game-toolbar"],
+    "stagebar": ["#stats", "#goals"],
+    "stage": ["#toast", "#desk-panel"],
+    "side": ["#level-panel", "#board-panel", ".legend"],
+    "hidden": [".tagline"]
+  },
+  "readouts": [],
+  "side_label": "Difficulty and round drawer",
+  "hints": [
+    ["1 – 9", "Fly to a station"],
+    ["L", "Launch"],
+    ["U", "Undo stop"],
+    ["H", "Suggestion"],
+    ["Esc", "Menu / close window"],
+    ["?", "All shortcuts"]
+  ],
+  "notify": null
+}

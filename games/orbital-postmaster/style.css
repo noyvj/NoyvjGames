@@ -1,0 +1,185 @@
+/* Orbital Postmaster: a dim sorting office in orbit, lamps and postmarks. Every colour has a dark and a light value. */
+:root {
+  --text: #e6e0f0;
+  --muted: #b3aacb;
+  --page: #07060f;
+  --surface: #110f1e;
+  --panel: #110f1e;
+  --line: #3a3558;
+  --btn: #1c1933;
+  --btn-primary: #6a4fb0;
+  --on-primary: #ffffff;
+  --accent: #ffcf7a;
+  --ok: #9ae6a4;
+  --warn: #ffb4a2;
+  --focus: #7ee8ff;
+  --sky: #0b0a18;
+  --lane: #5a5482;
+  --dock: #211d3b;
+}
+html[data-theme="light"] {
+  --text: #221a33;
+  --muted: #50466a;
+  --page: #f3f0f8;
+  --surface: #ffffff;
+  --panel: #ffffff;
+  --line: #b8b0d0;
+  --btn: #e9e4f4;
+  --btn-primary: #4c3590;
+  --on-primary: #ffffff;
+  --accent: #7a4a00;
+  --ok: #1d6b2b;
+  --warn: #9a2f15;
+  --focus: #005a8a;
+  --sky: #ebe7f6;
+  --lane: #8c83b0;
+  --dock: #ffffff;
+}
+html[data-high-contrast="true"] { --text: #ffffff; --muted: #ece8f8; --line: #948bc8; --lane: #a49ad8; }
+html[data-high-contrast="true"][data-theme="light"] { --text: #000000; --muted: #1c1530; --line: #3c3358; --lane: #3c3358; }
+
+[hidden] { display: none !important; }
+* { box-sizing: border-box; }
+html { font-size: calc(100% * var(--text-scale, 1)); }
+body { margin: 0; padding: 0.5rem; background: var(--page); color: var(--text); font: 1rem/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+#game { max-width: 62rem; margin: 0 auto; position: relative; }
+h1 { font-size: 1.5rem; margin: 0.2rem 0; letter-spacing: 0.05em; }
+h2 { font-size: 1.15rem; margin: 0 0 0.4rem; }
+h3 { font-size: 1rem; margin: 0.8rem 0 0.3rem; }
+a { color: var(--accent); }
+.top-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+.game-toolbar { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.4rem 0; }
+.tagline { color: var(--muted); margin: 0.2rem 0 0.6rem; }
+button, input { font: inherit; color: var(--text); background: var(--btn); border: 1px solid var(--line); border-radius: 6px; padding: 0.35rem 0.6rem; }
+button { cursor: pointer; }
+button.primary, .level[aria-pressed="true"], .chip[aria-pressed="true"] { background: var(--btn-primary); color: var(--on-primary); border-color: var(--accent); }
+.level[aria-pressed="true"], .chip[aria-pressed="true"] { font-weight: 700; text-decoration: underline; }
+button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+.skip-link { position: absolute; left: -999px; }
+.skip-link:focus { left: 0.5rem; top: 0.5rem; z-index: 20; background: var(--surface); padding: 0.5rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 0.7rem; margin: 0.6rem 0; }
+.note { color: var(--muted); margin: 0.25rem 0; }
+.note.strong { color: var(--text); font-weight: 600; }
+.settings-row { margin: 0.35rem 0; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.toast { display: none; }
+.toast.on { display: block; position: fixed; left: 50%; bottom: 4rem; transform: translateX(-50%); z-index: 30; background: var(--surface); color: var(--text);
+  border: 2px solid var(--accent); border-radius: 8px; padding: 0.5rem 0.9rem; max-width: 92vw; cursor: pointer; }
+.stat-strip { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.stat { flex: 1 1 6rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 0.3rem 0.6rem; }
+.stat-label { display: block; color: var(--muted); font-size: 0.8rem; }
+.stat-value { font-size: 1.2rem; font-weight: 700; color: var(--accent); }
+.level-box { margin: 0.6rem 0; }
+.level-title { font-size: 0.95rem; }
+.level-buttons, .run-buttons, .night-row, .night-row form, .next-bar, .chips { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+.run-buttons, .night-row, .next-bar { margin-top: 0.5rem; }
+.night-row input { width: 7rem; }
+.run-title, .done-title { font-weight: 700; font-size: 1.1rem; margin: 0.2rem 0; }
+.work { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 0.5rem; }
+.work-left { flex: 3 1 18rem; min-width: 0; }
+.work-right { flex: 2 1 13rem; min-width: 0; }
+
+button:disabled { opacity: 0.45; cursor: default; }
+.parcel-list, .stop-list, .rule-list, .replay-events, .report-list, .goals-list, .ach-list, .round-list, .done-notes, .how-list, .pledge-list { padding-left: 0; list-style: none; margin: 0.3rem 0; }
+.how-list, .pledge-list { padding-left: 1.1rem; list-style: disc; }
+.parcel { padding: 0.15rem 0; }
+.letter { display: inline-block; min-width: 1.4rem; text-align: center; border: 1px solid var(--accent); border-radius: 4px; color: var(--accent); }
+.tag { font-weight: 700; color: var(--accent); }
+summary { cursor: pointer; }
+
+/* ---- the network (engine-built SVG) ---- */
+.map-box { width: 100%; max-width: 32rem; }
+.net { display: block; width: 100%; height: auto; background: var(--sky); border: 1px solid var(--line); border-radius: 12px; overflow: visible; }
+.net .lane { stroke: var(--lane); stroke-width: 0.9; }
+.net .lane.oneway { stroke-dasharray: 3 1.4; }
+.net .arrow { fill: var(--text); }
+.net .route { fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-dasharray: 2.4 2; stroke-linejoin: round; }
+.net .route-done { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+.net .cost circle { fill: var(--surface); stroke: var(--line); stroke-width: 0.5; }
+.net .cost text { fill: var(--text); font-size: 3.4px; text-anchor: middle; font-weight: 700; }
+.net .station { cursor: default; }
+.net .station .hit { fill: transparent; }
+.net .station .dock { fill: var(--dock); stroke: var(--text); stroke-width: 0.8; }
+.net .station.reach { cursor: pointer; }
+.net .station.reach .dock { stroke: var(--focus); stroke-width: 1.6; stroke-dasharray: 2 1.2; }
+.net .station.here .dock { stroke: var(--accent); stroke-width: 2; }
+.net .glyph, .mark, .postmark .glyph { fill: none; stroke: var(--text); stroke-width: 0.8; stroke-linecap: round; stroke-linejoin: round; }
+.net .glyph { stroke: var(--accent); }
+.net .home { fill: var(--accent); }
+.net .name, .net .load-tag { fill: var(--text); font-size: 3.6px; text-anchor: middle; paint-order: stroke; stroke: var(--sky); stroke-width: 1px; }
+.net .load-tag { fill: var(--accent); font-weight: 700; }
+.net .tug { fill: var(--text); stroke: var(--sky); stroke-width: 0.6; pointer-events: none; }
+html[data-fx-trail="on"]:not([data-reduced-motion="true"]) .net .tug { transition: transform 0.6s ease-in-out; }
+html[data-fx-trail="on"] .net .route-done { filter: drop-shadow(0 0 2px var(--accent)); }
+.net .kind-depot .glyph, .net .kind-ice .glyph { animation: twinkle 5s ease-in-out infinite; }
+.net .station .dock { animation: lamp 7s ease-in-out infinite; }
+@keyframes twinkle { 50% { opacity: 0.55; } }
+@keyframes lamp { 0%, 100% { fill-opacity: 1; } 50% { fill-opacity: 0.75; } }
+.map-box.wobble { animation: wobble 0.3s; }
+@keyframes wobble { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+
+/* ---- the plan and replay ---- */
+.feedback { min-height: 1.45em; margin: 0.4rem 0 0; }
+.hint-line { border-left: 3px solid var(--focus); padding-left: 0.5rem; }
+.next-bar button { text-align: left; }
+.key-hint { border: 1px solid var(--line); border-radius: 4px; padding: 0 0.25rem; font-size: 0.8rem; color: var(--muted); }
+.stop { border-left: 3px solid var(--line); padding: 0.2rem 0 0.35rem 0.55rem; margin-bottom: 0.35rem; }
+.stop-head { margin: 0; }
+.stop .note { margin: 0.1rem 0; font-size: 0.9rem; }
+.stop-problem { color: var(--warn); margin: 0.15rem 0; font-weight: 700; }
+.chips { margin: 0.2rem 0; }
+.chip { font-size: 0.9rem; text-align: left; }
+.cut { font-size: 0.85rem; margin-top: 0.15rem; }
+.rule-list li { display: flex; gap: 0.5rem; align-items: center; margin: 0.35rem 0; }
+.replay-events li, .report-list li { margin: 0.2rem 0; }
+
+/* ---- collections ---- */
+.card-grid { list-style: none; padding: 0; margin: 0.4rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 0.5rem; }
+.stamp-card, .station-card { border: 1px dashed var(--line); border-radius: 8px; padding: 0.5rem; text-align: center; min-width: 0; }
+.stamp-card.got, .station-card.seen, .met-list .station-card { border-style: solid; }
+.entry-name { font-weight: 700; margin: 0.3rem 0 0; }
+.thanks, .entry-note { font-style: italic; border-top: 1px solid var(--line); padding-top: 0.3rem; margin: 0.3rem 0 0; }
+.postmark { width: 5.5rem; height: 5.5rem; }
+.postmark .rim { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.postmark.got .rim { stroke: var(--accent); stroke-width: 2; stroke-dasharray: none; }
+.postmark.got .rim.inner { stroke-width: 0.8; }
+.postmark .tick { stroke: var(--accent); stroke-width: 1; }
+.postmark text { fill: var(--muted); text-anchor: middle; font-size: 9px; font-weight: 700; }
+.postmark.got text { fill: var(--text); }
+.postmark .place { font-size: 6.5px; letter-spacing: 0.02em; }
+.done-postmark .postmark { width: 8rem; height: 8rem; }
+.done-postmark.stamp { animation: stamp 0.5s ease-out; }
+@keyframes stamp { from { transform: scale(1.8) rotate(-14deg); opacity: 0; } to { transform: scale(1) rotate(0); opacity: 1; } }
+
+.goals { margin: 0.6rem 0; }
+.goals-list li { margin: 0.25rem 0; }
+.bar { display: inline-block; width: 5rem; height: 0.5rem; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; vertical-align: middle; }
+.bar-fill { display: block; height: 100%; background: var(--accent); }
+.ach-list li { padding: 0.3rem 0; border-bottom: 1px solid var(--line); }
+.ach-list li.earned .tick { color: var(--ok); font-weight: 700; }
+.round-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 0.4rem; }
+.round-pick { width: 100%; height: 100%; text-align: left; }
+.round-pick.delivered { border-color: var(--ok); }
+.round-pick.current { border-width: 3px; border-style: double; }
+.pick-name { display: block; font-weight: 700; }
+.pick-status { display: block; color: var(--muted); font-size: 0.85rem; }
+
+
+/* ---- the sky ---- */
+.stars { position: fixed; inset: -200px 0 0 0; pointer-events: none; opacity: 0.35; z-index: 0;
+  background-image: radial-gradient(1px 1px at 20px 30px, var(--muted), transparent), radial-gradient(1.5px 1.5px at 90px 120px, var(--accent), transparent),
+    radial-gradient(1px 1px at 150px 70px, var(--muted), transparent); background-size: 200px 200px; animation: drift 60s linear infinite; }
+@keyframes drift { to { transform: translateY(200px); } }
+
+/* Every effect has its own switch; reduced motion stills them all. */
+html[data-fx-stars="off"] .stars { display: none; }
+html[data-reduced-motion="true"] .stars { animation: none; }
+html[data-fx-lamps="off"] .net .station .dock, html[data-fx-lamps="off"] .net .glyph,
+html[data-reduced-motion="true"] .net .station .dock, html[data-reduced-motion="true"] .net .station .glyph { animation: none; }
+html[data-fx-trail="off"] .net .tug, html[data-reduced-motion="true"] .net .tug { transition: none; }
+html[data-fx-stamp="off"] .done-postmark.stamp, html[data-reduced-motion="true"] .done-postmark.stamp { animation: none; }
+html[data-fx-wobble="off"] .map-box.wobble, html[data-reduced-motion="true"] .map-box.wobble { animation: none; }
+
+@media (max-width: 480px) {
+  .panel { padding: 0.45rem; }
+}
