@@ -1,0 +1,46 @@
+{
+  "filed": {
+    "c1-1": {
+      "silent": true,
+      "unaided": true
+    },
+    "c1-2": {
+      "unaided": true
+    },
+    "c2-3": {
+      "silent": true
+    }
+  },
+  "drift": {
+    "count": 1,
+    "recent": [
+      3
+    ],
+    "species": [
+      "cradle_eel",
+      "cutter_grace",
+      "thimble_host"
+    ]
+  },
+  "bench": {
+    "id": "c3-4",
+    "echo": [
+      0
+    ],
+    "water": [
+      5
+    ],
+    "sent": [
+      0
+    ],
+    "own": [
+      5
+    ]
+  },
+  "achievements_earned": [
+    "first_echo",
+    "silent_one",
+    "drifter"
+  ],
+  "schema": 1
+}

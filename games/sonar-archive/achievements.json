@@ -1,0 +1,74 @@
+{
+  "achievements": [
+    {
+      "id": "first_echo",
+      "label": "First Echo",
+      "description": "File your first chart."
+    },
+    {
+      "id": "six_files",
+      "label": "Six Files Deep",
+      "description": "File six charts."
+    },
+    {
+      "id": "deep_diver",
+      "label": "Every Depth",
+      "description": "File a chart in all six zones."
+    },
+    {
+      "id": "half_archive",
+      "label": "Half an Archive",
+      "description": "Record 18 catalogue entries."
+    },
+    {
+      "id": "living_things",
+      "label": "Living Things",
+      "description": "Record all 24 creatures."
+    },
+    {
+      "id": "lost_vessels",
+      "label": "Lost Vessels",
+      "description": "Record all 12 wrecks."
+    },
+    {
+      "id": "full_archive",
+      "label": "Full Archive",
+      "description": "Record all 36 catalogue entries."
+    },
+    {
+      "id": "all_charts",
+      "label": "Whole Sea",
+      "description": "File all 36 charts."
+    },
+    {
+      "id": "silent_one",
+      "label": "Silent Running",
+      "description": "Earn a Silent star: file a chart with no ping of your own."
+    },
+    {
+      "id": "silent_ten",
+      "label": "Very Quiet Ship",
+      "description": "Earn ten Silent stars."
+    },
+    {
+      "id": "own_ear",
+      "label": "Own Ear",
+      "description": "Earn ten Unaided stars: no suggestion and no check."
+    },
+    {
+      "id": "trench_lamp",
+      "label": "Trench Lamp",
+      "description": "File all six charts of The Trench."
+    },
+    {
+      "id": "drifter",
+      "label": "Drifter",
+      "description": "File a Drift chart."
+    },
+    {
+      "id": "bright_water",
+      "label": "Bright Water",
+      "description": "Hold both stars on all 36 charts."
+    }
+  ]
+}
