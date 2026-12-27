@@ -57,7 +57,7 @@ def run_one(name, folder, no_browser, root=ROOT):
     done = subprocess.run(command(folder, no_browser, root), cwd=root, capture_output=True, text=True,
                           env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"))
     lines = (done.stdout + done.stderr).strip().splitlines()
-    passed = done.returncode == 0 or (no_browser and done.returncode == NO_TESTS)
+    passed = done.returncode in (0, NO_TESTS)  # a new game's empty folder is not a failure
     return name, passed, time.monotonic() - start, lines[-1:] if passed else lines[-25:]
 
 

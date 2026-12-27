@@ -46,6 +46,12 @@ def test_no_browser_leaves_out_browser_files_and_an_empty_suite_passes(repo, cap
     assert run_tests.main(["alpha"], root=repo) == 1, "without the flag the page test runs (and here cannot import)"
 
 
+def test_a_game_with_no_tests_yet_is_not_a_failure(repo, capsys):
+    put(repo, "games/gamma/tests/conftest.py", "")
+    assert run_tests.main(["gamma"], root=repo) == 0
+    assert "no tests ran" in capsys.readouterr().out
+
+
 def test_an_unknown_name_runs_nothing(repo, capsys):
-    assert run_tests.main(["gamma"], root=repo) == 2
-    assert "gamma" in capsys.readouterr().err
+    assert run_tests.main(["delta"], root=repo) == 2
+    assert "delta" in capsys.readouterr().err
