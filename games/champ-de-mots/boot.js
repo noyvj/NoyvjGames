@@ -143,6 +143,16 @@ function champLoadGames() {
   return champGamesLoading;
 }
 
+// Press the game button again now it is wired. The press that asked for the game may have scrolled before the panel
+// existed (the phone lobby does), so a panel that opened out of sight is brought into view.
+function champOpenGame(buttonId) {
+  document.getElementById(buttonId).click();
+  const panel = document.getElementById(buttonId.replace("-toggle-button", "-panel"));
+  if (!panel || panel.hidden) return;
+  const box = panel.getBoundingClientRect();
+  if (box.bottom <= 0 || box.top >= window.innerHeight) panel.scrollIntoView({ block: "start" });
+}
+
 function champWireLazyGames() {
   CHAMP_GAME_BUTTONS.concat("water-options-toggle-button").forEach((id) => {
     const button = document.getElementById(id);
@@ -153,7 +163,7 @@ function champWireLazyGames() {
       champLoadGames().then((ok) => {
         const wanted = champWantedButton; // only the last game pressed opens, and only once
         champWantedButton = null;
-        if (ok && wanted) document.getElementById(wanted).click();
+        if (ok && wanted) champOpenGame(wanted);
       });
     });
   });

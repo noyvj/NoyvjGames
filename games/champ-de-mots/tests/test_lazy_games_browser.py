@@ -68,3 +68,15 @@ def test_water_options_lists_the_games_once_the_pack_is_in(base):
         page.wait_for_function("/Verb Racer/.test(document.getElementById('water-options-panel').textContent)", timeout=30000)
         assert page.errors == []
         browser.close()
+
+
+def test_on_a_phone_the_first_opened_game_is_brought_into_view(base):
+    with sync_playwright() as p:
+        browser, page = open_game(p, base, 360, 740)
+        page.click("[data-tab=games]")
+        page.click(".champ-game-card[data-for=blitz-toggle-button]")
+        page.wait_for_selector("#blitz-panel", state="visible", timeout=30000)
+        page.wait_for_function("(() => { const r = document.getElementById('blitz-panel').getBoundingClientRect();"
+                               " return r.top < innerHeight - 100 && r.bottom > 100; })()")
+        assert page.errors == []
+        browser.close()
