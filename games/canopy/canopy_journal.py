@@ -17,9 +17,12 @@ def _grove_all():
 
 
 def grove_get(section, default):
-    """A stored section, or a copy of `default` when it is missing or of the wrong kind."""
+    """A stored section, or a copy of `default` when it is missing or of the wrong kind. A list keeps only its words and
+    numbers (every stored list is made of them), so a hand-edited entry cannot break a lookup."""
     value = _grove_all().get(section)
-    return value if isinstance(value, type(default)) else json.loads(json.dumps(default))
+    if not isinstance(value, type(default)):
+        return json.loads(json.dumps(default))
+    return [item for item in value if isinstance(item, (str, int, float))] if isinstance(value, list) else value
 
 
 def grove_set(section, value):

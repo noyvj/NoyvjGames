@@ -290,7 +290,7 @@ EXPLORER_IDS = (
 
 def explored(prefix):
     """The things of one sort tried so far ("act", "season", "work", "state", "species")."""
-    return {tag.split(":", 1)[1] for tag in grove_get("explored", []) if tag.startswith(prefix + ":")}
+    return {tag.split(":", 1)[1] for tag in grove_get("explored", []) if str(tag).startswith(prefix + ":")}
 
 
 def _explore(*tags):

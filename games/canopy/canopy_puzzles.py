@@ -47,8 +47,8 @@ def mystery_cause(case):
 def _mystery_state():
     state = grove_get("mystery", {})
     case = state.get("case") if type(state.get("case")) is int and state.get("case") > 0 else 1
-    checked = [s for s in state.get("checked", []) if s in SAMPLES] if isinstance(state.get("checked"), list) else []
-    wrong = [c for c in state.get("wrong", []) if c in CAUSES] if isinstance(state.get("wrong"), list) else []
+    checked = [s for s in state.get("checked", []) if isinstance(s, str) and s in SAMPLES] if isinstance(state.get("checked"), list) else []
+    wrong = [c for c in state.get("wrong", []) if isinstance(c, str) and c in CAUSES] if isinstance(state.get("wrong"), list) else []
     return {"case": case, "checked": checked, "wrong": wrong, "solved": state.get("solved") is True}
 
 

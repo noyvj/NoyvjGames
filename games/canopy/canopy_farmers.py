@@ -60,7 +60,8 @@ def farm_plan(farm_id):
         return {}
     codes = _codes(farmer)
     return {int(key): plant for key, plant in raw.items()
-            if str(key).isdigit() and int(key) < len(codes) and SQUARES[codes[int(key)]][1] and plant in PLANT_ICON}
+            if str(key).isdecimal() and int(key) < len(codes) and SQUARES[codes[int(key)]][1]
+            and isinstance(plant, str) and plant in PLANT_ICON}
 
 
 def _store(farm_id, plan):

@@ -475,6 +475,9 @@ button.secondary:disabled::after {
   #action-panel.mobile-docked:not(.action-dock--expanded) #tend-status,
   #action-panel.mobile-docked:not(.action-dock--expanded) .names-details,
   #action-panel.mobile-docked:not(.action-dock--expanded) #soil-hint,
+  #action-panel.mobile-docked:not(.action-dock--expanded) .paint-bar:not(.paint-bar--on),
+  #action-panel.mobile-docked:not(.action-dock--expanded) #paint-note:empty,
+  #action-panel.mobile-docked:not(.action-dock--expanded) #age-toggle[aria-pressed="false"],
   #action-panel.mobile-docked:not(.action-dock--expanded) #adopted-plot-panel {
     display: none;
   }

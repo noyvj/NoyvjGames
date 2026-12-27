@@ -72,3 +72,27 @@ def test_achievements_held_by_a_save_stay_while_the_pack_is_missing(game_env, mo
     state["achievements_earned"] = ["explorer_hands"]
     assert module.load_state(state) is True
     assert "explorer_hands" in module.get_state()["achievements_earned"]
+
+
+def test_hand_edited_journal_entries_do_not_break_a_render_or_a_tick(game_env):
+    m = game_env.module
+    for junk in ([None, {}, [1], 5, True, "state:preserved"], [[1]], [{}]):
+        store = {name: junk for name in ("explored", "keepsakes", "planted_kinds", "endings_ranger", "opened", "routine")}
+        store["mystery"] = {"case": 2, "checked": junk, "wrong": junk}
+        store["farm_plans"] = {"maren": {"0": {}, "1": [], "2": "tree"}}
+        m._write_local_storage_item("canopy_grove_v1", json.dumps(store))
+        game_env.select(0)
+        game_env.tick(2)
+        for name in ("mystery_json", "farmers_json", "notebook_json", "cabin_json", "recipes_json", "tales_json"):
+            assert json.loads(getattr(m, name)())
+
+
+def test_a_damaged_stored_playstyle_run_is_dropped(game_env):
+    m = game_env.module
+    for junk in ({"a": 1}, {"a": {}, "b": [1]}, {"a": {"income": "x"}}, [1], "x"):
+        m._write_local_storage_item(m.PLAYSTYLE_RUNS_STORAGE_KEY, json.dumps(junk))
+        m.playstyle_runs = m.load_playstyle_runs()
+        assert m.playstyle_runs == {"a": None, "b": None}
+        assert m.playstyle_comparison_html() == ""
+    assert m.save_playstyle_run("a") is True
+    assert m.load_playstyle_runs()["a"] is not None
