@@ -198,5 +198,5 @@ def board(level, work, marks):
                          "last": c == col + len(weights) - 1, "point": c == point, "tone": i % 4})
         cells.append(line)
     used = {e[0] for e in pile}
-    rack = [{"id": i, "letter": LETTERS[i], "weights": list(w), "placed": i in used, "tone": i % 4} for i, w in enumerate(logs)]
+    rack = [{"id": i, "letter": LETTERS[i], "weights": list(w), "placed": i in used, "flip": any(e[0] == i and e[2] for e in pile), "tone": i % 4} for i, w in enumerate(logs)]
     return {"rows": level["height"], "cols": level["width"], "cells": cells, "logs": rack, "marks": marks}

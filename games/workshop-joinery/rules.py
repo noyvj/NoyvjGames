@@ -188,6 +188,7 @@ def board(level, work, marks):
     rack = []
     for i, letter in enumerate(sorted(pieces)):
         rack.append({"id": letter, "tone": i % 10, "timber": TIMBER[i], "placed": letter in work["placed"],
+                     "turn": work["placed"].get(letter, [0, 0, 0])[2],
                      "shapes": [[list(s) for s in shape(level, letter, t)] for t in range(4)]})
     cells = [[({"piece": taken.get((r, c), "")} if (r, c) in frame else None) for c in range(cols)] for r in range(rows)]
     return {"rows": rows, "cols": cols, "cells": cells, "pieces": rack, "marks": marks}

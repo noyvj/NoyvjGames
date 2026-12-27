@@ -46,6 +46,8 @@
   function draw(holder, view, api) {
     var board = view.board;
     if (view.level.id !== lastLevel) { lastLevel = view.level.id; chosen = null; flips = {}; }
+    // a stacked log knows whether it went in flipped (after a reload, undo or the shown answer), so lifting it keeps that
+    board.logs.forEach(function (log) { if (log.placed) flips[log.id] = log.flip; });
     var marked = (board.marks && board.marks.cells) || [];
     api.grid(holder, board.rows, board.cols, function (r, c) {
       var cell = board.cells[r][c];

@@ -41,6 +41,8 @@
   function draw(holder, view, api) {
     var board = view.board;
     if (view.level.id !== lastLevel) { lastLevel = view.level.id; chosen = null; turns = {}; }
+    // a hung tool knows its own turn (after a reload, undo or the shown answer), so taking it down keeps that turn
+    view.board.tools.forEach(function (tool) { if (tool.placed) turns[tool.id] = tool.turn; });
     var rules = api.el("ul", "rules");
     rules.setAttribute("aria-label", "Rules of this rack");
     board.rules.forEach(function (rule) {
