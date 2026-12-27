@@ -21,7 +21,8 @@ ABOUT = {
     "how": [
         "Tap a regular, then tap a remark. Tap a named remark with nobody chosen to take the name off.",
         "Each regular says exactly one remark. The remarks are numbered in the order you heard them.",
-        "Read the habits against the words themselves: a question ends with a question mark, a number is a number word (half and dozen count), and food includes drink and salt.",
+        "Read the habits against the words themselves: a question ends with a question mark, a number is a number word (half and dozen count), and food includes drink and salt "
+               "(but not the name of a meal, such as breakfast or supper).",
         "Weather means rain, snow, hail, wind, fog, frost, sun, storms, thaws and clouds. Cold on its own is not weather.",
         "In counting words, short words count too, and a word such as there's counts as one.",
         "A mark beside each habit shows whether it is kept, broken, or still open.",
