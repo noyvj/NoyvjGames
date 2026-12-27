@@ -83,5 +83,6 @@ def test_render_says_so_when_the_data_cannot_be_loaded(game_env, monkeypatch):
 def test_boot_script_hands_the_file_to_python_under_the_name_the_loader_reads():
     from .pagefiles import page_text
 
-    assert "window.CAPACITY_FACTORS_JSON" in page_text("index.html")
-    assert "data/capacity_factors.json" in page_text("index.html")
+    # boot.js maps each window name to its file and assigns them all in one loop.
+    assert 'CAPACITY_FACTORS_JSON: "data/capacity_factors.json"' in page_text("index.html")
+    assert "window[key] = body" in page_text("index.html")

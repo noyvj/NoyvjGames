@@ -221,4 +221,7 @@ def test_other_run_codes_and_damaged_ones_are_refused(game_env):
 
 
 def test_the_page_boot_writes_the_shared_run_code_module(game_env):
-    assert 'pyodide.FS.writeFile("run_code.py"' in page_text("index.html")
+    # boot.js writes every shared helper in GRID_SHARED_PY under its own file name.
+    assert '"../../shared/run_code.py"' in page_text("index.html")
+    assert "GRID_PY_MODULES.concat(GRID_SHARED_PY)" in page_text("index.html")
+    assert "pyodide.FS.writeFile(name, source" in page_text("index.html")

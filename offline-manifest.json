@@ -157,7 +157,7 @@
     },
     {
      "path": "games/sol/index.html",
-     "bytes": 84391,
+     "bytes": 84499,
      "precached": true
     },
     {
@@ -262,7 +262,7 @@
     },
     {
      "path": "games/sol/pc.html",
-     "bytes": 88834,
+     "bytes": 88942,
      "precached": true
     },
     {
@@ -597,7 +597,7 @@
     },
     {
      "path": "games/sol/style-2-panels.css",
-     "bytes": 21488,
+     "bytes": 21410,
      "precached": true
     },
     {
@@ -915,7 +915,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15448352,
+   "bytes": 15448490,
    "bytes_complete": true
   },
   "canopy": {
@@ -1472,7 +1472,7 @@
     },
     {
      "path": "games/canopy/index.html",
-     "bytes": 49464,
+     "bytes": 49578,
      "precached": true
     },
     {
@@ -1497,7 +1497,7 @@
     },
     {
      "path": "games/canopy/pc.html",
-     "bytes": 54582,
+     "bytes": 54696,
      "precached": true
     },
     {
@@ -1512,7 +1512,7 @@
     },
     {
      "path": "games/canopy/phone.css",
-     "bytes": 9338,
+     "bytes": 9605,
      "precached": true
     },
     {
@@ -1945,7 +1945,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15823546,
+   "bytes": 15824041,
    "bytes_complete": true
   },
   "grid": {
@@ -2646,7 +2646,7 @@
     },
     {
      "path": "games/grid/index.html",
-     "bytes": 68717,
+     "bytes": 68824,
      "precached": true
     },
     {
@@ -2696,7 +2696,7 @@
     },
     {
      "path": "games/grid/mobile.css",
-     "bytes": 8278,
+     "bytes": 8548,
      "precached": true
     },
     {
@@ -2736,7 +2736,7 @@
     },
     {
      "path": "games/grid/pc.html",
-     "bytes": 76276,
+     "bytes": 76383,
      "precached": true
     },
     {
@@ -3164,7 +3164,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15744839,
+   "bytes": 15745323,
    "bytes_complete": true
   },
   "tide": {
@@ -4298,7 +4298,7 @@
     },
     {
      "path": "games/aftermath/index.html",
-     "bytes": 59340,
+     "bytes": 59429,
      "precached": true
     },
     {
@@ -4318,7 +4318,7 @@
     },
     {
      "path": "games/aftermath/pc.html",
-     "bytes": 63713,
+     "bytes": 63802,
      "precached": true
     },
     {
@@ -4420,7 +4420,7 @@
     },
     {
      "path": "games/aftermath/view-phone.css",
-     "bytes": 13168,
+     "bytes": 13436,
      "precached": true,
      "pack": "phone-css"
     },
@@ -4750,7 +4750,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15522884,
+   "bytes": 15523330,
    "bytes_complete": true
   },
   "herd": {
@@ -5063,7 +5063,7 @@
     },
     {
      "path": "games/herd/index.html",
-     "bytes": 59131,
+     "bytes": 59195,
      "precached": true
     },
     {
@@ -5121,7 +5121,7 @@
     },
     {
      "path": "games/herd/pc.html",
-     "bytes": 62952,
+     "bytes": 63016,
      "precached": true
     },
     {
@@ -5176,7 +5176,7 @@
     },
     {
      "path": "games/herd/style-5-round7.css",
-     "bytes": 23019,
+     "bytes": 23270,
      "precached": true
     },
     {
@@ -5514,7 +5514,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15316160,
+   "bytes": 15316539,
    "bytes_complete": true
   },
   "thaw": {
@@ -7349,7 +7349,7 @@
     },
     {
      "path": "games/drift/index.html",
-     "bytes": 59087,
+     "bytes": 59200,
      "precached": true
     },
     {
@@ -7374,7 +7374,7 @@
     },
     {
      "path": "games/drift/pc.html",
-     "bytes": 63177,
+     "bytes": 63290,
      "precached": true
     },
     {
@@ -7742,7 +7742,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15325409,
+   "bytes": 15325635,
    "bytes_complete": true
   },
   "champ-de-mots": {
