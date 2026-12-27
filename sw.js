@@ -155,6 +155,7 @@ const PRECACHE_URLS = [
   "shared/debug-overlay.js",
   "shared/info-footer.js",
   "shared/site-extras.js",
+  "shared/run-report.js",
   "shared/run-compare.js",
   "shared/run-adapters.js",
   "shared/runs.js",
