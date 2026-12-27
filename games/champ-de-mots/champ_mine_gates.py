@@ -49,9 +49,9 @@ GATE_LEVELS = (
         (("Je vais", "Nous allons"), 0, 1, {"Je vais": "🚶", "Nous allons": "🚶🚶"}),
         (("au", "à la", "à l'", "aux"), 0, 2, {}),
         (("parc", "école"), 0, 1, {"parc": "🌳", "école": "🏫"})), "fren151-w7-grammar004"),
-    ("It is my friend (a woman).", "🙋 👩‍🤝", (
+    ("It is my friend (a woman).", "🙋 👩🤝", (
         "C'est", (("mon", "ma", "mes"), 0, 0, {"mon": "🙋", "ma": "🙋", "mes": "🙋"}),
-        (("père", "amie"), 0, 1, {"père": "👨", "amie": "👩‍🤝"})), "fren151-w9-grammar001"),
+        (("père", "amie"), 0, 1, {"père": "👨", "amie": "👩🤝"})), "fren151-w9-grammar001"),
     ("She went to Paris.", "👩 🗼", (
         (("Il", "Elle", "Ils"), 0, 1, {"Il": "👨", "Elle": "👩", "Ils": "👨👨"}), (("a", "est", "sont"), 0, 1, {}),
         (("allé", "allée", "allés"), 0, 1, {}), (("à Paris",), 0, 0, {"à Paris": "🗼"})), "fren152-w13-grammar001"),
