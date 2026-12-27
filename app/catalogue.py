@@ -22,6 +22,7 @@ GAMES: dict = {
     "drift": "a house key",
     "evidence-hunt": "a pocket notebook",
     "fog-rescue": "a small lantern",
+    "fogwalk": "a little brass lantern",
     "food-bank": "a basket of apples",
     "glitch-hunter": "a tidy bug in a jar",
     "grid": "a wind-up turbine",

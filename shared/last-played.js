@@ -126,6 +126,7 @@
     "airlock-sorter": [["#stat-patches", "patches "]],
     "salvage-yard": [["#stat-shelf", "shelf "]],
     "sonar-archive": [["#stat-charts", "charts "]],
+    "fogwalk": [["#stat-entries", "landmarks "]],
   };
   // Headings that only name the panel, not anything in it.
   const PLAIN_HEADINGS = ["Decoder bench"];

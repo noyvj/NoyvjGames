@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="../../shared/layout-pref.js" data-game-id="assembly-line" data-pc-page="pc.html" data-classic-page="index.html"></script>
+<title>Assembly Line - NoyvjGames</title>
+<meta name="description" content="Design a small conveyor-belt machine that turns raw stock into toys, then rebuild it leaner, smaller or cheaper. 36 orders, no luck, nothing timed.">
+<link rel="icon" type="image/svg+xml" href="../../icons/favicon-assembly-line.svg">
+<link rel="stylesheet" href="../../shared/theme-light-games.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../shared/info-page.css">
+<script src="../../shared/theme.js"></script>
+<script src="../../shared/lite-mode.js"></script>
+<script src="../../shared/error-boundary.js" data-game-id="assembly-line"></script>
+<script src="../../shared/perf-mark.js" data-game-id="assembly-line"></script>
+<script src="../../shared/debug-overlay.js"></script>
+<script src="../../shared/info-footer.js" data-game-id="assembly-line"></script>
+<script src="../../shared/report-problem.js" data-game-id="assembly-line" data-mount=".game-toolbar"></script>
+<script src="../../shared/profile.js" data-game-id="assembly-line"></script>
+<script src="../../shared/next-achievement-auto.js" defer></script>
+<script src="../../shared/sfx.js"></script>
+<script src="../../shared/sfx-cues.js" data-game-id="assembly-line"></script>
+<script src="../../shared/site-settings.js" data-game-id="assembly-line"></script>
+<script src="../../shared/night-mode.js"></script>
+<script src="settings.js"></script>
+<link rel="stylesheet" href="../../ad-bar.css">
+<link rel="manifest" href="../../manifest.json">
+<!-- Pyodide is loaded after first paint, so this shell is readable before the engine is warm. -->
+<script src="../../shared/achievement-share.js" data-game-id="assembly-line" data-game-name="Assembly Line"></script>
+<link rel="stylesheet" href="../../shared/a11y.css">
+<link rel="stylesheet" href="../../shared/touch-targets.css">
+<link rel="stylesheet" href="../../shared/lite-mode.css">
+</head>
+<body>
+<a class="skip-link" href="#table-panel">Skip to the workshop floor</a>
+<main id="game">
+  <div class="top-row">
+    <a href="../../index.html" class="hub-back-link">&larr; All games</a>
+    <h1>Assembly Line</h1>
+  </div>
+  <div class="game-toolbar">
+    <button id="tutorial-restart-button" type="button">Tutorial</button>
+    <button id="book-toggle-button" type="button" aria-expanded="false" aria-controls="book-panel">Design Book</button>
+    <button id="shelf-toggle-button" type="button" aria-expanded="false" aria-controls="shelf-panel">Toy Shelf</button>
+    <button id="cabinet-toggle-button" type="button" aria-expanded="false" aria-controls="cabinet-panel">Parts Cabinet</button>
+    <button id="achievements-toggle-button" type="button" aria-expanded="false" aria-controls="achievements-panel">Achievements</button>
+    <button id="changelog-toggle-button" type="button" aria-expanded="false" aria-controls="changelog-panel">What's New</button>
+    <button id="settings-toggle-button" type="button" aria-expanded="false" aria-controls="settings-panel">Settings</button>
+    <button id="info-page-toggle-button" type="button" aria-expanded="false" aria-controls="info-page-panel">About</button>
+  </div>
+  <p class="tagline">A small toy works after hours. Lay the belts, place the machines, run the line, then do it better.</p>
+
+  <section id="book-panel" class="panel" hidden aria-labelledby="book-heading">
+    <h2 id="book-heading">Design Book</h2>
+    <p id="book-summary" class="note strong"></p>
+    <div id="book-floors" class="chip-row" role="group" aria-label="Which order's designs"></div>
+    <ul id="book-list" class="card-grid book-grid"></ul>
+  </section>
+  <section id="shelf-panel" class="panel" hidden aria-labelledby="shelf-heading">
+    <h2 id="shelf-heading">Toy Shelf</h2>
+    <p id="shelf-summary" class="note strong"></p>
+    <ul id="shelf-list" class="card-grid"></ul>
+  </section>
+  <section id="cabinet-panel" class="panel" hidden aria-labelledby="cabinet-heading">
+    <h2 id="cabinet-heading">Parts Cabinet</h2>
+    <p id="cabinet-summary" class="note strong"></p>
+    <ul id="cabinet-list" class="card-grid"></ul>
+  </section>
+  <section id="achievements-panel" class="panel" hidden aria-labelledby="ach-heading">
+    <h2 id="ach-heading">Achievements</h2>
+    <p id="achievements-count" class="note achievements-count"></p>
+    <p class="note">None needs luck or speed, and none can be lost.</p>
+    <ul id="achievements-list" class="ach-list"></ul>
+  </section>
+  <section id="info-page-panel" class="panel" hidden aria-labelledby="info-page-heading">
+    <h2 id="info-page-heading">About Assembly Line</h2>
+    <p id="info-page-framing" class="info-page-framing"></p>
+    <h3 id="how-heading"></h3>
+    <ul id="how-list" class="how-list"></ul>
+    <h3 id="pledge-heading"></h3>
+    <ul id="pledge-list" class="pledge-list"></ul>
+  </section>
+  <section id="changelog-panel" class="panel" hidden aria-labelledby="changelog-heading">
+    <h2 id="changelog-heading">What's New</h2>
+    <div id="changelog-entries"></div>
+  </section>
+  <section id="settings-panel" class="panel" hidden aria-labelledby="settings-heading">
+    <h2 id="settings-heading">Settings</h2>
+    <p class="note">Display choices stay on this device. They never change an order or a save.</p>
+    <h3>Effects</h3>
+    <div class="settings-row"><label><input type="checkbox" id="fx-belts-checkbox" checked> Moving arrows on the belts</label></div>
+    <div class="settings-row"><label><input type="checkbox" id="fx-ride-checkbox" checked> Parts ride along the line when it runs</label></div>
+    <div class="settings-row"><label><input type="checkbox" id="fx-puff-checkbox" checked> Small puff when a machine works</label></div>
+    <div class="settings-row"><label><input type="checkbox" id="fx-wobble-checkbox" checked> Small wobble when a line jams or a move is refused</label></div>
+    <div class="settings-row"><label><input type="checkbox" id="fx-stamp-checkbox" checked> Delivery stamp on a new toy or medal</label></div>
+    <h3>Building</h3>
+    <div class="settings-row"><label><input type="checkbox" id="follow-checkbox" checked> Belts follow your taps (the last one turns towards the next)</label></div>
+    <h3>Display</h3>
+    <div class="settings-row">
+      <span id="text-size-label">Text size</span>
+      <div class="text-size-control" role="group" aria-labelledby="text-size-label">
+        <button id="text-size-decrease-button" type="button" aria-label="Decrease text size">A&minus;</button>
+        <button id="text-size-reset-button" type="button" aria-label="Reset text size">A</button>
+        <button id="text-size-increase-button" type="button" aria-label="Increase text size">A+</button>
+      </div>
+    </div>
+    <div class="settings-row"><label><input type="checkbox" id="reduced-motion-checkbox"> Reduce motion (follows your system setting until you choose)</label></div>
+    <div class="settings-row"><label><input type="checkbox" id="high-contrast-checkbox"> High contrast (brighter text, thicker outlines)</label></div>
+    <div class="settings-row" id="sfx-slot"></div>
+    <div class="settings-row"><button id="theme-setting-button" type="button" aria-pressed="false">Light theme</button></div>
+    <div class="settings-row"><button id="display-reset-button" type="button">Reset display settings</button></div>
+    <div class="settings-row"><button id="reset-button" type="button" data-testid="assembly-line-reset">Empty the works</button> <span class="note">Starts the whole game over. It asks first.</span></div>
+  </section>
+  <p id="toast" class="note toast" role="status" aria-live="polite" title="Tap to dismiss"></p>
+
+  <section id="stats" class="stat-strip" aria-label="Your progress">
+    <div class="stat"><span class="stat-label">Toys delivered</span><span id="stat-toys" class="stat-value">0</span></div>
+    <div class="stat"><span class="stat-label">Medals</span><span id="stat-medals" class="stat-value">0</span></div>
+    <div class="stat"><span class="stat-label">Designs kept</span><span id="stat-designs" class="stat-value">0</span></div>
+    <div class="stat"><span class="stat-label">Shapes made</span><span id="stat-shapes" class="stat-value">0</span></div>
+  </section>
+
+  <section id="level-panel" class="level-box" aria-labelledby="level-heading">
+    <h2 id="level-heading" class="level-title">Difficulty</h2>
+    <div id="level-buttons" class="level-buttons" role="group" aria-labelledby="level-heading"></div>
+    <p id="level-note" class="note"></p>
+  </section>
+
+  <section id="table-panel" class="panel table-panel" tabindex="-1" aria-labelledby="table-heading">
+    <h2 id="table-heading">The workshop floor</h2>
+
+    <div id="table-idle">
+      <p class="note">Pick an order below, or start the next one.</p>
+      <div class="run-buttons">
+        <button id="idle-start-button" type="button" class="primary" data-testid="assembly-line-start" hidden></button>
+        <button id="idle-free-button" type="button" data-testid="assembly-line-free">Open the Free Floor</button>
+      </div>
+    </div>
+
+    <div id="table-run" hidden>
+      <div class="order-row">
+        <span id="order-art" class="order-art"></span>
+        <div>
+          <p id="run-title" class="run-title"></p>
+          <p id="run-status" class="note strong"></p>
+          <p id="run-raws" class="note"></p>
+        </div>
+      </div>
+      <ul id="goal-row" class="medal-row" aria-label="Medals on this order"></ul>
+
+      <div class="work">
+        <div class="work-left">
+          <div class="floor-wrap">
+            <div id="floor" class="floor" role="group" aria-label="Workshop floor. Arrow keys move between squares."></div>
+            <div id="riders" class="riders" aria-hidden="true"></div>
+            <div id="stamp" class="stamp" aria-hidden="true" hidden>Delivered</div>
+          </div>
+          <p id="feedback" class="feedback"></p>
+          <p id="preview-line" class="note preview-line"></p>
+          <p id="hint-text" class="note hint-line" hidden></p>
+          <div class="run-buttons">
+            <button id="run-button" type="button" class="primary" data-testid="assembly-line-run">Run the line</button>
+            <button id="undo-button" type="button" data-testid="assembly-line-undo">Step back</button>
+            <button id="clear-button" type="button" data-testid="assembly-line-clear">Clear the floor</button>
+            <button id="hint-button" type="button" data-testid="assembly-line-hint">Suggestion?</button>
+            <button id="leave-button" type="button" data-testid="assembly-line-leave">Put order away</button>
+            <button id="next-button" type="button" data-testid="assembly-line-next" hidden>Next order</button>
+          </div>
+        </div>
+        <div class="work-right">
+          <h3 id="palette-heading">Pieces</h3>
+          <div id="palette" class="palette" role="group" aria-labelledby="palette-heading"></div>
+          <p id="tool-about" class="note"></p>
+          <div id="dir-bar" class="dir-bar" role="group" aria-label="Which way new pieces face">
+            <span class="note">Facing</span>
+            <button type="button" class="dir" data-dir="auto" aria-pressed="true">Auto</button>
+            <button type="button" class="dir" data-dir="0" aria-pressed="false" aria-label="Face up">&uarr;</button>
+            <button type="button" class="dir" data-dir="1" aria-pressed="false" aria-label="Face right">&rarr;</button>
+            <button type="button" class="dir" data-dir="2" aria-pressed="false" aria-label="Face down">&darr;</button>
+            <button type="button" class="dir" data-dir="3" aria-pressed="false" aria-label="Face left">&larr;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="goals" class="goals"><strong>Next goals</strong> <span class="note">(any order)</span>
+    <ul id="goals-list" class="goals-list"></ul></div>
+
+  <section id="board-panel" class="panel" aria-labelledby="board-heading">
+    <h2 id="board-heading">Order board</h2>
+    <p class="note">Every order is open. Pick any one.</p>
+    <div id="board"></div>
+    <h3>Free Floor</h3>
+    <p class="note">Every machine and four feeders. Anything that reaches the dock counts for the Parts Cabinet.</p>
+    <button id="free-button" type="button" data-testid="assembly-line-free-board">Open the Free Floor</button>
+  </section>
+
+  <details class="panel legend">
+    <summary>How the floor works</summary>
+    <ul>
+      <li>Belt: moves a part 1 square. Long belt: 3 squares in one piece. Thrower: tosses it 2 squares, over anything.</li>
+      <li>Small machine: 1 square, 6 coins. Bench machine: 2 squares, 3 coins. Combo machine: two jobs, 1 square, 13 coins.</li>
+      <li>Joiner: waits for two parts from its back or sides and sends the toy out of its front.</li>
+      <li>Medals: Lean counts pieces, Compact counts squares, Thrifty counts coins. Keep the best; use different designs if you like.</li>
+      <li>Tap a placed piece with the same piece chosen to turn it. Keys: arrows, Enter, 1 to 9, 0, T, D, X, U, G, H.</li>
+    </ul>
+  </details>
+  <p id="engine-status" class="note" role="status">Oiling the belts...</p>
+  <p id="announce" class="sr-only" role="status" aria-live="polite"></p>
+</main>
+
+<a id="credits-link" class="credits-link" href="../../credits.html" style="display:block;text-align:center;font-size:0.85rem;margin:0.75rem 0;color:inherit;">Credits</a>
+<div class="ad-bar ad-bar--bottom">
+  <span class="ad-bar-label ad-bar-label-full">Advertisement — not part of the game</span>
+  <span class="ad-bar-label ad-bar-label-short">Ad</span>
+  <!-- Google AdSense manual display ad unit (placeholder client ID until the application is approved) -->
+  <ins class="adsbygoogle"
+       style="display:block; width:320px; height:50px;"
+       data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+       data-ad-slot="XXXXXXXXXX"></ins>
+</div>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script src="../../shared/tutorial.js"></script>
+<script src="../../shared/hub-auth.js"></script>
+<script src="../../shared/save-widget.js" data-game-id="assembly-line"></script>
+<script src="../../shared/opening-screen.js" data-game-id="assembly-line" data-game-name="Assembly Line" data-tagline="Lay the belts, ship the toy, then do it better."></script>
+<script src="../../shared/confirm-dialog.js"></script>
+<script src="app-1-core.js"></script>
+<script src="app-2-floor.js"></script>
+<script src="app-3-panels.js"></script>
+<script src="app.js"></script>
+<script src="../../shared/whats-new-banner.js" data-game-id="assembly-line"></script>
+<script src="../../shared/keyboard-shortcuts.js"></script>
+<script>
+  window.KeyboardShortcuts.init({
+    panels: [
+      { toggle: "book-toggle-button", panel: "book-panel" },
+      { toggle: "shelf-toggle-button", panel: "shelf-panel" },
+      { toggle: "cabinet-toggle-button", panel: "cabinet-panel" },
+      { toggle: "achievements-toggle-button", panel: "achievements-panel" },
+      { toggle: "changelog-toggle-button", panel: "changelog-panel" },
+      { toggle: "settings-toggle-button", panel: "settings-panel" },
+      { toggle: "info-page-toggle-button", panel: "info-page-panel" },
+    ],
+    extra: [
+      "Arrows: move around the floor, Enter or Space: use the chosen piece",
+      "1 to 9: choose a piece, 0: take up, T: turn, D: change which way new pieces face",
+      "Delete or X: take up the piece under the cursor, U: step back",
+      "G: run the line, H: ask for a suggestion, Esc: close the open panel",
+    ],
+  });
+</script>
+  <script src="../../shared/last-played.js" data-game-id="assembly-line"></script>
+</body>
+</html>

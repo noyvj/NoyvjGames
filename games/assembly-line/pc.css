@@ -1,0 +1,46 @@
+/* Assembly Line, Desktop boot only (loaded by pc.html). Everything is scoped to the pc layout, so the Classic page is untouched. The workshop floor is the
+   stage; the difficulty choice and order board sit in the side column; the stats and the three goals sit above the stage. */
+
+html[data-layout="pc"] #game { padding-bottom: 0.4rem; max-width: none; }
+html[data-layout="pc"] #pc-topbar { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "title tools"; padding-right: 9rem; }
+html[data-layout="pc"] #pc-topbar > .game-toolbar { justify-content: flex-end; }
+html[data-layout="pc"] #pc-topbar > h1 { font-size: 1.4rem; letter-spacing: 0.12em; }
+
+html[data-layout="pc"] #pc-stagebar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.6rem; align-items: start; }
+html[data-layout="pc"] #pc-stagebar #stats, html[data-layout="pc"] #pc-stagebar #goals { margin: 0; }
+
+html[data-layout="pc"] #pc-stage > #table-panel { flex: 1 1 0; min-height: 0; overflow-y: auto; margin: 0; scroll-margin-top: 0; }
+/* The whole floor stays in view: the grid is never taller than the window allows. */
+html[data-layout="pc"] .floor-wrap { max-width: min(calc(var(--w, 7) * 4rem), calc((100vh - 26rem) * var(--w, 7) / 6)); min-width: min(100%, 17rem); }
+html[data-layout="pc"] .order-art { flex-basis: 3rem; height: 3rem; }
+html[data-layout="pc"] .order-row p { margin: 0; }
+html[data-layout="pc"] .medal { padding: 0.15rem 0.5rem; }
+html[data-layout="pc"] .feedback, html[data-layout="pc"] .preview-line { margin: 0.2rem 0; }
+html[data-layout="pc"] .work { gap: 0.7rem; margin-top: 0.3rem; }
+html[data-layout="pc"] .palette { grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr)); gap: 0.25rem; }
+html[data-layout="pc"] .tool { padding: 0.15rem 0.1rem; font-size: 0.72rem; }
+html[data-layout="pc"] .tool-art { width: 1.6rem; height: 1.6rem; }
+html[data-layout="pc"] .tool-cost { font-size: 0.68rem; }
+html[data-layout="pc"] .noyvj-nextup, html[data-layout="pc"] #next-up-chip { display: none; }   /* the goals strip above already shows what is next */
+
+html[data-layout="pc"] #pc-body.pc-has-side { grid-template-columns: minmax(0, 1fr) clamp(17rem, 26vw, 24rem); }
+html[data-layout="pc"] #pc-side { min-width: 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; padding-right: 0.2rem; position: relative; }
+html[data-layout="pc"] #pc-side > * { margin-top: 0; margin-bottom: 0; flex: 0 0 auto; }
+html[data-layout="pc"] #pc-side .order-list { grid-template-columns: minmax(0, 1fr); }
+html[data-layout="pc"] #pc-side .legend { font-size: 0.85rem; }
+
+/* A window too narrow for the Desktop frame (someone opened pc.html on a phone): let the page scroll and stack everything in one column. */
+@media (max-width: 959px) {
+  html[data-layout="pc"], html[data-layout="pc"] body { height: auto; overflow: auto; }
+  html[data-layout="pc"] #game { height: auto; overflow: visible; }
+  html[data-layout="pc"] #pc-topbar { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "tools"; padding-right: 0; }
+  html[data-layout="pc"] #pc-topbar > .game-toolbar { justify-content: flex-start; }
+  html[data-layout="pc"] #pc-stagebar { grid-template-columns: minmax(0, 1fr); }
+  html[data-layout="pc"] #pc-body { display: flex; flex-direction: column; }
+  html[data-layout="pc"] #pc-stage > #table-panel { flex: 0 0 auto; overflow: visible; }
+  html[data-layout="pc"] #pc-side { overflow: visible; }
+  html[data-layout="pc"] #pc-hintbar { display: none; }
+  html[data-layout="pc"] .floor-wrap { max-width: calc(var(--w, 7) * 3.6rem); }
+}
+/* The heading is still read aloud; hiding it leaves more room for the floor. */
+html[data-layout="pc"] #table-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

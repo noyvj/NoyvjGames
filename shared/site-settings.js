@@ -126,6 +126,7 @@
     "airlock-sorter": { scale: "airlock-sorter-text-scale", motion: "airlock-sorter-reduced-motion" },
     "salvage-yard": { scale: "salvage-yard-text-scale", motion: "salvage-yard-reduced-motion" },
     "sonar-archive": { scale: "sonar-archive-text-scale", motion: "sonar-archive-reduced-motion" },
+    "fogwalk": { scale: "fogwalk-text-scale", motion: "fogwalk-reduced-motion" },
     "stranded": { scale: "stranded-text-scale", motion: "stranded-reduced-motion" },
     "station-medic": { scale: "station-medic-text-scale", motion: "station-medic-reduced-motion" },
     "hull-repair": { scale: "hull-repair-text-scale", motion: "hull-repair-reduced-motion" },

@@ -69,6 +69,7 @@
     "airlock-sorter": "Airlock Sorter",
     "salvage-yard": "Salvage Yard",
     "sonar-archive": "Sonar Archive",
+    "fogwalk": "Fogwalk",
   };
   let games = [];                       // [{slug, name, href}] from the lobby page
   let ownData = null;                   // the owner's own profile data, when viewing it

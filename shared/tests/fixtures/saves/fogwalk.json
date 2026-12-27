@@ -1,0 +1,17 @@
+{
+ "mapped": {
+  "v12": "381e0f83c1e0f0700000"
+ },
+ "runs": {
+  "v12": {
+   "hinted": true,
+   "lamps": [
+    57,
+    38,
+    30
+   ],
+   "moves": 4
+  }
+ },
+ "schema": 1
+}
