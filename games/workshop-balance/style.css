@@ -1,0 +1,16 @@
+/* Blueprint Balance: the shared dark-forest look, then anything this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+.plan-scroll { overflow-x: auto; padding: 4px; }
+.plan { display: grid; grid-template-columns: repeat(var(--cols, 7), minmax(30px, 1fr)); grid-template-rows: auto minmax(44px, auto) auto auto; gap: 3px 1px; min-width: calc(var(--cols, 7) * 30px); max-width: 40rem; margin: 0 auto; }
+.plan .stone { text-align: center; line-height: 1.1; background: var(--ws-surface-2); border: 1px solid var(--ws-line); border-radius: 40% 40% 4px 4px; padding: 2px 0; }
+.plan .stone.loose { border: 2px dashed var(--ws-bad); }
+.plan .tiny { display: block; font-size: 0.68rem; font-weight: 400; }
+.plan button.beam { min-width: 0; min-height: 44px; padding: 0; background: #c98f52; color: #1b1006; border-color: #6f4a26; border-radius: 3px; font-weight: 700; margin: 0 6px; }
+.plan .tick { text-align: center; font-size: 0.7rem; color: var(--ws-muted); border-top: 2px solid var(--ws-line); }
+.plan button.post, .plan button.footing { min-width: 0; padding: 4px 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; line-height: 1.2; min-height: 4.5rem; border-radius: 3px 3px 8px 8px; }
+.plan button.post { background: var(--ws-btn); border-width: 2px; }
+.plan button.post.prop { border-style: double; border-width: 4px; }
+.plan button.post.over { border-color: var(--ws-bad); background: var(--ws-surface-2); }
+.plan button.footing { border-style: dashed; background: transparent; }
+.plan button.mark { outline: 3px dashed var(--ws-accent); outline-offset: 1px; }

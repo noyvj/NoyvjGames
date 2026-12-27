@@ -1,0 +1,95 @@
+{
+  "name": "Blueprint Balance",
+  "working_title": true,
+  "blurb": "Lay beams on the builder's posts so every roof stone is held and no post carries more than it can bear. 20 plans, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#f2bb66",
+  "bg": [
+    "#14241c",
+    "#06100c"
+  ],
+  "status": "All folder milestones complete: lay beams on posts so no post carries more than its limit across 20 roof plans, with a best sturdiest result for each (every plan proved by trying every layout, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "c2"
+    },
+    {
+      "action": "level",
+      "id": "d1"
+    },
+    {
+      "action": "move",
+      "do": "lay",
+      "a": 0,
+      "b": 2
+    },
+    {
+      "action": "move",
+      "do": "lay",
+      "a": 2,
+      "b": 4
+    },
+    {
+      "action": "move",
+      "do": "lay",
+      "a": 4,
+      "b": 6
+    },
+    {
+      "action": "move",
+      "do": "lay",
+      "a": 0,
+      "b": 3
+    },
+    {
+      "action": "move",
+      "do": "lift",
+      "a": 0,
+      "b": 2
+    },
+    {
+      "action": "move",
+      "do": "prop",
+      "x": 3
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    }
+  ],
+  "smoke_steps": 300
+}
