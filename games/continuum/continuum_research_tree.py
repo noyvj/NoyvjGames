@@ -209,7 +209,7 @@ class ResearchTree:
         """
         if not isinstance(researched, list):
             researched = []
-        self.researched = [node_id for node_id in researched if node_id in self.nodes]
+        self.researched = [node_id for node_id in researched if isinstance(node_id, str) and node_id in self.nodes]
 
     # --- structural validation -------------------------------------------
     def validate(self):

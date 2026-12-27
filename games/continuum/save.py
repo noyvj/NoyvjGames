@@ -167,17 +167,37 @@ def _is_finite_number(value):
     return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
 
 
+# QA-2: ceilings no real settlement comes near. A count of 1e308 overflowed the housing sum, and an Infinity (1e999
+# in a hand-edited file) anywhere in the save stopped the next one being written.
+COUNT_LIMIT = 1e12
+NUMBER_LIMIT = 10 ** 15
+
+
 def _sanitize_numeric_field(value, bounds):
     """Clamps `value` into `bounds` (low, high, is_int); None if unusable."""
+    if isinstance(value, int) and not isinstance(value, bool):
+        value = max(-NUMBER_LIMIT, min(NUMBER_LIMIT, value))  # float() of a huge int raises
     if not _is_finite_number(value):
         return None
     low, high, is_int = bounds
     sanitized = float(value)
     if low is not None:
         sanitized = max(low, sanitized)
-    if high is not None:
-        sanitized = min(high, sanitized)
+    sanitized = min(COUNT_LIMIT if high is None else high, sanitized)
     return int(round(sanitized)) if is_int else sanitized
+
+
+def scrub(value):
+    """A copy of loaded data that can be written out again: NaN and Infinity become None, absurd sizes are capped."""
+    if isinstance(value, dict):
+        return {key: scrub(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [scrub(item) for item in value]
+    if isinstance(value, float) and not math.isfinite(value):
+        return None
+    if isinstance(value, (int, float)) and not isinstance(value, bool) and abs(value) > NUMBER_LIMIT:
+        return NUMBER_LIMIT if value > 0 else -NUMBER_LIMIT
+    return value
 
 
 def city_snapshot(state):
@@ -465,6 +485,10 @@ class Campaign:
             # A save written by a newer build of the game. Refuse rather
             # than silently dropping whatever it knows that this build
             # doesn't.
+            return False
+        try:
+            data = scrub(data)
+        except RecursionError:  # nesting no save of ours has
             return False
 
         # The live half of the save gets the same type-guarding the parked

@@ -35,7 +35,7 @@ def founders_entries():
         season = item.get("season")
         if not isinstance(note, str) or not note.strip():
             continue
-        if era not in sim.ERA_LABEL or isinstance(season, bool) or not isinstance(season, int) or season < 1:
+        if not isinstance(era, str) or era not in sim.ERA_LABEL or isinstance(season, bool) or not isinstance(season, int) or season < 1:
             continue
         out.append({"era": era, "season": season, "note": note[:FOUNDERS_NOTE_MAX]})
     return out

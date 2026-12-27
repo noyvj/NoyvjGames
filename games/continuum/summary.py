@@ -34,21 +34,26 @@ def _snapshot_row(era, snapshot):
         return None
     city = snapshot.get("city")
     city = city if isinstance(city, dict) else {}
-    score = snapshot.get("score")
+    score = _number(snapshot.get("score"))
     return {
         "era": era,
         "label": sim.ERA_LABEL.get(era, era.title()),
         "completed": True,
-        "season_reached": snapshot.get("season"),
+        "season_reached": _number(snapshot.get("season")),
         "score": score,
         "score_label": (
             sustainability.score_label(score, bool(city.get("hard_mode", False)))
             if isinstance(score, (int, float))
             else None
         ),
-        "population": city.get("population"),
-        "land_health": city.get("land_health"),
+        "population": _number(city.get("population")),
+        "land_health": _number(city.get("land_health")),
     }
+
+
+def _number(value):
+    """A snapshot rides in the save as it was written; a hand-edited field that is not a number reads as missing."""
+    return value if isinstance(value, (int, float)) and not isinstance(value, bool) else None
 
 
 def eras_played(campaign):
