@@ -485,6 +485,28 @@
     }).observe(list, { childList: true, subtree: true, characterData: true });
   }
 
+  // A suggestion asked for near the bottom of a scrolling column appears below the fold: bring the box that holds the
+  // button into view. Only real scrolling columns are moved, never a clipped frame.
+  function startHintReveal() {
+    document.addEventListener("click", (e) => {
+      const button = e.target.closest && e.target.closest("button");
+      if (!button || !/hint|suggest|nudge/i.test(button.id + " " + button.textContent)) return;
+      const column = button.closest("#pc-side, #pc-stage");
+      const box = button.closest("#hint-box, .section, .panel, [id*='hint']:not(button)");
+      if (!column || !box || !column.contains(box) || box === column) return;
+      setTimeout(() => {
+        let scroller = box.parentElement;
+        while (scroller && !(/auto|scroll/.test(getComputedStyle(scroller).overflowY) && scroller.scrollHeight > scroller.clientHeight)) {
+          scroller = scroller === column ? null : scroller.parentElement;
+        }
+        if (!scroller) return;
+        const view = scroller.getBoundingClientRect(), rect = box.getBoundingClientRect();
+        const below = rect.bottom - view.bottom;
+        if (below > 0) scroller.scrollTop += Math.min(below + 4, Math.max(0, rect.top - view.top));
+      }, 120);
+    }, true);
+  }
+
   function init() {
     document.documentElement.classList.add("pc-shell");
     buildZones();
@@ -498,6 +520,7 @@
     buildToolbar();
     buildReadouts();
     startDropdowns();
+    startHintReveal();
     addHintBar();
     homeStoryToggle();
     startNotifications();
