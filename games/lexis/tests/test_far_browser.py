@@ -1,6 +1,5 @@
 """Planets 4 and 5 played through the real page: tabs, scenes, notebook, transmit and contact."""
 
-import json
 
 import pytest
 

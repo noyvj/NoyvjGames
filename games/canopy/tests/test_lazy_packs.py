@@ -3,7 +3,6 @@ is not lost, a save never depends on it, and loading twice is harmless."""
 import importlib.util
 import json
 import sys
-import types
 from pathlib import Path
 
 GAME_DIR = Path(__file__).resolve().parent.parent

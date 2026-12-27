@@ -349,7 +349,6 @@ def test_the_spirit_text_is_plain_text_never_markup(game_env):
 # --- the off switch for effects -------------------------------------------------------------------------------------
 
 def test_every_mode_animation_is_behind_the_effects_switch_and_reduced_motion():
-    from pathlib import Path
     css = game_css()
     start = css.index("GB batch 3 (2026-10-08)")
     block = css[start: css.index("Light theme (Y11b", start)]

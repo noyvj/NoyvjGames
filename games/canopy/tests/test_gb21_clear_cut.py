@@ -303,7 +303,6 @@ def test_the_button_hotkey_and_sheet_entry_exist_on_both_pages():
 
 
 def test_the_phone_dock_scrolls_sideways_and_folds_the_tree_picker():
-    import pathlib
     css = game_css()
     start = css.index("Mobile condensed action panel")
     block = css[start:css.index("Mobile docked stats + legend")]
