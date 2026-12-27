@@ -1,0 +1,65 @@
+{
+  "game": "workshop-toolrack",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "A Place for It",
+      "description": "Solve your first rack."
+    },
+    {
+      "id": "five_solves",
+      "label": "Tidy Habit",
+      "description": "Solve 5 racks."
+    },
+    {
+      "id": "one_chapter",
+      "label": "Whole Wall Sorted",
+      "description": "Solve every rack in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Halfway round the Shop",
+      "description": "Solve 10 racks."
+    },
+    {
+      "id": "all_solved",
+      "label": "Quartermaster",
+      "description": "Solve all 20 racks."
+    },
+    {
+      "id": "own_hands",
+      "label": "My Own System",
+      "description": "Solve 5 racks without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one rack."
+    },
+    {
+      "id": "best_one",
+      "label": "Wish Granted",
+      "description": "Solve one rack with the builder's wish granted."
+    },
+    {
+      "id": "best_ten",
+      "label": "The Builder Beams",
+      "description": "Solve 10 racks with the builder's wish granted."
+    },
+    {
+      "id": "best_all",
+      "label": "Better than New",
+      "description": "Solve every rack with the builder's wish granted."
+    },
+    {
+      "id": "low_load",
+      "label": "Nothing on Your Toes",
+      "description": "Solve a rack with the heavy-things-low rule."
+    },
+    {
+      "id": "masters",
+      "label": "Master's Rack",
+      "description": "Solve one of the master's racks."
+    }
+  ]
+}

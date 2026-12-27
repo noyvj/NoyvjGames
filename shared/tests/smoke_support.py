@@ -881,6 +881,11 @@ def engine_game(slug):
             import game as module                    # noqa: PLC0415 -- resolved through that path
             module.handle(json.dumps({"action": "reset"}))
             yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, workshop_scaffold_request
+        elif slug == "workshop-toolrack":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, workshop_toolrack_request
         else:
             raise KeyError(slug)
 
@@ -1100,9 +1105,14 @@ def workshop_scaffold_request(rng, last):
     return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'c2'}, {'action': 'level', 'id': 'd5'}, {'action': 'move', 'do': 'add', 'piece': 'L2', 'dir': 'up'}, {'action': 'move', 'do': 'add', 'piece': 'L3', 'dir': 'up'}, {'action': 'move', 'do': 'add', 'piece': 'P2', 'dir': 'left'}, {'action': 'move', 'do': 'add', 'piece': 'P2', 'dir': 'right'}, {'action': 'move', 'do': 'add', 'piece': 'P3', 'dir': 'right'}, {'action': 'move', 'do': 'add', 'piece': 'S', 'dir': 'left'}, {'action': 'move', 'do': 'add', 'piece': 'S', 'dir': 'right'}, {'action': 'move', 'do': 'back'}, {'action': 'difficulty', 'level': 'easy'}]))
 
 
+def workshop_toolrack_request(rng, last):
+    """Tool Tidy: one of the requests listed in games/workshop-toolrack/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'c2'}, {'action': 'level', 'id': 'd5'}, {'action': 'move', 'do': 'place', 'tool': 0, 'turns': 0, 'r': 0, 'c': 0}, {'action': 'move', 'do': 'place', 'tool': 1, 'turns': 1, 'r': 1, 'c': 1}, {'action': 'move', 'do': 'place', 'tool': 2, 'turns': 0, 'r': 2, 'c': 0}, {'action': 'move', 'do': 'place', 'tool': 3, 'turns': 1, 'r': 0, 'c': 3}, {'action': 'move', 'do': 'lift', 'tool': 0}, {'action': 'difficulty', 'level': 'easy'}]))
+
+
 # Which games the harness drives how --------------------------------------------------------------
 
 FAKE_DOM_GAMES = ["aftermath", "canopy", "champ-de-mots", "continuum", "drift", "grid", "herd", "loop",
                   "sol", "thaw", "tide", "trade-empire"]
-ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine", "zero-g-shift", "slingshot", "radio-decode", "robot-repair-shop", "ai-mistakes", "binary-bakery", "circuit-playground", "last-line", "material-match", "orbit-maths", "overclock", "pattern-match", "query-the-archive", "repair-the-ships-code", "fog-rescue", "water-works", "derelict-garden", "memory-archivist", "anomaly-catalogue", "food-bank", "housing-board", "shared-station", "saboteur-puzzle", "keep-talking", "undersleep", "terminal-logs", "loadout-lab", "glitch-hunter", "space-museum", "the-quiet-program", "night-cameras", "three-sides-of-the-story", "airlock-sorter", "workshop-joinery", "workshop-balance", "workshop-cutlist", "workshop-scaffold"]
+ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine", "zero-g-shift", "slingshot", "radio-decode", "robot-repair-shop", "ai-mistakes", "binary-bakery", "circuit-playground", "last-line", "material-match", "orbit-maths", "overclock", "pattern-match", "query-the-archive", "repair-the-ships-code", "fog-rescue", "water-works", "derelict-garden", "memory-archivist", "anomaly-catalogue", "food-bank", "housing-board", "shared-station", "saboteur-puzzle", "keep-talking", "undersleep", "terminal-logs", "loadout-lab", "glitch-hunter", "space-museum", "the-quiet-program", "night-cameras", "three-sides-of-the-story", "airlock-sorter", "workshop-joinery", "workshop-balance", "workshop-cutlist", "workshop-scaffold", "workshop-toolrack"]
 ALL_GAMES = sorted(FAKE_DOM_GAMES + ENGINE_GAMES)
