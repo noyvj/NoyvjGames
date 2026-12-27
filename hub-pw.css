@@ -21,3 +21,5 @@ html[data-theme="light"] .pw-hub button.pw-quiet { background: transparent; }
 .pw-route { margin: 0.3rem 0 0.6rem; padding-left: 1.4rem; }
 .pw-route li { padding: 0.25rem 0; }
 .pw-route a, .pw-answer p a { color: inherit; display: inline-block; min-height: 32px; }
+.pw-comfort { border: 1px solid rgba(140, 160, 255, 0.45); border-radius: 12px; padding: 0.2rem 0.9rem 0.8rem; margin-bottom: 0.6rem; }
+.pw-comfort h2 { font-size: 1.05rem; margin: 0.6rem 0 0.2rem; }

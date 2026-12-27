@@ -2,6 +2,7 @@
  * The hub's "made for you" strip (planning/TODO-NEXT.md section PW), loaded on index.html after script.js. It fills
  * #pw-hub with small optional things, each with its own off switch (here or on corner.html, localStorage
  * "noyvj-extras:pw-*"):
+ *   comfort   R4-PW-20: on a first visit, four ticks (text size, motion, contrast, simple words) for every game
  *   greeting  R4-PW-18: a friendly line by the time of day, never about how often or how long you play
  *   shelf     R4-PW-17: the low-energy shelf, one row of games you can play half asleep
  *   picks     R4-PW-7: a three-stop route for a long night (one calm, one thinking, one building)
@@ -31,7 +32,7 @@
 
   const host = () => document.getElementById("pw-hub");
   const sections = {};
-  const ORDER = ["greeting", "picks", "shelf"];
+  const ORDER = ["comfort", "greeting", "picks", "shelf"];
 
   // The kinds of stop on a long-night route. A game only counts if the lobby lists it.
   const THINKING = ["signal", "lexis", "logic-gates", "rule-finder", "mirror-lab", "picture-grid", "constellations",
@@ -185,7 +186,20 @@
     place("shelf", section);
   }
 
+  function comfort() {
+    if (pw.get("comfort-done", false)) return place("comfort", null);
+    const section = pw.el("section", { class: "pw-comfort", "aria-label": "Comfort settings" });
+    section.appendChild(pw.el("h2", {}, "Make the site comfortable"));
+    section.appendChild(pw.el("p", { class: "pw-note" }, "Tick anything that helps. It applies to every game, and you can change it later on the Settings page."));
+    section.appendChild(pw.comfortList());
+    const done = pw.el("button", { type: "button", class: "pw-comfort-done" }, "Done");
+    done.addEventListener("click", () => { pw.set("comfort-done", true); comfort(); });
+    section.appendChild(done);
+    place("comfort", section);
+  }
+
   function render() {
+    comfort();
     greeting();
     picks();
     shelf();

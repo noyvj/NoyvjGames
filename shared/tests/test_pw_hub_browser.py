@@ -58,3 +58,21 @@ def test_suggestion_only_appears_when_asked(harness):
     assert first.startswith("How about ")
     h.page.click(".pw-answer button")
     assert h.page.inner_text(".pw-suggestion") != first
+
+
+def test_comfort_ticks_on_a_first_visit_apply_everywhere(harness):
+    h = open_hub(harness)
+    for name in ("bigText", "motion", "contrast", "words"):
+        h.page.check(f".pw-comfort [data-comfort={name}]")
+    html = "document.documentElement.getAttribute('%s')"
+    assert h.page.evaluate(html % "data-big-text") == "true" and h.page.evaluate(html % "data-contrast") == "high"
+    assert h.page.evaluate(html % "data-hub-reduced-motion") == "true"
+    assert h.page.evaluate("localStorage.getItem('noyvj-extras:plain')") == "true"
+    assert overflow(h.page) <= 0
+    h.page.click(".pw-comfort-done")
+    h.goto("/settings.html")                                   # another page keeps them
+    h.page.wait_for_function("document.documentElement.getAttribute('data-big-text') === 'true'")
+    assert h.page.is_checked("#settings-bigtext")
+    h.goto("/index.html")
+    h.page.wait_for_selector("#pw-greeting-text")
+    assert h.page.query_selector(".pw-comfort") is None and not h.errors

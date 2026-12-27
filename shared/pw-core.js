@@ -183,5 +183,40 @@
 
   if (window.NoyvjExtras) ready(style);
 
-  window.NoyvjPW = { get, set, el, ready, notice, clear, ledger, record, game, totals, forget, rankFor, RANKS };
+  // ---- the comfort ticks (R4-PW-20) ----------------------------------------------------------------------------
+
+  const PLAIN_KEY = "noyvj-extras:plain";
+  const COMFORT = [["bigText", "Larger text"], ["motion", "Less motion"], ["contrast", "Higher contrast"], ["words", "Simple words"]];
+  function comfortOn(name) {
+    if (name === "words") return read(PLAIN_KEY) === "true";
+    return Boolean(window.NoyvjReadable && window.NoyvjReadable.on(name));
+  }
+  function setComfort(name, on) {
+    if (name === "words") {
+      write(PLAIN_KEY, on ? "true" : "false");
+      if (window.NoyvjPlain) window.NoyvjPlain.apply();
+    } else if (window.NoyvjReadable) window.NoyvjReadable.set(name, on);
+  }
+  /** The four ticks as one list; they apply straight away, on every page and in every game on this device. */
+  function comfortList() {
+    const box = el("div", { class: "noyvj-comfort", role: "group", "aria-label": "Comfort settings" });
+    COMFORT.forEach(([name, label]) => {
+      const row = el("label", { class: "noyvj-comfort-row" });
+      row.style.display = "flex";
+      row.style.gap = "0.55rem";
+      row.style.alignItems = "center";
+      row.style.minHeight = "44px";
+      const tick = el("input", { type: "checkbox", "data-comfort": name });
+      tick.style.width = "1.3rem";
+      tick.style.height = "1.3rem";
+      tick.style.flex = "0 0 auto";
+      tick.checked = comfortOn(name);
+      tick.addEventListener("change", () => setComfort(name, tick.checked));
+      row.append(tick, el("span", {}, label));
+      box.appendChild(row);
+    });
+    return box;
+  }
+
+  window.NoyvjPW = { comfortList, comfortOn, setComfort, get, set, el, ready, notice, clear, ledger, record, game, totals, forget, rankFor, RANKS };
 })();
