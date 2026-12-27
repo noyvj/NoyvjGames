@@ -1,6 +1,6 @@
 # Next TODO list (from the Round 4 ideas, started 2026-10-12)
 
-**Progress: 914/999 items checked off (91.5%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
+**Progress: 932/999 items checked off (93.3%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
 
 How it is built: one section per Round 4 section on the ideas sheet (`planning/IMPROVEMENT-IDEAS-ROUND-4.md`), in the sheet's order, ids `R4-<section code>-<number>`. Only ideas you answered "yes" to are items, with your note where you wrote one. A section that is not fully answered keeps its heading and ends with one item to add the rest once you have answered them. "No" answers are dropped (listed under the heading); "later" answers are parked in `planning/LATER.md`.
 
@@ -24,8 +24,8 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | PO. Continuum: made for you | 5/6 | 83% | ████████░░ |
 | PU. Signal: made for you | 5/6 | 83% | ████████░░ |
 | CHMG. Le Champ de Mots: minigame ideas by week | 4/5 | 80% | ████████░░ |
+| DP. Dream game puzzles | 48/66 | 73% | ███████░░░ |
 | PH. Herd: made for you | 4/6 | 67% | ███████░░░ |
-| DP. Dream game puzzles | 30/66 | 45% | █████░░░░░ |
 | Moved from the current list | 0/5 | 0% | ░░░░░░░░░░ |
 | AF. Aftermath: general ideas | 0/1 | 0% | ░░░░░░░░░░ |
 | HE. Herd: general ideas | 0/1 | 0% | ░░░░░░░░░░ |
@@ -54,7 +54,7 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | AU. Sound | 0/1 | 0% | ░░░░░░░░░░ |
 | Y8. Carried over: site search listing | 0/1 | 0% | ░░░░░░░░░░ |
 | **Done: 61 sections at 100%** (SO, PS, SOPC, SOMO, CA, CAPC, CAMO, GR, PG, GRPC, GRMO, TI, TIPC, TIMO, AFPC, AFMO, HEPC, HEMO, THPC, THMO, LOPC, LOMO, DRPC, DRMO, TEPC, TEMO, COPC, COMO, PN, CHPC, CHMO, SIPC, SIMO, PX, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, CLPC, CLMO, UNPC, UNMO, LLPC, LLMO, OCPC, OCMO, LGPC, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO, M) | 700/700 | 100% | ██████████ |
-| **All sections** | **914/999** | **91.5%** | █████████░ |
+| **All sections** | **932/999** | **93.3%** | █████████░ |
 
 <!-- PROGRESS-CHART:END -->
 
@@ -1551,12 +1551,12 @@ All 66 were marked yes on the "Dream game" round (ideas in `planning/DREAM-GAME-
 
 ### Workshop and robotics bench (WO)
 
-- [ ] DP-WO-1: [BIG] Circuit bench: build a working circuit from parts to light, move or sense something. [Claude: not one game]
-- [ ] DP-WO-2: [SMALL] Gear train: connect gears so the output turns at the required speed and direction. [Claude: not one game]
-- [ ] DP-WO-3: [SMALL] Part salvage: take apart a broken machine into the right parts in the right order. [Claude: not one game]
-- [ ] DP-WO-4: [SMALL] Calibration: match a gauge reading by adjusting several linked knobs. [Claude: not one game]
-- [ ] DP-WO-5: [BIG] Assembly line: arrange stations on a belt to turn parts into a product at the lowest cost (the production line that leads to robots). [Claude: not one game]
-- [ ] DP-WO-6: [SMALL] Wiring diagram: reconnect a tangled board by following a schematic. [Claude: not one game]
+- [x] DP-WO-1: [BIG] Circuit bench: build a working circuit from parts to light, move or sense something. [Claude: not one game]
+- [x] DP-WO-2: [SMALL] Gear train: connect gears so the output turns at the required speed and direction. [Claude: not one game]
+- [x] DP-WO-3: [SMALL] Part salvage: take apart a broken machine into the right parts in the right order. [Claude: not one game]
+- [x] DP-WO-4: [SMALL] Calibration: match a gauge reading by adjusting several linked knobs. [Claude: not one game]
+- [x] DP-WO-5: [BIG] Assembly line: arrange stations on a belt to turn parts into a product at the lowest cost (the production line that leads to robots). [Claude: not one game]
+- [x] DP-WO-6: [SMALL] Wiring diagram: reconnect a tangled board by following a schematic. [Claude: not one game]
 
 ### Farm and greenhouse (FA)
 
@@ -1569,21 +1569,21 @@ All 66 were marked yes on the "Dream game" round (ideas in `planning/DREAM-GAME-
 
 ### Apothecary and kitchen (AP)
 
-- [ ] DP-AP-1: [SMALL] Recipe mix: combine ingredients to reach a target taste or effect (add and balance sliders). [Claude: not one game]
-- [ ] DP-AP-2: [SMALL] Label the shelf: deduce which herb is which from smell, colour and use clues. [Claude: not one game]
-- [ ] DP-AP-3: [SMALL] Boil down: reduce a liquid to an exact amount by choosing heat steps. [Claude: not one game]
-- [ ] DP-AP-4: [SMALL] Pantry fit: pack a larder so the most-used items sit in reach. [Claude: not one game]
-- [ ] DP-AP-5: [SMALL] Feast plan: plan courses for guests with likes and dislikes (links to gifting). [Claude: not one game]
-- [ ] DP-AP-6: [BIG] Remedy book: discover recipes by combining clues from keepers about what ails them. [Claude: not one game]
+- [x] DP-AP-1: [SMALL] Recipe mix: combine ingredients to reach a target taste or effect (add and balance sliders). [Claude: not one game]
+- [x] DP-AP-2: [SMALL] Label the shelf: deduce which herb is which from smell, colour and use clues. [Claude: not one game]
+- [x] DP-AP-3: [SMALL] Boil down: reduce a liquid to an exact amount by choosing heat steps. [Claude: not one game]
+- [x] DP-AP-4: [SMALL] Pantry fit: pack a larder so the most-used items sit in reach. [Claude: not one game]
+- [x] DP-AP-5: [SMALL] Feast plan: plan courses for guests with likes and dislikes (links to gifting). [Claude: not one game]
+- [x] DP-AP-6: [BIG] Remedy book: discover recipes by combining clues from keepers about what ails them. [Claude: not one game]
 
 ### Observatory and radio tower (OB)
 
-- [ ] DP-OB-1: [SMALL] Star map: connect stars into a named pattern by rules. [Claude: not one game]
-- [ ] DP-OB-2: [SMALL] Tuning: find a station by adjusting two dials against a signal-strength meter. [Claude: not one game]
-- [ ] DP-OB-3: [SMALL] Decode: turn a repeating signal into a message (binary, Morse-like or glyphs). [Claude: not one game]
-- [ ] DP-OB-4: [SMALL] Aiming: line up a dish with a moving source using stepped turns. [Claude: not one game]
-- [ ] DP-OB-5: [SMALL] Lens alignment: stack lenses so a beam reaches a sensor. [Claude: not one game]
-- [ ] DP-OB-6: [BIG] Sky catalogue: match observations from different nights to find what moved. [Claude: not one game]
+- [x] DP-OB-1: [SMALL] Star map: connect stars into a named pattern by rules. [Claude: not one game]
+- [x] DP-OB-2: [SMALL] Tuning: find a station by adjusting two dials against a signal-strength meter. [Claude: not one game]
+- [x] DP-OB-3: [SMALL] Decode: turn a repeating signal into a message (binary, Morse-like or glyphs). [Claude: not one game]
+- [x] DP-OB-4: [SMALL] Aiming: line up a dish with a moving source using stepped turns. [Claude: not one game]
+- [x] DP-OB-5: [SMALL] Lens alignment: stack lenses so a beam reaches a sensor. [Claude: not one game]
+- [x] DP-OB-6: [BIG] Sky catalogue: match observations from different nights to find what moved. [Claude: not one game]
 
 ### Tavern and meeting hall (TA)
 

@@ -727,7 +727,7 @@ Recommended: yes.
 
 ### HQ12. The dream-game puzzles (workshop, sawmill, mine, library and more, six each) are built but not listed on the hub. Will you try a few and say whether to list them?
 
-Recommended: yes, try them after your next push at `games/workshop-joinery/`, `games/sawmill-stack/`, `games/mine-veins/` and `games/library-catalogue/` (the other folders start with the same first word). List them only if the feel is right, since the dream game will reuse them. Each set also has a few small feel questions in its plan file (`planning/workshop-plan.md`, `sawmill-plan.md`, `mine-plan.md`, `library-plan.md`, `farm-plan.md`).
+Recommended: yes, try them after your next push at `games/workshop-joinery/`, `games/sawmill-stack/`, `games/mine-veins/` and `games/library-catalogue/` (the other folders start with the same first word). List them only if the feel is right, since the dream game will reuse them. Each set also has a few small feel questions in its plan file (`planning/workshop-plan.md`, `sawmill-plan.md`, `mine-plan.md`, `library-plan.md`, `farm-plan.md`, `bench-plan.md`, `apothecary-plan.md`, `observatory-plan.md`).
 
 ### HQ13. Two of the dream-game puzzles (Floor Plan's big houses and Forest Survey's biggest woods) have squares a bit small for a finger on a narrow phone. Is that acceptable?
 
