@@ -97,6 +97,9 @@ const CHAMP_PY_MODULES = [
   "formats.py",
 ];
 
+const CHAMP_TICKS = ["blitz_tick", "sprint_tick", "racer_tick", "boutique_tick", "cafe_tick", "pairs_tick",
+  "gaps_tick", "listenpick_tick", "wordorder_tick", "amis_tick", "clock_tick"];
+
 // LZ-4: the arcade games are a lazy pack (modules.json), fetched the first time a game button or Water options is
 // pressed. The Python buttons are wired only once the pack is in (minigames.adopt_packs()), so this listener presses
 // the button again then. If a fetch goes wrong the farm and the save are as they were; pressing again retries.
@@ -169,32 +172,32 @@ function champWireLazyGames() {
   });
 }
 
+function champText(path) {
+  return fetch(path).then((response) => response.text());
+}
+
 async function main() {
-  const pyodide = await loadPyodide();
-  window.pyodide = pyodide; // exposed for the shared save widget
-  // The catalog is handed to Python as a window global rather than read
-  // from the Pyodide filesystem — no build step, one fetch, and the
-  // pytest harness can stand in for it with the same attribute.
+  // QA-4: the interpreter (from the CDN) and the game's own files are fetched at the same time, not one after the
+  // other. The catalog and the other JSON files are handed to Python as window globals rather than read from the
+  // Pyodide filesystem (no build step, and the pytest harness can stand in with the same attributes).
   const [
-    catalogJson,
-    supplementaryNotesJson,
-    achievementsJson,
-    changelogJson,
-    narrativeLogCode,
-    code,
+    pyodide,
+    [catalogJson, supplementaryNotesJson, achievementsJson, changelogJson, narrativeLogCode, code],
+    moduleSources,
   ] = await Promise.all([
-    fetch("fren_combined_catalog.json").then((response) => response.text()),
-    fetch("fren_supplementary_notes.json").then((response) => response.text()),
-    fetch("achievements.json").then((response) => response.text()),
-    fetch("changelog.json").then((response) => response.text()),
-    // Shared narrative-log widget (Z11, see shared/narrative_log.py):
-    // this game's "My Reports" panel is the third integration, after
-    // Continuum's own Chronicle and Thaw's scientist's log. Written
-    // into the Pyodide filesystem the same way minigames.py is below,
-    // so game.py's `import narrative_log` resolves normally.
-    fetch("../../shared/narrative_log.py").then((response) => response.text()),
-    fetch("game.py").then((response) => response.text()),
+    loadPyodide(),
+    Promise.all([
+      "fren_combined_catalog.json",
+      "fren_supplementary_notes.json",
+      "achievements.json",
+      "changelog.json",
+      // Shared narrative-log widget (shared/narrative_log.py), imported by game.py for the "My Reports" panel.
+      "../../shared/narrative_log.py",
+      "game.py",
+    ].map(champText)),
+    Promise.all(CHAMP_PY_MODULES.map(async (name) => [name, await champText(name)])),
   ]);
+  window.pyodide = pyodide; // exposed for the shared save widget
   window.CATALOG_JSON = catalogJson;
   window.SUPPLEMENTARY_NOTES_JSON = supplementaryNotesJson;
   // ACHIEVEMENTS-SYSTEM-DESIGN.md §2: achievements.json is the single
@@ -205,47 +208,24 @@ async function main() {
   // "What's New" changelog panel (origin K16): same loading contract,
   // one more window global handed to game.py's _read_json_asset().
   window.CHANGELOG_JSON = changelogJson;
-  // Milestones 27-30: the arcade minigame family is its own importable
-  // module (see minigames.py's own docstring), not JSON data -- writing
-  // its source onto Pyodide's virtual filesystem before running game.py
-  // is what makes game.py's own `import minigames` resolve normally in
-  // the browser, the same way it already resolves under pytest via a
-  // real file on disk.
-  // Every Python module game.py imports (see the list at the top of this file); same fetch-then-writeFile pattern as
-  // Continuum's ENGINE_MODULES.
-  await Promise.all(CHAMP_PY_MODULES.map(async (name) => {
-    const moduleSource = await (await fetch(name)).text();
-    pyodide.FS.writeFile(name, moduleSource);
-  }));
+  // Every Python module game.py imports is written to Pyodide's filesystem before game.py runs.
+  moduleSources.forEach(([name, source]) => pyodide.FS.writeFile(name, source));
   pyodide.FS.writeFile("narrative_log.py", narrativeLogCode);
   await pyodide.runPythonAsync(code);
   champWireLazyGames();
 
-  // Milestones 27-30: each minigame's on-screen countdown is Python
-  // state (a plain counter), never a Python clock -- see minigames.py's
-  // own docstring. This is the one JS-owned setInterval that actually
-  // drives real-world timing for all of them; every tick function is a
-  // documented no-op whenever that particular minigame isn't an active
-  // running session, so ticking all of them once a second here (rather
-  // than starting/stopping a separate interval per game) is harmless.
-  // shared/pause-hidden.js sets this while the tab is hidden: the whole
+  // Every minigame countdown is a plain Python counter (see minigames.py), driven by this one interval; each tick
+  // does nothing unless its own game is running. shared/pause-hidden.js sets this while the tab is hidden: the whole
   // one-second tick (and so every countdown) is held, never caught up.
   window.CHAMP_MINIGAMES_HELD = false;
   setInterval(() => {
     if (window.CHAMP_MINIGAMES_HELD) return;
-    const blitzTick = pyodide.globals.get("blitz_tick");
-    if (blitzTick) blitzTick();
-    const sprintTick = pyodide.globals.get("sprint_tick");
-    if (sprintTick) sprintTick();
-    const racerTick = pyodide.globals.get("racer_tick");
-    if (racerTick) racerTick();
-    const boutiqueTick = pyodide.globals.get("boutique_tick");
-    if (boutiqueTick) boutiqueTick();
-    const cafeTick = pyodide.globals.get("cafe_tick");
-    if (cafeTick) cafeTick();
-    for (const name of ["pairs_tick", "gaps_tick", "listenpick_tick", "wordorder_tick", "amis_tick", "clock_tick"]) {
-      const tick = pyodide.globals.get(name);
-      if (tick) tick();
+    for (const name of CHAMP_TICKS) {
+      const tick = pyodide.globals.get(name); // a new proxy each time (the lazy pack rebinds these names)
+      if (tick) {
+        tick();
+        if (tick.destroy) tick.destroy();
+      }
     }
   }, 1000);
 
