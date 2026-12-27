@@ -1,0 +1,50 @@
+{
+  "game": "tavern-tales",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Telling",
+      "description": "Solve your first story."
+    },
+    {
+      "id": "five_solves",
+      "label": "Good Listener",
+      "description": "Solve 5 stories."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Whole Evening",
+      "description": "Solve every story in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Half the Book",
+      "description": "Solve 10 stories."
+    },
+    {
+      "id": "all_solved",
+      "label": "Keeper of Stories",
+      "description": "Solve all 20 stories."
+    },
+    {
+      "id": "own_hands",
+      "label": "Heard It Straight",
+      "description": "Solve 5 stories without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one story."
+    },
+    {
+      "id": "every_chapter",
+      "label": "Every Fireside",
+      "description": "Set down a story in every chapter."
+    },
+    {
+      "id": "two_chapters",
+      "label": "Two Evenings Told",
+      "description": "Finish every story in two chapters."
+    }
+  ]
+}
