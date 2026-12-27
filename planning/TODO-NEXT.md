@@ -1,6 +1,6 @@
 # Next TODO list (from the Round 4 ideas, started 2026-10-12)
 
-**Progress: 932/999 items checked off (93.3%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
+**Progress: 950/999 items checked off (95.1%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
 
 How it is built: one section per Round 4 section on the ideas sheet (`planning/IMPROVEMENT-IDEAS-ROUND-4.md`), in the sheet's order, ids `R4-<section code>-<number>`. Only ideas you answered "yes" to are items, with your note where you wrote one. A section that is not fully answered keeps its heading and ends with one item to add the rest once you have answered them. "No" answers are dropped (listed under the heading); "later" answers are parked in `planning/LATER.md`.
 
@@ -24,7 +24,6 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | PO. Continuum: made for you | 5/6 | 83% | ████████░░ |
 | PU. Signal: made for you | 5/6 | 83% | ████████░░ |
 | CHMG. Le Champ de Mots: minigame ideas by week | 4/5 | 80% | ████████░░ |
-| DP. Dream game puzzles | 48/66 | 73% | ███████░░░ |
 | PH. Herd: made for you | 4/6 | 67% | ███████░░░ |
 | Moved from the current list | 0/5 | 0% | ░░░░░░░░░░ |
 | AF. Aftermath: general ideas | 0/1 | 0% | ░░░░░░░░░░ |
@@ -53,8 +52,8 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | OCP. Overclock: made for you | 0/1 | 0% | ░░░░░░░░░░ |
 | AU. Sound | 0/1 | 0% | ░░░░░░░░░░ |
 | Y8. Carried over: site search listing | 0/1 | 0% | ░░░░░░░░░░ |
-| **Done: 61 sections at 100%** (SO, PS, SOPC, SOMO, CA, CAPC, CAMO, GR, PG, GRPC, GRMO, TI, TIPC, TIMO, AFPC, AFMO, HEPC, HEMO, THPC, THMO, LOPC, LOMO, DRPC, DRMO, TEPC, TEMO, COPC, COMO, PN, CHPC, CHMO, SIPC, SIMO, PX, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, CLPC, CLMO, UNPC, UNMO, LLPC, LLMO, OCPC, OCMO, LGPC, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO, M) | 700/700 | 100% | ██████████ |
-| **All sections** | **932/999** | **93.3%** | █████████░ |
+| **Done: 62 sections at 100%** (SO, PS, SOPC, SOMO, CA, CAPC, CAMO, GR, PG, GRPC, GRMO, TI, TIPC, TIMO, AFPC, AFMO, HEPC, HEMO, THPC, THMO, LOPC, LOMO, DRPC, DRMO, TEPC, TEMO, COPC, COMO, PN, CHPC, CHMO, SIPC, SIMO, PX, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, CLPC, CLMO, UNPC, UNMO, LLPC, LLMO, OCPC, OCMO, LGPC, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO, M, DP) | 766/766 | 100% | ██████████ |
+| **All sections** | **950/999** | **95.1%** | ██████████ |
 
 <!-- PROGRESS-CHART:END -->
 
@@ -1587,30 +1586,30 @@ All 66 were marked yes on the "Dream game" round (ideas in `planning/DREAM-GAME-
 
 ### Tavern and meeting hall (TA)
 
-- [ ] DP-TA-1: [SMALL] Seating plan: seat guests so likes and dislikes are respected. [Claude: not one game]
-- [ ] DP-TA-2: [SMALL] Story order: arrange a told story's events using clues from several tellers. [Claude: not one game]
-- [ ] DP-TA-3: [SMALL] Who said it: match statements to speakers from a few hints. [Claude: not one game]
-- [ ] DP-TA-4: [SMALL] Table game: a small two-player-style logic game against the keeper, solvable without luck. [Claude: not one game]
-- [ ] DP-TA-5: [SMALL] Song lines: reorder scrambled lines of a verse by rhyme and rhythm marks. [Claude: not one game]
-- [ ] DP-TA-6: [SMALL] Rumour chain: trace which rumour started where from who told whom. [Claude: not one game]
+- [x] DP-TA-1: [SMALL] Seating plan: seat guests so likes and dislikes are respected. [Claude: not one game]
+- [x] DP-TA-2: [SMALL] Story order: arrange a told story's events using clues from several tellers. [Claude: not one game]
+- [x] DP-TA-3: [SMALL] Who said it: match statements to speakers from a few hints. [Claude: not one game]
+- [x] DP-TA-4: [SMALL] Table game: a small two-player-style logic game against the keeper, solvable without luck. [Claude: not one game]
+- [x] DP-TA-5: [SMALL] Song lines: reorder scrambled lines of a verse by rhyme and rhythm marks. [Claude: not one game]
+- [x] DP-TA-6: [SMALL] Rumour chain: trace which rumour started where from who told whom. [Claude: not one game]
 
 ### Smithy and metalwork (SM)
 
-- [ ] DP-SM-1: [SMALL] Heat colours: pick the right heat step for each stage of a piece. [Claude: not one game]
-- [ ] DP-SM-2: [SMALL] Alloy mix: blend metals to hit target numbers. [Claude: not one game]
-- [ ] DP-SM-3: [SMALL] Mould fit: choose a mould that fills without gaps from a few pieces. [Claude: not one game]
-- [ ] DP-SM-4: [SMALL] Forging order: put steps in the right order to avoid cracking (rules shown). [Claude: not one game]
-- [ ] DP-SM-5: [SMALL] Rivet pattern: place rivets so a plate holds with the fewest. [Claude: not one game]
-- [ ] DP-SM-6: [SMALL] Repair puzzle: mend a broken tool by fitting back its fragments. [Claude: not one game]
+- [x] DP-SM-1: [SMALL] Heat colours: pick the right heat step for each stage of a piece. [Claude: not one game]
+- [x] DP-SM-2: [SMALL] Alloy mix: blend metals to hit target numbers. [Claude: not one game]
+- [x] DP-SM-3: [SMALL] Mould fit: choose a mould that fills without gaps from a few pieces. [Claude: not one game]
+- [x] DP-SM-4: [SMALL] Forging order: put steps in the right order to avoid cracking (rules shown). [Claude: not one game]
+- [x] DP-SM-5: [SMALL] Rivet pattern: place rivets so a plate holds with the fewest. [Claude: not one game]
+- [x] DP-SM-6: [SMALL] Repair puzzle: mend a broken tool by fitting back its fragments. [Claude: not one game]
 
 ### Healer's hut and shrine (HE)
 
-- [ ] DP-HE-1: [SMALL] Herb drying: arrange racks so each herb gets the light and air it needs. [Claude: not one game]
-- [ ] DP-HE-2: [SMALL] Symptom match: deduce what ails a visitor from signs (invented conditions, no real medical advice). [Claude: not one game]
-- [ ] DP-HE-3: [SMALL] Bandage wrap: a path puzzle where the wrap must cover a shape without overlap. [Claude: not one game]
-- [ ] DP-HE-4: [SMALL] Candle ritual: light candles in an order that follows a pattern of rules. [Claude: not one game]
-- [ ] DP-HE-5: [SMALL] Garden of remembrance: place stones and plants by clues about those remembered. [Claude: not one game]
-- [ ] DP-HE-6: [SMALL] Dream lines: connect matching symbols in a sleeping visitor's dream without crossing. [Claude: not one game]
+- [x] DP-HE-1: [SMALL] Herb drying: arrange racks so each herb gets the light and air it needs. [Claude: not one game]
+- [x] DP-HE-2: [SMALL] Symptom match: deduce what ails a visitor from signs (invented conditions, no real medical advice). [Claude: not one game]
+- [x] DP-HE-3: [SMALL] Bandage wrap: a path puzzle where the wrap must cover a shape without overlap. [Claude: not one game]
+- [x] DP-HE-4: [SMALL] Candle ritual: light candles in an order that follows a pattern of rules. [Claude: not one game]
+- [x] DP-HE-5: [SMALL] Garden of remembrance: place stones and plants by clues about those remembered. [Claude: not one game]
+- [x] DP-HE-6: [SMALL] Dream lines: connect matching symbols in a sleeping visitor's dream without crossing. [Claude: not one game]
 
 ## Y8. Carried over: site search listing (you, 2026-12-24: not dealing with it yet)
 
