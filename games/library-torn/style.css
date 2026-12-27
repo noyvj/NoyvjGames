@@ -20,3 +20,4 @@
 .pile button.scrap[aria-pressed="true"] { border: 2px solid var(--ws-accent); }
 .whole-page { font-family: Georgia, serif; background: #e8dcc0; color: #24180c; border-radius: 0.4rem; padding: 0.8rem 1rem; }
 @media (max-width: 420px) { #board-panel { padding: 0.8rem 0.4rem; } .scrap-text { font-size: 0.68rem; } }
+html[data-layout="pc"] .frame { width: 100%; max-width: min(calc(var(--cols) * 9rem), calc((100vh - 390px) * var(--cols) / var(--rows) * 1.25)); min-width: min(100%, 18rem); }

@@ -55,6 +55,8 @@
     var marks = board.marks || {};
     var frame = api.el("div", "frame cols" + board.cols);
     frame.style.setProperty("--cols", board.cols);
+    frame.style.setProperty("--rows", board.rows);
+    holder.classList.add("beside");      // on a wide window the pile sits beside the frame
     frame.setAttribute("role", "group");
     frame.setAttribute("aria-label", "The page frame");
     board.spots.forEach(function (id, spot) {
