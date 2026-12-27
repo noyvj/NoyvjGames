@@ -1,12 +1,12 @@
 {
   "games": {
     "aftermath": {
-      "commit_count": 185,
-      "last_updated": "2026-12-25",
+      "commit_count": 193,
+      "last_updated": "2026-12-27",
       "recent_commits": [
-        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
-        "More to do dialogs: Escape no longer opens the Desktop menu; Loop button higher up and a fuller station look",
-        "Herd and Aftermath: More to do dialog stays above the save widget; changelog and docs"
+        "Aftermath: the achievement and skill toasts stay in the window",
+        "QA-4: Aftermath QA notes for LZ-4 and QA-1 to QA-4",
+        "QA-4: Aftermath paints before the CDN answers and fetches its sources while Pyodide loads"
       ]
     },
     "ai-mistakes": {
@@ -16,6 +16,15 @@
         "AI Mistakes: Easy/Normal/Hard choice for the suggestion ladder (AN-17)",
         "Audio and Herd batch: sound cues in every game (AU-3); tick AU-3, F-4, F-8, GF-4, GF-26; FOR-YOU Au1, He9-He11",
         "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code"
+      ]
+    },
+    "airlock-sorter": {
+      "commit_count": 4,
+      "last_updated": "2026-12-27",
+      "recent_commits": [
+        "Airlock Sorter: fit the longest card and the doors on short screens and in the Desktop frame",
+        "Milestones 4 and 5: Airlock Sorter standard kit, Desktop boot, docs, register.json and tests",
+        "Milestone 2: Airlock Sorter dock, clock with pause, gentle miss, shift board, patches and achievements in the page"
       ]
     },
     "anomaly-catalogue": {
@@ -37,30 +46,30 @@
       ]
     },
     "canopy": {
-      "commit_count": 221,
-      "last_updated": "2026-12-25",
+      "commit_count": 231,
+      "last_updated": "2026-12-27",
       "recent_commits": [
-        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
-        "Canopy: fix the start-simple offer vanishing after a tick, night and gothic tree shading, button wrapping",
-        "Canopy: note the Activities panel and new save keys in CLAUDE.md"
+        "Canopy: the toast, request badge and plot tooltip stay in the window",
+        "R4-PC-13: Canopy shared grove, two friends tend one forest by invite link",
+        "Canopy R4-PC-12: farmer partners with practice boards"
       ]
     },
     "champ-de-mots": {
-      "commit_count": 213,
-      "last_updated": "2026-12-25",
+      "commit_count": 247,
+      "last_updated": "2026-12-26",
       "recent_commits": [
-        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
-        "R4: notes and What's New for the Desktop tools, phone tools and four minigames",
-        "R4-CHMO-3: Done key and keyboard lift, follow-up so a tap after typing is not covered by the tab bar"
+        "Merge Champ de Mots idea items (next list, PN)",
+        "R4-PN: tidy the name-shadowing test",
+        "R4-PN-19: French skill tree with four branches that level as plots grow"
       ]
     },
     "chronicle": {
-      "commit_count": 57,
-      "last_updated": "2026-12-25",
+      "commit_count": 86,
+      "last_updated": "2026-12-26",
       "recent_commits": [
-        "Chronicle: fit the wide timeline beside the notes window; document the Desktop and phone extras",
-        "R4-CLMO-10: two passages side by side on a phone held sideways",
-        "R4-CLMO-9: bookmarks tab, long-press or B saves a card"
+        "R4-CLP-9: Chronicle friends' badges, finished sets shown quietly by code",
+        "Chronicle: note the archivist, mosaic and sourced story modules",
+        "R4-CLP-12: five letters about Pepys and the 1666 fire, each with what his diary says he did"
       ]
     },
     "circuit-playground": {
@@ -82,12 +91,12 @@
       ]
     },
     "continuum": {
-      "commit_count": 157,
-      "last_updated": "2026-12-25",
+      "commit_count": 164,
+      "last_updated": "2026-12-27",
       "recent_commits": [
-        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
-        "R4-PO-3: keep the light theme's boost block as before and set the night look after it",
-        "Continuum lantern keeper: keep every key inside the walk so shortcuts cannot restart the clock"
+        "QA-4: Continuum paints before the CDN scripts and fetches its sources while Pyodide loads; QA notes",
+        "QA-3: Continuum bloat cleanup (one add_text helper, dead code, shorter comments)",
+        "QA-2: Continuum loads damaged saves without crashing"
       ]
     },
     "dead-reckoning": {
@@ -116,12 +125,12 @@
       ]
     },
     "drift": {
-      "commit_count": 187,
-      "last_updated": "2026-12-25",
+      "commit_count": 199,
+      "last_updated": "2026-12-27",
       "recent_commits": [
-        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
-        "Drift: note the next-list ideas in CLAUDE.md",
-        "R4-PD-6: Drift sister region from a friend's finished-run code"
+        "Drift: the achievement toast stays in the window",
+        "Drift R4-PD-1: the service book, a sourced page for each kind of service built",
+        "QA-3: Drift QA notes"
       ]
     },
     "evidence-hunt": {
@@ -161,12 +170,12 @@
       ]
     },
     "grid": {
-      "commit_count": 260,
-      "last_updated": "2026-12-25",
+      "commit_count": 276,
+      "last_updated": "2026-12-27",
       "recent_commits": [
-        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
-        "Grid: give the new modules' public names no clashes across the game namespace",
-        "Grid: changelog entry and file-map note for the R4 idea panels"
+        "Update two Grid tests to match its boot script",
+        "Grid: the achievement and disruption toasts stay in the window",
+        "QA-1 to QA-4: Grid QA notes"
       ]
     },
     "heist-committee": {
@@ -179,12 +188,12 @@
       ]
     },
     "herd": {
-      "commit_count": 181,
-      "last_updated": "2026-12-25",
+      "commit_count": 192,
+      "last_updated": "2026-12-27",
       "recent_commits": [
-        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
-        "More to do dialogs: Escape no longer opens the Desktop menu; Loop button higher up and a fuller station look",
-        "Herd and Aftermath: More to do dialog stays above the save widget; changelog and docs"
+        "Herd: the achievement and milestone toasts stay in the window",
+        "FY-29 Herd: changelog entry for the new flock medal marks; note the final check",
+        "FY-29 Herd: checked the chosen balance values against the code; say plainly what the flock medals do and do not guarantee"
       ]
     },
     "housing-board": {
@@ -224,12 +233,12 @@
       ]
     },
     "lexis": {
-      "commit_count": 99,
-      "last_updated": "2026-12-25",
+      "commit_count": 104,
+      "last_updated": "2026-12-27",
       "recent_commits": [
-        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
-        "R4-PX-30: show which Lexis contact setting is in play",
-        "Lexis: keep the owner's Gentle, Medium, Hard world labels"
+        "QA notes for Signal and Lexis",
+        "QA-4 Lexis: fetch the engine files together and alongside Pyodide, and stop the script tag holding up the page (cold load 11.4 s to 5.9 s on a 100 ms link)",
+        "QA-3 Lexis: remove Desktop extras that never worked (empty context menu, drag from the notebook, undo keys) and fix notebook search, scene jump and printed glossary"
       ]
     },
     "lighthouse": {
@@ -260,12 +269,12 @@
       ]
     },
     "loop": {
-      "commit_count": 160,
-      "last_updated": "2026-12-25",
+      "commit_count": 168,
+      "last_updated": "2026-12-27",
       "recent_commits": [
-        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
-        "Loop: raise the changelog entry cap in its test (71 entries now)",
-        "More to do dialogs: Escape no longer opens the Desktop menu; Loop button higher up and a fuller station look"
+        "QA-2: Loop's toast and banner stay in the window, a relabel is not a category tried, slot buttons rest in a puzzle",
+        "WIP (unfinished when the other session stopped on 2026-12-25): batch/qa-loop",
+        "QA-3: one element builder for Loop's panels; unused names and styles removed"
       ]
     },
     "material-match": {
@@ -296,12 +305,12 @@
       ]
     },
     "night-cameras": {
-      "commit_count": 10,
+      "commit_count": 11,
       "last_updated": "2026-12-25",
       "recent_commits": [
+        "Register The Quiet Program, Night Cameras and Three Sides of the Story; tick QI-26 to QI-28; FOR-YOU Qp1, Nc1, Ts1, Un1, So5",
         "Night Cameras: resume note naming the open case",
-        "Night Cameras: play the closing chime once, hide the answer form once closed, refresh noted names",
-        "Night Cameras: story lines that agree with the walks; drop an unused import"
+        "Night Cameras: play the closing chime once, hide the answer form once closed, refresh noted names"
       ]
     },
     "orbit-maths": {
@@ -431,12 +440,12 @@
       ]
     },
     "signal": {
-      "commit_count": 80,
-      "last_updated": "2026-12-25",
+      "commit_count": 86,
+      "last_updated": "2026-12-27",
       "recent_commits": [
-        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
-        "R4-PU-5: Signal two listeners split one board's pings by invite link",
-        "R4-PU-4: Signal distress calls sector map"
+        "QA notes for Signal and Lexis",
+        "QA-4 Signal: ask for the engine files while Pyodide downloads (cold load 7.5 s to 6.2 s on a 100 ms link); the readings sheet test waits for the engine",
+        "QA-3 Signal: drop unused CSS, an unused function and two never-called zoom setters"
       ]
     },
     "slingshot": {
@@ -449,12 +458,12 @@
       ]
     },
     "sol": {
-      "commit_count": 175,
-      "last_updated": "2026-12-25",
+      "commit_count": 181,
+      "last_updated": "2026-12-27",
       "recent_commits": [
-        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
-        "R4 SOL: changelog entry and CLAUDE.md notes for the round-4 features",
-        "R4 SOL: record and spend nothing while a Scarcity Run or other copy is on screen"
+        "SOL: the toast and floating sparks stay in the window",
+        "QA-4 SOL load time: ask for the Python files together and load Pyodide last",
+        "QA-3 SOL bloat cleanup: dead helpers, a repeated CSS rule and history comments"
       ]
     },
     "space-museum": {
@@ -503,48 +512,48 @@
       ]
     },
     "thaw": {
-      "commit_count": 178,
+      "commit_count": 184,
       "last_updated": "2026-12-25",
       "recent_commits": [
-        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
-        "More to do dialogs: Escape no longer opens the Desktop menu; Loop button higher up and a fuller station look",
-        "Loop R4-PL-1: robot crew for the three stations, in a new More to do panel"
+        "QA-1 Thaw: review the view modules and page scripts, fix unit, wording and rate-inspector errors",
+        "QA-4 Thaw: fetch every boot file at once, alongside Pyodide; quality notes",
+        "QA-3 Thaw: remove dead code and duplicate helpers, trim long comments (and keep the old 'not enough funds' preview wording)"
       ]
     },
     "the-quiet-program": {
-      "commit_count": 10,
+      "commit_count": 11,
       "last_updated": "2026-12-25",
       "recent_commits": [
+        "Register The Quiet Program, Night Cameras and Three Sides of the Story; tick QI-26 to QI-28; FOR-YOU Qp1, Nc1, Ts1, Un1, So5",
         "The Quiet Program: a resume note for the hub's pick-up strip",
-        "The Quiet Program: advice buttons on one line, habits in the Desktop side column, room under the net",
-        "Milestone 7: Desktop boot, register.json and docs for The Quiet Program"
+        "The Quiet Program: advice buttons on one line, habits in the Desktop side column, room under the net"
       ]
     },
     "three-sides-of-the-story": {
-      "commit_count": 8,
+      "commit_count": 9,
       "last_updated": "2026-12-25",
       "recent_commits": [
+        "Register The Quiet Program, Night Cameras and Three Sides of the Story; tick QI-26 to QI-28; FOR-YOU Qp1, Nc1, Ts1, Un1, So5",
         "Three Sides: resume note for the hub's pick-up strip",
-        "Three Sides: indent fix in the graph test",
-        "Milestone 7: Desktop boot, register.json and docs"
+        "Three Sides: indent fix in the graph test"
       ]
     },
     "tide": {
-      "commit_count": 191,
-      "last_updated": "2026-12-25",
+      "commit_count": 209,
+      "last_updated": "2026-12-27",
       "recent_commits": [
-        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
-        "R4-TI/PI wrap-up: panels stay open on redraw, goal upgrades are fitted by hand, docs, changelog, Desktop page",
-        "R4-PI-29: a low-poly 3D coast you can turn, with the water drawn at the live sea level"
+        "QA-1 to QA-4: Tide QA notes; a loaded number keeps its type",
+        "QA-4: Tide asks for its files while Pyodide downloads instead of one group after another",
+        "QA-3: Tide cleanup: unused constants, functions and imports removed, one money-flow name table, stale comments trimmed"
       ]
     },
     "trade-empire": {
-      "commit_count": 149,
-      "last_updated": "2026-12-25",
+      "commit_count": 158,
+      "last_updated": "2026-12-27",
       "recent_commits": [
-        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
-        "Trade Empire: move the keepsake and view buttons below the ledger so the phone's first screen keeps the empire card",
-        "Trade Empire: note the keepsakes and views in CLAUDE.md"
+        "QA-1 to QA-4: Trade Empire quality notes",
+        "QA-4: Trade Empire asks for its game files while Pyodide loads (about 2 s sooner with 150 ms latency)",
+        "QA-3: Trade Empire unused constants and stale comments removed, long history comments shortened, records notes corrected (game code 5 KB smaller)"
       ]
     },
     "undersleep": {
@@ -575,6 +584,6 @@
       ]
     }
   },
-  "generated_at": "2026-12-25",
-  "total_commits": 3999
+  "generated_at": "2026-12-27",
+  "total_commits": 4255
 }

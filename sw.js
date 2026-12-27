@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 228;
+const SW_VERSION = 230;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -513,6 +513,7 @@ const PRECACHE_URLS = [
   "games/herd/sources.json",
   "games/herd/story.json",
   "icons/favicon-herd.svg",
+  "icons/favicon-airlock-sorter.svg",
   "games/continuum/modules.json",
   "games/tide/modules.json",
   "games/loop/modules.json",
@@ -3051,6 +3052,28 @@ const PRECACHE_URLS = [
   "games/three-sides-of-the-story/pc.html",
   "games/three-sides-of-the-story/pc.css",
   "games/three-sides-of-the-story/pc.js",
+  "games/airlock-sorter/index.html",
+  "games/airlock-sorter/style.css",
+  "games/airlock-sorter/game.py",
+  "games/airlock-sorter/app.js",
+  "games/airlock-sorter/settings.js",
+  "games/airlock-sorter/changelog.json",
+  "games/airlock-sorter/achievements.json",
+  "games/airlock-sorter/achievements.py",
+  "games/airlock-sorter/art.py",
+  "games/airlock-sorter/belt.py",
+  "games/airlock-sorter/info.py",
+  "games/airlock-sorter/parcels.py",
+  "games/airlock-sorter/shifts.py",
+  "games/airlock-sorter/state.py",
+  "games/airlock-sorter/view.py",
+  "games/airlock-sorter/app-1-core.js",
+  "games/airlock-sorter/app-2-dock.js",
+  "games/airlock-sorter/app-3-panels.js",
+  "games/airlock-sorter/sources.json",
+  "games/airlock-sorter/pc.html",
+  "games/airlock-sorter/pc.css",
+  "games/airlock-sorter/pc.js",
   "games/signal/pc.html",
   "games/signal/pc.css",
   "games/signal/pc.js",

@@ -119,6 +119,7 @@
     "the-quiet-program": { scale: "the-quiet-program-text-scale", motion: "the-quiet-program-reduced-motion" },
     "night-cameras": { scale: "night-cameras-text-scale", motion: "night-cameras-reduced-motion" },
     "three-sides-of-the-story": { scale: "three-sides-of-the-story-text-scale", motion: "three-sides-of-the-story-reduced-motion" },
+    "airlock-sorter": { scale: "airlock-sorter-text-scale", motion: "airlock-sorter-reduced-motion" },
     "stranded": { scale: "stranded-text-scale", motion: "stranded-reduced-motion" },
     "station-medic": { scale: "station-medic-text-scale", motion: "station-medic-reduced-motion" },
     "hull-repair": { scale: "hull-repair-text-scale", motion: "hull-repair-reduced-motion" },

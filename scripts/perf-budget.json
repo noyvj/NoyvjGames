@@ -13,6 +13,12 @@
    "pyodide_ms": 3899,
    "total_kb": 6069.7
   },
+  "airlock-sorter": {
+   "first_interactive_ms": 3945,
+   "own_kb": 497.5,
+   "pyodide_ms": 3944,
+   "total_kb": 5938.0
+  },
   "anomaly-catalogue": {
    "first_interactive_ms": 4019,
    "own_kb": 568.8,

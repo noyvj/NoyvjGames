@@ -123,6 +123,7 @@
     "the-quiet-program": [["#ev-title"]],
     "night-cameras": [["#case-title"]],
     "three-sides-of-the-story": [["#thread-title"]],
+    "airlock-sorter": [["#stat-patches", "patches "]],
   };
   // Headings that only name the panel, not anything in it.
   const PLAIN_HEADINGS = ["Decoder bench"];

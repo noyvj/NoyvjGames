@@ -66,6 +66,7 @@
     "the-quiet-program": "The Quiet Program",
     "night-cameras": "Night Cameras",
     "three-sides-of-the-story": "Three Sides of the Story",
+    "airlock-sorter": "Airlock Sorter",
   };
   let games = [];                       // [{slug, name, href}] from the lobby page
   let ownData = null;                   // the owner's own profile data, when viewing it
