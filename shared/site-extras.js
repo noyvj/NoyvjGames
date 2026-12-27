@@ -202,6 +202,15 @@
   add("toggle", { id: "corner", label: "Keep Settings, Help and Tools first in the toolbar", order: 95, key: "corner", fallback: true,
     onChange: (on) => { if (on) arrange(); else location.reload(); } });
 
+  // Extra themes and colour-vision presets are applied by shared/theme.js, so they also reach the hub.
+  if (window.NoyvjTheme && window.NoyvjTheme.setTone) {
+    add("select", { id: "tone", label: "Extra theme", order: 80, get: window.NoyvjTheme.getTone, set: window.NoyvjTheme.setTone,
+      options: [["none", "None"], ["sepia", "Warm sepia"], ["amber", "High-contrast amber"]] });
+    add("select", { id: "cvd", label: "Colours for colour blindness", order: 81, get: window.NoyvjTheme.getColourVision,
+      set: window.NoyvjTheme.setColourVision, options: [["none", "Standard"], ["protan", "Red-weak (protan)"],
+        ["deutan", "Green-weak (deutan)"], ["tritan", "Blue-weak (tritan)"]] });
+  }
+
   ready(() => { mountButton(); });
   MODULES.forEach(load);
 })();
