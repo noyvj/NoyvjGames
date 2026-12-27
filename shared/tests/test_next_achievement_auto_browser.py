@@ -150,3 +150,12 @@ def test_the_settings_page_switch(harness):
     h.page.click(box)
     assert h.page.evaluate("localStorage.getItem('next-up-chip')") is None
     assert h.page.evaluate("document.documentElement.scrollWidth") <= 360
+
+
+def test_the_chip_arrives_with_the_engine_not_seconds_after(harness):
+    """A late chip pushes the board down under a finger (phones), so it is drawn as soon as the game can be read."""
+    h = open_page(harness, TOOLBAR + '<div id="achievements-panel" hidden></div><p>Board</p>', size=(360, 740))
+    h.page.wait_for_timeout(1200)   # the engine is still loading: nothing to show yet
+    h.page.evaluate(FAKE_PY % json.dumps([{"id": "b", "label": "B", "description": "Bee.", "earned": False, "progress": [2, 8]}]))
+    h.page.wait_for_selector("#next-up-chip .noyvj-nextup", state="visible", timeout=700)
+    assert h.errors == []

@@ -68,6 +68,11 @@ function loadPart(id) {
   });
 }
 window.aftermathPacks = { load: loadPack, part: loadPart };
+// The phone cards could not be downloaded: give back the room kept for them.
+document.addEventListener("noyvj-pack-failed", (event) => {
+  const top = document.getElementById("view-top");
+  if (top && !top.children.length && /^(phone|views)-/.test(event.detail.id)) top.remove();
+});
 
 // Watch mode is a pack too: its button fetches it first, then presses on to shared/watch-mode.js.
 (function () {
