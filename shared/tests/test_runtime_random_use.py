@@ -45,7 +45,6 @@ EXEMPT = {
     "games/champ-de-mots/champ_minigames_blitz.py": "study tool: question, drill or minigame draws, not a seeded run (Z-1d; moved here by the SP-1j split)",
     "games/champ-de-mots/champ_minigames_boutique.py": "study tool: question, drill or minigame draws, not a seeded run (Z-1d; moved here by the SP-1j split)",
     "games/champ-de-mots/champ_minigames_cafe.py": "study tool: question, drill or minigame draws, not a seeded run (Z-1d; moved here by the SP-1j split)",
-    "games/champ-de-mots/champ_minigames_core.py": "study tool: question, drill or minigame draws, not a seeded run (Z-1d; moved here by the SP-1j split)",
     "games/champ-de-mots/champ_minigames_racer.py": "study tool: question, drill or minigame draws, not a seeded run (Z-1d; moved here by the SP-1j split)",
     "games/champ-de-mots/champ_minigames_sprint.py": "study tool: question, drill or minigame draws, not a seeded run (Z-1d; moved here by the SP-1j split)",
     "games/champ-de-mots/champ_placement.py": "study tool: question, drill or minigame draws, not a seeded run (Z-1d; moved here by the SP-1j split)",

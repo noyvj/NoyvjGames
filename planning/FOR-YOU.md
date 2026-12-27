@@ -701,3 +701,11 @@ Recommended: no, keep the cap, since it stops long runs becoming unwinnable.
 
 Recommended: no, remove the marks, so the museum does not give answers away. The other choice is to keep them and update the rule.
 
+### HQ6. Le Champ de Mots: the word catalogue still loads all at once (about 64 KB compressed). Should it stay unsplit?
+
+Recommended: yes, since splitting it risks losing progress for little speed.
+
+### HQ7. Le Champ de Mots: the five older minigames each have their own code. Should they be merged onto one shared base?
+
+Recommended: no, not now, since they work and the change would not be visible to you.
+

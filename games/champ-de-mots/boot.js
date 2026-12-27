@@ -110,7 +110,8 @@ function champGamesNote(text) {
   let note = document.getElementById("minigames-loading");
   if (!note) { // a direct child of body, so no panel with a backdrop-filter can carry it off screen
     note = document.createElement("p");
-    note.id = note.className = "minigames-loading";
+    note.id = "minigames-loading";
+    note.className = "minigames-loading";
     note.setAttribute("role", "status");
     document.body.appendChild(note);
   }
