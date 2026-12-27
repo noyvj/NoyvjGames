@@ -1,0 +1,55 @@
+{
+  "game": "sawmill-belt",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Delivery",
+      "description": "Solve your first shift."
+    },
+    {
+      "id": "five_solves",
+      "label": "Belt Hand",
+      "description": "Solve 5 shifts."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Full Week",
+      "description": "Solve every shift in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Halfway down the Yard",
+      "description": "Solve 10 shifts."
+    },
+    {
+      "id": "all_solved",
+      "label": "Yard Master",
+      "description": "Solve all 20 shifts."
+    },
+    {
+      "id": "own_hands",
+      "label": "Levers by Heart",
+      "description": "Solve 5 shifts without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one shift."
+    },
+    {
+      "id": "best_one",
+      "label": "Light Touch",
+      "description": "Solve one shift with the fewest lever pulls."
+    },
+    {
+      "id": "best_ten",
+      "label": "Ten Smooth Shifts",
+      "description": "Solve 10 shifts with the fewest lever pulls."
+    },
+    {
+      "id": "best_all",
+      "label": "Not a Pull Wasted",
+      "description": "Solve every shift with the fewest lever pulls."
+    }
+  ]
+}

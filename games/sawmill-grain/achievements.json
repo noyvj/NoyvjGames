@@ -1,0 +1,55 @@
+{
+  "game": "sawmill-grain",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Reading",
+      "description": "Solve your first offcut."
+    },
+    {
+      "id": "five_solves",
+      "label": "Keen Eye",
+      "description": "Solve 5 offcuts."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Whole Shelf",
+      "description": "Solve every offcut in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Halfway through the Stack",
+      "description": "Solve 10 offcuts."
+    },
+    {
+      "id": "all_solved",
+      "label": "Grain Master",
+      "description": "Solve all 20 offcuts."
+    },
+    {
+      "id": "own_hands",
+      "label": "By the Rings",
+      "description": "Solve 5 offcuts without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one offcut."
+    },
+    {
+      "id": "best_one",
+      "label": "First Cut",
+      "description": "Solve one offcut on the first cut."
+    },
+    {
+      "id": "best_ten",
+      "label": "Ten True Cuts",
+      "description": "Solve 10 offcuts on the first cut."
+    },
+    {
+      "id": "best_all",
+      "label": "Never a Wasted Board",
+      "description": "Solve every offcut on the first cut."
+    }
+  ]
+}

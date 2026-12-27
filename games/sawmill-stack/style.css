@@ -1,0 +1,20 @@
+/* Log Stack: the shared dark-forest look (shared/workshop.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+/* A log drawn across squares: rounded ends, its weight in every square, a triangle at the balance point. */
+.grid button.cell.open { border-style: dashed; }
+.grid button.cell.wood { border-radius: 0; margin: 0 -1px; border-width: 2px 0; border-color: #4a2f1a; }
+.grid button.cell.wood.first { border-radius: 45% 0 0 45%; border-left-width: 3px; }
+.grid button.cell.wood.last { border-radius: 0 45% 45% 0; border-right-width: 3px; }
+.grid button.cell.wood.first.last { border-radius: 45%; }
+.grid button.cell.tone0 { background: #d9a96a; color: #1b1006; }
+.grid button.cell.tone1 { background: #c08a52; color: #1b1006; }
+.grid button.cell.tone2 { background: #e3bf86; color: #1b1006; }
+.grid button.cell.tone3 { background: #b98c60; color: #1b1006; }
+.grid button.cell.heavy { box-shadow: inset 0 0 0 3px #5a3b22; }
+.grid button.cell.point::after { content: "\25B2"; position: absolute; left: 0; right: 0; bottom: 0; font-size: 0.6rem; }
+.ground { height: 0.5rem; border-radius: 0.25rem; background: #5a3b22; margin: 2px auto 0; }
+.logbar { display: flex; border: 2px solid #4a2f1a; border-radius: 0.6rem; overflow: hidden; color: #1b1006; font-weight: 700; }
+.logbar span { width: 1.3rem; text-align: center; font-size: 0.8rem; }
+.logbar.tone0 { background: #d9a96a; } .logbar.tone1 { background: #c08a52; } .logbar.tone2 { background: #e3bf86; } .logbar.tone3 { background: #b98c60; }
+.logbar span.heavy { background: #8a5f3c; color: #fff3df; }

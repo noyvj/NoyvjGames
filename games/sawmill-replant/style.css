@@ -1,0 +1,23 @@
+/* Replanting Map: the shared dark-forest look (shared/workshop.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+/* The clearing seen from above: every tile is a drawing with its own shape, so nothing is told by colour alone. */
+.grid button.cell.land { background: #1f3a2c; border-color: #2f4a3b; }
+html[data-theme="light"] .grid button.cell.land { background: #cfdcc4; border-color: #9db3a1; }
+.grid button.cell.land.post.met { border: 3px solid var(--ws-good); }
+.grid button.cell.land.post.unmet { border: 2px dashed var(--ws-accent); }
+.tile { display: block; width: 100%; height: 100%; }
+.tile .sapling { fill: #8fd17a; stroke: #15361a; stroke-width: 1.5; }
+.tile .old-tree { fill: #0b1e16; stroke: #5f8a72; stroke-width: 1.2; }
+.tile .trunk { fill: #7a5232; }
+.tile .stump { fill: #8a5f3c; stroke: #3c2512; stroke-width: 1.5; }
+.tile .stump-ring { fill: #d9a96a; }
+.tile .rock { fill: #8d958f; stroke: #3d453f; stroke-width: 1.5; }
+.tile .cabin { fill: #9c6b43; stroke: #2b1b0e; stroke-width: 1.5; }
+.tile .lamp-door { fill: #ffd998; }
+.tile .flag-cloth { fill: #f2bb66; stroke: #5a3b22; }
+.tile .stone { fill: #b9c2bc; stroke: #3d453f; stroke-width: 1.5; }
+.tile .stone-count { fill: #101812; font: 700 16px system-ui, sans-serif; text-anchor: middle; }
+.tile .flag { fill: #ffd998; stroke: #3c1205; stroke-width: 0.8; font: 700 15px system-ui, sans-serif; text-anchor: middle; }
+.tile .path-dot { fill: #f2bb66; stroke: #3c2512; stroke-width: 0.8; }
+html[data-layout="pc"] #board .grid { max-width: min(calc(var(--cols, 6) * 3.2rem), calc((100vh - 460px) * var(--cols, 6) / var(--rows, 6))); }

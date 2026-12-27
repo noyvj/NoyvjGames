@@ -896,6 +896,36 @@ def engine_game(slug):
             import game as module                    # noqa: PLC0415 -- resolved through that path
             module.handle(json.dumps({"action": "reset"}))
             yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, workshop_floorplan_request
+        elif slug == "sawmill-stack":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, sawmill_stack_request
+        elif slug == "sawmill-grain":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, sawmill_grain_request
+        elif slug == "sawmill-belt":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, sawmill_belt_request
+        elif slug == "sawmill-replant":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, sawmill_replant_request
+        elif slug == "sawmill-sharpen":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, sawmill_sharpen_request
+        elif slug == "sawmill-survey":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, sawmill_survey_request
         else:
             raise KeyError(slug)
 
@@ -1130,9 +1160,39 @@ def workshop_floorplan_request(rng, last):
     return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'c2'}, {'action': 'level', 'id': 'f5'}, {'action': 'move', 'do': 'place', 'room': 0, 'turned': 0, 'r': 0, 'c': 0}, {'action': 'move', 'do': 'place', 'room': 1, 'turned': 1, 'r': 2, 'c': 2}, {'action': 'move', 'do': 'place', 'room': 2, 'turned': 0, 'r': 3, 'c': 0}, {'action': 'move', 'do': 'place', 'room': 3, 'turned': 1, 'r': 0, 'c': 3}, {'action': 'move', 'do': 'lift', 'room': 0}, {'action': 'difficulty', 'level': 'easy'}]))
 
 
+def sawmill_stack_request(rng, last):
+    """Log Stack: one of the requests listed in games/sawmill-stack/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'b3'}, {'action': 'level', 'id': 'd5'}, {'do': 'drop', 'log': 0, 'col': 0, 'flip': 0, 'action': 'move'}, {'do': 'drop', 'log': 1, 'col': 1, 'flip': 0, 'action': 'move'}, {'do': 'drop', 'log': 2, 'col': 2, 'flip': 1, 'action': 'move'}, {'do': 'drop', 'log': 3, 'col': 3, 'flip': 0, 'action': 'move'}, {'do': 'drop', 'log': 4, 'col': 0, 'flip': 1, 'action': 'move'}, {'do': 'drop', 'log': 2, 'col': 0, 'flip': 0, 'action': 'move'}, {'do': 'lift', 'log': 0, 'action': 'move'}, {'do': 'lift', 'log': 2, 'action': 'move'}, {'action': 'difficulty', 'level': 'easy'}]))
+
+
+def sawmill_grain_request(rng, last):
+    """Grain Reading: one of the requests listed in games/sawmill-grain/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'b3'}, {'action': 'level', 'id': 'd5'}, {'do': 'cut', 'action': 'move'}, {'do': 'set', 'dial': 'angle', 'value': '90', 'action': 'move'}, {'do': 'set', 'dial': 'angle', 'value': '45', 'action': 'move'}, {'do': 'set', 'dial': 'angle', 'value': '0', 'action': 'move'}, {'do': 'set', 'dial': 'tool', 'value': 'axe', 'action': 'move'}, {'do': 'set', 'dial': 'tool', 'value': 'bow', 'action': 'move'}, {'do': 'set', 'dial': 'offset', 'value': 'side', 'action': 'move'}, {'do': 'set', 'dial': 'offset', 'value': 'heart', 'action': 'move'}, {'action': 'difficulty', 'level': 'easy'}]))
+
+
+def sawmill_belt_request(rng, last):
+    """Sorting Belt: one of the requests listed in games/sawmill-belt/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'c4'}, {'action': 'level', 'id': 'd5'}, {'do': 'send', 'action': 'move'}, {'do': 'send', 'action': 'move'}, {'do': 'send', 'action': 'move'}, {'do': 'pull', 'lever': 0, 'action': 'move'}, {'do': 'pull', 'lever': 1, 'action': 'move'}, {'do': 'pull', 'lever': 2, 'action': 'move'}, {'do': 'pull', 'lever': 3, 'action': 'move'}, {'do': 'pull', 'lever': 4, 'action': 'move'}, {'action': 'difficulty', 'level': 'easy'}]))
+
+
+def sawmill_replant_request(rng, last):
+    """Replanting Map: one of the requests listed in games/sawmill-replant/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'c3'}, {'action': 'level', 'id': 'd5'}, {'do': 'toggle', 'r': 0, 'c': 0, 'action': 'move'}, {'do': 'toggle', 'r': 0, 'c': 1, 'action': 'move'}, {'do': 'toggle', 'r': 0, 'c': 2, 'action': 'move'}, {'do': 'toggle', 'r': 1, 'c': 0, 'action': 'move'}, {'do': 'toggle', 'r': 1, 'c': 1, 'action': 'move'}, {'do': 'toggle', 'r': 1, 'c': 2, 'action': 'move'}, {'do': 'toggle', 'r': 1, 'c': 3, 'action': 'move'}, {'do': 'toggle', 'r': 2, 'c': 0, 'action': 'move'}, {'do': 'toggle', 'r': 2, 'c': 2, 'action': 'move'}, {'do': 'toggle', 'r': 2, 'c': 4, 'action': 'move'}, {'do': 'toggle', 'r': 3, 'c': 1, 'action': 'move'}, {'do': 'toggle', 'r': 3, 'c': 3, 'action': 'move'}, {'do': 'toggle', 'r': 4, 'c': 0, 'action': 'move'}, {'do': 'toggle', 'r': 4, 'c': 4, 'action': 'move'}, {'action': 'difficulty', 'level': 'easy'}]))
+
+
+def sawmill_sharpen_request(rng, last):
+    """Sharpening: one of the requests listed in games/sawmill-sharpen/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'c3'}, {'action': 'level', 'id': 'd5'}, {'do': 'touch', 'action': 'move'}, {'do': 'touch', 'action': 'move'}, {'do': 'dial', 'dial': 0, 'value': 20, 'action': 'move'}, {'do': 'dial', 'dial': 0, 'value': 27, 'action': 'move'}, {'do': 'dial', 'dial': 0, 'value': 31, 'action': 'move'}, {'do': 'dial', 'dial': 1, 'value': 3, 'action': 'move'}, {'do': 'dial', 'dial': 1, 'value': 7, 'action': 'move'}, {'action': 'difficulty', 'level': 'easy'}]))
+
+
+def sawmill_survey_request(rng, last):
+    """Forest Survey: one of the requests listed in games/sawmill-survey/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'c3'}, {'action': 'level', 'id': 'f5'}, {'do': 'walk', 'r': 0, 'c': 0, 'action': 'move'}, {'do': 'walk', 'r': 0, 'c': 4, 'action': 'move'}, {'do': 'walk', 'r': 4, 'c': 0, 'action': 'move'}, {'do': 'walk', 'r': 4, 'c': 4, 'action': 'move'}, {'do': 'walk', 'r': 2, 'c': 2, 'action': 'move'}, {'do': 'walk', 'r': 1, 'c': 3, 'action': 'move'}, {'do': 'walk', 'r': 3, 'c': 1, 'action': 'move'}, {'do': 'mark', 'r': 0, 'c': 1, 'action': 'move'}, {'do': 'mark', 'r': 1, 'c': 1, 'action': 'move'}, {'do': 'mark', 'r': 2, 'c': 3, 'action': 'move'}, {'do': 'mark', 'r': 3, 'c': 0, 'action': 'move'}, {'do': 'walk', 'r': 5, 'c': 5, 'action': 'move'}, {'action': 'difficulty', 'level': 'easy'}]))
+
+
 # Which games the harness drives how --------------------------------------------------------------
 
 FAKE_DOM_GAMES = ["aftermath", "canopy", "champ-de-mots", "continuum", "drift", "grid", "herd", "loop",
                   "sol", "thaw", "tide", "trade-empire"]
-ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine", "zero-g-shift", "slingshot", "radio-decode", "robot-repair-shop", "ai-mistakes", "binary-bakery", "circuit-playground", "last-line", "material-match", "orbit-maths", "overclock", "pattern-match", "query-the-archive", "repair-the-ships-code", "fog-rescue", "water-works", "derelict-garden", "memory-archivist", "anomaly-catalogue", "food-bank", "housing-board", "shared-station", "saboteur-puzzle", "keep-talking", "undersleep", "terminal-logs", "loadout-lab", "glitch-hunter", "space-museum", "the-quiet-program", "night-cameras", "three-sides-of-the-story", "airlock-sorter", "salvage-yard", "workshop-joinery", "workshop-balance", "workshop-cutlist", "workshop-scaffold", "workshop-toolrack", "workshop-floorplan"]
+ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine", "zero-g-shift", "slingshot", "radio-decode", "robot-repair-shop", "ai-mistakes", "binary-bakery", "circuit-playground", "last-line", "material-match", "orbit-maths", "overclock", "pattern-match", "query-the-archive", "repair-the-ships-code", "fog-rescue", "water-works", "derelict-garden", "memory-archivist", "anomaly-catalogue", "food-bank", "housing-board", "shared-station", "saboteur-puzzle", "keep-talking", "undersleep", "terminal-logs", "loadout-lab", "glitch-hunter", "space-museum", "the-quiet-program", "night-cameras", "three-sides-of-the-story", "airlock-sorter", "salvage-yard", "workshop-joinery", "workshop-balance", "workshop-cutlist", "workshop-scaffold", "workshop-toolrack", "workshop-floorplan", "sawmill-stack", "sawmill-grain", "sawmill-belt", "sawmill-replant", "sawmill-sharpen", "sawmill-survey"]
 ALL_GAMES = sorted(FAKE_DOM_GAMES + ENGINE_GAMES)

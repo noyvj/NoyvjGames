@@ -1,0 +1,55 @@
+{
+  "game": "sawmill-sharpen",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Edge",
+      "description": "Solve your first blade."
+    },
+    {
+      "id": "five_solves",
+      "label": "Steady Wrist",
+      "description": "Solve 5 blades."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Whole Rack",
+      "description": "Solve every blade in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Halfway round the Wheel",
+      "description": "Solve 10 blades."
+    },
+    {
+      "id": "all_solved",
+      "label": "Master Sharpener",
+      "description": "Solve all 20 blades."
+    },
+    {
+      "id": "own_hands",
+      "label": "By Feel",
+      "description": "Solve 5 blades without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one blade."
+    },
+    {
+      "id": "best_one",
+      "label": "Light on the Stone",
+      "description": "Solve one blade within the keeper's count of touches."
+    },
+    {
+      "id": "best_ten",
+      "label": "Ten Clean Edges",
+      "description": "Solve 10 blades within the keeper's count of touches."
+    },
+    {
+      "id": "best_all",
+      "label": "Never Over-ground",
+      "description": "Solve every blade within the keeper's count of touches."
+    }
+  ]
+}

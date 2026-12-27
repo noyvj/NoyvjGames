@@ -289,6 +289,42 @@
    "pyodide_ms": 3701,
    "total_kb": 6058.2
   },
+  "sawmill-belt": {
+   "first_interactive_ms": 5640,
+   "own_kb": 604.6,
+   "pyodide_ms": 5617,
+   "total_kb": 6049.3
+  },
+  "sawmill-grain": {
+   "first_interactive_ms": 4103,
+   "own_kb": 605.3,
+   "pyodide_ms": 4077,
+   "total_kb": 6045.8
+  },
+  "sawmill-replant": {
+   "first_interactive_ms": 3542,
+   "own_kb": 603.2,
+   "pyodide_ms": 3524,
+   "total_kb": 6043.6
+  },
+  "sawmill-sharpen": {
+   "first_interactive_ms": 4589,
+   "own_kb": 604.8,
+   "pyodide_ms": 4566,
+   "total_kb": 6045.2
+  },
+  "sawmill-stack": {
+   "first_interactive_ms": 3542,
+   "own_kb": 607.1,
+   "pyodide_ms": 3523,
+   "total_kb": 6047.6
+  },
+  "sawmill-survey": {
+   "first_interactive_ms": 3689,
+   "own_kb": 604.9,
+   "pyodide_ms": 3665,
+   "total_kb": 6045.3
+  },
   "shared-station": {
    "first_interactive_ms": 3344,
    "own_kb": 519.2,
@@ -384,6 +420,42 @@
    "own_kb": 562.2,
    "pyodide_ms": 3714,
    "total_kb": 6006.8
+  },
+  "workshop-balance": {
+   "first_interactive_ms": 3602,
+   "own_kb": 603.6,
+   "pyodide_ms": 3583,
+   "total_kb": 6044.1
+  },
+  "workshop-cutlist": {
+   "first_interactive_ms": 3744,
+   "own_kb": 596.7,
+   "pyodide_ms": 3715,
+   "total_kb": 6037.2
+  },
+  "workshop-floorplan": {
+   "first_interactive_ms": 3681,
+   "own_kb": 620.1,
+   "pyodide_ms": 3665,
+   "total_kb": 6060.5
+  },
+  "workshop-joinery": {
+   "first_interactive_ms": 2782,
+   "own_kb": 596.2,
+   "pyodide_ms": 2763,
+   "total_kb": 6034.2
+  },
+  "workshop-scaffold": {
+   "first_interactive_ms": 3548,
+   "own_kb": 598.2,
+   "pyodide_ms": 3515,
+   "total_kb": 6038.7
+  },
+  "workshop-toolrack": {
+   "first_interactive_ms": 3987,
+   "own_kb": 609.5,
+   "pyodide_ms": 3965,
+   "total_kb": 6050.0
   },
   "zero-g-shift": {
    "first_interactive_ms": 3879,

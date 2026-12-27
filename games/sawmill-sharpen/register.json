@@ -1,0 +1,98 @@
+{
+  "name": "Sharpening",
+  "working_title": true,
+  "blurb": "Find each blade's true angle by the sparks off the whetstone: a dial, a gauge and no timer. 20 blades. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#f2bb66",
+  "bg": [
+    "#14241c",
+    "#06100c"
+  ],
+  "status": "All folder milestones complete: find each blade's true angle from the sparks (20 blades, a solver strategy proved to find every possible angle within the stated count of touches, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and no luck is needed.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "c3"
+    },
+    {
+      "action": "level",
+      "id": "d5"
+    },
+    {
+      "do": "touch",
+      "action": "move"
+    },
+    {
+      "do": "touch",
+      "action": "move"
+    },
+    {
+      "do": "dial",
+      "dial": 0,
+      "value": 20,
+      "action": "move"
+    },
+    {
+      "do": "dial",
+      "dial": 0,
+      "value": 27,
+      "action": "move"
+    },
+    {
+      "do": "dial",
+      "dial": 0,
+      "value": 31,
+      "action": "move"
+    },
+    {
+      "do": "dial",
+      "dial": 1,
+      "value": 3,
+      "action": "move"
+    },
+    {
+      "do": "dial",
+      "dial": 1,
+      "value": 7,
+      "action": "move"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    }
+  ],
+  "smoke_steps": 300
+}

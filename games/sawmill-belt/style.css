@@ -1,0 +1,22 @@
+/* Sorting Belt: the shared dark-forest look (shared/workshop.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+/* The line of logs, the switch tree and the levers. Each wood has a letter and a shape as well as a colour. */
+.queue { display: flex; flex-wrap: wrap; gap: 0.3rem; list-style: none; margin: 0.4rem 0; padding: 0; }
+.queue li { border: 1px solid var(--ws-line); border-radius: 999px; padding: 0.2rem 0.6rem; font-size: 0.85rem; font-weight: 600; color: #1b1006; }
+.queue li.next { outline: 3px solid var(--ws-accent); }
+.queue li:not([class]), .queue li[class=""] { color: var(--ws-text); }
+.wood-oak { background: #d9a96a; fill: #d9a96a; } .wood-pine { background: #e8cf9a; fill: #e8cf9a; } .wood-birch { background: #e9e4d6; fill: #e9e4d6; } .wood-yew { background: #cf8a66; fill: #cf8a66; }
+.belt { display: block; width: 100%; max-width: 30rem; margin: 0.3rem auto; }
+.belt .track { stroke: var(--ws-cell-line); stroke-width: 3; stroke-dasharray: 2 5; }
+.belt .track.open { stroke: var(--ws-muted); stroke-width: 6; stroke-dasharray: none; }
+.belt .track.route { stroke: var(--ws-accent); stroke-dasharray: 9 4; }
+.belt .switch { fill: var(--ws-surface-2); stroke: var(--ws-text); stroke-width: 2; }
+.belt .switch-name, .belt .spring { fill: var(--ws-text); font: 700 14px system-ui, sans-serif; text-anchor: middle; }
+.belt .spring { font-size: 18px; fill: var(--ws-accent); }
+.belt .bin { stroke: #5a3b22; stroke-width: 2; }
+.belt .bin.goes { stroke: var(--ws-accent); stroke-width: 5; }
+.belt .bin-name { fill: #1b1006; font: 700 14px system-ui, sans-serif; text-anchor: middle; }
+.levers { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.4rem 0; }
+button.suggested { outline: 3px dashed var(--ws-accent); }
+html[data-layout="pc"] .belt { max-width: min(30rem, 42vh); }

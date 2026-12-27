@@ -1,0 +1,55 @@
+{
+  "game": "sawmill-replant",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Saplings",
+      "description": "Solve your first clearing."
+    },
+    {
+      "id": "five_solves",
+      "label": "Green Fingers",
+      "description": "Solve 5 clearings."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Whole Valley",
+      "description": "Solve every clearing in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Halfway round the Cabin",
+      "description": "Solve 10 clearings."
+    },
+    {
+      "id": "all_solved",
+      "label": "Keeper of the Forest",
+      "description": "Solve all 20 clearings."
+    },
+    {
+      "id": "own_hands",
+      "label": "Walked the Land",
+      "description": "Solve 5 clearings without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one clearing."
+    },
+    {
+      "id": "best_one",
+      "label": "Full Grove",
+      "description": "Solve one clearing with as many saplings as the ground allows."
+    },
+    {
+      "id": "best_ten",
+      "label": "Ten Full Groves",
+      "description": "Solve 10 clearings with as many saplings as the ground allows."
+    },
+    {
+      "id": "best_all",
+      "label": "Not a Stump Spare",
+      "description": "Solve every clearing with as many saplings as the ground allows."
+    }
+  ]
+}

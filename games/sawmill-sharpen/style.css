@@ -1,0 +1,20 @@
+/* Sharpening: the shared dark-forest look (shared/workshop.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+/* The whetstone scene, the spark meters (bars and words, not colour alone), the dials and the list of touches. */
+.scene { display: block; width: 100%; max-width: 26rem; margin: 0 auto; background: #0b1611; border-radius: 0.6rem; }
+.scene .stone { fill: #6d746f; stroke: #2f3531; stroke-width: 2; }
+.scene .steel { fill: #c9d2d4; stroke: #56636a; stroke-width: 2; }
+.scene .handle { fill: #9c6b43; stroke: #4a2f1a; stroke-width: 2; }
+.scene .spark { stroke-width: 2.5; stroke-linecap: round; }
+.spark-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0.4rem 0; }
+.spark-name { font-weight: 600; min-width: 6rem; }
+.bar { display: inline-flex; gap: 3px; }
+.bar span { width: 1.1rem; height: 1rem; border: 2px solid var(--ws-line); border-radius: 3px; }
+.bar span.lit { background: var(--ws-accent); border-color: var(--ws-accent); }
+.dial { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0.5rem 0; }
+.dial-name { flex: 1 0 100%; font-weight: 600; }
+.dial input[type="range"] { flex: 1 1 8rem; min-height: 44px; accent-color: var(--ws-accent); }
+.dial button { font-size: 1.3rem; }
+.history { margin: 0.6rem 0 0; padding-left: 1.4rem; font-size: 0.9rem; color: var(--ws-muted); }
+html[data-layout="pc"] .scene { max-width: min(26rem, 44vh); }

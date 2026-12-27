@@ -1,0 +1,55 @@
+{
+  "game": "sawmill-survey",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Survey",
+      "description": "Solve your first wood."
+    },
+    {
+      "id": "five_solves",
+      "label": "Fog Walker",
+      "description": "Solve 5 woods."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Whole Quarter",
+      "description": "Solve every wood in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Halfway across the Map",
+      "description": "Solve 15 woods."
+    },
+    {
+      "id": "all_solved",
+      "label": "Master Surveyor",
+      "description": "Solve all 30 woods."
+    },
+    {
+      "id": "own_hands",
+      "label": "By the Numbers",
+      "description": "Solve 5 woods without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one wood."
+    },
+    {
+      "id": "best_one",
+      "label": "Sure Footed",
+      "description": "Solve one wood without a wrong step."
+    },
+    {
+      "id": "best_ten",
+      "label": "Ten Quiet Walks",
+      "description": "Solve 10 woods without a wrong step."
+    },
+    {
+      "id": "best_all",
+      "label": "Not One Bump",
+      "description": "Solve every wood without a wrong step."
+    }
+  ]
+}
