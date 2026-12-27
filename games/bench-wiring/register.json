@@ -1,0 +1,188 @@
+{
+  "name": "Wiring Diagram",
+  "working_title": true,
+  "blurb": "Read a schematic and rewire a tangled board to match it, with as little wire as you can. 20 boards, flat ones without crossings, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#f2bb66",
+  "bg": [
+    "#14241c",
+    "#06100c"
+  ],
+  "status": "All folder milestones complete: rewire tangled boards to match their schematics (20 boards in five chapters including flat boards where wires may not cross, each with a proved least-wire wiring, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "b3"
+    },
+    {
+      "action": "level",
+      "id": "c2"
+    },
+    {
+      "action": "level",
+      "id": "d3"
+    },
+    {
+      "action": "level",
+      "id": "e4"
+    },
+    {
+      "action": "move",
+      "do": "wire",
+      "a": "B1:0",
+      "b": "B1:1"
+    },
+    {
+      "action": "move",
+      "do": "wire",
+      "a": "B1:0",
+      "b": "S1:1"
+    },
+    {
+      "action": "move",
+      "do": "wire",
+      "a": "B1:0",
+      "b": "L1:1"
+    },
+    {
+      "action": "move",
+      "do": "wire",
+      "a": "B1:0",
+      "b": "M1:1"
+    },
+    {
+      "action": "move",
+      "do": "wire",
+      "a": "B1:1",
+      "b": "S1:1"
+    },
+    {
+      "action": "move",
+      "do": "wire",
+      "a": "B1:1",
+      "b": "L1:1"
+    },
+    {
+      "action": "move",
+      "do": "wire",
+      "a": "B1:1",
+      "b": "M1:1"
+    },
+    {
+      "action": "move",
+      "do": "wire",
+      "a": "S1:0",
+      "b": "L1:0"
+    },
+    {
+      "action": "move",
+      "do": "wire",
+      "a": "S1:0",
+      "b": "M1:0"
+    },
+    {
+      "action": "move",
+      "do": "wire",
+      "a": "S1:1",
+      "b": "L1:0"
+    },
+    {
+      "action": "move",
+      "do": "wire",
+      "a": "S1:1",
+      "b": "M1:0"
+    },
+    {
+      "action": "move",
+      "do": "wire",
+      "a": "L1:0",
+      "b": "L1:1"
+    },
+    {
+      "action": "move",
+      "do": "wire",
+      "a": "L1:0",
+      "b": "M1:1"
+    },
+    {
+      "action": "move",
+      "do": "wire",
+      "a": "L1:1",
+      "b": "M1:1"
+    },
+    {
+      "action": "move",
+      "do": "cut",
+      "a": "B1:0",
+      "b": "B1:1"
+    },
+    {
+      "action": "move",
+      "do": "cut",
+      "a": "B1:0",
+      "b": "M1:0"
+    },
+    {
+      "action": "move",
+      "do": "cut",
+      "a": "B1:1",
+      "b": "L1:1"
+    },
+    {
+      "action": "move",
+      "do": "cut",
+      "a": "S1:0",
+      "b": "L1:1"
+    },
+    {
+      "action": "move",
+      "do": "cut",
+      "a": "S1:1",
+      "b": "M1:0"
+    },
+    {
+      "action": "move",
+      "do": "cut",
+      "a": "L1:1",
+      "b": "M1:0"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    }
+  ],
+  "smoke_steps": 300
+}
