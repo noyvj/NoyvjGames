@@ -492,8 +492,13 @@
       const button = e.target.closest && e.target.closest("button");
       if (!button || !/hint|suggest|nudge/i.test(button.id + " " + button.textContent)) return;
       const column = button.closest("#pc-side, #pc-stage");
-      const box = button.closest("#hint-box, .section, .panel, [id*='hint']:not(button)");
-      if (!column || !box || !column.contains(box) || box === column) return;
+      if (!column) return;
+      let box = button.closest("#hint-box, .section, .panel, [id*='hint']:not(button)");
+      if (!box || !column.contains(box) || box === column) {
+        // No box of its own: take the block of the column that holds the button.
+        box = button;
+        while (box.parentElement && box.parentElement !== column) box = box.parentElement;
+      }
       setTimeout(() => {
         let scroller = box.parentElement;
         while (scroller && !(/auto|scroll/.test(getComputedStyle(scroller).overflowY) && scroller.scrollHeight > scroller.clientHeight)) {
@@ -502,7 +507,9 @@
         if (!scroller) return;
         const view = scroller.getBoundingClientRect(), rect = box.getBoundingClientRect();
         const below = rect.bottom - view.bottom;
-        if (below > 0) scroller.scrollTop += Math.min(below + 4, Math.max(0, rect.top - view.top));
+        // The button itself stays in view, however tall the box is.
+        const top = button.isConnected ? button.getBoundingClientRect().top : rect.top;
+        if (below > 0) scroller.scrollTop += Math.min(below + 4, Math.max(0, top - view.top));
       }, 120);
     }, true);
   }
