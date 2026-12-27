@@ -334,6 +334,40 @@ def _plot_record(plot):
     }
 
 
+# A save can be hand-edited: a value that is not a sensible number (text, a list, NaN, infinity) is not loaded, and a
+# huge one is held inside the range the scheduler can work with, so no save can stop the farm from drawing or saving.
+MAX_DAY = 10_000_000
+MAX_INTERVAL_DAYS = 36_500
+
+
+def safe_number(raw, default, low=0, high=MAX_DAY):
+    """raw when it is a real, finite number (kept as int or float), held inside [low, high]; else default."""
+    if isinstance(raw, bool) or not isinstance(raw, (int, float)) or raw != raw or raw in (float("inf"), float("-inf")):
+        return default
+    return low if raw < low else high if raw > high else raw
+
+
+def safe_day(raw, default=None):
+    """A saved in-game day: a whole number from 0 up, else default."""
+    value = safe_number(raw, default)
+    return value if value is default else int(value)
+
+
+def apply_plot_record(plot, record):
+    """Put one saved plot record on a (freshly reset) plot."""
+    if not isinstance(record, dict) or not record:
+        return False
+    plot.ease_factor = safe_number(record.get("ease_factor"), DEFAULT_EASE, MIN_EASE, MAX_EASE)
+    plot.interval_days = int(safe_number(record.get("interval_days"), 0, 0, MAX_INTERVAL_DAYS))
+    plot.last_reviewed = safe_day(record.get("last_reviewed"))
+    plot.next_due = safe_day(record.get("next_due"))
+    plot.correct_streak = int(safe_number(record.get("correct_streak"), 0))
+    stage = record.get("stage")
+    plot.stage = stage if isinstance(stage, str) and stage in STAGE_RANK else STAGE_SEED
+    plot.in_weeds = bool(record.get("in_weeds", False))
+    return True
+
+
 def _reset_plot(plot):
     plot.ease_factor = DEFAULT_EASE
     plot.interval_days = 0

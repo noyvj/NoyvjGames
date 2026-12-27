@@ -7,8 +7,10 @@ import narrative_log
 import champ_runstate as runstate
 from champ_gendergarden import load_garden, saved_garden
 from champ_growth import load_week_play, saved_week_play
-from champ_rules import DEFAULT_EASE, STAGE_RANK, STAGE_SEED
-from champ_model import _plot_record, _reset_plot, _validated_answer_log, answer_log, state
+from champ_rules import STAGE_SEED
+from champ_model import (
+    _plot_record, _reset_plot, _validated_answer_log, answer_log, apply_plot_record, safe_day, safe_number, state,
+)
 from champ_calendar import _validated_study_days
 from champ_points import (
     _validated_golden, _validated_practice_ledger, _validated_quests, golden_plot, quest_state,
@@ -148,13 +150,23 @@ def _is_valid_report_log_entry(entry):
     )
 
 
+def _validated_error_patterns(raw):
+    if not isinstance(raw, dict):
+        return {}
+    return {key: int(safe_number(value, 0)) for key, value in raw.items() if isinstance(key, str)}
+
+
 def load_state(data):
+    """The inverse of get_state(). Returns False, changing nothing, for something that is not a save at all."""
+    if not isinstance(data, dict):
+        return False
     runstate.study_buddy_enabled = data.get("study_buddy") is True
 
-    saved_plots = data.get("plots") or {}
-    state.current_day = data.get("current_day", 0)
+    saved_plots = data.get("plots")
+    saved_plots = saved_plots if isinstance(saved_plots, dict) else {}
+    state.current_day = safe_day(data.get("current_day"), 0)
     state.invalidate_unlocks()
-    runstate.error_pattern_counts = dict(data.get("error_patterns") or {})
+    runstate.error_pattern_counts = _validated_error_patterns(data.get("error_patterns"))
     runstate.practice_ledger = _validated_practice_ledger(data.get("practice_ledger"))
     runstate.study_days = _validated_study_days(data.get("study_days"))
     runstate.phrasebook = _validated_phrasebook(data.get("phrasebook"))
@@ -193,17 +205,8 @@ def load_state(data):
         # standing in it.
         _reset_plot(plot)
         record = saved_plots.get(plot.plot_id)
-        if not record:
+        if not apply_plot_record(plot, record):
             continue
-        plot.ease_factor = record.get("ease_factor", DEFAULT_EASE)
-        plot.interval_days = record.get("interval_days", 0)
-        plot.last_reviewed = record.get("last_reviewed")
-        plot.next_due = record.get("next_due")
-        plot.correct_streak = record.get("correct_streak", 0)
-        plot.stage = record.get("stage", STAGE_SEED)
-        if plot.stage not in STAGE_RANK:
-            plot.stage = STAGE_SEED
-        plot.in_weeds = bool(record.get("in_weeds", False))
         plot.fail_run = _validated_fail_run(record.get("fail_run"))
         plot.last_watered = _validated_last_watered(record, plot)
 
