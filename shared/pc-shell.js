@@ -32,13 +32,23 @@
     if (shown && at === -1) {
       placeFrame(frame);
       open.push(frame);
-      lastOpener.set(frame, document.activeElement);
+      // Opened from the Menu: the Menu closes, so remember what the Menu itself was opened from.
+      let opener = document.activeElement;
+      const menu = document.getElementById("pc-menu-panel");
+      if (menu && frame._panel !== menu && menu.contains(opener)) {
+        const before = lastOpener.get(menu.parentNode);
+        opener = before && before !== document.body ? before : document.getElementById("pc-menu-button");
+      }
+      lastOpener.set(frame, opener);
       const bar = frame.querySelector(".pc-window-close");
       if (bar) bar.focus({ preventScroll: true });
     } else if (!shown && at !== -1) {
       open.splice(at, 1);
       const back = lastOpener.get(frame);
-      if (back && document.contains(back) && !back.hidden) back.focus({ preventScroll: true });
+      // Only if the keyboard is still ours: closing the Menu must not steal it from the window it opened.
+      const now = document.activeElement;
+      const ours = !now || now === document.body || frame.contains(now);
+      if (ours && back && document.contains(back) && !back.hidden) back.focus({ preventScroll: true });
     }
     open.forEach((f, i) => { f.style.zIndex = String(900 + i); });
     backdrop.hidden = open.length === 0;
@@ -475,6 +485,35 @@
     }).observe(list, { childList: true, subtree: true, characterData: true });
   }
 
+  // A suggestion asked for near the bottom of a scrolling column appears below the fold: bring the box that holds the
+  // button into view. Only real scrolling columns are moved, never a clipped frame.
+  function startHintReveal() {
+    document.addEventListener("click", (e) => {
+      const button = e.target.closest && e.target.closest("button");
+      if (!button || !/hint|suggest|nudge/i.test(button.id + " " + button.textContent)) return;
+      const column = button.closest("#pc-side, #pc-stage");
+      if (!column) return;
+      let box = button.closest("#hint-box, .section, .panel, [id*='hint']:not(button)");
+      if (!box || !column.contains(box) || box === column) {
+        // No box of its own: take the block of the column that holds the button.
+        box = button;
+        while (box.parentElement && box.parentElement !== column) box = box.parentElement;
+      }
+      setTimeout(() => {
+        let scroller = box.parentElement;
+        while (scroller && !(/auto|scroll/.test(getComputedStyle(scroller).overflowY) && scroller.scrollHeight > scroller.clientHeight)) {
+          scroller = scroller === column ? null : scroller.parentElement;
+        }
+        if (!scroller) return;
+        const view = scroller.getBoundingClientRect(), rect = box.getBoundingClientRect();
+        const below = rect.bottom - view.bottom;
+        // The button itself stays in view, however tall the box is.
+        const top = button.isConnected ? button.getBoundingClientRect().top : rect.top;
+        if (below > 0) scroller.scrollTop += Math.min(below + 4, Math.max(0, top - view.top));
+      }, 120);
+    }, true);
+  }
+
   function init() {
     document.documentElement.classList.add("pc-shell");
     buildZones();
@@ -488,6 +527,7 @@
     buildToolbar();
     buildReadouts();
     startDropdowns();
+    startHintReveal();
     addHintBar();
     homeStoryToggle();
     startNotifications();

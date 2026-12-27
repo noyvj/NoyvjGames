@@ -478,7 +478,7 @@ window.HEIST_COMMITTEE_PC_TUTORIAL_STEPS = [
   (function () {
     "use strict";
     var STORAGE_KEY = "heist-controls";
-    var defaults = { arm: "1,2,3,4,5,6,7,8,9", standby: "s", delete: "Delete" };
+    var defaults = { arm: ["1", "2", "3", "4", "5", "6", "7", "8", "9"], standby: ["s"], delete: ["Delete"] };
     var bindings = {};
 
     function load() {
@@ -492,6 +492,10 @@ window.HEIST_COMMITTEE_PC_TUTORIAL_STEPS = [
       } catch (e) {
         bindings = Object.assign({}, defaults);
       }
+      for (var key in defaults) {
+        if (typeof bindings[key] === "string") bindings[key] = parseKeys(bindings[key]);
+        if (!Array.isArray(bindings[key])) bindings[key] = defaults[key];
+      }
     }
 
     function save() {
@@ -501,6 +505,8 @@ window.HEIST_COMMITTEE_PC_TUTORIAL_STEPS = [
     function parseKeys(str) {
       return str.split(",").map(function(k){ return k.trim(); }).filter(Boolean);
     }
+
+    load();
 
     function injectUI() {
       var panel = document.getElementById("settings-panel");
@@ -526,7 +532,6 @@ window.HEIST_COMMITTEE_PC_TUTORIAL_STEPS = [
         deleteInput.value = bindings.delete.join(",");
       }
 
-      load();
       updateInputs();
 
       armInput.addEventListener("input", function() {
