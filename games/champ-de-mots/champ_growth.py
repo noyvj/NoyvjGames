@@ -195,7 +195,7 @@ def load_week_play(raw):
     week_play.clear()
     weeks = {plot.sequence for plot in state.plots}
     for key, counts in (raw.items() if isinstance(raw, dict) else ()):
-        if not (isinstance(key, str) and key.isdigit() and int(key) in weeks and isinstance(counts, dict)):
+        if not (isinstance(key, str) and key.isdecimal() and len(key) < 4 and int(key) in weeks and isinstance(counts, dict)):
             continue
         kept = {mode: min(99999, n) for mode, n in counts.items() if mode in MAP_GAMES and type(n) is int and n > 0}
         if kept:

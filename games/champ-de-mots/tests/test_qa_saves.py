@@ -55,3 +55,17 @@ def test_a_good_record_loads_exactly_as_written(game_env):
     state = module.get_state()
     assert state["plots"][PLOT] == record
     assert state["current_day"] == 30 and state["error_patterns"] == {"accent": 2, "typo": 0}
+
+
+ODD_DIGITS = ["\u00b2", "9" * 5000, "1" * 9]
+
+
+@pytest.mark.parametrize("odd", ODD_DIGITS, ids=("superscript", "very-long", "long"))
+def test_odd_numbers_in_typed_codes_and_saves_are_refused_not_crashed_on(game_env, odd):
+    # QA-2: str.isdigit() accepts "²", which int() then rejects, and int() refuses thousands of digits
+    module = game_env.module
+    import champ_mine_friends
+
+    assert champ_mine_friends.read_code(f"DUET-{odd}-ABCDE") is None
+    assert champ_mine_friends.add_cheer(f"CHEER-{odd}") is False
+    assert module.load_state({"week_play": {odd: {"blitz": 1}}, "voyage": {"best": {odd: 1}}}) is True

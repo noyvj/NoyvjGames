@@ -52,6 +52,11 @@ NOTEBOOK_SHOWN = 12
 student = {"taught": [], "count": 0, "word": None, "said": ""}  # word: index into WORDS
 
 
+def spoken(french):
+    """The one way Nino says a catalog entry that lists two ("du pain / du pain grillé")."""
+    return french.split(" / ")[0]
+
+
 def teachable():
     """(indices into WORDS, how they were chosen): your mastered ones; until there are any, ones you have grown, then
     ones you have planted, then a few from the start."""
@@ -81,6 +86,7 @@ def teach_hint(kind):
         return False
     french, picture, sentence, sentence_english = WORDS[student["word"]]
     plot = plot_for_fr(french)
+    french = spoken(french)
     english = plot.items[0].get("en", "")
     said = {
         "picture": f"{picture} Nino looks at the picture and grins: “Ah ! {french} !”",
@@ -115,7 +121,7 @@ def _render(body):
     if student["word"] is None:
         body.appendChild(ui_button("Sit down with Nino", next_word, "student-start-button", "primary"))
     else:
-        french = WORDS[student["word"]][0]
+        french = spoken(WORDS[student["word"]][0])
         word = ui_text("p", f"Nino points at a card: “{french}”. “Qu'est-ce que c'est ?”", "practice-prompt")
         word.id = "student-word"
         body.appendChild(word)
