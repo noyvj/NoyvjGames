@@ -255,17 +255,7 @@ ships = {
 for _purchasable_id in PURCHASABLE_SHIP_IDS:
     ships[_purchasable_id].purchased = False
 
-# Z25 save-portability audit: only sale_log[-1] is ever read (the status
-# line and its own regression test both index just the last entry), but
-# tick() appended to this list every sale with no truncation at all --
-# unlike every sibling rolling-history field in this file
-# (good_profit_recent/price_history/need_history), which are all capped.
-# Left unbounded, a long automated session (this game ticks once a second
-# via setInterval regardless of whether the player is present, see
-# TICK_INTERVAL_MS) grows this without limit: measured ~100KB of a
-# ~110KB save payload after 5000 ticks (~83 simulated minutes) in a
-# fully-automated session. Capped generously above the "just the last
-# one" need in case a future feature wants a short recent-sales view.
+# Only the last line is shown; capped so a long automated session cannot bloat the save (it grew to ~100 KB uncapped).
 SALE_LOG_MAX_ENTRIES = 20
 
 MARKET_RECOVERY_THRESHOLD = 0.9

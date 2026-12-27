@@ -20,22 +20,8 @@ from trade_records import _records_for_save
 from trade_ships import ships, trade_posts
 
 
-# @@NEW-FEATURES-END@@ (new feature blocks are inserted above this line)
-
-
-# ===========================================================================
-# Save widget contract (planning/SAVE-BUTTON-INTEGRATION.md) — the shared
-# shared/save-widget.js drop-in calls these two functions directly via
-# Pyodide globals; nothing here needs to be wired to a button. get_state()
-# returns a plain, JSON-serialisable dict of everything that makes a
-# session distinct (ships, colonies, market, research, fleet priority,
-# endgame progress); load_state() is its exact inverse, restoring onto the
-# live module state field-by-field with a fallback to whatever's already
-# live for any key an older/newer save doesn't carry — the same
-# forward/backward-compatibility discipline every other game on the hub
-# uses (see BCM114-DEV-LOG.md's 2026-09-02 entries for why bare `data[key]`
-# indexing is the wrong default here).
-# ===========================================================================
+# The save contract (shared/save-widget.js calls get_state() and load_state() through Pyodide): get_state() returns a
+# plain JSON dict of everything that makes a session distinct; load_state() (trade_loading.py) is its inverse.
 
 
 def get_state():

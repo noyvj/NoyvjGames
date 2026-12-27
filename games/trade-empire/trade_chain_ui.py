@@ -6,7 +6,7 @@ from pyodide.ffi import create_proxy
 
 import trade_runstate as runstate
 from trade_chain_logic import (
-    _chain_esc, _chain_real_best, _chain_signature, chain_adjust_ships, chain_can_add_ship,
+    _chain_real_best, _chain_signature, chain_adjust_ships, chain_can_add_ship,
     chain_clear_board, chain_distance, chain_distances_text, chain_draft_result, chain_fits,
     chain_goal_lines, chain_good_name, chain_goods_line, chain_hint_label, chain_hint_press,
     chain_hint_text, chain_lock_in, chain_map_svg, chain_medal_counts, chain_medal_for, chain_path,
@@ -17,6 +17,7 @@ from trade_chain_rules import (
     CHAIN_BY_ID, CHAIN_CHAPTERS, CHAIN_CYCLE, CHAIN_MAX_PRODUCTS, CHAIN_MAX_STAGES, CHAIN_PUZZLES,
 )
 from trade_crises import CRISIS_MEDAL_MARK
+from trade_uikit import _html_escape
 
 
 def on_toggle_chain(event=None):
@@ -148,7 +149,7 @@ def render_chain():
                 for sid, site in puzzle["sites"].items():
                     if chain_fits(site, path, stage):
                         detail = f"supplies {site['cap']} a cycle" if site["kind"] == "source" else f"takes in {site['cap']} a cycle"
-                        options.append(f'<option value="{_chain_esc(sid)}">{_chain_esc(site["name"])} ({detail})</option>')
+                        options.append(f'<option value="{_html_escape(sid)}">{_html_escape(site["name"])} ({detail})</option>')
                 select.innerHTML = "".join(options)
             select.value = entry["sites"][stage] or ""
             leg = result["legs"][index][stage] if result is not None and result["ok"] else None
@@ -165,7 +166,7 @@ def render_chain():
             document.getElementById(f"chain-p{index}-l{stage}-down-button").disabled = ships <= 1
             document.getElementById(f"chain-p{index}-l{stage}-up-button").disabled = not chain_can_add_ship(index, stage)
     lines = chain_result_lines(puzzle, result)
-    document.getElementById("chain-result").innerHTML = "".join(f"<p>{_chain_esc(line)}</p>" for line in lines)
+    document.getElementById("chain-result").innerHTML = "".join(f"<p>{_html_escape(line)}</p>" for line in lines)
     document.getElementById("chain-lock-button").disabled = not (result is not None and result["ok"] and result["met"])
     document.getElementById("chain-hint-button").innerText = chain_hint_label()
     for rung in range(1, 4):

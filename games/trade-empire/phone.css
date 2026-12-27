@@ -50,7 +50,7 @@
   html:not([data-layout="pc"]) #te-send-all-row .te-btn { width: 5.6rem !important; white-space: normal; line-height: 1.1; font-size: 0.75rem; }
   /* R4-TEMO-3: the round menu; the ships it opens from must not start a text selection on a long press. */
   html:not([data-layout="pc"]) #te-ship-strip, html:not([data-layout="pc"]) .ship-header { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-  html:not([data-layout="pc"]) #te-radial:not([hidden]) { display: block; position: fixed; z-index: 280; width: 0; height: 0; }
+  html:not([data-layout="pc"]) #te-radial:not([hidden]) { display: block; position: fixed; z-index: 860; width: 0; height: 0; }
   html:not([data-layout="pc"]) #te-radial .te-btn { position: absolute; width: 96px !important; height: 64px; white-space: normal; border-radius: 32px !important;
     background: #1d2338; color: #eaeaf0; border: 1px solid #9fe0ff; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55); line-height: 1.15; }
   html:not([data-layout="pc"]) #te-radial .te-btn:disabled { opacity: 0.55; }

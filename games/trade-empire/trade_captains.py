@@ -53,7 +53,6 @@ CAPTAINS = {
         "quote": "If it is not needed, it is not on my manifest.",
     },
 }
-CAPTAIN_IDS = tuple(CAPTAINS)
 
 runstate.captain_assignments = {perk_id: 0 for perk_id in CAPTAINS}  # postings this charter (the 2nd is the swap)
 

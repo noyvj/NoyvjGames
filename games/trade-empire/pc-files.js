@@ -21,7 +21,13 @@
   win.hidden = true;
   document.body.appendChild(win);
 
-  function files() { return ui.get("save-files", {}); }
+  function files() { // an entry without a saved game in it (a damaged or hand-edited store) counts as empty
+    var all = ui.get("save-files", {}), good = {};
+    Object.keys(all).forEach(function (n) {
+      if (all[n] && typeof all[n] === "object" && all[n].state && typeof all[n].state === "object") good[n] = all[n];
+    });
+    return good;
+  }
   function currentState() {
     var getState = window.pyodide && window.pyodide.globals.get("get_state");
     if (!getState) return null;
@@ -101,11 +107,11 @@
       var widget = window.NoyvjSaveWidget;
       if (widget && widget.snapshotNow) widget.snapshotNow("load"); // the old game stays restorable
       var load = window.pyodide.globals.get("load_state");
-      load(window.pyodide.toPy(file.state));
+      var loaded = load(window.pyodide.toPy(file.state));
       load.destroy();
       ui.refresh();
       close();
-      ui.say("Loaded save file " + data.n);
+      ui.say(loaded ? "Loaded save file " + data.n : "Save file " + data.n + " could not be read; nothing changed");
     });
   };
   ui.actions.fileDelete = function (data) {

@@ -109,32 +109,25 @@ const weeklyReady = new Promise((resolve) => {
   document.head.appendChild(tag);
 });
 
+// QA-4: the game's files are asked for at once, while Pyodide downloads and starts, instead of after it.
+const textOf = (request) => request.then((response) => response.text());
+// [name in Pyodide's file system, source]: every module, plus the shared helpers game.py imports (seeded runs, the
+// best-charter ghost, the weekly challenge).
+const pythonSources = Promise.all(TRADE_PY_MODULES.map((name) => [name, fetch(name)]).concat([
+  ["seed.py", fetch("../../shared/seed.py")],
+  ["ghost.py", fetch("../../shared/ghost.py")],
+  ["weekly.py", fetch("../../shared/weekly.py")],
+]).map(async ([name, request]) => [name, await textOf(request)]));
+// ACHIEVEMENTS-SYSTEM-DESIGN.md's loading contract: the catalogs are window globals before game.py runs.
+const gameSources = Promise.all([fetch("achievements.json"), fetch("changelog.json"), fetch("game.py")].map(textOf));
+
 async function main() {
   const pyodide = await loadPyodide();
   window.pyodide = pyodide; // exposed for the save/load bridge below
-  // game.py imports these (see the list at the top of this file); same fetch-then-writeFile pattern as Continuum's ENGINE_MODULES.
-  await Promise.all(TRADE_PY_MODULES.map(async (name) => {
-    const moduleSource = await (await fetch(name)).text();
-    pyodide.FS.writeFile(name, moduleSource, { encoding: "utf8" });
-  }));
-  // ACHIEVEMENTS-SYSTEM-DESIGN.md's loading contract: fetch the static
-  // catalog and hand it to Python as a window global *before* game.py
-  // runs, same pattern SOL (the reference integration) established.
-  // Shared seeded-run helper (shared/seed.py, Z-1): game.py's `import seed` resolves from Pyodide's filesystem.
-  const seedSource = await (await fetch("../../shared/seed.py")).text();
-  pyodide.FS.writeFile("seed.py", seedSource, { encoding: "utf8" });
-  // Z-3e5: shared best-charter ghost (shared/ghost.py): one credits number per tick is recorded and compared through it.
-  const ghostSource = await (await fetch("../../shared/ghost.py")).text();
-  pyodide.FS.writeFile("ghost.py", ghostSource, { encoding: "utf8" });
-  const [achievementsJson, changelogJson, code] = await Promise.all([
-    fetch("achievements.json").then((response) => response.text()),
-    fetch("changelog.json").then((response) => response.text()),
-    fetch("game.py").then((response) => response.text()),
-  ]);
+  for (const [name, source] of await pythonSources) pyodide.FS.writeFile(name, source, { encoding: "utf8" });
+  const [achievementsJson, changelogJson, code] = await gameSources;
   window.ACHIEVEMENTS_JSON = achievementsJson;
   window.CHANGELOG_JSON = changelogJson;
-  // FY-D6: the shared weekly challenge (shared/weekly.py, and shared/weekly.js loaded above).
-  pyodide.FS.writeFile("weekly.py", await (await fetch("../../shared/weekly.py")).text(), { encoding: "utf8" });
   await weeklyReady;
   pyodide.runPython("import importlib; importlib.invalidate_caches()"); // files written just now must all be importable
   await pyodide.runPythonAsync(code);

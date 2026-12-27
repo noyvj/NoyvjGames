@@ -44,8 +44,8 @@ def _sandbox_top_up():
 
 
 def _reset_running_tables():
-    """load_state() only updates these tables key by key, so a load would keep whatever the game running before
-    it had put there; put them back to a brand-new game's values first."""
+    """A save that lacks one of these tables (an old one) keeps what is running; after the sandbox, a crisis or a
+    puzzle that would be the practice game's, so put them back to a brand-new game's values first."""
     fresh = runstate._fresh_state
     good_profit_recent.clear()
     need_history.clear()

@@ -35,41 +35,16 @@ from trade_uikit import _effects_on, show_notice_toast
 from trade_weather import weather_tick
 
 
-# J22 — a small decorative particle/spark burst on a "high-value" sale.
-# Purely cosmetic: tick() below only calls this *after* total_profit has
-# already been updated and the sale logged, so it can never change or
-# delay the actual sale numbers.
-#
-# Threshold reasoning: a home-system sale (Ore/Grain/Machinery/Water/
-# Energy, base prices 5-10) tops out around 180 credits even at full
-# specialization + full development, *without* the Hauler Refit research
-# (Milestone 10's Forge World bonus, the biggest home-system output
-# bonus: 18 units x 10 credits/unit for Machinery). Reaching 200+ takes
-# genuine progress -- either that Hauler Refit unlock, a well-developed
-# colony, or selling one of the pricier Kepler/Rift-tier goods (Isotopes,
-# Crystal, Antimatter) -- so it reliably skips the very first, ordinary
-# sales a new player makes, without being so high it's a once-a-
-# playthrough rarity either.
+# J22: a cosmetic spark burst on a big sale, after the sale is already counted. 200 credits is above what an early
+# home-system sale can reach (about 180), so it marks real progress without being once a playthrough.
 SALE_SPARK_THRESHOLD = 200
 SALE_SPARK_COUNT = 6
 SALE_SPARK_DURATION_MS = 700
 
 
 def _spark_burst_high_value_sale():
-    """J22: bursts a handful of small spark elements out of the profit
-    display, then removes them once their one-shot CSS animation
-    (te-sale-spark in style.css) finishes. Same create/setTimeout+
-    create_proxy/remove-after-timeout shape as
-    _flash_personal_best_badge()-style one-shot effects elsewhere on the
-    hub -- this one creates transient elements instead of toggling a
-    class on a persistent one, since a burst needs several independently
-    positioned dots rather than one badge.
-
-    Appends into #sale-spark-container, a dedicated sibling of
-    #profit-display-text inside #profit-display -- NOT into
-    #profit-display-text itself, since render() overwrites that span's
-    innerText every tick and would wipe the sparks out before they ever
-    got a frame to paint."""
+    """Adds the spark elements and removes them when their one-shot animation ends. They go in a sibling of the
+    profit text, which render() overwrites every tick."""
     container = document.getElementById("sale-spark-container")
     if container is None or not _effects_on():
         return
@@ -154,8 +129,9 @@ def tick(event=None):
         colony_state.update_loyalty()
     recover_market()
     exchange_tick()  # J-27
-    income += trade_post_income_per_tick()
-    runstate.total_profit += trade_post_income_per_tick()
+    posts = trade_post_income_per_tick()
+    income += posts
+    runstate.total_profit += posts
 
     # J15 — idle-ticks bookkeeping: counts up only while a ship is
     # purchased, manual, docked, and empty; anything else (in transit,

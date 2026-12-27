@@ -1288,9 +1288,24 @@
   <script src="../../shared/difficulty.js"></script>
   <script src="chart.js"></script>
   <script src="orders-ui.js"></script>
-  <script src="pc-tools.js"></script>
-  <script src="pc-files.js"></script>
-  <script src="phone-tools.js"></script>
+  <script>
+    // LZ-4: each layout's own tools are fetched only where they run (document.write keeps them in order, before boot.js).
+    (function () {
+      var write = function (name) { document.write('<script src="' + name + '"><\/script>'); };
+      if (window.NOYVJ_LAYOUT === "pc") { write("pc-tools.js"); write("pc-files.js"); return; }
+      var phone = window.matchMedia("(max-width: 640px)");
+      if (phone.matches) { write("phone-tools.js"); return; }
+      // A window narrowed (or a tablet turned) later fetches the phone tools then, once.
+      var later = function () {
+        if (!phone.matches) return;
+        phone.removeEventListener("change", later);
+        var script = document.createElement("script");
+        script.src = "phone-tools.js";
+        document.body.appendChild(script);
+      };
+      if (phone.addEventListener) phone.addEventListener("change", later);
+    })();
+  </script>
   <script src="galaxy3d.js"></script>
   <script src="boot.js"></script>
   <script src="../../shared/hub-auth.js"></script>

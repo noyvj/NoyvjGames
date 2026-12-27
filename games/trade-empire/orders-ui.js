@@ -524,6 +524,13 @@ window.TradeUI = (function () {
     chart.on.node = function (id) { ui.showCard(null); ui.pickColony(id); };
     chart.on.route = function (from, to) { ui.setStart(null); ui.openRoute([from, to]); };
     chart.on.empty = function () { if (ui.routeStart) ui.setStart(null); };
+    // R4-TEMO-6: double-tap (or double-click) a colony to centre it; + and - zoom too. Classic only, at any width.
+    if (window.NOYVJ_LAYOUT !== "pc") chart.on.doubleNode = function (id) {
+      ui.setStart(null);
+      ui.closeSheet();
+      chart.centreOn([id], 2);
+      ui.say("Centred on " + ui.colonyName(id));
+    };
     ui.onSnapshot(function () {
       drawColonyBar();
       if (ui.sheetOpen()) drawSheet();

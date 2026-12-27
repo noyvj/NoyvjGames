@@ -11,7 +11,9 @@
 .te-route-hint { font-weight: 600; }
 .te-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
 
-.te-sheet { position: fixed; z-index: 260; box-sizing: border-box; left: 50%; transform: translateX(-50%); bottom: 58px;
+/* Above the site's floating theme and story buttons (800), which would otherwise sit on top of Close on a phone; below the
+   confirm dialog and the save menu. */
+.te-sheet { position: fixed; z-index: 850; box-sizing: border-box; left: 50%; transform: translateX(-50%); bottom: 58px;
   width: min(30rem, calc(100vw - 12px)); max-height: min(70vh, 34rem); overflow-y: auto; margin: 0; text-align: left;
   background: #141726; color: #eaeaf0; border: 1px solid rgba(140, 160, 255, 0.4); border-radius: 14px;
   padding: 0.8rem 0.9rem; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6); }
@@ -25,7 +27,7 @@
 html[data-theme="light"] .te-sheet { background: #ffffff; color: #1b2033; border-color: rgba(70, 95, 170, 0.45); }
 
 /* R4-TEPC-2: the colony hover card */
-.te-card { position: fixed; z-index: 255; pointer-events: none; box-sizing: border-box; width: min(17rem, calc(100vw - 12px)); text-align: left;
+.te-card { position: fixed; z-index: 845; pointer-events: none; box-sizing: border-box; width: min(17rem, calc(100vw - 12px)); text-align: left;
   background: #141726; color: #eaeaf0; border: 1px solid rgba(140, 160, 255, 0.45); border-radius: 12px; padding: 0.55rem 0.7rem;
   box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55); font-size: 0.78rem; }
 .te-card[hidden] { display: none; }
