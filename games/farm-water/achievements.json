@@ -1,0 +1,55 @@
+{
+ "game": "farm-water",
+ "achievements": [
+  {
+   "id": "first_solve",
+   "label": "First Trickle",
+   "description": "Solve your first plot."
+  },
+  {
+   "id": "five_solves",
+   "label": "Ditch Digger",
+   "description": "Solve 5 plots."
+  },
+  {
+   "id": "one_chapter",
+   "label": "A Whole Field",
+   "description": "Solve every plot in one chapter."
+  },
+  {
+   "id": "half_way",
+   "label": "Half the Valley Green",
+   "description": "Solve 10 plots."
+  },
+  {
+   "id": "all_solved",
+   "label": "Water Keeper",
+   "description": "Solve all 20 plots."
+  },
+  {
+   "id": "own_hands",
+   "label": "Your Own Furrows",
+   "description": "Solve 5 plots without opening a suggestion."
+  },
+  {
+   "id": "second_opinion",
+   "label": "Second Opinion",
+   "description": "Open all three suggestion steps on one plot."
+  },
+  {
+   "id": "best_one",
+   "label": "Not a Spade Wasted",
+   "description": "Solve one plot with the least channel."
+  },
+  {
+   "id": "best_ten",
+   "label": "Ten Lean Ditches",
+   "description": "Solve 10 plots with the least channel."
+  },
+  {
+   "id": "best_all",
+   "label": "The Thriftiest Farm",
+   "description": "Solve every plot with the least channel."
+  }
+ ]
+}
