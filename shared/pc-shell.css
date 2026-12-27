@@ -221,3 +221,7 @@ html[data-theme="light"] .pc-readout { background: rgba(255, 255, 255, 0.85); }
 
 /* Notifications in the light theme (the window variables are only defined on windows, so a toast fell back to dark under dark text). */
 html[data-theme="light"] .pc-toast { --pc-window-bg: #fbf6ec; --pc-window-line: rgba(122, 74, 18, 0.4); color: #1b1710; }
+
+/* A short window: a column whose content is taller than it scrolls, so nothing is left out of reach in a page that
+   itself cannot scroll. Zero specificity, so a game's own overflow rule always wins. */
+:where(#pc-stage, #pc-side) { min-height: 0; overflow-y: auto; }
