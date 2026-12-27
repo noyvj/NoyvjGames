@@ -36,6 +36,7 @@ GAMES: dict = {
     "library-catalogue": "a catalogue sort token",
     "library-cipher": "a margin cipher token",
     "library-family": "a family tree token",
+    "library-map": "a map restoration token",
     "library-order": "a reading order token",
     "library-torn": "a torn page token",
     "lighthouse": "a drop of lamp oil",

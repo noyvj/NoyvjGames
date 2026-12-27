@@ -1,0 +1,50 @@
+{
+  "game": "library-map",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Sheet",
+      "description": "Solve your first map."
+    },
+    {
+      "id": "five_solves",
+      "label": "Steady Hand",
+      "description": "Solve 5 maps."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Whole Folio",
+      "description": "Solve every map in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Half the Country",
+      "description": "Solve 10 maps."
+    },
+    {
+      "id": "all_solved",
+      "label": "Cartographer",
+      "description": "Solve all 20 maps."
+    },
+    {
+      "id": "own_hands",
+      "label": "Good Bearings",
+      "description": "Solve 5 maps without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one map."
+    },
+    {
+      "id": "every_chapter",
+      "label": "Sheets from Every Folio",
+      "description": "Restore a map in every chapter."
+    },
+    {
+      "id": "two_chapters",
+      "label": "Two Folios Whole",
+      "description": "Finish every map in two chapters."
+    }
+  ]
+}
