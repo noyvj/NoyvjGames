@@ -28,6 +28,10 @@
  *     title: "Difficulty",                                       // optional
  *   });                                                          // -> {refresh(), select(level), destroy(), element}
  *
+ * Best result per tier (R4-XG-9): under each tier the picker shows the levels finished while on it (counted from the
+ * shared level-complete cue, shared/sfx-cues.js) and, for a game that reports one,
+ *   NoyvjDifficulty.recordBest("logic-gates", "hard", 120, {label: "score 120", better: "higher"})
+ *
  * Storage: localStorage["difficulty:<slug>"] = "easy" | "normal" | "hard"; blocked storage keeps the choice in memory for the
  * session. Text is written with textContent only; no timers; no network.
  */
@@ -159,6 +163,58 @@
     });
   }
 
+  // ---- best result per tier (R4-XG-9) --------------------------------------------------------------------------
+  // localStorage["difficulty-best:<slug>"] = {level: {solved: n, best: {value, label}}}. "solved" counts the levels
+  // finished while on that tier (from the shared level-complete cue); a game with a score may also call recordBest.
+  var BEST_PREFIX = "difficulty-best:";
+  var memoryBest = {};
+  function bests(slug) {
+    if (!validSlug(slug)) return {};
+    var all = null;
+    try { all = JSON.parse(localStorage.getItem(BEST_PREFIX + slug)); } catch (e) { all = memoryBest[slug]; }
+    return all && typeof all === "object" ? all : {};
+  }
+  function saveBests(slug, all) {
+    memoryBest[slug] = all;
+    try { localStorage.setItem(BEST_PREFIX + slug, JSON.stringify(all)); } catch (e) { /* this visit only */ }
+    refreshAll();
+  }
+  function tierOf(all, level) {
+    var entry = all[level];
+    return entry && typeof entry === "object" ? entry : {};
+  }
+  // Keeps the higher value (or the lower, with {better: "lower"}). True when it is a new best.
+  function recordBest(slug, level, value, opts) {
+    if (!validSlug(slug) || !clean(level) || typeof value !== "number" || !isFinite(value)) return false;
+    var all = bests(slug);
+    var entry = tierOf(all, level);
+    var lower = opts && opts.better === "lower";
+    if (entry.best && typeof entry.best.value === "number" && (lower ? value >= entry.best.value : value <= entry.best.value)) return false;
+    entry.best = { value: value, label: String((opts && opts.label) || value).slice(0, 60) };
+    all[level] = entry;
+    saveBests(slug, all);
+    return true;
+  }
+  function countSolved(slug) {
+    if (!validSlug(slug)) return;
+    var all = bests(slug);
+    var level = get(slug);
+    var entry = tierOf(all, level);
+    entry.solved = (Number(entry.solved) || 0) + 1;
+    all[level] = entry;
+    saveBests(slug, all);
+  }
+  function tierSummary(slug, level) {
+    var entry = tierOf(bests(slug), level);
+    var parts = [];
+    if (entry.best && entry.best.label) parts.push("Best: " + entry.best.label);
+    if (Number(entry.solved) > 0) parts.push("Levels finished on this tier: " + Number(entry.solved));
+    return parts.join(". ");
+  }
+  if (typeof document !== "undefined" && document.addEventListener) {
+    document.addEventListener("noyvj-level-cue", function (ev) { countSolved(ev && ev.detail && ev.detail.game); });
+  }
+
   // ---- the radio group -------------------------------------------------------------------------------------------
   function el(tag, cls, text, attrs) {
     var n = document.createElement(tag);
@@ -203,6 +259,7 @@
     fieldset.appendChild(el("legend", "noyvj-diff-legend", title));
     var inputs = {};
     var options = {};
+    var results = {};
     LEVELS.forEach(function (lv) {
       var label = el("label", "noyvj-diff-opt", null, { "data-level": lv });
       var input = el("input", "noyvj-diff-input", null, { type: "radio", name: id, value: lv });
@@ -211,6 +268,10 @@
       var desc = el("span", "noyvj-diff-desc", descriptions[lv]);
       text.appendChild(name);
       text.appendChild(desc);
+      var result = el("span", "noyvj-diff-best", "");
+      result.hidden = true;
+      text.appendChild(result);
+      results[lv] = result;
       label.appendChild(input);
       label.appendChild(text);
       fieldset.appendChild(label);
@@ -244,6 +305,9 @@
         inputs[lv].checked = lv === level;
         inputs[lv].disabled = !verdict.allowed;
         options[lv].setAttribute("data-selected", lv === level ? "true" : "false");
+        var line = tierSummary(slug, lv);
+        if (results[lv].textContent !== line) results[lv].textContent = line;
+        results[lv].hidden = !line;
       });
       if (current) current.textContent = LABELS[level];
       lock.hidden = verdict.allowed;
@@ -279,5 +343,7 @@
     setGuard: setGuard,
     canChange: canChange,
     mount: mount,
+    recordBest: recordBest,
+    bests: bests,
   };
 })();

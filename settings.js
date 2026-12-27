@@ -60,11 +60,27 @@
   const PREFERENCE_EXCEPTIONS = ["hub_collections_v1", "hub_offline_games"];
   function isHubPreferenceKey(key) {
     if (AUTH_KEYS.indexOf(key) !== -1 || PREFERENCE_EXCEPTIONS.indexOf(key) !== -1) return false;
-    return /^hub[_-]/.test(key) || SFX_KEYS.indexOf(key) !== -1 || key === "lite-mode" || key === "lite-mode-note-seen" || key === "next-up-chip" || key === "high-contrast" || key === "easy-read" || key === "claim_save_nudge_dismissed" ||
+    return /^hub[_-]/.test(key) || SFX_KEYS.indexOf(key) !== -1 || key === "lite-mode" || key === "lite-mode-note-seen" || key === "next-up-chip" || key === "noyvj-extras:tone" || key === "noyvj-extras:cvd" || key === "high-contrast" || key === "easy-read" || key === "claim_save_nudge_dismissed" ||
       key === "pwa_install_banner_dismissed" || key === "tutorial-seen:hub";
   }
 
   // ---------- Look and feel ----------
+
+  // R4-XG-6 / XG-12: extra themes and colour-vision presets (applied by shared/theme.js).
+  function initExtraColours() {
+    const theme = window.NoyvjTheme;
+    if (!theme || !theme.setTone) return;
+    [["settings-tone", theme.getTone, theme.setTone, "Extra theme"],
+     ["settings-cvd", theme.getColourVision, theme.setColourVision, "Colour preset"]].forEach(([id, read, write, name]) => {
+      const select = $(id);
+      if (!select) return;
+      select.value = read();
+      select.addEventListener("change", () => {
+        write(select.value);
+        say("settings-appearance-status", `${name} set to ${select.options[select.selectedIndex].text}.`);
+      });
+    });
+  }
 
   function initTheme() {
     const select = $("settings-theme");
@@ -632,6 +648,7 @@
 
   async function boot() {
     initTheme();
+    initExtraColours();
     initPrivacy();
     initTodayTracking();
     initReduceData();

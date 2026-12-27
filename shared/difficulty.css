@@ -117,3 +117,5 @@ html[data-theme="light"] {
   white-space: nowrap;
   border: 0;
 }
+.noyvj-diff-best { color: var(--nd-muted); font-weight: 600; overflow-wrap: anywhere; }
+.noyvj-diff-best[hidden] { display: none; }

@@ -104,7 +104,10 @@ def test_sheet_clears_buttons_and_ad_bar_and_the_page_does_not_scroll_sideways(b
         })()""")
         sl, st, sr, sb = boxes["sheet"]
         assert sl >= 0 and sr <= 360 and st >= 0
-        for name in ("advance-round-wrap", "ad-bar ad-bar--bottom", "theme-toggle-floating", "story-toggle"):
+        # On a phone the theme and story buttons sit in the toolbar (shared/theme.js), so they no longer float
+        # over anything, the sheet included.
+        assert "theme-toggle-floating" not in boxes["others"] and "story-toggle" not in boxes["others"]
+        for name in ("advance-round-wrap", "ad-bar ad-bar--bottom"):
             ol, ot, orr, ob = boxes["others"][name]
             overlap = not (orr <= sl or ol >= sr or ob <= st or ot >= sb)
             assert not overlap, "the sheet covers " + name

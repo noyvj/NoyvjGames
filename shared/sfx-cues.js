@@ -78,6 +78,8 @@
     if (level) {
       lastLevelAt = now();
       play("level_complete");
+      // Said once per finished level, for anything that counts them (shared/difficulty.js).
+      document.dispatchEvent(new CustomEvent("noyvj-level-cue", { detail: { game: GAME_ID } }));
     }
     if (achievement) play("unlock", { delay: now() - lastLevelAt < LEVEL_RECENT_MS ? AFTER_LEVEL_DELAY : ACHIEVEMENT_DELAY });
   }
