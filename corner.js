@@ -3,6 +3,7 @@
  * (shared/pw-core.js, written while you play) joined with the achievements in your account's saves when you are signed
  * in. Nothing on this page is sent anywhere apart from reading your own saves.
  *
+ *   R4-PW-6   the robot companion designer (shared/pw-robot.js)
  *   R4-PW-9   your account rank
  *   R4-PW-10  the lifetime counter
  *   R4-PW-28  your doodle (doodle.html) as your icon
@@ -125,6 +126,104 @@
       load();
     });
     body.appendChild(clear);
+  });
+
+  // ---- R4-PW-6: robot companion --------------------------------------------------------------------------------------
+
+  const SLOT_NAMES = { head: "Head", eyes: "Eyes", top: "On top", feet: "Feet", colour: "Colour" };
+  section("robot", "Robot companion", (body, model) => {
+    const robot = window.NoyvjRobot;
+    const saved = robot.config();
+    body.appendChild(el("p", {}, "Build a small robot. It waves you back on the hub and sits on the note you leave yourself. New parts open as you collect achievements."));
+    const current = saved || { show: true, head: "box", eyes: "dots", top: "aerial", feet: "wheels", colour: "teal" };
+    const preview = el("div", { id: "corner-robot-preview" });
+    preview.appendChild(robot.draw(current, 120));
+    body.appendChild(preview);
+    const row = el("div", { class: "corner-row" });
+    Object.entries(robot.PARTS).forEach(([slot, parts]) => {
+      const label = el("label", {}, SLOT_NAMES[slot] + " ");
+      const select = el("select", { "data-slot": slot });
+      parts.forEach(([id, name, need]) => {
+        const option = el("option", { value: id }, model.earned >= need ? name : `${name} (${need} achievements)`);
+        option.disabled = model.earned < need && current[slot] !== id;
+        select.appendChild(option);
+      });
+      select.value = current[slot];
+      select.addEventListener("change", () => {
+        robot.save(Object.assign({}, current, { [slot]: select.value }));
+        paintAll();
+        $("corner-robot").querySelector(`[data-slot="${slot}"]`).focus();
+      });
+      label.appendChild(select);
+      row.appendChild(label);
+    });
+    body.appendChild(row);
+    const show = el("label", { class: "corner-check" });
+    const box = el("input", { type: "checkbox", id: "corner-robot-show" });
+    box.checked = Boolean(saved && saved.show);
+    box.addEventListener("change", () => { robot.save(Object.assign({}, current, { show: box.checked })); paintAll(); $("corner-robot-show").focus(); });
+    show.append(box, el("span", {}, "Show my robot around the site"));
+    body.appendChild(show);
+  });
+
+  // ---- R4-PW-23: factions --------------------------------------------------------------------------------------------
+
+  const FACTIONS = [
+    { id: "gridkeepers", name: "Gridkeepers", mark: "GK", about: "keep the power and the circuits running",
+      games: ["grid", "overclock", "hull-repair", "logic-gates", "circuit-playground", "mirror-lab", "sawmill-belt"] },
+    { id: "tidewatch", name: "Tidewatch", mark: "TW", about: "watch the water, the weather and the light",
+      games: ["tide", "thaw", "water-works", "lighthouse", "dead-reckoning", "aftermath", "drift"] },
+    { id: "greenhands", name: "Greenhands", mark: "GH", about: "grow things and mend what was used up",
+      games: ["canopy", "herd", "loop", "derelict-garden", "champ-de-mots", "salvage-yard", "sawmill-replant"] },
+    { id: "archivists", name: "Archivists", mark: "AR", about: "read the files and work out what happened",
+      games: ["memory-archivist", "query-the-archive", "terminal-logs", "anomaly-catalogue", "radio-decode", "lexis", "saboteur-puzzle", "evidence-hunt"] },
+    { id: "starfarers", name: "Starfarers", mark: "SF", about: "fly the long routes",
+      games: ["sol", "slingshot", "orbit-maths", "constellations", "zero-g-shift", "shared-station", "signal"] },
+    { id: "hearth", name: "Hearth", mark: "HE", about: "look after people",
+      games: ["food-bank", "station-medic", "fog-rescue", "housing-board", "robot-repair-shop", "stranded", "night-cameras"] },
+  ];
+  const TIERS = [[0, "Newcomer"], [5, "Member"], [20, "Trusted"], [50, "Elder"]];
+
+  function standing(faction, model) {
+    const points = model.games.filter((g) => faction.games.indexOf(g.slug) >= 0).reduce((n, g) => n + g.earned.length, 0);
+    const tier = TIERS.filter(([at]) => points >= at).pop();
+    return { points, tier: tier[1], next: TIERS.find(([at]) => at > points) || null };
+  }
+
+  section("factions", "Factions", (body, model) => {
+    body.appendChild(el("p", {}, "Wear a faction if you like. Achievements in its games raise your standing there. Standing is counted for every faction all the time, so switching loses nothing."));
+    const chosen = pw.get("faction", null);
+    const names = Object.fromEntries(model.games.map((g) => [g.slug, g.name]));
+    FACTIONS.forEach((faction) => {
+      const mine = standing(faction, model);
+      const joined = chosen === faction.id;
+      const box = el("details", { "data-faction": faction.id });
+      if (joined) box.open = true;
+      box.appendChild(el("summary", {}, `${faction.name}${joined ? " (yours)" : ""}: ${mine.tier}, ${fmt(mine.points)} standing`));
+      box.appendChild(el("p", {}, `They ${faction.about}. `
+        + (mine.next ? `${mine.next[0] - mine.points} more for ${mine.next[1]}.` : "Top standing.")));
+      box.appendChild(el("p", {}, "Games: " + faction.games.map((slug) => names[slug] || slug).join(", ")));
+      const row = el("div", { class: "corner-row" });
+      const join = el("button", { type: "button", "data-join": faction.id, "aria-pressed": String(joined) }, joined ? "Leave" : "Join");
+      join.addEventListener("click", () => {
+        pw.set("faction", joined ? null : faction.id);
+        paintAll();
+        $("corner-factions").querySelector(`[data-join="${faction.id}"]`).focus();
+      });
+      row.appendChild(join);
+      if (joined) {
+        const wear = el("button", { type: "button", "data-wear": faction.id }, "Wear its pin");
+        wear.disabled = mine.points < TIERS[1][0];
+        if (wear.disabled) wear.textContent = `Wear its pin (${TIERS[1][1]} standing)`;
+        wear.addEventListener("click", () => {
+          pw.set("pin", { slug: "faction:" + faction.id, text: faction.mark, gold: mine.points >= TIERS[3][0] });
+          paintAll();
+        });
+        row.appendChild(wear);
+      }
+      box.appendChild(row);
+      body.appendChild(box);
+    });
   });
 
   // ---- R4-PW-27: people helped ----------------------------------------------------------------------------------------
@@ -310,6 +409,6 @@
     document.body.setAttribute("data-corner-ready", "");
   }
 
-  window.Corner = { load, section, paintAll, fmt, fetchJson, model: null };
+  window.Corner = { load, section, paintAll, fmt, fetchJson, FACTIONS, model: null };
   pw.ready(load);
 })();

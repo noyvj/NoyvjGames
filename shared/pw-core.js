@@ -141,6 +141,7 @@
     }
     cards.set(id, card);
     stack().appendChild(card);
+    document.dispatchEvent(new CustomEvent("noyvj-pw-notice", { detail: { id, card } }));
     return card;
   }
 

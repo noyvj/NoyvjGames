@@ -147,6 +147,9 @@
   function greeting() {
     if (!pw.get("greeting", true)) return place("greeting", null);
     const row = pw.el("div", { class: "pw-greeting" });
+    // R4-PW-6: the robot companion waves you in, once one has been made on corner.html.
+    const robot = window.NoyvjRobot && window.NoyvjRobot.config();
+    if (robot && robot.show) row.appendChild(window.NoyvjRobot.draw(robot, 48));
     row.appendChild(pw.el("p", { id: "pw-greeting-text" }, greetingFor()));
     const off = pw.el("button", { type: "button", class: "pw-quiet", "aria-label": "Turn off greetings" }, "\u00d7");
     off.addEventListener("click", () => { pw.set("greeting", false); greeting(); });

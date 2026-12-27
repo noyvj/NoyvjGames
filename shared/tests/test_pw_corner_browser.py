@@ -105,3 +105,39 @@ def test_the_phrases_match_the_server(harness):
     server = __import__("re").search(r"NOTES = \(([^)]*)\)", code).group(1)
     h = open_corner(harness)
     assert h.page.evaluate("Object.keys(NoyvjPW.KIND_NOTES)") == __import__("re").findall(r'"(\w+)"', server)
+
+
+def test_build_a_robot_that_waves_on_the_hub(harness):
+    h = open_corner(harness, size=(360, 740))
+    assert h.page.evaluate("document.querySelector('[data-slot=head] option[value=crown]').disabled")
+    h.page.select_option("[data-slot=eyes]", "visor")                      # 5 achievements
+    assert h.page.is_checked("#corner-robot-show")
+    h.goto("/index.html")
+    h.page.wait_for_selector("#pw-hub .pw-greeting svg.noyvj-robot")
+    assert overflow(h.page) <= 0 and not h.errors
+    h.goto("/corner.html")
+    h.page.wait_for_selector("body[data-corner-ready]")
+    h.page.uncheck("#corner-robot-show")
+    h.goto("/index.html")
+    h.page.wait_for_selector("#pw-greeting-text")
+    assert h.page.query_selector("#pw-hub svg.noyvj-robot") is None
+
+
+def test_factions_count_standing_from_their_games(harness):
+    h = open_corner(harness)
+    assert "Member, 5 standing" not in h.page.inner_text("#corner-factions")
+    assert "Newcomer, 3 standing" in h.page.inner_text("[data-faction=greenhands] summary")     # canopy
+    h.page.click("[data-faction=greenhands] summary")
+    h.page.click("[data-join=greenhands]")
+    assert "(yours)" in h.page.inner_text("[data-faction=greenhands] summary")
+    assert h.page.is_disabled("[data-wear=greenhands]")
+    h.page.click("[data-join=greenhands]")
+    assert "(yours)" not in h.page.inner_text("#corner-factions") and not h.errors
+
+
+def test_every_faction_game_exists(harness):
+    h = open_corner(harness)
+    from pathlib import Path
+    games = Path(__file__).resolve().parents[2] / "games"
+    for slug in h.page.evaluate("Corner.FACTIONS.flatMap(f => f.games)"):
+        assert (games / slug).is_dir(), slug
