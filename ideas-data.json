@@ -873,6 +873,21 @@
        "n": "HQ14",
        "text": "**In the sawmill's Grain Reading puzzle, each face is also described in words under the picture, which helps screen readers but makes it easier. Keep the words always shown?** Recommended: no, show them only when a \"describe pictures\" setting is on.",
        "answered": false
+      },
+      {
+       "n": "HQ15",
+       "text": "**The party table (phones as controllers for friend-night games) needs phones that are not signed in to talk to the server using only a join code. Should I allow that?** Recommended: yes, with short-lived codes, set buttons only, no typing and no names. It is the only way guests can join without accounts.",
+       "answered": false
+      },
+      {
+       "n": "HQ16",
+       "text": "**Is it worth packaging the site as a desktop and phone app? It needs signing and, for phones, app store accounts that cost money.** Recommended: no, not now. The site already installs from the browser and works offline.",
+       "answered": false
+      },
+      {
+       "n": "HQ17",
+       "text": "**Each game's new \"what 100 percent means\" checklist shows secret achievements once you press a button to reveal them. Is that all right?** Recommended: yes, since nothing is shown unless you ask.",
+       "answered": false
       }
      ]
     }

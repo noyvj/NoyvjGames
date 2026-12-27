@@ -737,3 +737,15 @@ Recommended: yes, they are still tappable and shrinking the puzzles would lose t
 
 Recommended: no, show them only when a "describe pictures" setting is on.
 
+### HQ15. The party table (phones as controllers for friend-night games) needs phones that are not signed in to talk to the server using only a join code. Should I allow that?
+
+Recommended: yes, with short-lived codes, set buttons only, no typing and no names. It is the only way guests can join without accounts.
+
+### HQ16. Is it worth packaging the site as a desktop and phone app? It needs signing and, for phones, app store accounts that cost money.
+
+Recommended: no, not now. The site already installs from the browser and works offline.
+
+### HQ17. Each game's new "what 100 percent means" checklist shows secret achievements once you press a button to reveal them. Is that all right?
+
+Recommended: yes, since nothing is shown unless you ask.
+

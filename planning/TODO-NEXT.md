@@ -1,6 +1,6 @@
 # Next TODO list (from the Round 4 ideas, started 2026-10-12)
 
-**Progress: 865/998 items checked off (86.7%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
+**Progress: 892/999 items checked off (89.3%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
 
 How it is built: one section per Round 4 section on the ideas sheet (`planning/IMPROVEMENT-IDEAS-ROUND-4.md`), in the sheet's order, ids `R4-<section code>-<number>`. Only ideas you answered "yes" to are items, with your note where you wrote one. A section that is not fully answered keeps its heading and ends with one item to add the rest once you have answered them. "No" answers are dropped (listed under the heading); "later" answers are parked in `planning/LATER.md`.
 
@@ -14,6 +14,7 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | CLP. Chronicle: made for you | 27/28 | 96% | ██████████ |
 | XG. Whole site: general ideas | 17/18 | 94% | █████████░ |
 | PC. Canopy: made for you | 28/30 | 93% | █████████░ |
+| PW. Whole site: made for you | 27/30 | 90% | █████████░ |
 | DR. Drift: general ideas | 9/10 | 90% | █████████░ |
 | PA. Aftermath: made for you | 6/7 | 86% | █████████░ |
 | PD. Drift: made for you | 6/7 | 86% | █████████░ |
@@ -26,7 +27,6 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | PH. Herd: made for you | 4/6 | 67% | ███████░░░ |
 | M. Five new game concepts | 2/5 | 40% | ████░░░░░░ |
 | DP. Dream game puzzles | 12/66 | 18% | ██░░░░░░░░ |
-| PW. Whole site: made for you | 0/29 | 0% | ░░░░░░░░░░ |
 | Moved from the current list | 0/5 | 0% | ░░░░░░░░░░ |
 | AF. Aftermath: general ideas | 0/1 | 0% | ░░░░░░░░░░ |
 | HE. Herd: general ideas | 0/1 | 0% | ░░░░░░░░░░ |
@@ -55,7 +55,7 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | AU. Sound | 0/1 | 0% | ░░░░░░░░░░ |
 | Y8. Carried over: site search listing | 0/1 | 0% | ░░░░░░░░░░ |
 | **Done: 60 sections at 100%** (SO, PS, SOPC, SOMO, CA, CAPC, CAMO, GR, PG, GRPC, GRMO, TI, TIPC, TIMO, AFPC, AFMO, HEPC, HEMO, THPC, THMO, LOPC, LOMO, DRPC, DRMO, TEPC, TEMO, COPC, COMO, PN, CHPC, CHMO, SIPC, SIMO, PX, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, CLPC, CLMO, UNPC, UNMO, LLPC, LLMO, OCPC, OCMO, LGPC, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 695/695 | 100% | ██████████ |
-| **All sections** | **865/998** | **86.7%** | █████████░ |
+| **All sections** | **892/999** | **89.3%** | █████████░ |
 
 <!-- PROGRESS-CHART:END -->
 
@@ -100,35 +100,36 @@ Open items now: [local AI: yes] 363, [needs you] 87, [Claude: design] 83, [local
 30 ideas on the sheet: 29 yes, 0 no, 1 later, 0 not answered yet.
 Parked in LATER.md (you said later): PW-29.
 
-- [ ] R4-PW-1: (small) Three goals everywhere: roll the three-goals panel out beyond the first four games to every game, each fed by its own goals. You get the layout you like in every game. [Claude: site-wide]
-- [ ] R4-PW-2: (small) Session goal: when you open a game, pick "quick" or "all night" and set your own goal, and the game closes the session with a note that you hit it. You get the pride of a self-set goal. [Claude: site-wide]
-- [ ] R4-PW-3: (small) Note for tomorrow: before you leave a game you can write yourself one sentence, which greets you on your next visit. You get a friendly welcome back that you wrote. [Claude: backend]
-- [ ] R4-PW-4: (big) Finds: the games notice unusual strategies, such as closing Loop without trade, and list them as finds with a short name. You get credit for clever builds. [Claude: site-wide]
-- [ ] R4-PW-5: (small) Played together: if two friends play the same game on the same day, both get a small cosmetic badge. You get an optional friend tie with no chat and no ranking. [Claude: backend]
-- [ ] R4-PW-6: (big) Robot companion: a tiny customisable robot that appears on welcome-back screens and gains parts from achievements across games. You get a character designer feel and a reason to collect. [Claude: site-wide]
-- [ ] R4-PW-7: (small) Long-night route: the hub suggests a three-stop route across games for a long session, one calm, one thinking and one building, with no timers. You get a plan for a three-hour night. [Claude: site-wide]
-- [ ] R4-PW-8: (small) How I play presets: one choice of calm, collector or speed that flips hints, effects and display settings in every game. You get the site set up for you in one tap. [Claude: site-wide]
-- [ ] R4-PW-9: (small) Account ranks: titles that rise with your total across all games, shown on your profile and cards. You get account-wide titles (your account-title taste). [Claude: backend]
-- [ ] R4-PW-10: (small) Lifetime site counter: a big counter of everything you have done across the site, such as units moved or plots watered. You get growth that feels huge (your big-number taste). [Claude: site-wide]
-- [ ] R4-PW-11: (small) Session overlay: a small corner panel in any game showing this session's progress, like a mission view. You get a mission-style progress view (your taste for a goals panel). [Claude: site-wide]
-- [ ] R4-PW-12: (small) Add-a-note button: a note button in every game that fills in the game and area and sends your note to the ideas sheet. You get a fast way to log playtest thoughts (your play-test list habit). [Claude: site-wide]
-- [ ] R4-PW-13: (small) Friend kind notes: short preset notes from friends appear on your welcome-back screen. You get a friend tie with no chat (your gifts-and-notes taste). [Claude: backend]
-- [ ] R4-PW-14: (big) Co-op rooms: any game can open a two-person invite link and swap one tiny message per turn. You get a base for co-op puzzles (your Keep Talking taste). [Claude: site-wide]
-- [ ] R4-PW-15: (big) App edition: package the site as a desktop and phone app with a few extras that work offline. You get an app-style site (your app-form dream). [Claude: site-wide]
-- [ ] R4-PW-16: (small) Completion perks: your completion percent in each game unlocks a small account-wide cosmetic. You get a reason to finish games (your reachable-100% taste). [Claude: backend]
-- [ ] R4-PW-17: (small) Low-energy shelf: a hub row of games you can play half asleep. You get a quick pick for tired nights (your half-asleep taste). [Claude: site-wide]
-- [ ] R4-PW-18: (small) Time-of-day greeting: the hub greets you differently late at night, kindly and without guilt. You get a friendly welcome back (your welcome-back taste). [Claude: backend]
-- [ ] R4-PW-19: (small) Suggest on request: a site-wide "Would you like a suggestion?" that only responds when you ask. You get help only when you want it (your suggestion-only-if-asked taste). [Claude: site-wide]
-- [ ] R4-PW-20: (small) Comfort card: on your first visit, four ticks for text size, motion, contrast and simple words apply to every game. You get a site that works for anyone (your accessible-to-everyone taste). [Claude: site-wide]
-- [ ] R4-PW-21: (big) Party table: a host screen with phones as controllers for short friend-night games. You get a Jackbox-style night with friends (your friends-play-Jackbox taste). [Claude: backend]
-- [ ] R4-PW-22: (big) Impostor in the lab: a small-group deduction game where one player has a different rule, and you talk it out in any app. You get an Among Us-style night (your Among Us taste). [Claude: site-wide]
-- [ ] R4-PW-23: (big) Site factions: join a faction such as Gridkeepers or Tidewatch and earn standing from related games for cosmetic rewards. You get many ways to play (your taste for factions and many ways to play). [Claude: site-wide]
-- [ ] R4-PW-24: (small) Host AI: an optional hub voice with dry, dark remarks about your total progress, never about mental health. You get a GLaDOS-style host (your Portal taste). [Claude: site-wide]
-- [ ] R4-PW-25: (small) Stuck helper: after a while with no progress, a gentle choice offers a nudge, an easier setting or parking it with a note. You get help before you quit (your quit-if-stuck habit). [Claude: site-wide]
-- [ ] R4-PW-26: (small) Good stopping points: natural end-of-session markers with no timers. You get an easy place to stop (your perfectionism-burnout concern). [Claude: site-wide]
-- [ ] R4-PW-27: (small) People helped counter: a site-wide count of every relief, rescue and care action across games. You get proof of your helper role (your healer taste). [Claude: site-wide]
-- [ ] R4-PW-28: (small) Doodle booth: a simple pad to draw your own stickers and icons for your profile. You get a hand-drawn touch (your willing-to-make-rough-art taste). Your note: "This also could be something we want to build in the owner only section so you can ask for a visual design for a game and I give a really bad and drawn rendition you can use. I don’t want you doing art but you can always ask me. You will just have to scale it and stuff for the game." [Claude: site-wide]
-- [ ] R4-PW-30: (small) Fully reachable badge: each game shows a verified checklist of what 100 percent means. You get no hidden requirements (your reachable-100% taste). [Claude: site-wide]
+- [x] R4-PW-1: (small) Three goals everywhere: roll the three-goals panel out beyond the first four games to every game, each fed by its own goals. You get the layout you like in every game. [Claude: site-wide]
+- [x] R4-PW-2: (small) Session goal: when you open a game, pick "quick" or "all night" and set your own goal, and the game closes the session with a note that you hit it. You get the pride of a self-set goal. [Claude: site-wide]
+- [x] R4-PW-3: (small) Note for tomorrow: before you leave a game you can write yourself one sentence, which greets you on your next visit. You get a friendly welcome back that you wrote. [Claude: backend]
+- [x] R4-PW-4: (big) Finds: the games notice unusual strategies, such as closing Loop without trade, and list them as finds with a short name. You get credit for clever builds. [Claude: site-wide]
+- [x] R4-PW-5: (small) Played together: if two friends play the same game on the same day, both get a small cosmetic badge. You get an optional friend tie with no chat and no ranking. [Claude: backend]
+- [x] R4-PW-6: (big) Robot companion: a tiny customisable robot that appears on welcome-back screens and gains parts from achievements across games. You get a character designer feel and a reason to collect. [Claude: site-wide]
+- [x] R4-PW-7: (small) Long-night route: the hub suggests a three-stop route across games for a long session, one calm, one thinking and one building, with no timers. You get a plan for a three-hour night. [Claude: site-wide]
+- [x] R4-PW-8: (small) How I play presets: one choice of calm, collector or speed that flips hints, effects and display settings in every game. You get the site set up for you in one tap. [Claude: site-wide]
+- [x] R4-PW-9: (small) Account ranks: titles that rise with your total across all games, shown on your profile and cards. You get account-wide titles (your account-title taste). [Claude: backend]
+- [x] R4-PW-10: (small) Lifetime site counter: a big counter of everything you have done across the site, such as units moved or plots watered. You get growth that feels huge (your big-number taste). [Claude: site-wide]
+- [x] R4-PW-11: (small) Session overlay: a small corner panel in any game showing this session's progress, like a mission view. You get a mission-style progress view (your taste for a goals panel). [Claude: site-wide]
+- [x] R4-PW-12: (small) Add-a-note button: a note button in every game that fills in the game and area and sends your note to the ideas sheet. You get a fast way to log playtest thoughts (your play-test list habit). [Claude: site-wide]
+- [x] R4-PW-13: (small) Friend kind notes: short preset notes from friends appear on your welcome-back screen. You get a friend tie with no chat (your gifts-and-notes taste). [Claude: backend]
+- [x] R4-PW-14: (big) Co-op rooms: any game can open a two-person invite link and swap one tiny message per turn. You get a base for co-op puzzles (your Keep Talking taste). [Claude: site-wide]
+- [ ] R4-PW-15: (big) App edition: package the site as a desktop and phone app with a few extras that work offline. You get an app-style site (your app-form dream). [Claude: site-wide] (waiting on the owner: HQ16)
+- [x] R4-PW-16: (small) Completion perks: your completion percent in each game unlocks a small account-wide cosmetic. You get a reason to finish games (your reachable-100% taste). [Claude: backend]
+- [x] R4-PW-17: (small) Low-energy shelf: a hub row of games you can play half asleep. You get a quick pick for tired nights (your half-asleep taste). [Claude: site-wide]
+- [x] R4-PW-18: (small) Time-of-day greeting: the hub greets you differently late at night, kindly and without guilt. You get a friendly welcome back (your welcome-back taste). [Claude: backend]
+- [x] R4-PW-19: (small) Suggest on request: a site-wide "Would you like a suggestion?" that only responds when you ask. You get help only when you want it (your suggestion-only-if-asked taste). [Claude: site-wide]
+- [x] R4-PW-20: (small) Comfort card: on your first visit, four ticks for text size, motion, contrast and simple words apply to every game. You get a site that works for anyone (your accessible-to-everyone taste). [Claude: site-wide]
+- [ ] R4-PW-21: (big) Party table: a host screen with phones as controllers for short friend-night games. You get a Jackbox-style night with friends (your friends-play-Jackbox taste). [Claude: backend] (waiting on the owner: HQ15)
+- [x] R4-PW-22: (big) Impostor in the lab: a small-group deduction game where one player has a different rule, and you talk it out in any app. You get an Among Us-style night (your Among Us taste). [Claude: site-wide]
+- [x] R4-PW-23: (big) Site factions: join a faction such as Gridkeepers or Tidewatch and earn standing from related games for cosmetic rewards. You get many ways to play (your taste for factions and many ways to play). [Claude: site-wide]
+- [x] R4-PW-24: (small) Host AI: an optional hub voice with dry, dark remarks about your total progress, never about mental health. You get a GLaDOS-style host (your Portal taste). [Claude: site-wide]
+- [x] R4-PW-25: (small) Stuck helper: after a while with no progress, a gentle choice offers a nudge, an easier setting or parking it with a note. You get help before you quit (your quit-if-stuck habit). [Claude: site-wide]
+- [x] R4-PW-26: (small) Good stopping points: natural end-of-session markers with no timers. You get an easy place to stop (your perfectionism-burnout concern). [Claude: site-wide]
+- [x] R4-PW-27: (small) People helped counter: a site-wide count of every relief, rescue and care action across games. You get proof of your helper role (your healer taste). [Claude: site-wide]
+- [x] R4-PW-28: (small) Doodle booth: a simple pad to draw your own stickers and icons for your profile. You get a hand-drawn touch (your willing-to-make-rough-art taste). Your note: "This also could be something we want to build in the owner only section so you can ask for a visual design for a game and I give a really bad and drawn rendition you can use. I don’t want you doing art but you can always ask me. You will just have to scale it and stuff for the game." [Claude: site-wide]
+- [x] R4-PW-30: (small) Fully reachable badge: each game shows a verified checklist of what 100 percent means. You get no hidden requirements (your reachable-100% taste). [Claude: site-wide]
+- [ ] R4-PW-31: Follow-up (2026-12-27): finds (R4-PW-4) are noticed in 5 games and the people-helped counter (R4-PW-27) counts 9 games; wire the rest. [Claude: site-wide]
 
 ## SO. SOL: general ideas
 
