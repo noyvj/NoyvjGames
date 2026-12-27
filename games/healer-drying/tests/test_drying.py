@@ -60,3 +60,10 @@ def test_the_suggestion_keeps_a_content_arrangement_other_than_the_stored_one():
                 told = rules.hint(level, half)["marks"]
                 assert half["at"][told["item"]] != told["spot"]
     assert seen, "no loft has a second arrangement, so this proves nothing"
+
+
+def test_the_how_to_text_says_strong_herbs_clash_above_and_below_too():
+    level = {"rows": 2, "cols": 1, "window": [3, 3], "vent": [3], "herbs": [
+        {"name": n, "light": [0, 3], "air": 0, "shade": 0, "bulk": 0, "strong": True} for n in ("a", "b")]}
+    assert "smells too strong beside another strong herb" in loft.troubles(level, [0, 1], 0)
+    assert any("above, below" in line for line in rules.ABOUT["how"])

@@ -22,7 +22,7 @@ ABOUT = {
         "Light comes through the window on the left. Every bundle between a hook and the window shades it by the shade it casts.",
         "Air rises from the vent in the floor. Every bundle hung below a hook takes away the air it blocks.",
         "Each empty hook shows the light and air it would get right now. A herb is content when its light is inside its range and its air is enough.",
-        "Some herbs smell strong and may not hang beside another strong one. A beam hook cannot be used.",
+        "Some herbs smell strong and may not hang next to another strong one, above, below or to either side. A beam hook cannot be used.",
         "Keys: arrows move across the hooks, U undoes, C clears, N goes to the next loft, H asks for a suggestion.",
     ],
     "pledge": ["Nothing is timed.", "Nothing is lost: undo and clear are free.", "No luck: every loft is proved to have a content arrangement.",
