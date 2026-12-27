@@ -5,6 +5,7 @@
  *
  *   R4-PW-9   your account rank
  *   R4-PW-10  the lifetime counter
+ *   R4-PW-27  people helped, counted from the care, relief and rescue games (shared/pw-care.js)
  *   R4-PW-16  completion perks: a pin for each game you are half way or all the way through, and card frames
  *
  * window.Corner = { load(), section(name, title), model }
@@ -28,13 +29,16 @@
   // Achievement ids in the account's saves, per game (signed in only).
   async function accountEarned() {
     const token = typeof hubGetBearerToken === "function" ? hubGetBearerToken() : null;
-    if (!token) return {};
+    if (!token) return { earned: {}, care: {} };
     const saves = await fetchJson(API_BASE + "/users/me/saves", { headers: { Authorization: "Bearer " + token } });
-    const out = {};
+    const out = { earned: {}, care: {} };
     (Array.isArray(saves) ? saves : []).forEach((save) => {
       const data = save && save.save_data;
-      if (!save || !SLUG_RE.test(save.game_id) || !data || !Array.isArray(data.achievements_earned)) return;
-      const set = out[save.game_id] || (out[save.game_id] = new Set());
+      if (!save || !SLUG_RE.test(save.game_id) || !data) return;
+      const rule = window.NoyvjCare.RULES[save.game_id];
+      if (rule) out.care[save.game_id] = Math.max(out.care[save.game_id] || 0, window.NoyvjCare.count(rule, data));
+      if (!Array.isArray(data.achievements_earned)) return;
+      const set = out.earned[save.game_id] || (out.earned[save.game_id] = new Set());
       data.achievements_earned.forEach((id) => { if (typeof id === "string") set.add(id); });
     });
     return out;
@@ -45,17 +49,19 @@
     const list = await Promise.all(games.filter((g) => SLUG_RE.test(g.slug)).map(async (g) => {
       const mine = pw.game(g.slug);
       const earned = new Set(mine.earned);
-      (account[g.slug] || []).forEach((id) => earned.add(id));
+      (account.earned[g.slug] || []).forEach((id) => earned.add(id));
       let total = mine.total;
       // The size of a game's list is only needed where there is something to compare it with.
       if (earned.size && !total) {
         const data = await fetchJson("games/" + g.slug + "/achievements.json");
         total = data && Array.isArray(data.achievements) ? data.achievements.length : 0;
       }
-      return Object.assign({}, g, { earned: Array.from(earned), total, actions: mine.actions, levels: mine.levels });
+      const rule = window.NoyvjCare.RULES[g.slug];
+      const helped = rule ? Math.max(Number(mine.care[rule.key]) || 0, account.care[g.slug] || 0) : 0;
+      return Object.assign({}, g, { earned: Array.from(earned), total, actions: mine.actions, levels: mine.levels, helped });
     }));
     const sum = (key) => list.reduce((n, g) => n + (Array.isArray(g[key]) ? g[key].length : g[key]), 0);
-    return { games: list, earned: sum("earned"), actions: sum("actions"), levels: sum("levels") };
+    return { games: list, earned: sum("earned"), actions: sum("actions"), levels: sum("levels"), helped: sum("helped") };
   }
 
   const painters = [];
@@ -88,11 +94,11 @@
   // ---- R4-PW-10: the lifetime counter ------------------------------------------------------------------------------
 
   section("counter", "Lifetime counter", (body, model) => {
-    const total = model.actions + model.levels + model.earned;
+    const total = model.actions + model.levels + model.earned + model.helped;
     body.appendChild(el("p", { class: "corner-big", id: "corner-total" }, fmt(total)));
-    body.appendChild(el("p", {}, "things done across the site: every action you took in a game, every level finished and every achievement."));
+    body.appendChild(el("p", {}, "things done across the site: every action you took in a game, every level finished, every achievement and every bit of help."));
     const parts = el("ul");
-    [`${fmt(model.actions)} actions`, `${fmt(model.levels)} levels finished`, `${fmt(model.earned)} achievements`]
+    [`${fmt(model.actions)} actions`, `${fmt(model.levels)} levels finished`, `${fmt(model.earned)} achievements`, `${fmt(model.helped)} acts of help`]
       .forEach((text) => parts.appendChild(el("li", {}, text)));
     body.appendChild(parts);
     const busiest = model.games.filter((g) => g.actions).sort((a, b) => b.actions - a.actions).slice(0, 5);
@@ -116,6 +122,17 @@
       load();
     });
     body.appendChild(clear);
+  });
+
+  // ---- R4-PW-27: people helped ----------------------------------------------------------------------------------------
+
+  section("helped", "People helped", (body, model) => {
+    body.appendChild(el("p", { class: "corner-big", id: "corner-helped-total" }, fmt(model.helped)));
+    body.appendChild(el("p", {}, "Boxes packed, homes given, people led home and the like, across the games where you look after someone. It only goes up."));
+    const list = el("ul");
+    model.games.filter((g) => g.helped).forEach((g) => list.appendChild(el("li", {}, `${g.name}: ${fmt(g.helped)} ${window.NoyvjCare.RULES[g.slug].label}`)));
+    if (list.children.length) body.appendChild(list);
+    else body.appendChild(el("p", {}, "Nothing yet. Food Bank, Station Medic, Fog Rescue, the repair shop and others count here as you play."));
   });
 
   // ---- R4-PW-16: completion perks ----------------------------------------------------------------------------------

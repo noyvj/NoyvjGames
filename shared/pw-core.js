@@ -149,9 +149,11 @@
     return {
       earned: Array.isArray(old.earned) ? old.earned.filter((id) => typeof id === "string") : [],
       total: count(old.total), actions: count(old.actions), levels: count(old.levels),
+      care: old.care && typeof old.care === "object" ? Object.assign({}, old.care) : {},
     };
   }
-  /** Add to one game's record. patch: {earned: [ids], total, actions, levels}; earned ids are only ever added. */
+  /** Add to one game's record. patch: {earned: [ids], total, actions, levels, care: {key: n}}; earned ids and care
+   *  counts only ever go up. */
   function record(slug, patch) {
     if (!SLUG_RE.test(slug || "") || !get("count", true)) return null;
     const data = ledger();
@@ -162,6 +164,8 @@
       mine.earned = Array.from(all).slice(0, 400);
     }
     if (patch.total !== undefined) mine.total = count(patch.total);
+    // Care counts are a high-water mark, so loading an older save never counts help twice.
+    Object.keys(patch.care || {}).forEach((key) => { if (ID_RE.test(key)) mine.care[key] = Math.max(count(mine.care[key]), count(patch.care[key])); });
     mine.actions += count(patch.actions);
     mine.levels += count(patch.levels);
     data.games[slug] = mine;

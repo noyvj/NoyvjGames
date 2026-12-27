@@ -160,3 +160,15 @@ def test_the_goals_box_starts_folded_on_a_phone(chromium):
     assert not h.page.eval_on_selector(".noyvj-pw-goals", "e => e.open")
     assert h.page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth") <= 0
     h.close()
+
+
+def test_help_given_is_counted_and_never_twice(chromium):
+    script = """window.NoyvjRuns_state = {served: {w1: {a: {}, b: {}}, w2: {a: {}}}};"""
+    h = open_game(chromium, slug="food-bank", script=script)
+    h.page.wait_for_function("window.NoyvjCare && NoyvjCare.look && window.NoyvjRuns")
+    h.page.evaluate("NoyvjRuns.state = () => window.NoyvjRuns_state; NoyvjCare.look()")
+    care = "JSON.parse(localStorage.getItem('noyvj-ledger')).games['food-bank'].care.served"
+    assert h.page.evaluate(care) == 3
+    h.page.evaluate("window.NoyvjRuns_state = {served: {w1: {a: {}}}}; NoyvjCare.look()")     # an older save
+    assert h.page.evaluate(care) == 3
+    h.close()
