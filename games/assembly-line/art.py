@@ -126,6 +126,8 @@ def piece(tool_id, d=1, part=0):
     else:
         if part == 0:
             inner = _rect(3, 3, 42, 42, "plate") + _glyph(ops[0]) + _turned(d, _ARROW)
+            if tool["span"] == 2:                                     # a bench machine is marked with two small squares
+                inner += _rect(6, 6, 7, 7, "tool", 1) + _rect(15, 6, 7, 7, "tool", 1)
         else:
             inner = _turned(d, _rect(0, 3, 45, 42, "plate bench", 0) + _CHEVRONS + _ARROW)
     return _svg("piece", inner)
