@@ -1,0 +1,106 @@
+{
+  "name": "Torn Page",
+  "working_title": true,
+  "blurb": "Lay the scraps of a torn ledger page back in their frame so the tears meet and the words read on. 20 pages, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#f2bb66",
+  "bg": [
+    "#14241c",
+    "#06100c"
+  ],
+  "status": "All folder milestones complete: rejoin torn pieces of a page by edges and content (20 pages, each proved to read in exactly one way, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "b2"
+    },
+    {
+      "action": "level",
+      "id": "d5"
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "spot": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "spot": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 2,
+      "spot": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 3,
+      "spot": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 0,
+      "spot": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "piece": 1,
+      "spot": 0
+    },
+    {
+      "action": "move",
+      "do": "lift",
+      "spot": 0
+    },
+    {
+      "action": "move",
+      "do": "lift",
+      "spot": 2
+    }
+  ],
+  "smoke_steps": 300
+}
