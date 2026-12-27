@@ -1,0 +1,65 @@
+{
+  "game": "smithy-alloy",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Pour",
+      "description": "Solve your first order."
+    },
+    {
+      "id": "five_solves",
+      "label": "Steady Ladle",
+      "description": "Solve 5 orders."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Full Mould Rack",
+      "description": "Solve every order in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Half the Bin",
+      "description": "Solve 10 orders."
+    },
+    {
+      "id": "all_solved",
+      "label": "Master of the Melt",
+      "description": "Solve all 20 orders."
+    },
+    {
+      "id": "own_hands",
+      "label": "By the Scales",
+      "description": "Solve 5 orders without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one order."
+    },
+    {
+      "id": "best_one",
+      "label": "Nothing to Spare",
+      "description": "Solve one order with the fewest pieces of scrap."
+    },
+    {
+      "id": "best_ten",
+      "label": "Thrifty Founder",
+      "description": "Solve 10 orders with the fewest pieces of scrap."
+    },
+    {
+      "id": "best_all",
+      "label": "Every Scrap Weighed",
+      "description": "Solve every order with the fewest pieces of scrap."
+    },
+    {
+      "id": "every_chapter",
+      "label": "Every Alloy",
+      "description": "Fill an order in every chapter."
+    },
+    {
+      "id": "two_pots",
+      "label": "Two Fires",
+      "description": "Fill 4 orders that need two crucibles."
+    }
+  ]
+}

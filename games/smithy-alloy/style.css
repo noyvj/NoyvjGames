@@ -1,0 +1,14 @@
+/* Scrap Crucible: the shared dark-forest look (shared/workshop.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+.pots { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0.4rem; margin: 0.4rem 0; }
+.pots button { display: flex; flex-direction: column; align-items: flex-start; text-align: left; padding: 0.5rem; line-height: 1.35; }
+.pots button.right { border-color: var(--ws-good); }
+.meter { display: block; width: 100%; height: 0.5rem; border: 1px solid var(--ws-muted); border-radius: 0.25rem; margin: 0.25rem 0; overflow: hidden; }
+.meter-fill { display: block; height: 100%; background: #e8741f; }
+.bin { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.4rem; }
+.bin button { display: flex; flex-direction: column; align-items: flex-start; text-align: left; padding: 0.4rem 0.5rem; line-height: 1.3; }
+.bin button.used { border-style: dashed; }
+.line { font-size: 0.85rem; }
+.where { font-style: italic; font-weight: 700; }
+.pots button.mark, .bin button.mark { outline: 3px dashed var(--ws-accent); outline-offset: -3px; }

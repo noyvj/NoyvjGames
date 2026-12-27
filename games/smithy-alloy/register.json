@@ -1,0 +1,222 @@
+{
+  "name": "Scrap Crucible",
+  "working_title": true,
+  "blurb": "Melt odd scrap into pours of an exact weight and mix. 20 orders, some with two crucibles, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#e3b978",
+  "bg": [
+    "#2a1a10",
+    "#0c0704"
+  ],
+  "status": "All folder milestones complete: split a scrap bin into pours of exact weight and mix (20 orders, each proved fillable with its fewest pieces, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "b2"
+    },
+    {
+      "action": "level",
+      "id": "d5"
+    },
+    {
+      "action": "move",
+      "do": "put",
+      "scrap": 0,
+      "pot": 0
+    },
+    {
+      "action": "move",
+      "do": "put",
+      "scrap": 0,
+      "pot": 1
+    },
+    {
+      "action": "move",
+      "do": "put",
+      "scrap": 0,
+      "pot": 2
+    },
+    {
+      "action": "move",
+      "do": "put",
+      "scrap": 1,
+      "pot": 0
+    },
+    {
+      "action": "move",
+      "do": "put",
+      "scrap": 1,
+      "pot": 1
+    },
+    {
+      "action": "move",
+      "do": "put",
+      "scrap": 1,
+      "pot": 2
+    },
+    {
+      "action": "move",
+      "do": "put",
+      "scrap": 2,
+      "pot": 0
+    },
+    {
+      "action": "move",
+      "do": "put",
+      "scrap": 2,
+      "pot": 1
+    },
+    {
+      "action": "move",
+      "do": "put",
+      "scrap": 2,
+      "pot": 2
+    },
+    {
+      "action": "move",
+      "do": "put",
+      "scrap": 3,
+      "pot": 0
+    },
+    {
+      "action": "move",
+      "do": "put",
+      "scrap": 3,
+      "pot": 1
+    },
+    {
+      "action": "move",
+      "do": "put",
+      "scrap": 3,
+      "pot": 2
+    },
+    {
+      "action": "move",
+      "do": "put",
+      "scrap": 4,
+      "pot": 0
+    },
+    {
+      "action": "move",
+      "do": "put",
+      "scrap": 4,
+      "pot": 1
+    },
+    {
+      "action": "move",
+      "do": "put",
+      "scrap": 4,
+      "pot": 2
+    },
+    {
+      "action": "move",
+      "do": "put",
+      "scrap": 5,
+      "pot": 0
+    },
+    {
+      "action": "move",
+      "do": "put",
+      "scrap": 5,
+      "pot": 1
+    },
+    {
+      "action": "move",
+      "do": "put",
+      "scrap": 5,
+      "pot": 2
+    },
+    {
+      "action": "move",
+      "do": "put",
+      "scrap": 6,
+      "pot": 0
+    },
+    {
+      "action": "move",
+      "do": "put",
+      "scrap": 6,
+      "pot": 1
+    },
+    {
+      "action": "move",
+      "do": "put",
+      "scrap": 6,
+      "pot": 2
+    },
+    {
+      "action": "move",
+      "do": "put",
+      "scrap": 7,
+      "pot": 0
+    },
+    {
+      "action": "move",
+      "do": "put",
+      "scrap": 7,
+      "pot": 1
+    },
+    {
+      "action": "move",
+      "do": "put",
+      "scrap": 7,
+      "pot": 2
+    },
+    {
+      "action": "move",
+      "do": "put",
+      "scrap": 8,
+      "pot": 0
+    },
+    {
+      "action": "move",
+      "do": "put",
+      "scrap": 8,
+      "pot": 1
+    },
+    {
+      "action": "move",
+      "do": "put",
+      "scrap": 8,
+      "pot": 2
+    }
+  ],
+  "smoke_steps": 300
+}
