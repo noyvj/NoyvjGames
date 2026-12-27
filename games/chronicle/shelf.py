@@ -36,7 +36,7 @@ def _clean(raw):
         return None
     name, set_id, ident, round_no = raw.get("name"), raw.get("set"), raw.get("section"), raw.get("round")
     mode = raw.get("mode", "timeline")
-    if not (isinstance(name, str) and name.strip() and len(name) <= BOOKMARK_NAME_MAX and mode in BOARDS
+    if not (isinstance(name, str) and name.strip() and len(name) <= BOOKMARK_NAME_MAX and isinstance(mode, str) and mode in BOARDS
             and isinstance(set_id, str) and isinstance(ident, str) and len(set_id) <= 80 and len(ident) <= 80
             and type(round_no) is int and 0 <= round_no <= 10000):
         return None
@@ -198,7 +198,7 @@ def merge(data):
             S["bookmarks"].append(entry)
     spots = data.get("restores") if isinstance(data.get("restores"), list) else []
     for item in spots[:MAX_RESTORES]:
-        if not isinstance(item, dict) or item.get("mode") not in BOARDS:
+        if not isinstance(item, dict) or not isinstance(item.get("mode"), str) or item["mode"] not in BOARDS:
             continue
         name, mode = item.get("name"), item["mode"]
         session = CLEANERS[mode](item.get("data"))        # the same check a saved session gets

@@ -65,7 +65,7 @@ def blocked(node):
 
 def _act_tree_unlock(req):
     node = req.get("node")
-    if node not in NODES:
+    if not isinstance(node, str) or node not in NODES:
         raise _Bad("No such branch.")
     if node in S["tree"]:
         return False
@@ -205,7 +205,7 @@ def _lens_register(cset):
 
 def _lens_writers(cset):
     return [_row("%s, on %s" % (x["author"], cset.events[a["event"]]["title"]),
-                 ["Written: %s." % x["written"], "Standpoint: %s." % x["vantage"].replace("-", " "), x["purpose_note"]])
+                 ["Written: %s." % (format_date(x["written"]) if x.get("written") else "undated web page"), "Standpoint: %s." % x["vantage"].replace("-", " "), x["purpose_note"]])
             for a, x in _passages(cset)]
 
 
@@ -236,7 +236,7 @@ def _lens_workbench(_cset):
 def _read_lens(req):
     node = req.get("node")
     cset = _cur_set()
-    if node not in S["tree"] or cset is None:
+    if not isinstance(node, str) or node not in S["tree"] or cset is None:
         raise _Bad("Open that branch first.")
     return {"node": node, "name": NODES[node][2], "about": NODES[node][6], "rows": globals()["_lens_" + node](cset)}
 

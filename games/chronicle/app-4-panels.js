@@ -128,6 +128,7 @@
   function openArchive() {
     var resp = act({ action: "archive" }, { render: false });
     if (!resp || !resp.archive) return;
+    drawnAt.archive = findStamp();
     renderArchive(resp.archive);
   }
 
@@ -229,6 +230,7 @@
   function openInfo() {
     var resp = act({ action: "info" }, { render: false });
     if (!resp || !resp.info) return;
+    drawnAt.info = findStamp();
     var i = resp.info;
     var box = clear($("info-dynamic"));
     box.appendChild(el("h3", null, "This set: " + i.set.title));
@@ -293,6 +295,23 @@
       box.appendChild(rl);
     }
   }
+
+  // an open archive or Info page follows what has just been found, instead of waiting to be closed and reopened
+  var drawnAt = {};
+  function findStamp() {
+    var v = A.view;
+    return v && v.set ? JSON.stringify([v.set.id, v.set.found, (v.sections || []).map(function (s) { return !!s.cleared; })]) : "";
+  }
+  A.hooks.push(function () {
+    if (!A.engineReady) return;
+    var now = findStamp();
+    if (!$("info-page-panel").hidden && drawnAt.info !== now) openInfo();
+    if (!$("archive-panel").hidden && drawnAt.archive !== now) {
+      var detail = document.querySelector("#archive-body .arch-detail");     // an open entry stays open
+      openArchive();
+      if (detail) document.querySelector("#archive-body .arch-detail-slot").appendChild(detail);
+    }
+  });
 
   // what the other parts use (see the File map in CLAUDE.md)
   A.buildReport = buildReport; A.sendReport = sendReport; A.clearPrepared = clearPrepared; A.onCard = onCard; A.onSlot = onSlot; A.openArchive = openArchive;
