@@ -22,3 +22,5 @@ The first building of the dream game (`planning/DREAM-GAME-PLAN.md`), built as s
 
 ## Before putting them on the hub
 `python3 scripts/register_game.py workshop-<name>` per game, then add to `sw.js` the four shared files (`workshop_core.py`, `workshop-kit.js`, `workshop-settings.js`, `workshop.css`), which the registration script does not list itself.
+
+Feel questions for the owner: is the forest look right in both site themes; Floor Plan's larger houses give about 33px squares on a phone (below the site's 44px touch target).
