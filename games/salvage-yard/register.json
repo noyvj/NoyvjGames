@@ -1,0 +1,52 @@
+{
+  "name": "Salvage Yard",
+  "working_title": true,
+  "blurb": "Sort a pile of parts and fit them back to wake broken robots, radios, probes and lamps. A shelf to fill, owners' quiet logs, nothing timed. Working title.",
+  "tags": [
+    "puzzle"
+  ],
+  "tag_labels": [
+    "Puzzle"
+  ],
+  "glow": "#ffcc80",
+  "bg": [
+    "#1b1826",
+    "#0a0b12"
+  ],
+  "status": "All 5 folder milestones complete: you are the mender at the invented Cinderby Yard; sort each pile of parts by shape, pins and band, then fit them in an order the repair sheet allows (30 machines in five crates, robots, radios, probes and lamps, each proved to have one pile part per slot and no half-built dead end; numbered Odd Lots without end, a Shelf, a Logbook of owners' notes, a 52-part Catalogue, Tidy and Unaided stars, a three-step suggestion ladder, 14 achievements, Easy/Normal/Hard, a switch for every effect, Desktop boot). Nothing is timed or lost and there is no luck. Hub-linked, no BCM tag",
+  "session": "short",
+  "smoke_actions": [
+    {"action": "reset"},
+    {"action": "open"},
+    {"action": "difficulty", "level": "easy"},
+    {"action": "difficulty", "level": "normal"},
+    {"action": "difficulty", "level": "hard"},
+    {"action": "start", "job": "c1-1"},
+    {"action": "start", "job": "c3-1"},
+    {"action": "start", "job": "c5-5"},
+    {"action": "start", "job": "odd-7"},
+    {"action": "sort", "item": 0, "to": "keep"},
+    {"action": "sort", "item": 0, "to": "scrap"},
+    {"action": "sort", "item": 1, "to": "keep"},
+    {"action": "sort", "item": 2, "to": "scrap"},
+    {"action": "sort", "item": 3, "to": "keep"},
+    {"action": "fit", "part": "foot"},
+    {"action": "fit", "part": "stem"},
+    {"action": "fit", "part": "drawer"},
+    {"action": "fit", "part": "frame"},
+    {"action": "fit", "part": "case"},
+    {"action": "unfit"},
+    {"action": "restart"},
+    {"action": "hint"},
+    {"action": "hint"},
+    {"action": "hint"},
+    {"action": "hint"},
+    {"action": "hint"},
+    {"action": "hint"},
+    {"action": "hint"},
+    {"action": "hint"},
+    {"action": "hint"},
+    {"action": "leave"}
+  ],
+  "smoke_steps": 400
+}

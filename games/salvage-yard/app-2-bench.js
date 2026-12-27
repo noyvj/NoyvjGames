@@ -10,6 +10,11 @@
   function fx(name) { return document.documentElement.getAttribute("data-fx-" + name) !== "off" && !reducedMotion(); }
   function replay(node, cls) { node.classList.remove(cls); void node.offsetWidth; node.classList.add(cls); }
   function bench() { return A.view ? A.view.bench : null; }
+  // The Desktop frame never scrolls as a whole (only its panels do), so only the Classic page is scrolled to what matters.
+  function reveal(node, block) {
+    if (document.documentElement.getAttribute("data-layout") === "pc" && window.innerWidth >= 960) return;
+    node.scrollIntoView({ block: block });
+  }
 
   function partCard(art, name, words) {
     var card = el("li", "part-card");
@@ -189,7 +194,7 @@
 
   function afterMove(position, to) {
     return function (result) {
-      if (result.done) { focusFirst(["#done-title"]); $("done-title").scrollIntoView({ block: "center" }); return; }
+      if (result.done) { focusFirst(["#done-title"]); reveal($("done-title"), "center"); return; }
       if (!result.bench) return;
       if (result.bench.phase === "sort") {
         var cards = document.querySelectorAll("#pile-list [data-item]");
@@ -215,14 +220,14 @@
     var begin = function () {
       act({ action: "start", job: id }, function (result) {
         if (!result.ok) return;
-        $("bench-panel").scrollIntoView({ block: "start" });
+        reveal($("bench-panel"), "start");
         $("bench-panel").focus({ preventScroll: true });
       });
     };
     if (b && b.id !== id && (b.left_to_sort < b.pile.length)) {
       A.askThen("salvage-yard-swap", "Put away " + b.title + "? Its half-built parts go back in the pile. Your shelf and stars are kept.", "Put it away", begin);
     } else if (b && b.id === id) {
-      $("bench-panel").scrollIntoView({ block: "start" });
+      reveal($("bench-panel"), "start");
       $("bench-panel").focus({ preventScroll: true });
     } else begin();
   };

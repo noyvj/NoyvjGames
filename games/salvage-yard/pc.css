@@ -1,0 +1,52 @@
+/* Salvage Yard, Desktop boot only (loaded by pc.html). Everything is scoped to the pc layout, so the Classic page is untouched. The bench is the stage;
+   the difficulty choice, job board and notes sit in the side column; the stats and the three goals sit above the stage. */
+
+html[data-layout="pc"] #game { padding-bottom: 0.4rem; max-width: none; }
+#pc-topbar { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "title tools"; padding-right: 9rem; }
+#pc-topbar > .game-toolbar { justify-content: flex-end; }
+#pc-topbar > h1 { font-size: 1.4rem; letter-spacing: 0.12em; }
+
+#pc-stagebar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.6rem; align-items: start; }
+#pc-stagebar #stats { margin: 0; }
+#pc-stagebar #goals { margin: 0; }
+
+#pc-stage > #bench-panel { flex: 1 1 0; min-height: 0; overflow-y: auto; margin: 0; scroll-margin-top: 0; }
+html[data-layout="pc"] #bench-done, html[data-layout="pc"] #bench-idle { max-width: 36rem; margin: 0 auto; }
+/* Side by side: the machine (or its slots) and the repair sheet on the left, the pile or tray on the right. */
+html[data-layout="pc"] #bench-run:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 1rem; align-content: start; align-items: start;
+  grid-template-areas: "title title" "phase phase" "left right" "sheet buttons"; grid-template-rows: auto auto auto auto; }
+html[data-layout="pc"] #run-title { grid-area: title; }
+html[data-layout="pc"] #run-phase { grid-area: phase; }
+html[data-layout="pc"] .work { display: contents; }
+html[data-layout="pc"] .work-left { grid-area: left; display: flex; flex-direction: column; min-width: 0; }
+html[data-layout="pc"] .work-right { grid-area: right; min-width: 0; }
+html[data-layout="pc"] .papers { grid-area: sheet; }
+html[data-layout="pc"] .run-buttons { grid-area: buttons; align-self: start; }
+html[data-layout="pc"] #bench-done .run-buttons { grid-area: auto; }
+html[data-layout="pc"] #feedback, html[data-layout="pc"] #hint-text { order: -1; }   /* the answer to a move stays in view above the slots */
+html[data-layout="pc"] .work h3 { margin-top: 0; }
+html[data-layout="pc"] .card-grid.slot-list, html[data-layout="pc"] .card-grid.pile-list, html[data-layout="pc"] .card-grid.tray-list { grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); }
+html[data-layout="pc"] .drawing .machine { height: min(30vh, 18rem); }
+html[data-layout="pc"] .feedback { min-height: 1.5em; margin: 0.2rem 0; }
+html[data-layout="pc"] .noyvj-nextup, html[data-layout="pc"] #next-up-chip { display: none; }   /* the goals strip above already shows what is next */
+
+#pc-body.pc-has-side { grid-template-columns: minmax(0, 1fr) clamp(17rem, 26vw, 24rem); }
+#pc-side { min-width: 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; padding-right: 0.2rem; position: relative; }
+#pc-side > * { margin-top: 0; margin-bottom: 0; flex: 0 0 auto; }
+#pc-side .job-list { grid-template-columns: minmax(0, 1fr); }
+#pc-side .legend { font-size: 0.85rem; }
+
+/* A window too narrow for the Desktop frame (someone opened pc.html on a phone): let the page scroll and stack everything in one column. */
+@media (max-width: 959px) {
+  html[data-layout="pc"], html[data-layout="pc"] body { height: auto; overflow: auto; }
+  html[data-layout="pc"] #game { height: auto; overflow: visible; }
+  html[data-layout="pc"] #pc-topbar { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "tools"; padding-right: 0; }
+  html[data-layout="pc"] #pc-topbar > .game-toolbar { justify-content: flex-start; }
+  html[data-layout="pc"] #pc-stagebar { grid-template-columns: minmax(0, 1fr); }
+  html[data-layout="pc"] #pc-body { display: flex; flex-direction: column; }
+  html[data-layout="pc"] #bench-run:not([hidden]) { display: block; }
+  html[data-layout="pc"] .work { display: block; }
+  html[data-layout="pc"] #pc-stage > #bench-panel { flex: 0 0 auto; overflow: visible; }
+  html[data-layout="pc"] #pc-side { overflow: visible; }
+  html[data-layout="pc"] #pc-hintbar { display: none; }
+}
