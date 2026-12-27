@@ -235,3 +235,7 @@ html[data-reduced-motion="true"] .motes, html[data-reduced-motion="true"] .mist,
   .panel { padding: 0.45rem; }
   .ground { gap: 0; }
 }
+
+/* 44px targets: the one-letter text size buttons are otherwise narrower than a finger. */
+.text-size-control button { min-width: 44px; }
+#walk-open-button { min-width: 44px; }

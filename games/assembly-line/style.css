@@ -259,3 +259,6 @@ html[data-reduced-motion="true"] .rider { transition: none; }
   .panel { padding: 0.4rem; }
   .order-art { flex-basis: 3rem; height: 3rem; }
 }
+
+/* 44px targets: the one-letter text size buttons are otherwise narrower than a finger. */
+.text-size-control button { min-width: 44px; }

@@ -99,7 +99,8 @@ def _hint():
         else:
             game.said = "Walk your lanterns toward the dark squares. Ask again and one move is made for you."
         return view(game.said)
-    move = planner.toward(valley, run["lamps"], mark) if mark else planner.explore(valley, run["lamps"], game.seen())
+    kept = run["pins"]                  # a suggestion never picks up a lantern the player is keeping
+    move = planner.toward(valley, run["lamps"], mark, kept) if mark else planner.explore(valley, run["lamps"], game.seen(), kept)
     if move is None:
         game.said = "Lift the lanterns you have kept and ask again."
         return view(game.said)
@@ -161,3 +162,15 @@ def get_state():
 
 def load_state(data):
     game.load(data)
+    _refresh_view()
+
+
+def _refresh_view():
+    """Ask the page to redraw after a save is loaded (the save widget calls load_state directly). Under plain CPython there is no page: a no-op."""
+    try:
+        import js
+        refresh = getattr(js.window, "fogwalkRefresh", None)
+        if refresh is not None:
+            refresh()
+    except Exception:
+        pass

@@ -17,14 +17,14 @@
       });
     });
     if (window.NoyvjSfx) $("sfx-slot").appendChild(window.NoyvjSfx.control());
-    // The save widget loads a save straight into the engine; this redraws afterwards.
-    window.fogwalkRefresh = function () { if (A.engine) { A.knownEarned = null; send({ action: "open" }); } };
+    // The save widget loads a save straight into the engine; this redraws afterwards and keeps this browser's copy in step.
+    window.fogwalkRefresh = function () { if (A.engine) { A.knownEarned = null; send({ action: "open" }); A.persist(); } };   // a loaded save must survive a reload
   }
 
   function progressCount(text) {
     try {
       var data = JSON.parse(text);
-      return (data.catalogue || []).length + Object.keys(data.runs || {}).length + (data.walk ? 1 : 0);
+      return (data.catalogue || []).length + Object.keys(data.runs || {}).length + Object.keys(data.mapped || {}).length + (data.walk ? 1 : 0);
     } catch (e) { return 0; }
   }
 

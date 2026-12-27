@@ -267,9 +267,14 @@
     A.sound("tap");
   }
 
+  // The confirm dialog and the tutorial stay in the page, hidden, after their first use: only one that is showing takes the keys.
+  function covered() {
+    return Boolean(document.querySelector("#opening-screen, #confirm-dialog-overlay:not([hidden]), #tutorial-overlay:not([hidden])"));
+  }
+
   function onKey(e) {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
-    if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || document.querySelector("#confirm-dialog-overlay, #opening-screen, .tutorial-overlay")) return;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || covered()) return;
     var key = e.key.toLowerCase();
     if (replay) {
       if (key === "arrowright") { stopPlaying(); step(1); }
@@ -290,6 +295,8 @@
   }
 
   A.wireDesk = function () {
+    // Desktop: under the map the pinned buttons cover what just happened (a suggestion is shown there too), so it is said at the head of the plan.
+    if (document.documentElement.getAttribute("data-layout") === "pc" && window.innerWidth >= 960) $("stop-list").parentNode.insertBefore($("feedback"), $("stop-list"));
     $("idle-start-button").addEventListener("click", function () { A.startRound($("idle-start-button").getAttribute("data-round")); });
     $("done-next-button").addEventListener("click", function () { A.startRound($("done-next-button").getAttribute("data-round")); });
     $("done-close-button").addEventListener("click", function () { send({ action: "leave" }); });

@@ -191,3 +191,6 @@ html[data-reduced-motion="true"] .summary-art.pop, html[data-lite="true"] .bin.f
   .bin { min-height: 4.2rem; }
   .bin-note { display: none; }
 }
+
+/* 44px targets: the one-letter text size buttons are otherwise narrower than a finger. */
+.text-size-control button { min-width: 44px; }

@@ -184,3 +184,6 @@ html[data-fx-dust="off"] .dust, html[data-lite="true"] .dust { display: none; }
   .slot-list .part-name { font-size: 0.75rem; }
   .slot-list .part-desc { font-size: 0.68rem; }
 }
+
+/* 44px targets: the one-letter text size buttons are otherwise narrower than a finger. */
+.text-size-control button { min-width: 44px; }

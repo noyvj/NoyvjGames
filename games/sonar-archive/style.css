@@ -189,3 +189,6 @@ html[data-reduced-motion="true"] .snow { animation: none; }
   .cell { font-size: 0.95rem; }
   .sea { gap: 1px; }
 }
+
+/* 44px targets: the one-letter text size buttons are otherwise narrower than a finger. */
+.text-size-control button { min-width: 44px; }
