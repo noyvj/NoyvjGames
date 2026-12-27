@@ -1,6 +1,6 @@
 # Next TODO list (from the Round 4 ideas, started 2026-10-12)
 
-**Progress: 902/999 items checked off (90.3%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
+**Progress: 908/999 items checked off (90.9%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
 
 How it is built: one section per Round 4 section on the ideas sheet (`planning/IMPROVEMENT-IDEAS-ROUND-4.md`), in the sheet's order, ids `R4-<section code>-<number>`. Only ideas you answered "yes" to are items, with your note where you wrote one. A section that is not fully answered keeps its heading and ends with one item to add the rest once you have answered them. "No" answers are dropped (listed under the heading); "later" answers are parked in `planning/LATER.md`.
 
@@ -25,7 +25,7 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | PU. Signal: made for you | 5/6 | 83% | ████████░░ |
 | CHMG. Le Champ de Mots: minigame ideas by week | 4/5 | 80% | ████████░░ |
 | PH. Herd: made for you | 4/6 | 67% | ███████░░░ |
-| DP. Dream game puzzles | 18/66 | 27% | ███░░░░░░░ |
+| DP. Dream game puzzles | 24/66 | 36% | ████░░░░░░ |
 | Moved from the current list | 0/5 | 0% | ░░░░░░░░░░ |
 | AF. Aftermath: general ideas | 0/1 | 0% | ░░░░░░░░░░ |
 | HE. Herd: general ideas | 0/1 | 0% | ░░░░░░░░░░ |
@@ -54,7 +54,7 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | AU. Sound | 0/1 | 0% | ░░░░░░░░░░ |
 | Y8. Carried over: site search listing | 0/1 | 0% | ░░░░░░░░░░ |
 | **Done: 61 sections at 100%** (SO, PS, SOPC, SOMO, CA, CAPC, CAMO, GR, PG, GRPC, GRMO, TI, TIPC, TIMO, AFPC, AFMO, HEPC, HEMO, THPC, THMO, LOPC, LOMO, DRPC, DRMO, TEPC, TEMO, COPC, COMO, PN, CHPC, CHMO, SIPC, SIMO, PX, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, CLPC, CLMO, UNPC, UNMO, LLPC, LLMO, OCPC, OCMO, LGPC, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO, M) | 700/700 | 100% | ██████████ |
-| **All sections** | **902/999** | **90.3%** | █████████░ |
+| **All sections** | **908/999** | **90.9%** | █████████░ |
 
 <!-- PROGRESS-CHART:END -->
 
@@ -1542,12 +1542,12 @@ All 66 were marked yes on the "Dream game" round (ideas in `planning/DREAM-GAME-
 
 ### Library and records (LI)
 
-- [ ] DP-LI-1: [SMALL] Catalogue sort: shelve books by clues about author, colour and subject. [Claude: not one game]
-- [ ] DP-LI-2: [SMALL] Torn page: rejoin torn pieces of a page by edges and content. [Claude: not one game]
-- [ ] DP-LI-3: [SMALL] Cipher margin: decode notes with a key hidden in another book. [Claude: not one game]
-- [ ] DP-LI-4: [SMALL] Reading order: put a set of letters and journals in the order they must have been written, from the details inside them. [Claude: not one game]
-- [ ] DP-LI-5: [BIG] Family tree: fill a tree from scattered records; a completed tree unlocks that family's quest. [Claude: not one game]
-- [ ] DP-LI-6: [SMALL] Map restoration: place map fragments by matching coastlines and roads. [Claude: not one game]
+- [x] DP-LI-1: [SMALL] Catalogue sort: shelve books by clues about author, colour and subject. [Claude: not one game]
+- [x] DP-LI-2: [SMALL] Torn page: rejoin torn pieces of a page by edges and content. [Claude: not one game]
+- [x] DP-LI-3: [SMALL] Cipher margin: decode notes with a key hidden in another book. [Claude: not one game]
+- [x] DP-LI-4: [SMALL] Reading order: put a set of letters and journals in the order they must have been written, from the details inside them. [Claude: not one game]
+- [x] DP-LI-5: [BIG] Family tree: fill a tree from scattered records; a completed tree unlocks that family's quest. [Claude: not one game]
+- [x] DP-LI-6: [SMALL] Map restoration: place map fragments by matching coastlines and roads. [Claude: not one game]
 
 ### Workshop and robotics bench (WO)
 

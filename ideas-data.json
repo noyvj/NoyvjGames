@@ -861,7 +861,7 @@
       },
       {
        "n": "HQ12",
-       "text": "**Twelve dream-game puzzles are built (six for the builder's workshop, six for the sawmill) but are not listed on the hub. Will you try a few and say whether to list them?** Recommended: yes, try them after your next push at `games/workshop-joinery/` and `games/sawmill-stack/` (the other folders start with the same two words). List them only if the feel is right, since the dream game will reuse them.",
+       "text": "**The dream-game puzzles (workshop, sawmill, mine, library and more, six each) are built but not listed on the hub. Will you try a few and say whether to list them?** Recommended: yes, try them after your next push at `games/workshop-joinery/`, `games/sawmill-stack/`, `games/mine-veins/` and `games/library-catalogue/` (the other folders start with the same first word). List them only if the feel is right, since the dream game will reuse them.",
        "answered": false
       },
       {
@@ -887,6 +887,11 @@
       {
        "n": "HQ17",
        "text": "**Each game's new \"what 100 percent means\" checklist shows secret achievements once you press a button to reveal them. Is that all right?** Recommended: yes, since nothing is shown unless you ask.",
+       "answered": false
+      },
+      {
+       "n": "HQ18",
+       "text": "**In the library's Margin Cipher puzzle, every word on the page can be tapped, so trying them all always works. Is it enough that solving on the first try is recorded as your best?** Recommended: yes, nothing is lost by exploring and the record still rewards reading.",
        "answered": false
       }
      ]

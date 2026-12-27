@@ -725,9 +725,9 @@ Recommended: yes. It is just as fresh and uses far less data. A test currently r
 
 Recommended: yes.
 
-### HQ12. Twelve dream-game puzzles are built (six for the builder's workshop, six for the sawmill) but are not listed on the hub. Will you try a few and say whether to list them?
+### HQ12. The dream-game puzzles (workshop, sawmill, mine, library and more, six each) are built but not listed on the hub. Will you try a few and say whether to list them?
 
-Recommended: yes, try them after your next push at `games/workshop-joinery/` and `games/sawmill-stack/` (the other folders start with the same two words). List them only if the feel is right, since the dream game will reuse them.
+Recommended: yes, try them after your next push at `games/workshop-joinery/`, `games/sawmill-stack/`, `games/mine-veins/` and `games/library-catalogue/` (the other folders start with the same first word). List them only if the feel is right, since the dream game will reuse them.
 
 ### HQ13. Two of the dream-game puzzles (Floor Plan's big houses and Forest Survey's biggest woods) have squares a bit small for a finger on a narrow phone. Is that acceptable?
 
@@ -748,4 +748,8 @@ Recommended: no, not now. The site already installs from the browser and works o
 ### HQ17. Each game's new "what 100 percent means" checklist shows secret achievements once you press a button to reveal them. Is that all right?
 
 Recommended: yes, since nothing is shown unless you ask.
+
+### HQ18. In the library's Margin Cipher puzzle, every word on the page can be tapped, so trying them all always works. Is it enough that solving on the first try is recorded as your best?
+
+Recommended: yes, nothing is lost by exploring and the record still rewards reading.
 
