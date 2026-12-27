@@ -193,6 +193,7 @@ class Game:
             "brief": trace_text.brief(b), "rows": list(b.rows), "w": b.board.w, "h": b.board.h, "cell": render.U, "pad": render.PAD,
             "svg": render.bench_svg(b.board, layout, tr, label, ghosts), "label": label, "hint": hint, "tray": tray, "placed": placed,
             "sensors": trace_text.sensor_lines(b.board, tr), "emitters": trace_text.emitter_lines(b.board),
+            "beams": sorted({(r, c, kind) for r, c, _in, _out, kind, _born in tr.segments}),     # for the text view
             "lit": len(tr.lit), "need": len(b.board.required), "decoys_hit": len(tr.dark_hit), "solved_now": tr.ok,
             "status": "cleared" if done else "open", "best": len(done) if done else None, "par": b.par,
             "fewest": bool(done) and len(done) <= b.par, "pieces": len(layout), "tray_size": b.tray_size,

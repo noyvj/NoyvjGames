@@ -82,6 +82,7 @@ def desk(game, level):
             "map": art.map_svg(rnd, stops, [n["id"] for n in nexts], here), "pos": dict(zip(rnd["stations"], rnd["pos"])),
             "tank": rnd["tank"], "cap": rnd["cap"], "par": rnd["par"], "lane_fuel": spent,
             "parcels": [_parcel(rnd, p["id"]) for p in rnd["parcels"]], "stations": [_station(s) for s in rnd["stations"]],
+            "lanes": [{"a": a, "b": b, "cost": cost, "oneway": bool(oneway)} for a, b, cost, oneway in rnd["lanes"]],
             "stops": _stops(rnd, bench, level), "next": nexts, "failed": bench["failed"], "rung": bench["rung"], "hinted": bench["hinted"]}
 
 
