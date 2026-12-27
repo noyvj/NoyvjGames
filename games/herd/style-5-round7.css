@@ -373,3 +373,8 @@ html[data-theme="light"] .achievement-card--earned .achievement-card-label { col
 html[data-theme="light"] .comparison-bar-label { fill: #1b2233; }
 html[data-theme="light"] .gauge-tick-label.gauge-tick-label--low { color: #1d6b43; }
 html[data-theme="light"] .gauge-tick-label.gauge-tick-label--high { color: #9b2c14; }
+
+/* The toasts are pinned to the window, so on a phone they sit below the top strip and the save pill. */
+@media (max-width: 600px) {
+  html:not([data-layout="pc"]) .achievement-toast, html:not([data-layout="pc"]) .milestone-toast { top: 5.75rem; }
+}

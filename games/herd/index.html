@@ -246,13 +246,6 @@
       </div>
     </div>
 
-    <div id="achievement-toast" class="achievement-toast calm-keep" hidden>
-      <p id="achievement-toast-text"></p>
-    </div>
-    <div id="milestone-toast" class="milestone-toast calm-keep" hidden>
-      <p id="milestone-toast-text"></p>
-    </div>
-
     <div id="save-recovery-panel" class="section save-recovery-panel calm-keep" role="alert" hidden>
       <p class="meter-label">This save could not be loaded as it is</p>
       <ul id="save-recovery-reasons" class="save-recovery-reasons"></ul>
@@ -757,6 +750,14 @@
       <button id="feedback-submit-button" class="secondary" disabled>Answer both questions first</button>
       <p id="feedback-status" class="feedback-status"></p>
     </div>
+  </div>
+
+  <!-- Outside #game: its backdrop-filter would pin these to the panel. -->
+  <div id="achievement-toast" class="achievement-toast calm-keep" hidden>
+    <p id="achievement-toast-text"></p>
+  </div>
+  <div id="milestone-toast" class="milestone-toast calm-keep" hidden>
+    <p id="milestone-toast-text"></p>
   </div>
 
   <div class="ad-bar ad-bar--bottom">
