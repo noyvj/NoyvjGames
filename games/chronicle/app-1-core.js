@@ -151,37 +151,43 @@
     } catch (e) { console.error("chronicle: could not persist state", e); }
   }
 
+  function fetchText(path, optional) {
+    return fetch(path).then(function (r) {
+      if (r.ok) return r.text();
+      if (optional) return null;                     // a set need not have every file
+      throw new Error(path + " " + r.status);
+    });
+  }
+
+  // Everything the engine reads, asked for at once while Python itself downloads: a list of [path, text].
+  async function fetchEngineFiles() {
+    var index = await fetchText("sets/index.json");
+    var wanted = ENGINE_MODULES.concat(["game.py"]).map(function (path) { return [path, false]; });
+    (jsonParse(index) || { sets: [] }).sets.forEach(function (s) {
+      SET_FILES.forEach(function (n) { wanted.push(["sets/" + s.folder + "/" + n + ".json", false]); });
+      OPTIONAL_SET_FILES.forEach(function (n) { wanted.push(["sets/" + s.folder + "/" + n + ".json", true]); });
+    });
+    var texts = await Promise.all(wanted.map(function (w) { return fetchText(w[0], w[1]); }));
+    return [["sets/index.json", index]].concat(wanted.map(function (w, i) { return [w[0], texts[i]]; }));
+  }
+
   async function startEngine() {
     if (engineStarting || A.engineReady) return;
     engineStarting = true;
     setStatus("Warming up the archive...");
     try {
-      await catalogPromise;
-      await loadScript(PYODIDE_URL);
-      var pyodide = await window.loadPyodide();
-      var index = await (await fetch("sets/index.json")).text();
+      var python = loadScript(PYODIDE_URL).then(function () { return window.loadPyodide(); });
+      var got = await Promise.all([python, fetchEngineFiles(), catalogPromise]);
+      var pyodide = got[0], game = null;
       var root = pyodide.FS.cwd();       // Python's relative paths (sets/..., the engine modules) resolve here
-      pyodide.FS.mkdirTree(root + "/sets");
-      pyodide.FS.writeFile(root + "/sets/index.json", index, { encoding: "utf8" });
-      var folders = (jsonParse(index) || { sets: [] }).sets.map(function (s) { return s.folder; });
-      for (var f = 0; f < folders.length; f++) {
-        pyodide.FS.mkdirTree(root + "/sets/" + folders[f]);
-        for (var n = 0; n < SET_FILES.length; n++) {
-          var path = "sets/" + folders[f] + "/" + SET_FILES[n] + ".json";
-          var body = await (await fetch(path)).text();
-          pyodide.FS.writeFile(root + "/" + path, body, { encoding: "utf8" });
-        }
-        for (var o = 0; o < OPTIONAL_SET_FILES.length; o++) {
-          var optPath = "sets/" + folders[f] + "/" + OPTIONAL_SET_FILES[o] + ".json";
-          var optResp = await fetch(optPath);
-          if (optResp.ok) pyodide.FS.writeFile(root + "/" + optPath, await optResp.text(), { encoding: "utf8" });
-        }
-      }
-      for (var i = 0; i < ENGINE_MODULES.length; i++) {
-        var source = await (await fetch(ENGINE_MODULES[i])).text();
-        pyodide.FS.writeFile(root + "/" + ENGINE_MODULES[i], source, { encoding: "utf8" });
-      }
-      await pyodide.runPythonAsync(await (await fetch("game.py")).text());
+      got[1].forEach(function (file) {
+        var path = file[0], text = file[1];
+        if (path === "game.py") { game = text; return; }
+        if (text === null) return;
+        if (path.indexOf("/") >= 0) pyodide.FS.mkdirTree(root + "/" + path.slice(0, path.lastIndexOf("/")));
+        pyodide.FS.writeFile(root + "/" + path, text, { encoding: "utf8" });
+      });
+      await pyodide.runPythonAsync(game);
       window.pyodide = pyodide;          // the shared save widget looks for it
       api = pyodide.globals.get("handle");
       getStateFn = pyodide.globals.get("get_state");

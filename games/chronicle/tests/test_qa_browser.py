@@ -45,3 +45,20 @@ def test_an_open_archive_and_info_page_follow_new_finds(base):
         assert page.locator("#archive-body .arch-detail").count() == 1
         assert page.page_errors == []
         browser.close()
+
+
+def _status_says(page, words):
+    page.wait_for_function("words => document.querySelector('#engine-status').textContent.indexOf(words) >= 0",
+                           arg=words, timeout=90000)
+
+
+def test_a_missing_set_file_is_left_out_or_named_not_written_as_an_error_page(base):
+    with sync_playwright() as p:
+        browser, page = open_game(p, base)
+        page.route("**/presidents-sample/decisions.json", lambda route: route.fulfill(status=404, body="no"))
+        page.reload()
+        _status_says(page, "the set has no decisions.json")          # optional: skipped, the set check explains
+        page.route("**/presidents-sample/claims.json", lambda route: route.fulfill(status=404, body="no"))
+        page.reload()
+        _status_says(page, "could not load")                          # needed: the loader says so
+        browser.close()
