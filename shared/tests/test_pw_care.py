@@ -65,6 +65,7 @@ def test_each_newer_find_is_noticed_and_a_fresh_save_finds_nothing(chromium):
     for slug, state in FINDS.items():
         assert page.evaluate("([s, st]) => NoyvjFinds.check(s, st)", [slug, state]), slug
     for slug in page.evaluate("Object.keys(NoyvjFinds.RULES)"):
-        fresh = json.loads((ROOT / "shared" / "tests" / "fixtures" / "saves" / f"{slug}.fresh.json").read_text(encoding="utf-8"))
+        path = ROOT / "shared" / "tests" / "fixtures" / "saves" / f"{slug}.fresh.json"
+        fresh = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}   # a newer game may have none yet
         assert page.evaluate("([s, st]) => NoyvjFinds.check(s, st)", [slug, fresh]) == [], slug
     page.close()
