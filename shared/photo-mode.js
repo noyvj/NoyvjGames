@@ -10,7 +10,7 @@
   const HIDDEN = [".game-toolbar", ".hub-back-link", "#save-widget", ".ad-bar", "#theme-toggle-floating", "#story-toggle",
     "#noyvj-menu-button", "#noyvj-tools-button", ".noyvj-report-button", "#next-up-chip", "#noyvj-offline-pill",
     "#whats-new-banner", "#mobile-hud-bar", "#pc-topbar", "#pc-hintbar", "#achievement-toast", "#notice-toast", "#toast",
-    ".noyvj-lite-note", ".info-page-toggle"];
+    ".noyvj-lite-note", ".info-page-toggle", ".noyvj-pw-stack"];
   let notice = null;
   let timer = 0;
 

@@ -30,3 +30,21 @@ def test_checklist_lists_everything_and_keeps_secrets_until_asked(chromium):
     h.page.click(".noyvj-reveal")
     assert h.page.is_visible("text=Plant at night.")
     h.close()
+
+
+def test_a_note_for_tomorrow_greets_the_next_visit_only(chromium):
+    h = open_game(chromium)
+    open_tools(h)
+    h.page.click("#noyvj-tool-note")
+    h.page.fill("#noyvj-tomorrow", "Try the   river map next")
+    h.page.click("#noyvj-tomorrow-save")
+    assert h.page.query_selector("[data-notice=tomorrow]") is None
+    h.page.reload()
+    h.page.wait_for_selector("[data-notice=tomorrow]")
+    assert "Try the river map next" in h.page.inner_text("[data-notice=tomorrow]")
+    h.page.click("[data-notice=tomorrow] >> text=Got it")
+    h.page.reload()
+    h.page.wait_for_function("window.NoyvjSession")
+    assert h.page.query_selector("[data-notice=tomorrow]") is None
+    assert not h.errors
+    h.close()
