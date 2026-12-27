@@ -107,7 +107,7 @@ def words(clue, earlier, names):
     if kind == "no":
         return "It is not %s." % clue[1] if clue[1] in METHOD_NOUNS else "There is no %s in it." % clue[1]
     if kind == "one_of":
-        return "Either %s or %s: never both and never neither." % (told(clue[1]), told(clue[2]))
+        return "Either %s or %s, but not both." % (told(clue[1]), told(clue[2]))
     if kind == "needs":
         return "If %s, then %s too." % (told(clue[1]), told(clue[2]))
     if kind == "never":

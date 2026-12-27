@@ -1,0 +1,45 @@
+{
+ "achievements_earned": [
+  "first_solve",
+  "second_opinion"
+ ],
+ "current": "a4",
+ "full_hint": true,
+ "moves": 3,
+ "rungs": {
+  "a1": 3,
+  "a2": 3,
+  "a4": 2
+ },
+ "schema": 1,
+ "solved": [
+  "a1",
+  "a2"
+ ],
+ "work": {
+  "a1": {
+   "labels": [
+    2,
+    3,
+    1,
+    0
+   ]
+  },
+  "a2": {
+   "labels": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "a4": {
+   "labels": [
+    0,
+    null,
+    null,
+    null
+   ]
+  }
+ }
+}

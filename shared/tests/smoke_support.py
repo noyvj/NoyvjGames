@@ -926,6 +926,36 @@ def engine_game(slug):
             import game as module                    # noqa: PLC0415 -- resolved through that path
             module.handle(json.dumps({"action": "reset"}))
             yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, sawmill_survey_request
+        elif slug == "apothecary-boil":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, apothecary_boil_request
+        elif slug == "apothecary-feast":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, apothecary_feast_request
+        elif slug == "apothecary-labels":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, apothecary_labels_request
+        elif slug == "apothecary-pantry":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, apothecary_pantry_request
+        elif slug == "apothecary-recipe":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, apothecary_recipe_request
+        elif slug == "apothecary-remedy":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, apothecary_remedy_request
         elif slug == "library-catalogue":
             load_conftest(slug)
             import game as module                    # noqa: PLC0415 -- resolved through that path
@@ -1352,7 +1382,37 @@ def library_map_request(rng, last):
     return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'b2'}, {'action': 'level', 'id': 'd5'}, {'action': 'move', 'do': 'place', 'piece': 0, 'spot': 0}, {'action': 'move', 'do': 'place', 'piece': 1, 'spot': 1}, {'action': 'move', 'do': 'place', 'piece': 2, 'spot': 2}, {'action': 'move', 'do': 'place', 'piece': 3, 'spot': 3}, {'action': 'move', 'do': 'place', 'piece': 0, 'spot': 2}, {'action': 'move', 'do': 'place', 'piece': 1, 'spot': 0}, {'action': 'move', 'do': 'lift', 'spot': 0}, {'action': 'move', 'do': 'lift', 'spot': 2}]))
 
 
+def apothecary_boil_request(rng, last):
+    """Boil Down: one of the requests listed in games/apothecary-boil/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'b2'}, {'action': 'level', 'id': 'd5'}, {'action': 'move', 'do': 'heat', 'step': 0}, {'action': 'move', 'do': 'heat', 'step': 1}, {'action': 'move', 'do': 'heat', 'step': 2}, {'action': 'move', 'do': 'heat', 'step': 3}]))
+
+
+def apothecary_feast_request(rng, last):
+    """Feast Plan: one of the requests listed in games/apothecary-feast/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'b2'}, {'action': 'level', 'id': 'd5'}, {'action': 'move', 'do': 'serve', 'course': 0, 'dish': 0}, {'action': 'move', 'do': 'serve', 'course': 0, 'dish': 1}, {'action': 'move', 'do': 'serve', 'course': 1, 'dish': 2}, {'action': 'move', 'do': 'serve', 'course': 1, 'dish': 3}, {'action': 'move', 'do': 'serve', 'course': 2, 'dish': 0}, {'action': 'move', 'do': 'remove', 'course': 0}]))
+
+
+def apothecary_labels_request(rng, last):
+    """Shelf Labels: one of the requests listed in games/apothecary-labels/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'b2'}, {'action': 'level', 'id': 'd5'}, {'action': 'move', 'do': 'put', 'name': 0, 'jar': 0}, {'action': 'move', 'do': 'put', 'name': 1, 'jar': 1}, {'action': 'move', 'do': 'put', 'name': 2, 'jar': 2}, {'action': 'move', 'do': 'put', 'name': 3, 'jar': 3}, {'action': 'move', 'do': 'put', 'name': 0, 'jar': 2}, {'action': 'move', 'do': 'lift', 'jar': 0}, {'action': 'move', 'do': 'lift', 'jar': 2}]))
+
+
+def apothecary_pantry_request(rng, last):
+    """Pantry Fit: one of the requests listed in games/apothecary-pantry/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'b2'}, {'action': 'level', 'id': 'd5'}, {'action': 'move', 'do': 'place', 'item': 0, 'spot': 0}, {'action': 'move', 'do': 'place', 'item': 1, 'spot': 1}, {'action': 'move', 'do': 'place', 'item': 2, 'spot': 3}, {'action': 'move', 'do': 'place', 'item': 3, 'spot': 4}, {'action': 'move', 'do': 'place', 'item': 4, 'spot': 6}, {'action': 'move', 'do': 'place', 'item': 0, 'spot': 8}, {'action': 'move', 'do': 'lift', 'item': 0}, {'action': 'move', 'do': 'lift', 'item': 2}]))
+
+
+def apothecary_recipe_request(rng, last):
+    """Taste Pot: one of the requests listed in games/apothecary-recipe/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'b2'}, {'action': 'level', 'id': 'd5'}, {'action': 'move', 'do': 'add', 'item': 0}, {'action': 'move', 'do': 'add', 'item': 1}, {'action': 'move', 'do': 'add', 'item': 2}, {'action': 'move', 'do': 'take', 'item': 0}, {'action': 'move', 'do': 'set', 'item': 1, 'amount': 3}, {'action': 'move', 'do': 'set', 'item': 2, 'amount': 0}, {'action': 'move', 'do': 'add', 'item': 3}]))
+
+
+def apothecary_remedy_request(rng, last):
+    """Remedy Book: one of the requests listed in games/apothecary-remedy/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'c2'}, {'action': 'level', 'id': 'f5'}, {'action': 'move', 'do': 'pick', 'slot': 0, 'item': 0}, {'action': 'move', 'do': 'pick', 'slot': 0, 'item': 1}, {'action': 'move', 'do': 'pick', 'slot': 1, 'item': 0}, {'action': 'move', 'do': 'pick', 'slot': 1, 'item': 2}, {'action': 'move', 'do': 'pick', 'slot': 2, 'item': 0}, {'action': 'move', 'do': 'pick', 'slot': 3, 'item': 1}, {'action': 'move', 'do': 'drop', 'slot': 0}]))
+
+
 FAKE_DOM_GAMES = ["aftermath", "canopy", "champ-de-mots", "continuum", "drift", "grid", "herd", "loop",
                   "sol", "thaw", "tide", "trade-empire"]
-ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine", "zero-g-shift", "slingshot", "radio-decode", "robot-repair-shop", "ai-mistakes", "binary-bakery", "circuit-playground", "last-line", "material-match", "orbit-maths", "overclock", "pattern-match", "query-the-archive", "repair-the-ships-code", "fog-rescue", "water-works", "derelict-garden", "memory-archivist", "anomaly-catalogue", "food-bank", "housing-board", "shared-station", "saboteur-puzzle", "keep-talking", "undersleep", "terminal-logs", "loadout-lab", "glitch-hunter", "space-museum", "the-quiet-program", "night-cameras", "three-sides-of-the-story", "airlock-sorter", "salvage-yard", "workshop-joinery", "workshop-balance", "workshop-cutlist", "workshop-scaffold", "workshop-toolrack", "workshop-floorplan", "sawmill-stack", "sawmill-grain", "sawmill-belt", "sawmill-replant", "sawmill-sharpen", "sawmill-survey", "sonar-archive", "fogwalk", "assembly-line", "mine-veins", "mine-shoring", "mine-cart", "mine-air", "mine-assay", "mine-bunker", "orbital-postmaster", "library-catalogue", "library-torn", "library-cipher", "library-order", "library-family", "library-map"]
+ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine", "zero-g-shift", "slingshot", "radio-decode", "robot-repair-shop", "ai-mistakes", "binary-bakery", "circuit-playground", "last-line", "material-match", "orbit-maths", "overclock", "pattern-match", "query-the-archive", "repair-the-ships-code", "fog-rescue", "water-works", "derelict-garden", "memory-archivist", "anomaly-catalogue", "food-bank", "housing-board", "shared-station", "saboteur-puzzle", "keep-talking", "undersleep", "terminal-logs", "loadout-lab", "glitch-hunter", "space-museum", "the-quiet-program", "night-cameras", "three-sides-of-the-story", "airlock-sorter", "salvage-yard", "workshop-joinery", "workshop-balance", "workshop-cutlist", "workshop-scaffold", "workshop-toolrack", "workshop-floorplan", "sawmill-stack", "sawmill-grain", "sawmill-belt", "sawmill-replant", "sawmill-sharpen", "sawmill-survey", "sonar-archive", "fogwalk", "assembly-line", "mine-veins", "mine-shoring", "mine-cart", "mine-air", "mine-assay", "mine-bunker", "orbital-postmaster", "library-catalogue", "library-torn", "library-cipher", "library-order", "library-family", "library-map", "apothecary-boil", "apothecary-feast", "apothecary-labels", "apothecary-pantry", "apothecary-recipe", "apothecary-remedy"]
 ALL_GAMES = sorted(FAKE_DOM_GAMES + ENGINE_GAMES)
