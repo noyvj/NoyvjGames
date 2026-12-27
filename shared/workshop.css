@@ -116,6 +116,9 @@ html[data-theme="light"] .panel { box-shadow: 0 4px 14px rgba(20, 40, 25, 0.12);
   html:root #save-widget .save-widget-header .save-widget-toggle::after,
   html:root #save-widget .save-widget-header #noyvj-menu-button::after { inset: 0 -3px; }
   html:root[data-layout="pc"] #pc-topbar button { min-width: 44px; }
+  /* The save pill floats over the top right corner (bottom edge about 56px), so the title gets its own line below it. */
+  html .top-row > h1 { flex-basis: 100%; margin-top: 1.75rem; }
+  html:root[data-layout="pc"] #game > #pc-topbar > h1 { margin-top: 1.5rem; }
 }
 
 /* ---- the level list, collection and achievements ---- */
