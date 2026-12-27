@@ -213,3 +213,18 @@ def test_played_together_checks_in_once_and_only_when_switched_on(chromium):
     h.page.wait_for_timeout(200)
     assert not [c for c in h.api_calls if c[1] == "/users/me/kind/played"]
     h.close()
+
+
+def test_a_new_find_is_announced_once_and_listed(chromium):
+    h = open_game(chromium, slug="loop")
+    h.page.wait_for_function("window.NoyvjFinds && NoyvjFinds.look && window.NoyvjRuns")
+    assert h.page.evaluate("NoyvjFinds.check('loop', {first_loop_closed_cycle: null})") == []
+    h.page.evaluate("NoyvjRuns.state = () => ({first_loop_closed_cycle: 6, circularity_investment: {repair: 2}}); NoyvjFinds.look()")
+    assert "Local loop, One lever" in h.page.inner_text("[data-notice=find]")
+    h.page.evaluate("NoyvjPW.clear('find'); NoyvjFinds.look()")
+    assert h.page.query_selector("[data-notice=find]") is None
+    open_tools(h)
+    h.page.click("#noyvj-tool-finds")
+    assert "Local loop: Closed the loop" in h.page.inner_text("[data-find=local-loop]")
+    assert "Not found yet" in h.page.inner_text("[data-find=open-hand]")
+    h.close()

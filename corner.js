@@ -3,6 +3,7 @@
  * (shared/pw-core.js, written while you play) joined with the achievements in your account's saves when you are signed
  * in. Nothing on this page is sent anywhere apart from reading your own saves.
  *
+ *   R4-PW-4   finds: unusual ways of playing (shared/pw-finds.js)
  *   R4-PW-6   the robot companion designer (shared/pw-robot.js)
  *   R4-PW-9   your account rank
  *   R4-PW-10  the lifetime counter
@@ -40,6 +41,7 @@
       const data = save && save.save_data;
       if (!save || !SLUG_RE.test(save.game_id) || !data) return;
       const rule = window.NoyvjCare.RULES[save.game_id];
+      window.NoyvjFinds.keep(save.game_id, window.NoyvjFinds.check(save.game_id, data));      // R4-PW-4
       if (rule) out.care[save.game_id] = Math.max(out.care[save.game_id] || 0, window.NoyvjCare.count(rule, data));
       if (!Array.isArray(data.achievements_earned)) return;
       const set = out.earned[save.game_id] || (out.earned[save.game_id] = new Set());
@@ -126,6 +128,23 @@
       load();
     });
     body.appendChild(clear);
+  });
+
+  // ---- R4-PW-4: finds ------------------------------------------------------------------------------------------------
+
+  section("finds", "Finds", (body, model) => {
+    const finds = window.NoyvjFinds;
+    body.appendChild(el("p", {}, "Unusual ways of playing that some games notice, such as closing a loop without trading. They score nothing."));
+    const names = Object.fromEntries(model.games.map((g) => [g.slug, g.name]));
+    const list = el("ul");
+    Object.entries(finds.RULES).forEach(([slug, rules]) => {
+      const mine = finds.found(slug);
+      const got = rules.filter((r) => mine.indexOf(r.id) >= 0);
+      const item = el("li", { "data-finds": slug }, `${names[slug] || slug}: ${got.length} of ${rules.length}`);
+      if (got.length) item.appendChild(el("span", {}, `. ${got.map((r) => `${r.name} (${r.what.replace(/\.$/, "")})`).join(", ")}.`));
+      list.appendChild(item);
+    });
+    body.appendChild(list);
   });
 
   // ---- R4-PW-6: robot companion --------------------------------------------------------------------------------------
