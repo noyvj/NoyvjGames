@@ -136,6 +136,7 @@ html[data-layout="pc"] #pc-topbar > h1 { font-size: 1.3rem; }
 html[data-layout="pc"] #pc-stagebar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 0.6rem; align-items: start; }
 html[data-layout="pc"] #pc-stagebar #stats, html[data-layout="pc"] #pc-stagebar #goals { margin: 0; }
 html[data-layout="pc"] #pc-stage > #board-panel { flex: 1 1 0; min-height: 0; overflow-y: auto; margin: 0; }
+html[data-layout="pc"] #board .grid { max-width: min(calc(var(--cols, 6) * 3.6rem), calc((100vh - 390px) * var(--cols, 6) / var(--rows, 6))); }
 html[data-layout="pc"] .noyvj-nextup, html[data-layout="pc"] #next-up-chip { display: none; }
 html[data-layout="pc"] #pc-body.pc-has-side { grid-template-columns: minmax(0, 1fr) clamp(17rem, 26vw, 24rem); }
 html[data-layout="pc"] #pc-side { min-width: 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; padding-right: 0.2rem; position: relative; }

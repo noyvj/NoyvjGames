@@ -145,6 +145,7 @@
   function grid(parent, rows, cols, spec, press, name) {
     var box = el("div", "grid");
     box.style.setProperty("--cols", cols);
+    box.style.setProperty("--rows", rows);
     box.setAttribute("role", "group");
     box.setAttribute("aria-label", name);
     for (var r = 0; r < rows; r++) {
