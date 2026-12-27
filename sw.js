@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 246;
+const SW_VERSION = 247;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -55,6 +55,38 @@ const PRECACHE_URLS = [
   "./help.js",
   "./help-data.json",
   "./credits.html",
+  "./achievements.html",
+  "./terms.html",
+  "./roadmap.html",
+  "./whats-new.html",
+  "./shared/social.js",
+  "./game-added.json",
+  "./game-last-updated.json",
+  "./announcement.json",
+  "./icons/icon-192.png",
+  "games/aftermath/sources.json",
+  "games/canopy/sources.json",
+  "games/champ-de-mots/sources.json",
+  "games/continuum/sources.json",
+  "games/dead-reckoning/sources.json",
+  "games/drift/sources.json",
+  "games/evidence-hunt/sources.json",
+  "games/grid/sources.json",
+  "games/heist-committee/sources.json",
+  "games/hull-repair/sources.json",
+  "games/lexis/sources.json",
+  "games/lighthouse/sources.json",
+  "games/logic-gates/sources.json",
+  "games/loop/sources.json",
+  "games/pocket-bazaar/sources.json",
+  "games/robot-script/sources.json",
+  "games/signal/sources.json",
+  "games/sol/sources.json",
+  "games/station-medic/sources.json",
+  "games/stranded/sources.json",
+  "games/thaw/sources.json",
+  "games/tide/sources.json",
+  "games/trade-empire/sources.json",
   "./sources.html",
   "./sources.js",
   "./sources.css",
@@ -3483,13 +3515,22 @@ self.addEventListener("activate", (event) => {
           .sort((a, b) => Number(b.slice(12)) - Number(a.slice(12)));
         const carry = older.length
           ? Promise.all([caches.open(older[0]), caches.open(CACHE_NAME)]).then(([from, into]) =>
-              from.keys().then((requests) =>
-                Promise.all(requests.map((request) =>
-                  into.match(request).then((have) =>
-                    have ? null : from.match(request).then((response) => response && into.put(request, response))
-                  )
-                ))
-              )
+              // One listing of each cache rather than a lookup per file: page loads wait while this runs.
+              Promise.all([from.keys(), into.keys()]).then(([requests, fresh]) => {
+                const held = new Set(fresh.map((request) => request.url));
+                const wanted = [];
+                // Newest first: of several "?v=..." copies of one of our files the latest one is kept.
+                requests.slice().reverse().forEach((request) => {
+                  const key = cacheKey(request);
+                  const url = typeof key === "string" ? key : key.url;
+                  if (held.has(url)) return;
+                  held.add(url);
+                  wanted.push([request, key]);
+                });
+                return Promise.all(wanted.map(([request, key]) =>
+                  from.match(request).then((response) => response && into.put(key, response)).catch(() => null)
+                ));
+              })
             ).catch(() => null)
           : Promise.resolve();
         return carry.then(() =>
@@ -3512,6 +3553,13 @@ self.addEventListener("activate", (event) => {
 // background refresh.
 function cacheable(response) {
   return response && (response.ok || response.type === "opaque");
+}
+
+// One copy per file of our own: the host is static, so a query ("?v=123", an invite code) never changes the bytes,
+// and keeping each spelling apart made the cache grow with every visit.
+function cacheKey(request) {
+  const url = new URL(request.url);
+  return url.origin === self.location.origin && url.search ? url.origin + url.pathname : request;
 }
 
 function runtimeUrl(url) {
@@ -3591,6 +3639,7 @@ self.addEventListener("fetch", (event) => {
   }
 
   if (sameOrigin) {
+    const key = cacheKey(request);
     event.respondWith(
       caches.open(CACHE_NAME).then((cache) => {
         // cache: "no-cache" = always revalidate with the server (a cheap 304 when nothing
@@ -3600,17 +3649,21 @@ self.addEventListener("fetch", (event) => {
         const fromNetwork = fetch(request, { cache: "no-cache" });
         // waitUntil: a slow response can arrive after the cached copy was served, and must still be stored.
         event.waitUntil(
-          fromNetwork.then((response) => (cacheable(response) ? cache.put(request, response.clone()) : null))
-            .catch(() => null)
+          fromNetwork.then((response) => {
+            if (cacheable(response)) return cache.put(key, response.clone());
+            // Deleted or renamed on the site: stop offering the old copy when offline.
+            if (response.status === 404 || response.status === 410) return cache.delete(key);
+            return null;
+          }).catch(() => null)
         );
         const timeout = new Promise((_, reject) =>
           setTimeout(() => reject(new Error("timeout")), NETWORK_TIMEOUT_MS)
         );
         return Promise.race([fromNetwork, timeout])
           .then((response) => response.status >= 500
-            ? cache.match(request).then((cached) => cached || response)
+            ? cache.match(key).then((cached) => cached || response)
             : response)
-          .catch(() => cache.match(request).then((cached) => cached || fromNetwork.catch((error) =>
+          .catch(() => cache.match(key).then((cached) => cached || fromNetwork.catch((error) =>
             cachedPageFor(cache, request).then((page) => {
               if (page) return page;
               throw error;
@@ -3623,12 +3676,12 @@ self.addEventListener("fetch", (event) => {
   event.respondWith(
     caches.open(CACHE_NAME).then((cache) =>
       cache.match(request).then((cached) => {
-        const network = fetch(request)
-          .then((response) => {
-            if (cacheable(response)) cache.put(request, response.clone());
-            return response;
-          })
-          .catch(() => cached);
+        const network = fetch(request);
+        // waitUntil: the refresh behind a cached answer must not be cut off when the worker goes idle.
+        event.waitUntil(
+          network.then((response) => (cacheable(response) ? cache.put(request, response.clone()) : null))
+            .catch(() => null)
+        );
         return cached || network;
       })
     )
