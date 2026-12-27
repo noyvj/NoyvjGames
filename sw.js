@@ -155,6 +155,7 @@ const PRECACHE_URLS = [
   "shared/debug-overlay.js",
   "shared/info-footer.js",
   "shared/site-extras.js",
+  "shared/photo-mode.js",
   // AU-1: sound made in code (no audio files); games load it, the hub Settings page only writes its keys.
   "shared/sfx.js",
   "shared/sfx-cues.js",
