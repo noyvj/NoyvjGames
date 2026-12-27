@@ -289,6 +289,42 @@
    "pyodide_ms": 3777,
    "total_kb": 6015.5
   },
+  "observatory-aiming": {
+   "first_interactive_ms": 3609,
+   "own_kb": 762.1,
+   "pyodide_ms": 3596,
+   "total_kb": 6206.8
+  },
+  "observatory-catalogue": {
+   "first_interactive_ms": 3589,
+   "own_kb": 776.1,
+   "pyodide_ms": 3577,
+   "total_kb": 6220.7
+  },
+  "observatory-decode": {
+   "first_interactive_ms": 3037,
+   "own_kb": 760.1,
+   "pyodide_ms": 3018,
+   "total_kb": 6200.3
+  },
+  "observatory-lenses": {
+   "first_interactive_ms": 3731,
+   "own_kb": 761.7,
+   "pyodide_ms": 3714,
+   "total_kb": 6206.4
+  },
+  "observatory-starmap": {
+   "first_interactive_ms": 4554,
+   "own_kb": 762.2,
+   "pyodide_ms": 4525,
+   "total_kb": 6206.8
+  },
+  "observatory-tuning": {
+   "first_interactive_ms": 3653,
+   "own_kb": 753.6,
+   "pyodide_ms": 3624,
+   "total_kb": 6198.2
+  },
   "orbit-maths": {
    "first_interactive_ms": 4832,
    "own_kb": 619.4,
