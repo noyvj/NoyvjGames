@@ -43,7 +43,7 @@ A single forest region divided into a grid of plots. Each plot can be cleared (f
 
 The old 499 KB `game.py`, the 95 KB `index.html` and the 92 KB `style.css` were cut into files a small model can read whole. Nothing the AI may edit passes about 14,000 estimated tokens (bytes / 4); `tests/test_file_sizes.py` fails if a file does (the generated `pc.html` and `.json` data are exempt; `index.html` has a documented cap of 15,000: it is about 59 KB of real markup with no seam to cut). Behaviour did not change: every name the old `game.py` had is still `game.<name>`, saves are identical, the page looks identical.
 
-**Python.** `game.py` is the entry point: it imports the modules in dependency order (a module only imports from earlier ones) and re-exports every name (`game.get_state`, `game.render`, `game.Plot` ...). **The module list lives in two places that must match**: `_PART_NAMES` in `game.py` and `CANOPY_PY_MODULES` at the top of `boot.js`. A new module also goes into `sw.js` and `offline-manifest.json`. `tests/test_module_list.py` checks both lists, the files on disk and the import order. A function that (even indirectly) calls `render()` lives in `canopy_renderer.py` (the cycle with `render`) or in the `canopy_handlers_*` modules after it; everything before only draws or computes.
+**Python.** `game.py` is the entry point: it imports the modules in dependency order (a module only imports from earlier ones) and re-exports every name (`game.get_state`, `game.render`, `game.Plot` ...). **The module list lives in places that must match**: `_PART_NAMES` in `game.py` and `CANOPY_PY_MODULES` at the top of `boot.js` (plus `modules.json` for the lazy pack, below). A new module also goes into `sw.js` and `offline-manifest.json`. `tests/test_module_list.py` checks both lists, the files on disk and the import order. A function that (even indirectly) calls `render()` lives in `canopy_renderer.py` (the cycle with `render`) or in the `canopy_handlers_*` modules after it; everything before only draws or computes.
 
 | File | Size | What it holds, and when to ask for it |
 |------|------|---------------------------------------|
@@ -121,6 +121,9 @@ Canopy has no `handle()` and no view dict: it is DOM-driven. The forest is `runs
 ## Phone layer (R4-CAMO, 2026-12-25)
 `phone-forest.js` (scrolling zoomable forest, row swipe, pull-down Tend All), `phone.js` (buzz, resume scroll, thumb arc, summary card, night forest, poacher banner, tab strip) and `phone.css`. All of it is built only at widths up to 640px, never on the Desktop page. Swipes: only a left-to-right swipe along a row may act (FY-D9); every other gesture changes the view or asks for a tap. The Python side: the Tend queue (`canopy_handlers_core.py`, never saved), `canopy-last-plot-v1` (`canopy_plotsheet.py`), `summary_card_json` / `night_view_json` (`canopy_sessionview.py`), `poacher_alert_json` (`canopy_levels.py`).
 
+## Fixed layers (QA-2)
+`#game` has a `backdrop-filter`, so a `position: fixed` element inside it is pinned to the box, not the screen: put overlays outside `#game` (as `#plot-sheet` is) or append them to `body`. In the folded phone dock anything new in `#action-panel` needs a fold rule in `style-2-visuals.css`.
+
 ## Long history
 The long history, per-item build notes and audit logs are in `NOTES.md` (same folder). Read only the section you are told to: `grep -n "^## " NOTES.md` lists them.
 
@@ -132,6 +135,9 @@ Desktop page only. `pc.js` loads them in order: `desktop-keys.js` (rebinding; `b
 - Python: `canopy_journal.py` (`grove_get/set/add/count`, browser storage `canopy_grove_v1`, never in a save; night animals), `canopy_activities.py` (routine, cross-section, drone, camera, nursery, explorer achievements, stag, ramp, 3D data), `canopy_puzzles.py` (mystery, grove panels, carbon balance, anomalies), `canopy_places.py` (recipes, cabin, notebook, tree gifts), `canopy_runs.py` (Valley Map), `canopy_tales.py` (stories in `data/tales.json`). `event_listeners` / `emit_event` (`canopy_helpers.py`) carry every logged action, plot selection and tick to them.
 - Save keys, only when non-default: `quiet_grove`, and per plot `scars`, `boost_ticks`, `friendship`, `gift_season`. Looks are attributes on `<html>`: `data-quiet`, `data-night`, `data-level` (Gothic Hollow is level 16), `data-ramp` (opt-in new-player ramp).
 - Carbon, wildlife and region figures come from `data/*.json` with their sources; other sources are in `sources.json`. Forager recipes and nursery kinds are made up.
+
+## Lazy Activities pack (LZ-4)
+The Activities Python (`canopy_activities`, `puzzles`, `places`, `farmers`, `runs`, `tales`, plus `data/tales.json`) and the `grove*.js` files are fetched after the first screen (`modules.json`, `setUpActivities` in `boot.js`, `load_activities()` in `game.py`; events meanwhile are held and replayed). Nothing outside the pack may import a packed module (`tests/test_module_list.py`), no save may depend on one, and an achievement check that lives there is simply false until it arrives (`tests/test_lazy_packs.py`). A new packed module goes into `modules.json`, `_PACK_NAMES` and `CANOPY_ACTIVITY_PACKS`, not `CANOPY_PY_MODULES`.
 
 ## River, roads, regrowth, rescue, fog, farmers (R4, 2026-12-26)
 - River and road maps (rules `canopy_landrules.py`, play and save `canopy_land.py`): they apply only while `runstate.land_map` is set, never change `levels.json`, and line tiles are `plot.blocked`. Details in `NOTES.md` ("R4 owner-approved features").

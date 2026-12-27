@@ -152,3 +152,42 @@ def test_the_tab_strip_shows_one_card_and_a_flick_moves_along(base):
         assert page.is_hidden("#contracts-panel") and page.is_visible("#action-panel")
         assert page.page_errors == []
         browser.close()
+
+
+def test_the_folded_dock_leaves_the_forest_room(base):
+    """Paint and Tree ages sit behind "..." until used, so the folded dock does not take a third of a phone screen."""
+    with sync_playwright() as p:
+        browser, page = open_phone(p, base)
+        page.wait_for_selector("#paint-bar", state="attached")
+        page.wait_for_selector("#age-toggle", state="attached")
+        dock = "document.querySelector('#action-panel').getBoundingClientRect().height"
+        assert page.evaluate(dock) <= 180
+        assert not page.is_visible("#paint-bar") and not page.is_visible("#age-toggle")
+        page.click("#action-dock-more")
+        assert page.is_visible("#paint-bar") and page.is_visible("#age-toggle")
+        page.click("#paint-clear")
+        page.click("#action-dock-more")
+        assert page.is_visible("#paint-off")  # an active tool stays in view so it can be turned off
+        page.click("#paint-off")
+        assert not page.is_visible("#paint-bar")
+        assert page.page_errors == []
+        browser.close()
+
+
+def test_the_plot_sheet_is_on_screen_and_on_top(base):
+    """#game has a backdrop-filter, which used to pin the fixed sheet to the bottom of the box, far off screen."""
+    with sync_playwright() as p:
+        browser, page = open_phone(p, base)
+        page.click("#plot-14", force=True)
+        page.dispatch_event("#plot-14", "contextmenu")
+        page.wait_for_selector("#plot-sheet:not([hidden])")
+        covered = page.evaluate("""['plot-sheet-clear','plot-sheet-replant','plot-sheet-adopt','plot-sheet-close'].filter(id => {
+            const b = document.getElementById(id), r = b.getBoundingClientRect();
+            const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+            return !(top === b || b.contains(top));
+        })""")
+        assert covered == []
+        page.click("#plot-sheet-close")
+        assert page.is_hidden("#plot-sheet")
+        assert page.page_errors == []
+        browser.close()

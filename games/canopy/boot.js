@@ -47,12 +47,6 @@ const CANOPY_PY_MODULES = [
   "canopy_survey.py",
   "canopy_hazards.py",
   "canopy_desktop.py",
-  "canopy_activities.py",
-  "canopy_puzzles.py",
-  "canopy_places.py",
-  "canopy_farmers.py",
-  "canopy_runs.py",
-  "canopy_tales.py",
   "canopy_session.py",
   "canopy_comfort.py",
   "canopy_sessionview.py",
@@ -110,9 +104,9 @@ function watchWildlifeLog(pyodide) {
 }
 
 // Page-only features (both layouts), loaded once the game has drawn. Each file builds its own controls.
-const CANOPY_EXTRA_SCRIPTS = [
-  "paint.js",
-  "view-tools.js",
+const CANOPY_EXTRA_SCRIPTS = ["paint.js", "view-tools.js"];
+// LZ-4: the Activities panel is a pack. Its Python (modules.json) and these scripts are fetched after the first screen.
+const CANOPY_ACTIVITY_SCRIPTS = [
   "grove.js",
   "grove-calm.js",
   "grove-routine.js",
@@ -139,14 +133,48 @@ const CANOPY_EXTRA_SCRIPTS = [
   "grove-voices.js",
   "grove-3d.js",
 ];
+const CANOPY_ACTIVITY_PACKS = ["act-activities", "act-puzzles", "act-places", "act-farmers", "act-runs", "act-tales"];
 
-function loadExtraScripts() {
-  CANOPY_EXTRA_SCRIPTS.forEach((src) => {
+function addScripts(sources) {
+  return sources.map((src) => {
     const script = document.createElement("script");
     script.src = src;
     script.async = false;
+    const done = new Promise((resolve) => { script.onload = resolve; script.onerror = resolve; });
     document.body.appendChild(script);
+    return done;
   });
+}
+
+// Fetches and imports the Activities pack, then its scripts. Quiet after boot; a press of the Activities button before
+// (or after a failed download) shows the loading card with "Try again". The game and its save never depend on it.
+function setUpActivities(pyodide) {
+  const toggle = document.getElementById("grove-toggle-button");
+  let loading = null;
+  function load(quiet) {
+    if (window.CanopyGrove) return Promise.resolve(true);
+    if (!window.NoyvjPacks) return Promise.resolve(false);
+    if (!loading) {
+      const get = (id) => window.NoyvjPacks.load(id, { ui: !quiet });
+      loading = Promise.all([get("act-tales-data"), ...CANOPY_ACTIVITY_PACKS.map(get)]).then(async ([tales]) => {
+        window.TALES_JSON = JSON.stringify(tales);
+        pyodide.globals.get("load_activities")();
+        await Promise.all(addScripts(CANOPY_ACTIVITY_SCRIPTS));
+        return Boolean(window.CanopyGrove);
+      }).catch((error) => { loading = null; console.warn("Activities not loaded:", error.message); return false; });
+    }
+    return loading;
+  }
+  toggle.addEventListener("click", function early() {
+    if (window.CanopyGrove) { toggle.removeEventListener("click", early); return; }
+    load(false).then((ready) => {
+      // A quiet load already under way was the one awaited and it failed: ask again, with the card this time.
+      (ready ? Promise.resolve(true) : load(false)).then((ok) => {
+        if (ok && document.getElementById("grove-panel").hidden) toggle.click();
+      });
+    });
+  });
+  setTimeout(() => load(true), 0);
 }
 
 // FY-D6: the weekly challenge card (shared/weekly.js) and its schedule, loaded while Pyodide starts; a page without them just has none.
@@ -158,52 +186,48 @@ const weeklyReady = new Promise((resolve) => {
   document.head.appendChild(tag);
 });
 
+// A response's text; readData gives undefined for a data file that is missing.
+const asText = (response) => response.text();
+function readText(url) {
+  return fetch(url).then(asText);
+}
+function readData(url) {
+  return fetch(url).then((response) => (response.ok ? response.text() : undefined));
+}
+
 async function main() {
+  // QA-4: every file is asked for now, while Pyodide downloads, instead of one after another once it is ready.
+  const sources = CANOPY_PY_MODULES.map((name) => readText(name).then((source) => [name, source]));
+  // Shared helpers: info page, the Seed Vault's skill tree, the Expedition's seed, the ghost and the weekly challenge.
+  const infoPage = fetch("../../shared/info_page.py").then(asText);
+  const skillTree = fetch("../../shared/skill_tree.py").then(asText);
+  const seed = fetch("../../shared/seed.py").then(asText);
+  const ghost = fetch("../../shared/ghost.py").then(asText);
+  const weekly = fetch("../../shared/weekly.py").then(asText);
+  // Handed to Python as window globals before game.py runs (the achievements contract, then the data files).
+  const data = Promise.all([readText("achievements.json"), readText("changelog.json"), readText("game.py"),
+    readData("data/wildlife_status.json"), readData("data/forest_carbon.json")]);
   const pyodide = await loadPyodide();
   window.pyodide = pyodide; // exposed for the save/load bridge below
-  // game.py imports these (see the list at the top of this file); same fetch-then-writeFile pattern as Continuum's ENGINE_MODULES.
-  await Promise.all(CANOPY_PY_MODULES.map(async (name) => {
-    const moduleSource = await (await fetch(name)).text();
-    pyodide.FS.writeFile(name, moduleSource, { encoding: "utf8" });
-  }));
-  // Shared info-page widget (see shared/info_page.py) -- written into
-  // Pyodide's virtual filesystem before game.py runs so `import
-  // info_page` resolves normally, same pattern as Continuum's
-  // ENGINE_MODULES loop.
-  const infoPageSource = await (await fetch("../../shared/info_page.py")).text();
-  pyodide.FS.writeFile("info_page.py", infoPageSource, { encoding: "utf8" });
-  // Shared skill-tree rules (shared/skill_tree.py), the Python mirror of skill-tree.js: the Seed Vault
-  // (GB-10/GB-26) validates, buys and refunds through it, so the page and the game never disagree.
-  const skillTreeSource = await (await fetch("../../shared/skill_tree.py")).text();
-  pyodide.FS.writeFile("skill_tree.py", skillTreeSource, { encoding: "utf8" });
-  // Shared seeded-run helper (shared/seed.py): the Expedition's seed (GB-3) only decides the map.
-  const seedSource = await (await fetch("../../shared/seed.py")).text();
-  pyodide.FS.writeFile("seed.py", seedSource, { encoding: "utf8" });
-  // Z-3e: shared best-session ghost (shared/ghost.py): the standing value per tick is recorded and compared through it.
-  const ghostSource = await (await fetch("../../shared/ghost.py")).text();
-  pyodide.FS.writeFile("ghost.py", ghostSource, { encoding: "utf8" });
-  // ACHIEVEMENTS-SYSTEM-DESIGN.md's loading contract: fetch the static
-  // catalog and hand it to Python as a window global *before* game.py
-  // runs, same pattern SOL's reference integration established.
-  const [achievementsJson, changelogJson, code] = await Promise.all([
-    fetch("achievements.json").then((response) => response.text()),
-    fetch("changelog.json").then((response) => response.text()),
-    fetch("game.py").then((response) => response.text()),
-  ]);
+  for (const [name, source] of await Promise.all(sources)) pyodide.FS.writeFile(name, source, { encoding: "utf8" });
+  // Written under their own names so game.py's imports find them.
+  pyodide.FS.writeFile("info_page.py", await infoPage, { encoding: "utf8" });
+  pyodide.FS.writeFile("skill_tree.py", await skillTree, { encoding: "utf8" });
+  pyodide.FS.writeFile("seed.py", await seed, { encoding: "utf8" });
+  pyodide.FS.writeFile("ghost.py", await ghost, { encoding: "utf8" });
+  pyodide.FS.writeFile("weekly.py", await weekly, { encoding: "utf8" });
+  const [achievementsJson, changelogJson, code, wildlifeJson, carbonJson] = await data;
   window.ACHIEVEMENTS_JSON = achievementsJson;
   window.CHANGELOG_JSON = changelogJson;
-  window.WILDLIFE_STATUS_JSON = await fetch("data/wildlife_status.json").then((response) => (response.ok ? response.text() : undefined));
-  window.FOREST_CARBON_JSON = await fetch("data/forest_carbon.json").then((response) => (response.ok ? response.text() : undefined));
-  window.TALES_JSON = await fetch("data/tales.json").then((response) => (response.ok ? response.text() : undefined));
-  pyodide.runPython("import importlib; importlib.invalidate_caches()"); // files written just now must all be importable
-  // FY-D6: the shared weekly challenge (shared/weekly.py, and shared/weekly.js loaded above).
-  pyodide.FS.writeFile("weekly.py", await (await fetch("../../shared/weekly.py")).text(), { encoding: "utf8" });
+  window.WILDLIFE_STATUS_JSON = wildlifeJson;
+  window.FOREST_CARBON_JSON = carbonJson;
   await weeklyReady;
   pyodide.runPython("import importlib; importlib.invalidate_caches()"); // files written just now must all be importable
   await pyodide.runPythonAsync(code);
   readLiveBiomass(pyodide);
   watchWildlifeLog(pyodide);
-  loadExtraScripts();
+  addScripts(CANOPY_EXTRA_SCRIPTS);
+  setUpActivities(pyodide);
 
   if (window.GameTutorial) {
     GameTutorial.init(window.CANOPY_PC_TUTORIAL_STEPS || CANOPY_TUTORIAL_STEPS, { gameId: "canopy" });
@@ -341,25 +365,9 @@ async function main() {
     stakeholderPanel.scrollIntoView({ behavior: "smooth", block: "center" });
   });
 
-  // B16: arrow-key navigation across the plot grid (Enter/Space to
-  // act on the focused tile is already native <button> behavior, so
-  // there's nothing to add for that half). Plain JS for the same
-  // reason as the tooltip above -- pure focus-management, no game
-  // state. Reads the grid's real column count from the `data-cols`
-  // attribute game.py's render_grid() sets, rather than hardcoding it
-  // a second time here.
-  //
-  // UX-3 (2026-10-07): this used to listen on #plot-grid and only act
-  // when a tile was the focused element, but render_grid() rebuilds
-  // every tile each second (and on every click), which silently drops
-  // focus to <body>: so after clicking a plot, or one second after
-  // tabbing to one, the arrow keys did nothing. Now (a) the listener is
-  // on the document and starts from the focused tile, else the plot the
-  // keyboard/pointer last touched, else the selected plot (on the
-  // Desktop boot, where the page never scrolls, plot 0); and (b) a
-  // childList observer puts focus back on the same tile after every
-  // rebuild, so focus survives the tick. With no plot in play on the
-  // Classic page the arrows keep their normal job of scrolling it.
+  // B16/UX-3: arrow keys move between plots. render_grid() rebuilds every tile each second, so the listener sits on
+  // the document and starts from the focused tile, else the last one touched, else the selected plot (Desktop: plot 0),
+  // and an observer puts focus back after each rebuild. With no plot in play the arrows scroll the Classic page.
   // R4-CAPC-7: the Desktop boot lets every key be changed (desktop-keys.js); elsewhere a key is itself.
   const gameKey = (e) => (window.CanopyKeys ? window.CanopyKeys.canonical(e) : e.key);
   const ARROW_DELTA = {

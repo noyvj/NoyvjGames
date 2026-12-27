@@ -1,7 +1,9 @@
-"""game.py is split into canopy_*.py modules. Three lists have to agree: the .py files on disk, _PART_NAMES in game.py
-(the import order) and CANOPY_PY_MODULES in boot.js (what the page writes into Pyodide's file system before it runs
-game.py). A module may only import from the ones listed before it."""
+"""game.py is split into canopy_*.py modules. The lists have to agree: the .py files on disk, _PART_NAMES in game.py
+(the import order), and CANOPY_PY_MODULES in boot.js (what the page writes into Pyodide's file system before it runs
+game.py) together with the Python packs in modules.json (LZ-4: written after the first screen). A module may only import
+from the ones listed before it, and nothing outside the pack may import a packed one."""
 import ast
+import json
 import re
 from pathlib import Path
 
@@ -26,15 +28,42 @@ def _boot_js_modules():
     return re.findall(r'"([^"]+)"', block)
 
 
+def _packed_modules():
+    packs = json.loads((GAME_DIR / "modules.json").read_text(encoding="utf-8"))["packs"]
+    return [pack["url"][:-3] for pack in packs if pack["kind"] == "python"]
+
+
+def _game_py_pack_names():
+    tree = ast.parse((GAME_DIR / "game.py").read_text(encoding="utf-8"))
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and any(getattr(t, "id", None) == "_PACK_NAMES" for t in node.targets):
+            return [elt.value for elt in node.value.elts]
+    raise AssertionError("_PACK_NAMES not found in game.py")
+
+
 def test_every_module_on_disk_is_in_game_py_and_in_the_page_boot_list():
     on_disk = _modules_on_disk()
     assert sorted(_part_names_in_game_py()) == on_disk
-    assert sorted(name[:-3] for name in _boot_js_modules()) == on_disk
+    assert sorted([name[:-3] for name in _boot_js_modules()] + _packed_modules()) == on_disk
+    assert _game_py_pack_names() == _packed_modules()
     assert all(name.endswith(".py") for name in _boot_js_modules())
 
 
 def test_the_boot_list_and_game_py_use_the_same_order():
-    assert [name[:-3] for name in _boot_js_modules()] == _part_names_in_game_py()
+    packed = set(_packed_modules())
+    assert [name[:-3] for name in _boot_js_modules()] == [n for n in _part_names_in_game_py() if n not in packed]
+    assert [n for n in _part_names_in_game_py() if n in packed] == _packed_modules()
+
+
+def test_nothing_outside_the_pack_imports_a_packed_module():
+    packed = set(_packed_modules())
+    for name in _modules_on_disk():
+        if name in packed:
+            continue
+        for node in ast.walk(ast.parse((GAME_DIR / f"{name}.py").read_text(encoding="utf-8"))):
+            names = [a.name for a in node.names] if isinstance(node, ast.Import) else (
+                [node.module] if isinstance(node, ast.ImportFrom) else [])
+            assert not packed & set(names), name
 
 
 def test_a_module_only_imports_from_the_modules_before_it():

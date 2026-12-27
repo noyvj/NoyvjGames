@@ -34,6 +34,7 @@ def test_the_toast_and_badge_stay_inside_the_window_after_scrolling(base, width,
 def test_the_plot_tooltip_sits_by_its_plot_after_scrolling(base):
     with sync_api.sync_playwright() as p:
         browser, page = open_game(p, base, width=1440, height=900)
+        page.wait_for_function("window.CanopyGrove !== undefined")  # the Activities pack has stopped moving the page
         tile = page.locator("#plot-grid .plot-tile").first
         tile.scroll_into_view_if_needed()
         tile.hover()

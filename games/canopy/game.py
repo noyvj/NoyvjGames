@@ -8,6 +8,7 @@ degradation land in later milestones.
 """
 
 import importlib
+import importlib.util
 import sys
 import types
 
@@ -83,15 +84,57 @@ _PART_NAMES = (
     "canopy_tick",
     "canopy_setup",
 )
-_PARTS = [importlib.import_module(_name) for _name in _PART_NAMES]
+# LZ-4: the Activities pack (modules.json). The page writes these files only after the first screen, so they are skipped
+# here when absent and imported by load_activities(). Nothing outside the pack may import them.
+_PACK_NAMES = ("canopy_activities", "canopy_puzzles", "canopy_places", "canopy_farmers", "canopy_runs", "canopy_tales")
 _LIVE = frozenset(runstate.LIVE_NAMES)
+_PARTS = []
 
-# Every name the old single-file game.py had is still reachable as game.<name> (tests and the page use them).
-for _part in _PARTS:
-    for _name, _value in vars(_part).items():
-        if not _name.startswith("__") and _name not in _LIVE:
-            globals()[_name] = _value
-del _part, _name, _value
+
+def _adopt(part):
+    """Every name the old single-file game.py had is still reachable as game.<name> (tests and the page use them)."""
+    _PARTS.append(part)
+    for name, value in vars(part).items():
+        if not name.startswith("__") and name not in _LIVE:
+            globals()[name] = value
+
+
+for _name in _PART_NAMES:
+    if _name not in _PACK_NAMES or importlib.util.find_spec(_name) is not None:
+        _adopt(importlib.import_module(_name))
+del _name
+
+_held_events = []  # what happened before the pack arrived: (kind, plot index), so its counters miss nothing
+
+
+def _hold_event(kind, index):
+    if kind != "tick" and len(_held_events) < 200:
+        _held_events.append((kind, index))
+
+
+def activities_ready():
+    return all(name in sys.modules for name in _PACK_NAMES)
+
+
+if not activities_ready():
+    event_listeners.append(_hold_event)
+
+
+def load_activities():
+    """Imports the pack once its files are in place, gives it the held events and redraws. Safe to call twice."""
+    if _hold_event not in event_listeners:
+        return activities_ready()
+    parts = [importlib.import_module(name) for name in _PACK_NAMES]
+    for part in parts:
+        _adopt(part)
+    event_listeners.remove(_hold_event)
+    for kind, index in _held_events:
+        for listener in event_listeners:
+            listener(kind, index)
+    del _held_events[:]
+    runstate._previously_earned_ids |= _earned_snapshot()  # earned on an earlier visit: no second toast
+    render()
+    return True
 
 
 class _GameModule(types.ModuleType):

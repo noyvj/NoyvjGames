@@ -1,29 +1,7 @@
 /* Canopy styles, part 2 of 4: the visual pass (forest hero, section cards, plot-state pictograms, settlement, action rows) and the console pass (nameplates, screens, switches). Loaded in order by index.html: style-1-base.css, style-2-visuals.css, style-3-features.css, then style.css. */
-/* ============================================================
-   Full visual pass — content-window redesign (2026-09-05)
-   Canopy was a stack of plain text rows plus flat-color plot
-   tiles/legend swatches. This section turns the surrounding
-   chrome into an actual game screen, themed to Canopy's own
-   content rather than reusing SOL's planet spheres: a CSS-drawn
-   forest hero scene up top (swaying tree canopies over rolling
-   hills), the flat legend swatches redrawn as tiny illustrated
-   plot-state pictograms (stump/sapling/bush/mature tree), a small
-   illustrated settlement (roofline) inside the stakeholder panel,
-   each .section restyled into a distinct HUD card with a colored
-   accent bar, and action button rows given stacked icon-over-label
-   faces. Canopy has no meter/progress-bar element (see the Visual
-   Pass — Space Theme note above), so that part of the shared
-   pattern doesn't apply here. Pure CSS plus the small decorative
-   wrapper divs each illustration needs — no id/class renamed, no
-   game.py changes, nothing touched that render_grid()/render_*()
-   or the test suite depends on. .plot-preserved/.plot-bare/
-   .plot-replanting/.plot-recovered's own hex values (used as the
-   live inline-style colors game.py paints onto real plot tiles)
-   are untouched; the illustrated legend icons below are built with
-   compound `.legend-swatch.plot-*` selectors so they only ever
-   match the static legend key, never the dynamically rendered grid
-   tiles which carry `plot-tile plot-*` but no `legend-swatch` class.
-   ============================================================ */
+/* Visual pass: forest scene, HUD section cards, pictogram legend, settlement. No id or class renamed. The illustrated
+   legend icons use `.legend-swatch.plot-*` so they never match the live grid tiles; the plot colours game.py paints
+   are untouched. */
 
 /* --- Forest hero visual: a small illustrated establishing shot —
    sun over rolling hills with swaying tree canopies — instead of
@@ -301,21 +279,7 @@
   line-height: 1;
 }
 
-/* ============================================================
-   Design pass 2 — embed controls & readouts into the console
-   (2026-09-06). The full visual pass above gave Canopy an
-   illustrated forest scene and HUD-card sections, but the
-   buttons and numbers inside those cards still read as generic
-   flat web UI dropped on top, not something physically part of
-   the console the player is operating. This pass gives labels a
-   mounted "nameplate" look, numeric readouts a recessed digital-
-   screen look, and buttons a physical beveled-switch look with a
-   status LED — in Canopy's own forest palette (a green console
-   glow, the same leaf green already used for feedback's selected
-   state, not SOL's blue) rather than SOL's exact colors. Pure CSS
-   on existing selectors — no new elements, no id/class changes,
-   nothing game.py touches.
-   ============================================================ */
+/* Design pass 2: controls and readouts set into the console. */
 
 /* --- Nameplates: labels read as a small plate mounted on the
    console rather than plain floating text. Each legend entry
@@ -335,15 +299,7 @@
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), inset 0 -1px 2px rgba(0, 0, 0, 0.28), 0 1px 2px rgba(0, 0, 0, 0.25);
 }
 
-/* --- Recessed digital-screen readouts: the numbers this game is
-   actually about — harvested income vs. standing forest value,
-   the selected plot's live detail, the state tally, community
-   relations — sit inside a glass-fronted display cut into the
-   console face instead of floating on the card background.
-   Scanline texture + a faint green glow (Canopy's own forest
-   accent) reinforce "screen," not "text." state-breakdown/
-   community-relations keep their existing pill shape; the others
-   get the squarer console-readout corners. */
+/* Recessed screen readouts for the numbers the game is about. */
 .income-display,
 .selected-plot-state,
 .state-breakdown,
@@ -364,16 +320,7 @@
   border-radius: 999px;
 }
 
-/* --- Physical console switches: every button in this game
-   shares `button.secondary` (Clear/Replant, Grant/Decline,
-   Yes/No, Submit feedback, the info-page toggle) — give them all
-   a stronger bevel (outer drop shadow, inset highlight, inset
-   dark edge, plus a subtle outer ring) and a small status LED
-   that's genuinely wired to the button's own :disabled state —
-   green and glowing when actionable, dim grey when not. A real
-   functional indicator, not decoration. Plot tiles are left
-   alone: they're terrain with their own state-color/icon
-   language, not switches. */
+/* Console switches: a stronger bevel on every button.secondary. */
 button.secondary {
   position: relative;
   box-shadow:
@@ -400,31 +347,9 @@ button.secondary:disabled::after {
   box-shadow: none;
 }
 
-/* ============================================================
-   Mobile condensed action panel (2026-09-09).
-   The core loop is select-a-plot-then-act-on-it, but #action-panel
-   sits well below #plot-grid in normal document flow -- on a phone
-   that meant scroll down to the grid, tap a plot, scroll further
-   down to reach Clear/Replant, act, then scroll back up to see the
-   grid update. Docking #action-panel to the bottom of the viewport
-   on narrow screens keeps it visible no matter where in the grid
-   you're scrolled, so selecting and acting on a plot never needs a
-   scroll in between. Pure CSS positioning change on the existing
-   element -- game.py already drives #selected-plot-state's text
-   and the two buttons' disabled state on every render, completely
-   unaware of where the panel sits on screen, so no Python or id
-   change is needed for this to work correctly. Desktop is
-   unaffected; this only applies below the mobile breakpoint. */
+/* Mobile condensed action panel: #action-panel docks at the bottom (shared/mobile-dock.js) so acting needs no scrolling. */
 @media (max-width: 640px) {
-  /* UX-1 (2026-10-07): on a phone the pinned pieces (sticky HUD, this dock, the
-     stats pill, the Story pill, the save widget, the ad bar) used to cover 40-50%
-     of the screen: the dock was ~226px tall (state line, four stacked
-     icon-over-label tiles that wrapped, hint text, "Name your forest"), and the
-     Stats pill sat underneath it. The dock is now one state line plus ONE row of
-     compact buttons (~84px); the rarely used extras (tend hint, forest name,
-     adopted-plot line, soil hint) fold behind the "..." button. Script in
-     index.html publishes the dock's real height as --action-dock-h so the pills
-     and the bottom padding follow it. */
+  /* UX-1: the pinned pieces on a phone once covered half the screen, so the dock stays one row and extras fold away. */
   #action-panel {
     position: fixed;
     left: 0.5rem;
@@ -475,6 +400,9 @@ button.secondary:disabled::after {
   #action-panel.mobile-docked:not(.action-dock--expanded) #tend-status,
   #action-panel.mobile-docked:not(.action-dock--expanded) .names-details,
   #action-panel.mobile-docked:not(.action-dock--expanded) #soil-hint,
+  #action-panel.mobile-docked:not(.action-dock--expanded) .paint-bar:not(.paint-bar--on),
+  #action-panel.mobile-docked:not(.action-dock--expanded) #paint-note:empty,
+  #action-panel.mobile-docked:not(.action-dock--expanded) #age-toggle[aria-pressed="false"],
   #action-panel.mobile-docked:not(.action-dock--expanded) #adopted-plot-panel {
     display: none;
   }

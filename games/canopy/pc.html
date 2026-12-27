@@ -293,17 +293,6 @@
         <button type="button" id="survey-cancel-button" class="secondary">Cancel</button>
       </div>
     </div>
-    <div id="plot-sheet" class="plot-sheet" role="dialog" aria-label="Plot actions" hidden>
-      <p id="plot-sheet-title" class="plot-sheet-title"></p>
-      <div class="plot-sheet-buttons">
-        <button type="button" id="plot-sheet-clear">Clear</button>
-        <button type="button" id="plot-sheet-cut" class="secondary">Clear-cut</button>
-        <button type="button" id="plot-sheet-replant">Replant</button>
-        <button type="button" id="plot-sheet-adopt">Adopt plot</button>
-        <button type="button" id="plot-sheet-note" class="secondary">Edit note</button>
-      </div>
-      <button type="button" id="plot-sheet-close" class="secondary">Close</button>
-    </div>
     <div id="changelog-panel" class="section changelog-panel" hidden></div>
     <div id="example-panel" class="section example-panel" hidden></div>
     <div id="almanac-panel" class="section almanac-panel" hidden></div>
@@ -700,6 +689,18 @@
   </div>
 
   <!-- Outside #game on purpose: its backdrop-filter would pin a fixed overlay to the panel instead of the window. -->
+  <!-- Outside #game on purpose: its backdrop-filter would pin this fixed sheet to the box, not the screen. -->
+  <div id="plot-sheet" class="plot-sheet" role="dialog" aria-label="Plot actions" hidden>
+    <p id="plot-sheet-title" class="plot-sheet-title"></p>
+    <div class="plot-sheet-buttons">
+      <button type="button" id="plot-sheet-clear" class="secondary">Clear</button>
+      <button type="button" id="plot-sheet-cut" class="secondary">Clear-cut</button>
+      <button type="button" id="plot-sheet-replant" class="secondary">Replant</button>
+      <button type="button" id="plot-sheet-adopt" class="secondary">Adopt plot</button>
+      <button type="button" id="plot-sheet-note" class="secondary">Edit note</button>
+    </div>
+    <button type="button" id="plot-sheet-close" class="secondary">Close</button>
+  </div>
   <div id="plot-tooltip" class="plot-tooltip" hidden></div>
   <div id="achievement-toast" class="achievement-toast" hidden></div>
   <button id="stakeholder-badge" class="stakeholder-badge" type="button" hidden>🏘️ Pending request</button>
@@ -714,6 +715,7 @@
     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
   </div>
 
+  <script src="../../shared/lazy-packs.js" data-game-id="canopy" data-manifest="modules.json"></script>
   <script src="tutorial-steps.js"></script>
   <script src="boot.js"></script>
   <script src="phone-forest.js"></script>

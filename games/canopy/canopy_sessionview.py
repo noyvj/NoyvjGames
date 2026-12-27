@@ -38,13 +38,21 @@ PLAYSTYLE_RUNS_STORAGE_KEY = "canopy_playstyle_runs_v1"
 PLAYSTYLE_RUN_SLOTS = ("a", "b")
 
 
+def _clean_playstyle_run(run):
+    """A stored slot as saved, or None when a figure the comparison shows is missing or not a number."""
+    figures = ("income", "standing_value", "biodiversity", "plots_standing", "plots_total")
+    if not isinstance(run, dict) or not all(type(run.get(key)) in (int, float) for key in figures):
+        return None
+    return run
+
+
 def load_playstyle_runs():
     raw = _read_local_storage_item(PLAYSTYLE_RUNS_STORAGE_KEY)
     if not raw:
         return {"a": None, "b": None}
     try:
         data = json.loads(raw)
-        return {slot: data.get(slot) for slot in PLAYSTYLE_RUN_SLOTS}
+        return {slot: _clean_playstyle_run(data.get(slot)) for slot in PLAYSTYLE_RUN_SLOTS}
     except (ValueError, TypeError, AttributeError):
         return {"a": None, "b": None}
 

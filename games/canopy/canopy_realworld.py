@@ -5,15 +5,9 @@ from js import document
 import json
 
 import canopy_runstate as runstate
-from canopy_helpers import read_data_json
+from canopy_helpers import _el, read_data_json
 from canopy_rules import ACCRUING_STATES as _STANDING
-from canopy_helpers import _el
 from canopy_rules import STAKEHOLDER_KIND_CLEAR
-
-
-def on_copy_badge_source(event=None):
-    """Nothing to do in Python: the copy itself is a plain-JS clipboard call
-    (see index.html), which reads the badge text from the DOM."""
 
 
 def render_grid_size_select():

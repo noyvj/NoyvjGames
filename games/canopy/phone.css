@@ -18,9 +18,6 @@
 .plot-grid .plot-tile.plot-tend-queued { border: 2px dashed #9fe0ab; }
 .tend-mark--queued { opacity: 0.9; }
 @media (max-width: 640px) {
-  /* R4-CAMO-4: an open plot sheet sits above the docked action panel, not under it. */
-  .plot-sheet:not([hidden]) { z-index: 200; max-height: 80vh; overflow-y: auto; }
-
   /* R4-CAMO-5: Tend, Golden and Replant in an arc a thumb can reach, above the dock and its pills. */
   .thumb-arc {
     position: fixed;

@@ -41,6 +41,7 @@
     painted = 0;
     buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.id === "paint-" + (kind || "off"))));
     grid.classList.toggle("plot-grid--painting", !!kind);
+    bar.classList.toggle("paint-bar--on", !!kind); // a phone's folded dock keeps an active tool in view
     note.textContent = kind ? "Drag across plots with a mouse, or tap or press Enter on each one. Esc turns it off." : "";
   }
 

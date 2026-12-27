@@ -22,20 +22,8 @@ _KEEP_LEVEL = object()  # reset_session(level=...) default: keep the running lev
 _KEEP_EXPEDITION = object()  # reset_session(expedition=...) default: Reset retries the Expedition; changing a setting leaves it
 
 
-# B24: Reset Session asks first, but only when there is something to lose, and
-# names exactly what is being given up (the current standing value and income).
-# A session with nothing standing worth keeping resets immediately.
-#
-# UX-4 (2026-10-07): the confirmation used to be a "press the button twice
-# within 5 seconds" two-step that only relabelled the toolbar button. Players
-# reported that Reset Session "does nothing": the first press changes nothing
-# but a long label on a button that can be scrolled off-screen on a phone, and
-# on the Desktop boot the button lives in the Menu, which closes after the
-# first press, so the second press never happened. It now uses the shared
-# ConfirmDialog (a modal with Cancel / Reset session buttons), which works the
-# same on both boots and cannot be missed. Where ConfirmDialog is not available
-# (the pytest fake-DOM harness, or a page without confirm-dialog.js) the reset
-# happens at once, same fall-through every other game's helper has.
+# B24/UX-4: Reset Session asks first (a ConfirmDialog, naming what is given up) only when there is something to lose.
+# Without ConfirmDialog (pytest, or a page without it) the reset happens at once.
 RESET_CONFIRM_ID = "canopy-reset-session"
 
 

@@ -60,10 +60,6 @@ def apply_layout_to_plots(cells):
             plot.state, plot.value = BARE, 0.0
 
 
-def layout_bests_key(name):
-    return str(name)[:20]
-
-
 def load_saved_layouts():
     raw = _read_local_storage_item(LAYOUT_STORAGE_KEY)
     try:
