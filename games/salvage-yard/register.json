@@ -3,10 +3,12 @@
   "working_title": true,
   "blurb": "Sort a pile of parts and fit them back to wake broken robots, radios, probes and lamps. A shelf to fill, owners' quiet logs, nothing timed. Working title.",
   "tags": [
-    "puzzle"
+    "space",
+    "quick"
   ],
   "tag_labels": [
-    "Puzzle"
+    "Space",
+    "Quick"
   ],
   "glow": "#ffcc80",
   "bg": [

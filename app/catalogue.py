@@ -53,6 +53,7 @@ GAMES: dict = {
     "robot-script": "a wind-up robot",
     "rule-finder": "a relay coil",
     "saboteur-puzzle": "a crew badge",
+    "salvage-yard": "a mended brass cog",
     "shared-station": "a window light",
     "signal": "a signal flare",
     "slingshot": "a tiny probe",

@@ -1,12 +1,12 @@
 {
   "games": {
     "aftermath": {
-      "commit_count": 193,
+      "commit_count": 194,
       "last_updated": "2026-12-27",
       "recent_commits": [
+        "Register Airlock Sorter on the hub; tick FY-54",
         "Aftermath: the achievement and skill toasts stay in the window",
-        "QA-4: Aftermath QA notes for LZ-4 and QA-1 to QA-4",
-        "QA-4: Aftermath paints before the CDN answers and fetches its sources while Pyodide loads"
+        "QA-4: Aftermath QA notes for LZ-4 and QA-1 to QA-4"
       ]
     },
     "ai-mistakes": {
@@ -19,12 +19,12 @@
       ]
     },
     "airlock-sorter": {
-      "commit_count": 4,
+      "commit_count": 5,
       "last_updated": "2026-12-27",
       "recent_commits": [
+        "Register Airlock Sorter on the hub; tick FY-54",
         "Airlock Sorter: fit the longest card and the doors on short screens and in the Desktop frame",
-        "Milestones 4 and 5: Airlock Sorter standard kit, Desktop boot, docs, register.json and tests",
-        "Milestone 2: Airlock Sorter dock, clock with pause, gentle miss, shift board, patches and achievements in the page"
+        "Milestones 4 and 5: Airlock Sorter standard kit, Desktop boot, docs, register.json and tests"
       ]
     },
     "anomaly-catalogue": {
@@ -46,30 +46,30 @@
       ]
     },
     "canopy": {
-      "commit_count": 231,
+      "commit_count": 238,
       "last_updated": "2026-12-27",
       "recent_commits": [
-        "Canopy: the toast, request badge and plot tooltip stay in the window",
-        "R4-PC-13: Canopy shared grove, two friends tend one forest by invite link",
-        "Canopy R4-PC-12: farmer partners with practice boards"
+        "Merge the Canopy quality passes (QA-2 to QA-4, LZ-4)",
+        "QA-4: Canopy asks for its files while Pyodide downloads",
+        "QA-3: Canopy bloat cleanup (dead names and CSS, long history comments)"
       ]
     },
     "champ-de-mots": {
-      "commit_count": 247,
-      "last_updated": "2026-12-26",
+      "commit_count": 261,
+      "last_updated": "2026-12-27",
       "recent_commits": [
-        "Merge Champ de Mots idea items (next list, PN)",
-        "R4-PN: tidy the name-shadowing test",
-        "R4-PN-19: French skill tree with four branches that level as plots grow"
+        "Tick the Champ de Mots quality passes; precache its new files; remove an unused generator; owner questions HQ6, HQ7",
+        "Merge the Champ de Mots quality passes (QA-1 to QA-4, LZ-4)",
+        "QA-1: Le Champ de Mots: keep the tick names in the interval; hold the tick while two timer tests read the clock"
       ]
     },
     "chronicle": {
-      "commit_count": 86,
-      "last_updated": "2026-12-26",
+      "commit_count": 94,
+      "last_updated": "2026-12-27",
       "recent_commits": [
-        "R4-CLP-9: Chronicle friends' badges, finished sets shown quietly by code",
-        "Chronicle: note the archivist, mosaic and sourced story modules",
-        "R4-CLP-12: five letters about Pepys and the 1666 fire, each with what his diary says he did"
+        "Add the space race set and Airlock Sorter to the server's lists; tick CLP-5 and CLP-6; owner question HQ9",
+        "R4-CLP-6: Chronicle gets a space race set with several countries' accounts side by side",
+        "R4-CLP-5: Chronicle gets a history of computing set"
       ]
     },
     "circuit-playground": {
@@ -91,21 +91,21 @@
       ]
     },
     "continuum": {
-      "commit_count": 164,
+      "commit_count": 165,
       "last_updated": "2026-12-27",
       "recent_commits": [
+        "Register Airlock Sorter on the hub; tick FY-54",
         "QA-4: Continuum paints before the CDN scripts and fetches its sources while Pyodide loads; QA notes",
-        "QA-3: Continuum bloat cleanup (one add_text helper, dead code, shorter comments)",
-        "QA-2: Continuum loads damaged saves without crashing"
+        "QA-3: Continuum bloat cleanup (one add_text helper, dead code, shorter comments)"
       ]
     },
     "dead-reckoning": {
-      "commit_count": 89,
-      "last_updated": "2026-12-25",
+      "commit_count": 90,
+      "last_updated": "2026-12-27",
       "recent_commits": [
+        "Phone: the theme and story buttons sit in the game toolbar instead of covering content",
         "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
-        "Tick Dead Reckoning and Robot Script layout items; precache their files; fix a precache test that read the wrong list",
-        "Dead Reckoning: save charts for offline use, with a list of what is saved (R4-DEMO-10)"
+        "Tick Dead Reckoning and Robot Script layout items; precache their files; fix a precache test that read the wrong list"
       ]
     },
     "deep-descent": {
@@ -125,12 +125,12 @@
       ]
     },
     "drift": {
-      "commit_count": 199,
+      "commit_count": 201,
       "last_updated": "2026-12-27",
       "recent_commits": [
-        "Drift: the achievement toast stays in the window",
-        "Drift R4-PD-1: the service book, a sourced page for each kind of service built",
-        "QA-3: Drift QA notes"
+        "Drift sheet test: the theme and story buttons no longer float on phones",
+        "Register Airlock Sorter on the hub; tick FY-54",
+        "Drift: the achievement toast stays in the window"
       ]
     },
     "evidence-hunt": {
@@ -170,12 +170,12 @@
       ]
     },
     "grid": {
-      "commit_count": 276,
+      "commit_count": 277,
       "last_updated": "2026-12-27",
       "recent_commits": [
+        "Register Airlock Sorter on the hub; tick FY-54",
         "Update two Grid tests to match its boot script",
-        "Grid: the achievement and disruption toasts stay in the window",
-        "QA-1 to QA-4: Grid QA notes"
+        "Grid: the achievement and disruption toasts stay in the window"
       ]
     },
     "heist-committee": {
@@ -188,12 +188,12 @@
       ]
     },
     "herd": {
-      "commit_count": 192,
+      "commit_count": 193,
       "last_updated": "2026-12-27",
       "recent_commits": [
+        "Register Airlock Sorter on the hub; tick FY-54",
         "Herd: the achievement and milestone toasts stay in the window",
-        "FY-29 Herd: changelog entry for the new flock medal marks; note the final check",
-        "FY-29 Herd: checked the chosen balance values against the code; say plainly what the flock medals do and do not guarantee"
+        "FY-29 Herd: changelog entry for the new flock medal marks; note the final check"
       ]
     },
     "housing-board": {
@@ -233,12 +233,12 @@
       ]
     },
     "lexis": {
-      "commit_count": 104,
+      "commit_count": 105,
       "last_updated": "2026-12-27",
       "recent_commits": [
+        "Register Airlock Sorter on the hub; tick FY-54",
         "QA notes for Signal and Lexis",
-        "QA-4 Lexis: fetch the engine files together and alongside Pyodide, and stop the script tag holding up the page (cold load 11.4 s to 5.9 s on a 100 ms link)",
-        "QA-3 Lexis: remove Desktop extras that never worked (empty context menu, drag from the notebook, undo keys) and fix notebook search, scene jump and printed glossary"
+        "QA-4 Lexis: fetch the engine files together and alongside Pyodide, and stop the script tag holding up the page (cold load 11.4 s to 5.9 s on a 100 ms link)"
       ]
     },
     "lighthouse": {
@@ -269,12 +269,12 @@
       ]
     },
     "loop": {
-      "commit_count": 168,
+      "commit_count": 169,
       "last_updated": "2026-12-27",
       "recent_commits": [
+        "Register Airlock Sorter on the hub; tick FY-54",
         "QA-2: Loop's toast and banner stay in the window, a relabel is not a category tried, slot buttons rest in a puzzle",
-        "WIP (unfinished when the other session stopped on 2026-12-25): batch/qa-loop",
-        "QA-3: one element builder for Loop's panels; unused names and styles removed"
+        "WIP (unfinished when the other session stopped on 2026-12-25): batch/qa-loop"
       ]
     },
     "material-match": {
@@ -430,6 +430,15 @@
         "Saboteur Puzzle: local-AI notes and the browser test example"
       ]
     },
+    "salvage-yard": {
+      "commit_count": 3,
+      "last_updated": "2026-12-27",
+      "recent_commits": [
+        "Milestone 3: Salvage Yard Desktop boot, docs, register.json and browser checks",
+        "Milestone 2: Salvage Yard bench UI, collections, achievements and standard kit",
+        "Milestone 1: Salvage Yard engine (30 proved jobs, sort and fit, save contract, tests)"
+      ]
+    },
     "shared-station": {
       "commit_count": 8,
       "last_updated": "2026-12-24",
@@ -440,12 +449,12 @@
       ]
     },
     "signal": {
-      "commit_count": 86,
+      "commit_count": 87,
       "last_updated": "2026-12-27",
       "recent_commits": [
+        "Register Airlock Sorter on the hub; tick FY-54",
         "QA notes for Signal and Lexis",
-        "QA-4 Signal: ask for the engine files while Pyodide downloads (cold load 7.5 s to 6.2 s on a 100 ms link); the readings sheet test waits for the engine",
-        "QA-3 Signal: drop unused CSS, an unused function and two never-called zoom setters"
+        "QA-4 Signal: ask for the engine files while Pyodide downloads (cold load 7.5 s to 6.2 s on a 100 ms link); the readings sheet test waits for the engine"
       ]
     },
     "slingshot": {
@@ -458,12 +467,12 @@
       ]
     },
     "sol": {
-      "commit_count": 181,
+      "commit_count": 182,
       "last_updated": "2026-12-27",
       "recent_commits": [
+        "Register Airlock Sorter on the hub; tick FY-54",
         "SOL: the toast and floating sparks stay in the window",
-        "QA-4 SOL load time: ask for the Python files together and load Pyodide last",
-        "QA-3 SOL bloat cleanup: dead helpers, a repeated CSS rule and history comments"
+        "QA-4 SOL load time: ask for the Python files together and load Pyodide last"
       ]
     },
     "space-museum": {
@@ -539,21 +548,21 @@
       ]
     },
     "tide": {
-      "commit_count": 209,
+      "commit_count": 210,
       "last_updated": "2026-12-27",
       "recent_commits": [
+        "Register Airlock Sorter on the hub; tick FY-54",
         "QA-1 to QA-4: Tide QA notes; a loaded number keeps its type",
-        "QA-4: Tide asks for its files while Pyodide downloads instead of one group after another",
-        "QA-3: Tide cleanup: unused constants, functions and imports removed, one money-flow name table, stale comments trimmed"
+        "QA-4: Tide asks for its files while Pyodide downloads instead of one group after another"
       ]
     },
     "trade-empire": {
-      "commit_count": 158,
+      "commit_count": 159,
       "last_updated": "2026-12-27",
       "recent_commits": [
+        "Register Airlock Sorter on the hub; tick FY-54",
         "QA-1 to QA-4: Trade Empire quality notes",
-        "QA-4: Trade Empire asks for its game files while Pyodide loads (about 2 s sooner with 150 ms latency)",
-        "QA-3: Trade Empire unused constants and stale comments removed, long history comments shortened, records notes corrected (game code 5 KB smaller)"
+        "QA-4: Trade Empire asks for its game files while Pyodide loads (about 2 s sooner with 150 ms latency)"
       ]
     },
     "undersleep": {
@@ -585,5 +594,5 @@
     }
   },
   "generated_at": "2026-12-27",
-  "total_commits": 4255
+  "total_commits": 4316
 }

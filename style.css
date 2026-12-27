@@ -3125,3 +3125,16 @@ html[data-hub-reduced-motion="true"] .game-row-track, html[data-lite="true"] .ga
   font: 700 44px/1 system-ui, sans-serif;
   color: #7fe3d0;
 }
+
+/* Salvage Yard: registered by scripts/register_game.py; colours from games/salvage-yard/register.json. */
+.title-card-thumb--salvage-yard {
+  --thumb-glow: #ffcc80;
+  background: radial-gradient(circle at 50% 45%, #ffcc8033 0 30%, transparent 31%), linear-gradient(160deg, #1b1826 0%, #0a0b12 100%);
+}
+.title-card-thumb--salvage-yard::before {
+  content: "S";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #ffcc80;
+}

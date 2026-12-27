@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 233;
+const SW_VERSION = 236;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -531,6 +531,8 @@ const PRECACHE_URLS = [
   "games/herd/sources.json",
   "games/herd/story.json",
   "icons/favicon-herd.svg",
+  "games/salvage-yard/sources.json",
+  "icons/favicon-salvage-yard.svg",
   "games/canopy/modules.json",
   "games/champ-de-mots/champ_minigames_amislist.py",
   "games/champ-de-mots/modules.json",
@@ -3095,6 +3097,29 @@ const PRECACHE_URLS = [
   "games/airlock-sorter/pc.html",
   "games/airlock-sorter/pc.css",
   "games/airlock-sorter/pc.js",
+  "games/salvage-yard/index.html",
+  "games/salvage-yard/style.css",
+  "games/salvage-yard/game.py",
+  "games/salvage-yard/app.js",
+  "games/salvage-yard/settings.js",
+  "games/salvage-yard/changelog.json",
+  "games/salvage-yard/achievements.json",
+  "games/salvage-yard/achievements.py",
+  "games/salvage-yard/art.py",
+  "games/salvage-yard/build.py",
+  "games/salvage-yard/info.py",
+  "games/salvage-yard/jobs.py",
+  "games/salvage-yard/logs.py",
+  "games/salvage-yard/parts.py",
+  "games/salvage-yard/solver.py",
+  "games/salvage-yard/state.py",
+  "games/salvage-yard/view.py",
+  "games/salvage-yard/app-1-core.js",
+  "games/salvage-yard/app-2-bench.js",
+  "games/salvage-yard/app-3-panels.js",
+  "games/salvage-yard/pc.html",
+  "games/salvage-yard/pc.css",
+  "games/salvage-yard/pc.js",
   "games/signal/pc.html",
   "games/signal/pc.css",
   "games/signal/pc.js",

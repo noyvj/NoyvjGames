@@ -1,0 +1,18 @@
+{
+  "game": "salvage-yard",
+  "updated": "2026-12-27",
+  "research": [],
+  "inspiration": [],
+  "other": [
+    {
+      "title": "Invented setting",
+      "by": "NoyvjGames",
+      "note": "The yard, its machines, their owners and logs are all made up for this game."
+    },
+    {
+      "title": "Generated sound (Web Audio)",
+      "by": "NoyvjGames",
+      "note": "Short cues made in code by the site's shared synthesizer. No audio files; off until you switch it on."
+    }
+  ]
+}

@@ -18,7 +18,7 @@ def test_every_smoke_action_is_one_the_engine_knows():
     call({"action": "reset"})
     for request in REG["smoke_actions"]:
         assert "error" not in call(request), request
-    assert REG["tags"] == ["puzzle"] and REG["working_title"]
+    assert REG["tags"] == ["space", "quick"] and REG["working_title"]
 
 
 def test_fuzzing_the_smoke_actions_never_breaks_the_state():

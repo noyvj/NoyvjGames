@@ -283,6 +283,12 @@
    "pyodide_ms": 5956,
    "total_kb": 6023.4
   },
+  "salvage-yard": {
+   "first_interactive_ms": 3712,
+   "own_kb": 620.2,
+   "pyodide_ms": 3701,
+   "total_kb": 6058.2
+  },
   "shared-station": {
    "first_interactive_ms": 3344,
    "own_kb": 519.2,

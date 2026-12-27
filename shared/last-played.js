@@ -124,6 +124,7 @@
     "night-cameras": [["#case-title"]],
     "three-sides-of-the-story": [["#thread-title"]],
     "airlock-sorter": [["#stat-patches", "patches "]],
+    "salvage-yard": [["#stat-shelf", "shelf "]],
   };
   // Headings that only name the panel, not anything in it.
   const PLAIN_HEADINGS = ["Decoder bench"];
