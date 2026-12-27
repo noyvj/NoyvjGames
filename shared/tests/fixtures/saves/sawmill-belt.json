@@ -1,0 +1,40 @@
+{
+ "achievements_earned": [
+  "first_solve",
+  "best_one"
+ ],
+ "best": [
+  "a1",
+  "a2"
+ ],
+ "current": "b1",
+ "moves": 2,
+ "rungs": {
+  "b1": 2
+ },
+ "schema": 1,
+ "solved": [
+  "a1",
+  "a2"
+ ],
+ "unaided": [
+  "a1",
+  "a2"
+ ],
+ "work": {
+  "a1": {
+   "pulls": 2,
+   "sent": 5,
+   "switches": [
+    1
+   ]
+  },
+  "a2": {
+   "pulls": 3,
+   "sent": 7,
+   "switches": [
+    1
+   ]
+  }
+ }
+}

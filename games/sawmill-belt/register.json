@@ -1,0 +1,97 @@
+{
+  "name": "Sorting Belt",
+  "working_title": true,
+  "blurb": "Throw switches so every log drops into the right bin, with as few lever pulls as you can. 20 shifts, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#f2bb66",
+  "bg": [
+    "#14241c",
+    "#06100c"
+  ],
+  "status": "All folder milestones complete: throw switches, some linked or sprung, so every log drops into the right bin (20 shifts, each proved finishable from every reachable position with its fewest-pulls par by a solver, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "c4"
+    },
+    {
+      "action": "level",
+      "id": "d5"
+    },
+    {
+      "do": "send",
+      "action": "move"
+    },
+    {
+      "do": "send",
+      "action": "move"
+    },
+    {
+      "do": "send",
+      "action": "move"
+    },
+    {
+      "do": "pull",
+      "lever": 0,
+      "action": "move"
+    },
+    {
+      "do": "pull",
+      "lever": 1,
+      "action": "move"
+    },
+    {
+      "do": "pull",
+      "lever": 2,
+      "action": "move"
+    },
+    {
+      "do": "pull",
+      "lever": 3,
+      "action": "move"
+    },
+    {
+      "do": "pull",
+      "lever": 4,
+      "action": "move"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    }
+  ],
+  "smoke_steps": 300
+}
