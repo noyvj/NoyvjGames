@@ -1,0 +1,50 @@
+{
+  "game": "tavern-rumours",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "Case Closed",
+      "description": "Solve your first night."
+    },
+    {
+      "id": "five_solves",
+      "label": "Ear to the Ground",
+      "description": "Solve 5 nights."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Quiet Week",
+      "description": "Solve every night in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Half the Gossip",
+      "description": "Solve 10 nights."
+    },
+    {
+      "id": "all_solved",
+      "label": "Nothing Gets Past",
+      "description": "Solve all 20 nights."
+    },
+    {
+      "id": "own_hands",
+      "label": "Worked It Out",
+      "description": "Solve 5 nights without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one night."
+    },
+    {
+      "id": "every_chapter",
+      "label": "Every Sort of Talk",
+      "description": "Settle a night in every chapter."
+    },
+    {
+      "id": "two_chapters",
+      "label": "Two Weeks Settled",
+      "description": "Finish every night in two chapters."
+    }
+  ]
+}
