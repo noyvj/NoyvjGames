@@ -744,7 +744,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -794,7 +794,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -829,7 +829,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -915,7 +915,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15460084,
+   "bytes": 15461013,
    "bytes_complete": true
   },
   "canopy": {
@@ -1781,7 +1781,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -1841,7 +1841,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -1876,7 +1876,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -1967,7 +1967,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15861150,
+   "bytes": 15862079,
    "bytes_complete": true
   },
   "grid": {
@@ -3000,7 +3000,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -3050,7 +3050,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -3100,7 +3100,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -3186,7 +3186,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15753690,
+   "bytes": 15754619,
    "bytes_complete": true
   },
   "tide": {
@@ -3878,7 +3878,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -3933,7 +3933,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -3973,7 +3973,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -4059,7 +4059,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15681890,
+   "bytes": 15682819,
    "bytes_complete": true
   },
   "aftermath": {
@@ -4596,7 +4596,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -4646,7 +4646,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -4701,7 +4701,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -4772,7 +4772,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15534924,
+   "bytes": 15535853,
    "bytes_complete": true
   },
   "herd": {
@@ -5350,7 +5350,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -5405,7 +5405,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -5445,7 +5445,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -5536,7 +5536,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15328133,
+   "bytes": 15329062,
    "bytes_complete": true
   },
   "thaw": {
@@ -6096,7 +6096,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -6151,7 +6151,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -6196,7 +6196,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -6267,7 +6267,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15396597,
+   "bytes": 15397526,
    "bytes_complete": true
   },
   "loop": {
@@ -6897,7 +6897,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -6952,7 +6952,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -6992,7 +6992,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -7078,7 +7078,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15356553,
+   "bytes": 15357482,
    "bytes_complete": true
   },
   "drift": {
@@ -7613,7 +7613,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -7658,7 +7658,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -7688,7 +7688,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -7764,7 +7764,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15337229,
+   "bytes": 15338158,
    "bytes_complete": true
   },
   "champ-de-mots": {
@@ -8707,7 +8707,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -8757,7 +8757,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -8787,7 +8787,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -8853,7 +8853,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 16577821,
+   "bytes": 16578750,
    "bytes_complete": true
   },
   "continuum": {
@@ -9683,7 +9683,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -9733,7 +9733,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -9778,7 +9778,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -9864,7 +9864,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 16529299,
+   "bytes": 16530228,
    "bytes_complete": true
   },
   "signal": {
@@ -10138,7 +10138,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -10183,7 +10183,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -10218,7 +10218,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -10274,7 +10274,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14656157,
+   "bytes": 14657086,
    "bytes_complete": true
   },
   "lexis": {
@@ -10758,7 +10758,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -10798,7 +10798,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -10828,7 +10828,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -10889,7 +10889,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14765641,
+   "bytes": 14766570,
    "bytes_complete": true
   },
   "heist-committee": {
@@ -11223,7 +11223,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -11263,7 +11263,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -11298,7 +11298,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -11359,7 +11359,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14779506,
+   "bytes": 14780435,
    "bytes_complete": true
   },
   "lighthouse": {
@@ -11713,7 +11713,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -11758,7 +11758,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -11793,7 +11793,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -11869,7 +11869,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14810669,
+   "bytes": 14811598,
    "bytes_complete": true
   },
   "pocket-bazaar": {
@@ -12153,7 +12153,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -12198,7 +12198,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -12233,7 +12233,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -12294,7 +12294,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14597228,
+   "bytes": 14598157,
    "bytes_complete": true
   },
   "dead-reckoning": {
@@ -12747,7 +12747,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -12787,7 +12787,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -12827,7 +12827,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -12888,7 +12888,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14903421,
+   "bytes": 14904350,
    "bytes_complete": true
   },
   "logic-gates": {
@@ -13207,7 +13207,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -13252,7 +13252,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -13282,7 +13282,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -13343,7 +13343,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14578236,
+   "bytes": 14579165,
    "bytes_complete": true
   },
   "robot-script": {
@@ -13692,7 +13692,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -13732,7 +13732,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -13762,7 +13762,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -13823,7 +13823,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14585160,
+   "bytes": 14586089,
    "bytes_complete": true
   },
   "hull-repair": {
@@ -14077,7 +14077,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -14117,7 +14117,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -14147,7 +14147,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -14208,7 +14208,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14520231,
+   "bytes": 14521160,
    "bytes_complete": true
   },
   "station-medic": {
@@ -14555,7 +14555,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -14595,7 +14595,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -14636,7 +14636,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -14697,7 +14697,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14684636,
+   "bytes": 14685565,
    "bytes_complete": true
   },
   "stranded": {
@@ -14931,7 +14931,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -14971,7 +14971,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -15001,7 +15001,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -15062,7 +15062,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14446850,
+   "bytes": 14447779,
    "bytes_complete": true
   },
   "evidence-hunt": {
@@ -15351,7 +15351,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -15391,7 +15391,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -15426,7 +15426,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -15487,7 +15487,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14568606,
+   "bytes": 14569535,
    "bytes_complete": true
   },
   "reaction-bench": {
@@ -15736,7 +15736,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -15776,7 +15776,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -15806,7 +15806,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -15862,7 +15862,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14470212,
+   "bytes": 14471141,
    "bytes_complete": true
   },
   "rule-finder": {
@@ -16121,7 +16121,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -16161,7 +16161,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -16191,7 +16191,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -16252,7 +16252,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14447997,
+   "bytes": 14448926,
    "bytes_complete": true
   },
   "constellations": {
@@ -16531,7 +16531,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -16571,7 +16571,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -16601,7 +16601,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -16657,7 +16657,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14660719,
+   "bytes": 14661648,
    "bytes_complete": true
   },
   "mirror-lab": {
@@ -16921,7 +16921,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -16961,7 +16961,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -16991,7 +16991,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -17052,7 +17052,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14444167,
+   "bytes": 14445096,
    "bytes_complete": true
   },
   "picture-grid": {
@@ -17301,7 +17301,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -17341,7 +17341,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -17371,7 +17371,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -17427,7 +17427,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14459592,
+   "bytes": 14460521,
    "bytes_complete": true
   },
   "teach-the-machine": {
@@ -17696,7 +17696,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -17736,7 +17736,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -17766,7 +17766,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -17822,7 +17822,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14595471,
+   "bytes": 14596400,
    "bytes_complete": true
   },
   "zero-g-shift": {
@@ -18111,7 +18111,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -18151,7 +18151,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -18181,7 +18181,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -18242,7 +18242,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14425181,
+   "bytes": 14426110,
    "bytes_complete": true
   },
   "slingshot": {
@@ -18731,7 +18731,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -18771,7 +18771,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -18801,7 +18801,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -18857,7 +18857,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14575071,
+   "bytes": 14576000,
    "bytes_complete": true
   },
   "radio-decode": {
@@ -19141,7 +19141,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -19181,7 +19181,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -19211,7 +19211,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -19272,7 +19272,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14427316,
+   "bytes": 14428245,
    "bytes_complete": true
   },
   "robot-repair-shop": {
@@ -19566,7 +19566,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -19606,7 +19606,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -19636,7 +19636,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -19697,7 +19697,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14429284,
+   "bytes": 14430213,
    "bytes_complete": true
   },
   "ai-mistakes": {
@@ -19986,7 +19986,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -20026,7 +20026,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -20056,7 +20056,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -20112,7 +20112,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14486157,
+   "bytes": 14487086,
    "bytes_complete": true
   },
   "binary-bakery": {
@@ -20396,7 +20396,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -20436,7 +20436,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -20471,7 +20471,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -20532,7 +20532,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14435169,
+   "bytes": 14436098,
    "bytes_complete": true
   },
   "circuit-playground": {
@@ -20841,7 +20841,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -20881,7 +20881,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -20911,7 +20911,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -20967,7 +20967,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14432676,
+   "bytes": 14433605,
    "bytes_complete": true
   },
   "last-line": {
@@ -21356,7 +21356,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -21401,7 +21401,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -21431,7 +21431,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -21487,7 +21487,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14550990,
+   "bytes": 14551919,
    "bytes_complete": true
   },
   "material-match": {
@@ -21781,7 +21781,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -21821,7 +21821,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -21851,7 +21851,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -21912,7 +21912,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14511856,
+   "bytes": 14512785,
    "bytes_complete": true
   },
   "orbit-maths": {
@@ -22201,7 +22201,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -22241,7 +22241,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -22276,7 +22276,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -22337,7 +22337,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14463122,
+   "bytes": 14464051,
    "bytes_complete": true
   },
   "overclock": {
@@ -22686,7 +22686,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -22731,7 +22731,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -22761,7 +22761,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -22837,7 +22837,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14577583,
+   "bytes": 14578512,
    "bytes_complete": true
   },
   "pattern-match": {
@@ -23101,7 +23101,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -23141,7 +23141,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -23171,7 +23171,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -23227,7 +23227,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14411041,
+   "bytes": 14411970,
    "bytes_complete": true
   },
   "query-the-archive": {
@@ -23511,7 +23511,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -23551,7 +23551,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -23581,7 +23581,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -23642,7 +23642,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14418544,
+   "bytes": 14419473,
    "bytes_complete": true
   },
   "repair-the-ships-code": {
@@ -23941,7 +23941,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -23981,7 +23981,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -24011,7 +24011,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -24067,7 +24067,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14444433,
+   "bytes": 14445362,
    "bytes_complete": true
   },
   "fog-rescue": {
@@ -24326,7 +24326,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -24366,7 +24366,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -24396,7 +24396,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -24452,7 +24452,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14386405,
+   "bytes": 14387334,
    "bytes_complete": true
   },
   "water-works": {
@@ -24731,7 +24731,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -24771,7 +24771,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -24801,7 +24801,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -24857,7 +24857,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14430083,
+   "bytes": 14431012,
    "bytes_complete": true
   },
   "derelict-garden": {
@@ -25121,7 +25121,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -25161,7 +25161,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -25191,7 +25191,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -25247,7 +25247,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14424831,
+   "bytes": 14425760,
    "bytes_complete": true
   },
   "memory-archivist": {
@@ -25496,7 +25496,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -25536,7 +25536,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -25566,7 +25566,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -25622,7 +25622,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14412742,
+   "bytes": 14413671,
    "bytes_complete": true
   },
   "anomaly-catalogue": {
@@ -25901,7 +25901,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -25941,7 +25941,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -25971,7 +25971,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -26027,7 +26027,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14422348,
+   "bytes": 14423277,
    "bytes_complete": true
   },
   "food-bank": {
@@ -26311,7 +26311,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -26351,7 +26351,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -26381,7 +26381,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -26437,7 +26437,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14475103,
+   "bytes": 14476032,
    "bytes_complete": true
   },
   "housing-board": {
@@ -26716,7 +26716,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -26756,7 +26756,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -26786,7 +26786,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -26842,7 +26842,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14416271,
+   "bytes": 14417200,
    "bytes_complete": true
   },
   "shared-station": {
@@ -27071,7 +27071,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -27111,7 +27111,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -27141,7 +27141,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -27197,7 +27197,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14371522,
+   "bytes": 14372451,
    "bytes_complete": true
   },
   "saboteur-puzzle": {
@@ -27471,7 +27471,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -27511,7 +27511,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -27541,7 +27541,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -27597,7 +27597,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14431987,
+   "bytes": 14432916,
    "bytes_complete": true
   },
   "keep-talking": {
@@ -27826,7 +27826,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -27866,7 +27866,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -27896,7 +27896,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -27952,7 +27952,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14377681,
+   "bytes": 14378610,
    "bytes_complete": true
   },
   "undersleep": {
@@ -28416,7 +28416,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -28456,7 +28456,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -28486,7 +28486,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -28542,7 +28542,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14611714,
+   "bytes": 14612643,
    "bytes_complete": true
   },
   "terminal-logs": {
@@ -28801,7 +28801,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -28841,7 +28841,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -28871,7 +28871,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -28932,7 +28932,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14386586,
+   "bytes": 14387515,
    "bytes_complete": true
   },
   "loadout-lab": {
@@ -29206,7 +29206,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -29246,7 +29246,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -29276,7 +29276,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -29332,7 +29332,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14376227,
+   "bytes": 14377156,
    "bytes_complete": true
   },
   "glitch-hunter": {
@@ -29581,7 +29581,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -29621,7 +29621,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -29651,7 +29651,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -29712,7 +29712,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14399577,
+   "bytes": 14400506,
    "bytes_complete": true
   },
   "space-museum": {
@@ -30001,7 +30001,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -30041,7 +30041,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -30071,7 +30071,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -30127,7 +30127,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14600416,
+   "bytes": 14601345,
    "bytes_complete": true
   },
   "the-quiet-program": {
@@ -30416,7 +30416,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -30456,7 +30456,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -30486,7 +30486,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -30547,7 +30547,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14452645,
+   "bytes": 14453574,
    "bytes_complete": true
   },
   "night-cameras": {
@@ -30841,7 +30841,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -30881,7 +30881,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -30911,7 +30911,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -30967,7 +30967,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14445974,
+   "bytes": 14446903,
    "bytes_complete": true
   },
   "three-sides-of-the-story": {
@@ -31236,7 +31236,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -31276,7 +31276,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -31306,7 +31306,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -31362,7 +31362,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14409415,
+   "bytes": 14410344,
    "bytes_complete": true
   },
   "airlock-sorter": {
@@ -31571,7 +31571,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -31611,7 +31611,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -31641,7 +31641,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -31697,7 +31697,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14333845,
+   "bytes": 14334774,
    "bytes_complete": true
   },
   "salvage-yard": {
@@ -31916,7 +31916,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -31956,7 +31956,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -31986,7 +31986,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -32042,7 +32042,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14353612,
+   "bytes": 14354541,
    "bytes_complete": true
   },
   "sonar-archive": {
@@ -32276,7 +32276,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -32316,7 +32316,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -32346,7 +32346,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -32402,7 +32402,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14369921,
+   "bytes": 14370850,
    "bytes_complete": true
   },
   "trade-empire": {
@@ -32926,7 +32926,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8423,
+     "bytes": 8742,
      "precached": true
     },
     {
@@ -32971,7 +32971,7 @@
     },
     {
      "path": "shared/readability.css",
-     "bytes": 6148,
+     "bytes": 6312,
      "precached": true
     },
     {
@@ -33011,7 +33011,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 13357,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -33102,7 +33102,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15356262,
+   "bytes": 15357191,
    "bytes_complete": true
   }
  }

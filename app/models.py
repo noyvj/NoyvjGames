@@ -759,3 +759,66 @@ class BadgeCard(Base):
     code = Column(String, nullable=False, unique=True, index=True)
     emblem = Column(String, nullable=False)
     sets_json = Column(String, nullable=False)
+
+
+class KindSettings(Base):
+    """R4-PW-13 and R4-PW-5: the two opt-ins (kindness.py). No row means both are off. A new table."""
+
+    __tablename__ = "kind_settings"
+
+    user_id = Column(String, ForeignKey("users.id"), primary_key=True)
+    accept_notes = Column(Boolean, nullable=False, default=False)
+    play_together = Column(Boolean, nullable=False, default=False)
+
+
+class KindNote(Base):
+    """R4-PW-13: one waiting preset note between two friends. No text. A new table."""
+
+    __tablename__ = "kind_notes"
+    __table_args__ = (UniqueConstraint("sender_id", "to_id", name="uq_kind_note"),)
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    sender_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    to_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    note = Column(String, nullable=False)
+    day = Column(String, nullable=False)
+
+
+class PlayDay(Base):
+    """R4-PW-5: "played this game today", kept only for accounts that switched "played together" on; older days are
+    removed at the next check-in. A new table."""
+
+    __tablename__ = "play_days"
+    __table_args__ = (UniqueConstraint("user_id", "game_id", name="uq_play_day"),)
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    user_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    game_id = Column(String, nullable=False)
+    day = Column(String, nullable=False)
+
+
+class TogetherBadge(Base):
+    """R4-PW-5: a game this account once played on the same day as a friend. It names nobody. A new table."""
+
+    __tablename__ = "together_badges"
+    __table_args__ = (UniqueConstraint("user_id", "game_id", name="uq_together_badge"),)
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    user_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    game_id = Column(String, nullable=False)
+    day = Column(String, nullable=False)
+
+
+class CoopRoom(Base):
+    """R4-PW-14: a two-person co-op room (rooms.py). `log` holds seat numbers and message ids only. A new table."""
+
+    __tablename__ = "coop_rooms"
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    code = Column(String, nullable=False, unique=True, index=True)
+    game_id = Column(String, nullable=False)
+    first_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    second_id = Column(String, ForeignKey("users.id"), nullable=True, index=True)
+    log = Column(JSON, nullable=False)
+    turn = Column(Integer, nullable=False, default=1)
+    day = Column(String, nullable=False)

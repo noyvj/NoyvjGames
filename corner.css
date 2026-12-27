@@ -1,0 +1,23 @@
+/* Your corner (corner.html). Colours follow the hub's dark and light themes. */
+.corner-main { max-width: 900px; margin: 0 auto; padding: 0 1rem 3rem; box-sizing: border-box; text-align: left; }
+.corner-card { background: rgba(14, 16, 28, 0.7); border: 1px solid rgba(140, 160, 255, 0.25); border-radius: 12px;
+  padding: 0.8rem 1rem 1rem; margin: 0 0 1rem; box-sizing: border-box; }
+.corner-card h2 { margin: 0 0 0.5rem; font-size: 1.1rem; }
+.corner-card h3 { margin: 0.8rem 0 0.3rem; font-size: 0.95rem; }
+.corner-card p, .corner-card li { font-size: 0.9rem; line-height: 1.5; }
+.corner-card p.corner-big { font-size: clamp(2rem, 10vw, 3.4rem); font-weight: 700; margin: 0.2rem 0; font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere; }
+.corner-card ul { padding-left: 1.2rem; }
+.corner-card ul.plain { list-style: none; padding-left: 0; }
+.corner-card button, .corner-card select, .corner-card input[type="text"] { font: inherit; box-sizing: border-box;
+  min-height: 44px; min-width: 44px; margin: 0; width: auto; max-width: 100%; padding: 0.35rem 0.8rem; border-radius: 9px;
+  border: 1px solid rgba(140, 160, 255, 0.45); background: #1d2138; color: #eaeaf0; }
+.corner-card button { cursor: pointer; }
+.corner-card button[aria-pressed="true"] { border-width: 3px; font-weight: 700; }
+.corner-card button:disabled { opacity: 0.55; cursor: default; border-style: dashed; }
+.corner-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0.4rem 0; }
+.corner-check { display: flex; gap: 0.55rem; align-items: center; min-height: 44px; cursor: pointer; }
+.corner-check input { width: 1.3rem; height: 1.3rem; margin: 0; flex: 0 0 auto; }
+html[data-theme="light"] .corner-card { background: rgba(255, 255, 255, 0.94); border-color: rgba(60, 85, 160, 0.4); }
+html[data-theme="light"] .corner-card button, html[data-theme="light"] .corner-card select,
+html[data-theme="light"] .corner-card input[type="text"] { background: #e7ecfb; color: #1b2033; }

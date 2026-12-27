@@ -30,6 +30,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="shared/space-bg.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="hub-pw.css">
 <link rel="stylesheet" href="owner-playtest.css">
 <script src="hub-prefs.js"></script>
 <script src="shared/theme.js"></script>
@@ -170,6 +171,9 @@
           <a href="map.html">100% Map</a>
           <a href="codex.html">Site Codex</a>
           <a href="trophy-room.html">Trophy Room</a>
+          <a href="corner.html">Your corner</a>
+          <a href="doodle.html">Doodle booth</a>
+          <a href="impostor.html">Impostor in the lab</a>
           <a href="my-stats.html">My Stats</a>
           <a href="steward.html">Climate Steward</a>
           <a href="profile.html">Your profile</a>
@@ -271,6 +275,9 @@
     </div>
   </div>
 
+  <!-- PW: greeting, quick picks and suggestions (hub-pw.js). Everything here can be switched off. -->
+  <section id="pw-hub" class="pw-hub" aria-label="Made for you" hidden></section>
+
   <!-- Y-2: the Today strip (hub-today.js). Daily puzzle status, streak, the weekly challenge from today.json
        and the seasonal event on today. All text is filled in by script; the sentence below shows until then. -->
   <section id="today-strip" class="today-strip" aria-labelledby="today-heading" tabindex="-1">
@@ -344,6 +351,12 @@
       <div id="recently-added-list" class="continue-playing-list"></div>
     </section>
   </div>
+
+  <!-- TODO-NEXT PW: the quick picks and the low-energy shelf, folded so the games stay near the top (hub-pw.js). -->
+  <details id="pw-fold" class="more-for-you" hidden>
+    <summary class="more-for-you-summary">Quick picks and quiet games</summary>
+    <section id="pw-more" class="pw-hub" aria-label="Quick picks and quiet games" hidden></section>
+  </details>
 
   <details id="more-for-you" class="more-for-you">
     <summary class="more-for-you-summary">More for you</summary>
@@ -1942,6 +1955,10 @@
   <script src="shared/report-problem.js" data-game-id="hub" data-mount="#nav-report-slot"></script>
 <script src="shared/offline-status.js"></script>
 <script src="script.js"></script>
+  <script src="shared/pw-core.js"></script>
+  <script src="shared/pw-host.js"></script>
+  <script src="shared/pw-robot.js"></script>
+  <script src="hub-pw.js"></script>
   <script src="shared/seasonal-events.js"></script>
   <script src="hub-today.js"></script>
   <script src="hub-weekly.js"></script>

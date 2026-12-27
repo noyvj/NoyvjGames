@@ -20,7 +20,7 @@
   const SCRIPT = document.currentScript;
   const GAME_ID = SCRIPT && SCRIPT.dataset.gameId;
 
-  // ---- D-16: high contrast and easy-read text, on every page, signed in or not ----------------
+  // ---- D-16: high contrast, easy-read text (and R4-PW-20's larger text and less motion), on every page, signed in or not ----------------
   // Both are off unless the player turns them on; the choice is this device's (localStorage "high-contrast" and
   // "easy-read" = "true"; the account settings endpoint does not carry them yet). They set
   // <html data-contrast="high"> / <html data-easy-read="true"> before first paint, and only then is
@@ -32,6 +32,10 @@
     const OPTIONS = {
       contrast: { key: "high-contrast", attr: "data-contrast", value: "high", toggle: "data-contrast-toggle" },
       easyRead: { key: "easy-read", attr: "data-easy-read", value: "true", toggle: "data-easyread-toggle" },
+      // R4-PW-20: the comfort card's other two ticks. "motion" is the hub's own reduce-motion switch, so it now
+      // reaches every game page too (shared/a11y.css).
+      bigText: { key: "big-text", attr: "data-big-text", value: "true", toggle: "data-bigtext-toggle" },
+      motion: { key: "hub_reduced_motion", attr: "data-hub-reduced-motion", value: "true", toggle: "data-comfortmotion-toggle" },
     };
     const href = SCRIPT && SCRIPT.src ? SCRIPT.src.replace(/site-settings\.js(\?.*)?$/, "readability.css") : "";
     function chosen(name) {
@@ -69,7 +73,7 @@
       Object.keys(OPTIONS).forEach((name) => { if (el.hasAttribute(OPTIONS[name].toggle)) set(name, el.checked); });
     });
     window.addEventListener("storage", (e) => {
-      if (e.key === null || e.key === OPTIONS.contrast.key || e.key === OPTIONS.easyRead.key) apply();
+      if (e.key === null || Object.keys(OPTIONS).some((name) => OPTIONS[name].key === e.key)) apply();
     });
     document.addEventListener("DOMContentLoaded", apply);
     apply();

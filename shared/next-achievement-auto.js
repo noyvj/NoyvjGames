@@ -11,6 +11,9 @@
  *   2. the game's Python achievements_summary() (the games whose panel is drawn only while it is open).
  * A row or entry the game keeps secret ("???", "A mystery", data-achievement-hidden) is never named.
  *
+ * Each look also fires document event "noyvj-achievements" ({list}), which the progress ledger and the goals panel
+ * (section PW) listen to; NoyvjNextUpAuto.read() returns the same list on demand.
+ *
  * It only reads: no game state is changed and nothing is stored or sent. It looks again after a click or key press and
  * every few seconds while the tab is visible (less often in lite mode). Turned off for all games by
  * localStorage["next-up-chip"] = "off" (the Settings page has the switch).
@@ -153,11 +156,12 @@
     var toggle = document.getElementById("achievements-toggle-button");
     if (!toggle || !window.NoyvjNextUp) return false;
     var chipHost = document.getElementById("next-up-chip");
+    var list = read();
+    if (list) document.dispatchEvent(new CustomEvent("noyvj-achievements", { detail: { list: list } }));
     if (!enabled()) {
       if (chipHost) chipHost.hidden = true;
       return false;
     }
-    var list = read();
     if (!list) return false;
     chipHost = host(toggle);
     if (!chipHost) return false;
@@ -194,7 +198,7 @@
     document.head.appendChild(tag);
   }
 
-  window.NoyvjNextUpAuto = { refresh: refresh, fromRows: fromRows, fromSummary: fromSummary };
+  window.NoyvjNextUpAuto = { refresh: refresh, read: read, fromRows: fromRows, fromSummary: fromSummary };
 
   withChip(function () {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });

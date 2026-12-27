@@ -190,6 +190,33 @@
     });
   }
 
+  // R4-PW-9: the account rank rises with the achievements across all games (shared/pw-core.js).
+  const achievementTotal = (data) => (typeof data.total_achievements === "number" ? data.total_achievements
+    : ((data && data.games) || []).reduce((sum, g) => sum + (Number(g.achievements) || 0), 0));
+  function renderRank(data) {
+    const line = $("pf-rank");
+    if (!line || !window.NoyvjPW) return;
+    const rank = window.NoyvjPW.rankFor(achievementTotal(data));
+    line.hidden = false;
+    line.textContent = `Account rank: ${rank.title} (level ${rank.level} of ${window.NoyvjPW.RANKS.length})`;
+  }
+
+  // R4-PW-28: your doodle icon, on your own page on this device only (it is never uploaded).
+  function renderIcon(isOwner) {
+    const old = $("pf-icon");
+    if (old) old.remove();
+    const png = window.NoyvjPW ? window.NoyvjPW.get("icon", null) : null;
+    if (!isOwner || typeof png !== "string" || png.indexOf("data:image/png") !== 0) return;
+    const image = document.createElement("img");
+    image.id = "pf-icon";
+    image.src = png;
+    image.alt = "Your doodle icon (only you see it)";
+    image.width = image.height = 72;
+    image.style.background = "#fff";
+    image.style.borderRadius = "12px";
+    $("pf-name").before(image);
+  }
+
   // Y-28: a progress bar per game. The total comes from the game's own achievements.json; without it
   // the row keeps just its count. The bar is drawn with borders, so it survives printing.
   async function addProgressBar(li, g) {
@@ -248,6 +275,8 @@
     $("pf-tools-status").textContent = "";
 
     renderTitles(data);
+    renderRank(data);
+    renderIcon(isOwner);
     showFollowed(isOwner);
 
     const badges = $("pf-badges");

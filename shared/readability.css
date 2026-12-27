@@ -11,6 +11,9 @@
  * tiles and meter bars, the first high-contrast palette (patterns as well as colours, so nothing is colour-only).
  */
 
+/* ---- larger text (R4-PW-20) ------------------------------------------------------------------ */
+html[data-big-text="true"] { font-size: 118.75% !important; }
+
 /* ---- easy-read text ------------------------------------------------------------------------- */
 html[data-easy-read="true"] body,
 html[data-easy-read="true"] body *:not(code):not(pre):not(kbd):not(samp):not(svg):not(svg *) {

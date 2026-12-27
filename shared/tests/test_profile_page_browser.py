@@ -77,6 +77,7 @@ def test_public_profile_shows_only_the_public_data(harness):
     assert text(h, "#pf-name") == "mara"
     assert "March 2026" in text(h, "#pf-since")
     assert text(h, "#pf-fav") == "Canopy"
+    assert text(h, "#pf-rank") == "Account rank: Regular (level 2 of 9)"     # R4-PW-9: 11 achievements
     assert h.page.get_attribute("#pf-fav a", "href").endswith("games/canopy/index.html")
     assert "about 3 hours across 2 games" in text(h, "#pf-time") or "about 2 hours across 2 games" in text(h, "#pf-time")
     badges = h.page.eval_on_selector_all("#pf-badges li", "els => els.map(e => e.textContent)")

@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 238;
+const SW_VERSION = 239;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -87,6 +87,14 @@ const PRECACHE_URLS = [
   "./hub-collection.js",
   "./hub-collection.css",
   "./my-stats.html",
+  "corner.html",
+  "corner.js",
+  "corner.css",
+  "doodle.html",
+  "doodle.js",
+  "impostor.html",
+  "impostor.js",
+  "art-requests.json",
   "./steward.html",
   "./steward.js",
   "./today.json",
@@ -155,6 +163,18 @@ const PRECACHE_URLS = [
   "shared/debug-overlay.js",
   "shared/info-footer.js",
   "shared/site-extras.js",
+  "shared/pw-core.js",
+  "shared/pw-host.js",
+  "shared/pw-game.js",
+  "shared/pw-session.js",
+  "shared/pw-goals.js",
+  "shared/pw-care.js",
+  "shared/pw-note.js",
+  "shared/pw-room.js",
+  "shared/pw-robot.js",
+  "shared/pw-finds.js",
+  "hub-pw.js",
+  "hub-pw.css",
   "shared/try-next.js",
   "shared/run-report.js",
   "shared/run-compare.js",

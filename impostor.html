@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Impostor in the lab — NoyvjGames</title>
+<meta name="description" content="A small group deduction game: everyone judges the same sample tray, but one player has a different rule.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="shared/space-bg.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="corner.css">
+<script src="hub-prefs.js"></script>
+<script src="shared/theme.js"></script>
+<script src="shared/lite-mode.js"></script>
+<script src="shared/site-settings.js"></script>
+<style>
+  .tray { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 0.5rem; list-style: none; padding: 0; }
+  .corner-card .tray li { border: 1px solid rgba(140, 160, 255, 0.4); border-radius: 10px; padding: 0.3rem; text-align: center; font-size: 0.8rem; }
+  .tray svg { display: block; margin: 0 auto; background: #fff; border-radius: 8px; }
+  #my-rule { font-size: 1.15rem; font-weight: 700; }
+</style>
+<link rel="stylesheet" href="shared/a11y.css">
+<link rel="stylesheet" href="shared/lite-mode.css">
+</head>
+<body>
+  <a class="skip-link" href="#lab-main">Skip to content</a>
+  <div class="space-bg" aria-hidden="true"><div class="space-bg-nebula"></div><div class="space-bg-stars-bright"></div></div>
+  <header id="hub-header">
+    <nav class="hub-nav">
+      <a href="index.html">&larr; Back to NoyvjGames</a>
+      <a href="corner.html">Your corner</a>
+      <button type="button" class="hub-nav-button theme-toggle">Theme</button>
+    </nav>
+    <h1>Impostor in the lab</h1>
+    <p id="hub-tagline">For 3 to 8 people. Everyone sorts the same samples, but one of you was given a different rule, and nobody is told who.</p>
+  </header>
+
+  <main id="lab-main" tabindex="-1" class="corner-main">
+    <noscript><p>This page needs JavaScript.</p></noscript>
+
+    <section class="corner-card" aria-labelledby="set-h">
+      <h2 id="set-h">1. Set up the lab</h2>
+      <p>Pass one device round, or let everyone open this page and type the same code and number of players. Talk in whatever you already use.</p>
+      <form id="set-form">
+        <div class="corner-row">
+          <label for="players">Players</label>
+          <select id="players"></select>
+          <label for="code">Lab code</label>
+          <input type="text" id="code" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false">
+        </div>
+        <div class="corner-row">
+          <button type="submit" id="make">Open this lab</button>
+          <button type="button" id="another">New code</button>
+        </div>
+      </form>
+      <p id="link-line" class="hub-note"></p>
+    </section>
+
+    <div id="lab" hidden>
+      <section class="corner-card" aria-labelledby="seat-h">
+        <h2 id="seat-h">2. Read your rule in private</h2>
+        <div class="corner-row">
+          <label for="seat">I am player</label>
+          <select id="seat"></select>
+          <button type="button" id="show">Show my rule</button>
+        </div>
+        <p id="my-rule" role="status"></p>
+      </section>
+
+      <section class="corner-card" aria-labelledby="tray-h">
+        <h2 id="tray-h">The sample tray</h2>
+        <ul id="tray" class="tray"></ul>
+      </section>
+
+      <section class="corner-card" aria-labelledby="talk-h">
+        <h2 id="talk-h">3. Talk it out</h2>
+        <ol>
+          <li>In turn, each player names one sample their rule keeps and one it throws out. Do not say the rule.</li>
+          <li>Go round twice.</li>
+          <li>Everyone points at once at who they think has the different rule.</li>
+          <li>Then reveal. The group wins if most fingers found the impostor. The impostor wins otherwise.</li>
+        </ol>
+        <button type="button" id="reveal">Reveal</button>
+        <p id="answer" role="status"></p>
+      </section>
+    </div>
+  </main>
+
+  <script src="impostor.js"></script>
+</body>
+</html>
