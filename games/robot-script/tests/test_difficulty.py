@@ -265,8 +265,7 @@ def test_a_bad_hard_record_is_dropped_and_the_good_parts_of_the_save_stay(junk):
     game.game.__init__()
     game.load_state(saved)
     assert game.game.best[LC]["n"] == 5
-    for rid, n in game.game.hbest.items():
-        assert rid in game.game.best and isinstance(n, int) and not isinstance(n, bool) and n >= game.game.best[rid]["n"]
+    assert not game.game.hbest, "none of these blobs holds a record the save can back up"
 
 
 def test_a_hard_record_worse_than_the_normal_best_is_kept():

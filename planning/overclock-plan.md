@@ -1,5 +1,7 @@
 # Overclock — Groundwork Plan (baseline only)
 
+> Built since this was written: the status lines and milestone table below are from planning time. Live state: `games/overclock/CLAUDE.md`.
+
 **Status:** reframed 2026-12-24 and being built (see `games/overclock/BUILD-STATUS.md`). First written 2026-09-21 from `IMPROVEMENT-IDEAS-ROUND-2.md` section M (item 6) and the user's answers. Save as `games/overclock/CLAUDE.md` (trimmed to concept + milestone table) once Milestone 1 starts.
 
 **This file holds the FULL shared baseline checklist** (section 4). `last-line-plan.md` and `deep-descent-plan.md` reference it by name and list only what differs.

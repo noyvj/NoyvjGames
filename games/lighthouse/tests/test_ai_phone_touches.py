@@ -161,8 +161,14 @@ def test_lhmo4_cards_wiring():
 
 def test_lhmo4_every_letter_the_engine_offers_has_an_id_and_nothing_filed_is_saved():
     req(action="new_game", seed=9)
+    for _night in range(4):  # the first letters come after a few nights
+        req(action="start_night")
+        while req(action="step", n=1)["phase"] == "night":
+            pass
+        req(action="end_morning")
+        req(action="end_day")
     view = req(action="open")
-    assert "inbox" in view["story"]
+    assert view["story"]["inbox"]
     for letter in view["story"]["inbox"]:
         assert letter["id"] and "read" in letter
     assert "filed" not in json.dumps(game.get_state()).lower()

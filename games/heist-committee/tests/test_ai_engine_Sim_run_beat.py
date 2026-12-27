@@ -9,13 +9,15 @@ def test_run_beat_resolves_task_and_sets_tags(C):
     plan = bots.greedy_plan(C, target_id, crew_ids)
 
     sim = engine.Sim(C, target_id, crew_ids, plan, seed=42)
+    beats = C.targets[target_id]["beats"]
+    tagged = next(i for i, beat in enumerate(beats) if beat.get("tags"))
     sim.run_beat(0)
 
     assert sim.b == 0
     assert len(sim.events) > 0
-    beat_tags = C.targets[target_id]["beats"][0].get("tags", [])
-    if beat_tags:
-        assert any(t in sim.tags for t in beat_tags), "Beat tags should be active"
+    for b in range(1, tagged + 1):
+        sim.run_beat(b)
+    assert all(t in sim.tags for t in beats[tagged]["tags"]), "Beat tags should be active"
 
 
 def test_run_beat_resolves_support_and_provides_tags(C):

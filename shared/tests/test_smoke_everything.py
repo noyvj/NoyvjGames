@@ -5,18 +5,17 @@ raise, the state must be clean JSON (no NaN, no infinity) and no number may be n
 key is signed by design (net, delta, change, pct ... see smoke_support.SIGNED_KEY). Any exception
 from a click handler or an engine call fails the test.
 
-Two kinds of games:
-  * the 12 DOM games are driven by clicking a seeded-random enabled button (the game's real
-    handlers run, including the panels, the achievements code and the info page);
-  * Signal, Chronicle, Lexis and Heist Committee have no DOM, only a request/response engine, so they get a
-    small action grammar (smoke_support.signal_request / chronicle_request / lexis_request / heist_request).
+Two kinds of games (the lists are in smoke_support):
+  * the DOM games are driven by clicking a seeded-random enabled button (the game's real handlers
+    run, including the panels, the achievements code and the info page);
+  * the engine games have no DOM, only a request/response entry point, so each gets a small action
+    grammar (the `*_request` functions and the ones registered beside them).
 
-Deterministic: fixed seeds, `random.seed` set before each run. The whole file takes well under a
-minute. NOT covered (listed so nobody assumes otherwise): `change`/`input`/`keydown` handlers
-(select menus and text boxes are never touched), the canvas / 3D renderers and anything that
-needs a real browser (see the Playwright tests in this folder), the Desktop boot (`pc.html`), and
-the deeper modes of Chronicle (web, myth, account, decision, review) which the grammar only
-switches to.
+Deterministic: fixed seeds, `random.seed` set before each run. NOT covered (listed so nobody
+assumes otherwise): `change`/`input`/`keydown` handlers (select menus and text boxes are never
+touched), the canvas / 3D renderers and anything that needs a real browser (see the Playwright tests
+in this folder), the Desktop boot (`pc.html`), and the deeper modes of Chronicle (web, myth,
+account, decision, review) which the grammar only switches to.
 
 Run one game: python3 -m pytest -q shared/tests/test_smoke_everything.py -k grid
 """

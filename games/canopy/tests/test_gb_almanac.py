@@ -1,6 +1,5 @@
 """GB-28: the Forest Almanac, a checklist with silhouettes / '???' for unfound entries."""
 
-from pathlib import Path
 
 from .gb_helpers import decline_requests, make_mature, ring_around
 from .pagefiles import page_text

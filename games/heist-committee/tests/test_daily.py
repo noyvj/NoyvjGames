@@ -191,7 +191,7 @@ def test_opening_a_daily_checks_the_date(g):
     for date, word in (("2026-10-12", "not out yet"), ("2026-09-30", "no daily job"), ("garbage", "not a date")):
         reply = g(action="daily_open", date=date, today=TODAY)
         assert reply["view"]["phase"] == "board" and word in reply["view"]["note"]
-    assert "not known" in g(action="daily_open", date=TODAY)["view"]["note"] or True
+    assert "not out yet" in g(action="daily_open", date="2026-10-12")["view"]["note"]  # the date seen earlier is remembered
     g.module._today = None
     assert "not known" in g(action="daily_open", date=TODAY)["view"]["note"]
 

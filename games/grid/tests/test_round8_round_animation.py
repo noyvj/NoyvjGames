@@ -1,5 +1,4 @@
 """Round-8 pass: the round-advance animation (C-23)."""
-from pathlib import Path
 
 from .test_round7_trend import _tick
 from .pagefiles import game_css

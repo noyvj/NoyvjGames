@@ -180,11 +180,12 @@ def test_an_older_save_with_a_pending_offer_still_works(game_env):
     assert m.farm.funds == m.STARTING_FUNDS + m.POLICY_CASH_BONUS
 
 
-def test_every_option_has_a_real_world_tag_and_no_figures():
+def test_every_option_has_a_real_world_tag_and_no_figures(game_env):
     import re
-    text = game_source()
-    block = text[text.index("POLICY_OPTIONS = {"):text.index("POLICY_HEDGE_DISCOUNT")]
-    for real in re.findall(r'"real": "([^"]+)"', block):
+    options = game_env.module.POLICY_OPTIONS
+    assert options
+    for option in options.values():
+        real = option["real"]
         assert real.startswith("Real-world idea:") and not re.search(r"\d", real)
 
 

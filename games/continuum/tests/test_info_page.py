@@ -59,13 +59,11 @@ def test_an_era_with_no_content_yet_falls_back_to_the_pending_placeholder():
     of its own yet (Tribal, Agrarian and, since Milestone 9, Classical are
     done) should degrade gracefully rather than raising a KeyError the
     moment a save (or, later, real play) reaches it."""
-    done_eras = set(info_content.ERA_INFO_PAGE.keys())
-    for era in sim.ERA_ORDER:
-        if era in done_eras:
-            continue
-        pending = info_content.era_info_page(era)
-        assert pending["sources"] == []
-        assert pending is info_content.era_info_page(era)  # same fallback object
+    # every real era has its page by now, so ask for one that does not exist yet
+    assert set(sim.ERA_ORDER) <= set(info_content.ERA_INFO_PAGE)
+    pending = info_content.era_info_page("an_era_not_written_yet")
+    assert pending["sources"] == []
+    assert pending is info_content.era_info_page("another_one")  # same fallback object
 
 
 def test_panel_reflects_era_changes_without_reopening(game_env):

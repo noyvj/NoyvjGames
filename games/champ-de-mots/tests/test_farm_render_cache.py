@@ -32,13 +32,11 @@ def test_a_changed_plot_is_rewritten(game_env):
 
 def test_unlocking_a_row_updates_row_and_cell_state(game_env):
     m = game_env.module
-    m.render_farm()
-    locked = [r for r in m.state.rows if not m.state.is_row_unlocked(r.sequence)]
-    if not locked:
-        return
-    row = locked[0]
-    assert game_env.elements[f"row-lock-{row.sequence}"].hidden is False
+    row = m.state.rows[-1]
     original = m.state.is_row_unlocked
+    m.state.is_row_unlocked = lambda seq: False if seq == row.sequence else original(seq)
+    m.render_farm()
+    assert game_env.elements[f"row-lock-{row.sequence}"].hidden is False
     m.state.is_row_unlocked = lambda seq: True if seq == row.sequence else original(seq)
     m.render_farm()
     assert game_env.elements[f"row-lock-{row.sequence}"].hidden is True

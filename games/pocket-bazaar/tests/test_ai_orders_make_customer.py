@@ -35,11 +35,7 @@ def test_haggler_critic_item_limit():
 
 def test_child_customer_single_item():
     """A child customer always receives exactly one item of tier 1 or 2."""
-    spec = days.spec(10)
-    # "child" is unlocked by renown; skip if not available on this day.
-    archetypes = dict(spec["archetypes"]) if isinstance(spec["archetypes"], list) else spec["archetypes"]
-    if "child" not in archetypes:
-        pytest.skip("Child archetype not available on this day")
+    spec = days.spec(10, extras=("child",))  # "child" is unlocked by renown, so ask the day for it
     used_names = set()
     # "child" may be rare on day 10; try many seeds to find one.
     for seed in range(5000):

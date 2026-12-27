@@ -1,5 +1,7 @@
 # Signal — Groundwork Plan (round-2 M3)
 
+> Built since this was written: the status lines and milestone table below are from planning time. Live state: `games/signal/CLAUDE.md`.
+
 Status: PLAN ONLY. No `games/signal/` folder exists yet. Once approved, this becomes the seed for `games/signal/CLAUDE.md` (per `game-template.md`).
 User answer (round 2, M3): "may as well try it, it seems very simple but that can be good." Taste rule (M answers): fun over teaching. Nothing here teaches anything.
 

@@ -262,9 +262,7 @@ def test_a_bad_tier_blob_never_costs_the_good_parts_of_a_save(junk):
     game.game.__init__()
     game.load_state(saved)
     assert game.game.best[FIRST] == 2
-    for tier, recs in game.game.tiers.items():
-        for sid, g in recs.items():
-            assert sid in game.game.best and g in (1, 2, 3) and (tier == "easy" or g <= game.game.best[sid])
+    assert not any(game.game.tiers.values()), "none of these blobs holds a record the save can back up"
 
 
 def test_an_old_save_without_tiers_loads_as_before():

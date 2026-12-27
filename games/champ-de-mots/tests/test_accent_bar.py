@@ -120,17 +120,14 @@ def test_the_bar_dims_when_the_accent_check_is_off(game_env):
 
 def test_typing_with_the_bar_gets_an_accent_checked_answer_marked_right(game_env):
     module = game_env.module
-    plot = next(
-        p for p in game_env.state.plots
-        if "en_to_fr_typed" in module.variants_for(p) and p.topic_type == "vocab"
-    )
-    for _ in range(40):
+    plots = [p for p in game_env.state.plots if "en_to_fr_typed" in module.variants_for(p) and p.topic_type == "vocab"]
+    for plot in plots:
         question = module.open_practice(plot.plot_id, variant="en_to_fr_typed")
         answer = question["answer"]
         if any(ch in answer for ch in "éèêàçôûîï") and "/" not in answer:
             break
     else:
-        return  # no accented answer rolled for this plot: nothing to prove here
+        raise AssertionError("no vocabulary plot asked for an accented answer")
     plain = answer
     for char, base in zip("éèêëàâîïôùûüç", "eeeeaaiiouuuc"):
         plain = plain.replace(char, base)

@@ -1,7 +1,6 @@
 """Every authored reaction is PROVED: one balancing setting, equal to the stored answer, by three independent routes; product-choice
 rounds have exactly one balanceable list; the data is clean, safe, deterministic and every word the player reads is accounted for."""
 
-import itertools
 import re
 
 import pytest

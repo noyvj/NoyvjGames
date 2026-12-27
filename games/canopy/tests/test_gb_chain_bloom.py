@@ -2,7 +2,6 @@
 bursts across the grid in sequence with escalating size (juice only)."""
 
 import re
-from pathlib import Path
 
 from .gb_helpers import tile, tile_marks
 from .pagefiles import game_css

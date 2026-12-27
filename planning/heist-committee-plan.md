@@ -1,5 +1,7 @@
 # Heist Committee — Groundwork Plan (Round 3 M1)
 
+> Built since this was written: the status lines and milestone table below are from planning time. Live state: `games/heist-committee/CLAUDE.md`.
+
 Status: PLAN ONLY. No `games/heist-committee/` folder exists yet. Once approved, this becomes the seed for `games/heist-committee/CLAUDE.md` (per `game-template.md`).
 User answer (Round 3, M item 1): "yes". Taste rule (standing): fun first, funny, no lesson. No BCM tag (personal project). Working title only.
 

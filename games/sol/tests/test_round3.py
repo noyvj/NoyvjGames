@@ -43,7 +43,6 @@ def test_research_buttons_follow_the_iron_count_without_a_rebuild(game_env):
     m = _m(game_env)
     rows_before = list(game_env.elements["research-node-list"].children)
     buttons = _node_buttons(game_env)
-    available = [b for b in buttons if not b.disabled or True]
     assert buttons, "the fresh game lists research nodes"
     root = next(b for b in buttons if m.research_node_status(m.RESEARCH_NODE_BY_ID[b.getAttribute("data-node")]) == "available")
     assert root.disabled is True  # no Iron yet
@@ -56,7 +55,6 @@ def test_research_buttons_follow_the_iron_count_without_a_rebuild(game_env):
     # The list itself was never rebuilt: same row objects, same button objects.
     assert list(game_env.elements["research-node-list"].children) == rows_before
     assert root in _node_buttons(game_env)
-    assert available
 
 
 def test_locked_node_buttons_stay_disabled_whatever_the_iron(game_env):

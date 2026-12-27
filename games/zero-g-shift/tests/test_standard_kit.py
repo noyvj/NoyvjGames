@@ -108,6 +108,6 @@ def test_the_difficulty_picker_is_mounted_and_the_choice_is_sent_to_the_engine_n
     assert 'NoyvjDifficulty.mount("#difficulty-slot"' in KIT and 'action: "difficulty"' in KIT and 'DIFF_GAME = "zero-g-shift"' in KIT
 
 
-def test_the_page_never_registers_a_service_worker_or_the_hub_only_includes_yet():
+def test_the_page_registers_no_service_worker_and_records_play():
     assert "serviceWorker" not in HTML + APP
-    assert "last-played.js" not in HTML                    # hub registration (QI-9-R) adds this
+    assert 'shared/last-played.js" data-game-id="zero-g-shift"' in HTML

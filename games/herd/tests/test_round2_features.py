@@ -152,6 +152,5 @@ def test_wisps_thin_with_decoupling(game_env):
 
 
 def test_haze_explanation_present_in_page():
-    from pathlib import Path
     html = page_text("index.html")
     assert "haze" in html and "market/regulatory pressure" in html

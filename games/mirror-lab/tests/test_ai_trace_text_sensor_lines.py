@@ -27,10 +27,10 @@ def test_all_sensors_lit():
 
 def test_mixed_sensor_states():
     """Verify correct reporting for a mix of lit, wrong-kind, and dark sensors."""
-    board = benches.BY_ID["c1-1"].board
-    keys = list(board.sensors.keys())
-    lit_keys = keys[:len(keys) // 2] if len(keys) > 1 else keys
-    wrong_kind_keys = [k for k in keys if k not in lit_keys][:1]
+    board = next(b.board for b in benches.BY_ID.values() if sum(v != "X" for v in b.board.sensors.values()) >= 3
+                 and "X" not in b.board.sensors.values())
+    keys = sorted(board.sensors)
+    lit_keys, wrong_kind_keys = keys[:1], keys[1:2]  # the rest stay dark
     tr = MockTrace(lit=lit_keys, hits={k: ["S"] for k in wrong_kind_keys})
     lines = sensor_lines(board, tr)
     for line in lines:

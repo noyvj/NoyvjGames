@@ -29,7 +29,7 @@ def test_new_runs_get_a_valid_grid_seed(game_env):
     g = game_env.module
     assert g.seed_lib.is_valid(game_env.state.seed, "grid")
     assert game_env.state.seed.startswith("GRID-")
-    assert g.GridState().seed != g.GridState().seed or True  # two fresh seeds are normally different
+    assert len({g.GridState().seed for _ in range(4)}) > 1  # fresh runs get fresh seeds
 
 
 def test_same_seed_same_choices_same_run(game_env):

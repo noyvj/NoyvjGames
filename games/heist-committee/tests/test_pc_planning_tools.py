@@ -3,7 +3,6 @@
 Engine facts are checked without a browser; the live checks drive pc.html (skipped without Playwright or the CDN).
 Nothing reaches the live backend."""
 
-import json
 
 import pytest
 

@@ -1,5 +1,7 @@
 # Lighthouse — Groundwork Plan (Round 3 M2)
 
+> Built since this was written: the status lines and milestone table below are from planning time. Live state: `games/lighthouse/CLAUDE.md`.
+
 Status: PLAN ONLY. No `games/lighthouse/` folder exists yet. Once approved, this becomes the seed for `games/lighthouse/CLAUDE.md` (per `game-template.md`).
 User answer (Round 3, M item 2): "yes but maybe make it feel like it is about to become a horror game at any minute even though it never does". Taste rule (standing): fun first, no lesson. No BCM tag (personal project). Working title only.
 

@@ -2,7 +2,6 @@
 There is no UI hint; finding it gives a wildlife-log style entry and a toast."""
 
 import json
-from pathlib import Path
 
 from .gb_helpers import log_kinds, make_mature, ring_around, tile, tile_marks, toast_text
 from .pagefiles import page_text

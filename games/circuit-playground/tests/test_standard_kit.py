@@ -102,5 +102,7 @@ def test_effects_and_sound_are_switchable_and_never_saved():
     assert "NoyvjSfx.control()" in settings and "getState" not in settings and "pyodide" not in settings
 
 
-def test_the_page_never_registers_a_service_worker_or_the_hub_only_includes_yet():
-    assert "serviceWorker" not in HTML + APP and "last-played.js" not in HTML
+def test_the_page_registers_no_service_worker_and_records_play():
+    assert "serviceWorker" not in HTML + APP
+    # QI-58 (play tracking) added the include once the game was on the hub.
+    assert 'shared/last-played.js" data-game-id="circuit-playground"' in HTML

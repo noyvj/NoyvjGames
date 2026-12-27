@@ -447,7 +447,6 @@ def test_a_missing_or_broken_shared_script_never_breaks_a_tick(game_env):
 
 
 def test_note_explains_the_state_and_the_page_loads_the_shared_scripts(game_env):
-    import os
     m = game_env.module
     _community_setup(m, enabled=False)
     m.render_community_note()

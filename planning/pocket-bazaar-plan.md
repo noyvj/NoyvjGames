@@ -1,5 +1,7 @@
 # Pocket Bazaar — Groundwork Plan (Round 3 M4)
 
+> Built since this was written: the status lines and milestone table below are from planning time. Live state: `games/pocket-bazaar/CLAUDE.md`.
+
 Status: PLAN ONLY. No `games/pocket-bazaar/` folder exists yet. Once approved, this becomes the seed for `games/pocket-bazaar/CLAUDE.md` (per `game-template.md`).
 User answer (Round 3, M item 4): "yes, i always loved these but they had the stupid energy limits and microtransactions." Taste rule (standing): fun first, no lesson. No BCM tag (personal project). Working title only.
 

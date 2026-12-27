@@ -1,5 +1,7 @@
 # Dead Reckoning — Groundwork Plan (Round 3 M5)
 
+> Built since this was written: the status lines and milestone table below are from planning time. Live state: `games/dead-reckoning/CLAUDE.md`.
+
 Status: PLAN ONLY. No `games/dead-reckoning/` folder exists yet. Once approved, this becomes the seed for `games/dead-reckoning/CLAUDE.md` (per `game-template.md`).
 User answer (Round 3, M item 5): "yes". Taste rule (standing): fun first. It teaches nothing on purpose, but the real navigation background is honest and adds texture (section 3). No BCM tag (personal project). Working title only.
 

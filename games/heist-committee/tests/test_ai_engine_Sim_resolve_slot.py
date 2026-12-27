@@ -22,7 +22,9 @@ def test_resolve_slot_sets_outcome_and_event(C):
 
 def test_resolve_slot_handles_partial_outcome(C):
     """Normal case: resolve_slot correctly records a partial outcome and adds the event."""
-    sim = engine.Sim(C, "pigeon_museum", ["dot", "pip", "bea", "tomasz", "hank"], bots.greedy_plan(C, "pigeon_museum", ["dot", "pip", "bea", "tomasz", "hank"]), seed=50)
+    crew = ["dot", "pip", "bea", "tomasz", "hank"]
+    # a plan made by dice: the sensible planner leaves so much margin that nothing ever comes out partial
+    sim = engine.Sim(C, "pigeon_museum", crew, bots.random_plan(C, "pigeon_museum", crew, 0), seed=0)
     sim.run()
 
     partial_slot = None
@@ -34,17 +36,10 @@ def test_resolve_slot_handles_partial_outcome(C):
         if partial_slot:
             break
 
-    if partial_slot is None:
-        # Fallback: verify structure for any task slot if no partial occurred with this seed
-        task_slot = next((s for lane_slots in sim.slots for s in lane_slots if s and s["action"]["kind"] == "task"), None)
-        assert task_slot is not None
-        return
-
-    action_events = [e for e in sim.events if e["type"] == "action" and e.get("lane") == partial_slot["lane"]]
-    assert len(action_events) > 0
-    last_ev = action_events[-1]
-
-    assert last_ev["outcome"] == "partial"
+    assert partial_slot is not None
+    action_events = [e for e in sim.events if e["type"] == "action" and e.get("lane") == partial_slot["lane"]
+                     and e.get("start") == partial_slot["start"]]
+    assert action_events and action_events[-1]["outcome"] == "partial"
     assert partial_slot["done"] is True
 
 

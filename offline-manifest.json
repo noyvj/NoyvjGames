@@ -8572,11 +8572,6 @@
      "path": "games/champ-de-mots/visual-styles.css",
      "bytes": 35637,
      "precached": true
-    },
-    {
-     "path": "games/champ-de-mots/written-exam-guide.html",
-     "bytes": 249626,
-     "precached": false
     }
    ],
    "shared": [
@@ -8858,7 +8853,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 16827295,
+   "bytes": 16577669,
    "bytes_complete": true
   },
   "continuum": {
@@ -31759,7 +31754,7 @@
     },
     {
      "path": "games/salvage-yard/index.html",
-     "bytes": 17682,
+     "bytes": 17718,
      "precached": true
     },
     {
@@ -31794,7 +31789,7 @@
     },
     {
      "path": "games/salvage-yard/pc.html",
-     "bytes": 19886,
+     "bytes": 19922,
      "precached": true
     },
     {
@@ -32047,7 +32042,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14353388,
+   "bytes": 14353460,
    "bytes_complete": true
   },
   "trade-empire": {
