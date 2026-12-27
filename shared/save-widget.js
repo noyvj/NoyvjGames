@@ -14,7 +14,8 @@
  * account slots, and on page load the account's most recent save for this game is loaded
  * automatically, unless the opening screen's "New Game" was chosen. There is no auto-save by
  * default, no conflict resolution: one explicit button, last write wins (the opt-in autosave
- * checkbox is the one exception, see SAVE-BUTTON-INTEGRATION.md section 7).
+ * checkbox is the one exception, see SAVE-BUTTON-INTEGRATION.md section 7; it stands aside rather
+ * than write over a save this page was not playing, see autosaveMayWrite()).
  *
  * Every localStorage access goes through lsGet/lsSet/lsRemove: blocked storage means "nothing
  * remembered", never a half-built widget.
@@ -1021,6 +1022,8 @@
       slotsKnown = true;
       setActiveSlot(n, true);
       try { lsSet(STORAGE_KEY, body.save_code); } catch (e) { /* convenience only */ }
+      pageCode = body.save_code;
+      savedHereJson = stateJson(state);
       showActiveCode(body.save_code, true);
       renderSlots();
       recordSaveSuccess();
@@ -1466,6 +1469,8 @@
       if (!res.ok) throw new Error(`status ${res.status}`);
       const body = await res.json();
       lsSet(STORAGE_KEY, body.save_code);
+      pageCode = body.save_code;
+      savedHereJson = stateJson(state);
       showActiveCode(body.save_code);
       recordSaveSuccess();
       afterSaveSuccess(state);
@@ -1487,6 +1492,25 @@
     saveButton.disabled = false;
     saveButton.textContent = tr("save.saveButton", "Save Progress");
   });
+
+  // What this page has itself loaded or saved, for autosaveMayWrite() below.
+  let pageCode = null;        // the anonymous save code
+  let savedHereJson = null;   // the last state saved from this page
+  let openingAnswered = false;
+  waitForOpeningChoice().then(() => { openingAnswered = true; });
+
+  // Autosave runs unattended, so it must never put a game over a save it was not playing: not while
+  // the opening screen is unanswered, not a never-played (or just reset) game, and, signed out, not
+  // over a code this page has neither loaded nor saved unless this browser's own game was restored
+  // (the signed-in slots already have the same "confirmed this visit" rule). The Save button is unaffected.
+  function autosaveMayWrite() {
+    if (!openingAnswered) return false;
+    const state = readGameState();
+    if (!state) return true;   // still loading or not wired up: doSave() deals with that
+    if (!isMeaningful(state) && stateJson(state) !== savedHereJson) return false;
+    const code = lsGet(STORAGE_KEY);
+    return slotMode() || !code || code === pageCode || hadLocalState;
+  }
 
   // Opt-in autosave every 5 minutes, default OFF (the one exception to "no auto-save", see
   // SAVE-BUTTON-INTEGRATION.md section 7). It calls the same doSave() as the button; last write
@@ -1530,6 +1554,7 @@
     // and remains the reliable fallback. Only a SUCCESSFUL autosave gets
     // any player-visible feedback, briefly, then reverts.
     if (forestBusy) return;   // B-15: never save over a forest switch in progress
+    if (!autosaveMayWrite()) return;
     const previousStatus = statusEl.textContent;
     maybeAutoSnapshot();
     const ok = await doSave(undefined, true);
@@ -1578,6 +1603,7 @@
       const body = await res.json();
       applyLoad(loadState, body.save_data, "load");
       lsSet(STORAGE_KEY, body.save_code);
+      pageCode = body.save_code;
       showActiveCode(body.save_code);
       loadInput.value = "";
       statusEl.textContent = tr("save.loaded", "Loaded!");
@@ -2024,6 +2050,7 @@
       if (data) {
         const loadState = window.pyodide.globals.get("load_state");
         applyLoad(loadState, data, null);
+        pageCode = entry.code;
       } else {
         await cfg.startNew();
         noteSynced();
