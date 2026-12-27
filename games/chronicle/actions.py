@@ -13,7 +13,7 @@ import web as wb
 from setdata import KIND_LABELS, event_start, parse_date, format_date
 from core import (CONFIDENCE_LABELS, HELP, MODES, S, SETS, SET_ORDER, STRENGTH_LABELS, STRENGTH_MEANING, _LEGEND, _claim_view,
                   _cleared, _counts, _cur_set, _event_full, _next_round, _prog, _unlocked, event_start_text,
-                  reset_engine)
+                  reset_engine, known_set)
 from views import (REVIEW_LABELS, _account_judged, _account_next_round, _account_points, _account_unlocked, _apuzzle,
                    _astart, _decision_unlocked, _decision_view, _default_start, _ensure_asession, _ensure_dsession,
                    _ensure_msession, _ensure_session, _ensure_wsession, _explanation, _letter, _make_puzzle, _mpuzzle,
@@ -45,7 +45,7 @@ def _str(req, key):
 
 def _set_for(req):
     set_id = req.get("set") or S["settings"].get("set")
-    if set_id not in SETS:
+    if not known_set(set_id):
         raise _Bad("Unknown set.")
     return SETS[set_id]
 

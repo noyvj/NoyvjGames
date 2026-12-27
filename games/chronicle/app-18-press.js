@@ -65,5 +65,5 @@
   onLongPress(".claim", function (node) { if (node.chronicleClaim) sourcesSheet(node.chronicleClaim); });
 
   // what the other parts use (see the File map in CLAUDE.md)
-  A.onLongPress = onLongPress; A.sourcesSheet = sourcesSheet;
+  A.onLongPress = onLongPress;
 })();

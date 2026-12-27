@@ -206,9 +206,14 @@ def _next_round(set_id, section_id):
     return r
 
 
+def known_set(set_id):
+    """True for a loaded set's id. Saved data can hold any JSON value, and `[] in SETS` raises."""
+    return isinstance(set_id, str) and set_id in SETS
+
+
 def _cur_set():
     wanted = S["settings"].get("set")
-    if wanted in SETS:
+    if known_set(wanted):
         return SETS[wanted]
     return SETS[SET_ORDER[0]] if SET_ORDER else None
 

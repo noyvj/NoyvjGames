@@ -7,7 +7,7 @@ practice ledger."""
 import progress
 import review as rv
 from actions import _Bad
-from core import S, SETS, _claim_view, _cur_set, _prog
+from core import S, SETS, _claim_view, _cur_set, _prog, known_set
 from puzzle import fnv1a64
 from views import REVIEW_LABELS
 
@@ -56,7 +56,7 @@ def _act_class_answer(req):
         raise _Bad("Press Next card to move on.")
     q = _question(cset, card)
     choice = req.get("choice")
-    if q is None or choice not in {o["id"] for o in q["options"]}:
+    if q is None or choice not in [o["id"] for o in q["options"]]:
         raise _Bad("Pick one of the listed options.")
     card["right"] = choice == q["answer"]
     if card["ready"]:
@@ -114,7 +114,7 @@ def saved():
 def merge(data):
     raw = data.get("classrun")
     held = S["classrun"]
-    if (held and held["at"] < len(held["cards"])) or not isinstance(raw, dict) or raw.get("set") not in SETS:
+    if (held and held["at"] < len(held["cards"])) or not isinstance(raw, dict) or not known_set(raw.get("set")):
         return
     cset, cards, at = SETS[raw["set"]], raw.get("cards"), raw.get("at")
     if not isinstance(cards, list) or not 1 <= len(cards) <= CARDS or type(at) is not int or not 0 <= at < len(cards):

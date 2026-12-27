@@ -4,7 +4,8 @@
 
   var A = window.ChronicleApp;
   var $ = A.$, el = A.el, clear = A.clear, act = A.act, announce = A.announce, panel = A.panel,
-      button = A.button, claimBlock = A.claimBlock;
+      button = A.button, claimBlock = A.claimBlock,
+      sourceList = A.sourceList;
 
   // send one exercise action; the engine's sentence is shown where the player is looking when it is refused
   function ask(request, box) {
@@ -58,23 +59,6 @@
     }
   });
 
-  function sources(list) {
-    var d = el("details", "year-sources");
-    d.appendChild(el("summary", null, "Sources (" + list.length + ")"));
-    var ul = el("ul");
-    list.forEach(function (s) {
-      var li = el("li"), link = el("a", null, s.title);
-      link.href = s.url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      li.appendChild(link);
-      li.appendChild(el("span", "source-meta", s.institution + ", read " + s.read));
-      ul.appendChild(li);
-    });
-    d.appendChild(ul);
-    return d;
-  }
-
   // a "start a new one" button with the line that says what is needed when it cannot start
   function starter(box, data, action, label, need) {
     if (!data.can_start) { box.appendChild(el("p", "note", need)); return; }
@@ -97,7 +81,7 @@
         pick.setAttribute("aria-label", (line.checked ? "Checked and right: " : "Choose as wrong: ") + "sentence " + (line.n + 1));
         pick.disabled = line.checked || d.status === "solved";
         li.appendChild(pick);
-        li.appendChild(sources(line.sources));
+        li.appendChild(sourceList(line.sources));
         ol.appendChild(li);
       });
       box.appendChild(ol);
@@ -159,12 +143,12 @@
       if (g.message) box.appendChild(el("p", "message-line", g.message));
       (g.answer || []).forEach(function (row, i) {
         box.appendChild(el("p", null, (i + 1) + ". " + row.text));
-        box.appendChild(sources(row.sources));
+        box.appendChild(sourceList(row.sources));
       });
     }
     starter(box, g, "logic_start", g.events ? "Another grid" : "Start a grid", "Find five moments in the timeline first: the grid is built from them.");
   });
 
   // what the other parts use (see the File map in CLAUDE.md)
-  A.exercise = { ask: ask, focusFirst: focusFirst, sources: sources, starter: starter };
+  A.exercise = { ask: ask, focusFirst: focusFirst, sources: sourceList, starter: starter };
 })();

@@ -2,7 +2,7 @@
 bookmarks and highlights. Only what the player has found is ever given out here: a moment not yet placed has no date and
 no source titles (a title can give the year away), only the names of its publishers."""
 
-from core import HELP, S, SETS, SET_ORDER, _claim_view, _prog, event_start_text
+from core import HELP, S, SETS, SET_ORDER, _claim_view, _prog, event_start_text, known_set
 from setdata import format_date, parse_date
 
 MAIN_LANE = "set"
@@ -40,7 +40,7 @@ def lanes(cset):
 def card(cset, event_id):
     """One moment's evidence for the hover card. Found: the date and the date claim's sources. Not found yet: only the
     names of the publishers behind it, so a puzzle's answer is never given away."""
-    if event_id not in cset.events:
+    if not isinstance(event_id, str) or event_id not in cset.events:
         return None
     found = event_id in _prog(cset.id)["learned"]
     sources = _date_sources(cset, event_id)
@@ -260,7 +260,7 @@ def merge(data):
                 held[key] = _join(held.get(key, []) + clean)
     pins = data.get("pins") if isinstance(data.get("pins"), list) else []
     for entry in pins[:PINS_MAX]:
-        if not isinstance(entry, dict) or entry.get("set") not in SETS:
+        if not isinstance(entry, dict) or not known_set(entry.get("set")):
             continue
         cset = SETS[entry["set"]]
         if _pin_kind(cset, entry.get("id")) and {"set": cset.id, "id": entry["id"]} not in S["pins"] and len(S["pins"]) < PINS_MAX:

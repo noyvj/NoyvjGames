@@ -12,7 +12,7 @@ import progress
 from actions import _Bad
 from core import S, SETS, _cur_set, _prog
 from play import _board, _code, _learned, _open, _rng, _turn
-from puzzle import Rng, fnv1a64
+from puzzle import Rng, fnv1a64, span_words
 from setdata import event_key, year_of
 
 ACTIONS = {}
@@ -136,8 +136,8 @@ def case_clues(cset, hidden, suspects):
     """(heading, clue) pairs about the hidden moment, each a plain fact from the set's sourced data."""
     e = cset.events[hidden]
     year = year_of(e)
-    out = [("The century", "It happened in the %d00s." % (year // 100)),
-           ("The decade", "It happened in the %d0s." % (year // 10))]
+    out = [("The century", "It happened in %s." % span_words(year, 100)),
+           ("The decade", "It happened in %s." % span_words(year, 10))]
     if e.get("people"):
         out.append(("A person", "%s is part of it." % cset.people[e["people"][0]]["name"]))
     else:

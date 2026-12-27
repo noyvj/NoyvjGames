@@ -373,14 +373,17 @@
     wireDifficulty();
     mountCopyResult();
     var cached = jsonParse(lsGet(LS_VIEW) || "null");
+    var shown = false;
     if (cached && cached.puzzle && cached.set) {
       A.view = cached;
-      render();
-      setStatus("Warming up the archive... (showing where you left off)");
-    } else {
-      setStatus("Warming up the archive...");
-      renderStaticPlaceholder();
+      try { render(); shown = true; } catch (err) {     // a damaged or out of date copy must not stop the engine
+        console.warn("chronicle: the cached view could not be drawn", err);
+        A.view = null;
+        lsRemove(LS_VIEW);
+      }
     }
+    setStatus(shown ? "Warming up the archive... (showing where you left off)" : "Warming up the archive...");
+    if (!shown) renderStaticPlaceholder();
     setTimeout(startEngine, 0);
   }
 

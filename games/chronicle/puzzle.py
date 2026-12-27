@@ -82,6 +82,14 @@ class Puzzle:
                 "size": self.size, "tray": list(self.tray), "answer": list(self.answer)}
 
 
+def span_words(year, width):
+    """The stretch of `width` years a year falls in, in words that also work before the common era."""
+    start = year // width * width
+    if start < 0:
+        return "%d to %d BCE" % (-start, -start - width + 1)
+    return "1 to %d" % (width - 1) if start == 0 else "the %ds" % start
+
+
 def _distinct(cset, ids):
     keys = [event_key(cset.events[i]) for i in ids]
     return len(set(keys)) == len(keys)

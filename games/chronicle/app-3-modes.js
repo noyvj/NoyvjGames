@@ -446,7 +446,7 @@
 
   // what the other parts use (see the File map in CLAUDE.md)
   A.answerAccount = answerAccount; A.answerReview = answerReview; A.onWebCard = onWebCard;
-  A.passageReveal = passageReveal; A.pickDecision = pickDecision; A.renderAccount = renderAccount;
+  A.passageReveal = passageReveal; A.binLabel = binLabel; A.pickDecision = pickDecision; A.renderAccount = renderAccount;
   A.renderDecision = renderDecision; A.renderMyth = renderMyth; A.renderReview = renderReview;
   A.renderWeb = renderWeb; A.sortClaim = sortClaim; A.threadBlock = threadBlock;
 })();

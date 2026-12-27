@@ -138,7 +138,7 @@ def view(_cset):
         out["ending"] = {
             "same": same,
             "line": ("You and Pepys would have got on: you went his way every time." if same == len(LETTERS) else
-                     "You and Pepys agreed %d times in five. He would have argued about the rest over supper." % same),
+                     "You and Pepys agreed on %d of the five choices. He would have argued about the rest over supper." % same),
             "path": [{"heading": letter[0], "yours": letter[2][pick][0], "did": claim(letter[3])}
                      for pick, letter in zip(board["picks"], LETTERS)],
             "start": claim("start")}

@@ -4,7 +4,7 @@
   "use strict";
 
   var A = window.ChronicleApp;
-  var $ = A.$, clear = A.clear, el = A.el, kit = A.kit, send = A.send, announce = A.announce;
+  var clear = A.clear, el = A.el, kit = A.kit, send = A.send, announce = A.announce;
   var TARGETS = ".card[data-card], .slot[data-slot], .lane-card[data-event], .tile.found";
   var box = el("div", "hover-card");
   box.id = "hover-card";
@@ -86,7 +86,4 @@
   document.addEventListener("scroll", function (ev) { if (!box.hidden && ev.target !== box && !box.contains(ev.target)) hide(); }, true);
   document.addEventListener("click", function (ev) { if (!box.contains(ev.target)) hide(); });
   A.hooks.push(function () { if (shownFor && !document.body.contains(shownFor)) hide(); });
-
-  // what the other parts use (see the File map in CLAUDE.md)
-  A.hideHover = hide;
 })();

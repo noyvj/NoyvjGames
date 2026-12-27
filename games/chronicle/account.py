@@ -23,7 +23,6 @@ from puzzle import Rng
 from setdata import ACCOUNT_KINDS, PURPOSES, VANTAGES
 
 SEED_VERSION = "v1"
-QUESTIONS = ("who", "kind", "vantage", "purpose", "left_out")
 PROMPTS = {
     "who": "Who wrote the source behind this passage?",
     "kind": "Is that source primary or secondary?",

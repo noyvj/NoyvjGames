@@ -74,7 +74,7 @@ import web as wb
 from pathlib import Path
 # Some names are re-exported for the tests, which read them from game (S, SETS, HELP, ...).
 from core import (HELP, LOAD_PROBLEMS, MAX_IDS, MODES, S, SCHEMA, SETS, SET_ORDER, _counts, _prog, load_sets,  # noqa: F401
-                  register_set, reset_engine)
+                  register_set, reset_engine, known_set)
 from views import (REVIEW_LABELS, _review_explainer, _account_unlocked, _decision_unlocked, _earned_now, _ensure_session, _myth_unlocked, _thread_view,  # noqa: F401
                    _view, _web_unlocked)
 from actions import (_Bad, _act_account_answer, _act_account_check, _act_account_next, _act_account_show,
@@ -109,6 +109,8 @@ def handle_dict(req):
         if not isinstance(req, dict):
             raise _Bad("Bad request.")
         action = req.get("action")
+        if not isinstance(action, str):
+            raise _Bad("Unknown action.")
         before = set(_earned_now())
         dirty = False
         if action == "boot":
@@ -226,7 +228,7 @@ def _clean_session(raw):
     if not isinstance(raw, dict):
         return None
     set_id, section_id, round_no = raw.get("set"), raw.get("section"), raw.get("round")
-    if set_id not in SETS or isinstance(round_no, bool) or not isinstance(round_no, int) or not 0 <= round_no <= 10000:
+    if not known_set(set_id) or isinstance(round_no, bool) or not isinstance(round_no, int) or not 0 <= round_no <= 10000:
         return None
     cset = SETS[set_id]
     if cset.section(section_id) is None:
@@ -267,7 +269,7 @@ def _clean_wsession(raw):
     if not isinstance(raw, dict):
         return None
     set_id, chapter_id, round_no = raw.get("set"), raw.get("chapter"), raw.get("round")
-    if set_id not in SETS or isinstance(round_no, bool) or not isinstance(round_no, int) or not 0 <= round_no <= 10000:
+    if not known_set(set_id) or isinstance(round_no, bool) or not isinstance(round_no, int) or not 0 <= round_no <= 10000:
         return None
     cset = SETS[set_id]
     ch = cset.web_chapter(chapter_id)
@@ -305,7 +307,7 @@ def _clean_msession(raw):
     if not isinstance(raw, dict):
         return None
     set_id, chapter_id, round_no = raw.get("set"), raw.get("chapter"), raw.get("round")
-    if set_id not in SETS or isinstance(round_no, bool) or not isinstance(round_no, int) or not 0 <= round_no <= 10000:
+    if not known_set(set_id) or isinstance(round_no, bool) or not isinstance(round_no, int) or not 0 <= round_no <= 10000:
         return None
     cset = SETS[set_id]
     ch = cset.myth_chapter(chapter_id)
@@ -346,7 +348,7 @@ def _clean_asession(raw):
     if not isinstance(raw, dict):
         return None
     set_id, account_id, round_no = raw.get("set"), raw.get("account"), raw.get("round")
-    if set_id not in SETS or isinstance(round_no, bool) or not isinstance(round_no, int) or not 0 <= round_no <= 10000:
+    if not known_set(set_id) or isinstance(round_no, bool) or not isinstance(round_no, int) or not 0 <= round_no <= 10000:
         return None
     cset = SETS[set_id]
     a = cset.account(account_id)
@@ -388,7 +390,7 @@ def _clean_dsession(raw):
     if not isinstance(raw, dict):
         return None
     set_id, did = raw.get("set"), raw.get("decision")
-    if set_id not in SETS:
+    if not known_set(set_id):
         return None
     d = SETS[set_id].decision(did)
     if d is None or not _decision_unlocked(set_id, d):
@@ -407,19 +409,57 @@ def _clean_srs(raw, cset):
         kind, ident = rv.split_key(key)
         if not isinstance(key, str) or ident not in valid.get(kind, ()) or not isinstance(rec, dict):
             continue
-        nums = {}
-        for field, lo, hi in (("step", 0, 99), ("due", 0, rv.MAX_DAY + 40), ("asked", 0, 100000), ("right", 0, 100000)):
-            v = rec.get(field)
-            if isinstance(v, bool) or not isinstance(v, int) or not lo <= v <= hi:
-                nums = None
-                break
-            nums[field] = v
-        last = rec.get("last")
-        if nums is None or nums["right"] > nums["asked"] or not (last is None or (isinstance(last, int) and not isinstance(last, bool) and 0 <= last <= rv.MAX_DAY)):
-            continue
-        nums["last"] = last
-        out[key] = nums
+        nums = _srs_nums(rec)
+        if nums is not None:
+            out[key] = nums
     return out
+
+
+def _count_in(v, lo, hi):
+    return type(v) is int and lo <= v <= hi
+
+
+def _srs_nums(rec):
+    """One review record with sound numbers, or None."""
+    nums = {}
+    for field, lo, hi in (("step", 0, 99), ("due", 0, rv.MAX_DAY + 40), ("asked", 0, 100000), ("right", 0, 100000)):
+        if not _count_in(rec.get(field), lo, hi):
+            return None
+        nums[field] = rec[field]
+    last = rec.get("last")
+    if nums["right"] > nums["asked"] or not (last is None or _count_in(last, 0, rv.MAX_DAY)):
+        return None
+    nums["last"] = last
+    return nums
+
+
+def _keep_unknown(raw, old):
+    """Every part of a missing set's progress, checked for shape and joined with what is already held."""
+    def pairs(field):
+        v = raw.get(field)
+        return [(k, r) for k, r in list(v.items())[:MAX_IDS] if isinstance(r, dict)] if isinstance(v, dict) else []
+
+    out = {}
+    for field in ("learned", "revealed", "threads", "sorted", "judged"):
+        v = raw.get(field) if isinstance(raw.get(field), list) else []
+        out[field] = sorted(set(old.get(field, [])) | {x for x in v[:MAX_IDS] if isinstance(x, str)})
+    for field, name in (("solved", "checks"), ("web_solved", "misses"), ("myth_solved", "checks"),
+                        ("account_solved", "checks")):
+        held = dict(old.get(field, {}))
+        for key, rec in pairs(field):
+            if _count_in(rec.get(name), 0, 100000) and (key not in held or rec[name] < held[key][name]):
+                held[key] = {name: rec[name]}
+        out[field] = held
+    out["decided"] = dict(old.get("decided", {}))
+    for key, rec in pairs("decided"):
+        if isinstance(rec.get("picked"), str):
+            out["decided"].setdefault(key, {"picked": rec["picked"]})
+    out["srs"] = dict(old.get("srs", {}))
+    for key, rec in pairs("srs"):
+        nums = _srs_nums(rec)
+        if nums is not None:
+            out["srs"][key] = nums
+    return {k: v for k, v in out.items() if v or k in ("learned", "solved", "revealed", "decided")}
 
 
 shelf.CLEANERS.update({"timeline": _clean_session, "web": _clean_wsession, "myth": _clean_msession,
@@ -440,16 +480,7 @@ def load_state(data):
             continue
         if set_id not in SETS:
             # Progress for a set this build does not have is kept (and written back out), never interpreted.
-            learned = [x for x in (raw.get("learned") if isinstance(
-                raw.get("learned"), list) else [])[:MAX_IDS] if isinstance(x, str)]
-            solved = {str(k): {"checks": v["checks"]} for k, v in list((raw.get("solved") if isinstance(raw.get("solved"), dict) else {}).items())[:MAX_IDS]
-                      if isinstance(v, dict) and isinstance(v.get("checks"), int) and not isinstance(v.get("checks"), bool)}
-            extra = {k: [x for x in (raw.get(k) if isinstance(raw.get(k), list) else [])[:MAX_IDS]
-                         if isinstance(x, str)] for k in ("threads", "sorted", "judged")}
-            decided = {str(k): {"picked": v["picked"]} for k, v in list((raw.get("decided") if isinstance(raw.get("decided"), dict) else {}).items())[:MAX_IDS]
-                       if isinstance(v, dict) and isinstance(v.get("picked"), str)}
-            S["unknown"][set_id] = dict({"learned": learned, "solved": solved,
-                                        "revealed": [], "decided": decided}, **extra)
+            S["unknown"][set_id] = _keep_unknown(raw, S["unknown"].get(set_id) or {})
             continue
         cset = SETS[set_id]
         prog = _prog(set_id)
@@ -476,7 +507,7 @@ def load_state(data):
         decided = raw.get("decided") if isinstance(raw.get("decided"), dict) else {}
         for did, rec in list(decided.items())[:MAX_IDS]:
             d = cset.decision(did) if isinstance(did, str) else None
-            if d is not None and isinstance(rec, dict) and rec.get("picked") in {o["id"] for o in d["options"]}:
+            if d is not None and isinstance(rec, dict) and rec.get("picked") in [o["id"] for o in d["options"]]:
                 prog["decided"].setdefault(did, {"picked": rec["picked"]})        # a first choice is never replaced
         for key, rec in _clean_srs(raw.get("srs"), cset).items():
             old = prog["srs"].get(key)
@@ -506,7 +537,7 @@ def load_state(data):
     settings = data.get("settings") if isinstance(data.get("settings"), dict) else {}
     if isinstance(settings.get("hints"), bool):
         S["settings"]["hints"] = settings["hints"]
-    if settings.get("set") in SETS:
+    if known_set(settings.get("set")):
         S["settings"]["set"] = settings["set"]
     if settings.get("mode") in MODES:
         S["settings"]["mode"] = settings["mode"]
