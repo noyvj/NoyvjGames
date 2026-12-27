@@ -1,0 +1,65 @@
+{
+  "game": "smithy-heat",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Heat",
+      "description": "Solve your first piece."
+    },
+    {
+      "id": "five_solves",
+      "label": "Good Fire",
+      "description": "Solve 5 pieces."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Full Rack",
+      "description": "Solve every piece in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Halfway Hot",
+      "description": "Solve 10 pieces."
+    },
+    {
+      "id": "all_solved",
+      "label": "Reader of Colours",
+      "description": "Solve all 20 pieces."
+    },
+    {
+      "id": "own_hands",
+      "label": "Smith's Eye",
+      "description": "Solve 5 pieces without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one piece."
+    },
+    {
+      "id": "best_one",
+      "label": "Banked Fire",
+      "description": "Solve one piece on the least coal."
+    },
+    {
+      "id": "best_ten",
+      "label": "Thrifty Smith",
+      "description": "Solve 10 pieces on the least coal."
+    },
+    {
+      "id": "best_all",
+      "label": "Not a Coal Wasted",
+      "description": "Solve every piece on the least coal."
+    },
+    {
+      "id": "every_chapter",
+      "label": "Every Kind of Iron",
+      "description": "Finish a piece in every chapter."
+    },
+    {
+      "id": "temperer",
+      "label": "Straw and Blue",
+      "description": "Finish 4 pieces that are quenched."
+    }
+  ]
+}

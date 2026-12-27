@@ -1,0 +1,100 @@
+{
+  "name": "Colour of Heat",
+  "working_title": true,
+  "blurb": "Choose the colour of heat for each job on a piece of iron, on as little coal as you can. 20 pieces, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#ff9a3c",
+  "bg": [
+    "#2a1a10",
+    "#0c0704"
+  ],
+  "status": "All folder milestones complete: choose the heat colour for each job on a piece (20 pieces, each proved workable with its least coal, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "b2"
+    },
+    {
+      "action": "level",
+      "id": "d5"
+    },
+    {
+      "action": "move",
+      "do": "work",
+      "heat": 0
+    },
+    {
+      "action": "move",
+      "do": "work",
+      "heat": 1
+    },
+    {
+      "action": "move",
+      "do": "work",
+      "heat": 2
+    },
+    {
+      "action": "move",
+      "do": "work",
+      "heat": 3
+    },
+    {
+      "action": "move",
+      "do": "work",
+      "heat": 4
+    },
+    {
+      "action": "move",
+      "do": "work",
+      "heat": 5
+    },
+    {
+      "action": "move",
+      "do": "work",
+      "heat": 6
+    },
+    {
+      "action": "move",
+      "do": "work",
+      "heat": 7
+    }
+  ],
+  "smoke_steps": 300
+}

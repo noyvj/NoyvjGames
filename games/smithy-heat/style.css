@@ -1,0 +1,23 @@
+/* Colour of Heat: the shared dark-forest look (shared/workshop.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+.bar-art { display: block; width: 100%; max-width: 20rem; margin: 0 auto; }
+.anvil-art { fill: var(--ws-line); }
+.bar-label { fill: var(--ws-text); font-size: 15px; font-weight: 700; text-anchor: middle; }
+.heat-fill { stroke: var(--ws-text); stroke-width: 1; }
+.heat0 { --heat: #34383d; } .heat1 { --heat: #5c1f1a; } .heat2 { --heat: #8c2418; } .heat3 { --heat: #c2381c; } .heat4 { --heat: #e8741f; }
+.heat5 { --heat: #f5a623; } .heat6 { --heat: #ffd33d; } .heat7 { --heat: #fff6d5; }
+rect.heat-fill, path.heat-fill { fill: var(--heat); }
+.jobs { padding-left: 1.4rem; margin: 0.4rem 0; }
+.job { border: 1px solid var(--ws-line); border-radius: 0.4rem; padding: 0.2rem 0.5rem; margin: 0.25rem 0; background: var(--ws-surface-2); }
+.job.now { border: 2px solid var(--ws-accent); }
+.job.later { border-style: dashed; }
+.job-words { font-size: 0.9rem; color: var(--ws-muted); }
+.job-done { font-size: 0.9rem; font-weight: 700; }
+.colours { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.35rem; margin: 0.5rem 0; }
+.colours button { display: flex; flex-direction: column; align-items: center; min-height: 44px; min-width: 0; padding: 0.3rem 0.15rem; font-size: 0.85rem; line-height: 1.25; }
+.swatch { width: 100%; height: 0.55rem; border-radius: 0.2rem; background: var(--heat); border: 1px solid var(--ws-muted); }
+.colour-why { font-size: 0.72rem; font-style: italic; }
+.colours button.mark { outline: 3px dashed var(--ws-accent); outline-offset: -3px; }
+html[data-layout="pc"] .jobs { columns: 2; }
+html[data-layout="pc"] .job { break-inside: avoid; }
