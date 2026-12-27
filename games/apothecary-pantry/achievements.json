@@ -1,0 +1,65 @@
+{
+  "game": "apothecary-pantry",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "A Place for Everything",
+      "description": "Solve your first larder."
+    },
+    {
+      "id": "five_solves",
+      "label": "Tidy Shelves",
+      "description": "Solve 5 larders."
+    },
+    {
+      "id": "one_chapter",
+      "label": "Whole Larder Wing",
+      "description": "Solve every larder in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Half the Houses",
+      "description": "Solve 10 larders."
+    },
+    {
+      "id": "all_solved",
+      "label": "Master Packer",
+      "description": "Solve all 20 larders."
+    },
+    {
+      "id": "own_hands",
+      "label": "My Own Order",
+      "description": "Solve 5 larders without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one larder."
+    },
+    {
+      "id": "best_one",
+      "label": "Right to Hand",
+      "description": "Solve one larder with the least stretching."
+    },
+    {
+      "id": "best_ten",
+      "label": "Barely a Stretch",
+      "description": "Solve 10 larders with the least stretching."
+    },
+    {
+      "id": "best_all",
+      "label": "No Stretching at All",
+      "description": "Solve every larder with the least stretching."
+    },
+    {
+      "id": "every_chapter",
+      "label": "Every Wing Visited",
+      "description": "Pack a larder in every chapter."
+    },
+    {
+      "id": "cool_head",
+      "label": "Cool Stone Keeper",
+      "description": "Pack 5 larders that have something to keep cool."
+    }
+  ]
+}
