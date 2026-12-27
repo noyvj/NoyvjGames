@@ -1,0 +1,110 @@
+{
+  "name": "Candle Evening",
+  "working_title": true,
+  "blurb": "Light each candle in the one order the evening's customs allow. 20 gentle gatherings, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#ffd27a",
+  "bg": [
+    "#221a2b",
+    "#0b0810"
+  ],
+  "status": "All folder milestones complete: light candles by each evening's customs (20 evenings, each proved to have exactly one order with no idle custom, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "b2"
+    },
+    {
+      "action": "level",
+      "id": "d5"
+    },
+    {
+      "action": "move",
+      "do": "light",
+      "candle": 0
+    },
+    {
+      "action": "move",
+      "do": "light",
+      "candle": 1
+    },
+    {
+      "action": "move",
+      "do": "light",
+      "candle": 2
+    },
+    {
+      "action": "move",
+      "do": "light",
+      "candle": 3
+    },
+    {
+      "action": "move",
+      "do": "light",
+      "candle": 4
+    },
+    {
+      "action": "move",
+      "do": "light",
+      "candle": 5
+    },
+    {
+      "action": "move",
+      "do": "light",
+      "candle": 6
+    },
+    {
+      "action": "move",
+      "do": "light",
+      "candle": 7
+    },
+    {
+      "action": "move",
+      "do": "snuff",
+      "candle": 0
+    },
+    {
+      "action": "move",
+      "do": "snuff",
+      "candle": 2
+    }
+  ],
+  "smoke_steps": 300
+}

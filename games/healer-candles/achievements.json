@@ -1,0 +1,50 @@
+{
+  "game": "healer-candles",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Flame",
+      "description": "Solve your first evening."
+    },
+    {
+      "id": "five_solves",
+      "label": "Keeper of Matches",
+      "description": "Solve 5 evenings."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Season of Evenings",
+      "description": "Solve every evening in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Half the Lamps",
+      "description": "Solve 10 evenings."
+    },
+    {
+      "id": "all_solved",
+      "label": "Every Evening Kept",
+      "description": "Solve all 20 evenings."
+    },
+    {
+      "id": "own_hands",
+      "label": "By Heart",
+      "description": "Solve 5 evenings without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one evening."
+    },
+    {
+      "id": "every_chapter",
+      "label": "All Four Gatherings",
+      "description": "Keep an evening in every chapter."
+    },
+    {
+      "id": "round_table",
+      "label": "Round the Whole Table",
+      "description": "Keep 5 evenings around a closed ring."
+    }
+  ]
+}
