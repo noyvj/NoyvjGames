@@ -1,0 +1,18 @@
+/* Neat Wrap: the shared dark-forest look (shared/workshop.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+.wrap-board { position: relative; max-width: calc(var(--cols) * 4rem); margin: 0 auto; }
+.wrap-board .grid { max-width: none; }
+html[data-layout="pc"] #board .wrap-board { max-width: min(calc(var(--cols) * 4rem), calc((100vh - 400px) * var(--cols) / var(--rows))); }
+html[data-layout="pc"] #board .wrap-board .grid { max-width: none; }
+.wrap-board .grid button.cell { font-size: 1.1rem; }
+.wrap-board .grid button.cell.bare { background: var(--ws-surface-2); }
+.wrap-board .grid button.cell.wrapped { background: var(--ws-cell); border-color: var(--ws-accent); }
+.wrap-board .grid button.cell.head { outline: 3px solid var(--ws-good); outline-offset: -3px; }
+.wrap-board .grid button.cell.mark { outline: 3px dashed var(--ws-accent); outline-offset: -4px; }
+.wrap-line { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.wrap-line polyline { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.wrap-line .linen { stroke: #efe3c4; stroke-width: 0.34; opacity: 0.55; }
+.wrap-line .stitch { stroke: #8a6236; stroke-width: 0.05; stroke-dasharray: 0.12 0.12; }
+.broken { color: var(--ws-bad); font-weight: 700; }
+.key-line { text-align: center; }

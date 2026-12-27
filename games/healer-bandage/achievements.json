@@ -1,0 +1,65 @@
+{
+  "game": "healer-bandage",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Dressing",
+      "description": "Solve your first wrap."
+    },
+    {
+      "id": "five_solves",
+      "label": "Steady Hands",
+      "description": "Solve 5 wraps."
+    },
+    {
+      "id": "one_chapter",
+      "label": "Whole Shelf of Linen",
+      "description": "Solve every wrap in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Half the Visitors",
+      "description": "Solve 10 wraps."
+    },
+    {
+      "id": "all_solved",
+      "label": "Nothing Left Unbound",
+      "description": "Solve all 20 wraps."
+    },
+    {
+      "id": "own_hands",
+      "label": "My Own Knots",
+      "description": "Solve 5 wraps without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one wrap."
+    },
+    {
+      "id": "best_one",
+      "label": "Neat as a Pin",
+      "description": "Solve one wrap with the fewest turns."
+    },
+    {
+      "id": "best_ten",
+      "label": "Barely a Crease",
+      "description": "Solve 10 wraps with the fewest turns."
+    },
+    {
+      "id": "best_all",
+      "label": "Not One Extra Turn",
+      "description": "Solve every wrap with the fewest turns."
+    },
+    {
+      "id": "every_chapter",
+      "label": "Every Kind of Hurt",
+      "description": "Finish a wrap in every chapter."
+    },
+    {
+      "id": "knotted",
+      "label": "Knot Keeper",
+      "description": "Finish 5 wraps that have knots."
+    }
+  ]
+}
