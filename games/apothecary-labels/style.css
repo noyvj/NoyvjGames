@@ -1,0 +1,20 @@
+/* Shelf Labels: the shared dark-forest look (shared/workshop.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+.shelf-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(4.6rem, 1fr)); gap: 0.35rem; padding-bottom: 0.4rem; border-bottom: 6px solid #6b4a2a; }
+.shelf-row button.jar { display: flex; flex-direction: column; align-items: center; gap: 0.1rem; min-width: 0; min-height: 44px; padding: 0.3rem 0.2rem; background: var(--ws-surface-2); border: 1px solid var(--ws-line); border-radius: 0.4rem; font-size: 0.78rem; line-height: 1.2; overflow-wrap: anywhere; }
+.jar-number { font-weight: 700; color: var(--ws-muted); }
+.jar-art { width: 2.4rem; height: 2.8rem; }
+.jar-label { font-size: 0.85rem; min-height: 1.2em; }
+button.jar.mark, .herbal button.mark { outline: 3px dashed var(--ws-accent); outline-offset: -3px; }
+.herbal { display: flex; flex-direction: column; gap: 0.3rem; margin: 0.75rem 0; }
+.herbal button { min-height: 44px; text-align: left; padding: 0.4rem 0.6rem; }
+.herbal button strong { text-transform: capitalize; }
+.herbal button.placed { opacity: 0.75; }
+.herbal button[aria-pressed="true"] { border: 3px solid var(--ws-accent); opacity: 1; }
+.notes-heading { margin: 0.5rem 0 0.25rem; font-size: 1.05rem; }
+.notes { list-style: none; margin: 0 0 0.5rem; padding: 0; }
+.notes li { padding: 0.3rem 0; border-bottom: 1px solid var(--ws-line); }
+.note-state { display: inline-block; min-width: 4.5rem; font-size: 0.85rem; color: var(--ws-muted); }
+.notes li.kept .note-state { color: var(--ws-good); font-weight: 700; }
+.notes li.broken .note-state { color: var(--ws-bad); font-weight: 700; }

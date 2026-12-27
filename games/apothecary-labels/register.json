@@ -1,0 +1,100 @@
+{
+  "name": "Shelf Labels",
+  "working_title": true,
+  "blurb": "Work out which made-up herb is in which jar from colour, smell and use clues. 20 shelves, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#f2bb66",
+  "bg": [
+    "#14241c",
+    "#06100c"
+  ],
+  "status": "All folder milestones complete: deduce which invented herb is in which jar (20 shelves, each with exactly one answer and no spare note, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "b2"
+    },
+    {
+      "action": "level",
+      "id": "d5"
+    },
+    {
+      "action": "move",
+      "do": "put",
+      "name": 0,
+      "jar": 0
+    },
+    {
+      "action": "move",
+      "do": "put",
+      "name": 1,
+      "jar": 1
+    },
+    {
+      "action": "move",
+      "do": "put",
+      "name": 2,
+      "jar": 2
+    },
+    {
+      "action": "move",
+      "do": "put",
+      "name": 3,
+      "jar": 3
+    },
+    {
+      "action": "move",
+      "do": "put",
+      "name": 0,
+      "jar": 2
+    },
+    {
+      "action": "move",
+      "do": "lift",
+      "jar": 0
+    },
+    {
+      "action": "move",
+      "do": "lift",
+      "jar": 2
+    }
+  ],
+  "smoke_steps": 300
+}
