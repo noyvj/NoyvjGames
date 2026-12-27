@@ -3,6 +3,7 @@
  * shared/pw-core.js. Every one has an entry in the Tools dialog and can be switched off; none of them is timed.
  *
  *   suggest   R4-PW-19: "Would you like a suggestion?" answers only when you press it
+ *   checklist R4-PW-30: "What 100% means", the whole achievement list with every requirement written out
  *
  * The game's achievements come from shared/next-achievement-auto.js, which already reads them (the panel's rows, or
  * the game's achievements_summary()). This file only reads them: no game state or save is changed.
@@ -62,5 +63,58 @@
 
   extras.tool({ id: "suggest", label: "Would you like a suggestion?", order: 15, run: openSuggestion });
 
-  window.NoyvjPWGame = { achievements, nearest, done, progressText, suggestions };
+  // ---- R4-PW-30 ------------------------------------------------------------------------------------------------
+
+  let catalogPromise = null;
+  // The game's own list (achievements.json beside the page): the thing 100% is measured against.
+  function catalog() {
+    if (!catalogPromise) {
+      catalogPromise = fetch("achievements.json").then((res) => (res.ok ? res.json() : null))
+        .then((data) => (data && Array.isArray(data.achievements) ? data.achievements.filter((a) => a && a.id && a.label) : []))
+        .catch(() => []);
+    }
+    return catalogPromise;
+  }
+
+  const secretIds = (list) => new Set(list.filter((a) => a.hidden).map((a) => a.id));
+
+  function openChecklist() {
+    const panel = extras.dialog("What 100% means");
+    const status = extras.el("p", { role: "status" }, "Reading the list\u2026");
+    panel.body.appendChild(status);
+    catalog().then((all) => {
+      if (!all.length) { status.textContent = "This game has no achievement list to show."; return; }
+      const mine = achievements();
+      const earned = new Set(mine.filter(done).map((a) => a.id).concat(pw.game(slug).earned));
+      const secret = secretIds(mine);
+      const have = all.filter((a) => earned.has(a.id)).length;
+      status.textContent = `100% is all ${all.length} of these. You have ${have}.`;
+      panel.body.appendChild(extras.el("p", {}, "Nothing else is required: no hidden conditions, no time limits and no daily visits."));
+      const items = extras.el("ul", { class: "noyvj-checklist" });
+      items.style.paddingLeft = "0";
+      items.style.listStyle = "none";
+      let hiddenCount = 0;
+      all.forEach((a) => {
+        const item = extras.el("li", { "data-checklist-id": a.id });
+        item.style.margin = "0.4rem 0";
+        const got = earned.has(a.id);
+        item.append(extras.el("strong", {}, `${got ? "\u2713 Done: " : "\u25cb To do: "}${a.label}. `));
+        const need = extras.el("span", {}, a.description || "");
+        if (secret.has(a.id) && !got) { need.hidden = true; need.setAttribute("data-secret", ""); hiddenCount += 1; }
+        item.appendChild(need);
+        items.appendChild(item);
+      });
+      panel.body.appendChild(items);
+      if (hiddenCount) {
+        const reveal = extras.el("button", { type: "button", class: "noyvj-reveal" }, `Show the ${hiddenCount} secret requirement${hiddenCount === 1 ? "" : "s"}`);
+        reveal.addEventListener("click", () => { items.querySelectorAll("[data-secret]").forEach((n) => { n.hidden = false; }); reveal.remove(); });
+        panel.body.insertBefore(reveal, items);
+      }
+    });
+  }
+
+  extras.tool({ id: "checklist", label: "What 100% means", order: 16, run: openChecklist,
+    when: () => Boolean(document.getElementById("achievements-toggle-button")) });
+
+  window.NoyvjPWGame = { achievements, nearest, done, progressText, suggestions, catalog };
 })();

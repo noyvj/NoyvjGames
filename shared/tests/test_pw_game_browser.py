@@ -16,3 +16,17 @@ def test_suggestion_answers_only_when_asked_and_skips_secrets(chromium):
     assert not any("???" in s or "First Drop" in s for s in seen)
     assert not h.errors
     h.close()
+
+
+def test_checklist_lists_everything_and_keeps_secrets_until_asked(chromium):
+    h = open_game(chromium)
+    open_tools(h)
+    h.page.click("#noyvj-tool-checklist")
+    h.page.wait_for_selector("[data-checklist-id=far]")
+    assert "100% is all 4 of these. You have 1." in h.page.inner_text("dialog.noyvj-dialog")
+    assert "Water once." in h.page.inner_text("[data-checklist-id=first]")
+    hidden = h.page.is_hidden("[data-checklist-id=hush] [data-secret]")
+    assert hidden
+    h.page.click(".noyvj-reveal")
+    assert h.page.is_visible("text=Plant at night.")
+    h.close()
