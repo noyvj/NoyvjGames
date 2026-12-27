@@ -38,3 +38,21 @@ def test_the_desktop_page_boots_without_scrolling(base):
             assert page.page_errors == []
         finally:
             browser.close()
+
+
+def test_the_widest_mould_keeps_44px_squares_on_a_narrow_desktop_page(base):
+    playwright = pytest.importorskip("playwright.sync_api")
+    with playwright.sync_playwright() as p:
+        browser, page = open_game(p, base, 360, 740)
+        try:
+            page.goto(base + "pc.html#play")
+            page.wait_for_selector("#board .grid button", timeout=90000)
+            page.evaluate("""() => {
+                const id = window.pyodide.runPython("import levels\\nlevels.CHAPTERS[-1]['levels'][-1]['id']");
+                window.pyodide.globals.get('handle')(JSON.stringify({action: 'level', id}));
+            }""")
+            page.evaluate("window.workshopRefresh()")
+            widths = page.evaluate("[...document.querySelectorAll('#board .grid button')].map(b => b.getBoundingClientRect().width)")
+            assert min(widths) >= 43.5
+        finally:
+            browser.close()

@@ -11,7 +11,7 @@
 .grid button.cell.lump { border: 3px double var(--ws-bad); }
 .mould-buttons button.mark { outline: 3px dashed var(--ws-accent); outline-offset: -3px; }
 @media (max-width: 400px) { #board .grid { width: calc(100% + 1.1rem); max-width: calc(100% + 1.1rem); margin: 0 -0.55rem; } }
-html[data-layout="pc"] #board .grid { max-width: min(calc(var(--cols, 6) * 3.6rem), calc((100vh - 450px) * var(--cols, 6) / var(--rows, 6))); }
+html[data-layout="pc"] #board .grid { max-width: min(calc(var(--cols, 6) * 3.6rem), max(calc(var(--cols, 6) * 46px), calc((100vh - 450px) * var(--cols, 6) / var(--rows, 6)))); }
 html[data-layout="pc"] #board.beside > :not(.grid) { grid-column: 2; }
 html[data-layout="pc"] #board.beside > .grid { grid-column: 1; grid-row: 1 / span 4; }
 @media (max-width: 959px) { html[data-layout="pc"] #board.beside > * { grid-column: auto; grid-row: auto; } }
