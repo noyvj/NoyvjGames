@@ -92,6 +92,8 @@ const PRECACHE_URLS = [
   "corner.css",
   "doodle.html",
   "doodle.js",
+  "impostor.html",
+  "impostor.js",
   "art-requests.json",
   "./steward.html",
   "./steward.js",
