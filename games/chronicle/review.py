@@ -24,7 +24,6 @@ from setdata import event_key, format_date, year_of
 
 SEED_VERSION = "v1"
 LADDER = (1, 3, 7, 14, 30)
-KIND_ORDER = ("ev", "my", "ln", "dc")
 MAX_DAY = 99999
 OPTIONS = 4
 

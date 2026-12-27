@@ -6,13 +6,12 @@
 
   var A = window.ChronicleApp;
   var $ = A.$, el = A.el, kit = A.kit, openSheet = A.openSheet, sortClaim = A.sortClaim, announce = A.announce,
-      currentMode = A.currentMode;
+      currentMode = A.currentMode, binLabel = A.binLabel;
   var DIRECTIONS = { "documented": "right", "disputed": "up", "traditional-but-doubtful": "left" };
   var ARROWS = { right: "\u2192", up: "\u2191", left: "\u2190" };
   var at = 0;
 
   function board() { return A.view && A.view.myth && !A.view.myth.locked && A.view.myth.status === "playing" ? A.view.myth : null; }
-  function binLabel(m, id) { return m.bins.filter(function (b) { return b.id === id; })[0].label; }
 
   // the statements still open to change, unsorted ones first
   function queue(m) {

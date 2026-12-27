@@ -134,4 +134,7 @@
   panel("year-toggle-button", "year-panel", drawYears);
   $("year-go-button").addEventListener("click", askYear);
   $("year-input").addEventListener("keydown", function (ev) { if (ev.key === "Enter") askYear(); });
+
+  // what the other parts use (see the File map in CLAUDE.md)
+  A.sourceList = sources;
 })();

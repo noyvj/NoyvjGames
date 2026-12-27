@@ -101,5 +101,5 @@
   $("welcome-close-button").addEventListener("click", function () { closeWelcome(); $("mode-tabs").querySelector("[aria-selected='true']").focus(); });
 
   // what the other parts use (see the File map in CLAUDE.md)
-  A.panel = panel; A.button = button; A.goTo = goTo;
+  A.panel = panel; A.button = button;
 })();
