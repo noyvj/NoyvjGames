@@ -182,6 +182,7 @@ const PRECACHE_URLS = [
   "shared/runs.js",
   "shared/gamepad.js",
   "shared/text-view.js",
+  "shared/text-adapters.js",
   "shared/loading-tips.json",
   "shared/loading-tips.js",
   "shared/help-search.js",
