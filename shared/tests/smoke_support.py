@@ -881,6 +881,11 @@ def engine_game(slug):
             import game as module                    # noqa: PLC0415 -- resolved through that path
             module.handle(json.dumps({"action": "reset"}))
             yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, sawmill_replant_request
+        elif slug == "sawmill-sharpen":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, sawmill_sharpen_request
         else:
             raise KeyError(slug)
 
@@ -1100,9 +1105,14 @@ def sawmill_replant_request(rng, last):
     return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'c3'}, {'action': 'level', 'id': 'd5'}, {'do': 'toggle', 'r': 0, 'c': 0, 'action': 'move'}, {'do': 'toggle', 'r': 0, 'c': 1, 'action': 'move'}, {'do': 'toggle', 'r': 0, 'c': 2, 'action': 'move'}, {'do': 'toggle', 'r': 1, 'c': 0, 'action': 'move'}, {'do': 'toggle', 'r': 1, 'c': 1, 'action': 'move'}, {'do': 'toggle', 'r': 1, 'c': 2, 'action': 'move'}, {'do': 'toggle', 'r': 1, 'c': 3, 'action': 'move'}, {'do': 'toggle', 'r': 2, 'c': 0, 'action': 'move'}, {'do': 'toggle', 'r': 2, 'c': 2, 'action': 'move'}, {'do': 'toggle', 'r': 2, 'c': 4, 'action': 'move'}, {'do': 'toggle', 'r': 3, 'c': 1, 'action': 'move'}, {'do': 'toggle', 'r': 3, 'c': 3, 'action': 'move'}, {'do': 'toggle', 'r': 4, 'c': 0, 'action': 'move'}, {'do': 'toggle', 'r': 4, 'c': 4, 'action': 'move'}, {'action': 'difficulty', 'level': 'easy'}]))
 
 
+def sawmill_sharpen_request(rng, last):
+    """Sharpening: one of the requests listed in games/sawmill-sharpen/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'c3'}, {'action': 'level', 'id': 'd5'}, {'do': 'touch', 'action': 'move'}, {'do': 'touch', 'action': 'move'}, {'do': 'dial', 'dial': 0, 'value': 20, 'action': 'move'}, {'do': 'dial', 'dial': 0, 'value': 27, 'action': 'move'}, {'do': 'dial', 'dial': 0, 'value': 31, 'action': 'move'}, {'do': 'dial', 'dial': 1, 'value': 3, 'action': 'move'}, {'do': 'dial', 'dial': 1, 'value': 7, 'action': 'move'}, {'action': 'difficulty', 'level': 'easy'}]))
+
+
 # Which games the harness drives how --------------------------------------------------------------
 
 FAKE_DOM_GAMES = ["aftermath", "canopy", "champ-de-mots", "continuum", "drift", "grid", "herd", "loop",
                   "sol", "thaw", "tide", "trade-empire"]
-ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine", "zero-g-shift", "slingshot", "radio-decode", "robot-repair-shop", "ai-mistakes", "binary-bakery", "circuit-playground", "last-line", "material-match", "orbit-maths", "overclock", "pattern-match", "query-the-archive", "repair-the-ships-code", "fog-rescue", "water-works", "derelict-garden", "memory-archivist", "anomaly-catalogue", "food-bank", "housing-board", "shared-station", "saboteur-puzzle", "keep-talking", "undersleep", "terminal-logs", "loadout-lab", "glitch-hunter", "space-museum", "the-quiet-program", "night-cameras", "three-sides-of-the-story", "airlock-sorter", "sawmill-stack", "sawmill-grain", "sawmill-belt", "sawmill-replant"]
+ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine", "zero-g-shift", "slingshot", "radio-decode", "robot-repair-shop", "ai-mistakes", "binary-bakery", "circuit-playground", "last-line", "material-match", "orbit-maths", "overclock", "pattern-match", "query-the-archive", "repair-the-ships-code", "fog-rescue", "water-works", "derelict-garden", "memory-archivist", "anomaly-catalogue", "food-bank", "housing-board", "shared-station", "saboteur-puzzle", "keep-talking", "undersleep", "terminal-logs", "loadout-lab", "glitch-hunter", "space-museum", "the-quiet-program", "night-cameras", "three-sides-of-the-story", "airlock-sorter", "sawmill-stack", "sawmill-grain", "sawmill-belt", "sawmill-replant", "sawmill-sharpen"]
 ALL_GAMES = sorted(FAKE_DOM_GAMES + ENGINE_GAMES)
