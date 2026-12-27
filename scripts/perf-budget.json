@@ -259,6 +259,12 @@
    "pyodide_ms": 4830,
    "total_kb": 6059.7
   },
+  "orbital-postmaster": {
+   "first_interactive_ms": 4342,
+   "own_kb": 791.7,
+   "pyodide_ms": 4324,
+   "total_kb": 6236.3
+  },
   "overclock": {
    "first_interactive_ms": 5996,
    "own_kb": 716.4,

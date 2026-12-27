@@ -62,6 +62,7 @@ GAMES: dict = {
     "mine-cart": "a cart line token",
     "mine-shoring": "a shoring token",
     "mine-veins": "a vein survey token",
+    "orbital-postmaster": "a franked station stamp",
     "sawmill-belt": "a sorting belt token",
     "sawmill-grain": "a grain reading token",
     "sawmill-replant": "a replanting map token",

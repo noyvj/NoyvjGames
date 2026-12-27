@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 243;
+const SW_VERSION = 245;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -552,6 +552,7 @@ const PRECACHE_URLS = [
   "games/herd/sources.json",
   "games/herd/story.json",
   "icons/favicon-herd.svg",
+  "icons/favicon-orbital-postmaster.svg",
   "icons/favicon-assembly-line.svg",
   "icons/favicon-fogwalk.svg",
   "icons/favicon-sonar-archive.svg",
@@ -3219,6 +3220,31 @@ const PRECACHE_URLS = [
   "games/assembly-line/pc.html",
   "games/assembly-line/pc.css",
   "games/assembly-line/pc.js",
+  "games/orbital-postmaster/index.html",
+  "games/orbital-postmaster/style.css",
+  "games/orbital-postmaster/game.py",
+  "games/orbital-postmaster/app.js",
+  "games/orbital-postmaster/settings.js",
+  "games/orbital-postmaster/changelog.json",
+  "games/orbital-postmaster/achievements.json",
+  "games/orbital-postmaster/achievements.py",
+  "games/orbital-postmaster/art.py",
+  "games/orbital-postmaster/hints.py",
+  "games/orbital-postmaster/info.py",
+  "games/orbital-postmaster/maker.py",
+  "games/orbital-postmaster/network.py",
+  "games/orbital-postmaster/rounds.py",
+  "games/orbital-postmaster/sim.py",
+  "games/orbital-postmaster/solver.py",
+  "games/orbital-postmaster/state.py",
+  "games/orbital-postmaster/view.py",
+  "games/orbital-postmaster/app-1-core.js",
+  "games/orbital-postmaster/app-2-desk.js",
+  "games/orbital-postmaster/app-3-panels.js",
+  "games/orbital-postmaster/sources.json",
+  "games/orbital-postmaster/pc.html",
+  "games/orbital-postmaster/pc.css",
+  "games/orbital-postmaster/pc.js",
   "games/signal/pc.html",
   "games/signal/pc.css",
   "games/signal/pc.js",

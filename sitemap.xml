@@ -877,6 +877,18 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://noyvj.github.io/NoyvjGames/games/orbital-postmaster/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://noyvj.github.io/NoyvjGames/game/orbital-postmaster/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://noyvj.github.io/NoyvjGames/games/trade-empire/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
