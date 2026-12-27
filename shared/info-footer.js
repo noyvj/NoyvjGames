@@ -168,6 +168,15 @@
     }, 500);
   }
 
+  // Every game page includes this file, so it is also what starts the site-wide extras (the Tools button and the
+  // other optional helpers, shared/site-extras.js) without a tag of its own on every page.
+  if (SCRIPT && SCRIPT.src && /\/games\/[^/]+\//.test(location.pathname) && !window.NoyvjExtras) {
+    const extras = document.createElement("script");
+    extras.src = SCRIPT.src.replace(/info-footer\.js(\?.*)?$/, "site-extras.js");
+    extras.dataset.gameId = SLUG;
+    document.head.appendChild(extras);
+  }
+
   window.NoyvjInfoFooter = { text: footerText, sourcesHref, refresh: scan };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
   else start();
