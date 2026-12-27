@@ -1,0 +1,132 @@
+{
+  "name": "Forest Survey",
+  "working_title": true,
+  "blurb": "Walk a fog-covered wood and mark every tree from the numbers around you. 30 woods, never a guess, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#f2bb66",
+  "bg": [
+    "#14241c",
+    "#06100c"
+  ],
+  "status": "All folder milestones complete: walk a fog-covered wood and mark every tree from neighbour counts (30 woods, each proved finishable by a logic-only solver so there is never a guess, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "medium",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "c3"
+    },
+    {
+      "action": "level",
+      "id": "f5"
+    },
+    {
+      "do": "walk",
+      "r": 0,
+      "c": 0,
+      "action": "move"
+    },
+    {
+      "do": "walk",
+      "r": 0,
+      "c": 4,
+      "action": "move"
+    },
+    {
+      "do": "walk",
+      "r": 4,
+      "c": 0,
+      "action": "move"
+    },
+    {
+      "do": "walk",
+      "r": 4,
+      "c": 4,
+      "action": "move"
+    },
+    {
+      "do": "walk",
+      "r": 2,
+      "c": 2,
+      "action": "move"
+    },
+    {
+      "do": "walk",
+      "r": 1,
+      "c": 3,
+      "action": "move"
+    },
+    {
+      "do": "walk",
+      "r": 3,
+      "c": 1,
+      "action": "move"
+    },
+    {
+      "do": "mark",
+      "r": 0,
+      "c": 1,
+      "action": "move"
+    },
+    {
+      "do": "mark",
+      "r": 1,
+      "c": 1,
+      "action": "move"
+    },
+    {
+      "do": "mark",
+      "r": 2,
+      "c": 3,
+      "action": "move"
+    },
+    {
+      "do": "mark",
+      "r": 3,
+      "c": 0,
+      "action": "move"
+    },
+    {
+      "do": "walk",
+      "r": 5,
+      "c": 5,
+      "action": "move"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    }
+  ],
+  "smoke_steps": 300
+}

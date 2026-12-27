@@ -1,0 +1,14 @@
+/* Forest Survey: the shared dark-forest look (shared/workshop.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+/* The fog grid: fogged squares are hatched, walked squares show their number, marked trees a drawing. */
+.modes { display: flex; gap: 0.4rem; margin-bottom: 0.5rem; flex-wrap: wrap; }
+.grid button.cell.survey.fog { background: repeating-linear-gradient(45deg, #24382d 0 5px, #2c4436 5px 10px); border-color: #3c5a49; }
+html[data-theme="light"] .grid button.cell.survey.fog { background: repeating-linear-gradient(45deg, #b9ccbd 0 5px, #c9d8cb 5px 10px); border-color: #8aa491; }
+.grid button.cell.survey.open { font-size: 1.15rem; }
+.grid button.cell.survey.pond { background: #1c4a5c; color: #d6f0fb; border-color: #2f6e86; font-size: 1.3rem; }
+.grid button.cell.survey.tree { background: #c9a06a; border-color: #5a3b22; }
+.tree-icon { width: 100%; height: 100%; }
+.tree-icon path { fill: #12301f; }
+.grid .cell.n1 { color: var(--ws-text); } .grid .cell.n2 { color: var(--ws-accent); } .grid .cell.n3, .grid .cell.n4, .grid .cell.n5, .grid .cell.n6 { color: var(--ws-bad); }
+html[data-layout="pc"] #board .grid { max-width: min(calc(var(--cols, 6) * 3.2rem), calc((100vh - 460px) * var(--cols, 6) / var(--rows, 6))); }
