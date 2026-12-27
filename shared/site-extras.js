@@ -26,7 +26,7 @@
   const BASE = SCRIPT && SCRIPT.src ? SCRIPT.src.replace(/site-extras\.js(\?.*)?$/, "") : "../../shared/";
   const SLUG = (SCRIPT && SCRIPT.dataset.gameId) || (location.pathname.match(/\/games\/([^/]+)\//) || [, ""])[1];
   const PREFIX = "noyvj-extras:";
-  const MODULES = ["photo-mode.js"];
+  const MODULES = ["photo-mode.js", "tips-replay.js"];
   const entries = new Map();
   const memory = {};
   const loaded = {};
