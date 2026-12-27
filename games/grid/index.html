@@ -326,13 +326,6 @@
     <div id="summary-panel" class="section summary-panel print-summary" hidden></div>
     <div id="weather-log-panel" class="section changelog-panel" hidden></div>
 
-    <div id="achievement-toast" class="achievement-toast" hidden>
-      <p id="achievement-toast-text"></p>
-    </div>
-    <div id="disruption-toast" class="disruption-toast" hidden>
-      <p id="disruption-toast-text"></p>
-    </div>
-
     <p class="tagline">Manage a regional power grid. Demand keeps rising — build the capacity to meet it, and decide what kind.</p>
     <p class="context-blurb">Energy-sector emissions are the single largest lever in real-world climate mitigation — how a grid gets built out matters as much as how much power it produces.</p>
 
@@ -857,6 +850,14 @@
       <button id="feedback-submit-button" class="secondary" disabled>Select Yes or No first</button>
       <p id="feedback-status" class="feedback-status"></p>
     </div>
+  </div>
+
+  <!-- Outside #game on purpose: its backdrop-filter would pin a fixed overlay to the panel instead of the window. -->
+  <div id="achievement-toast" class="achievement-toast" hidden>
+    <p id="achievement-toast-text"></p>
+  </div>
+  <div id="disruption-toast" class="disruption-toast" hidden>
+    <p id="disruption-toast-text"></p>
   </div>
 
   <div class="ad-bar ad-bar--bottom">
