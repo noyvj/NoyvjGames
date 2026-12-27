@@ -1,0 +1,16 @@
+/* Scaffold Climb: the shared dark-forest look, then anything this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+.grid button.cell.sky { background: var(--ws-cell); }
+.grid button.cell.stone-wall { background: repeating-linear-gradient(0deg, #43413c 0 8px, #2e2c28 8px 10px); border-color: #5b584f; }
+.grid button.cell.lantern { color: var(--ws-accent); font-size: 1.1rem; }
+.grid button.cell.gap { border: 3px double var(--ws-accent); color: var(--ws-accent); font-size: 1.2rem; }
+.grid button.cell.foot { color: var(--ws-good); }
+.grid button.cell.built { background: #7a5434; border-color: #c98f52; color: #fff1d6; font-size: 1.2rem; }
+.grid button.cell.built.lit { background: #a8741f; }
+.grid button.cell.tip { box-shadow: inset 0 0 0 3px var(--ws-good); }
+.grid button.cell.can { border: 2px dotted var(--ws-good); color: var(--ws-good); }
+.grid button.cell.mark { outline: 3px dashed var(--ws-accent); outline-offset: -5px; }
+.pile-chip { border: 1px solid var(--ws-line); border-radius: 0.4rem; padding: 0.25rem 0.6rem; font-size: 0.9rem; }
+.pile-chip.used { opacity: 0.5; }
+html:not([data-layout="pc"]) #board .grid { max-width: calc(var(--cols, 6) * 3.1rem); }

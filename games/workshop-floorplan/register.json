@@ -1,0 +1,97 @@
+{
+  "name": "Floor Plan",
+  "working_title": true,
+  "blurb": "Lay rooms inside a house outline so each has the door, window and neighbours it needs, and grant the household's wish. 30 houses, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#f2bb66",
+  "bg": [
+    "#14241c",
+    "#06100c"
+  ],
+  "status": "All folder milestones complete: lay rooms inside 30 house outlines so each touches the passage, windows and neighbours it needs, with an optional household wish (every house proved buildable with the wish, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "c2"
+    },
+    {
+      "action": "level",
+      "id": "f5"
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "room": 0,
+      "turned": 0,
+      "r": 0,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "room": 1,
+      "turned": 1,
+      "r": 2,
+      "c": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "room": 2,
+      "turned": 0,
+      "r": 3,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "room": 3,
+      "turned": 1,
+      "r": 0,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "lift",
+      "room": 0
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    }
+  ],
+  "smoke_steps": 300
+}

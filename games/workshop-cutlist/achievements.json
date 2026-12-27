@@ -1,0 +1,65 @@
+{
+  "game": "workshop-cutlist",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Plank",
+      "description": "Solve your first slip."
+    },
+    {
+      "id": "five_solves",
+      "label": "Good Sawyer",
+      "description": "Solve 5 slips."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Full Cart",
+      "description": "Solve every slip in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Halfway through the Yard",
+      "description": "Solve 10 slips."
+    },
+    {
+      "id": "all_solved",
+      "label": "Yard Master",
+      "description": "Solve all 20 slips."
+    },
+    {
+      "id": "own_hands",
+      "label": "Measured by Eye",
+      "description": "Solve 5 slips without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one slip."
+    },
+    {
+      "id": "best_one",
+      "label": "Nothing to Burn",
+      "description": "Solve one slip with the least waste."
+    },
+    {
+      "id": "best_ten",
+      "label": "Thrifty",
+      "description": "Solve 10 slips with the least waste."
+    },
+    {
+      "id": "best_all",
+      "label": "Not a Splinter Wasted",
+      "description": "Solve every slip with the least waste."
+    },
+    {
+      "id": "saw_bite",
+      "label": "Mind the Saw",
+      "description": "Solve a slip where the saw takes a bite."
+    },
+    {
+      "id": "knotted",
+      "label": "Round the Knot",
+      "description": "Solve a slip with a knotted log in the yard."
+    }
+  ]
+}

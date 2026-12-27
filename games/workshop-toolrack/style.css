@@ -1,0 +1,10 @@
+/* Tool Tidy: the shared dark-forest look, then anything this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+.rules { list-style: none; padding: 0; margin: 0 0 0.5rem; font-size: 0.92rem; }
+.rules li.kept .tick { color: var(--ws-good); }
+.rules li.broken { color: var(--ws-bad); }
+.tray .tiny { font-size: 0.68rem; color: var(--ws-muted); }
+#board .grid { max-width: calc(var(--cols, 6) * 3.4rem); }
+.grid .cell.wall { color: var(--ws-muted); }
+html[data-layout="pc"] #board.beside .grid { max-width: max(11rem, calc((100vh - 565px) * var(--cols, 5) / var(--rows, 5))); }

@@ -866,6 +866,36 @@ def engine_game(slug):
             import game as module                    # noqa: PLC0415 -- resolved through that path
             module.handle(json.dumps({"action": "reset"}))
             yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, salvage_yard_request
+        elif slug == "workshop-joinery":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, workshop_joinery_request
+        elif slug == "workshop-balance":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, workshop_balance_request
+        elif slug == "workshop-cutlist":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, workshop_cutlist_request
+        elif slug == "workshop-scaffold":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, workshop_scaffold_request
+        elif slug == "workshop-toolrack":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, workshop_toolrack_request
+        elif slug == "workshop-floorplan":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, workshop_floorplan_request
         else:
             raise KeyError(slug)
 
@@ -1070,9 +1100,39 @@ def salvage_yard_request(rng, last):
     return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'difficulty', 'level': 'normal'}, {'action': 'difficulty', 'level': 'hard'}, {'action': 'start', 'job': 'c1-1'}, {'action': 'start', 'job': 'c3-1'}, {'action': 'start', 'job': 'c5-5'}, {'action': 'start', 'job': 'odd-7'}, {'action': 'sort', 'item': 0, 'to': 'keep'}, {'action': 'sort', 'item': 0, 'to': 'scrap'}, {'action': 'sort', 'item': 1, 'to': 'keep'}, {'action': 'sort', 'item': 2, 'to': 'scrap'}, {'action': 'sort', 'item': 3, 'to': 'keep'}, {'action': 'fit', 'part': 'foot'}, {'action': 'fit', 'part': 'stem'}, {'action': 'fit', 'part': 'drawer'}, {'action': 'fit', 'part': 'frame'}, {'action': 'fit', 'part': 'case'}, {'action': 'unfit'}, {'action': 'restart'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'leave'}]))
 
 
+def workshop_joinery_request(rng, last):
+    """Joinery: one of the requests listed in games/workshop-joinery/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'c2'}, {'action': 'level', 'id': 'd5'}, {'action': 'move', 'do': 'place', 'piece': 'A', 'turns': 0, 'r': 0, 'c': 0}, {'action': 'move', 'do': 'place', 'piece': 'B', 'turns': 1, 'r': 1, 'c': 1}, {'action': 'move', 'do': 'place', 'piece': 'C', 'turns': 2, 'r': 2, 'c': 0}, {'action': 'move', 'do': 'lift', 'piece': 'A'}, {'action': 'difficulty', 'level': 'easy'}]))
+
+
+def workshop_balance_request(rng, last):
+    """Blueprint Balance: one of the requests listed in games/workshop-balance/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'c2'}, {'action': 'level', 'id': 'd1'}, {'action': 'move', 'do': 'lay', 'a': 0, 'b': 2}, {'action': 'move', 'do': 'lay', 'a': 2, 'b': 4}, {'action': 'move', 'do': 'lay', 'a': 4, 'b': 6}, {'action': 'move', 'do': 'lay', 'a': 0, 'b': 3}, {'action': 'move', 'do': 'lift', 'a': 0, 'b': 2}, {'action': 'move', 'do': 'prop', 'x': 3}, {'action': 'difficulty', 'level': 'easy'}]))
+
+
+def workshop_cutlist_request(rng, last):
+    """Cut List: one of the requests listed in games/workshop-cutlist/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'c2'}, {'action': 'level', 'id': 'd5'}, {'action': 'move', 'do': 'cut', 'size': 9, 'slot': 0}, {'action': 'move', 'do': 'cut', 'size': 5, 'slot': 1}, {'action': 'move', 'do': 'cut', 'size': 3, 'slot': 2}, {'action': 'move', 'do': 'cut', 'size': 2, 'slot': 0}, {'action': 'move', 'do': 'cut', 'size': 4, 'slot': 3}, {'action': 'move', 'do': 'cut', 'size': 6, 'slot': 4}, {'action': 'move', 'do': 'return', 'size': 5, 'slot': 1}, {'action': 'difficulty', 'level': 'easy'}]))
+
+
+def workshop_scaffold_request(rng, last):
+    """Scaffold Climb: one of the requests listed in games/workshop-scaffold/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'c2'}, {'action': 'level', 'id': 'd5'}, {'action': 'move', 'do': 'add', 'piece': 'L2', 'dir': 'up'}, {'action': 'move', 'do': 'add', 'piece': 'L3', 'dir': 'up'}, {'action': 'move', 'do': 'add', 'piece': 'P2', 'dir': 'left'}, {'action': 'move', 'do': 'add', 'piece': 'P2', 'dir': 'right'}, {'action': 'move', 'do': 'add', 'piece': 'P3', 'dir': 'right'}, {'action': 'move', 'do': 'add', 'piece': 'S', 'dir': 'left'}, {'action': 'move', 'do': 'add', 'piece': 'S', 'dir': 'right'}, {'action': 'move', 'do': 'back'}, {'action': 'difficulty', 'level': 'easy'}]))
+
+
+def workshop_toolrack_request(rng, last):
+    """Tool Tidy: one of the requests listed in games/workshop-toolrack/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'c2'}, {'action': 'level', 'id': 'd5'}, {'action': 'move', 'do': 'place', 'tool': 0, 'turns': 0, 'r': 0, 'c': 0}, {'action': 'move', 'do': 'place', 'tool': 1, 'turns': 1, 'r': 1, 'c': 1}, {'action': 'move', 'do': 'place', 'tool': 2, 'turns': 0, 'r': 2, 'c': 0}, {'action': 'move', 'do': 'place', 'tool': 3, 'turns': 1, 'r': 0, 'c': 3}, {'action': 'move', 'do': 'lift', 'tool': 0}, {'action': 'difficulty', 'level': 'easy'}]))
+
+
+def workshop_floorplan_request(rng, last):
+    """Floor Plan: one of the requests listed in games/workshop-floorplan/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'c2'}, {'action': 'level', 'id': 'f5'}, {'action': 'move', 'do': 'place', 'room': 0, 'turned': 0, 'r': 0, 'c': 0}, {'action': 'move', 'do': 'place', 'room': 1, 'turned': 1, 'r': 2, 'c': 2}, {'action': 'move', 'do': 'place', 'room': 2, 'turned': 0, 'r': 3, 'c': 0}, {'action': 'move', 'do': 'place', 'room': 3, 'turned': 1, 'r': 0, 'c': 3}, {'action': 'move', 'do': 'lift', 'room': 0}, {'action': 'difficulty', 'level': 'easy'}]))
+
+
 # Which games the harness drives how --------------------------------------------------------------
 
 FAKE_DOM_GAMES = ["aftermath", "canopy", "champ-de-mots", "continuum", "drift", "grid", "herd", "loop",
                   "sol", "thaw", "tide", "trade-empire"]
-ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine", "zero-g-shift", "slingshot", "radio-decode", "robot-repair-shop", "ai-mistakes", "binary-bakery", "circuit-playground", "last-line", "material-match", "orbit-maths", "overclock", "pattern-match", "query-the-archive", "repair-the-ships-code", "fog-rescue", "water-works", "derelict-garden", "memory-archivist", "anomaly-catalogue", "food-bank", "housing-board", "shared-station", "saboteur-puzzle", "keep-talking", "undersleep", "terminal-logs", "loadout-lab", "glitch-hunter", "space-museum", "the-quiet-program", "night-cameras", "three-sides-of-the-story", "airlock-sorter", "salvage-yard"]
+ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine", "zero-g-shift", "slingshot", "radio-decode", "robot-repair-shop", "ai-mistakes", "binary-bakery", "circuit-playground", "last-line", "material-match", "orbit-maths", "overclock", "pattern-match", "query-the-archive", "repair-the-ships-code", "fog-rescue", "water-works", "derelict-garden", "memory-archivist", "anomaly-catalogue", "food-bank", "housing-board", "shared-station", "saboteur-puzzle", "keep-talking", "undersleep", "terminal-logs", "loadout-lab", "glitch-hunter", "space-museum", "the-quiet-program", "night-cameras", "three-sides-of-the-story", "airlock-sorter", "salvage-yard", "workshop-joinery", "workshop-balance", "workshop-cutlist", "workshop-scaffold", "workshop-toolrack", "workshop-floorplan"]
 ALL_GAMES = sorted(FAKE_DOM_GAMES + ENGINE_GAMES)

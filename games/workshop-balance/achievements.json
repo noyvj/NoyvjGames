@@ -1,0 +1,65 @@
+{
+  "game": "workshop-balance",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "It Holds",
+      "description": "Solve your first plan."
+    },
+    {
+      "id": "five_solves",
+      "label": "Sound Footing",
+      "description": "Solve 5 plans."
+    },
+    {
+      "id": "one_chapter",
+      "label": "Roofed Over",
+      "description": "Solve every plan in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Halfway up the Beams",
+      "description": "Solve 10 plans."
+    },
+    {
+      "id": "all_solved",
+      "label": "Master of Loads",
+      "description": "Solve all 20 plans."
+    },
+    {
+      "id": "own_hands",
+      "label": "By Feel",
+      "description": "Solve 5 plans without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one plan."
+    },
+    {
+      "id": "best_one",
+      "label": "Sturdy as Oak",
+      "description": "Solve one plan as sturdy as it can be."
+    },
+    {
+      "id": "best_ten",
+      "label": "Built to Last",
+      "description": "Solve 10 plans as sturdy as it can be."
+    },
+    {
+      "id": "best_all",
+      "label": "Nothing Creaks",
+      "description": "Solve every plan as sturdy as it can be."
+    },
+    {
+      "id": "heavy_hand",
+      "label": "Heavy Timber",
+      "description": "Solve a plan where the beams have weight."
+    },
+    {
+      "id": "prop_up",
+      "label": "Propped Up",
+      "description": "Solve a plan from the Props and footings chapter."
+    }
+  ]
+}

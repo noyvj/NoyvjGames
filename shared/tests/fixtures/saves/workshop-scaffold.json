@@ -1,0 +1,58 @@
+{
+ "achievements_earned": [
+  "first_solve",
+  "best_one"
+ ],
+ "best": [
+  "a1",
+  "a2"
+ ],
+ "current": "b2",
+ "moves": 2,
+ "rungs": {
+  "b2": 2
+ },
+ "schema": 1,
+ "solved": [
+  "a1",
+  "a2"
+ ],
+ "unaided": [
+  "a1",
+  "a2"
+ ],
+ "work": {
+  "a1": {
+   "path": [
+    [
+     "S",
+     "right"
+    ],
+    [
+     "L3",
+     "up"
+    ],
+    [
+     "P3",
+     "left"
+    ]
+   ]
+  },
+  "a2": {
+   "path": [
+    [
+     "L2",
+     "up"
+    ],
+    [
+     "S",
+     "right"
+    ],
+    [
+     "L2",
+     "up"
+    ]
+   ]
+  }
+ }
+}

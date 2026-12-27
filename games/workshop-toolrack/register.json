@@ -1,0 +1,97 @@
+{
+  "name": "Tool Tidy",
+  "working_title": true,
+  "blurb": "Hang every tool in the rack by size and use while keeping the rules of the house, and grant the builder's wish if you can. 20 racks, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#f2bb66",
+  "bg": [
+    "#14241c",
+    "#06100c"
+  ],
+  "status": "All folder milestones complete: sort tools into a rack by size and use across 20 racks, each with live rules and an optional builder's wish (every rack proved solvable with the wish, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "c2"
+    },
+    {
+      "action": "level",
+      "id": "d5"
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "tool": 0,
+      "turns": 0,
+      "r": 0,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "tool": 1,
+      "turns": 1,
+      "r": 1,
+      "c": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "tool": 2,
+      "turns": 0,
+      "r": 2,
+      "c": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "tool": 3,
+      "turns": 1,
+      "r": 0,
+      "c": 3
+    },
+    {
+      "action": "move",
+      "do": "lift",
+      "tool": 0
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    }
+  ],
+  "smoke_steps": 300
+}

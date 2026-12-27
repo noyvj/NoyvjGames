@@ -1,0 +1,65 @@
+{
+  "game": "workshop-floorplan",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "A Roof and a Door",
+      "description": "Solve your first plan."
+    },
+    {
+      "id": "five_solves",
+      "label": "Chalk on the Floor",
+      "description": "Solve 5 plans."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Whole Street",
+      "description": "Solve every plan in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Halfway to a Village",
+      "description": "Solve 15 plans."
+    },
+    {
+      "id": "all_solved",
+      "label": "Master Architect",
+      "description": "Solve all 30 plans."
+    },
+    {
+      "id": "own_hands",
+      "label": "Drawn Freehand",
+      "description": "Solve 5 plans without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one plan."
+    },
+    {
+      "id": "best_one",
+      "label": "Just as They Wished",
+      "description": "Solve one plan with the household's wish granted."
+    },
+    {
+      "id": "best_ten",
+      "label": "Good Neighbour",
+      "description": "Solve 10 plans with the household's wish granted."
+    },
+    {
+      "id": "best_all",
+      "label": "A Town of Happy Houses",
+      "description": "Solve every plan with the household's wish granted."
+    },
+    {
+      "id": "daylight",
+      "label": "Daylight",
+      "description": "Solve a plan where a room needs a window."
+    },
+    {
+      "id": "great_house",
+      "label": "Great House",
+      "description": "Solve one of the great houses."
+    }
+  ]
+}

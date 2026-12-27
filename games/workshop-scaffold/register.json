@@ -1,0 +1,106 @@
+{
+  "name": "Scaffold Climb",
+  "working_title": true,
+  "blurb": "Put ladders, planks and braces together into a way from the ground to the gap in the roof, passing the night lanterns. 20 roofs, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#f2bb66",
+  "bg": [
+    "#14241c",
+    "#06100c"
+  ],
+  "status": "All folder milestones complete: build a path of ladders, planks and braces from the ground to a roof gap across 20 sites, with a proved fewest-pieces result for each (walls, lanterns to pass, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "c2"
+    },
+    {
+      "action": "level",
+      "id": "d5"
+    },
+    {
+      "action": "move",
+      "do": "add",
+      "piece": "L2",
+      "dir": "up"
+    },
+    {
+      "action": "move",
+      "do": "add",
+      "piece": "L3",
+      "dir": "up"
+    },
+    {
+      "action": "move",
+      "do": "add",
+      "piece": "P2",
+      "dir": "left"
+    },
+    {
+      "action": "move",
+      "do": "add",
+      "piece": "P2",
+      "dir": "right"
+    },
+    {
+      "action": "move",
+      "do": "add",
+      "piece": "P3",
+      "dir": "right"
+    },
+    {
+      "action": "move",
+      "do": "add",
+      "piece": "S",
+      "dir": "left"
+    },
+    {
+      "action": "move",
+      "do": "add",
+      "piece": "S",
+      "dir": "right"
+    },
+    {
+      "action": "move",
+      "do": "back"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    }
+  ],
+  "smoke_steps": 300
+}

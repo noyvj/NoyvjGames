@@ -1,0 +1,65 @@
+{
+  "game": "workshop-scaffold",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Rung",
+      "description": "Solve your first roof."
+    },
+    {
+      "id": "five_solves",
+      "label": "Head for Heights",
+      "description": "Solve 5 roofs."
+    },
+    {
+      "id": "one_chapter",
+      "label": "Dry Under Cover",
+      "description": "Solve every roof in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Halfway up the Ladder",
+      "description": "Solve 10 roofs."
+    },
+    {
+      "id": "all_solved",
+      "label": "Master Roofer",
+      "description": "Solve all 20 roofs."
+    },
+    {
+      "id": "own_hands",
+      "label": "Found My Own Way",
+      "description": "Solve 5 roofs without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one roof."
+    },
+    {
+      "id": "best_one",
+      "label": "Straight Up",
+      "description": "Solve one roof with the fewest pieces."
+    },
+    {
+      "id": "best_ten",
+      "label": "Light Load",
+      "description": "Solve 10 roofs with the fewest pieces."
+    },
+    {
+      "id": "best_all",
+      "label": "Not a Plank Spare",
+      "description": "Solve every roof with the fewest pieces."
+    },
+    {
+      "id": "lamplighter",
+      "label": "Lamplighter",
+      "description": "Solve a climb with a lantern to pass."
+    },
+    {
+      "id": "tall_house",
+      "label": "Tall House",
+      "description": "Solve one of the tall houses."
+    }
+  ]
+}
