@@ -125,6 +125,7 @@
     "three-sides-of-the-story": [["#thread-title"]],
     "airlock-sorter": [["#stat-patches", "patches "]],
     "salvage-yard": [["#stat-shelf", "shelf "]],
+    "sonar-archive": [["#stat-charts", "charts "]],
   };
   // Headings that only name the panel, not anything in it.
   const PLAIN_HEADINGS = ["Decoder bench"];

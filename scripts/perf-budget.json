@@ -349,6 +349,12 @@
    "pyodide_ms": 1416,
    "total_kb": 6916.7
   },
+  "sonar-archive": {
+   "first_interactive_ms": 3809,
+   "own_kb": 635.0,
+   "pyodide_ms": 3807,
+   "total_kb": 6079.7
+  },
   "space-museum": {
    "first_interactive_ms": 5117,
    "own_kb": 736.0,

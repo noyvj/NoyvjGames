@@ -64,6 +64,7 @@ GAMES: dict = {
     "signal": "a signal flare",
     "slingshot": "a tiny probe",
     "sol": "a pocket sun",
+    "sonar-archive": "a sonar chart",
     "space-museum": "a little brass plinth",
     "station-medic": "a clean plaster",
     "stranded": "a moon pebble",

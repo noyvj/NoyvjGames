@@ -1,6 +1,6 @@
 # Next TODO list (from the Round 4 ideas, started 2026-10-12)
 
-**Progress: 864/998 items checked off (86.6%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
+**Progress: 865/998 items checked off (86.7%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
 
 How it is built: one section per Round 4 section on the ideas sheet (`planning/IMPROVEMENT-IDEAS-ROUND-4.md`), in the sheet's order, ids `R4-<section code>-<number>`. Only ideas you answered "yes" to are items, with your note where you wrote one. A section that is not fully answered keeps its heading and ends with one item to add the rest once you have answered them. "No" answers are dropped (listed under the heading); "later" answers are parked in `planning/LATER.md`.
 
@@ -24,7 +24,7 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | PU. Signal: made for you | 5/6 | 83% | ████████░░ |
 | CHMG. Le Champ de Mots: minigame ideas by week | 4/5 | 80% | ████████░░ |
 | PH. Herd: made for you | 4/6 | 67% | ███████░░░ |
-| M. Five new game concepts | 1/5 | 20% | ██░░░░░░░░ |
+| M. Five new game concepts | 2/5 | 40% | ████░░░░░░ |
 | DP. Dream game puzzles | 12/66 | 18% | ██░░░░░░░░ |
 | PW. Whole site: made for you | 0/29 | 0% | ░░░░░░░░░░ |
 | Moved from the current list | 0/5 | 0% | ░░░░░░░░░░ |
@@ -55,7 +55,7 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | AU. Sound | 0/1 | 0% | ░░░░░░░░░░ |
 | Y8. Carried over: site search listing | 0/1 | 0% | ░░░░░░░░░░ |
 | **Done: 60 sections at 100%** (SO, PS, SOPC, SOMO, CA, CAPC, CAMO, GR, PG, GRPC, GRMO, TI, TIPC, TIMO, AFPC, AFMO, HEPC, HEMO, THPC, THMO, LOPC, LOMO, DRPC, DRMO, TEPC, TEMO, COPC, COMO, PN, CHPC, CHMO, SIPC, SIMO, PX, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, CLPC, CLMO, UNPC, UNMO, LLPC, LLMO, OCPC, OCMO, LGPC, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 695/695 | 100% | ██████████ |
-| **All sections** | **864/998** | **86.6%** | █████████░ |
+| **All sections** | **865/998** | **86.7%** | █████████░ |
 
 <!-- PROGRESS-CHART:END -->
 
@@ -1501,7 +1501,7 @@ Parked in LATER.md (you said later): PX-25.
 - [x] R4-M-2: (big) Salvage Yard: restore broken machines (robots, radios, probes) by sorting a pile of parts and fitting them back in the right order; each restored machine joins a shelf and sometimes comes with a short quiet log from its last owner. [Claude: not one game]
 - [ ] R4-M-3: (big) Assembly Line: design a small conveyor-belt machine that turns raw parts into a target product, then improve it for fewer parts, less space or lower cost; every design you submit is kept in a catalogue. [Claude: not one game]
 - [ ] R4-M-4: (big) Orbital Postmaster: route mail and supplies between space stations on a small network; each station has quirks, and a delivery that fails is simply re-routed after a replay of what went wrong. [Claude: not one game]
-- [ ] R4-M-5: (big) Sonar Archive: use a ship's sonar in a dark deep ocean to find and file strange creatures and wrecks in a field catalogue; creepy mood, nothing attacks you, and the archive is a completion list. [Claude: not one game]
+- [x] R4-M-5: (big) Sonar Archive: use a ship's sonar in a dark deep ocean to find and file strange creatures and wrecks in a field catalogue; creepy mood, nothing attacks you, and the archive is a completion list. [Claude: not one game]
 
 ## AU. Sound (raised every round until you say yes)
 

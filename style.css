@@ -3138,3 +3138,16 @@ html[data-hub-reduced-motion="true"] .game-row-track, html[data-lite="true"] .ga
   font: 700 44px/1 system-ui, sans-serif;
   color: #ffcc80;
 }
+
+/* Sonar Archive: registered by scripts/register_game.py; colours from games/sonar-archive/register.json. */
+.title-card-thumb--sonar-archive {
+  --thumb-glow: #7ee8d6;
+  background: radial-gradient(circle at 50% 45%, #7ee8d633 0 30%, transparent 31%), linear-gradient(160deg, #0a2234 0%, #03070d 100%);
+}
+.title-card-thumb--sonar-archive::before {
+  content: "S";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #7ee8d6;
+}

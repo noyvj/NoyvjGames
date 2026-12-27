@@ -1,0 +1,39 @@
+{
+  "@context": "https://schema.org",
+  "@type": [
+    "VideoGame",
+    "WebApplication"
+  ],
+  "name": "Sonar Archive",
+  "description": "Listen into black water, work out where the strange things lie and file them: 24 creatures and 12 wrecks to catalogue. Reasoning, no luck, nothing timed. Working title.",
+  "url": "https://noyvj.github.io/NoyvjGames/games/sonar-archive/",
+  "image": "https://noyvj.github.io/NoyvjGames/share/sonar-archive.png",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any modern web browser",
+  "browserRequirements": "Requires JavaScript and WebAssembly",
+  "gamePlatform": "Web browser",
+  "playMode": "SinglePlayer",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Noyvj",
+    "url": "https://github.com/noyvj"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "NoyvjGames",
+    "url": "https://noyvj.github.io/NoyvjGames/"
+  },
+  "genre": [
+    "Short session"
+  ],
+  "dateCreated": "2026-12-27",
+  "dateModified": "2026-12-27",
+  "timeRequired": "PT5M"
+}

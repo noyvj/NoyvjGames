@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 236;
+const SW_VERSION = 238;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -531,6 +531,7 @@ const PRECACHE_URLS = [
   "games/herd/sources.json",
   "games/herd/story.json",
   "icons/favicon-herd.svg",
+  "icons/favicon-sonar-archive.svg",
   "games/salvage-yard/sources.json",
   "icons/favicon-salvage-yard.svg",
   "games/canopy/modules.json",
@@ -3120,6 +3121,32 @@ const PRECACHE_URLS = [
   "games/salvage-yard/pc.html",
   "games/salvage-yard/pc.css",
   "games/salvage-yard/pc.js",
+  "games/sonar-archive/index.html",
+  "games/sonar-archive/style.css",
+  "games/sonar-archive/game.py",
+  "games/sonar-archive/app.js",
+  "games/sonar-archive/settings.js",
+  "games/sonar-archive/changelog.json",
+  "games/sonar-archive/achievements.json",
+  "games/sonar-archive/achievements.py",
+  "games/sonar-archive/art.py",
+  "games/sonar-archive/charts.py",
+  "games/sonar-archive/hints.py",
+  "games/sonar-archive/info.py",
+  "games/sonar-archive/logic.py",
+  "games/sonar-archive/maker.py",
+  "games/sonar-archive/shapes.py",
+  "games/sonar-archive/species.py",
+  "games/sonar-archive/state.py",
+  "games/sonar-archive/view.py",
+  "games/sonar-archive/waters.py",
+  "games/sonar-archive/app-1-core.js",
+  "games/sonar-archive/app-2-chart.js",
+  "games/sonar-archive/app-3-panels.js",
+  "games/sonar-archive/sources.json",
+  "games/sonar-archive/pc.html",
+  "games/sonar-archive/pc.css",
+  "games/sonar-archive/pc.js",
   "games/signal/pc.html",
   "games/signal/pc.css",
   "games/signal/pc.js",

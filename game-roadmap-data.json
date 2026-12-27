@@ -1,66 +1,66 @@
 {
   "games": {
     "aftermath": {
-      "commit_count": 194,
+      "commit_count": 196,
       "last_updated": "2026-12-27",
       "recent_commits": [
-        "Register Airlock Sorter on the hub; tick FY-54",
-        "Aftermath: the achievement and skill toasts stay in the window",
-        "QA-4: Aftermath QA notes for LZ-4 and QA-1 to QA-4"
+        "QA-2: aftermath's profit achievement is tested on a run that really finishes richer",
+        "QA-2: more checks that never ran now run, found by tracing the suites skipped the first time",
+        "Register Airlock Sorter on the hub; tick FY-54"
       ]
     },
     "ai-mistakes": {
-      "commit_count": 11,
-      "last_updated": "2026-12-24",
-      "recent_commits": [
-        "AI Mistakes: Easy/Normal/Hard choice for the suggestion ladder (AN-17)",
-        "Audio and Herd batch: sound cues in every game (AU-3); tick AU-3, F-4, F-8, GF-4, GF-26; FOR-YOU Au1, He9-He11",
-        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code"
-      ]
-    },
-    "airlock-sorter": {
-      "commit_count": 5,
+      "commit_count": 12,
       "last_updated": "2026-12-27",
       "recent_commits": [
-        "Register Airlock Sorter on the hub; tick FY-54",
-        "Airlock Sorter: fit the longest card and the doors on short screens and in the Desktop frame",
-        "Milestones 4 and 5: Airlock Sorter standard kit, Desktop boot, docs, register.json and tests"
-      ]
-    },
-    "anomaly-catalogue": {
-      "commit_count": 7,
-      "last_updated": "2026-12-24",
-      "recent_commits": [
-        "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4",
-        "Register Memory Archivist, Anomaly Catalogue, Food Bank and Housing Board (51 games); hub row tests read index.html; tick QI-18 to QI-21; FOR-YOU Mr1, An1, Fb1, Fb2, Hb1, Hb2",
-        "Milestone 7: Anomaly Catalogue Desktop boot and wrap-up"
-      ]
-    },
-    "binary-bakery": {
-      "commit_count": 12,
-      "last_updated": "2026-12-24",
-      "recent_commits": [
-        "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4",
-        "Binary Bakery: Easy/Normal/Hard choice for the suggestion ladder (AN-17)",
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
+        "AI Mistakes: Easy/Normal/Hard choice for the suggestion ladder (AN-17)",
         "Audio and Herd batch: sound cues in every game (AU-3); tick AU-3, F-4, F-8, GF-4, GF-26; FOR-YOU Au1, He9-He11"
       ]
     },
-    "canopy": {
-      "commit_count": 238,
+    "airlock-sorter": {
+      "commit_count": 6,
       "last_updated": "2026-12-27",
       "recent_commits": [
-        "Merge the Canopy quality passes (QA-2 to QA-4, LZ-4)",
-        "QA-4: Canopy asks for its files while Pyodide downloads",
-        "QA-3: Canopy bloat cleanup (dead names and CSS, long history comments)"
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
+        "Register Airlock Sorter on the hub; tick FY-54",
+        "Airlock Sorter: fit the longest card and the doors on short screens and in the Desktop frame"
+      ]
+    },
+    "anomaly-catalogue": {
+      "commit_count": 8,
+      "last_updated": "2026-12-27",
+      "recent_commits": [
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
+        "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4",
+        "Register Memory Archivist, Anomaly Catalogue, Food Bank and Housing Board (51 games); hub row tests read index.html; tick QI-18 to QI-21; FOR-YOU Mr1, An1, Fb1, Fb2, Hb1, Hb2"
+      ]
+    },
+    "binary-bakery": {
+      "commit_count": 13,
+      "last_updated": "2026-12-27",
+      "recent_commits": [
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
+        "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4",
+        "Binary Bakery: Easy/Normal/Hard choice for the suggestion ladder (AN-17)"
+      ]
+    },
+    "canopy": {
+      "commit_count": 241,
+      "last_updated": "2026-12-27",
+      "recent_commits": [
+        "QA-2: more checks that never ran now run, found by tracing the suites skipped the first time",
+        "QA-3: unused standard-library imports in game tests",
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide"
       ]
     },
     "champ-de-mots": {
-      "commit_count": 261,
+      "commit_count": 265,
       "last_updated": "2026-12-27",
       "recent_commits": [
-        "Tick the Champ de Mots quality passes; precache its new files; remove an unused generator; owner questions HQ6, HQ7",
-        "Merge the Champ de Mots quality passes (QA-1 to QA-4, LZ-4)",
-        "QA-1: Le Champ de Mots: keep the tick names in the interval; hold the tick while two timer tests read the clock"
+        "Merge the finished site quality passes (scripts, tests, planning docs); refresh Salvage Yard's generated pages",
+        "Register Salvage Yard on the hub; tick R4-M-2",
+        "QA-2: more checks that never ran now run, found by tracing the suites skipped the first time"
       ]
     },
     "chronicle": {
@@ -73,39 +73,39 @@
       ]
     },
     "circuit-playground": {
-      "commit_count": 12,
-      "last_updated": "2026-12-24",
+      "commit_count": 14,
+      "last_updated": "2026-12-27",
       "recent_commits": [
-        "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4",
-        "Circuit Playground: Easy/Normal/Hard choice for the hint ladder (AN-17)",
-        "Audio and Herd batch: sound cues in every game (AU-3); tick AU-3, F-4, F-8, GF-4, GF-26; FOR-YOU Au1, He9-He11"
+        "QA-2: circuit-playground's test still expected no play tracking, which QI-58 added",
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
+        "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4"
       ]
     },
     "constellations": {
-      "commit_count": 19,
-      "last_updated": "2026-12-24",
+      "commit_count": 20,
+      "last_updated": "2026-12-27",
       "recent_commits": [
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
         "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)",
-        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
-        "AU-3 (part 2): the chimes reach the 13 games whose About page promised no sound"
+        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code"
       ]
     },
     "continuum": {
-      "commit_count": 165,
+      "commit_count": 167,
       "last_updated": "2026-12-27",
       "recent_commits": [
-        "Register Airlock Sorter on the hub; tick FY-54",
-        "QA-4: Continuum paints before the CDN scripts and fetches its sources while Pyodide loads; QA notes",
-        "QA-3: Continuum bloat cleanup (one add_text helper, dead code, shorter comments)"
+        "QA-2: more checks that never ran now run, found by tracing the suites skipped the first time",
+        "QA-2: seven checks that could not fail now assert something; resident catalogue and sitemap regenerated",
+        "Register Airlock Sorter on the hub; tick FY-54"
       ]
     },
     "dead-reckoning": {
-      "commit_count": 90,
+      "commit_count": 91,
       "last_updated": "2026-12-27",
       "recent_commits": [
+        "Register Salvage Yard on the hub; tick R4-M-2",
         "Phone: the theme and story buttons sit in the game toolbar instead of covering content",
-        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
-        "Tick Dead Reckoning and Robot Script layout items; precache their files; fix a precache test that read the wrong list"
+        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2"
       ]
     },
     "deep-descent": {
@@ -116,444 +116,501 @@
       ]
     },
     "derelict-garden": {
-      "commit_count": 11,
-      "last_updated": "2026-12-24",
+      "commit_count": 12,
+      "last_updated": "2026-12-27",
       "recent_commits": [
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
         "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4",
-        "Register Fog Rescue, Water Works and Derelict Garden (47 games); tick QI-15, QI-16, QI-17; FOR-YOU Fg-R1, Fg-R2, Ww1, Ww2, Dg1",
-        "Derelict Garden: add the shared achievement and level sound cues and say in Sources that they are generated"
+        "Register Fog Rescue, Water Works and Derelict Garden (47 games); tick QI-15, QI-16, QI-17; FOR-YOU Fg-R1, Fg-R2, Ww1, Ww2, Dg1"
       ]
     },
     "drift": {
-      "commit_count": 201,
+      "commit_count": 203,
       "last_updated": "2026-12-27",
       "recent_commits": [
+        "Merge the finished site quality passes (scripts, tests, planning docs); refresh Salvage Yard's generated pages",
         "Drift sheet test: the theme and story buttons no longer float on phones",
-        "Register Airlock Sorter on the hub; tick FY-54",
-        "Drift: the achievement toast stays in the window"
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide"
       ]
     },
     "evidence-hunt": {
-      "commit_count": 44,
-      "last_updated": "2026-12-24",
+      "commit_count": 46,
+      "last_updated": "2026-12-27",
       "recent_commits": [
-        "AU-3 (part 2): the chimes reach the 13 games whose About page promised no sound",
-        "Y-8: inline VideoGame/WebApplication JSON-LD in every hub-linked game page; refresh the sitemap",
-        "Y-7: every hub-linked game page now carries its share card and Open Graph / Twitter meta"
+        "QA-2: tests whose checks never ran (empty loops, branches never taken, a permanent skip) now exercise what they name",
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
+        "AU-3 (part 2): the chimes reach the 13 games whose About page promised no sound"
       ]
     },
     "fog-rescue": {
-      "commit_count": 9,
-      "last_updated": "2026-12-24",
+      "commit_count": 11,
+      "last_updated": "2026-12-27",
       "recent_commits": [
-        "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4",
-        "Register Fog Rescue, Water Works and Derelict Garden (47 games); tick QI-15, QI-16, QI-17; FOR-YOU Fg-R1, Fg-R2, Ww1, Ww2, Dg1",
-        "Milestone 7: Fog Rescue Desktop boot, register.json and docs"
+        "QA-2: tests whose checks never ran (empty loops, branches never taken, a permanent skip) now exercise what they name",
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
+        "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4"
       ]
     },
     "food-bank": {
-      "commit_count": 9,
-      "last_updated": "2026-12-24",
+      "commit_count": 10,
+      "last_updated": "2026-12-27",
       "recent_commits": [
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
         "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4",
-        "Register Memory Archivist, Anomaly Catalogue, Food Bank and Housing Board (51 games); hub row tests read index.html; tick QI-18 to QI-21; FOR-YOU Mr1, An1, Fb1, Fb2, Hb1, Hb2",
-        "Milestone 7: Food Bank Desktop boot and wrap-up"
+        "Register Memory Archivist, Anomaly Catalogue, Food Bank and Housing Board (51 games); hub row tests read index.html; tick QI-18 to QI-21; FOR-YOU Mr1, An1, Fb1, Fb2, Hb1, Hb2"
       ]
     },
     "glitch-hunter": {
-      "commit_count": 8,
-      "last_updated": "2026-12-25",
+      "commit_count": 9,
+      "last_updated": "2026-12-27",
       "recent_commits": [
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
         "Register Space Museum; tick QI-24",
-        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
-        "Milestone 7: Glitch Hunter Desktop boot, registration data and docs"
+        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2"
       ]
     },
     "grid": {
-      "commit_count": 277,
+      "commit_count": 280,
       "last_updated": "2026-12-27",
       "recent_commits": [
-        "Register Airlock Sorter on the hub; tick FY-54",
-        "Update two Grid tests to match its boot script",
-        "Grid: the achievement and disruption toasts stay in the window"
+        "QA-3: unused standard-library imports in game tests",
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
+        "QA-2: seven checks that could not fail now assert something; resident catalogue and sitemap regenerated"
       ]
     },
     "heist-committee": {
-      "commit_count": 51,
-      "last_updated": "2026-12-25",
+      "commit_count": 55,
+      "last_updated": "2026-12-27",
       "recent_commits": [
-        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
-        "Heist Committee: swipe a past job on a phone to watch it again (R4-HCMO-10)",
-        "Heist Committee: playback resumes at the exact beat you left, and pauses when hidden (R4-HCMO-5)"
+        "QA-2: more checks that never ran now run, found by tracing the suites skipped the first time",
+        "QA-3: unused standard-library imports in game tests",
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide"
       ]
     },
     "herd": {
-      "commit_count": 193,
+      "commit_count": 195,
       "last_updated": "2026-12-27",
       "recent_commits": [
-        "Register Airlock Sorter on the hub; tick FY-54",
-        "Herd: the achievement and milestone toasts stay in the window",
-        "FY-29 Herd: changelog entry for the new flock medal marks; note the final check"
+        "QA-2: tests whose checks never ran (empty loops, branches never taken, a permanent skip) now exercise what they name",
+        "QA-3: unused standard-library imports in game tests",
+        "Register Airlock Sorter on the hub; tick FY-54"
       ]
     },
     "housing-board": {
-      "commit_count": 8,
-      "last_updated": "2026-12-24",
+      "commit_count": 9,
+      "last_updated": "2026-12-27",
       "recent_commits": [
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
         "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4",
-        "Register Memory Archivist, Anomaly Catalogue, Food Bank and Housing Board (51 games); hub row tests read index.html; tick QI-18 to QI-21; FOR-YOU Mr1, An1, Fb1, Fb2, Hb1, Hb2",
-        "Milestone 7: Housing Board Desktop boot, register.json, favicon and docs (QI-20-7)"
+        "Register Memory Archivist, Anomaly Catalogue, Food Bank and Housing Board (51 games); hub row tests read index.html; tick QI-18 to QI-21; FOR-YOU Mr1, An1, Fb1, Fb2, Hb1, Hb2"
       ]
     },
     "hull-repair": {
-      "commit_count": 83,
-      "last_updated": "2026-12-25",
+      "commit_count": 85,
+      "last_updated": "2026-12-27",
       "recent_commits": [
-        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
-        "Hull Repair: What's New entry for the PC and phone extras",
-        "Hull Repair: check the phone home card shows rooms restored and the deck (R4-HRMO-7)"
+        "QA-2: tests whose checks never ran (empty loops, branches never taken, a permanent skip) now exercise what they name",
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
+        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2"
       ]
     },
     "keep-talking": {
-      "commit_count": 9,
-      "last_updated": "2026-12-25",
+      "commit_count": 10,
+      "last_updated": "2026-12-27",
       "recent_commits": [
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
         "Register Space Museum; tick QI-24",
-        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
-        "Register Terminal Logs; tick QI-30-R; fix inspiration entries in three sources files"
+        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2"
       ]
     },
     "last-line": {
-      "commit_count": 43,
-      "last_updated": "2026-12-25",
+      "commit_count": 44,
+      "last_updated": "2026-12-27",
       "recent_commits": [
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
         "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
-        "Last Line: browser tests for the Desktop and phone views, What's New and notes",
-        "Last Line layout fixes: phone toolbar scrolls from its start, minimap clear of the sheet, Desktop page no longer scrolls past the screen"
+        "Last Line: browser tests for the Desktop and phone views, What's New and notes"
       ]
     },
     "lexis": {
-      "commit_count": 105,
+      "commit_count": 107,
       "last_updated": "2026-12-27",
       "recent_commits": [
-        "Register Airlock Sorter on the hub; tick FY-54",
-        "QA notes for Signal and Lexis",
-        "QA-4 Lexis: fetch the engine files together and alongside Pyodide, and stop the script tag holding up the page (cold load 11.4 s to 5.9 s on a 100 ms link)"
+        "QA-3: unused standard-library imports in game tests",
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
+        "Register Airlock Sorter on the hub; tick FY-54"
       ]
     },
     "lighthouse": {
-      "commit_count": 69,
-      "last_updated": "2026-12-25",
+      "commit_count": 71,
+      "last_updated": "2026-12-27",
       "recent_commits": [
-        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
-        "Lighthouse: What's New entry for the big-screen extras",
-        "Lighthouse: cinema framing at 16:9 or 21:9 with optional film grain (R4-LHPC-9)"
+        "QA-2: more checks that never ran now run, found by tracing the suites skipped the first time",
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
+        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2"
       ]
     },
     "loadout-lab": {
-      "commit_count": 10,
-      "last_updated": "2026-12-25",
+      "commit_count": 11,
+      "last_updated": "2026-12-27",
       "recent_commits": [
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
         "Register Space Museum; tick QI-24",
-        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
-        "Milestone 7: Loadout Lab Desktop boot and wrap-up"
+        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2"
       ]
     },
     "logic-gates": {
-      "commit_count": 85,
-      "last_updated": "2026-12-25",
+      "commit_count": 87,
+      "last_updated": "2026-12-27",
       "recent_commits": [
-        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
-        "Logic Gates: document the Desktop extras and add the What's New line",
-        "R4-LGPC-9: drop or choose a circuit text file to load it into the sandbox"
+        "QA-2: tests whose checks never ran (empty loops, branches never taken, a permanent skip) now exercise what they name",
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
+        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2"
       ]
     },
     "loop": {
-      "commit_count": 169,
+      "commit_count": 170,
       "last_updated": "2026-12-27",
       "recent_commits": [
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
         "Register Airlock Sorter on the hub; tick FY-54",
-        "QA-2: Loop's toast and banner stay in the window, a relabel is not a category tried, slot buttons rest in a puzzle",
-        "WIP (unfinished when the other session stopped on 2026-12-25): batch/qa-loop"
+        "QA-2: Loop's toast and banner stay in the window, a relabel is not a category tried, slot buttons rest in a puzzle"
       ]
     },
     "material-match": {
-      "commit_count": 12,
-      "last_updated": "2026-12-24",
+      "commit_count": 13,
+      "last_updated": "2026-12-27",
       "recent_commits": [
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
         "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4",
-        "Material Match: Easy/Normal/Hard choice for the hint ladder (AN-17)",
-        "Audio and Herd batch: sound cues in every game (AU-3); tick AU-3, F-4, F-8, GF-4, GF-26; FOR-YOU Au1, He9-He11"
+        "Material Match: Easy/Normal/Hard choice for the hint ladder (AN-17)"
       ]
     },
     "memory-archivist": {
-      "commit_count": 11,
-      "last_updated": "2026-12-24",
+      "commit_count": 12,
+      "last_updated": "2026-12-27",
       "recent_commits": [
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
         "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4",
-        "Register Memory Archivist, Anomaly Catalogue, Food Bank and Housing Board (51 games); hub row tests read index.html; tick QI-18 to QI-21; FOR-YOU Mr1, An1, Fb1, Fb2, Hb1, Hb2",
-        "Memory Archivist: difficulty note matches the game (no medals here)"
+        "Register Memory Archivist, Anomaly Catalogue, Food Bank and Housing Board (51 games); hub row tests read index.html; tick QI-18 to QI-21; FOR-YOU Mr1, An1, Fb1, Fb2, Hb1, Hb2"
       ]
     },
     "mirror-lab": {
-      "commit_count": 30,
-      "last_updated": "2026-12-24",
+      "commit_count": 33,
+      "last_updated": "2026-12-27",
       "recent_commits": [
-        "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4",
-        "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)",
-        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code"
+        "QA-2: tests whose checks never ran (empty loops, branches never taken, a permanent skip) now exercise what they name",
+        "QA-2: the same stale play-tracking check in mirror-lab and robot-repair-shop",
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide"
       ]
     },
     "night-cameras": {
-      "commit_count": 11,
-      "last_updated": "2026-12-25",
+      "commit_count": 12,
+      "last_updated": "2026-12-27",
       "recent_commits": [
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
         "Register The Quiet Program, Night Cameras and Three Sides of the Story; tick QI-26 to QI-28; FOR-YOU Qp1, Nc1, Ts1, Un1, So5",
-        "Night Cameras: resume note naming the open case",
-        "Night Cameras: play the closing chime once, hide the answer form once closed, refresh noted names"
+        "Night Cameras: resume note naming the open case"
       ]
     },
     "orbit-maths": {
-      "commit_count": 11,
-      "last_updated": "2026-12-24",
+      "commit_count": 12,
+      "last_updated": "2026-12-27",
       "recent_commits": [
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
         "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4",
-        "Audio and Herd batch: sound cues in every game (AU-3); tick AU-3, F-4, F-8, GF-4, GF-26; FOR-YOU Au1, He9-He11",
-        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code"
+        "Audio and Herd batch: sound cues in every game (AU-3); tick AU-3, F-4, F-8, GF-4, GF-26; FOR-YOU Au1, He9-He11"
       ]
     },
     "overclock": {
-      "commit_count": 38,
-      "last_updated": "2026-12-25",
+      "commit_count": 39,
+      "last_updated": "2026-12-27",
       "recent_commits": [
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
         "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
-        "Overclock: notes and What's New for the Desktop and phone items; fit short Desktop windows",
-        "R4-OCMO-10: dim cockpit theme with larger modules (phone)"
+        "Overclock: notes and What's New for the Desktop and phone items; fit short Desktop windows"
       ]
     },
     "pattern-match": {
-      "commit_count": 12,
-      "last_updated": "2026-12-24",
+      "commit_count": 13,
+      "last_updated": "2026-12-27",
       "recent_commits": [
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
         "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4",
-        "Pattern Match: Easy/Normal/Hard choice for the suggestion ladder (AN-17)",
-        "Audio and Herd batch: sound cues in every game (AU-3); tick AU-3, F-4, F-8, GF-4, GF-26; FOR-YOU Au1, He9-He11"
+        "Pattern Match: Easy/Normal/Hard choice for the suggestion ladder (AN-17)"
       ]
     },
     "picture-grid": {
-      "commit_count": 24,
-      "last_updated": "2026-12-24",
+      "commit_count": 25,
+      "last_updated": "2026-12-27",
       "recent_commits": [
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
         "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)",
-        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
-        "AU-3 (part 2): the chimes reach the 13 games whose About page promised no sound"
+        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code"
       ]
     },
     "pocket-bazaar": {
-      "commit_count": 67,
-      "last_updated": "2026-12-25",
+      "commit_count": 69,
+      "last_updated": "2026-12-27",
       "recent_commits": [
-        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
-        "Pocket Bazaar: night market theme for phones (R4-PBMO-10)",
-        "Pocket Bazaar: double-tap to pick up and hand over on phones (R4-PBMO-8)"
+        "QA-2: tests whose checks never ran (empty loops, branches never taken, a permanent skip) now exercise what they name",
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
+        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2"
       ]
     },
     "query-the-archive": {
-      "commit_count": 12,
-      "last_updated": "2026-12-24",
+      "commit_count": 13,
+      "last_updated": "2026-12-27",
       "recent_commits": [
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
         "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4",
-        "Query the Archive: Easy/Normal/Hard choice for the suggestion ladder (AN-17)",
-        "Audio and Herd batch: sound cues in every game (AU-3); tick AU-3, F-4, F-8, GF-4, GF-26; FOR-YOU Au1, He9-He11"
+        "Query the Archive: Easy/Normal/Hard choice for the suggestion ladder (AN-17)"
       ]
     },
     "radio-decode": {
-      "commit_count": 15,
-      "last_updated": "2026-12-24",
+      "commit_count": 16,
+      "last_updated": "2026-12-27",
       "recent_commits": [
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
         "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4",
-        "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound",
-        "Y-8: inline VideoGame/WebApplication JSON-LD in every hub-linked game page; refresh the sitemap"
+        "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound"
       ]
     },
     "reaction-bench": {
-      "commit_count": 23,
-      "last_updated": "2026-12-24",
+      "commit_count": 26,
+      "last_updated": "2026-12-27",
       "recent_commits": [
-        "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)",
-        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
-        "AU-3 (part 2): the chimes reach the 13 games whose About page promised no sound"
+        "QA-2: tests whose checks never ran (empty loops, branches never taken, a permanent skip) now exercise what they name",
+        "QA-3: unused standard-library imports in game tests",
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide"
       ]
     },
     "repair-the-ships-code": {
-      "commit_count": 15,
-      "last_updated": "2026-12-24",
+      "commit_count": 16,
+      "last_updated": "2026-12-27",
       "recent_commits": [
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
         "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4",
-        "Repair the Ship's Code: Easy/Normal/Hard choice for the suggestion ladder (AN-17)",
-        "Audio and Herd batch: sound cues in every game (AU-3); tick AU-3, F-4, F-8, GF-4, GF-26; FOR-YOU Au1, He9-He11"
+        "Repair the Ship's Code: Easy/Normal/Hard choice for the suggestion ladder (AN-17)"
       ]
     },
     "robot-repair-shop": {
-      "commit_count": 15,
-      "last_updated": "2026-12-24",
+      "commit_count": 17,
+      "last_updated": "2026-12-27",
       "recent_commits": [
-        "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4",
+        "QA-2: the same stale play-tracking check in mirror-lab and robot-repair-shop",
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
+        "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4"
+      ]
+    },
+    "robot-script": {
+      "commit_count": 69,
+      "last_updated": "2026-12-27",
+      "recent_commits": [
+        "QA-2: tests whose checks never ran (empty loops, branches never taken, a permanent skip) now exercise what they name",
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
+        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2"
+      ]
+    },
+    "rule-finder": {
+      "commit_count": 32,
+      "last_updated": "2026-12-27",
+      "recent_commits": [
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
+        "Rule Finder: keep the Desktop page from scrolling with the Difficulty panel (AN-17)",
+        "Rule Finder: Easy/Normal/Hard choice for the suggestion ladder (AN-17)"
+      ]
+    },
+    "saboteur-puzzle": {
+      "commit_count": 9,
+      "last_updated": "2026-12-27",
+      "recent_commits": [
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
+        "Register Terminal Logs; tick QI-30-R; fix inspiration entries in three sources files",
+        "Register Shared Station and Saboteur Puzzle on the hub; tick QI-32-R and QI-33-R"
+      ]
+    },
+    "salvage-yard": {
+      "commit_count": 5,
+      "last_updated": "2026-12-27",
+      "recent_commits": [
+        "Merge the finished site quality passes (scripts, tests, planning docs); refresh Salvage Yard's generated pages",
+        "Register Salvage Yard on the hub; tick R4-M-2",
+        "Milestone 3: Salvage Yard Desktop boot, docs, register.json and browser checks"
+      ]
+    },
+    "sawmill-belt": {
+      "commit_count": 2,
+      "last_updated": "2026-12-27",
+      "recent_commits": [
+        "Merge the dream game's sawmill puzzles (DP-SA-1 to 6), unlisted; sound credit, size budgets and server names for the twelve puzzles",
+        "Sawmill puzzle 3: Sorting Belt (DP-SA-3)"
+      ]
+    },
+    "sawmill-grain": {
+      "commit_count": 2,
+      "last_updated": "2026-12-27",
+      "recent_commits": [
+        "Merge the dream game's sawmill puzzles (DP-SA-1 to 6), unlisted; sound credit, size budgets and server names for the twelve puzzles",
+        "Sawmill puzzle 2: Grain Reading (DP-SA-2)"
+      ]
+    },
+    "sawmill-replant": {
+      "commit_count": 2,
+      "last_updated": "2026-12-27",
+      "recent_commits": [
+        "Merge the dream game's sawmill puzzles (DP-SA-1 to 6), unlisted; sound credit, size budgets and server names for the twelve puzzles",
+        "Sawmill puzzle 4: Replanting Map (DP-SA-4)"
+      ]
+    },
+    "sawmill-sharpen": {
+      "commit_count": 2,
+      "last_updated": "2026-12-27",
+      "recent_commits": [
+        "Merge the dream game's sawmill puzzles (DP-SA-1 to 6), unlisted; sound credit, size budgets and server names for the twelve puzzles",
+        "Sawmill puzzle 5: Sharpening (DP-SA-5)"
+      ]
+    },
+    "sawmill-stack": {
+      "commit_count": 2,
+      "last_updated": "2026-12-27",
+      "recent_commits": [
+        "Merge the dream game's sawmill puzzles (DP-SA-1 to 6), unlisted; sound credit, size budgets and server names for the twelve puzzles",
+        "Sawmill puzzle 1: Log Stack, and the sawmill layer on the workshop kit (DP-SA-1)"
+      ]
+    },
+    "sawmill-survey": {
+      "commit_count": 2,
+      "last_updated": "2026-12-27",
+      "recent_commits": [
+        "Merge the dream game's sawmill puzzles (DP-SA-1 to 6), unlisted; sound credit, size budgets and server names for the twelve puzzles",
+        "Sawmill puzzle 6: Forest Survey (DP-SA-6)"
+      ]
+    },
+    "shared-station": {
+      "commit_count": 9,
+      "last_updated": "2026-12-27",
+      "recent_commits": [
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
+        "Fix shared-test failures: redundant Aftermath guard, Shared Station docs, example test and dialog selector, Saboteur save fixture",
+        "Register Shared Station and Saboteur Puzzle on the hub; tick QI-32-R and QI-33-R"
+      ]
+    },
+    "signal": {
+      "commit_count": 89,
+      "last_updated": "2026-12-27",
+      "recent_commits": [
+        "QA-2: tests whose checks never ran (empty loops, branches never taken, a permanent skip) now exercise what they name",
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
+        "Register Airlock Sorter on the hub; tick FY-54"
+      ]
+    },
+    "slingshot": {
+      "commit_count": 37,
+      "last_updated": "2026-12-27",
+      "recent_commits": [
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
         "AU-3 (part 2): the chimes reach the 13 games whose About page promised no sound",
         "Tests: favicons live in the root icons folder after hub registration; Reaction Bench is registered; skip the hub tour in the challenge-note test"
       ]
     },
-    "robot-script": {
-      "commit_count": 67,
-      "last_updated": "2026-12-25",
+    "sol": {
+      "commit_count": 184,
+      "last_updated": "2026-12-27",
       "recent_commits": [
-        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
-        "Robot Script: a Controls tab in Settings rebinds the keys on the Desktop page (R4-RSPC-10)",
-        "Robot Script: compare two lists side by side with a diff of their steps on the Desktop page (R4-RSPC-9)"
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
+        "QA-2: seven checks that could not fail now assert something; resident catalogue and sitemap regenerated",
+        "Register Airlock Sorter on the hub; tick FY-54"
       ]
     },
-    "rule-finder": {
-      "commit_count": 31,
-      "last_updated": "2026-12-24",
-      "recent_commits": [
-        "Rule Finder: keep the Desktop page from scrolling with the Difficulty panel (AN-17)",
-        "Rule Finder: Easy/Normal/Hard choice for the suggestion ladder (AN-17)",
-        "AU-3 (part 2): the chimes reach the 13 games whose About page promised no sound"
-      ]
-    },
-    "saboteur-puzzle": {
-      "commit_count": 8,
-      "last_updated": "2026-12-24",
-      "recent_commits": [
-        "Register Terminal Logs; tick QI-30-R; fix inspiration entries in three sources files",
-        "Register Shared Station and Saboteur Puzzle on the hub; tick QI-32-R and QI-33-R",
-        "Saboteur Puzzle: local-AI notes and the browser test example"
-      ]
-    },
-    "salvage-yard": {
+    "sonar-archive": {
       "commit_count": 3,
       "last_updated": "2026-12-27",
       "recent_commits": [
-        "Milestone 3: Salvage Yard Desktop boot, docs, register.json and browser checks",
-        "Milestone 2: Salvage Yard bench UI, collections, achievements and standard kit",
-        "Milestone 1: Salvage Yard engine (30 proved jobs, sort and fit, save contract, tests)"
-      ]
-    },
-    "shared-station": {
-      "commit_count": 8,
-      "last_updated": "2026-12-24",
-      "recent_commits": [
-        "Fix shared-test failures: redundant Aftermath guard, Shared Station docs, example test and dialog selector, Saboteur save fixture",
-        "Register Shared Station and Saboteur Puzzle on the hub; tick QI-32-R and QI-33-R",
-        "Milestone 7: Desktop boot, register.json, docs"
-      ]
-    },
-    "signal": {
-      "commit_count": 87,
-      "last_updated": "2026-12-27",
-      "recent_commits": [
-        "Register Airlock Sorter on the hub; tick FY-54",
-        "QA notes for Signal and Lexis",
-        "QA-4 Signal: ask for the engine files while Pyodide downloads (cold load 7.5 s to 6.2 s on a 100 ms link); the readings sheet test waits for the engine"
-      ]
-    },
-    "slingshot": {
-      "commit_count": 36,
-      "last_updated": "2026-12-24",
-      "recent_commits": [
-        "AU-3 (part 2): the chimes reach the 13 games whose About page promised no sound",
-        "Tests: favicons live in the root icons folder after hub registration; Reaction Bench is registered; skip the hub tour in the challenge-note test",
-        "Y-8: inline VideoGame/WebApplication JSON-LD in every hub-linked game page; refresh the sitemap"
-      ]
-    },
-    "sol": {
-      "commit_count": 182,
-      "last_updated": "2026-12-27",
-      "recent_commits": [
-        "Register Airlock Sorter on the hub; tick FY-54",
-        "SOL: the toast and floating sparks stay in the window",
-        "QA-4 SOL load time: ask for the Python files together and load Pyodide last"
+        "Milestones 4 and 5: Sonar Archive standard kit, Desktop boot, docs, register.json and browser checks",
+        "Milestones 2 and 3: Sonar Archive chart table, Field Catalogue, stars, Drift charts and achievements",
+        "Milestone 1: Sonar Archive engine (reasoner, chart maker, 36 charts, save contract, tests)"
       ]
     },
     "space-museum": {
-      "commit_count": 10,
-      "last_updated": "2026-12-25",
+      "commit_count": 11,
+      "last_updated": "2026-12-27",
       "recent_commits": [
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
         "Register Space Museum; tick QI-24",
-        "Milestone 7: Space Museum Desktop boot, docs and refresh against current main (QI-24-7)",
-        "Milestone 7 (in progress): Space Museum Desktop page, register.json, favicon and checks (QI-24-7)"
+        "Milestone 7: Space Museum Desktop boot, docs and refresh against current main (QI-24-7)"
       ]
     },
     "station-medic": {
-      "commit_count": 87,
-      "last_updated": "2026-12-25",
+      "commit_count": 88,
+      "last_updated": "2026-12-27",
       "recent_commits": [
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
         "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
-        "Station Medic phone ward: hidden dialogs do not count as open",
-        "Station Medic: a history list on Desktop that rewinds to any step and runs later ones again (R4-SMPC-6)"
+        "Station Medic phone ward: hidden dialogs do not count as open"
       ]
     },
     "stranded": {
-      "commit_count": 35,
-      "last_updated": "2026-12-24",
+      "commit_count": 36,
+      "last_updated": "2026-12-27",
       "recent_commits": [
-        "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)",
-        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
-        "AU-3 (part 2): the chimes reach the 13 games whose About page promised no sound"
-      ]
-    },
-    "teach-the-machine": {
-      "commit_count": 26,
-      "last_updated": "2026-12-24",
-      "recent_commits": [
-        "Teach the Machine: Easy/Normal/Hard choice for the hint ladder (AN-17)",
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
         "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)",
         "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code"
       ]
     },
-    "terminal-logs": {
-      "commit_count": 6,
-      "last_updated": "2026-12-24",
+    "teach-the-machine": {
+      "commit_count": 27,
+      "last_updated": "2026-12-27",
       "recent_commits": [
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
+        "Teach the Machine: Easy/Normal/Hard choice for the hint ladder (AN-17)",
+        "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)"
+      ]
+    },
+    "terminal-logs": {
+      "commit_count": 7,
+      "last_updated": "2026-12-27",
+      "recent_commits": [
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
         "Register Terminal Logs; tick QI-30-R; fix inspiration entries in three sources files",
-        "Milestone 7: Desktop boot, register.json and docs for Terminal Logs",
-        "Milestone 5: Standard kit (also milestone 6: achievements tests and manifest)"
+        "Milestone 7: Desktop boot, register.json and docs for Terminal Logs"
       ]
     },
     "thaw": {
-      "commit_count": 184,
-      "last_updated": "2026-12-25",
+      "commit_count": 186,
+      "last_updated": "2026-12-27",
       "recent_commits": [
-        "QA-1 Thaw: review the view modules and page scripts, fix unit, wording and rate-inspector errors",
-        "QA-4 Thaw: fetch every boot file at once, alongside Pyodide; quality notes",
-        "QA-3 Thaw: remove dead code and duplicate helpers, trim long comments (and keep the old 'not enough funds' preview wording)"
+        "QA-3: unused standard-library imports in game tests",
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
+        "QA-1 Thaw: review the view modules and page scripts, fix unit, wording and rate-inspector errors"
       ]
     },
     "the-quiet-program": {
-      "commit_count": 11,
-      "last_updated": "2026-12-25",
+      "commit_count": 12,
+      "last_updated": "2026-12-27",
       "recent_commits": [
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
         "Register The Quiet Program, Night Cameras and Three Sides of the Story; tick QI-26 to QI-28; FOR-YOU Qp1, Nc1, Ts1, Un1, So5",
-        "The Quiet Program: a resume note for the hub's pick-up strip",
-        "The Quiet Program: advice buttons on one line, habits in the Desktop side column, room under the net"
+        "The Quiet Program: a resume note for the hub's pick-up strip"
       ]
     },
     "three-sides-of-the-story": {
-      "commit_count": 9,
-      "last_updated": "2026-12-25",
+      "commit_count": 10,
+      "last_updated": "2026-12-27",
       "recent_commits": [
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
         "Register The Quiet Program, Night Cameras and Three Sides of the Story; tick QI-26 to QI-28; FOR-YOU Qp1, Nc1, Ts1, Un1, So5",
-        "Three Sides: resume note for the hub's pick-up strip",
-        "Three Sides: indent fix in the graph test"
+        "Three Sides: resume note for the hub's pick-up strip"
       ]
     },
     "tide": {
-      "commit_count": 210,
+      "commit_count": 212,
       "last_updated": "2026-12-27",
       "recent_commits": [
-        "Register Airlock Sorter on the hub; tick FY-54",
-        "QA-1 to QA-4: Tide QA notes; a loaded number keeps its type",
-        "QA-4: Tide asks for its files while Pyodide downloads instead of one group after another"
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
+        "QA-2: seven checks that could not fail now assert something; resident catalogue and sitemap regenerated",
+        "Register Airlock Sorter on the hub; tick FY-54"
       ]
     },
     "trade-empire": {
@@ -575,24 +632,74 @@
       ]
     },
     "water-works": {
-      "commit_count": 8,
-      "last_updated": "2026-12-24",
+      "commit_count": 9,
+      "last_updated": "2026-12-27",
       "recent_commits": [
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
         "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4",
-        "Register Fog Rescue, Water Works and Derelict Garden (47 games); tick QI-15, QI-16, QI-17; FOR-YOU Fg-R1, Fg-R2, Ww1, Ww2, Dg1",
-        "Milestone 7: Water Works Desktop boot, register.json, favicon and docs (QI-16-7)"
+        "Register Fog Rescue, Water Works and Derelict Garden (47 games); tick QI-15, QI-16, QI-17; FOR-YOU Fg-R1, Fg-R2, Ww1, Ww2, Dg1"
+      ]
+    },
+    "workshop-balance": {
+      "commit_count": 2,
+      "last_updated": "2026-12-27",
+      "recent_commits": [
+        "Merge the dream game's sawmill puzzles (DP-SA-1 to 6), unlisted; sound credit, size budgets and server names for the twelve puzzles",
+        "Builder's workshop puzzle 2: Blueprint Balance (DP-BU-2)"
+      ]
+    },
+    "workshop-cutlist": {
+      "commit_count": 2,
+      "last_updated": "2026-12-27",
+      "recent_commits": [
+        "Merge the dream game's sawmill puzzles (DP-SA-1 to 6), unlisted; sound credit, size budgets and server names for the twelve puzzles",
+        "Builder's workshop puzzle 3: Cut List (DP-BU-3)"
+      ]
+    },
+    "workshop-floorplan": {
+      "commit_count": 3,
+      "last_updated": "2026-12-27",
+      "recent_commits": [
+        "Merge the dream game's sawmill puzzles (DP-SA-1 to 6), unlisted; sound credit, size budgets and server names for the twelve puzzles",
+        "Workshop puzzles: save fixtures, and Floor Plan windows in the light theme",
+        "Builder's workshop puzzle 6: Floor Plan (DP-BU-6)"
+      ]
+    },
+    "workshop-joinery": {
+      "commit_count": 2,
+      "last_updated": "2026-12-27",
+      "recent_commits": [
+        "Merge the dream game's sawmill puzzles (DP-SA-1 to 6), unlisted; sound credit, size budgets and server names for the twelve puzzles",
+        "Builder's workshop puzzle 1: Joinery, and the shared workshop kit (DP-BU-1)"
+      ]
+    },
+    "workshop-scaffold": {
+      "commit_count": 2,
+      "last_updated": "2026-12-27",
+      "recent_commits": [
+        "Merge the dream game's sawmill puzzles (DP-SA-1 to 6), unlisted; sound credit, size budgets and server names for the twelve puzzles",
+        "Builder's workshop puzzle 4: Scaffold Climb (DP-BU-4)"
+      ]
+    },
+    "workshop-toolrack": {
+      "commit_count": 3,
+      "last_updated": "2026-12-27",
+      "recent_commits": [
+        "Merge the dream game's sawmill puzzles (DP-SA-1 to 6), unlisted; sound credit, size budgets and server names for the twelve puzzles",
+        "Workshop puzzles: pieces beside the board on a wide window",
+        "Builder's workshop puzzle 5: Tool Tidy (DP-BU-5)"
       ]
     },
     "zero-g-shift": {
-      "commit_count": 18,
-      "last_updated": "2026-12-24",
+      "commit_count": 20,
+      "last_updated": "2026-12-27",
       "recent_commits": [
-        "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4",
-        "AU-3 (part 2): the chimes reach the 13 games whose About page promised no sound",
-        "Tests: favicons live in the root icons folder after hub registration; Reaction Bench is registered; skip the hub tour in the challenge-note test"
+        "QA-2: zero-g-shift's test still expected no play tracking",
+        "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
+        "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4"
       ]
     }
   },
   "generated_at": "2026-12-27",
-  "total_commits": 4316
+  "total_commits": 4361
 }
