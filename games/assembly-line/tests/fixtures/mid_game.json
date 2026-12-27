@@ -1,0 +1,74 @@
+{
+ "medals": {
+  "o1-1": [
+   "parts",
+   "space",
+   "cost"
+  ],
+  "o1-3": [
+   "parts",
+   "space"
+  ],
+  "o4-1": [
+   "parts",
+   "cost"
+  ],
+  "o6-2": [
+   "parts"
+  ]
+ },
+ "own": [
+  "o1-1",
+  "o1-3",
+  "o4-1",
+  "o6-2"
+ ],
+ "book": {
+  "free": [
+   "8w1a=1b=1c=1d=2"
+  ],
+  "o1-1": [
+   "1=12=13l1"
+  ],
+  "o1-3": [
+   "1w13+1",
+   "1^13^15d1"
+  ],
+  "o4-1": [
+   "1l13r2dr1fj1g=1"
+  ],
+  "o6-2": [
+   "1w2dj2jj1k+1pp0"
+  ]
+ },
+ "cabinet": [
+  "block",
+  "cloth",
+  "cup",
+  "drum",
+  "drummer",
+  "peg",
+  "plank",
+  "sheet",
+  "top",
+  "wheel"
+ ],
+ "floors": {
+  "free": "8w1a=1b=1c=1d=2",
+  "o1-1": "1=12=13l1",
+  "o1-3": "1^13^15d1",
+  "o2-1": "1l1",
+  "o4-1": "1l13r2dr1fj1g=1",
+  "o6-2": "1w2dj2jj1k+1pp0"
+ },
+ "hinted": [
+  "o2-1"
+ ],
+ "current": "o2-1",
+ "achievements_earned": [
+  "first_toy",
+  "first_medal",
+  "triple"
+ ],
+ "schema": 1
+}

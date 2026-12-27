@@ -1,0 +1,74 @@
+{
+  "achievements": [
+    {
+      "id": "first_toy",
+      "label": "First Delivery",
+      "description": "Deliver your first toy."
+    },
+    {
+      "id": "six_toys",
+      "label": "Shelf Started",
+      "description": "Deliver six different toys."
+    },
+    {
+      "id": "full_shelf",
+      "label": "Full Shelf",
+      "description": "Deliver all 36 toys."
+    },
+    {
+      "id": "first_medal",
+      "label": "First Ribbon",
+      "description": "Earn any medal."
+    },
+    {
+      "id": "lean_ten",
+      "label": "Lean Hand",
+      "description": "Earn ten Lean medals."
+    },
+    {
+      "id": "compact_ten",
+      "label": "Tidy Floor",
+      "description": "Earn ten Compact medals."
+    },
+    {
+      "id": "thrifty_ten",
+      "label": "Careful Purse",
+      "description": "Earn ten Thrifty medals."
+    },
+    {
+      "id": "triple",
+      "label": "Three Ribbons",
+      "description": "Hold all three medals on one order."
+    },
+    {
+      "id": "all_medals",
+      "label": "Master of the Works",
+      "description": "Earn all 108 medals."
+    },
+    {
+      "id": "three_ways",
+      "label": "Three Ways",
+      "description": "Keep three different designs for one order."
+    },
+    {
+      "id": "thick_book",
+      "label": "Thick Design Book",
+      "description": "Keep 25 designs in the Design Book."
+    },
+    {
+      "id": "cabinet",
+      "label": "Every Shape",
+      "description": "Make every shape in the Parts Cabinet."
+    },
+    {
+      "id": "own_work",
+      "label": "Own Work",
+      "description": "Deliver ten toys without taking a suggestion."
+    },
+    {
+      "id": "grand",
+      "label": "Grand Works",
+      "description": "Deliver all six Grand toys."
+    }
+  ]
+}
