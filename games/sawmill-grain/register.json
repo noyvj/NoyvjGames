@@ -1,0 +1,106 @@
+{
+  "name": "Grain Reading",
+  "working_title": true,
+  "blurb": "Read the rings and tool marks on an offcut, set the saw the same way and cut a matching board. 20 offcuts, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#f2bb66",
+  "bg": [
+    "#14241c",
+    "#06100c"
+  ],
+  "status": "All folder milestones complete: match an offcut's rings and tool marks by setting tool, saw angle and run (20 offcuts, each proved to have exactly one answer, faces computed from log geometry and also described in words, a suggestion ladder, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "b3"
+    },
+    {
+      "action": "level",
+      "id": "d5"
+    },
+    {
+      "do": "cut",
+      "action": "move"
+    },
+    {
+      "do": "set",
+      "dial": "angle",
+      "value": "90",
+      "action": "move"
+    },
+    {
+      "do": "set",
+      "dial": "angle",
+      "value": "45",
+      "action": "move"
+    },
+    {
+      "do": "set",
+      "dial": "angle",
+      "value": "0",
+      "action": "move"
+    },
+    {
+      "do": "set",
+      "dial": "tool",
+      "value": "axe",
+      "action": "move"
+    },
+    {
+      "do": "set",
+      "dial": "tool",
+      "value": "bow",
+      "action": "move"
+    },
+    {
+      "do": "set",
+      "dial": "offset",
+      "value": "side",
+      "action": "move"
+    },
+    {
+      "do": "set",
+      "dial": "offset",
+      "value": "heart",
+      "action": "move"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    }
+  ],
+  "smoke_steps": 300
+}

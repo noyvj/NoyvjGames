@@ -866,6 +866,11 @@ def engine_game(slug):
             import game as module                    # noqa: PLC0415 -- resolved through that path
             module.handle(json.dumps({"action": "reset"}))
             yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, sawmill_stack_request
+        elif slug == "sawmill-grain":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, sawmill_grain_request
         else:
             raise KeyError(slug)
 
@@ -1070,9 +1075,14 @@ def sawmill_stack_request(rng, last):
     return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'b3'}, {'action': 'level', 'id': 'd5'}, {'do': 'drop', 'log': 0, 'col': 0, 'flip': 0, 'action': 'move'}, {'do': 'drop', 'log': 1, 'col': 1, 'flip': 0, 'action': 'move'}, {'do': 'drop', 'log': 2, 'col': 2, 'flip': 1, 'action': 'move'}, {'do': 'drop', 'log': 3, 'col': 3, 'flip': 0, 'action': 'move'}, {'do': 'drop', 'log': 4, 'col': 0, 'flip': 1, 'action': 'move'}, {'do': 'drop', 'log': 2, 'col': 0, 'flip': 0, 'action': 'move'}, {'do': 'lift', 'log': 0, 'action': 'move'}, {'do': 'lift', 'log': 2, 'action': 'move'}, {'action': 'difficulty', 'level': 'easy'}]))
 
 
+def sawmill_grain_request(rng, last):
+    """Grain Reading: one of the requests listed in games/sawmill-grain/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'b3'}, {'action': 'level', 'id': 'd5'}, {'do': 'cut', 'action': 'move'}, {'do': 'set', 'dial': 'angle', 'value': '90', 'action': 'move'}, {'do': 'set', 'dial': 'angle', 'value': '45', 'action': 'move'}, {'do': 'set', 'dial': 'angle', 'value': '0', 'action': 'move'}, {'do': 'set', 'dial': 'tool', 'value': 'axe', 'action': 'move'}, {'do': 'set', 'dial': 'tool', 'value': 'bow', 'action': 'move'}, {'do': 'set', 'dial': 'offset', 'value': 'side', 'action': 'move'}, {'do': 'set', 'dial': 'offset', 'value': 'heart', 'action': 'move'}, {'action': 'difficulty', 'level': 'easy'}]))
+
+
 # Which games the harness drives how --------------------------------------------------------------
 
 FAKE_DOM_GAMES = ["aftermath", "canopy", "champ-de-mots", "continuum", "drift", "grid", "herd", "loop",
                   "sol", "thaw", "tide", "trade-empire"]
-ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine", "zero-g-shift", "slingshot", "radio-decode", "robot-repair-shop", "ai-mistakes", "binary-bakery", "circuit-playground", "last-line", "material-match", "orbit-maths", "overclock", "pattern-match", "query-the-archive", "repair-the-ships-code", "fog-rescue", "water-works", "derelict-garden", "memory-archivist", "anomaly-catalogue", "food-bank", "housing-board", "shared-station", "saboteur-puzzle", "keep-talking", "undersleep", "terminal-logs", "loadout-lab", "glitch-hunter", "space-museum", "the-quiet-program", "night-cameras", "three-sides-of-the-story", "airlock-sorter", "sawmill-stack"]
+ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine", "zero-g-shift", "slingshot", "radio-decode", "robot-repair-shop", "ai-mistakes", "binary-bakery", "circuit-playground", "last-line", "material-match", "orbit-maths", "overclock", "pattern-match", "query-the-archive", "repair-the-ships-code", "fog-rescue", "water-works", "derelict-garden", "memory-archivist", "anomaly-catalogue", "food-bank", "housing-board", "shared-station", "saboteur-puzzle", "keep-talking", "undersleep", "terminal-logs", "loadout-lab", "glitch-hunter", "space-museum", "the-quiet-program", "night-cameras", "three-sides-of-the-story", "airlock-sorter", "sawmill-stack", "sawmill-grain"]
 ALL_GAMES = sorted(FAKE_DOM_GAMES + ENGINE_GAMES)

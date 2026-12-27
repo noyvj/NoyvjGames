@@ -1,0 +1,20 @@
+/* Grain Reading: the shared dark-forest look (shared/workshop.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+/* The two cut faces side by side, then a row of dial buttons for each setting. */
+.faces { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+.face { margin: 0; text-align: center; border: 1px solid var(--ws-line); border-radius: 0.6rem; padding: 0.4rem; background: var(--ws-surface-2); }
+.face figcaption { font-weight: 700; }
+.face svg { width: 100%; max-width: 15rem; height: auto; }
+.face.empty { display: flex; flex-direction: column; justify-content: center; border-style: dashed; }
+.wood-face { fill: #e2bd85; }
+.ring { fill: none; stroke: #6b4322; stroke-width: 2.2; }
+.bark { fill: none; stroke: #4a2f1a; stroke-width: 5; }
+.tool-mark { fill: none; stroke: #b08250; stroke-width: 1.1; }
+.tool-mark.mark-axe { stroke: #8f6034; stroke-width: 1.6; }
+.tool-mark.mark-plane { stroke: #f6e3bd; stroke-width: 6; }
+.dial { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0.5rem 0; }
+.dial-name { min-width: 8rem; font-weight: 600; }
+.dial button.suggested { outline: 3px dashed var(--ws-accent); }
+#cut-button { margin-top: 0.3rem; }
+html[data-layout="pc"] .face svg { max-width: min(13rem, 24vh); }
