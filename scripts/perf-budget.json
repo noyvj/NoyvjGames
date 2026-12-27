@@ -607,6 +607,42 @@
    "pyodide_ms": 1126,
    "total_kb": 6034.2
   },
+  "tavern-rumours": {
+   "first_interactive_ms": 3845,
+   "own_kb": 773.6,
+   "pyodide_ms": 3828,
+   "total_kb": 6211.5
+  },
+  "tavern-seating": {
+   "first_interactive_ms": 3685,
+   "own_kb": 769.9,
+   "pyodide_ms": 3667,
+   "total_kb": 6214.6
+  },
+  "tavern-table": {
+   "first_interactive_ms": 3698,
+   "own_kb": 760.3,
+   "pyodide_ms": 3683,
+   "total_kb": 6204.9
+  },
+  "tavern-tales": {
+   "first_interactive_ms": 2945,
+   "own_kb": 761.9,
+   "pyodide_ms": 2917,
+   "total_kb": 6199.8
+  },
+  "tavern-verse": {
+   "first_interactive_ms": 2752,
+   "own_kb": 766.7,
+   "pyodide_ms": 2735,
+   "total_kb": 6204.6
+  },
+  "tavern-voices": {
+   "first_interactive_ms": 3553,
+   "own_kb": 765.9,
+   "pyodide_ms": 3527,
+   "total_kb": 6206.3
+  },
   "teach-the-machine": {
    "first_interactive_ms": 4142,
    "own_kb": 687.0,

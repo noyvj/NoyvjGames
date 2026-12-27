@@ -1,0 +1,50 @@
+{
+  "game": "tavern-voices",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "Good Ear",
+      "description": "Solve your first evening."
+    },
+    {
+      "id": "five_solves",
+      "label": "Knows the Voices",
+      "description": "Solve 5 evenings."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Full Bench",
+      "description": "Solve every evening in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Half the Parish",
+      "description": "Solve 10 evenings."
+    },
+    {
+      "id": "all_solved",
+      "label": "Every Voice by Heart",
+      "description": "Solve all 20 evenings."
+    },
+    {
+      "id": "own_hands",
+      "label": "Sharp Hearing",
+      "description": "Solve 5 evenings without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one evening."
+    },
+    {
+      "id": "every_chapter",
+      "label": "Every Corner",
+      "description": "Name the speakers on an evening in every chapter."
+    },
+    {
+      "id": "two_chapters",
+      "label": "Two Corners Known",
+      "description": "Finish every evening in two chapters."
+    }
+  ]
+}

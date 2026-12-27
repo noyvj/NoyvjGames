@@ -1,0 +1,166 @@
+{
+  "name": "Who Started It",
+  "working_title": true,
+  "blurb": "Work out who started each rumour from who talks to whom and what people heard by closing. 20 nights, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#f2bb66",
+  "bg": [
+    "#241a12",
+    "#0d0906"
+  ],
+  "status": "All folder milestones complete: trace which rumour started where from who told whom (20 nights, each proved to have exactly one answer with no spare clue, slow and quiet talkers, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "b2"
+    },
+    {
+      "action": "level",
+      "id": "d5"
+    },
+    {
+      "do": "put",
+      "rumour": 0,
+      "person": 0,
+      "action": "move"
+    },
+    {
+      "do": "put",
+      "rumour": 0,
+      "person": 1,
+      "action": "move"
+    },
+    {
+      "do": "put",
+      "rumour": 0,
+      "person": 2,
+      "action": "move"
+    },
+    {
+      "do": "put",
+      "rumour": 0,
+      "person": 3,
+      "action": "move"
+    },
+    {
+      "do": "put",
+      "rumour": 0,
+      "person": 4,
+      "action": "move"
+    },
+    {
+      "do": "put",
+      "rumour": 0,
+      "person": 5,
+      "action": "move"
+    },
+    {
+      "do": "put",
+      "rumour": 0,
+      "person": 6,
+      "action": "move"
+    },
+    {
+      "do": "put",
+      "rumour": 0,
+      "person": 7,
+      "action": "move"
+    },
+    {
+      "do": "put",
+      "rumour": 1,
+      "person": 0,
+      "action": "move"
+    },
+    {
+      "do": "put",
+      "rumour": 1,
+      "person": 1,
+      "action": "move"
+    },
+    {
+      "do": "put",
+      "rumour": 1,
+      "person": 2,
+      "action": "move"
+    },
+    {
+      "do": "put",
+      "rumour": 1,
+      "person": 3,
+      "action": "move"
+    },
+    {
+      "do": "put",
+      "rumour": 1,
+      "person": 4,
+      "action": "move"
+    },
+    {
+      "do": "put",
+      "rumour": 1,
+      "person": 5,
+      "action": "move"
+    },
+    {
+      "do": "put",
+      "rumour": 1,
+      "person": 6,
+      "action": "move"
+    },
+    {
+      "do": "put",
+      "rumour": 1,
+      "person": 7,
+      "action": "move"
+    },
+    {
+      "do": "lift",
+      "rumour": 0,
+      "action": "move"
+    },
+    {
+      "do": "lift",
+      "rumour": 1,
+      "action": "move"
+    }
+  ],
+  "smoke_steps": 300
+}

@@ -1,0 +1,115 @@
+"""Write levels.py. A table has `per_side` (seats on each long side), `heads` (two extra seats at the ends), `guests`, `musts` and `wishes` (see
+seats.py), `home` (one of the happiest seatings) and `par` (the wishes it leaves out). Run from the game folder: python3 tools/make_levels.py."""
+
+import json
+import random
+import sys
+from pathlib import Path
+
+GAME = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(GAME))
+import seats  # noqa: E402
+
+NAMES = ["Odo", "Wren", "Bram", "Cass", "Tilly", "Marn", "Hob", "Ivy", "Nettle", "Sorrel", "Pip", "Ama", "Fen", "Juno", "Rook", "Dell"]
+ABOUT = ["a ferryman", "who keeps bees", "a travelling cobbler", "from the mill", "a quiet carver", "who mends nets", "a lamplighter",
+         "a goat farmer", "who sells thread", "an old surveyor", "a young baker", "who tunes fiddles", "a peat cutter", "a letter carrier",
+         "who makes rope", "a retired sailor"]
+# (title, blurb, per_side, heads, must kinds, wish kinds, musts, wishes, par, [(id, name, reward)])
+BASIC = ("beside", "apart", "hearth", "door", "window")
+MORE = BASIC + ("across", "wall", "not_hearth", "not_door")
+ALL = MORE + ("near",)
+CHAPTERS = [
+    ("Quiet nights", "Six at the table. A few rules and a few wishes.", 3, False, BASIC, BASIC + ("across",), 3, 3, 0,
+     [("a1", "Rainy Monday", "Rainy supper"), ("a2", "The Mill Lot", "Miller's supper"), ("a3", "Late Ferry", "Ferry supper"),
+      ("a4", "Wool Day", "Wool supper"), ("a5", "Hedda's Stew", "Stew night")]),
+    ("Market nights", "Six guests with sharper tempers.", 3, False, MORE, ALL, 4, 4, 1,
+     [("b1", "After the Fair", "Fair supper"), ("b2", "Two Carts Stuck", "Carters' supper"), ("b3", "The Cheese Seller", "Cheese night"),
+      ("b4", "Lantern Eve", "Lantern supper"), ("b5", "Snow on the Lane", "Snow supper")]),
+    ("Crowded benches", "Eight guests, four to a side.", 4, False, MORE, ALL, 6, 4, 0,
+     [("c1", "Harvest Home", "Harvest supper"), ("c2", "The Bridge Crew", "Bridge supper"), ("c3", "Shearing Done", "Shearing supper"),
+      ("c4", "A Wedding Spills In", "Wedding supper"), ("c5", "Flood Week", "Flood supper")]),
+    ("Feast nights", "Eight guests, with a head at each end of the table.", 3, True, MORE + ("head",), ALL + ("head",), 6, 5, 1,
+     [("d1", "Founders' Night", "Founders' feast"), ("d2", "Midwinter", "Midwinter feast"), ("d3", "The Long Story", "Story feast"),
+      ("d4", "Mayor's Visit", "Mayor's feast"), ("d5", "First Thaw", "Thaw feast")]),
+]
+
+
+def pool(level, kinds, rng):
+    n = seats.seat_count(level)
+    out = []
+    for kind in kinds:
+        if kind in seats.PLACES:
+            out += [[kind, i] for i in range(n)]
+        else:
+            out += [[kind, i, j] for i in range(n) for j in range(n) if i != j and i < j]
+    rng.shuffle(out)
+    return out
+
+
+def pick(clues, count, rng, taken, per_guest=3):
+    """`count` clues with varied kinds, no pair of guests twice and nobody named too often."""
+    chosen = []
+    used = list(taken)
+    for clue in sorted(clues, key=lambda c: rng.random() * (0.6 if c[0] in ("beside", "apart", "across", "near") else 1.0)):
+        guests = set(clue[1:])
+        if any(set(c[1:]) == guests for c in used) or any(sum(g in c[1:] for c in used) >= per_guest for g in guests):
+            continue
+        if sum(c[0] == clue[0] for c in used) >= (3 if clue[0] in seats.PAIRS else 1):
+            continue
+        chosen.append(clue)
+        used.append(clue)
+        if len(chosen) == count:
+            return chosen
+    return None
+
+
+def make(rng, per_side, heads, must_kinds, wish_kinds, n_musts, n_wishes, par):
+    n = 2 * per_side + (2 if heads else 0)
+    base = {"per_side": per_side, "heads": heads}
+    everyone = list(seats.all_seatings(base, []))
+    for _ in range(3000):
+        musts = pick(pool(base, must_kinds, rng), n_musts, rng, [])
+        if not musts or sum(c[0] in seats.PAIRS for c in musts) < n_musts // 2:
+            continue
+        valid = [s for s in everyone if all(seats.holds(base, s, c) for c in musts)]
+        if not 4 <= len(valid) <= (24 if n == 6 else 200):
+            continue
+        for _ in range(60):
+            wishes = pick(pool(base, wish_kinds, rng), n_wishes, rng, musts, per_guest=4)
+            if not wishes:
+                continue
+            scores = [seats.unmet(base, s, wishes) for s in valid]
+            low = min(scores)
+            if low != par or scores.count(low) * 4 > len(valid) or scores.count(low) < 1:
+                continue
+            home = rng.choice([s for s, v in zip(valid, scores) if v == low])
+            names = rng.sample(range(len(NAMES)), n)
+            abouts = rng.sample(ABOUT, n)
+            level = dict(base, guests=[{"name": NAMES[i], "about": a} for i, a in zip(names, abouts)], musts=musts, wishes=wishes, home=home, par=low)
+            return level
+    raise SystemExit("no table found")
+
+
+def main():
+    rng = random.Random(9031)
+    lines = ['"""The Long Table\'s suppers. Generated by tools/make_levels.py: do not edit by hand. The fields are explained there."""', "", "CHAPTERS = ["]
+    for title, blurb, per_side, heads, mk, wk, nm, nw, par, tables in CHAPTERS:
+        lines.append('    {"title": %s, "blurb": %s, "levels": [' % (json.dumps(title), json.dumps(blurb)))
+        for lid, name, reward in tables:
+            level = make(rng, per_side, heads, mk, wk, nm, nw, par)
+            print(lid, flush=True)
+            lines.append('        {"id": %s, "name": %s, "reward": %s,' % (json.dumps(lid), json.dumps(name), json.dumps(reward)))
+            lines.append('         "per_side": %d, "heads": %s, "par": %d,' % (per_side, heads, level["par"]))
+            lines.append('         "guests": [')
+            lines += ["             %s," % json.dumps(g) for g in level["guests"]]
+            lines.append("         ],")
+            lines.append('         "musts": %s,' % json.dumps(level["musts"]))
+            lines.append('         "wishes": %s,' % json.dumps(level["wishes"]))
+            lines.append('         "home": %s},' % json.dumps(level["home"]))
+        lines.append("    ]},")
+    lines.append("]")
+    (GAME / "levels.py").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

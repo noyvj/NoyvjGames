@@ -1,0 +1,150 @@
+{
+  "name": "Three Tellings",
+  "working_title": true,
+  "blurb": "Put a tavern story in order from tellers with known habits: one tells it backwards, one mixes up a pair. 20 stories, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#f2bb66",
+  "bg": [
+    "#241a12",
+    "#0d0906"
+  ],
+  "status": "All folder milestones complete: arrange a told story's events from several tellers with known habits (20 stories, each proved to have exactly one order with every teller needed, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "b2"
+    },
+    {
+      "action": "level",
+      "id": "d5"
+    },
+    {
+      "do": "shift",
+      "card": 0,
+      "to": 0,
+      "action": "move"
+    },
+    {
+      "do": "shift",
+      "card": 0,
+      "to": 2,
+      "action": "move"
+    },
+    {
+      "do": "shift",
+      "card": 0,
+      "to": 4,
+      "action": "move"
+    },
+    {
+      "do": "shift",
+      "card": 1,
+      "to": 0,
+      "action": "move"
+    },
+    {
+      "do": "shift",
+      "card": 1,
+      "to": 2,
+      "action": "move"
+    },
+    {
+      "do": "shift",
+      "card": 1,
+      "to": 4,
+      "action": "move"
+    },
+    {
+      "do": "shift",
+      "card": 2,
+      "to": 0,
+      "action": "move"
+    },
+    {
+      "do": "shift",
+      "card": 2,
+      "to": 2,
+      "action": "move"
+    },
+    {
+      "do": "shift",
+      "card": 2,
+      "to": 4,
+      "action": "move"
+    },
+    {
+      "do": "shift",
+      "card": 3,
+      "to": 0,
+      "action": "move"
+    },
+    {
+      "do": "shift",
+      "card": 3,
+      "to": 2,
+      "action": "move"
+    },
+    {
+      "do": "shift",
+      "card": 3,
+      "to": 4,
+      "action": "move"
+    },
+    {
+      "do": "shift",
+      "card": 4,
+      "to": 0,
+      "action": "move"
+    },
+    {
+      "do": "shift",
+      "card": 4,
+      "to": 2,
+      "action": "move"
+    },
+    {
+      "do": "shift",
+      "card": 4,
+      "to": 4,
+      "action": "move"
+    }
+  ],
+  "smoke_steps": 300
+}

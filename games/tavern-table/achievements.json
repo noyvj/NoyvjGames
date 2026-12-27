@@ -1,0 +1,65 @@
+{
+  "game": "tavern-table",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Round",
+      "description": "Solve your first game."
+    },
+    {
+      "id": "five_solves",
+      "label": "Worth a Rematch",
+      "description": "Solve 5 games."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Table Won",
+      "description": "Solve every game in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Halfway Up the Slate",
+      "description": "Solve 10 games."
+    },
+    {
+      "id": "all_solved",
+      "label": "Champion of the Table",
+      "description": "Solve all 20 games."
+    },
+    {
+      "id": "own_hands",
+      "label": "Own Cunning",
+      "description": "Solve 5 games without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one game."
+    },
+    {
+      "id": "best_one",
+      "label": "Neatly Done",
+      "description": "Solve one game in the fewest turns."
+    },
+    {
+      "id": "best_ten",
+      "label": "No Wasted Turns",
+      "description": "Solve 10 games in the fewest turns."
+    },
+    {
+      "id": "best_all",
+      "label": "Not a Turn to Spare",
+      "description": "Solve every game in the fewest turns."
+    },
+    {
+      "id": "every_chapter",
+      "label": "Every Game Tried",
+      "description": "Win a game in every chapter."
+    },
+    {
+      "id": "two_chapters",
+      "label": "Two Games Mastered",
+      "description": "Win every game in two chapters."
+    }
+  ]
+}

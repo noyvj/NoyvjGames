@@ -1,0 +1,112 @@
+{
+  "name": "The Long Table",
+  "working_title": true,
+  "blurb": "Seat the guests at a long table: every house rule must hold, and the happiest seating grants the most wishes. 20 suppers, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#f2bb66",
+  "bg": [
+    "#241a12",
+    "#0d0906"
+  ],
+  "status": "All folder milestones complete: seat guests at a long table so likes and dislikes are respected (20 suppers, each proved solvable with its happiest seating, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "b2"
+    },
+    {
+      "action": "level",
+      "id": "d5"
+    },
+    {
+      "do": "put",
+      "guest": 0,
+      "seat": 0,
+      "action": "move"
+    },
+    {
+      "do": "put",
+      "guest": 1,
+      "seat": 1,
+      "action": "move"
+    },
+    {
+      "do": "put",
+      "guest": 2,
+      "seat": 2,
+      "action": "move"
+    },
+    {
+      "do": "put",
+      "guest": 3,
+      "seat": 3,
+      "action": "move"
+    },
+    {
+      "do": "put",
+      "guest": 4,
+      "seat": 4,
+      "action": "move"
+    },
+    {
+      "do": "put",
+      "guest": 5,
+      "seat": 5,
+      "action": "move"
+    },
+    {
+      "do": "put",
+      "guest": 0,
+      "seat": 3,
+      "action": "move"
+    },
+    {
+      "do": "lift",
+      "seat": 0,
+      "action": "move"
+    },
+    {
+      "do": "lift",
+      "seat": 3,
+      "action": "move"
+    }
+  ],
+  "smoke_steps": 300
+}

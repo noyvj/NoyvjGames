@@ -1,0 +1,114 @@
+{
+  "name": "Keeper's Table",
+  "working_title": true,
+  "blurb": "Play the keeper at coaster and skittle games. Every position is winnable and no luck is involved. 20 games, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#f2bb66",
+  "bg": [
+    "#241a12",
+    "#0d0906"
+  ],
+  "status": "All folder milestones complete: a small two-player-style logic game against a perfect, predictable keeper (20 games, each proved winnable in its fewest turns, undo takes back a turn and the reply, a suggestion ladder, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "b2"
+    },
+    {
+      "action": "level",
+      "id": "d5"
+    },
+    {
+      "do": "take",
+      "at": 0,
+      "n": 1,
+      "action": "move"
+    },
+    {
+      "do": "take",
+      "at": 0,
+      "n": 2,
+      "action": "move"
+    },
+    {
+      "do": "take",
+      "at": 0,
+      "n": 3,
+      "action": "move"
+    },
+    {
+      "do": "take",
+      "at": 1,
+      "n": 1,
+      "action": "move"
+    },
+    {
+      "do": "take",
+      "at": 1,
+      "n": 2,
+      "action": "move"
+    },
+    {
+      "do": "take",
+      "at": 1,
+      "n": 3,
+      "action": "move"
+    },
+    {
+      "do": "take",
+      "at": 2,
+      "n": 1,
+      "action": "move"
+    },
+    {
+      "do": "take",
+      "at": 2,
+      "n": 2,
+      "action": "move"
+    },
+    {
+      "do": "take",
+      "at": 2,
+      "n": 3,
+      "action": "move"
+    }
+  ],
+  "smoke_steps": 300
+}

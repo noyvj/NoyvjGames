@@ -1,0 +1,56 @@
+{
+ "achievements_earned": [
+  "first_solve",
+  "second_opinion",
+  "best_one"
+ ],
+ "best": [
+  "a1",
+  "b2"
+ ],
+ "current": "a2",
+ "full_hint": true,
+ "moves": 4,
+ "rungs": {
+  "a1": 3,
+  "a2": 1,
+  "b2": 3
+ },
+ "schema": 1,
+ "solved": [
+  "a1",
+  "b2"
+ ],
+ "work": {
+  "a1": {
+   "seats": [
+    4,
+    1,
+    5,
+    2,
+    0,
+    3
+   ]
+  },
+  "a2": {
+   "seats": [
+    0,
+    1,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "b2": {
+   "seats": [
+    4,
+    5,
+    1,
+    0,
+    2,
+    3
+   ]
+  }
+ }
+}

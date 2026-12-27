@@ -1,0 +1,22 @@
+/* Singer's Verses: the shared dark-forest look (shared/workshop.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+.places { list-style: none; margin: 0; padding: 0; }
+.places li { margin: 0.25rem 0; }
+button.place-slot, button.loose-line { width: 100%; display: flex; flex-direction: column; align-items: flex-start; text-align: left; line-height: 1.3; padding: 0.35rem 0.6rem; }
+button.place-slot { background: var(--ws-surface-2); }
+button.place-slot.empty { border-style: dashed; }
+button.place-slot.wrong { border: 2px solid var(--ws-bad); }
+.places li:nth-child(4n+4) { margin-bottom: 0.6rem; }
+.shape { font-size: 0.75rem; color: var(--ws-muted); white-space: pre-wrap; }
+.line-text { font-family: Georgia, "Times New Roman", serif; }
+.why { font-size: 0.75rem; color: var(--ws-bad); }
+.loose { display: flex; flex-direction: column; gap: 0.3rem; }
+button.loose-line[aria-pressed="true"] { border: 3px solid var(--ws-accent); }
+button.place-slot.mark, button.loose-line.mark { outline: 3px dashed var(--ws-accent); outline-offset: -3px; }
+.notes-heading { margin: 0.75rem 0 0.25rem; font-size: 1.05rem; }
+.notes { list-style: none; margin: 0 0 0.5rem; padding: 0; }
+.notes li { padding: 0.3rem 0; border-bottom: 1px solid var(--ws-line); }
+.note-state { display: inline-block; min-width: 4.5rem; font-size: 0.85rem; color: var(--ws-muted); }
+.notes li.kept .note-state { color: var(--ws-good); font-weight: 700; }
+.notes li.broken .note-state { color: var(--ws-bad); font-weight: 700; }
