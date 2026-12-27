@@ -1,5 +1,7 @@
 # Lexis (working title): a language-deduction puzzle game, groundwork plan
 
+> Built since this was written: the status lines and milestone table below are from planning time. Live state: `games/lexis/CLAUDE.md`.
+
 Status: PLAN ONLY. No `games/lexis/` folder exists. Written 2026-10-06 after the user asked "can we build a puzzle game like The Message from Deep Space or Chants of Sennaar?". Once the questions in section 9 are answered this becomes the seed for `games/lexis/CLAUDE.md` (per `game-template.md`).
 
 A note on references: Chants of Sennaar is known to me (you learn several invented languages by watching how their glyphs are used around you and filling in a notebook of guesses). I do not reliably know "The Message from Deep Space", so I am assuming it is about decoding an alien message by deduction. If it is something different, the answer to question 1 below matters more than anything else in this plan.

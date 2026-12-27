@@ -1,5 +1,7 @@
 # Undersleep — Groundwork Plan (round-2 M4)
 
+> Built since this was written: the status lines and milestone table below are from planning time. Live state: `games/undersleep/CLAUDE.md`.
+
 Status: PLAN ONLY. No `games/undersleep/` folder exists yet. Becomes the seed for `games/undersleep/CLAUDE.md`.
 User answer (round 2, M4): "yes, i like this idea. there is a lot that can be done to make this more and better and it could also be made somewhat like a life tracker too."
 Taste rule: fun first, not teaching. The original pitch's "teaches the cost of sleep debt" framing is dropped; the mechanic just punishes ignoring rhythm, and the game is funny about it. **No medical claims anywhere.**

@@ -1,5 +1,7 @@
 # Last Line — Groundwork Plan (baseline only)
 
+> Built since this was written: the status lines and milestone table below are from planning time. Live state: `games/last-line/CLAUDE.md`.
+
 **Status:** groundwork, pre-build. Written 2026-09-21 from `IMPROVEMENT-IDEAS-ROUND-2.md` section M item 7, answered "yes, same as 6."
 
 **Shared baseline: see `overclock-plan.md` section 4 (full checklist: save, settings, achievements, changelog, tutorial, confirm dialog, mobile dock/HUD, colorblind rules, info/About panel, test harness, feedback) and section 5 (hub integration).** Do all of that here, substituting slug `last-line`, `data-game-slug="last-line"`, `games/last-line/` in `sw.js`, `favicon-last-line.svg`. This file lists only what is genre-specific.
