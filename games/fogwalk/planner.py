@@ -16,8 +16,9 @@ def finals(valley, mark):
     return _finals[key]
 
 
-def walk(valley, lamps, goals):
-    """The next move towards a lantern standing on every square of `goals`: ("set", cell), ("lift", cell) or None when they all stand."""
+def walk(valley, lamps, goals, kept=()):
+    """The next move towards a lantern standing on every square of `goals`: ("set", cell), ("lift", cell) or None when they all stand.
+    A lantern in `kept` is never picked up."""
     for goal in goals:
         if goal in lamps:
             continue
@@ -27,30 +28,32 @@ def walk(valley, lamps, goals):
         if len(lamps) < valley["lanterns"]:
             return ("set", target)
         for lamp in lamps:                       # oldest first
-            if lamp not in goals and terrain.lit(valley, [c for c in lamps if c != lamp]) >> target & 1:
+            if lamp not in goals and lamp not in kept and terrain.lit(valley, [c for c in lamps if c != lamp]) >> target & 1:
                 return ("lift", lamp)
         return None
     return None
 
 
-def toward(valley, lamps, mark):
+def toward(valley, lamps, mark, kept=()):
     """The next move towards showing one landmark."""
     goals = finals(valley, mark)
-    move = walk(valley, lamps, goals)
+    move = walk(valley, lamps, goals, kept)
     if move:
         return move
-    spare = [c for c in lamps if c not in goals]
+    if kept and any(c not in lamps for c in goals):
+        return None                             # the kept lanterns are in the way: lifting a spare one would only be set down again
+    spare = [c for c in lamps if c not in goals and c not in kept]
     return ("lift", spare[0]) if spare else None
 
 
-def explore(valley, lamps, mapped):
+def explore(valley, lamps, mapped, kept=()):
     """The next move towards ground that has never been lit, or None when the whole valley is mapped."""
     missing = terrain.mappable(valley) & ~(mapped | terrain.lit(valley, lamps))
     if not missing:
         return None
     spots = [c for c in terrain.bits(terrain.reach(valley)) if terrain.block(c, valley["n"]) & missing]
     goal = min(spots, key=lambda c: (len(terrain.path(valley, c)), c))
-    return walk(valley, lamps, (goal,))
+    return walk(valley, lamps, (goal,), kept)
 
 
 def nearest(valley, found):

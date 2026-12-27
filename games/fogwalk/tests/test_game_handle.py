@@ -1,6 +1,7 @@
 """The engine as the page uses it: moves, refusals, cataloguing, marks, suggestions, difficulty, Night walks and achievements."""
 
 import json
+import random
 from pathlib import Path
 
 import achievements
@@ -145,3 +146,26 @@ def test_light_step_can_be_earned_on_a_second_visit():
 def test_the_manifest_matches_the_code():
     manifest = json.loads((GAME_DIR / "achievements.json").read_text(encoding="utf-8"))["achievements"]
     assert [(a["id"], a["label"], a["description"]) for a in manifest] == [(i, l, d) for i, l, d, _f, _n in achievements.ACHIEVEMENTS]
+
+
+def test_a_suggestion_leaves_kept_lanterns_alone_and_never_goes_round_in_circles():
+    rng = random.Random(1)
+    for vid in world.IDS:
+        fresh()
+        h("start", valley=vid)
+        spots = list(terrain.bits(terrain.standable(game.game.valley)))
+        for cell in rng.sample(spots, min(20, len(spots))):
+            h("set", cell=cell)
+        for cell in list(game.game.run["lamps"])[:rng.randint(1, 3)]:
+            h("pin", cell=cell)
+        kept, seen = set(game.game.run["pins"]), set()
+        for _ in range(120):
+            reply = h("hint")
+            assert game.game.run["pins"] == kept, vid
+            if "moved" not in reply:
+                if reply["message"].startswith(("Lift the lanterns", "There is nothing left")):
+                    break
+                continue
+            state = (tuple(game.game.run["lamps"]), game.game.seen(), tuple(sorted(game.game.run["found"])))
+            assert state not in seen, (vid, reply["message"])
+            seen.add(state)
