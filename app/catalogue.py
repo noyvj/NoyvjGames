@@ -32,6 +32,7 @@ GAMES: dict = {
     "keep-talking": "a locker key",
     "last-line": "a clipping of hedge",
     "lexis": "a glyph tile",
+    "library-catalogue": "a catalogue sort token",
     "lighthouse": "a drop of lamp oil",
     "loadout-lab": "a packing tag",
     "logic-gates": "a gate chip",
