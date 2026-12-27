@@ -50,3 +50,9 @@ def test_trying_keys_counts_and_best_is_the_first_try():
     word_level = rules.CHAPTERS[1]["levels"][0]
     assert rules.move(word_level, rules.start(word_level), {"do": "try"})[0] is None
     assert rules.solved(word_level, rules.answer(word_level, rules.start(word_level)))
+
+
+def test_the_rules_do_not_promise_word_buttons_on_every_page():
+    import rules
+    text = " ".join(rules.ABOUT["how"])
+    assert "Where the key is a word, every word on the page is a button." in text
