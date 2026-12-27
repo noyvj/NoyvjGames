@@ -1,0 +1,26 @@
+/* Stones and Stems: the shared dark-forest look (shared/workshop.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+.people { list-style: none; padding: 0; margin: 0.3rem 0; font-size: 0.92rem; }
+.compass { text-align: center; margin: 0.2rem 0; }
+.garden { display: grid; grid-template-columns: repeat(var(--cols), minmax(44px, 1fr)); gap: 3px; max-width: calc(var(--cols) * 5rem); margin: 0 auto; padding: 4px; border: 4px solid #5a6b55; border-top-width: 8px; border-radius: 0.5rem; background: var(--ws-cell); }
+html[data-layout="pc"] #board .garden { max-width: min(calc(var(--cols) * 5rem), calc((100vh - 420px) * var(--cols) / 4.5)); }
+.garden button.plot { min-width: 0; min-height: 3.4rem; aspect-ratio: 1; padding: 1px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--ws-surface-2); border: 1px dashed var(--ws-cell-line); border-radius: 6px; font-size: 0.66rem; line-height: 1.1; overflow: hidden; }
+.garden button.plot.full { border: 2px solid var(--ws-accent); font-weight: 700; }
+.garden button.plot.feature { opacity: 1; border-style: solid; font-style: italic; font-size: 0.75rem; }
+.garden button.plot.pond { background: #24506b; color: #fff; border-radius: 50%; }
+.garden button.plot.bench { background: #6b4a2a; color: #fff; }
+.garden button.plot.gate { background: repeating-linear-gradient(90deg, #4a3a26 0 6px, #2c2116 6px 12px); color: #fff; }
+.garden button.plot.stump { background: radial-gradient(circle, #8a6236 0 30%, #5a3d22 32% 55%, #3b2a17 57%); color: #fff; }
+.garden button.plot.mark, .basket button.mark { outline: 3px dashed var(--ws-accent); outline-offset: -3px; }
+.garden-icon { width: 1.7rem; height: 1.7rem; flex: 0 0 auto; }
+.basket { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 0.3rem; margin: 0.75rem 0; }
+.basket button { min-height: 44px; display: flex; align-items: center; gap: 0.35rem; text-align: left; padding: 0.3rem 0.5rem; }
+.basket button.placed { opacity: 0.6; }
+.basket button[aria-pressed="true"] { border: 3px solid var(--ws-accent); opacity: 1; }
+.memories { list-style: none; padding: 0; margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.3rem; }
+.memory { display: flex; gap: 0.5rem; border: 1px solid var(--ws-cell-line); border-radius: 0.4rem; padding: 0.35rem 0.6rem; }
+.memory .tick { font-weight: 800; min-width: 1.2rem; }
+.memory.kept .tick { color: var(--ws-good); }
+.memory.broken { border-color: var(--ws-bad); font-weight: 700; }
+.memory.broken .tick { color: var(--ws-bad); }

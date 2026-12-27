@@ -1,0 +1,50 @@
+{
+  "game": "healer-garden",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Stone",
+      "description": "Solve your first corner."
+    },
+    {
+      "id": "five_solves",
+      "label": "A Quiet Gardener",
+      "description": "Solve 5 corners."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Whole Walk",
+      "description": "Solve every corner in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Half the Garden",
+      "description": "Solve 10 corners."
+    },
+    {
+      "id": "all_solved",
+      "label": "Keeper of Names",
+      "description": "Solve all 20 corners."
+    },
+    {
+      "id": "own_hands",
+      "label": "From Memory",
+      "description": "Solve 5 corners without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one corner."
+    },
+    {
+      "id": "every_chapter",
+      "label": "Every Walk",
+      "description": "Finish a corner on every walk."
+    },
+    {
+      "id": "many_names",
+      "label": "Twenty Names",
+      "description": "Set stones for 20 remembered names."
+    }
+  ]
+}

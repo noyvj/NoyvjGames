@@ -1,0 +1,124 @@
+{
+  "name": "Stones and Stems",
+  "working_title": true,
+  "blurb": "Set stones and plants in a remembrance garden by what people remember. 20 gentle corners, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#b9d8b0",
+  "bg": [
+    "#152219",
+    "#070e09"
+  ],
+  "status": "All folder milestones complete: set stones and plants by memories (20 corners, each proved to have exactly one arrangement with no idle memory, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "b2"
+    },
+    {
+      "action": "level",
+      "id": "d5"
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "item": 0,
+      "spot": 0
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "item": 1,
+      "spot": 1
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "item": 2,
+      "spot": 2
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "item": 3,
+      "spot": 3
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "item": 4,
+      "spot": 5
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "item": 5,
+      "spot": 6
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "item": 0,
+      "spot": 7
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "item": 1,
+      "spot": 9
+    },
+    {
+      "action": "move",
+      "do": "place",
+      "item": 2,
+      "spot": 12
+    },
+    {
+      "action": "move",
+      "do": "lift",
+      "item": 0
+    },
+    {
+      "action": "move",
+      "do": "lift",
+      "item": 1
+    }
+  ],
+  "smoke_steps": 300
+}
