@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doodle booth — NoyvjGames</title>
+<meta name="description" content="A simple pad to draw your own stickers and profile icon. Your drawings stay in this browser.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="shared/space-bg.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="corner.css">
+<script src="hub-prefs.js"></script>
+<script src="shared/theme.js"></script>
+<script src="shared/lite-mode.js"></script>
+<script src="shared/site-settings.js"></script>
+<style>
+  #pad { display: block; width: min(100%, 360px); height: auto; aspect-ratio: 1; touch-action: none; border-radius: 10px;
+    border: 2px solid rgba(140, 160, 255, 0.6); background: #ffffff; cursor: crosshair; }
+  .swatch { width: 44px; height: 44px; border-radius: 50%; }
+  .stickers { display: flex; flex-wrap: wrap; gap: 0.6rem; list-style: none; padding: 0; }
+  .stickers li { display: flex; flex-direction: column; gap: 0.3rem; align-items: center; }
+  .stickers img { width: 96px; height: 96px; background: #fff; border-radius: 8px; }
+  .stickers li[data-icon] img { outline: 3px solid #e0c24c; }
+</style>
+<link rel="stylesheet" href="shared/a11y.css">
+<link rel="stylesheet" href="shared/lite-mode.css">
+</head>
+<body>
+  <a class="skip-link" href="#doodle-main">Skip to content</a>
+  <div class="space-bg" aria-hidden="true"><div class="space-bg-nebula"></div><div class="space-bg-stars-bright"></div></div>
+  <header id="hub-header">
+    <nav class="hub-nav">
+      <a href="index.html">&larr; Back to NoyvjGames</a>
+      <a href="corner.html">Your corner</a>
+      <a href="profile.html">Your profile</a>
+      <button type="button" class="hub-nav-button theme-toggle">Theme</button>
+    </nav>
+    <h1>Doodle booth</h1>
+    <p id="hub-tagline">Draw your own stickers and icon. Wobbly is good. Your drawings stay in this browser.</p>
+  </header>
+
+  <main id="doodle-main" tabindex="-1" class="corner-main">
+    <noscript><p>This page needs JavaScript.</p></noscript>
+    <section class="corner-card" aria-labelledby="pad-h">
+      <h2 id="pad-h">Pad</h2>
+      <canvas id="pad" width="240" height="240" tabindex="0" role="application"
+        aria-label="Drawing pad. Drag to draw. With the keyboard: arrow keys move the pen, Space puts it down or lifts it, U undoes."></canvas>
+      <p id="pad-status" role="status"></p>
+      <div class="corner-row" role="group" aria-label="Colour" id="colours"></div>
+      <div class="corner-row" role="group" aria-label="Pen" id="tools"></div>
+      <div class="corner-row">
+        <button type="button" id="save">Keep as sticker</button>
+        <button type="button" id="download">Download picture</button>
+      </div>
+    </section>
+    <section class="corner-card" aria-labelledby="stickers-h">
+      <h2 id="stickers-h">Your stickers</h2>
+      <p id="stickers-none">None yet. Draw something above and keep it.</p>
+      <ul id="stickers" class="stickers"></ul>
+    </section>
+    <section class="corner-card" id="desk" aria-labelledby="desk-h" hidden>
+      <h2 id="desk-h">Art desk (owner only)</h2>
+      <p>Send a rough drawing for a game. Claude reads it next session and scales it to fit. Claude never draws the art itself.</p>
+      <ul id="desk-requests"></ul>
+      <div class="corner-row">
+        <label for="desk-game">Which game</label> <input type="text" id="desk-game" maxlength="60">
+      </div>
+      <div class="corner-row">
+        <label for="desk-words">What it is</label> <input type="text" id="desk-words" maxlength="140">
+      </div>
+      <button type="button" id="desk-send">Send this drawing</button>
+      <p id="desk-status" role="status"></p>
+    </section>
+  </main>
+
+  <script src="shared/hub-auth.js"></script>
+  <script src="shared/pw-core.js"></script>
+  <script src="doodle.js"></script>
+</body>
+</html>

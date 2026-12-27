@@ -5,6 +5,7 @@
  *
  *   R4-PW-9   your account rank
  *   R4-PW-10  the lifetime counter
+ *   R4-PW-28  your doodle (doodle.html) as your icon
  *   R4-PW-24  the switch for the hub's host voice
  *   R4-PW-27  people helped, counted from the care, relief and rescue games (shared/pw-care.js)
  *   R4-PW-16  completion perks: a pin for each game you are half way or all the way through, and card frames
@@ -204,7 +205,20 @@
     body.appendChild(pins);
   });
 
+  // R4-PW-28: your own doodle as your icon.
+  function icon() {
+    const png = pw.get("icon", null);
+    let image = $("corner-icon");
+    if (image) image.remove();
+    if (typeof png !== "string" || png.indexOf("data:image/png") !== 0) return;
+    image = el("img", { id: "corner-icon", src: png, alt: "Your icon", width: "72", height: "72" });
+    image.style.background = "#fff";
+    image.style.borderRadius = "12px";
+    document.querySelector("#hub-header h1").before(image);
+  }
+
   function paintAll() {
+    icon();
     const host = $("corner-sections");
     host.textContent = "";
     painters.forEach((p) => {
