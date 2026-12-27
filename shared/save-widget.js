@@ -1155,6 +1155,10 @@
   // first time the state is readable and always before the widget itself loads anything over it.
   let baselineJson = null;
   let widgetLoaded = false;
+  // Games that keep their game in this browser ("<slug>:state") put it back while they boot, so the
+  // "booted with" state can already BE the player's progress. Then it must not pass for a default, or a
+  // load would replace it with no copy kept. Read here, before any game script has run.
+  const hadLocalState = (() => { const raw = lsGet(`${GAME_ID}:state`); return Boolean(raw) && raw !== "{}"; })();
   function ensureBaseline() {
     if (baselineJson !== null || widgetLoaded) return;
     try {
@@ -1165,13 +1169,21 @@
   waitForLoadState().then(ensureBaseline, () => {});
   function isMeaningful(state) {
     if (!state || typeof state !== "object" || Array.isArray(state) || !Object.keys(state).length) return false;
-    return baselineJson === null || stateJson(state) !== baselineJson;
+    return hadLocalState || baselineJson === null || stateJson(state) !== baselineJson;
+  }
+  // Key order never matters here (a database may hand a save back with its keys reordered).
+  function canonicalJson(value) {
+    return JSON.stringify(value, (k, v) => {
+      if (v === undefined) return null;
+      if (!v || typeof v !== "object" || Array.isArray(v)) return v;
+      return Object.fromEntries(Object.keys(v).sort().map((key) => [key, v[key]]));
+    });
   }
   // Every widget-driven load goes through here: baseline first, then (unless it is the autoload
   // at page start, which finds only the default state) a snapshot of what is about to be replaced.
   function applyLoad(loadState, data, snapshotReason) {
     ensureBaseline();
-    if (snapshotReason) takeSnapshot(snapshotReason);
+    if (snapshotReason) takeSnapshot(snapshotReason, { incoming: data });
     loadState(window.pyodide.toPy(data));
     widgetLoaded = true;
     noteSynced();
@@ -1275,6 +1287,8 @@
   }
   async function syncPendingSnapshots() {
     if (!slotMode()) return;
+    // The autoload's own snapshot may still be uploading: sending it again would use up the account's five.
+    if (uploadsInFlight.size) await Promise.allSettled([...uploadsInFlight]);
     const pending = readLocalSnaps().filter((e) => !e.rid && !e.dead && e.json.length <= SNAP_REMOTE_MAX_BYTES).reverse().slice(-SNAP_COUNT);
     for (const entry of pending) { if (!(await trackUpload(uploadSnapshot(entry, false)))) break; }
   }
@@ -1285,6 +1299,8 @@
     try {
       const state = readGameState();
       if (!state || !isMeaningful(state)) return null;
+      // Loading what is already on screen replaces nothing, and must not push older copies off the list.
+      if (opts && opts.incoming !== undefined && canonicalJson(state) === canonicalJson(opts.incoming)) return null;
       const json = stateJson(state);
       const slot = slotMode() ? (activeSlot || 0) : 0;
       const list = readLocalSnaps();
