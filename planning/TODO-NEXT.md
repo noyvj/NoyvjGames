@@ -1,6 +1,6 @@
 # Next TODO list (from the Round 4 ideas, started 2026-10-12)
 
-**Progress: 834/997 items checked off (83.7%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
+**Progress: 851/998 items checked off (85.3%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
 
 How it is built: one section per Round 4 section on the ideas sheet (`planning/IMPROVEMENT-IDEAS-ROUND-4.md`), in the sheet's order, ids `R4-<section code>-<number>`. Only ideas you answered "yes" to are items, with your note where you wrote one. A section that is not fully answered keeps its heading and ends with one item to add the rest once you have answered them. "No" answers are dropped (listed under the heading); "later" answers are parked in `planning/LATER.md`.
 
@@ -12,6 +12,7 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 |---|---:|---:|---|
 | PI. Tide: made for you | 29/30 | 97% | ██████████ |
 | CLP. Chronicle: made for you | 27/28 | 96% | ██████████ |
+| XG. Whole site: general ideas | 17/18 | 94% | █████████░ |
 | PC. Canopy: made for you | 28/30 | 93% | █████████░ |
 | DR. Drift: general ideas | 9/10 | 90% | █████████░ |
 | PA. Aftermath: made for you | 6/7 | 86% | █████████░ |
@@ -25,7 +26,6 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | PH. Herd: made for you | 4/6 | 67% | ███████░░░ |
 | DP. Dream game puzzles | 0/66 | 0% | ░░░░░░░░░░ |
 | PW. Whole site: made for you | 0/29 | 0% | ░░░░░░░░░░ |
-| XG. Whole site: general ideas | 0/17 | 0% | ░░░░░░░░░░ |
 | M. Five new game concepts | 0/5 | 0% | ░░░░░░░░░░ |
 | Moved from the current list | 0/5 | 0% | ░░░░░░░░░░ |
 | AF. Aftermath: general ideas | 0/1 | 0% | ░░░░░░░░░░ |
@@ -55,7 +55,7 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | AU. Sound | 0/1 | 0% | ░░░░░░░░░░ |
 | Y8. Carried over: site search listing | 0/1 | 0% | ░░░░░░░░░░ |
 | **Done: 60 sections at 100%** (SO, PS, SOPC, SOMO, CA, CAPC, CAMO, GR, PG, GRPC, GRMO, TI, TIPC, TIMO, AFPC, AFMO, HEPC, HEMO, THPC, THMO, LOPC, LOMO, DRPC, DRMO, TEPC, TEMO, COPC, COMO, PN, CHPC, CHMO, SIPC, SIMO, PX, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, CLPC, CLMO, UNPC, UNMO, LLPC, LLMO, OCPC, OCMO, LGPC, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 695/695 | 100% | ██████████ |
-| **All sections** | **834/997** | **83.7%** | ████████░░ |
+| **All sections** | **851/998** | **85.3%** | █████████░ |
 
 <!-- PROGRESS-CHART:END -->
 
@@ -76,23 +76,24 @@ Open items now: [local AI: yes] 363, [needs you] 87, [Claude: design] 83, [local
 
 17 ideas on the sheet: 17 yes, 0 no, 0 later, 0 not answered yet.
 
-- [ ] R4-XG-1: (small) Term popovers: one shared helper so any game can mark a word, and tapping it shows a one-line plain definition. You get help with jargon in every game without leaving the screen. [Claude: site-wide]
-- [ ] R4-XG-2: (small) Replay the tips: one shared button in each game's settings that brings back the one-time hints you have already dismissed. You get a way back to guidance after a break. [Claude: site-wide]
-- [ ] R4-XG-3: (big) Compare two runs: one shared screen that puts any two finished runs side by side with the differences highlighted. You get the same useful tool in every game that keeps run records. [Claude: site-wide]
-- [ ] R4-XG-4: (big) Run report card: one shared end-of-run screen with your best moment, your worst moment and three choices you might redo. You get the same helpful ending everywhere. [Claude: site-wide]
-- [ ] R4-XG-5: (big) Text view for drawings: a shared helper that describes any drawn scene or map as plain text and tables. You get a way for screen-reader users to follow games that rely on pictures. [Claude: site-wide]
-- [ ] R4-XG-6: (small) Colour-blind palette presets: a shared setting with palettes tuned for the three common kinds of colour blindness. You get readable colour in every game with one choice. [Claude: site-wide]
-- [ ] R4-XG-7: (small) New feature dots: a small dot on any button added since your last visit, which fades once you open it. You get a quiet way to spot what changed. [Claude: site-wide]
-- [ ] R4-XG-8: (small) Try next: a card at the end of a run that suggests one other game on the site that fits what you just enjoyed. You get a natural next step. [Claude: site-wide]
-- [ ] R4-XG-9: (big) Difficulty tier picker: one shared picker with named tiers, a plain summary of what each changes and your best result per tier. You get the same clear choice in every game that has hard modes. [Claude: site-wide]
-- [ ] R4-XG-10: (big) Gamepad support: a shared helper so menus and boards can be moved with a controller. You get a comfortable way to play on a TV or from the sofa. [Claude: site-wide]
-- [ ] R4-XG-11: (big) Plain-words option: a setting that swaps long or technical text for shorter, simpler wording. You get games that are easier to read for everyone. [Claude: site-wide]
-- [ ] R4-XG-12: (small) Extra themes: more colour themes beyond light and dark, such as a warm sepia and a high-contrast amber. You get a choice that suits your eyes and your room. [Claude: site-wide]
-- [ ] R4-XG-13: (small) Loading tips: while a game loads, show a short tip and the last thing you did there. You get something useful to read during the wait. [Claude: site-wide]
-- [ ] R4-XG-14: (small) Run notes: a one-line note you can attach to any save or finished run, such as what you were trying. You get a way to remember your own ideas. [Claude: site-wide]
-- [ ] R4-XG-15: (small) Photo mode: one shared button that hides all menus for a clean screenshot. You get nice pictures of your work from any game. [Claude: site-wide]
-- [ ] R4-XG-16: (small) Help search: pressing the help key opens a search box over every help panel in the current game. You get an answer in seconds without scrolling. [Claude: site-wide]
-- [ ] R4-XG-17: (small) Consistent menu corner: the menu, settings and help buttons sit in the same place in every game. You get less hunting when you switch between games. [Claude: site-wide]
+- [x] R4-XG-1: (small) Term popovers: one shared helper so any game can mark a word, and tapping it shows a one-line plain definition. You get help with jargon in every game without leaving the screen. [Claude: site-wide]
+- [x] R4-XG-2: (small) Replay the tips: one shared button in each game's settings that brings back the one-time hints you have already dismissed. You get a way back to guidance after a break. [Claude: site-wide]
+- [x] R4-XG-3: (big) Compare two runs: one shared screen that puts any two finished runs side by side with the differences highlighted. You get the same useful tool in every game that keeps run records. [Claude: site-wide]
+- [x] R4-XG-4: (big) Run report card: one shared end-of-run screen with your best moment, your worst moment and three choices you might redo. You get the same helpful ending everywhere. [Claude: site-wide]
+- [x] R4-XG-5: (big) Text view for drawings: a shared helper that describes any drawn scene or map as plain text and tables. You get a way for screen-reader users to follow games that rely on pictures. [Claude: site-wide]
+- [x] R4-XG-6: (small) Colour-blind palette presets: a shared setting with palettes tuned for the three common kinds of colour blindness. You get readable colour in every game with one choice. [Claude: site-wide]
+- [x] R4-XG-7: (small) New feature dots: a small dot on any button added since your last visit, which fades once you open it. You get a quiet way to spot what changed. [Claude: site-wide]
+- [x] R4-XG-8: (small) Try next: a card at the end of a run that suggests one other game on the site that fits what you just enjoyed. You get a natural next step. [Claude: site-wide]
+- [x] R4-XG-9: (big) Difficulty tier picker: one shared picker with named tiers, a plain summary of what each changes and your best result per tier. You get the same clear choice in every game that has hard modes. [Claude: site-wide]
+- [x] R4-XG-10: (big) Gamepad support: a shared helper so menus and boards can be moved with a controller. You get a comfortable way to play on a TV or from the sofa. [Claude: site-wide]
+- [x] R4-XG-11: (big) Plain-words option: a setting that swaps long or technical text for shorter, simpler wording. You get games that are easier to read for everyone. [Claude: site-wide]
+- [x] R4-XG-12: (small) Extra themes: more colour themes beyond light and dark, such as a warm sepia and a high-contrast amber. You get a choice that suits your eyes and your room. [Claude: site-wide]
+- [x] R4-XG-13: (small) Loading tips: while a game loads, show a short tip and the last thing you did there. You get something useful to read during the wait. [Claude: site-wide]
+- [x] R4-XG-14: (small) Run notes: a one-line note you can attach to any save or finished run, such as what you were trying. You get a way to remember your own ideas. [Claude: site-wide]
+- [x] R4-XG-15: (small) Photo mode: one shared button that hides all menus for a clean screenshot. You get nice pictures of your work from any game. [Claude: site-wide]
+- [x] R4-XG-16: (small) Help search: pressing the help key opens a search box over every help panel in the current game. You get an answer in seconds without scrolling. [Claude: site-wide]
+- [x] R4-XG-17: (small) Consistent menu corner: the menu, settings and help buttons sit in the same place in every game. You get less hunting when you switch between games. [Claude: site-wide]
+- [ ] R4-XG-18: Follow-up to the shared helpers (2026-12-27): feed them from more games. Run records and run report cards reach 7 climate games only; term popovers and plain-words sentences have data for 8 climate games only; game-specific text views are still to write. [Claude: site-wide]
 
 ## PW. Whole site: made for you
 

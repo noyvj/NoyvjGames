@@ -674,12 +674,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -704,12 +704,12 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -804,7 +804,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
@@ -814,7 +814,7 @@
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -839,7 +839,7 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3334,
+     "bytes": 3488,
      "precached": true
     },
     {
@@ -854,7 +854,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -915,7 +915,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15448800,
+   "bytes": 15459786,
    "bytes_complete": true
   },
   "canopy": {
@@ -1696,12 +1696,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -1716,7 +1716,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -1726,7 +1726,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -1851,7 +1851,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
@@ -1861,7 +1861,7 @@
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -1896,7 +1896,7 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3334,
+     "bytes": 3488,
      "precached": true
     },
     {
@@ -1906,7 +1906,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -1967,7 +1967,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15849866,
+   "bytes": 15860852,
    "bytes_complete": true
   },
   "grid": {
@@ -2945,7 +2945,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -2955,7 +2955,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -3075,7 +3075,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
@@ -3085,7 +3085,7 @@
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -3120,7 +3120,7 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3334,
+     "bytes": 3488,
      "precached": true
     },
     {
@@ -3135,7 +3135,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -3186,7 +3186,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15745633,
+   "bytes": 15753392,
    "bytes_complete": true
   },
   "tide": {
@@ -3798,12 +3798,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -3818,7 +3818,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -3828,7 +3828,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -3948,7 +3948,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
@@ -3958,7 +3958,7 @@
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -3988,7 +3988,7 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3334,
+     "bytes": 3488,
      "precached": true
     },
     {
@@ -4003,7 +4003,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -4059,7 +4059,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15670606,
+   "bytes": 15681592,
    "bytes_complete": true
   },
   "aftermath": {
@@ -4516,12 +4516,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -4536,7 +4536,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -4546,7 +4546,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -4661,7 +4661,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
@@ -4686,7 +4686,7 @@
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -4706,7 +4706,7 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3334,
+     "bytes": 3488,
      "precached": true
     },
     {
@@ -4721,7 +4721,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -4772,7 +4772,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15523640,
+   "bytes": 15534626,
    "bytes_complete": true
   },
   "herd": {
@@ -5275,12 +5275,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -5295,7 +5295,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -5305,7 +5305,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -5425,12 +5425,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -5465,7 +5465,7 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3334,
+     "bytes": 3488,
      "precached": true
     },
     {
@@ -5480,7 +5480,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -5536,7 +5536,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15316849,
+   "bytes": 15327835,
    "bytes_complete": true
   },
   "thaw": {
@@ -6021,12 +6021,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -6041,7 +6041,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -6051,7 +6051,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -6176,12 +6176,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -6211,7 +6211,7 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3334,
+     "bytes": 3488,
      "precached": true
     },
     {
@@ -6221,7 +6221,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -6267,7 +6267,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15385313,
+   "bytes": 15396299,
    "bytes_complete": true
   },
   "loop": {
@@ -6827,12 +6827,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -6847,7 +6847,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -6857,7 +6857,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -6967,7 +6967,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
@@ -6977,7 +6977,7 @@
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -7012,7 +7012,7 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3334,
+     "bytes": 3488,
      "precached": true
     },
     {
@@ -7027,7 +7027,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -7078,7 +7078,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15345269,
+   "bytes": 15356255,
    "bytes_complete": true
   },
   "drift": {
@@ -7548,12 +7548,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -7568,7 +7568,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -7578,7 +7578,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -7668,12 +7668,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -7708,7 +7708,7 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3334,
+     "bytes": 3488,
      "precached": true
     },
     {
@@ -7718,7 +7718,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -7764,7 +7764,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15325945,
+   "bytes": 15336931,
    "bytes_complete": true
   },
   "champ-de-mots": {
@@ -8637,12 +8637,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -8657,12 +8657,12 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -8767,12 +8767,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -8797,7 +8797,7 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3334,
+     "bytes": 3488,
      "precached": true
     },
     {
@@ -8807,7 +8807,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -8853,7 +8853,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 16566537,
+   "bytes": 16577523,
    "bytes_complete": true
   },
   "continuum": {
@@ -9618,12 +9618,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -9638,7 +9638,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -9753,7 +9753,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
@@ -9763,7 +9763,7 @@
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -9793,7 +9793,7 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3334,
+     "bytes": 3488,
      "precached": true
     },
     {
@@ -9808,7 +9808,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -9864,7 +9864,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 16518539,
+   "bytes": 16529001,
    "bytes_complete": true
   },
   "signal": {
@@ -10098,12 +10098,12 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -10198,12 +10198,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -10228,7 +10228,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -10274,7 +10274,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14648254,
+   "bytes": 14655859,
    "bytes_complete": true
   },
   "lexis": {
@@ -10693,12 +10693,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -10723,7 +10723,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -10733,7 +10733,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -10808,12 +10808,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -10833,7 +10833,7 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3334,
+     "bytes": 3488,
      "precached": true
     },
     {
@@ -10843,7 +10843,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -10889,7 +10889,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14754357,
+   "bytes": 14765343,
    "bytes_complete": true
   },
   "heist-committee": {
@@ -11148,12 +11148,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -11178,7 +11178,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -11188,7 +11188,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -11273,7 +11273,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
@@ -11283,7 +11283,7 @@
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -11303,7 +11303,7 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3334,
+     "bytes": 3488,
      "precached": true
     },
     {
@@ -11313,7 +11313,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -11359,7 +11359,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14768222,
+   "bytes": 14779208,
    "bytes_complete": true
   },
   "lighthouse": {
@@ -11648,12 +11648,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -11668,7 +11668,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -11678,7 +11678,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -11768,7 +11768,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
@@ -11778,7 +11778,7 @@
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -11798,7 +11798,7 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3334,
+     "bytes": 3488,
      "precached": true
     },
     {
@@ -11808,7 +11808,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -11869,7 +11869,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14799385,
+   "bytes": 14810371,
    "bytes_complete": true
   },
   "pocket-bazaar": {
@@ -12098,12 +12098,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -12118,7 +12118,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -12128,7 +12128,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -12208,7 +12208,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
@@ -12218,7 +12218,7 @@
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -12238,7 +12238,7 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3334,
+     "bytes": 3488,
      "precached": true
     },
     {
@@ -12248,7 +12248,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -12294,7 +12294,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14585944,
+   "bytes": 14596930,
    "bytes_complete": true
   },
   "dead-reckoning": {
@@ -12407,7 +12407,7 @@
     },
     {
      "path": "games/dead-reckoning/extras.css",
-     "bytes": 13610,
+     "bytes": 13624,
      "precached": true
     },
     {
@@ -12662,12 +12662,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -12692,7 +12692,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -12702,7 +12702,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -12802,7 +12802,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
@@ -12812,7 +12812,7 @@
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -12832,7 +12832,7 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3334,
+     "bytes": 3488,
      "precached": true
     },
     {
@@ -12842,7 +12842,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -12888,7 +12888,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14892123,
+   "bytes": 14903123,
    "bytes_complete": true
   },
   "logic-gates": {
@@ -13152,12 +13152,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -13172,7 +13172,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -13182,7 +13182,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -13262,12 +13262,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -13287,7 +13287,7 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3334,
+     "bytes": 3488,
      "precached": true
     },
     {
@@ -13297,7 +13297,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -13343,7 +13343,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14566952,
+   "bytes": 14577938,
    "bytes_complete": true
   },
   "robot-script": {
@@ -13637,12 +13637,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -13657,7 +13657,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -13667,7 +13667,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -13742,12 +13742,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -13767,7 +13767,7 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3334,
+     "bytes": 3488,
      "precached": true
     },
     {
@@ -13777,7 +13777,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -13823,7 +13823,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14573876,
+   "bytes": 14584862,
    "bytes_complete": true
   },
   "hull-repair": {
@@ -14022,12 +14022,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -14042,7 +14042,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -14052,7 +14052,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -14127,12 +14127,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -14152,7 +14152,7 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3334,
+     "bytes": 3488,
      "precached": true
     },
     {
@@ -14162,7 +14162,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -14208,7 +14208,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14508947,
+   "bytes": 14519933,
    "bytes_complete": true
   },
   "station-medic": {
@@ -14480,12 +14480,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -14500,7 +14500,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -14520,7 +14520,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -14616,12 +14616,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -14641,7 +14641,7 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3334,
+     "bytes": 3488,
      "precached": true
     },
     {
@@ -14651,7 +14651,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -14697,7 +14697,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14673352,
+   "bytes": 14684338,
    "bytes_complete": true
   },
   "stranded": {
@@ -14876,12 +14876,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -14896,7 +14896,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -14906,7 +14906,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -14981,12 +14981,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -15006,7 +15006,7 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3334,
+     "bytes": 3488,
      "precached": true
     },
     {
@@ -15016,7 +15016,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -15062,7 +15062,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14435566,
+   "bytes": 14446552,
    "bytes_complete": true
   },
   "evidence-hunt": {
@@ -15296,12 +15296,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -15316,7 +15316,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -15326,7 +15326,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -15401,7 +15401,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
@@ -15411,7 +15411,7 @@
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -15431,7 +15431,7 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3334,
+     "bytes": 3488,
      "precached": true
     },
     {
@@ -15441,7 +15441,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -15487,7 +15487,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14557322,
+   "bytes": 14568308,
    "bytes_complete": true
   },
   "reaction-bench": {
@@ -15671,12 +15671,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -15701,7 +15701,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -15711,7 +15711,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -15786,12 +15786,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -15816,7 +15816,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -15862,7 +15862,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14459082,
+   "bytes": 14469914,
    "bytes_complete": true
   },
   "rule-finder": {
@@ -16066,12 +16066,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -16086,7 +16086,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -16096,7 +16096,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -16171,12 +16171,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -16196,7 +16196,7 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3334,
+     "bytes": 3488,
      "precached": true
     },
     {
@@ -16206,7 +16206,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -16252,7 +16252,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14436713,
+   "bytes": 14447699,
    "bytes_complete": true
   },
   "constellations": {
@@ -16466,12 +16466,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -16496,7 +16496,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -16506,7 +16506,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -16581,12 +16581,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -16611,7 +16611,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -16657,7 +16657,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14649589,
+   "bytes": 14660421,
    "bytes_complete": true
   },
   "mirror-lab": {
@@ -16866,12 +16866,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -16886,7 +16886,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -16896,7 +16896,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -16971,12 +16971,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -16996,7 +16996,7 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3334,
+     "bytes": 3488,
      "precached": true
     },
     {
@@ -17006,7 +17006,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -17052,7 +17052,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14432883,
+   "bytes": 14443869,
    "bytes_complete": true
   },
   "picture-grid": {
@@ -17236,12 +17236,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -17266,7 +17266,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -17276,7 +17276,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -17351,12 +17351,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -17381,7 +17381,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -17427,7 +17427,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14448462,
+   "bytes": 14459294,
    "bytes_complete": true
   },
   "teach-the-machine": {
@@ -17631,12 +17631,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -17661,7 +17661,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -17671,7 +17671,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -17746,12 +17746,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -17776,7 +17776,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -17822,7 +17822,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14584341,
+   "bytes": 14595173,
    "bytes_complete": true
   },
   "zero-g-shift": {
@@ -18056,12 +18056,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -18076,7 +18076,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -18086,7 +18086,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -18161,12 +18161,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -18186,7 +18186,7 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3334,
+     "bytes": 3488,
      "precached": true
     },
     {
@@ -18196,7 +18196,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -18242,7 +18242,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14413897,
+   "bytes": 14424883,
    "bytes_complete": true
   },
   "slingshot": {
@@ -18666,12 +18666,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -18696,7 +18696,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -18706,7 +18706,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -18781,12 +18781,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -18811,7 +18811,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -18857,7 +18857,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14563941,
+   "bytes": 14574773,
    "bytes_complete": true
   },
   "radio-decode": {
@@ -19086,12 +19086,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -19106,7 +19106,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -19116,7 +19116,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -19191,12 +19191,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -19216,7 +19216,7 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3334,
+     "bytes": 3488,
      "precached": true
     },
     {
@@ -19226,7 +19226,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -19272,7 +19272,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14416032,
+   "bytes": 14427018,
    "bytes_complete": true
   },
   "robot-repair-shop": {
@@ -19511,12 +19511,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -19531,7 +19531,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -19541,7 +19541,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -19616,12 +19616,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -19641,7 +19641,7 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3334,
+     "bytes": 3488,
      "precached": true
     },
     {
@@ -19651,7 +19651,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -19697,7 +19697,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14418000,
+   "bytes": 14428986,
    "bytes_complete": true
   },
   "ai-mistakes": {
@@ -19911,12 +19911,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -19951,7 +19951,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -19961,7 +19961,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -20036,12 +20036,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -20066,7 +20066,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -20112,7 +20112,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14475027,
+   "bytes": 14485859,
    "bytes_complete": true
   },
   "binary-bakery": {
@@ -20341,12 +20341,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -20361,7 +20361,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -20371,7 +20371,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -20446,7 +20446,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
@@ -20456,7 +20456,7 @@
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -20476,7 +20476,7 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3334,
+     "bytes": 3488,
      "precached": true
     },
     {
@@ -20486,7 +20486,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -20532,7 +20532,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14423885,
+   "bytes": 14434871,
    "bytes_complete": true
   },
   "circuit-playground": {
@@ -20786,12 +20786,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -20806,7 +20806,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -20816,7 +20816,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -20891,12 +20891,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -20921,7 +20921,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -20967,7 +20967,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14421546,
+   "bytes": 14432378,
    "bytes_complete": true
   },
   "last-line": {
@@ -21281,12 +21281,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -21301,7 +21301,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -21311,7 +21311,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -21411,12 +21411,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -21441,7 +21441,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -21487,7 +21487,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14539860,
+   "bytes": 14550692,
    "bytes_complete": true
   },
   "material-match": {
@@ -21731,12 +21731,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -21751,12 +21751,12 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -21831,12 +21831,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -21856,7 +21856,7 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3334,
+     "bytes": 3488,
      "precached": true
     },
     {
@@ -21866,7 +21866,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -21912,7 +21912,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14500572,
+   "bytes": 14511558,
    "bytes_complete": true
   },
   "orbit-maths": {
@@ -22146,12 +22146,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -22166,7 +22166,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -22176,7 +22176,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -22251,7 +22251,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
@@ -22261,7 +22261,7 @@
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -22281,7 +22281,7 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3334,
+     "bytes": 3488,
      "precached": true
     },
     {
@@ -22291,7 +22291,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -22337,7 +22337,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14451838,
+   "bytes": 14462824,
    "bytes_complete": true
   },
   "overclock": {
@@ -22621,12 +22621,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -22641,7 +22641,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -22651,7 +22651,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -22741,12 +22741,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -22781,7 +22781,7 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3334,
+     "bytes": 3488,
      "precached": true
     },
     {
@@ -22791,7 +22791,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -22837,7 +22837,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14566299,
+   "bytes": 14577285,
    "bytes_complete": true
   },
   "pattern-match": {
@@ -23046,12 +23046,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -23066,7 +23066,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -23076,7 +23076,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -23151,12 +23151,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -23181,7 +23181,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -23227,7 +23227,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14399911,
+   "bytes": 14410743,
    "bytes_complete": true
   },
   "query-the-archive": {
@@ -23456,12 +23456,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -23476,7 +23476,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -23486,7 +23486,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -23561,12 +23561,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -23586,7 +23586,7 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3334,
+     "bytes": 3488,
      "precached": true
     },
     {
@@ -23596,7 +23596,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -23642,7 +23642,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14407260,
+   "bytes": 14418246,
    "bytes_complete": true
   },
   "repair-the-ships-code": {
@@ -23886,12 +23886,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -23906,7 +23906,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -23916,7 +23916,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -23991,12 +23991,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -24021,7 +24021,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -24067,7 +24067,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14433303,
+   "bytes": 14444135,
    "bytes_complete": true
   },
   "fog-rescue": {
@@ -24271,12 +24271,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -24291,7 +24291,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -24301,7 +24301,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -24376,12 +24376,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -24406,7 +24406,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -24452,7 +24452,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14375275,
+   "bytes": 14386107,
    "bytes_complete": true
   },
   "water-works": {
@@ -24676,12 +24676,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -24696,7 +24696,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -24706,7 +24706,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -24781,12 +24781,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -24811,7 +24811,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -24857,7 +24857,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14418953,
+   "bytes": 14429785,
    "bytes_complete": true
   },
   "derelict-garden": {
@@ -25066,12 +25066,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -25086,7 +25086,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -25096,7 +25096,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -25171,12 +25171,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -25201,7 +25201,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -25247,7 +25247,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14413701,
+   "bytes": 14424533,
    "bytes_complete": true
   },
   "memory-archivist": {
@@ -25441,12 +25441,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -25461,7 +25461,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -25471,7 +25471,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -25546,12 +25546,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -25576,7 +25576,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -25622,7 +25622,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14401612,
+   "bytes": 14412444,
    "bytes_complete": true
   },
   "anomaly-catalogue": {
@@ -25846,12 +25846,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -25866,7 +25866,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -25876,7 +25876,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -25951,12 +25951,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -25981,7 +25981,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -26027,7 +26027,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14411218,
+   "bytes": 14422050,
    "bytes_complete": true
   },
   "food-bank": {
@@ -26256,12 +26256,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -26276,7 +26276,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -26286,7 +26286,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -26361,12 +26361,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -26391,7 +26391,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -26437,7 +26437,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14463973,
+   "bytes": 14474805,
    "bytes_complete": true
   },
   "housing-board": {
@@ -26661,12 +26661,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -26681,7 +26681,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -26691,7 +26691,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -26766,12 +26766,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -26796,7 +26796,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -26842,7 +26842,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14405141,
+   "bytes": 14415973,
    "bytes_complete": true
   },
   "shared-station": {
@@ -27021,12 +27021,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -27041,7 +27041,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -27051,7 +27051,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -27121,12 +27121,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -27151,7 +27151,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -27197,7 +27197,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14360493,
+   "bytes": 14371325,
    "bytes_complete": true
   },
   "saboteur-puzzle": {
@@ -27421,12 +27421,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -27441,7 +27441,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -27451,7 +27451,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -27521,12 +27521,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -27551,7 +27551,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -27597,7 +27597,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14420958,
+   "bytes": 14431790,
    "bytes_complete": true
   },
   "keep-talking": {
@@ -27776,12 +27776,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -27796,7 +27796,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -27806,7 +27806,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -27876,12 +27876,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -27906,7 +27906,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -27952,7 +27952,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14366652,
+   "bytes": 14377484,
    "bytes_complete": true
   },
   "undersleep": {
@@ -28356,12 +28356,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -28376,7 +28376,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -28386,7 +28386,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -28466,12 +28466,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -28496,7 +28496,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -28542,7 +28542,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14600685,
+   "bytes": 14611517,
    "bytes_complete": true
   },
   "terminal-logs": {
@@ -28751,12 +28751,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -28771,7 +28771,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -28781,7 +28781,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -28851,12 +28851,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -28876,7 +28876,7 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3334,
+     "bytes": 3488,
      "precached": true
     },
     {
@@ -28886,7 +28886,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -28932,7 +28932,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14375403,
+   "bytes": 14386389,
    "bytes_complete": true
   },
   "loadout-lab": {
@@ -29156,12 +29156,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -29176,7 +29176,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -29186,7 +29186,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -29256,12 +29256,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -29286,7 +29286,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -29332,7 +29332,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14365198,
+   "bytes": 14376030,
    "bytes_complete": true
   },
   "glitch-hunter": {
@@ -29531,12 +29531,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -29551,7 +29551,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -29561,7 +29561,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -29631,12 +29631,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -29656,7 +29656,7 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3334,
+     "bytes": 3488,
      "precached": true
     },
     {
@@ -29666,7 +29666,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -29712,7 +29712,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14388394,
+   "bytes": 14399380,
    "bytes_complete": true
   },
   "space-museum": {
@@ -29946,12 +29946,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -29966,7 +29966,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -29976,7 +29976,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -30051,12 +30051,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -30081,7 +30081,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -30127,7 +30127,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14589286,
+   "bytes": 14600118,
    "bytes_complete": true
   },
   "the-quiet-program": {
@@ -30361,12 +30361,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -30381,7 +30381,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -30391,7 +30391,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -30466,12 +30466,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -30491,7 +30491,7 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3334,
+     "bytes": 3488,
      "precached": true
     },
     {
@@ -30501,7 +30501,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -30547,7 +30547,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14441361,
+   "bytes": 14452347,
    "bytes_complete": true
   },
   "night-cameras": {
@@ -30786,12 +30786,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -30806,7 +30806,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -30816,7 +30816,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -30891,12 +30891,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -30921,7 +30921,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -30967,7 +30967,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14434844,
+   "bytes": 14445676,
    "bytes_complete": true
   },
   "three-sides-of-the-story": {
@@ -31181,12 +31181,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -31201,7 +31201,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -31211,7 +31211,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -31286,12 +31286,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -31316,7 +31316,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -31362,7 +31362,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14398285,
+   "bytes": 14409117,
    "bytes_complete": true
   },
   "airlock-sorter": {
@@ -31536,7 +31536,7 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
@@ -31546,7 +31546,7 @@
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -31621,12 +31621,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -31651,7 +31651,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -31697,7 +31697,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14325942,
+   "bytes": 14333547,
    "bytes_complete": true
   },
   "trade-empire": {
@@ -32156,12 +32156,12 @@
     },
     {
      "path": "shared/difficulty.css",
-     "bytes": 3643,
+     "bytes": 3775,
      "precached": true
     },
     {
      "path": "shared/difficulty.js",
-     "bytes": 13054,
+     "bytes": 16149,
      "precached": true
     },
     {
@@ -32176,12 +32176,12 @@
     },
     {
      "path": "shared/info-footer.js",
-     "bytes": 7384,
+     "bytes": 7902,
      "precached": true
     },
     {
      "path": "shared/keyboard-shortcuts.js",
-     "bytes": 7262,
+     "bytes": 7786,
      "precached": true
     },
     {
@@ -32286,12 +32286,12 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 106612,
+     "bytes": 107234,
      "precached": true
     },
     {
      "path": "shared/sfx-cues.js",
-     "bytes": 6164,
+     "bytes": 6354,
      "precached": true
     },
     {
@@ -32321,7 +32321,7 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3334,
+     "bytes": 3488,
      "precached": true
     },
     {
@@ -32336,7 +32336,7 @@
     },
     {
      "path": "shared/theme.js",
-     "bytes": 3651,
+     "bytes": 9402,
      "precached": true
     },
     {
@@ -32397,7 +32397,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15344978,
+   "bytes": 15355964,
    "bytes_complete": true
   }
  }
