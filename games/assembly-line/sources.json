@@ -1,0 +1,18 @@
+{
+  "game": "assembly-line",
+  "updated": "2026-12-27",
+  "research": [],
+  "inspiration": [],
+  "other": [
+    {
+      "title": "Invented toy works",
+      "by": "NoyvjGames",
+      "note": "The orders, floors, machines and toys are all made up for this game, and every picture is drawn by its code."
+    },
+    {
+      "title": "Generated sound (Web Audio)",
+      "by": "NoyvjGames",
+      "note": "Short cues made in code by the site's shared synthesizer. No audio files; off until you switch it on."
+    }
+  ]
+}
