@@ -193,6 +193,12 @@
    "pyodide_ms": 3697,
    "total_kb": 5999.1
   },
+  "mine-veins": {
+   "first_interactive_ms": 4101,
+   "own_kb": 702.3,
+   "pyodide_ms": 4070,
+   "total_kb": 6147.0
+  },
   "mirror-lab": {
    "first_interactive_ms": 3684,
    "own_kb": 569.5,

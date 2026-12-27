@@ -931,6 +931,11 @@ def engine_game(slug):
             import game as module                    # noqa: PLC0415 -- resolved through that path
             module.handle(json.dumps({"action": "reset"}))
             yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, sonar_archive_request
+        elif slug == "mine-veins":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, mine_veins_request
         else:
             raise KeyError(slug)
 
@@ -1200,9 +1205,14 @@ def sonar_archive_request(rng, last):
     return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'difficulty', 'level': 'normal'}, {'action': 'difficulty', 'level': 'hard'}, {'action': 'start', 'chart': 'c1-1'}, {'action': 'start', 'chart': 'c3-2'}, {'action': 'start', 'chart': 'c6-4'}, {'action': 'start', 'chart': 'drift-9'}, {'action': 'send', 'inst': 0}, {'action': 'send', 'inst': 1}, {'action': 'send_all'}, {'action': 'ping', 'cell': 7}, {'action': 'ping', 'cell': 20}, {'action': 'mark', 'cell': 0, 'to': 'echo'}, {'action': 'mark', 'cell': 1, 'to': 'water'}, {'action': 'mark', 'cell': 2, 'to': 'echo'}, {'action': 'mark', 'cell': 0, 'to': 'clear'}, {'action': 'mark', 'cell': 14, 'to': 'echo'}, {'action': 'check'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'restart'}, {'action': 'leave'}]))
 
 
+def mine_veins_request(rng, last):
+    """Vein Survey: one of the requests listed in games/mine-veins/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'c3'}, {'action': 'level', 'id': 'f5'}, {'action': 'move', 'do': 'set', 'r': 0, 'c': 1, 'to': 1}, {'action': 'move', 'do': 'set', 'r': 1, 'c': 1, 'to': 1}, {'action': 'move', 'do': 'set', 'r': 2, 'c': 1, 'to': 1}, {'action': 'move', 'do': 'set', 'r': 1, 'c': 3, 'to': 2}, {'action': 'move', 'do': 'set', 'r': 4, 'c': 0, 'to': 2}, {'action': 'move', 'do': 'set', 'r': 4, 'c': 2, 'to': 2}, {'action': 'move', 'do': 'set', 'r': 3, 'c': 3, 'to': 1}, {'action': 'move', 'do': 'set', 'r': 0, 'c': 0, 'to': 2}, {'action': 'move', 'do': 'line', 'axis': 'r', 'i': 0}, {'action': 'move', 'do': 'line', 'axis': 'r', 'i': 4}, {'action': 'move', 'do': 'line', 'axis': 'c', 'i': 0}, {'action': 'move', 'do': 'line', 'axis': 'c', 'i': 2}, {'action': 'difficulty', 'level': 'easy'}]))
+
+
 # Which games the harness drives how --------------------------------------------------------------
 
 FAKE_DOM_GAMES = ["aftermath", "canopy", "champ-de-mots", "continuum", "drift", "grid", "herd", "loop",
                   "sol", "thaw", "tide", "trade-empire"]
-ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine", "zero-g-shift", "slingshot", "radio-decode", "robot-repair-shop", "ai-mistakes", "binary-bakery", "circuit-playground", "last-line", "material-match", "orbit-maths", "overclock", "pattern-match", "query-the-archive", "repair-the-ships-code", "fog-rescue", "water-works", "derelict-garden", "memory-archivist", "anomaly-catalogue", "food-bank", "housing-board", "shared-station", "saboteur-puzzle", "keep-talking", "undersleep", "terminal-logs", "loadout-lab", "glitch-hunter", "space-museum", "the-quiet-program", "night-cameras", "three-sides-of-the-story", "airlock-sorter", "salvage-yard", "workshop-joinery", "workshop-balance", "workshop-cutlist", "workshop-scaffold", "workshop-toolrack", "workshop-floorplan", "sawmill-stack", "sawmill-grain", "sawmill-belt", "sawmill-replant", "sawmill-sharpen", "sawmill-survey", "sonar-archive"]
+ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine", "zero-g-shift", "slingshot", "radio-decode", "robot-repair-shop", "ai-mistakes", "binary-bakery", "circuit-playground", "last-line", "material-match", "orbit-maths", "overclock", "pattern-match", "query-the-archive", "repair-the-ships-code", "fog-rescue", "water-works", "derelict-garden", "memory-archivist", "anomaly-catalogue", "food-bank", "housing-board", "shared-station", "saboteur-puzzle", "keep-talking", "undersleep", "terminal-logs", "loadout-lab", "glitch-hunter", "space-museum", "the-quiet-program", "night-cameras", "three-sides-of-the-story", "airlock-sorter", "salvage-yard", "workshop-joinery", "workshop-balance", "workshop-cutlist", "workshop-scaffold", "workshop-toolrack", "workshop-floorplan", "sawmill-stack", "sawmill-grain", "sawmill-belt", "sawmill-replant", "sawmill-sharpen", "sawmill-survey", "sonar-archive", "mine-veins"]
 ALL_GAMES = sorted(FAKE_DOM_GAMES + ENGINE_GAMES)
