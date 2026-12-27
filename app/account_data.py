@@ -5,7 +5,7 @@ the routes, the authentication and the rate limiting.
 What the server holds about an account (and so what export and delete cover):
   users, auth_sessions, saves (claimed and slotted), save_snapshots (Z-10), leaderboard_entries,
   score_entries, score_profiles, feedback written while signed in, helpful_votes
-  cast while signed in, user_profiles (Z-7/Y-1), the friend tables (Y-4), board groups (QI-46), hint requests and nudges (QI-47), kind notes and play-together badges (R4-PW-13/5), keepsake gifts (QI-48), community bar play days (QI-49), co-op forests (Z-16), shared run codes (FY-55), a shared Champ de Mots farm and its care packages (L-12), the activity-feed switch (Y-11), challenges (Z-2), update_pins (Y-17) and bug_reports the player chose to link to the account (Z-17).
+  cast while signed in, user_profiles (Z-7/Y-1), the friend tables (Y-4), board groups (QI-46), hint requests and nudges (QI-47), kind notes and play-together badges (R4-PW-13/5), co-op rooms (R4-PW-14), keepsake gifts (QI-48), community bar play days (QI-49), co-op forests (Z-16), shared run codes (FY-55), a shared Champ de Mots farm and its care packages (L-12), the activity-feed switch (Y-11), challenges (Z-2), update_pins (Y-17) and bug_reports the player chose to link to the account (Z-17).
 What it does NOT link to an account, so cannot export or remove by account:
   ratings (the hub's star widget and in-game prompts), answer_reports (Le Champ de
   Mots), pool_days totals and the opt-in visit counter. None of those rows carries
@@ -39,6 +39,7 @@ import gifts
 import grove
 import groups
 import kindness
+import rooms
 import nudges
 import profiles
 
@@ -125,6 +126,7 @@ def build_export(db: Session, user: User, now: Optional[datetime] = None) -> dic
         "board_groups": groups.export_block(db, user.id),   # QI-46
         "hint_nudges": nudges.export_block(db, user.id),   # QI-47
         "kind_notes": kindness.export_block(db, user.id),   # R4-PW-13, R4-PW-5
+        "coop_rooms": rooms.export_block(db, user.id),   # R4-PW-14
         "keepsakes": gifts.export_block(db, user.id),   # QI-48
         "community_bar": community.export_block(db, user.id),   # QI-49
         "coop_forests": coop.export_block(db, user.id),   # Z-16
@@ -232,6 +234,7 @@ def delete_account(db: Session, user: User) -> dict:
     removed["board_groups"] = groups.delete_for(db, uid)   # QI-46
     nudges.delete_for(db, uid)   # QI-47
     kindness.delete_for(db, uid)   # R4-PW-13, R4-PW-5
+    removed["coop_rooms"] = rooms.delete_for(db, uid)   # R4-PW-14
     gifts.delete_for(db, uid)   # QI-48
     community.delete_for(db, uid)   # QI-49
     removed["coop_forests"] = coop.delete_for(db, uid)   # Z-16

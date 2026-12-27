@@ -163,6 +163,11 @@ EXPECTED_ROUTES = [
     ("POST", "/users/me/kind/notes"),
     ("DELETE", "/users/me/kind/notes"),
     ("POST", "/users/me/kind/played"),
+    ("GET", "/users/me/rooms"),
+    ("POST", "/users/me/rooms"),
+    ("POST", "/users/me/rooms/join"),
+    ("POST", "/users/me/rooms/{room_id}/say"),
+    ("DELETE", "/users/me/rooms/{room_id}"),
 ]
 
 

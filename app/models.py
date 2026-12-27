@@ -807,3 +807,18 @@ class TogetherBadge(Base):
     user_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
     game_id = Column(String, nullable=False)
     day = Column(String, nullable=False)
+
+
+class CoopRoom(Base):
+    """R4-PW-14: a two-person co-op room (rooms.py). `log` holds seat numbers and message ids only. A new table."""
+
+    __tablename__ = "coop_rooms"
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    code = Column(String, nullable=False, unique=True, index=True)
+    game_id = Column(String, nullable=False)
+    first_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    second_id = Column(String, ForeignKey("users.id"), nullable=True, index=True)
+    log = Column(JSON, nullable=False)
+    turn = Column(Integer, nullable=False, default=1)
+    day = Column(String, nullable=False)

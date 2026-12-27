@@ -74,6 +74,10 @@
       .noyvj-pw-card[data-frame="dotted"] { border: 3px dotted #9fb4ff; }
       .noyvj-pw-card[data-frame="double"] { border: 6px double #9fb4ff; }
       .noyvj-pw-card[data-frame="gold"] { border: 3px solid #e0c24c; box-shadow: 0 0 0 1px #6b5a16, 0 6px 22px rgba(0, 0, 0, 0.45); }
+      .noyvj-room { border: 1px solid currentColor; border-radius: 10px; margin: 0.4rem 0; padding: 0.4rem 0.6rem; min-width: 0; }
+      .noyvj-room input { box-sizing: border-box; width: 100%; min-height: 44px; font: inherit; }
+      .noyvj-room-words { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.3rem 0; }
+      .noyvj-room-words button, .noyvj-room-leave { min-height: 44px; min-width: 44px; margin: 0; }
       .noyvj-pw-pin { display: inline-block; margin-right: 0.35rem; padding: 0 0.3rem; border-radius: 6px; border: 1px solid currentColor;
         font-size: 0.75rem; }
       .noyvj-pw-pin[data-gold] { background: #e0c24c; color: #241d02; border-color: #e0c24c; }
