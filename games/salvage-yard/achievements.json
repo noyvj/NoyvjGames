@@ -1,0 +1,74 @@
+{
+  "achievements": [
+    {
+      "id": "first_light",
+      "label": "First Light",
+      "description": "Restore your first machine."
+    },
+    {
+      "id": "full_row",
+      "label": "A Full Row",
+      "description": "Put ten machines on the shelf."
+    },
+    {
+      "id": "full_shelf",
+      "label": "Full Shelf",
+      "description": "Restore all thirty machines."
+    },
+    {
+      "id": "robot_friends",
+      "label": "Robot Friends",
+      "description": "Restore every robot."
+    },
+    {
+      "id": "on_air",
+      "label": "On Air",
+      "description": "Restore every radio."
+    },
+    {
+      "id": "far_callers",
+      "label": "Far Callers",
+      "description": "Restore every probe."
+    },
+    {
+      "id": "lights_on",
+      "label": "Lights On",
+      "description": "Restore every lamp."
+    },
+    {
+      "id": "clean_bench",
+      "label": "Clean Bench",
+      "description": "Earn a Tidy star: restore a machine with no refused move."
+    },
+    {
+      "id": "steady_mender",
+      "label": "Steady Mender",
+      "description": "Earn ten Tidy stars."
+    },
+    {
+      "id": "own_two_hands",
+      "label": "Own Two Hands",
+      "description": "Restore ten machines without asking for a suggestion."
+    },
+    {
+      "id": "quiet_reader",
+      "label": "Quiet Reader",
+      "description": "Collect ten owner logs."
+    },
+    {
+      "id": "every_voice",
+      "label": "Every Voice",
+      "description": "Collect every owner log."
+    },
+    {
+      "id": "parts_drawer",
+      "label": "Parts Drawer",
+      "description": "Record every part in the Parts Catalogue."
+    },
+    {
+      "id": "odd_one",
+      "label": "The Odd One",
+      "description": "Restore an Odd Lot."
+    }
+  ]
+}
