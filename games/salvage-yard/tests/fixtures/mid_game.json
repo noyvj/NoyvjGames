@@ -1,0 +1,70 @@
+{
+ "achievements_earned": [
+  "first_light",
+  "clean_bench",
+  "odd_one"
+ ],
+ "bench": {
+  "fitted": [
+   "frame",
+   "cell",
+   "brain",
+   "neck"
+  ],
+  "job": "c4-3",
+  "sorted": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ]
+ },
+ "odd": {
+  "count": 1,
+  "parts": [
+   "robot:armL",
+   "robot:armR",
+   "robot:brain",
+   "robot:frame",
+   "robot:neck",
+   "robot:treads"
+  ],
+  "recent": [
+   1
+  ]
+ },
+ "schema": 1,
+ "shelf": {
+  "c1-1": {
+   "tidy": true,
+   "unaided": true
+  },
+  "c1-2": {
+   "tidy": true,
+   "unaided": true
+  },
+  "c1-3": {
+   "tidy": true,
+   "unaided": true
+  },
+  "c1-4": {
+   "unaided": true
+  },
+  "c2-1": {
+   "tidy": true,
+   "unaided": true
+  },
+  "c3-1": {
+   "tidy": true,
+   "unaided": true
+  }
+ }
+}
