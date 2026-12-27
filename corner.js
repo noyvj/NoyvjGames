@@ -6,6 +6,7 @@
  *   R4-PW-9   your account rank
  *   R4-PW-10  the lifetime counter
  *   R4-PW-28  your doodle (doodle.html) as your icon
+ *   R4-PW-13  preset kind notes between friends      R4-PW-5   "played together" badges
  *   R4-PW-24  the switch for the hub's host voice
  *   R4-PW-27  people helped, counted from the care, relief and rescue games (shared/pw-care.js)
  *   R4-PW-16  completion perks: a pin for each game you are half way or all the way through, and card frames
@@ -217,6 +218,78 @@
     document.querySelector("#hub-header h1").before(image);
   }
 
+  // ---- R4-PW-13 and R4-PW-5: friends ---------------------------------------------------------------------------------
+
+  async function kindApi(method, path, body) {
+    const token = typeof hubGetBearerToken === "function" ? hubGetBearerToken() : null;
+    if (!token) return null;
+    return fetchJson(API_BASE + "/users/me/kind" + path, { method, cache: "no-store",
+      headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+  }
+
+  let kind = null;          // the server's answer, or null when signed out or unreachable
+  function keepKind(data) {
+    if (!data || !data.settings) return false;
+    kind = data;
+    pw.set("kind", data.settings);      // games and the hub only ask the server when a switch is on
+    return true;
+  }
+
+  section("friends", "Friends: kind notes and played together", (body, model) => {
+    body.appendChild(el("p", {}, "Both are off until you switch them on, and both work only with accepted friends. A note is one of six set phrases, and it does not say who sent it. Nobody is ranked."));
+    if (!kind) {
+      const p = el("p", {}, "Sign in and add friends to use these. ");
+      p.appendChild(el("a", { href: "friends.html" }, "Open the friends page"));
+      body.appendChild(p);
+      return;
+    }
+    const change = async (method, path, payload, message) => {
+      const ok = keepKind(await kindApi(method, path, payload));
+      if (ok) paintAll();
+      $("corner-kind-status").textContent = ok ? message : "That did not work just now.";
+    };
+    [["accept_notes", "Take kind notes from friends"], ["play_together", "Played together: a badge when a friend and I play the same game on the same day"]]
+      .forEach(([key, label]) => {
+        const row = el("label", { class: "corner-check" });
+        const box = el("input", { type: "checkbox", id: "corner-" + key.replace("_", "-") });
+        box.checked = Boolean(kind.settings[key]);
+        box.addEventListener("change", () => change("PUT", "/settings", { [key]: box.checked }, "Saved."));
+        row.append(box, el("span", {}, label));
+        body.appendChild(row);
+      });
+    body.appendChild(el("h3", {}, "Send a note"));
+    if (!kind.friends.length) body.appendChild(el("p", {}, "No friend is taking notes yet."));
+    kind.friends.forEach((friend) => {
+      const row = el("div", { class: "corner-row", "data-friend": friend.username });
+      const select = el("select", { "aria-label": "Note for " + friend.username });
+      Object.entries(pw.KIND_NOTES).forEach(([id, text]) => select.appendChild(el("option", { value: id }, text)));
+      const send = el("button", { type: "button" }, "Send");
+      send.addEventListener("click", async () => {
+        const res = await kindApi("POST", "/notes", { username: friend.username, note: select.value });
+        $("corner-kind-status").textContent = res && res.sent ? `Sent to ${friend.username}.` : "That did not work just now.";
+      });
+      row.append(el("span", {}, friend.username), select, send);
+      body.appendChild(row);
+    });
+    if (kind.notes.length) {
+      body.appendChild(el("h3", {}, "Notes for you"));
+      const list = el("ul", { id: "corner-notes" });
+      kind.notes.forEach((n) => list.appendChild(el("li", {}, `A friend says: ${pw.KIND_NOTES[n.note] || ""}`)));
+      const away = el("button", { type: "button", id: "corner-notes-away" }, "Put these away");
+      away.addEventListener("click", () => change("DELETE", "/notes", null, "Put away."));
+      body.append(list, away);
+    }
+    body.appendChild(el("h3", {}, "Played together badges"));
+    if (!kind.badges.length) body.appendChild(el("p", {}, "None yet."));
+    else {
+      const list = el("ul", { id: "corner-together" });
+      const names = Object.fromEntries(model.games.map((g) => [g.slug, g.name]));
+      kind.badges.forEach((b) => list.appendChild(el("li", {}, `\u2665 ${names[b.game] || b.game}`)));
+      body.appendChild(list);
+    }
+    body.appendChild(el("p", { role: "status", id: "corner-kind-status" }));
+  });
+
   function paintAll() {
     icon();
     const host = $("corner-sections");
@@ -229,7 +302,9 @@
   }
 
   async function load() {
-    window.Corner.model = await build();
+    const [model, friendly] = await Promise.all([build(), kindApi("GET", "")]);
+    keepKind(friendly);
+    window.Corner.model = model;
     paintAll();
     $("corner-status").textContent = "";
     document.body.setAttribute("data-corner-ready", "");

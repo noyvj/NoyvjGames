@@ -195,3 +195,21 @@ def test_only_the_owner_gets_the_note_button_and_it_keeps_earlier_notes(chromium
     put = [c for c in h.api_calls if c[0] == "PUT" and c[1] == "/owner/notes/game-notes"][0]
     assert "earlier" in put[2] and "the door sticks" in put[2] and '"g":"demo"' in put[2]
     h.close()
+
+
+def test_played_together_checks_in_once_and_only_when_switched_on(chromium):
+    on = "localStorage.setItem('hub_bearer_token','t'); localStorage.setItem('noyvj-extras:pw-kind', '{\"play_together\": true}')"
+    h = open_game(chromium, slug="signal", init_scripts=[on],
+                  responses={("POST", "/users/me/kind/played"): (200, {"together": True})})
+    h.page.wait_for_function("window.NoyvjSession")
+    h.page.click("#play-button")
+    h.page.click("#play-button")
+    h.page.wait_for_selector("[data-notice=together]")
+    assert len([c for c in h.api_calls if c[1] == "/users/me/kind/played"]) == 1
+    h.close()
+    h = open_game(chromium, slug="signal", init_scripts=["localStorage.setItem('hub_bearer_token','t')"])
+    h.page.wait_for_function("window.NoyvjSession")
+    h.page.click("#play-button")
+    h.page.wait_for_timeout(200)
+    assert not [c for c in h.api_calls if c[1] == "/users/me/kind/played"]
+    h.close()

@@ -42,6 +42,7 @@ from routes_claim_reports import router as routes_claim_reports_router
 from routes_activity import router as routes_activity_router
 from routes_farm_visits import router as routes_farm_visits_router
 from routes_groups import router as routes_groups_router
+from routes_kindness import router as routes_kindness_router
 from routes_nudges import router as routes_nudges_router
 from routes_gifts import router as routes_gifts_router
 from routes_community import router as routes_community_router
@@ -145,6 +146,7 @@ app.include_router(routes_coop_router)
 app.include_router(routes_grove_router)
 app.include_router(routes_bottles_router)
 app.include_router(routes_badges_router)
+app.include_router(routes_kindness_router)
 
 
 # --- Compatibility names. The old single-file main.py exposed all of these, and tests and scripts use

@@ -65,3 +65,43 @@ def test_the_host_is_off_until_chosen_and_keeps_to_the_numbers(harness):
     h.page.wait_for_selector("#pw-host-line")
     h.page.click("#pw-hub .pw-host .pw-quiet")
     assert h.page.query_selector("#pw-host-line") is None and not h.errors
+
+
+KIND = {"settings": {"accept_notes": True, "play_together": True}, "notes": [{"note": "proud", "date": "2026-12-27"}],
+        "badges": [{"game": "signal", "date": "2026-12-27"}], "friends": [{"username": "mara", "sent_today": False}]}
+
+
+def test_friends_notes_and_badges_show_on_the_corner_and_the_hub(harness):
+    h = harness(init_scripts=[QUIET, "localStorage.setItem('hub_bearer_token','t')"])
+    h.api_responses[("GET", "/users/me/kind")] = (200, KIND)
+    h.api_responses[("POST", "/users/me/kind/notes")] = (200, {"sent": True})
+    h.goto("/corner.html")
+    h.page.wait_for_selector("#corner-notes")
+    assert "A friend says: Nice work out there." in h.page.inner_text("#corner-notes")
+    assert "Signal" in h.page.inner_text("#corner-together")
+    h.page.select_option("[data-friend=mara] select", "no_rush")
+    h.page.click("[data-friend=mara] button")
+    h.page.wait_for_function("document.getElementById('corner-kind-status').textContent === 'Sent to mara.'")
+    sent = [c for c in h.api_calls if c[0] == "POST" and c[1] == "/users/me/kind/notes"][0]
+    assert json.loads(sent[2]) == {"username": "mara", "note": "no_rush"}
+    h.goto("/index.html")
+    h.page.wait_for_selector(".pw-notes")
+    assert "A friend says: Nice work out there." in h.page.inner_text(".pw-notes")
+    assert not h.errors
+
+
+def test_nothing_is_asked_about_friends_when_signed_out(harness):
+    h = open_corner(harness)
+    assert "Sign in and add friends" in h.page.inner_text("#corner-friends")
+    h.goto("/index.html")
+    h.page.wait_for_selector("#pw-hub")
+    assert not [c for c in h.api_calls if c[1].startswith("/users/me/kind")]
+
+
+def test_the_phrases_match_the_server(harness):
+    import sys
+    from pathlib import Path
+    code = (Path(__file__).resolve().parents[2] / "app" / "kindness.py").read_text()
+    server = __import__("re").search(r"NOTES = \(([^)]*)\)", code).group(1)
+    h = open_corner(harness)
+    assert h.page.evaluate("Object.keys(NoyvjPW.KIND_NOTES)") == __import__("re").findall(r'"(\w+)"', server)

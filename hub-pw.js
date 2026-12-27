@@ -4,6 +4,7 @@
  * "noyvj-extras:pw-*"):
  *   comfort   R4-PW-20: on a first visit, four ticks (text size, motion, contrast, simple words) for every game
  *   host      R4-PW-24: the optional dry-voiced host (shared/pw-host.js; off until chosen on corner.html)
+ *   notes     R4-PW-13: preset kind notes from friends, for players who switched them on (corner.html)
  *   greeting  R4-PW-18: a friendly line by the time of day, never about how often or how long you play
  *   shelf     R4-PW-17: the low-energy shelf, one row of games you can play half asleep
  *   picks     R4-PW-7: a three-stop route for a long night (one calm, one thinking, one building)
@@ -34,7 +35,7 @@
 
   const host = () => document.getElementById("pw-hub");
   const sections = {};
-  const ORDER = ["comfort", "greeting", "host", "picks", "shelf"];
+  const ORDER = ["comfort", "greeting", "notes", "host", "picks", "shelf"];
 
   // The kinds of stop on a long-night route. A game only counts if the lobby lists it.
   const THINKING = ["signal", "lexis", "logic-gates", "rule-finder", "mirror-lab", "picture-grid", "constellations",
@@ -222,9 +223,35 @@
     place("host", section);
   }
 
+  // R4-PW-13. Nothing is asked unless this device knows notes were switched on.
+  async function friendNotes() {
+    const token = typeof hubGetBearerToken === "function" ? hubGetBearerToken() : null;
+    if (!token || !(pw.get("kind", {}) || {}).accept_notes) return place("notes", null);
+    const headers = { Authorization: "Bearer " + token };
+    const url = "https://noyvjgames.fastapicloud.dev/users/me/kind";
+    let data = null;
+    try {
+      const res = await fetch(url, { headers, cache: "no-store" });
+      if (res.ok) data = await res.json();
+    } catch (e) { return; }
+    if (!data || !Array.isArray(data.notes) || !data.notes.length) return place("notes", null);
+    const box = pw.el("div", { class: "pw-notes" });
+    box.appendChild(pw.el("strong", {}, "From your friends"));
+    const list = pw.el("ul");
+    data.notes.forEach((n) => { if (pw.KIND_NOTES[n.note]) list.appendChild(pw.el("li", {}, "A friend says: " + pw.KIND_NOTES[n.note])); });
+    const away = pw.el("button", { type: "button", class: "pw-quiet" }, "Put these away");
+    away.addEventListener("click", async () => {
+      try { await fetch(url + "/notes", { method: "DELETE", headers }); } catch (e) { /* they stay for next time */ }
+      place("notes", null);
+    });
+    box.append(list, away);
+    place("notes", box);
+  }
+
   function render() {
     comfort();
     greeting();
+    friendNotes();
     host_();
     picks();
     shelf();

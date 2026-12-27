@@ -312,6 +312,23 @@
 
   document.addEventListener("noyvj-pw-preset", () => showOverlay(pw.get("overlay", false)));
 
+  // R4-PW-5: "played together". Only asks the server when this device knows the player switched it on (corner.html).
+  let checkedIn = false;
+  async function together() {
+    const token = (() => { try { return localStorage.getItem("hub_bearer_token"); } catch (e) { return null; } })();
+    if (checkedIn || !token || !(pw.get("kind", {}) || {}).play_together) return;
+    checkedIn = true;
+    try {
+      const res = await fetch("https://noyvjgames.fastapicloud.dev/users/me/kind/played", { method: "POST",
+        headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" }, body: JSON.stringify({ game: slug }) });
+      if (!res.ok || !(await res.json()).together) return;
+    } catch (e) { return; }
+    const shown = "noyvj-together-shown:" + slug;
+    try { if (sessionStorage.getItem(shown)) return; sessionStorage.setItem(shown, "1"); } catch (e) { /* private mode */ }
+    pw.notice("together", { heading: "Played together", text: "You and a friend both played this today. A badge for it is on your corner page." });
+  }
+  listeners.push((kind) => { if (kind === "action") together(); });
+
   window.NoyvjSession = { STUCK_AFTER, STOP_GAP, showOverlay, openNote, saveNote, savedNote, visit, take, act, listeners,
     openGoal, setGoal, clearGoal, goalText, goal: () => goal };
   extras.ready(() => { showNote(); offerGoal(); if (pw.get("overlay", false)) showOverlay(true); });

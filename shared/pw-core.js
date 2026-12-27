@@ -91,6 +91,10 @@
     return node;
   }
 
+  // R4-PW-13: the only things a kind note can say (app/kindness.py NOTES holds the same ids).
+  const KIND_NOTES = { proud: "Nice work out there.", thinking: "Thinking of you.", well_done: "That was a good one.",
+    have_fun: "Have fun today.", no_rush: "No rush. Play when you like.", good_luck: "Good luck on the tricky one." };
+
   // R4-PW-16: a frame for these cards, unlocked by finishing games (corner.js). Only the names listed here exist.
   const FRAMES = ["plain", "dotted", "double", "gold"];
   const frame = () => (FRAMES.indexOf(get("frame", "plain")) >= 0 ? get("frame", "plain") : "plain");
@@ -321,5 +325,5 @@
     return box;
   }
 
-  window.NoyvjPW = { FRAMES, frame, PRESETS, applyPreset, undoPreset, presetList, comfortList, comfortOn, setComfort, get, set, el, ready, notice, clear, ledger, record, game, totals, forget, rankFor, RANKS };
+  window.NoyvjPW = { KIND_NOTES, FRAMES, frame, PRESETS, applyPreset, undoPreset, presetList, comfortList, comfortOn, setComfort, get, set, el, ready, notice, clear, ledger, record, game, totals, forget, rankFor, RANKS };
 })();
