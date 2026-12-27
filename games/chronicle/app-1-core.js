@@ -151,23 +151,25 @@
     } catch (e) { console.error("chronicle: could not persist state", e); }
   }
 
-  function fetchText(path, optional) {
+  function fetchNeeded(path) {
     return fetch(path).then(function (r) {
-      if (r.ok) return r.text();
-      if (optional) return null;                     // a set need not have every file
-      throw new Error(path + " " + r.status);
+      if (!r.ok) throw new Error(path + " " + r.status);
+      return r.text();
     });
+  }
+  function fetchOptional(path) {                     // a set need not have every file
+    return fetch(path).then(function (optResp) { return optResp.ok ? optResp.text() : null; });
   }
 
   // Everything the engine reads, asked for at once while Python itself downloads: a list of [path, text].
   async function fetchEngineFiles() {
-    var index = await fetchText("sets/index.json");
+    var index = await fetchNeeded("sets/index.json");
     var wanted = ENGINE_MODULES.concat(["game.py"]).map(function (path) { return [path, false]; });
     (jsonParse(index) || { sets: [] }).sets.forEach(function (s) {
       SET_FILES.forEach(function (n) { wanted.push(["sets/" + s.folder + "/" + n + ".json", false]); });
       OPTIONAL_SET_FILES.forEach(function (n) { wanted.push(["sets/" + s.folder + "/" + n + ".json", true]); });
     });
-    var texts = await Promise.all(wanted.map(function (w) { return fetchText(w[0], w[1]); }));
+    var texts = await Promise.all(wanted.map(function (w) { return (w[1] ? fetchOptional : fetchNeeded)(w[0]); }));
     return [["sets/index.json", index]].concat(wanted.map(function (w, i) { return [w[0], texts[i]]; }));
   }
 
