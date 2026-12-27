@@ -721,7 +721,7 @@
       askThen("rule-finder-reset", "Start the whole drawer wall over? Your named cases, test logs and tally will be erased.", "Erase it", function () { send({ action: "reset" }); });
     });
     // The save widget loads a save straight into the engine; this redraws afterwards.
-    window.ruleFinderRefresh = function () { if (engine) { caseId = null; send({ action: "open" }); } };
+    window.ruleFinderRefresh = function () { if (engine) { caseId = null; send({ action: "open" }); persist(); } };   // a loaded save must survive a reload
   }
 
   var TUTORIAL_STEPS = [

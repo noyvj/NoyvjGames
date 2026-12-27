@@ -13,7 +13,7 @@
     A.wireExtras();
     A.wireKit();
     // The save widget loads a save straight into the engine; this redraws afterwards.
-    window.materialMatchRefresh = function () { if (A.engine) { A.knownEarned = null; A.resetChapter(); send({ action: "open" }); } };
+    window.materialMatchRefresh = function () { if (A.engine) { A.knownEarned = null; A.resetChapter(); send({ action: "open" }); A.persist(); } };   // a loaded save must survive a reload
   }
 
   function clearedCount(text) {

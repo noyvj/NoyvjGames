@@ -19,7 +19,7 @@
       });
     });
     // The save widget loads a save straight into the engine; this redraws afterwards.
-    window.shipCodeRefresh = function () { if (A.engine) { A.knownEarned = null; send({ action: "open" }); } };
+    window.shipCodeRefresh = function () { if (A.engine) { A.knownEarned = null; send({ action: "open" }); A.persist(); } };   // a loaded save must survive a reload
   }
 
   function fixedCount(text) {

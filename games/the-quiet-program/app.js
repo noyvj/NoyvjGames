@@ -20,7 +20,7 @@
       });
     });
     // The save widget loads a save straight into the engine; this redraws afterwards.
-    window.quietProgramRefresh = function () { if (A.engine) { forget(); send({ action: "open" }); } };
+    window.quietProgramRefresh = function () { if (A.engine) { forget(); send({ action: "open" }); A.persist(); } };   // a loaded save must survive a reload
   }
 
   function startedCount(text) {

@@ -20,7 +20,7 @@
     });
     // The save widget loads a save straight into the engine; this redraws afterwards.
     window.circuitPlaygroundRefresh = function () {
-      if (A.engine) { A.selected = A.from = A.moving = null; A.knownEarned = null; send({ action: "open" }); }
+      if (A.engine) { A.selected = A.from = A.moving = null; A.knownEarned = null; send({ action: "open" }); A.persist(); }   // a loaded save must survive a reload
     };
   }
 
