@@ -96,3 +96,19 @@ def test_a_damaged_stored_playstyle_run_is_dropped(game_env):
         assert m.playstyle_comparison_html() == ""
     assert m.save_playstyle_run("a") is True
     assert m.load_playstyle_runs()["a"] is not None
+
+
+def test_a_new_or_loaded_forest_leaves_survey_mode(game_env):
+    """Reset Session, a setting change and a loaded save used to keep the survey open: time stayed frozen and the
+    queued plot numbers applied to the new forest."""
+    m = game_env.module
+    saved = m.get_state()
+    for leave in (m.reset_session, lambda: m.reset_session(grid_size="small"), lambda: m.load_state(saved)):
+        m.enter_survey_mode()
+        assert m.queue_survey_action("clear", 0)
+        assert m.survey_mode and m.survey_queue
+        leave()
+        assert not m.survey_mode and not m.survey_queue
+        tick = m.forest_tick
+        game_env.tick(2)
+        assert m.forest_tick == tick + 2

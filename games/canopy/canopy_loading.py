@@ -27,6 +27,7 @@ from canopy_rules import (
 from canopy_savestate import (
     _apply_plot_dict, _clean_stakeholder_request, _load_biome_state,
 )
+from canopy_survey import _leave_survey_mode
 from canopy_stakeholders import FACES, FACE_TRUST_GAIN, FACE_TRUST_MAX, REQUEST_KIND_LABELS, stakeholder_faces
 from canopy_worldvars import (
     FOREST_LOG_MAX_ENTRIES, REQUEST_HISTORY_MAX, RIVAL_CLAIM_TICKS, RIVAL_FIRST_BID_TICKS,
@@ -49,6 +50,7 @@ def load_state(data):
     # is actually restored.
     if not isinstance(data, dict):
         return False
+    _leave_survey_mode()  # a plan queued on the forest being replaced does not carry over, and time runs again
     saved_grid_size = data.get("current_grid_size", "normal")
     if not isinstance(saved_grid_size, str) or saved_grid_size not in GRID_SIZE_PRESETS:
         saved_grid_size = "normal"

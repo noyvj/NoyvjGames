@@ -30,7 +30,7 @@
     document.getElementById("desk-viewport").after(underbar);
     const say = desk.el("span", { class: "desk-sr", role: "status" });
     bar.appendChild(say);
-    let editing = null, shown = "";
+    let editing = null, shown = "", rebuilding = false;
 
     /* The plot the keyboard or pointer is on: the focused tile, else the selected one, else the last used. */
     let last = null;
@@ -54,7 +54,8 @@
       shown = stamp;
       const chips = [desk.el("span", { class: "desk-spots-title", text: "Spots" })];
       list.forEach((spot, n) => {
-        if (editing === n && spot) {
+        if (editing === n && !spot) editing = null; // the grid changed under the name box
+        if (editing === n) {
           const input = desk.el("input", { type: "text", maxlength: String(NAME_MAX), "aria-label": "Name of spot " + (n + 1) });
           input.value = spot.name;
           const done = (keep) => {
@@ -71,7 +72,7 @@
             e.stopPropagation();
             done(e.key === "Enter");
           });
-          input.addEventListener("blur", () => done(true));
+          input.addEventListener("blur", () => { if (!rebuilding) done(true); });
           chips.push(desk.el("span", { class: "desk-spot" }, desk.el("kbd", { text: String(n + 1) }), input));
           return;
         }
@@ -86,7 +87,10 @@
         chips.push(desk.el("span", { class: "desk-spot" }, go, edit));
       });
       chips.push(say);
+      // Replacing a focused name box fires its blur, which would save and redraw in the middle of this redraw.
+      rebuilding = true;
       bar.replaceChildren(...chips);
+      rebuilding = false;
     }
     function startEdit(n) {
       editing = n;

@@ -74,7 +74,7 @@ from canopy_session import _KEEP_EXPEDITION, _KEEP_LAND, _KEEP_LAYOUT, _KEEP_LEV
 from canopy_sessionview import render_session_summary, render_stats
 from canopy_stakeholders import render_stakeholder_panel, stakeholder_faces
 from canopy_summary import REPLAY_START_EVERY, _replay_frames, _replay_state
-from canopy_survey import render_survey
+from canopy_survey import _leave_survey_mode, render_survey
 from canopy_tend import _heart_tree_aura, collect_golden_seedling, render_tend_panel, render_undo_chip
 from canopy_valuation import standing_forest_value
 from canopy_vault import vault_crews_text, vault_summary_text
@@ -192,6 +192,7 @@ def reset_session(grid_size=None, _render_after=True, difficulty=None, challenge
     regrowth_progress.clear()
     reset_rescue()  # R4-PC-1
     fog_explored.clear()  # R4-PC-7
+    _leave_survey_mode()  # a plan drawn on the old forest (and its frozen clock) ends with it
     runstate.selected_index = None
     runstate.total_income = 0.0
     runstate.community_relations = STARTING_COMMUNITY_RELATIONS
