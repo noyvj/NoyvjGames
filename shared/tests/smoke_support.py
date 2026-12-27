@@ -926,6 +926,36 @@ def engine_game(slug):
             import game as module                    # noqa: PLC0415 -- resolved through that path
             module.handle(json.dumps({"action": "reset"}))
             yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, sawmill_survey_request
+        elif slug == "library-catalogue":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, library_catalogue_request
+        elif slug == "library-torn":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, library_torn_request
+        elif slug == "library-cipher":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, library_cipher_request
+        elif slug == "library-order":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, library_order_request
+        elif slug == "library-family":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, library_family_request
+        elif slug == "library-map":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, library_map_request
         elif slug == "sonar-archive":
             load_conftest(slug)
             import game as module                    # noqa: PLC0415 -- resolved through that path
@@ -1001,6 +1031,11 @@ def engine_game(slug):
             import game as module                    # noqa: PLC0415 -- resolved through that path
             module.handle(json.dumps({"action": "reset"}))
             yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, assembly_line_request
+        elif slug == "orbital-postmaster":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, orbital_postmaster_request
         else:
             raise KeyError(slug)
 
@@ -1340,9 +1375,44 @@ def assembly_line_request(rng, last):
     return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'difficulty', 'level': 'normal'}, {'action': 'difficulty', 'level': 'hard'}, {'action': 'start', 'order': 'o1-1'}, {'action': 'start', 'order': 'o4-2'}, {'action': 'start', 'order': 'o6-3'}, {'action': 'start', 'order': 'free'}, {'action': 'place', 'cell': 1, 'tool': 'belt', 'dir': 1}, {'action': 'place', 'cell': 1, 'tool': 'saw', 'dir': 'auto'}, {'action': 'place', 'cell': 2, 'tool': 'belt', 'dir': 'auto'}, {'action': 'place', 'cell': 3, 'tool': 'long', 'dir': 1}, {'action': 'place', 'cell': 8, 'tool': 'bench-press', 'dir': 1}, {'action': 'place', 'cell': 7, 'tool': 'joiner', 'dir': 1}, {'action': 'place', 'cell': 13, 'tool': 'bench-lathe', 'dir': 2}, {'action': 'place', 'cell': 2, 'tool': 'thrower', 'dir': 'auto'}, {'action': 'place', 'cell': 1, 'tool': 'bench-saw', 'dir': 1}, {'action': 'place', 'cell': 10, 'tool': 'red', 'dir': 0}, {'action': 'rotate', 'cell': 1}, {'action': 'rotate', 'cell': 2}, {'action': 'erase', 'cell': 1}, {'action': 'erase', 'cell': 8}, {'action': 'clear'}, {'action': 'undo'}, {'action': 'run'}, {'action': 'run'}, {'action': 'run'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'book', 'order': 'o1-1'}, {'action': 'book', 'order': 'free'}, {'action': 'load', 'order': 'o1-1', 'index': 0}, {'action': 'load', 'order': 'free', 'index': 0}, {'action': 'leave'}]))
 
 
+def orbital_postmaster_request(rng, last):
+    """Orbital Postmaster: one of the requests listed in games/orbital-postmaster/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'difficulty', 'level': 'normal'}, {'action': 'difficulty', 'level': 'hard'}, {'action': 'start', 'round': 'r1-1'}, {'action': 'start', 'round': 'r3-5'}, {'action': 'start', 'round': 'r6-6'}, {'action': 'start', 'round': 'night-9'}, {'action': 'go', 'station': 'harbour'}, {'action': 'go', 'station': 'tansy'}, {'action': 'go', 'station': 'merrow'}, {'action': 'go', 'station': 'cinder'}, {'action': 'go', 'station': 'tumble'}, {'action': 'go', 'station': 'quill'}, {'action': 'load', 'stop': 0, 'parcel': 0}, {'action': 'load', 'stop': 0, 'parcel': 1}, {'action': 'load', 'stop': 1, 'parcel': 2}, {'action': 'load', 'stop': 2, 'parcel': 3}, {'action': 'undo'}, {'action': 'cut', 'keep': 0}, {'action': 'cut', 'keep': 2}, {'action': 'launch'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'restart'}, {'action': 'leave'}]))
+
+
 # Which games the harness drives how --------------------------------------------------------------
+
+def library_catalogue_request(rng, last):
+    """Catalogue Sort: one of the requests listed in games/library-catalogue/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'b2'}, {'action': 'level', 'id': 'd5'}, {'action': 'move', 'do': 'shelve', 'book': 0, 'slot': 0}, {'action': 'move', 'do': 'shelve', 'book': 1, 'slot': 1}, {'action': 'move', 'do': 'shelve', 'book': 2, 'slot': 2}, {'action': 'move', 'do': 'shelve', 'book': 3, 'slot': 3}, {'action': 'move', 'do': 'shelve', 'book': 0, 'slot': 2}, {'action': 'move', 'do': 'shelve', 'book': 1, 'slot': 0}, {'action': 'move', 'do': 'lift', 'slot': 0}, {'action': 'move', 'do': 'lift', 'slot': 2}]))
+
+
+def library_torn_request(rng, last):
+    """Torn Page: one of the requests listed in games/library-torn/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'b2'}, {'action': 'level', 'id': 'd5'}, {'action': 'move', 'do': 'place', 'piece': 0, 'spot': 0}, {'action': 'move', 'do': 'place', 'piece': 1, 'spot': 1}, {'action': 'move', 'do': 'place', 'piece': 2, 'spot': 2}, {'action': 'move', 'do': 'place', 'piece': 3, 'spot': 3}, {'action': 'move', 'do': 'place', 'piece': 0, 'spot': 2}, {'action': 'move', 'do': 'place', 'piece': 1, 'spot': 0}, {'action': 'move', 'do': 'lift', 'spot': 0}, {'action': 'move', 'do': 'lift', 'spot': 2}]))
+
+
+def library_cipher_request(rng, last):
+    """Margin Cipher: one of the requests listed in games/library-cipher/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'b2'}, {'action': 'level', 'id': 'd5'}, {'action': 'move', 'do': 'try', 'shift': 3}, {'action': 'move', 'do': 'try', 'shift': 7}, {'action': 'move', 'do': 'try', 'word': 2}, {'action': 'move', 'do': 'try', 'word': 9}, {'action': 'move', 'do': 'try', 'word': 4, 'shift': 5}, {'action': 'move', 'do': 'try', 'word': 11, 'shift': 2}]))
+
+
+def library_order_request(rng, last):
+    """Reading Order: one of the requests listed in games/library-order/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'b2'}, {'action': 'level', 'id': 'd5'}, {'action': 'move', 'do': 'swap', 'a': 0, 'b': 1}, {'action': 'move', 'do': 'swap', 'a': 1, 'b': 2}, {'action': 'move', 'do': 'swap', 'a': 2, 'b': 3}, {'action': 'move', 'do': 'swap', 'a': 0, 'b': 3}, {'action': 'move', 'do': 'swap', 'a': 3, 'b': 4}, {'action': 'move', 'do': 'swap', 'a': 4, 'b': 5}]))
+
+
+def library_family_request(rng, last):
+    """Family Tree: one of the requests listed in games/library-family/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'b2'}, {'action': 'level', 'id': 'e6'}, {'action': 'move', 'do': 'put', 'name': 0, 'slot': 0}, {'action': 'move', 'do': 'put', 'name': 1, 'slot': 1}, {'action': 'move', 'do': 'put', 'name': 2, 'slot': 2}, {'action': 'move', 'do': 'put', 'name': 3, 'slot': 3}, {'action': 'move', 'do': 'put', 'name': 0, 'slot': 2}, {'action': 'move', 'do': 'put', 'name': 1, 'slot': 0}, {'action': 'move', 'do': 'put', 'name': 4, 'slot': 4}, {'action': 'move', 'do': 'lift', 'slot': 0}, {'action': 'move', 'do': 'lift', 'slot': 2}]))
+
+
+def library_map_request(rng, last):
+    """Map Restoration: one of the requests listed in games/library-map/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'undo'}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'show'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'level', 'id': 'a1'}, {'action': 'level', 'id': 'b2'}, {'action': 'level', 'id': 'd5'}, {'action': 'move', 'do': 'place', 'piece': 0, 'spot': 0}, {'action': 'move', 'do': 'place', 'piece': 1, 'spot': 1}, {'action': 'move', 'do': 'place', 'piece': 2, 'spot': 2}, {'action': 'move', 'do': 'place', 'piece': 3, 'spot': 3}, {'action': 'move', 'do': 'place', 'piece': 0, 'spot': 2}, {'action': 'move', 'do': 'place', 'piece': 1, 'spot': 0}, {'action': 'move', 'do': 'lift', 'spot': 0}, {'action': 'move', 'do': 'lift', 'spot': 2}]))
+
 
 FAKE_DOM_GAMES = ["aftermath", "canopy", "champ-de-mots", "continuum", "drift", "grid", "herd", "loop",
                   "sol", "thaw", "tide", "trade-empire"]
-ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine", "zero-g-shift", "slingshot", "radio-decode", "robot-repair-shop", "ai-mistakes", "binary-bakery", "circuit-playground", "last-line", "material-match", "orbit-maths", "overclock", "pattern-match", "query-the-archive", "repair-the-ships-code", "fog-rescue", "water-works", "derelict-garden", "memory-archivist", "anomaly-catalogue", "food-bank", "housing-board", "shared-station", "saboteur-puzzle", "keep-talking", "undersleep", "terminal-logs", "loadout-lab", "glitch-hunter", "space-museum", "the-quiet-program", "night-cameras", "three-sides-of-the-story", "airlock-sorter", "salvage-yard", "workshop-joinery", "workshop-balance", "workshop-cutlist", "workshop-scaffold", "workshop-toolrack", "workshop-floorplan", "sawmill-stack", "sawmill-grain", "sawmill-belt", "sawmill-replant", "sawmill-sharpen", "sawmill-survey", "sonar-archive", "fogwalk", "assembly-line", "mine-veins", "mine-shoring", "mine-cart", "mine-air", "mine-assay", "mine-bunker", "farm-rotation", "farm-water", "farm-seeds", "farm-frost", "farm-bees", "farm-jars"]
+ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine", "zero-g-shift", "slingshot", "radio-decode", "robot-repair-shop", "ai-mistakes", "binary-bakery", "circuit-playground", "last-line", "material-match", "orbit-maths", "overclock", "pattern-match", "query-the-archive", "repair-the-ships-code", "fog-rescue", "water-works", "derelict-garden", "memory-archivist", "anomaly-catalogue", "food-bank", "housing-board", "shared-station", "saboteur-puzzle", "keep-talking", "undersleep", "terminal-logs", "loadout-lab", "glitch-hunter", "space-museum", "the-quiet-program", "night-cameras", "three-sides-of-the-story", "airlock-sorter", "salvage-yard", "workshop-joinery", "workshop-balance", "workshop-cutlist", "workshop-scaffold", "workshop-toolrack", "workshop-floorplan", "sawmill-stack", "sawmill-grain", "sawmill-belt", "sawmill-replant", "sawmill-sharpen", "sawmill-survey", "sonar-archive", "fogwalk", "assembly-line", "mine-veins", "mine-shoring", "mine-cart", "mine-air", "mine-assay", "mine-bunker", "orbital-postmaster", "library-catalogue", "library-torn", "library-cipher", "library-order", "library-family", "library-map", "farm-rotation", "farm-water", "farm-seeds", "farm-frost", "farm-bees", "farm-jars"]
 ALL_GAMES = sorted(FAKE_DOM_GAMES + ENGINE_GAMES)

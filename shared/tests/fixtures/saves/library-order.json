@@ -1,0 +1,47 @@
+{
+ "achievements_earned": [
+  "first_solve",
+  "second_opinion"
+ ],
+ "current": "a4",
+ "full_hint": true,
+ "moves": 3,
+ "rungs": {
+  "a2": 3,
+  "a3": 2
+ },
+ "schema": 1,
+ "solved": [
+  "a1",
+  "a2"
+ ],
+ "unaided": [
+  "a1"
+ ],
+ "work": {
+  "a1": {
+   "order": [
+    1,
+    2,
+    0,
+    3
+   ]
+  },
+  "a2": {
+   "order": [
+    3,
+    0,
+    1,
+    2
+   ]
+  },
+  "a4": {
+   "order": [
+    1,
+    0,
+    2,
+    3
+   ]
+  }
+ }
+}

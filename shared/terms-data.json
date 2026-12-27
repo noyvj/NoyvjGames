@@ -208,5 +208,144 @@
   "lighthouse": {
     "clockwork": "Gears that turn the lamp once wound.",
     "cistern": "A tank that collects water."
+  },
+  "airlock-sorter": {
+    "airlock": "A small room with two doors, used to pass things to or from open space without losing the air.",
+    "manifest": "The list of everything a ship or station is carrying."
+  },
+  "anomaly-catalogue": {
+    "anomaly": "Something that is not as it should be.",
+    "survey": "A careful look round that records how things are."
+  },
+  "assembly-line": {
+    "belt": "A moving strip that carries parts from one machine to the next."
+  },
+  "chronicle": {
+    "timeline": "Events set out in the order they happened.",
+    "primary source": "An account made at the time by someone who was there.",
+    "secondary source": "An account written later by someone who studied the earlier ones.",
+    "eyewitness": "A person who saw the event happen."
+  },
+  "constellations": {
+    "constellation": "A named group of stars that people join into a shape.",
+    "magnitude": "How bright a star looks: the smaller the number, the brighter."
+  },
+  "derelict-garden": {
+    "species": "One kind of living thing, such as one kind of plant.",
+    "bloom": "To come into flower."
+  },
+  "evidence-hunt": {
+    "evidence": "Something you observe that counts for or against an idea.",
+    "deduce": "To work something out from what you already know."
+  },
+  "fog-rescue": {
+    "par": "The fewest lanterns that can do it."
+  },
+  "fogwalk": {
+    "landmark": "Something easy to recognise that shows you where you are.",
+    "par": "The number of lanterns a good route needs."
+  },
+  "glitch-hunter": {
+    "glitch": "A small fault that makes something behave against its own rules."
+  },
+  "hull-repair": {
+    "hull": "The outer shell of a ship or station.",
+    "valve": "A fitting that lets something through one way or shuts it off."
+  },
+  "keep-talking": {
+    "module": "One separate part of a job, with its own puzzle.",
+    "manual": "The book of instructions.",
+    "mooring": "Tying a ship in place."
+  },
+  "last-line": {
+    "plinth": "A flat stone base that something stands on.",
+    "forecast": "A notice of what is going to happen next."
+  },
+  "lexis": {
+    "glyph": "One written sign.",
+    "pulse": "A short burst, used here as the beat of a message.",
+    "deduce": "To work something out from what you already know."
+  },
+  "loadout-lab": {
+    "prototype": "A first working version built to be tested.",
+    "synergy": "An extra effect you only get when two things are used together.",
+    "mass": "How much matter a thing has; heavier parts have more."
+  },
+  "memory-archivist": {
+    "archivist": "Someone who keeps records and puts them in order.",
+    "corrupted": "Damaged, so that part of it can no longer be trusted."
+  },
+  "orbital-postmaster": {
+    "tug": "A small craft that moves other things about.",
+    "fuel": "What the tug burns to change its speed."
+  },
+  "overclock": {
+    "overclock": "Running a part faster than it was built for, at the cost of extra heat.",
+    "reactor": "The part that makes the ship's power.",
+    "meltdown": "Overheating so badly that the part fails."
+  },
+  "picture-grid": {
+    "nonogram": "A picture puzzle where numbers beside each row and column say how many squares to fill in a run.",
+    "line logic": "Working out squares one row or column at a time, with no guessing."
+  },
+  "pocket-bazaar": {
+    "merge": "Put two matching goods together to make a better one.",
+    "combo": "Several sales in a row that pay more together."
+  },
+  "robot-repair-shop": {
+    "inverter": "A part that turns a signal into its opposite.",
+    "bypass": "A wire that goes round a part instead of through it.",
+    "buffer": "A part that holds a signal for a moment before passing it on.",
+    "patch bay": "A board of sockets where cables are plugged to join things up.",
+    "probe": "Send a test signal and watch what happens."
+  },
+  "robot-script": {
+    "loop": "An instruction that repeats other instructions.",
+    "routine": "A named list of instructions that can be used again.",
+    "condition": "A test that decides whether an instruction runs."
+  },
+  "rule-finder": {
+    "rule": "The test the gate uses to decide what gets through.",
+    "relay": "A station that passes messages on."
+  },
+  "saboteur-puzzle": {
+    "saboteur": "Someone who damages things on purpose.",
+    "quartermaster": "The person in charge of a ship's stores.",
+    "contradiction": "Two things that cannot both be true.",
+    "statement": "Something a person says is so."
+  },
+  "salvage-yard": {
+    "salvage": "Save useful things from what was broken or thrown away."
+  },
+  "shared-station": {
+    "deed": "Something you have done, here an achievement in another game."
+  },
+  "sonar-archive": {
+    "sonar": "Finding things under water by listening to sound and its echoes.",
+    "echo": "A sound that bounces back off something.",
+    "ping": "One short sound sent out to get an echo."
+  },
+  "space-museum": {
+    "plinth": "A flat base that an object is displayed on.",
+    "curator": "The person who chooses and arranges what a museum shows."
+  },
+  "stranded": {
+    "oxygen": "The part of air that people need to breathe."
+  },
+  "terminal-logs": {
+    "directory": "A folder that holds files.",
+    "script": "A short program that runs a list of steps.",
+    "terminal": "A screen where you type commands to a computer.",
+    "log": "A dated record of what happened."
+  },
+  "the-quiet-program": {
+    "relay": "A station that passes messages on.",
+    "node": "One point in a network where links meet.",
+    "routing": "Choosing the path a message takes.",
+    "packet": "A small bundle of data sent over a network."
+  },
+  "zero-g-shift": {
+    "freight": "Goods carried from one place to another.",
+    "thrust": "A push that sets something moving."
   }
 }

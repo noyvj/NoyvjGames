@@ -205,6 +205,42 @@
    "pyodide_ms": 1229,
    "total_kb": 6309.9
   },
+  "library-catalogue": {
+   "first_interactive_ms": 3283,
+   "own_kb": 743.1,
+   "pyodide_ms": 3269,
+   "total_kb": 6183.3
+  },
+  "library-cipher": {
+   "first_interactive_ms": 4045,
+   "own_kb": 729.4,
+   "pyodide_ms": 4021,
+   "total_kb": 6169.9
+  },
+  "library-family": {
+   "first_interactive_ms": 2978,
+   "own_kb": 737.6,
+   "pyodide_ms": 2958,
+   "total_kb": 6175.5
+  },
+  "library-map": {
+   "first_interactive_ms": 3758,
+   "own_kb": 753.2,
+   "pyodide_ms": 3737,
+   "total_kb": 6193.7
+  },
+  "library-order": {
+   "first_interactive_ms": 3647,
+   "own_kb": 734.5,
+   "pyodide_ms": 3624,
+   "total_kb": 6175.0
+  },
+  "library-torn": {
+   "first_interactive_ms": 3666,
+   "own_kb": 732.7,
+   "pyodide_ms": 3637,
+   "total_kb": 6173.2
+  },
   "lighthouse": {
    "first_interactive_ms": 3938,
    "own_kb": 885.5,
@@ -294,6 +330,12 @@
    "own_kb": 619.4,
    "pyodide_ms": 4830,
    "total_kb": 6059.7
+  },
+  "orbital-postmaster": {
+   "first_interactive_ms": 4342,
+   "own_kb": 791.7,
+   "pyodide_ms": 4324,
+   "total_kb": 6236.3
   },
   "overclock": {
    "first_interactive_ms": 5996,

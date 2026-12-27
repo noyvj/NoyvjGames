@@ -1,0 +1,62 @@
+{
+ "achievements_earned": [
+  "first_solve",
+  "second_opinion"
+ ],
+ "current": "a4",
+ "full_hint": true,
+ "moves": 3,
+ "rungs": {
+  "a2": 3,
+  "a3": 2
+ },
+ "schema": 1,
+ "solved": [
+  "a1",
+  "a2"
+ ],
+ "unaided": [
+  "a1"
+ ],
+ "work": {
+  "a1": {
+   "spots": [
+    8,
+    4,
+    1,
+    2,
+    6,
+    3,
+    7,
+    0,
+    5
+   ]
+  },
+  "a2": {
+   "spots": [
+    6,
+    3,
+    5,
+    0,
+    7,
+    8,
+    2,
+    4,
+    1
+   ]
+  },
+  "a4": {
+   "spots": [
+    0,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  }
+ }
+}

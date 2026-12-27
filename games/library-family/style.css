@@ -1,0 +1,26 @@
+/* Family Tree: the shared dark-forest look (shared/workshop.css), then what this puzzle alone needs. */
+@import url("../../shared/workshop.css");
+[hidden] { display: none !important; }
+/* The tree as an indented outline: a couple on one row, children below on a line. */
+.tree, .children { list-style: none; margin: 0; padding: 0; }
+.children { margin-left: 0.55rem; border-left: 2px solid var(--ws-line); padding-left: 0.55rem; }
+.branch { margin-top: 0.5rem; position: relative; }
+.children > .branch::before { content: ""; position: absolute; left: -0.55rem; top: 1.5rem; width: 0.55rem; border-top: 2px solid var(--ws-line); }
+.couple { display: flex; gap: 0.25rem; align-items: center; }
+.couple button.place { flex: 1 1 0; max-width: 8.5rem; min-width: 44px; display: flex; flex-direction: column; line-height: 1.25; padding: 0.25rem 0.2rem; border-style: dashed; }
+.couple button.place.filled { border-style: solid; background: var(--ws-surface-2); }
+.couple button.place.mark, .name-cards button.mark { outline: 3px dashed var(--ws-accent); outline-offset: -3px; }
+.role { font-size: 0.7rem; color: var(--ws-muted); }
+.join { font-weight: 700; color: var(--ws-muted); }
+.name-cards { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.5rem 0; }
+.name-cards button.used { opacity: 0.55; }
+.name-cards button[aria-pressed="true"] { background: var(--ws-btn-primary); color: var(--ws-on-primary); opacity: 1; }
+.record-box.tray { display: block; }
+.records { margin: 0; padding-left: 1.4rem; }
+.record { margin: 0.4rem 0; }
+.source { color: var(--ws-muted); font-style: italic; }
+.record-state { display: inline-block; margin-left: 0.4rem; font-size: 0.8rem; font-weight: 700; color: var(--ws-muted); white-space: nowrap; }
+.record.holds .record-state { color: var(--ws-good); }
+.record.broken .record-state { color: var(--ws-bad); }
+.quest-card { border: 2px solid var(--ws-good); border-radius: 0.6rem; padding: 0.5rem 0.8rem; background: var(--ws-surface-2); }
+@media (max-width: 420px) { #board-panel { padding: 0.8rem 0.5rem; } }

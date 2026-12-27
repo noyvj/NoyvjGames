@@ -37,12 +37,12 @@
       ]
     },
     "assembly-line": {
-      "commit_count": 5,
+      "commit_count": 6,
       "last_updated": "2026-12-27",
       "recent_commits": [
+        "Register Assembly Line on the hub; tick R4-M-3",
         "Assembly Line: put the Quick tag first so it sits in the Quick row on the hub",
-        "Milestone 5: Assembly Line Desktop boot, docs, register.json and checks (R4-M-3)",
-        "Milestone 4: Assembly Line standard kit checks and browser tests"
+        "Milestone 5: Assembly Line Desktop boot, docs, register.json and checks (R4-M-3)"
       ]
     },
     "binary-bakery": {
@@ -313,6 +313,50 @@
         "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4"
       ]
     },
+    "mine-air": {
+      "commit_count": 1,
+      "last_updated": "2026-12-27",
+      "recent_commits": [
+        "Mine puzzle 4: Air Ways (DP-MI-4)"
+      ]
+    },
+    "mine-assay": {
+      "commit_count": 2,
+      "last_updated": "2026-12-27",
+      "recent_commits": [
+        "Mine puzzles: shortcut help for the list boards, open feel questions",
+        "Mine puzzle 5: Assay Bench (DP-MI-5)"
+      ]
+    },
+    "mine-bunker": {
+      "commit_count": 2,
+      "last_updated": "2026-12-27",
+      "recent_commits": [
+        "Mine puzzles: shortcut help for the list boards, open feel questions",
+        "Mine puzzle 6: Sealed Doors (DP-MI-6)"
+      ]
+    },
+    "mine-cart": {
+      "commit_count": 1,
+      "last_updated": "2026-12-27",
+      "recent_commits": [
+        "Mine puzzle 3: Cart Line (DP-MI-3)"
+      ]
+    },
+    "mine-shoring": {
+      "commit_count": 1,
+      "last_updated": "2026-12-27",
+      "recent_commits": [
+        "Mine puzzle 2: Shoring (DP-MI-2)"
+      ]
+    },
+    "mine-veins": {
+      "commit_count": 1,
+      "last_updated": "2026-12-27",
+      "recent_commits": [
+        "Mine puzzle 1: Vein Survey, and the mine layer on the workshop kit (DP-MI-1)"
+      ]
+    },
     "mirror-lab": {
       "commit_count": 34,
       "last_updated": "2026-12-27",
@@ -338,6 +382,15 @@
         "Register Sonar Archive on the hub; tick R4-M-5",
         "QA-3/QA-4: one shared browser set-up instead of 57 copies; scripts/run-tests.py runs the suites in parallel; drift test for the oral exam guide",
         "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4"
+      ]
+    },
+    "orbital-postmaster": {
+      "commit_count": 3,
+      "last_updated": "2026-12-27",
+      "recent_commits": [
+        "Milestones 4 and 5: Orbital Postmaster standard kit, Desktop boot, docs, register.json and browser checks",
+        "Milestones 2 and 3: Orbital Postmaster desk, launch replay and re-routing, Postmark Album, Station Register, Night Post and achievements",
+        "Milestone 1: Orbital Postmaster engine (chute rules, solver, 36 proved rounds, save contract, tests)"
       ]
     },
     "overclock": {
@@ -719,5 +772,5 @@
     }
   },
   "generated_at": "2026-12-27",
-  "total_commits": 4402
+  "total_commits": 4424
 }
