@@ -218,5 +218,86 @@
     return box;
   }
 
-  window.NoyvjPW = { comfortList, comfortOn, setComfort, get, set, el, ready, notice, clear, ledger, record, game, totals, forget, rankFor, RANKS };
+  // ---- how I play (R4-PW-8) ------------------------------------------------------------------------------------
+
+  // Each preset is a plain list of the same switches a player can flip one by one. null = remove the setting
+  // (its ordinary default). "hints" is each game's own hint ladder.
+  const PRESETS = {
+    calm: { label: "Calm", about: "Less motion, no sound, no offers or goal boxes, warm colours late at night.",
+      keys: { "sfx_enabled": null, "hub_reduced_motion": "true", "next-up-chip": "off", "noyvj-night:mode": "auto",
+        "noyvj-extras:pw-goals3": "false", "noyvj-extras:pw-overlay": "false", "noyvj-extras:pw-stuck": "false",
+        "noyvj-extras:pw-stopping": "true" }, hints: "on" },
+    collector: { label: "Collector", about: "Goals, the next achievement and this visit's progress in view, with sound.",
+      keys: { "sfx_enabled": "true", "hub_reduced_motion": null, "lite-mode": "false", "next-up-chip": "on",
+        "noyvj-extras:pw-goals3": "true", "noyvj-extras:pw-overlay": "true", "noyvj-extras:pw-stuck": "true",
+        "noyvj-extras:pw-stopping": "true" }, hints: "on" },
+    speed: { label: "Speed", about: "No animation or sound, no hints and no interruptions.",
+      keys: { "sfx_enabled": null, "hub_reduced_motion": "true", "lite-mode": "true", "next-up-chip": "on",
+        "noyvj-extras:pw-goals3": "false", "noyvj-extras:pw-overlay": "false", "noyvj-extras:pw-stuck": "false",
+        "noyvj-extras:pw-stopping": "false" }, hints: "off" },
+  };
+
+  function writeKey(key, value) {
+    try {
+      if (value === null) localStorage.removeItem(key);
+      else localStorage.setItem(key, value);
+    } catch (e) { memory[key] = value; }
+  }
+  // Settings other scripts can show straight away; the rest take effect the next time a page opens.
+  function applyLive() {
+    if (window.NoyvjReadable) window.NoyvjReadable.refresh();
+    if (window.NoyvjLite && read("lite-mode") !== null) window.NoyvjLite.set(read("lite-mode") === "true");
+    if (window.NoyvjSfx && window.NoyvjSfx.setEnabled) window.NoyvjSfx.setEnabled(read("sfx_enabled") === "true");
+    document.dispatchEvent(new CustomEvent("noyvj-pw-preset"));
+  }
+  /** Flip every switch for one preset. slugs: the games whose hint ladder it covers. Returns false if unknown. */
+  function applyPreset(name, slugs) {
+    const preset = PRESETS[name];
+    if (!preset) return false;
+    const all = Object.assign({}, preset.keys);
+    (slugs || []).forEach((slug) => { if (SLUG_RE.test(slug)) all["noyvj-hints-pref:" + slug] = preset.hints; });
+    // What was there before the first preset, so one button puts it back.
+    if (!get("preset-before", null)) {
+      const old = {};
+      Object.keys(all).forEach((key) => { old[key] = read(key); });
+      set("preset-before", old);
+    }
+    Object.keys(all).forEach((key) => writeKey(key, all[key]));
+    set("preset", name);
+    applyLive();
+    return true;
+  }
+  function undoPreset() {
+    const old = get("preset-before", null);
+    if (!old) return false;
+    Object.keys(old).forEach((key) => writeKey(key, old[key]));
+    set("preset-before", null);
+    set("preset", null);
+    applyLive();
+    return true;
+  }
+
+  /** The preset buttons and the undo, for the hub and the Tools dialog. */
+  function presetList(slugs) {
+    const box = el("div", { class: "noyvj-presets" });
+    const status = el("p", { role: "status" });
+    const say = () => {
+      const current = PRESETS[get("preset", "")];
+      status.textContent = current ? `Set up for ${current.label}: ${current.about}` : "Nothing changed yet. Each choice only flips ordinary settings.";
+    };
+    const row = el("div", { class: "noyvj-pw-actions" });
+    Object.keys(PRESETS).forEach((name) => {
+      const button = el("button", { type: "button", "data-preset": name }, PRESETS[name].label);
+      button.addEventListener("click", () => { applyPreset(name, slugs); say(); });
+      row.appendChild(button);
+    });
+    const back = el("button", { type: "button", "data-preset": "undo" }, "Put my settings back");
+    back.addEventListener("click", () => { status.textContent = undoPreset() ? "Your own settings are back." : "There is nothing to undo."; });
+    row.appendChild(back);
+    say();
+    box.append(row, status);
+    return box;
+  }
+
+  window.NoyvjPW = { PRESETS, applyPreset, undoPreset, presetList, comfortList, comfortOn, setComfort, get, set, el, ready, notice, clear, ledger, record, game, totals, forget, rankFor, RANKS };
 })();

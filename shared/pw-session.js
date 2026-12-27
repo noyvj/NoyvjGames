@@ -310,6 +310,8 @@
   extras.toggle({ id: "stuck", label: "Offer help if I seem stuck", order: 73, key: "pw-stuck", fallback: true,
     onChange: (on) => { if (!on) pw.clear("stuck"); } });
 
+  document.addEventListener("noyvj-pw-preset", () => showOverlay(pw.get("overlay", false)));
+
   window.NoyvjSession = { STUCK_AFTER, STOP_GAP, showOverlay, openNote, saveNote, savedNote, visit, take, act, listeners,
     openGoal, setGoal, clearGoal, goalText, goal: () => goal };
   extras.ready(() => { showNote(); offerGoal(); if (pw.get("overlay", false)) showOverlay(true); });

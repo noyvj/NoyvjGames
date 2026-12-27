@@ -76,3 +76,20 @@ def test_comfort_ticks_on_a_first_visit_apply_everywhere(harness):
     h.goto("/index.html")
     h.page.wait_for_selector("#pw-greeting-text")
     assert h.page.query_selector(".pw-comfort") is None and not h.errors
+
+
+def test_a_how_i_play_preset_flips_settings_and_can_be_put_back(harness):
+    h = open_hub(harness, init=["sessionStorage.getItem('seeded') || (localStorage.setItem('next-up-chip','on'), sessionStorage.setItem('seeded','1'))"])
+    h.page.click("#pw-hub [data-pick=preset]")
+    h.page.click("[data-preset=calm]")
+    get = h.page.evaluate
+    assert get("localStorage.getItem('next-up-chip')") == "off"
+    assert get("localStorage.getItem('noyvj-hints-pref:sol')") == "on"
+    assert get("document.documentElement.getAttribute('data-hub-reduced-motion')") == "true"
+    h.page.click("[data-preset=speed]")
+    assert get("localStorage.getItem('noyvj-hints-pref:sol')") == "off" and get("localStorage.getItem('lite-mode')") == "true"
+    h.page.click("[data-preset=undo]")
+    assert get("localStorage.getItem('next-up-chip')") == "on"
+    assert get("localStorage.getItem('noyvj-hints-pref:sol')") is None
+    assert get("document.documentElement.getAttribute('data-hub-reduced-motion')") is None
+    assert overflow(h.page) <= 0 and not h.errors

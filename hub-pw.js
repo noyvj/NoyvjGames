@@ -7,6 +7,7 @@
  *   shelf     R4-PW-17: the low-energy shelf, one row of games you can play half asleep
  *   picks     R4-PW-7: a three-stop route for a long night (one calm, one thinking, one building)
  *             R4-PW-19: "Would you like a suggestion?", answered only when you press it
+ *             R4-PW-8: "How I play" presets (calm, collector, speed) for every game
  * Nothing is timed, nothing counts days, and nothing is sent anywhere.
  */
 (function () {
@@ -95,8 +96,14 @@
     area.append(text, another);
   }
 
+  function presetPanel(area) {
+    area.textContent = "";
+    area.appendChild(pw.el("p", { class: "pw-note" }, "One choice flips the hint, effect and display settings in every game."));
+    area.appendChild(pw.presetList(cards().map((g) => g.slug)));
+  }
+
   // The quick-pick buttons. Pressing one opens its answer under the row; pressing it again closes it.
-  const PICKS = [["suggest", "Would you like a suggestion?", suggestPanel], ["route", "Plan a long night", routePanel]];
+  const PICKS = [["suggest", "Would you like a suggestion?", suggestPanel], ["route", "Plan a long night", routePanel], ["preset", "How I play", presetPanel]];
 
   function picks() {
     if (!pw.get("picks", true)) return place("picks", null);

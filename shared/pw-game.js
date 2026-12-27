@@ -4,6 +4,7 @@
  *
  *   suggest   R4-PW-19: "Would you like a suggestion?" answers only when you press it
  *   comfort   R4-PW-20: the four comfort ticks (text size, motion, contrast, simple words), also on the hub
+ *   preset    R4-PW-8: "How I play" (calm, collector, speed), also on the hub
  *   checklist R4-PW-30: "What 100% means", the whole achievement list with every requirement written out
  *
  * The game's achievements come from shared/next-achievement-auto.js, which already reads them (the panel's rows, or
@@ -121,6 +122,13 @@
     const panel = extras.dialog("Comfort");
     panel.body.append(extras.el("p", {}, "These apply to every game and page on this device."), pw.comfortList());
   }, when: () => Boolean(window.NoyvjReadable) });
+
+  extras.tool({ id: "preset", label: "How I play: calm, collector or speed", order: 19, run: () => {
+    const panel = extras.dialog("How I play");
+    panel.body.appendChild(extras.el("p", {}, "One choice flips the hint, effect and display settings in every game. Some take effect the next time a game opens."));
+    fetch(extras.base + "../game-manifest.json").then((res) => (res.ok ? res.json() : {})).catch(() => ({}))
+      .then((manifest) => panel.body.appendChild(pw.presetList((manifest.achievements || []).concat(slug))));
+  } });
 
   window.NoyvjPWGame = { openSuggestion, achievements, nearest, done, progressText, suggestions, catalog };
 })();

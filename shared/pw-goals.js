@@ -103,6 +103,8 @@
   let queued = null;
   document.addEventListener("click", () => { if (panel && !queued) queued = setTimeout(() => { queued = null; refresh(); }, 400); }, true);
 
+  document.addEventListener("noyvj-pw-preset", () => { if (pw.get("goals3", true)) start(); else unmount(); });
+
   window.NoyvjPWGoals = { refresh, queue };
   extras.ready(start);
 })();
