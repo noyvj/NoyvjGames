@@ -42,7 +42,10 @@
       "html[data-theme=\"light\"] #noyvj-loading-tip { background: #fff; color: #1b2033; }";
     document.head.appendChild(style);
     card = extras.el("div", { id: "noyvj-loading-tip", role: "note" });
-    card.appendChild(extras.el("p", {}, "Loading. Tip: " + tips[Math.floor(Math.random() * tips.length)]));
+    // The next tip in turn each time, so they all come round without repeats.
+    const turn = Number(extras.get("tip:" + extras.slug, 0)) || 0;
+    extras.set("tip:" + extras.slug, turn + 1);
+    card.appendChild(extras.el("p", {}, "Loading. Tip: " + tips[turn % tips.length]));
     const note = lastNote();
     if (note) card.appendChild(extras.el("p", {}, "Last time: " + note));
     const place = () => {
