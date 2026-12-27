@@ -9,8 +9,8 @@ import parts
 import solver
 
 LEVELS = {"easy": "Easy: pile parts keep their names, and tray parts that can go in now are marked.",
-          "normal": "Normal: pile parts are unlabelled. Match shape, pins and band against the drawing.",
-          "hard": "Hard: the drawing shows no empty outlines. Work from the written parts list."}
+          "normal": "Normal: pile parts are unlabelled. Match shape, pins and band against the pictured slots.",
+          "hard": "Hard: no pictures of the slots and no empty outlines. Work from the written descriptions."}
 
 
 def levels(current):
@@ -37,7 +37,7 @@ def refusal(job, part, reason, other):
 def wrong_sort(item, to):
     words = parts.describe(item["shape"], item["pins"], item["band"])
     if to == "keep":
-        return "No slot on this drawing takes a part that is %s." % words
+        return "No slot on this machine takes a part that is %s." % words
     return "Hold on: a slot takes a part that is %s." % words
 
 
@@ -78,7 +78,9 @@ def bench(state, level):
         if pid and pid not in fitted:
             tray.append({"part": pid, "name": item["name"], "words": parts.describe(item["shape"], item["pins"], item["band"]),
                          "art": art.icon(item["shape"], item["pins"], item["band"]), "ready": level == "easy" and pid in ready})
-    listing = [{"name": p["name"], "words": parts.describe(p["shape"], p["pins"], p["band"]), "in": p["id"] in fitted} for p in job["parts"]]
+    kept = {job["pile"][i]["part"] for i, to in run["sorted"].items() if to == "keep"}
+    slots = [{"name": p["name"], "words": parts.describe(p["shape"], p["pins"], p["band"]), "found": p["id"] in kept,
+              "art": "" if level == "hard" else art.icon(p["shape"], p["pins"], p["band"], "icon slot-icon")} for p in job["parts"]]
     sheet = [{"n": i + 1, "text": line["text"], "done": line["a"] in fitted and line["b"] in fitted} for i, line in enumerate(job["lines"])]
     rung = run["rung"]
     hint = ""
@@ -88,7 +90,7 @@ def bench(state, level):
     label = "%s: %d of %d parts fitted." % (job["title"], len(fitted), len(job["parts"]))
     return {"id": job["id"], "title": job["title"], "owner": job["owner"], "kind": parts.KINDS[job["kind"]]["word"], "phase": phase,
             "drawing": art.drawing(job, fitted, outlines=level != "hard", label=label, newest=fitted[-1] if fitted else ""),
-            "pile": pile, "tray": tray, "listing": listing, "sheet": sheet, "fitted": [name_of(job, p) for p in fitted],
+            "pile": pile, "tray": tray, "slots": slots, "sheet": sheet, "fitted": [name_of(job, p) for p in fitted],
             "left_to_sort": len(job["pile"]) - len(run["sorted"]), "can_undo": bool(fitted), "tidy": not run["slips"], "unaided": not run["hinted"],
             "hint": hint, "rung": rung, "hint_word": ("Suggestion?", "Tell me the move", "Do it for me")[rung]}
 

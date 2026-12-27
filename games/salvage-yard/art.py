@@ -1,5 +1,5 @@
 """Salvage Yard -- all the art, drawn as SVG strings. Colours are CSS classes, so both themes work; nothing is told by colour alone
-(pins are counted dots, bands are drawn lines or specks, an empty slot is dashed and a fitted part is solid)."""
+(pins are counted dots, bands are drawn lines or specks, an empty place is dashed and a fitted part is solid)."""
 
 
 def outline(shape, x, y, w, h, cls):
@@ -43,11 +43,21 @@ def markings(pins, band, x, y, w, h):
     return "".join(out)
 
 
-def icon(shape, pins, band):
-    """A pile part on its own (decorative: the words are printed beside it)."""
+def icon(shape, pins, band, cls="icon"):
+    """A pile part or a slot on its own (decorative: the words are printed beside it)."""
     size = {"capsule": (52, 24), "triangle": (44, 40), "dome": (50, 32)}.get(shape, (42, 42))
-    return ('<svg class="icon" viewBox="0 0 60 52" aria-hidden="true" focusable="false">%s%s</svg>'
-            % (outline(shape, 30, 26, size[0], size[1], "body"), markings(pins, band, 30, 28 if shape in ("dome", "triangle") else 26, *size)))
+    return ('<svg class="%s" viewBox="0 0 60 52" aria-hidden="true" focusable="false">%s%s</svg>'
+            % (cls, outline(shape, 30, 26, size[0], size[1], "body"), markings(pins, band, 30, 28 if shape in ("dome", "triangle") else 26, *size)))
+
+
+def frame(job):
+    """The viewBox around every part of this machine, so small machines are drawn as large as big ones."""
+    left = min(p["x"] - p["w"] / 2 for p in job["parts"]) - 8
+    right = max(p["x"] + p["w"] / 2 for p in job["parts"]) + 8
+    top = min(p["y"] - p["h"] / 2 for p in job["parts"]) - 14
+    bottom = max(p["y"] + p["h"] / 2 for p in job["parts"]) + 6
+    width = max(right - left, 100)
+    return "%g %g %g %g" % ((left + right - width) / 2, top, width, max(bottom - top, 70))
 
 
 def drawing(job, fitted, outlines=True, label="", awake=False, newest=""):
@@ -59,6 +69,6 @@ def drawing(job, fitted, outlines=True, label="", awake=False, newest=""):
             cls = "part in" + (" newest" if p["id"] == newest else "") + (" light" if p["id"] in ("heart", "eye", "bulb", "valve", "tracker", "needle") else "")
             out.append('<g class="%s" data-part="%s">%s%s</g>' % (cls, p["id"], outline(p["shape"], *box, "body"), markings(p["pins"], p["band"], *box)))
         elif outlines:
-            out.append('<g class="part slot" data-part="%s">%s%s</g>' % (p["id"], outline(p["shape"], *box, "body"), markings(p["pins"], p["band"], *box)))
+            out.append('<g class="part slot" data-part="%s">%s</g>' % (p["id"], outline(p["shape"], *box, "body")))
     named = 'role="img" aria-label="%s"' % label if label else 'aria-hidden="true"'
-    return '<svg class="machine%s" viewBox="0 0 200 190" %s focusable="false">%s</svg>' % (" awake" if awake else "", named, "".join(out))
+    return '<svg class="machine%s" viewBox="%s" %s focusable="false">%s</svg>' % (" awake" if awake else "", frame(job), named, "".join(out))

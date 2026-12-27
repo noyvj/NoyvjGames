@@ -4,7 +4,7 @@ FRAMING = ("Salvage Yard is a made-up bench on a made-up station. Cinderby Yard,
            "none of it is advice about repairing real electronics.")
 
 HOW = (
-    "Each job is a machine in pieces. First sort the pile: a part belongs if a slot on the drawing has its shape, its number of pins and its band.",
+    "Each job is a machine in pieces. First sort the pile: a part belongs if a slot wants its shape, its number of pins and its band.",
     "Send every pile part to the tray or the scrap crate. A wrong choice is refused and you are told why.",
     "Then fit the tray parts one at a time, following the repair sheet. Undo is free, and many orders are usually allowed.",
     "Restored machines go on the shelf. Some bring a short log from their last owner.",
