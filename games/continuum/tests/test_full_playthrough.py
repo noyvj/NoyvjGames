@@ -71,13 +71,12 @@ def test_every_transition_in_one_continuous_run_with_a_save_and_reload_after_eac
         reached.append(era)
         env.advance_season(2)                          # a couple of real seasons in the new era
         season_marks.append(env.state.season)
-        before = env.state.to_dict() if hasattr(env.state, "to_dict") else None
+        before = json.dumps(env.module.get_state(), sort_keys=True)
         data = _roundtrip(env)
         assert env.state.era == era and campaign.furthest_era == era
         assert data["current_era"] == era and data["furthest_era"] == era
         assert campaign.revisiting is None
-        if before is not None:
-            assert env.state.to_dict() == before
+        assert json.dumps(env.module.get_state(), sort_keys=True) == before
     assert reached == ["tribal"] + [e for e, _ in LEGS]
     assert reached == list(sim.ERA_ORDER)[: len(reached)]
     assert season_marks == sorted(season_marks) and len(set(season_marks)) == len(season_marks)

@@ -195,10 +195,11 @@ def test_profitable_run_earned_when_final_resources_exceed_starting(game_env):
     # Whether it actually nets positive depends on the fixed event
     # schedule's damage vs. the growth income earned -- just check the
     # achievement's truth matches the actual final-vs-starting comparison.
-    if game_env.run.resources > game_env.run.starting_resources:
-        assert "profitable_run" in module.achievement_ids_earned()
-    else:
-        assert "profitable_run" not in module.achievement_ids_earned()
+    profit = game_env.run.resources > game_env.run.starting_resources
+    assert ("profitable_run" in module.achievement_ids_earned()) is profit
+    # the fixed events may not leave a profit, so also check the winning side of the line directly
+    game_env.run.resources = game_env.run.starting_resources + 1
+    assert "profitable_run" in module.achievement_ids_earned()
 
 
 def test_growth_focused_and_resilience_focused_are_mutually_exclusive_playstyles(game_env):

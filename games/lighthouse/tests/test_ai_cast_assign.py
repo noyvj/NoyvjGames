@@ -22,12 +22,13 @@ def test_mail_ship_keeps_its_name_when_assigned():
     seed = 2
     night = 10
     ships_list = ships.ships_for_night(seed, night, ships.mail_scheduled(seed, night))
+    ships_list.append({"kind": "mail", "name": "Mail boat"})  # so there is always one to claim
+    names = [ship["name"] for ship in ships_list]
     cast.assign(seed, night, ships_list)
-    for ship in ships_list:
-        if ship.get("who") and ship["kind"] == "mail":
-            sailor = lore.SAILORS[ship["who"]]
-            if sailor["ship"]:
-                assert ship["name"] == sailor["ship"]
+    mail = [(name, ship) for name, ship in zip(names, ships_list) if ship["kind"] == "mail" and ship.get("who")]
+    assert mail
+    for name, ship in mail:  # a sailor with a boat of their own renames it; one without keeps the ship's name
+        assert ship["name"] == (lore.SAILORS[ship["who"]]["ship"] or name)
 
 
 def test_night_one_with_seed_three_assigns_nobody():

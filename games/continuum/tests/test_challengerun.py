@@ -71,12 +71,20 @@ def test_no_code_decodes_outside_the_ranges():
     # every 9-character body either fails or yields a config inside the ranges
     import random
     rng = random.Random(7)
+    used = sum(bits for _name, bits in cr._BITS) + cr._HARD_BIT + cr._MOD_BITS
+    decoded = 0
     for _ in range(300):
-        body = "".join(rng.choice(cr.ALPHABET) for _ in range(9))
+        data = rng.getrandbits(used)  # any field values, with the right check digits, so the range check is reached
+        value = (data << cr._CHECK_BITS) | cr._checksum(data)
+        body = "".join(cr.ALPHABET[(value >> (5 * i)) & 31] for i in reversed(range(cr._CODE_CHARS)))
         cfg, error = cr.decode(body)
-        if cfg is not None:
-            for name, (low, high, _step) in cr.RANGES.items():
-                assert low <= cfg[name] <= high
+        if cfg is None:
+            assert error
+            continue
+        decoded += 1
+        for name, (low, high, _step) in cr.RANGES.items():
+            assert low <= cfg[name] <= high
+    assert decoded
 
 
 def test_distinct_setups_get_distinct_codes():

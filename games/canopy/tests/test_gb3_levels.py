@@ -362,6 +362,7 @@ def test_loading_merges_progress_instead_of_losing_it(game_env):
     {"done": ["wren_hollow"], "best": {"fern_glade": {"value": 3}}},
     {"done": ["wren_hollow"], "best": [1, 2]},
     {"done": ["wren_hollow"], "best": {"wren_hollow": {"value": float("inf")}}},
+    {"done": ["wren_hollow"], "best": {"wren_hollow": {"value": 3, "text": "3 plots", "junk": [1]}}},
 ])
 def test_garbage_levels_values_never_break_a_load(game_env, garbage):
     m = game_env.module

@@ -61,6 +61,8 @@ def test_a_field_only_the_page_reads_cannot_leave_a_half_drawn_run(game_env):
         game_env.module.load_state(broken)
     except (TypeError, AttributeError, ValueError, KeyError):
         assert game_env.run is run and game_env.module.get_state() == before
+    else:  # accepted: the whole run loaded, not half of it
+        assert game_env.module.get_state()["event_log"] == broken["event_log"]
 
 
 def test_whole_numbers_written_as_floats_and_an_entry_without_a_severity_still_load(game_env):

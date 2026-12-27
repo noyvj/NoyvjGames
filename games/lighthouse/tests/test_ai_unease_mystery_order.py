@@ -22,12 +22,8 @@ def test_mystery_order_is_sorted_by_first_window_start():
 
 
 def test_mystery_order_handles_overlapping_windows_stably():
-    """If two mysteries start on the same night, their relative order is deterministic."""
+    """If two mysteries start on the same night, they keep the order they are written in."""
     order = unease.mystery_order()
-    starts = [mysteries.MYSTERIES[m]["beats"][0]["window"][0] for m in order]
-    if len(set(starts)) < len(starts):
-        # There are ties; verify they appear consecutively and deterministically
-        for i in range(len(order) - 1):
-            if starts[i] == starts[i + 1]:
-                assert order[i] in mysteries.MYSTERIES
-                assert order[i + 1] in mysteries.MYSTERIES
+    written = list(mysteries.MYSTERIES)
+    keys = [(mysteries.MYSTERIES[m]["beats"][0]["window"][0], written.index(m)) for m in order]
+    assert keys == sorted(keys)

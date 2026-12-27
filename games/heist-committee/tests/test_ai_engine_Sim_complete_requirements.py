@@ -34,8 +34,13 @@ def test_complete_requirements_marks_done_and_grabbed():
     assert req["id"] in sim.done
     assert sim.done[req["id"]] == slot["end"]
     assert "_outcome_" + req["id"] in sim.done
-    if req.get("value", 0) > 0:
-        assert sim.done.get("_grabbed") is True
+    assert "_grabbed" not in sim.done  # the first step is worth nothing
+
+    paid = next(r for r in c.targets[target_id]["requirements"] if r.get("value", 0) > 0 and r.get("needs_done") == [req["id"]])
+    beat = paid["window"][1] - 1
+    sim.complete_requirements({"action": {"id": paid["actions"][0], "name": "Test Action"}, "start": beat, "end": beat,
+                               "lane": 0}, beat, "success")
+    assert paid["id"] in sim.done and sim.done.get("_grabbed") is True
 
 
 def test_complete_requirements_respects_dependencies():
