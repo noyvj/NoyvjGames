@@ -9,3 +9,11 @@
 .pw-hub button.pw-quiet { background: transparent; color: inherit; }
 html[data-theme="light"] .pw-hub button { background: #e7ecfb; color: #1b2033; border-color: rgba(70, 95, 170, 0.45); }
 html[data-theme="light"] .pw-hub button.pw-quiet { background: transparent; }
+.pw-head { display: flex; gap: 0.5rem; align-items: center; justify-content: space-between; }
+.pw-head h2 { font-size: 1.05rem; margin: 0.6rem 0 0.2rem; }
+.pw-note { margin: 0 0 0.4rem; font-size: 0.85rem; }
+.pw-row { display: flex; gap: 0.5rem; margin: 0; padding: 0 0 0.4rem; list-style: none; overflow-x: auto; }
+.pw-row li { flex: none; }
+.pw-row a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.8rem; border-radius: 999px;
+  border: 1px solid rgba(140, 160, 255, 0.45); color: inherit; text-decoration: none; }
+.pw-row a:hover { border-style: dashed; }

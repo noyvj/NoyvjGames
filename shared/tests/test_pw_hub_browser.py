@@ -21,3 +21,15 @@ def test_greeting_shows_and_can_be_turned_off(harness):
 def test_the_strip_fits_a_phone(harness):
     h = open_hub(harness, size=(360, 740))
     assert overflow(h.page) <= 0
+
+
+def test_low_energy_shelf_lists_calm_games_and_hides(harness):
+    h = open_hub(harness)
+    links = h.page.eval_on_selector_all("#pw-hub .pw-shelf a", "els => els.map(a => a.getAttribute('href'))")
+    calm = h.page.evaluate("NoyvjCalm.CALM_GAMES")
+    assert len(links) >= 10 and all(href.split('/')[1] in calm for href in links)
+    h.page.click("#pw-hub .pw-shelf .pw-quiet")
+    assert h.page.query_selector("#pw-hub .pw-shelf") is None
+    h.page.reload()
+    h.page.wait_for_selector("#pw-greeting-text")
+    assert h.page.query_selector("#pw-hub .pw-shelf") is None
