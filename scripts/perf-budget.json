@@ -199,6 +199,12 @@
    "pyodide_ms": 3726,
    "total_kb": 6144.7
   },
+  "mine-assay": {
+   "first_interactive_ms": 3688,
+   "own_kb": 699.8,
+   "pyodide_ms": 3671,
+   "total_kb": 6140.2
+  },
   "mine-cart": {
    "first_interactive_ms": 3899,
    "own_kb": 703.3,
