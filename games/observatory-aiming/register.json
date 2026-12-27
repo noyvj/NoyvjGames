@@ -1,0 +1,145 @@
+{
+  "name": "Dish Track",
+  "working_title": true,
+  "blurb": "Plan the tower dish's turns, one a beat, so that it is pointing at the moving source on every listening beat. 20 passes, nothing timed. Working title.",
+  "tags": [
+    "puzzle",
+    "quick"
+  ],
+  "tag_labels": [
+    "Puzzle",
+    "Quick"
+  ],
+  "glow": "#d3b3ff",
+  "bg": [
+    "#161022",
+    "#080510"
+  ],
+  "status": "All folder milestones complete: plan a dish's turns to meet moving sources on listening beats, with cable limits, a ridge and two sources (20 passes, each proved possible with its fewest motor turns, a suggestion ladder, undo, achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "show"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    },
+    {
+      "action": "level",
+      "id": "a1"
+    },
+    {
+      "action": "level",
+      "id": "b2"
+    },
+    {
+      "action": "level",
+      "id": "d5"
+    },
+    {
+      "action": "move",
+      "do": "turn",
+      "way": "L"
+    },
+    {
+      "action": "move",
+      "do": "turn",
+      "way": "R"
+    },
+    {
+      "action": "move",
+      "do": "turn",
+      "way": "U"
+    },
+    {
+      "action": "move",
+      "do": "turn",
+      "way": "D"
+    },
+    {
+      "action": "move",
+      "do": "turn",
+      "way": "H"
+    },
+    {
+      "action": "move",
+      "do": "turn",
+      "way": "L"
+    },
+    {
+      "action": "move",
+      "do": "turn",
+      "way": "R"
+    },
+    {
+      "action": "move",
+      "do": "turn",
+      "way": "U"
+    },
+    {
+      "action": "move",
+      "do": "turn",
+      "way": "D"
+    },
+    {
+      "action": "move",
+      "do": "turn",
+      "way": "H"
+    },
+    {
+      "action": "move",
+      "do": "turn",
+      "way": "L"
+    },
+    {
+      "action": "move",
+      "do": "turn",
+      "way": "R"
+    },
+    {
+      "action": "move",
+      "do": "turn",
+      "way": "U"
+    },
+    {
+      "action": "move",
+      "do": "turn",
+      "way": "D"
+    },
+    {
+      "action": "move",
+      "do": "turn",
+      "way": "H"
+    },
+    {
+      "action": "move",
+      "do": "cut",
+      "beat": 0
+    },
+    {
+      "action": "move",
+      "do": "cut",
+      "beat": 2
+    }
+  ],
+  "smoke_steps": 300
+}

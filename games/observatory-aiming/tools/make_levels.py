@@ -1,0 +1,114 @@
+"""Write levels.py: seeded source tracks and listening beats, kept when the pass is possible, "chase the source" does not already do it, and each
+new rule (cable, ridge) really changes the plan. Run from the game folder: python3 tools/make_levels.py."""
+
+import json
+import random
+import sys
+from pathlib import Path
+
+GAME = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(GAME))
+import dish  # noqa: E402
+
+# (title, blurb, settings, [(id, name, note)])
+CHAPTERS = [
+    ("First watch", "One source, and nothing in the way.", {"beats": 8, "stars": 3, "sources": 1},
+     [("a1", "Balloon over the Mill", "It rides low and slow."), ("a2", "Evening Kite", "Someone's paper kite, with a bell."),
+      ("a3", "The Lantern Barge", "A light drifting on the wind."), ("a4", "Goose Beacon", "A small ring on a goose's leg."),
+      ("a5", "Frost Balloon", "It sings when it is cold.")]),
+    ("Tangled cable", "The dish cannot wind round for ever.", {"beats": 10, "stars": 4, "sources": 1, "cable": 3},
+     [("b1", "Long Way Round", "It crosses the north sky."), ("b2", "The Carousel", "It goes round and round."),
+      ("b3", "Weather Star", "A slow light with a weather song."), ("b4", "Old Satellite", "A tired voice in high orbit."),
+      ("b5", "Spindle", "It turns as it travels.")]),
+    ("Behind the ridge", "A dark ridge hides part of the sky.", {"beats": 10, "stars": 4, "sources": 1, "ridge": 7},
+     [("c1", "Over the Ridge", "Listen when it peeps out."), ("c2", "Notch Gap", "A narrow gap in the hills."),
+      ("c3", "The Shy Light", "It hides more than it shows."), ("c4", "Cliff Bell", "It rings below the skyline."),
+      ("c5", "Hollow Sky", "The ridge takes half the view.")]),
+    ("Two voices", "Two sources take turns. Cable and ridge as well.", {"beats": 12, "stars": 5, "sources": 2, "cable": 4, "ridge": 4},
+     [("d1", "Duet", "A call and an answer."), ("d2", "The Sisters", "Two lights, never far apart for long."),
+      ("d3", "Crossed Paths", "They swap sides of the sky."), ("d4", "Argument", "They never speak at once."),
+      ("d5", "Last Watch", "Both of them say goodnight.")]),
+]
+
+
+def track(rng, beats):
+    around, height = rng.randrange(8), rng.randrange(4)
+    drift, rise = rng.choice([-1, 1]), rng.choice([-1, 0, 1])
+    out = []
+    for _ in range(beats):
+        if rng.random() < 0.2:
+            drift = rng.choice([-1, 0, 1])
+        if rng.random() < 0.25:
+            rise = rng.choice([-1, 0, 1])
+        around = (around + drift) % 8
+        height = max(0, min(3, height + rise))
+        out.append([around, height])
+    return out
+
+
+def chase(level):
+    """The plan of someone who only ever steps towards the next star's source as it is now. Returns None when it misses."""
+    state, plan = dish.start_state(level), ""
+    for beat in range(1, dish.beats(level) + 1):
+        ahead = next(b for b in range(beat, dish.beats(level) + 1) if str(b) in level["windows"])
+        spot = level["tracks"][level["windows"][str(ahead)]][beat - 1]
+        right = (spot[0] - state[0]) % 8
+        ways = (["R"] if 0 < right <= 4 else ["L"] if right else []) + (["U"] if spot[1] > state[1] else ["D"] if spot[1] < state[1] else []) + ["H"]
+        for way in ways:
+            after = dish.step(level, state, way)
+            if not isinstance(after, str):
+                state, plan = after, plan + way
+                break
+        if not dish.caught(level, state, beat):
+            return None
+    return plan
+
+
+def make(rng, cfg):
+    beats = cfg["beats"]
+    while True:
+        tracks = [track(rng, beats) for _ in range(cfg["sources"])]
+        stars = sorted(rng.sample(range(3, beats), cfg["stars"] - 1)) + [beats]
+        windows = {str(b): (i % cfg["sources"]) for i, b in enumerate(stars)}
+        level = {"tracks": tracks, "windows": windows, "start": [rng.randrange(8), rng.randrange(4)]}
+        if "cable" in cfg:
+            level["cable"] = cfg["cable"]
+        if "ridge" in cfg:
+            cells = [[a, h] for a in range(8) for h in (0, 1) if [a, h] != level["start"]]
+            level["ridge"] = sorted(rng.sample(cells, cfg["ridge"]))
+            if any(list(tracks[w][int(b) - 1]) in level["ridge"] for b, w in windows.items()):
+                continue
+        plan = dish.best(level)
+        if plan is None or dish.turns(plan) < beats // 2:
+            continue
+        quick = chase(level)
+        if quick is not None and dish.turns(quick) <= dish.turns(plan):
+            continue
+        rules = [k for k in ("cable", "ridge") if k in cfg]
+        changed = 0
+        for rule in rules:
+            free = dish.best({k: v for k, v in level.items() if k != rule})
+            if free is not None and dish.turns(free) < dish.turns(plan):
+                changed += 1
+        if rules and not changed:
+            continue
+        level.update({"answer": plan, "par": dish.turns(plan)})
+        return level
+
+
+def main():
+    lines = ['"""Generated by tools/make_levels.py. Edit the generator, not this file."""', "", "CHAPTERS = ["]
+    for ci, (title, blurb, cfg, names) in enumerate(CHAPTERS):
+        lines.append('    {"title": %s, "blurb": %s, "levels": [' % (json.dumps(title), json.dumps(blurb)))
+        for li, (lid, name, note) in enumerate(names):
+            level = make(random.Random(4400 + ci * 100 + li), cfg)
+            level = dict({"id": lid, "name": name, "note": note, "reward": name + " tape"}, **level)
+            lines.append("        " + repr(level) + ",")
+            print(lid, level["par"], level["answer"], file=sys.stderr)
+        lines.append("    ]},")
+    lines.append("]")
+    (GAME / "levels.py").write_text("\n".join(lines) + "\n")
+
+
+if __name__ == "__main__":
+    main()

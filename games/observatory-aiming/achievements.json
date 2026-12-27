@@ -1,0 +1,65 @@
+{
+  "game": "observatory-aiming",
+  "achievements": [
+    {
+      "id": "first_solve",
+      "label": "First Contact",
+      "description": "Solve your first pass."
+    },
+    {
+      "id": "five_solves",
+      "label": "Five Clean Passes",
+      "description": "Solve 5 passes."
+    },
+    {
+      "id": "one_chapter",
+      "label": "A Whole Watch",
+      "description": "Solve every pass in one chapter."
+    },
+    {
+      "id": "half_way",
+      "label": "Halfway across the Sky",
+      "description": "Solve 10 passes."
+    },
+    {
+      "id": "all_solved",
+      "label": "Keeper of the Dish",
+      "description": "Solve all 20 passes."
+    },
+    {
+      "id": "own_hands",
+      "label": "Steady Hand",
+      "description": "Solve 5 passes without opening a suggestion."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Sighting",
+      "description": "Open all three suggestion steps on one pass."
+    },
+    {
+      "id": "best_one",
+      "label": "Quiet Motor",
+      "description": "Solve one pass with the fewest motor turns."
+    },
+    {
+      "id": "best_ten",
+      "label": "Cool Bearings",
+      "description": "Solve 10 passes with the fewest motor turns."
+    },
+    {
+      "id": "best_all",
+      "label": "Not One Wasted Turn",
+      "description": "Solve every pass with the fewest motor turns."
+    },
+    {
+      "id": "every_chapter",
+      "label": "Every Watch Kept",
+      "description": "Catch a pass in every watch."
+    },
+    {
+      "id": "two_chapters",
+      "label": "Two Full Watches",
+      "description": "Catch every pass in two watches."
+    }
+  ]
+}
