@@ -22,7 +22,7 @@ ABOUT = {
         "Light comes through the window on the left. Every bundle between a hook and the window shades it by the shade it casts.",
         "Air rises from the vent in the floor. Every bundle hung below a hook takes away the air it blocks.",
         "Each empty hook shows the light and air it would get right now. A herb is content when its light is inside its range and its air is enough.",
-        "Some herbs smell strong and may not hang beside another strong one. A beam hook cannot be used.",
+        "Some herbs smell strong and may not hang next to another strong one, above, below or to either side. A beam hook cannot be used.",
         "Keys: arrows move across the hooks, U undoes, C clears, N goes to the next loft, H asks for a suggestion.",
     ],
     "pledge": ["Nothing is timed.", "Nothing is lost: undo and clear are free.", "No luck: every loft is proved to have a content arrangement.",
@@ -84,8 +84,17 @@ def clean(level, data):
     return {"at": list(data["at"])}
 
 
+def _goal(level, at):
+    """The content loft that keeps the most bundles where they hang: there can be more than one, and the stored one is preferred."""
+    goal = level["answer"]
+    if all(s is None or s == goal[i] for i, s in enumerate(at)):
+        return goal
+    every = loft.solutions(level, cap=200) or [goal]
+    return max(every, key=lambda g: (sum(s == g[i] for i, s in enumerate(at)), g == goal))
+
+
 def answer(level, work):
-    return {"at": list(level["answer"])}
+    return {"at": list(_goal(level, work["at"]))}
 
 
 def where(level, spot):
@@ -110,7 +119,8 @@ def status(level, work):
 
 
 def hint(level, work):
-    goal, at, herbs = level["answer"], work["at"], level["herbs"]
+    at, herbs = work["at"], level["herbs"]
+    goal = _goal(level, at)
     wrong = [i for i in range(len(herbs)) if at[i] != goal[i]] or [0]
     i = max(wrong, key=lambda j: (herbs[j]["shade"] + herbs[j]["bulk"], herbs[j]["air"]))
     picky = min(range(len(herbs)), key=lambda j: (herbs[j]["light"][1] - herbs[j]["light"][0], -herbs[j]["air"], j))

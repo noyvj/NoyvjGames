@@ -258,22 +258,22 @@ def hint(level, work):
                                  (turn, "" if turn == 1 else "s"), _where(pour), "".join(", vent at %s" % _where(v) for v in vents))
     mine = holes_of(work)
     wrong = sorted(mine - {pour, *vents})
+    missing = [p for p in [pour, *vents] if p not in mine]
     marks = {}
     if work["turn"] != turn:
-        words = "Try the mould another way up: turn it until it has made %d quarter turn%s." % (turn, "" if turn == 1 else "s")
+        more = (turn - work["turn"]) % 4
+        words = "Try the mould another way up: turn it %d more quarter turn%s." % (more, "" if more == 1 else "s")
         marks = {"turn": True}
     elif wrong:
         words, marks = "Fill in the hole at %s." % _where(wrong[0]), {"cell": list(wrong[0])}
-    elif work["pour"] != list(pour) and pour in mine:
+    elif work["pour"] is None and pour in mine:
         words, marks = "Fill in the vent at %s and drill the pour hole there." % _where(pour), {"cell": list(pour)}
     elif work["pour"] is None:
         words, marks = "Drill the pour hole at %s." % _where(pour), {"cell": list(pour)}
+    elif missing:                     # once there is a pour hole, any further hole lets air out the same way
+        words, marks = "Vent at %s." % _where(missing[0]), {"cell": list(missing[0])}
     else:
-        left = [v for v in vents if v not in mine]
-        if left:
-            words, marks = "Vent at %s." % _where(left[0]), {"cell": list(left[0])}
-        else:
-            words = "The holes are right. Cast it."
+        words = "The holes are right. Cast it."
     return {"nudge": nudge, "hint": words, "answer": plan, "marks": marks}
 
 

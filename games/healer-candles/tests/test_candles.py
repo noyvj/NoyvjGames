@@ -46,3 +46,8 @@ def test_lighting_putting_out_and_neighbours():
     assert rules.clean(evening, {"lit": [1, 1]}) is None and rules.clean(evening, {"lit": [7]}) is None
     ring = {"candles": [{"name": "a", "height": 1}] * 5, "ring": True}
     assert customs.beside(ring, 0, 4) and not customs.beside(dict(ring, ring=False), 0, 4)
+
+
+def test_the_suggestion_counts_one_candle_in_the_singular():
+    level = rules.CHAPTERS[0]["levels"][0]
+    assert rules.hint(level, {"lit": level["answer"][:1]})["hint"].startswith("Your first candle is right.")

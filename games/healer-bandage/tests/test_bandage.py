@@ -56,3 +56,23 @@ def test_wrapping_unwinding_and_the_rules():
         assert rules.move(limb, two if bad["do"] != "tap" or bad.get("cell") != 5 else work, bad)[0] is None, bad
     assert rules.move(limb, two, {"do": "tap", "cell": 2})[0] is None
     assert rules.clean(limb, {"path": [1]}) is None and rules.clean(limb, {"path": [0, 5]}) is None and rules.clean(limb, {"path": [0, 1, 0]}) is None
+
+
+def test_the_suggestion_keeps_any_fewest_turn_wrap_and_not_only_the_stored_one():
+    seen = 0
+    for chapter in rules.CHAPTERS:
+        for level in chapter["levels"]:
+            for other in wrap.solutions(level):
+                if wrap.turns(other) != level["par"] or other == level["answer"]:
+                    continue
+                seen += 1
+                half = {"path": other[:len(other) // 2 + 2]}
+                told = rules.hint(level, half)
+                assert "unwind" not in told["hint"], (level["id"], told["hint"])
+                assert rules.answer(level, half)["path"][:len(half["path"])] == half["path"]
+    assert seen, "no level has a second best wrap, so this proves nothing"
+
+
+def test_the_suggestion_counts_one_square_in_the_singular():
+    level = rules.CHAPTERS[0]["levels"][0]
+    assert rules.hint(level, rules.start(level))["hint"].startswith("Your first square follows a best wrap.")

@@ -44,3 +44,26 @@ def test_shade_air_strong_smells_and_moves():
                 {"do": "place", "item": 1, "spot": True}, {"do": "lift", "item": 1}, {"do": "swing", "item": 0, "spot": 1}):
         assert rules.move(level, hung, bad)[0] is None, bad
     assert rules.clean(level, {"at": [0, 0]}) is None and rules.clean(level, {"at": [3, None]}) is None
+
+
+def test_the_suggestion_keeps_a_content_arrangement_other_than_the_stored_one():
+    seen = 0
+    for chapter in rules.CHAPTERS:
+        for level in chapter["levels"]:
+            for other in loft.solutions(level, cap=50):
+                if other == level["answer"]:
+                    continue
+                seen += 1
+                half = {"at": [other[0]] + other[1:-1] + [None]}
+                agreeing = rules.answer(level, half)["at"]
+                assert all(s is None or s == agreeing[i] for i, s in enumerate(half["at"])), (level["id"], other)
+                told = rules.hint(level, half)["marks"]
+                assert half["at"][told["item"]] != told["spot"]
+    assert seen, "no loft has a second arrangement, so this proves nothing"
+
+
+def test_the_how_to_text_says_strong_herbs_clash_above_and_below_too():
+    level = {"rows": 2, "cols": 1, "window": [3, 3], "vent": [3], "herbs": [
+        {"name": n, "light": [0, 3], "air": 0, "shade": 0, "bulk": 0, "strong": True} for n in ("a", "b")]}
+    assert "smells too strong beside another strong herb" in loft.troubles(level, [0, 1], 0)
+    assert any("above, below" in line for line in rules.ABOUT["how"])

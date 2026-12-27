@@ -127,10 +127,15 @@ def hint(level, work):
     s = min(seen, key=lambda x: (sum(x in a["signs"] for a in ails), x))
     causes = [a["name"] for a in ails if s in a["signs"]]
     nudge = "Start with the rarest sign they show: %s. Only %s can cause it." % (level["signs"][s], " and ".join(causes))
-    missing = [i for i in goal if work["marks"][i] != HAVE] or goal
-    i = missing[0]
-    return {"nudge": nudge, "hint": "%s is part of the answer." % ails[i]["name"].capitalize(),
-            "answer": "They have %s." % " and ".join(ails[j]["name"] for j in goal), "marks": {"item": i}}
+    missing = [i for i in goal if work["marks"][i] != HAVE]
+    extra = [i for i in picked(work) if i not in goal]
+    if missing:
+        words, marks = "%s is part of the answer." % ails[missing[0]]["name"].capitalize(), {"item": missing[0]}
+    elif extra:
+        words, marks = "%s is not part of the answer." % ails[extra[0]]["name"].capitalize(), {"item": extra[0]}
+    else:
+        words, marks = "Your marks are right. Press Tell the visitor.", {}
+    return {"nudge": nudge, "hint": words, "answer": "They have %s." % " and ".join(ails[j]["name"] for j in goal), "marks": marks}
 
 
 def board(level, work, marks):

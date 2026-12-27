@@ -40,3 +40,9 @@ def test_either_order_and_refusals():
     assert moved["who"] == [None, None, None, 1] and work["who"][0] is None
     for bad in ({"do": "put", "speaker": 9, "remark": 0}, {"do": "put", "speaker": 0, "remark": True}, {"do": "lift", "remark": 1}, {"do": "x", "remark": 0}):
         assert rules.move(first, one, bad)[0] is None, bad
+
+
+def test_the_how_to_text_says_a_mealtime_is_not_food_as_the_engine_reads_it():
+    assert "food" not in talk.features("I mended four nets before breakfast.")
+    assert "food" not in talk.features("Will it rain before supper, do you think?")
+    assert any("breakfast or supper" in line and "not" in line for line in rules.ABOUT["how"])

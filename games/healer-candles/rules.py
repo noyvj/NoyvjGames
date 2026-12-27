@@ -95,7 +95,7 @@ def hint(level, work):
     nudge = ("Start with the custom that pins the most down: " + customs.words(level, pins[0])) if pins else \
         "Ask which candles cannot be first: anything that has to follow another is out."
     step = goal[min(same, len(goal) - 1)]
-    lead = "Your first %d are right. " % same if same else "Nothing to keep yet. "
+    lead = "Your first %s right. " % ("candle is" if same == 1 else "%d are" % same) if same else "Nothing to keep yet. "
     if same < len(lit):
         lead += "Put out the %s candle and those after it. " % candles[lit[same]]["name"]
     return {"nudge": nudge, "hint": lead + "Candle number %d in the evening is the %s one." % (same + 1, candles[step]["name"]),
