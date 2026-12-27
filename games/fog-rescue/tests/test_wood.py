@@ -101,8 +101,9 @@ def test_the_flame_only_jumps_as_far_as_its_reach():
 
 def test_a_walk_is_the_same_every_time():
     rows = ["o.f.*", "#x..l", "@.#.H", "t...*"]
-    one = make(rows, names=("mags",))
-    two = make(rows, names=("mags",))
+    one = make(rows, reach=6, names=("mags",))  # reach 4 leaves the flame nowhere to go on this board
+    two = make(rows, reach=6, names=("mags",))
     state = one.first_state()
+    assert one.links[state[0]]
     for n in one.links[state[0]]:
         assert one.light(state, n) == two.light(state, n)

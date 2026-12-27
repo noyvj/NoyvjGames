@@ -42,13 +42,11 @@ def test_queue_partial_shelf_respects_chapter_gating():
 def test_queue_done_goals_appear_at_end():
     """All completed goals must be appended after pending ones."""
     full_shelf = {r.id: 1 for r in reactions.ALL}
-    q = goals.queue(full_shelf, len(reactions.BENCH_ELEMENTS), 2000)
+    q = goals.queue(full_shelf, 0, 0)  # every shelf goal met, no tile lit and no dial turned
     done_indices = [i for i, g in enumerate(q) if g["done"]]
     todo_indices = [i for i, g in enumerate(q) if not g["done"]]
-    if todo_indices:
-        assert min(done_indices) > max(todo_indices)
-    else:
-        assert len(q) == len(done_indices)
+    assert done_indices and todo_indices
+    assert min(done_indices) > max(todo_indices)
 
 
 def test_queue_handles_negative_values_gracefully():

@@ -38,10 +38,9 @@ def test_brief_handles_bench_with_no_decoys_and_singular_sensor():
 
 def test_brief_handles_multiple_decoys():
     """brief on a bench with multiple decoys should use plural 'decoys'."""
-    bench = benches.BY_ID["c4-3"]
-    text = trace_text.brief(bench)
-    if len(bench.board.decoys) > 1:
-        assert "decoys" in text
+    bench = benches.BY_ID["c4-8"]
+    assert len(bench.board.decoys) > 1
+    assert "decoys" in trace_text.brief(bench)
 
 
 def test_emitter_lines_handles_empty_emitter_list():

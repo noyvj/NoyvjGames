@@ -234,6 +234,11 @@ def test_a_full_board_chain_resolves_quickly():
 def test_there_is_always_a_legal_move_from_any_reachable_state():
     """Fuzz: random play with unlimited crates never leaves the player without a move, and a jammed board
     (full, no merge) is always cleared by one Sell or Broom."""
+    jammed = Board(3, 3)  # random play below rarely fills a board with nothing to merge, so build one
+    jammed.cells[:9] = [("textiles", 5)] * 9
+    assert not jammed.can_progress() and jammed.has_legal_move()
+    jammed.sell(4)
+    assert jammed.count() == 8 and jammed.can_progress()
     rng = random.Random(2024)
     for run in range(40):
         b = Board(rng.choice([3, 4, 5, 6]), rng.choice([3, 4, 5, 6]), rng.random() < 0.3)

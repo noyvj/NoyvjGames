@@ -82,11 +82,14 @@ def test_locks_stay_while_you_visit_other_rooms_are_never_saved_and_undo_release
     call(action="pick", board=boards.ORDER[1])
     v = call(action="pick", board=board.id)
     assert [ln["locked"] for ln in v["board"]["lines"] if ln["c"] == letter] == [True]
-    v = call(action="undo") if v["can_undo"] else None
-    if v:
-        assert game.game.draw.locked == set()
     saved = game.get_state()
     game.game.load(saved)
+    assert game.game.draw.locked == set()
+    # A newly opened room has nothing to undo, so undo is checked on a line drawn and locked just now.
+    board, letter, _path = _fresh_with_first_line()
+    call(action="lock", line=letter)
+    assert game.game.draw.locked == {letter}
+    call(action="undo")
     assert game.game.draw.locked == set()
 
 

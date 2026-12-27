@@ -5,20 +5,16 @@ import state
 
 
 def test_allowed_for_sandbox_returns_all_chips():
-    """Sandbox should allow every chip type defined in the registry."""
-    allowed = state.allowed_for(state.SANDBOX, [])
-    assert isinstance(allowed, list)
+    """With every level solved the sandbox offers every chip a level hands out, all of them known parts."""
+    allowed = state.allowed_for(state.SANDBOX, [lv["id"] for lv in levels.LEVELS])
+    assert allowed == [lv["unlock"] for lv in levels.LEVELS if lv["unlock"]] and allowed
     for chip_type in allowed:
         assert chip_type in levels.REGISTRY
 
 
 def test_allowed_for_normal_level_no_progress():
-    """A level with no solved predecessors returns its initial allowed chips (may be empty for early levels)."""
-    level_id = levels.LEVELS[0]["id"]
-    allowed = state.allowed_for(level_id, [])
-    assert isinstance(allowed, list)
-    for chip_type in allowed:
-        assert chip_type in levels.REGISTRY
+    """With nothing solved, no chip has been unlocked yet."""
+    assert state.allowed_for(levels.LEVELS[0]["id"], []) == []
 
 
 def test_allowed_for_normal_level_with_progress():

@@ -43,9 +43,7 @@ def test_all_kits_with_zero_limit():
     """all_kits with limit=0 should only check the empty bag and return a list of tuples."""
     case = cw.Case(progress.DATA["1-1"])
     kits = solver.all_kits(case, limit=0)
-    assert isinstance(kits, list)
-    for k in kits:
-        assert len(k) == 0
+    assert kits == []  # an empty bag can solve no case
 
 
 def test_next_action_returns_none_when_solved():

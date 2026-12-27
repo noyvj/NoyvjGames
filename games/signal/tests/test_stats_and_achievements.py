@@ -151,14 +151,19 @@ def test_month_on_air_after_thirty_days(g):
 
 
 def test_overlap_and_silent_night(g):
-    g.call("boot")
     board = g.m.board_for("easy")
-    truth = g.truth()
-    # an "overlap" reading is one a single transmitter (max = radius) cannot give
-    stacked = [c for c in range(81) if g.m.reading_at(board, truth, c) > board.radius]
-    if stacked:
-        g.call("ping", r=stacked[0] // 9, c=stacked[0] % 9)
-        assert "overlap" in earned(g)
+    # an "overlap" reading is one a single transmitter (max = radius) cannot give; not every day has one
+    for offset in range(30):
+        day = g.set_day(offset)
+        g.call("boot")
+        g.call("open", date=day, mode="easy")
+        truth = g.truth()
+        stacked = [c for c in range(81) if g.m.reading_at(board, truth, c) > board.radius]
+        if stacked:
+            break
+    assert stacked, "no day in a month has two fields overlapping"
+    g.call("ping", r=stacked[0] // 9, c=stacked[0] % 9)
+    assert "overlap" in earned(g)
     zeros = [c for c in range(81) if g.m.reading_at(board, truth, c) == 0][:3]
     for c in zeros:
         g.call("ping", r=c // 9, c=c % 9)
