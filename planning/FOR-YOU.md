@@ -717,3 +717,11 @@ Recommended: no, let it scroll away, so the puzzle gets the whole screen.
 
 Recommended: yes, together with the Pepys and Tordesillas text, looking hardest at claims that rest on magazine sources. The claims are saved snapshots dated 27 December 2026, not live reads.
 
+### HQ10. Each site update makes a returning visitor's browser download the whole offline copy again (about 9 MB). Should it fetch only the files that changed?
+
+Recommended: yes. It is just as fresh and uses far less data. A test currently requires the full download, so I would change that test.
+
+### HQ11. The live facts some games read (Wikipedia, GBIF, PubChem) are shown from the saved copy first, so they are one visit old. Should the site fetch a fresh copy first and use the saved one only offline?
+
+Recommended: yes.
+
