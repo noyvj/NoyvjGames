@@ -25,8 +25,8 @@ First pass:
 
 Second pass:
 
-- **Checks that could not fail or never ran:** seven `or True` or empty asserts, and about a dozen tests whose loop was empty, branch never taken, or which always skipped, now exercise what they name. All pass, so none hid a game bug.
-- **Stale tests:** circuit-playground, mirror-lab and robot-repair-shop still expected no play tracking. The resident catalogue and `sitemap.xml` were stale again.
+- **Checks that could not fail or never ran:** seven `or True` or empty asserts, and about fifteen tests whose loop was empty, branch never taken, or which always skipped, now exercise what they name. All pass, so none hid a game bug.
+- **Stale tests:** circuit-playground, mirror-lab, robot-repair-shop and zero-g-shift still expected no play tracking. The resident catalogue and `sitemap.xml` were stale again.
 - **Bloat:** 57 identical `browser_helpers.py` files are now 8-line shims over `shared/tests/game_browser.py` (about 3,900 lines gone); unused imports removed.
 - **Running tests:** new `python3 scripts/run-tests.py` runs suites side by side (`--no-browser`, `-j`, suite names); README explains it.
 - **New test:** the oral exam guide is checked for drift.
@@ -34,9 +34,9 @@ Second pass:
 
 ## Test run times (QA-4)
 
-Measured on a busy machine (load 15 to 30), three suites at once, so read them as ranking, not absolute. Slowest: champ-de-mots 22 min, `shared/tests` 21 min, canopy 17, grid 15, dead-reckoning 14, loop 12, chronicle 11. Each browser test boots Pyodide again (4 to 5 s of CPU; serving it from cache does not help). Bytecode caching made no difference. The real shortcuts are `run-tests.py --no-browser` while working and the full run before a merge. Sharing one booted page between tests would be faster but lets tests leak state into each other, so it was not done.
+Measured on a busy machine (load 15 to 30), three suites at once, so read them as ranking, not absolute. All 66 game and script suites ran; their times add up to 4.3 hours. Slowest: champ-de-mots 22 min, `shared/tests` 21 min, canopy 17, grid 15, dead-reckoning 14, loop and tide 12, chronicle 11. Each browser test boots Pyodide again (4 to 5 s of CPU; serving it from cache does not help). Bytecode caching made no difference. The real shortcuts are `run-tests.py --no-browser` while working and the full run before a merge. Sharing one booted page between tests would be faster but lets tests leak state into each other, so it was not done.
 
-Seen failing only under load, each passing when run alone (not loosened): canopy `test_big_forest_gets_thumb_sized_plots_that_zoom_and_pan`, champ-de-mots `test_the_conjugation_matrix_is_filled_checked_and_finished_on_a_phone`, dead-reckoning `test_charts_saved_for_offline_open_with_no_network`, shared `test_fits_a_phone_without_sideways_scroll` (time picker button height).
+Seen failing only under load, each passing when run alone (not loosened): canopy `test_big_forest_gets_thumb_sized_plots_that_zoom_and_pan`, champ-de-mots `test_the_conjugation_matrix_is_filled_checked_and_finished_on_a_phone`, dead-reckoning `test_charts_saved_for_offline_open_with_no_network`, overclock `test_dragging_a_module_shows_the_effects_and_swaps`, shared `test_fits_a_phone_without_sideways_scroll` (time picker button height).
 
 `games/deep-descent/tests` had no tests yet (the runner treats that as fine).
 
