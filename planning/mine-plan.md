@@ -19,3 +19,9 @@ The dream game's mine puzzles (`planning/DREAM-GAME-PLAN.md`), built as six smal
 ## Before putting them on the hub
 `python3 scripts/register_game.py mine-<name>` per game, then add to `sw.js` the shared files the script does not list: `workshop_core.py`,
 `mine_core.py`, `workshop-kit.js`, `mine-words.js`, `workshop-settings.js`, `workshop.css`.
+
+## Feel questions for the owner
+- Vein Survey's 7 by 7 faces give squares of about 42px on a 360px phone (just under the site's 44px), and its row totals are narrower still.
+- Assay Bench's balance always gives the hardest result, so it feels stubborn. Is that the right "no luck" feel, or should it have a fixed odd sample?
+- Sealed Doors opens with four lock kinds mixed in every section. Should each section (specialisation) instead keep to one kind?
+- A section's specialisation is an achievement and `rules.specialisations()` for now; the buildings will read it in the dream game.
