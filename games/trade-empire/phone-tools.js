@@ -66,7 +66,9 @@
   card.innerHTML = "<dl><div><dt>Profit per minute</dt><dd id='te-card-rate'>0</dd></div>" +
     "<div><dt>Automation slots used</dt><dd id='te-card-slots'>0 of 0</dd></div>" +
     "<div class='te-card-wide'><dt>Next colony need</dt><dd id='te-card-need'>…</dd></div></dl>";
-  if (toolbar) toolbar.after(card);
+  // Above the toolbar, not below it: on a narrow phone the toolbar alone fills most of a screen, and the shared "next up" chip and goals box arrive under
+  // it a moment later, which pushed the card off the first screen.
+  if (toolbar) toolbar.before(card);
   function figure(id, text) {
     var node = card.querySelector(id);
     if (node && node.textContent !== text) node.textContent = text;
