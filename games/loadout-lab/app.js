@@ -19,7 +19,7 @@
       });
     });
     // The save widget loads a save straight into the engine; this redraws afterwards.
-    window.loadoutLabRefresh = function () { if (A.engine) { A.knownEarned = null; A.shownChapter = null; send({ action: "open" }); } };
+    window.loadoutLabRefresh = function () { if (A.engine) { A.knownEarned = null; A.shownChapter = null; send({ action: "open" }); A.persist(); } };   // a loaded save must survive a reload
   }
 
   function clearedCount(text) {

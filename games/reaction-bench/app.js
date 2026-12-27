@@ -883,7 +883,7 @@
       askThen("reaction-bench-reset", "Start the whole bench over? Every compound on the shelf and every lit tile will be cleared.", "Clear the bench", function () { cardSymbol = null; eqSig = ""; listSig = { orders: "", shelf: "", table: "", choice: "" }; send({ action: "reset" }); });
     });
     // The save widget loads a save straight into the engine; this redraws afterwards.
-    window.reactionBenchRefresh = function () { if (engine) { knownEarned = null; eqSig = ""; listSig = { orders: "", shelf: "", table: "", choice: "" }; cardSymbol = null; send({ action: "open" }); } };
+    window.reactionBenchRefresh = function () { if (engine) { knownEarned = null; eqSig = ""; listSig = { orders: "", shelf: "", table: "", choice: "" }; cardSymbol = null; send({ action: "open" }); persist(); } };   // a loaded save must survive a reload
     document.addEventListener("keydown", onKey);
   }
 

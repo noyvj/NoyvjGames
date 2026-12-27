@@ -921,7 +921,7 @@
       askThen("picture-grid-reset", "Start the whole gallery over? Every hung picture and your tally will be taken down.", "Take it all down", function () { largeId = null; wallSig = ""; send({ action: "reset" }); });
     });
     // The save widget loads a save straight into the engine; this redraws afterwards.
-    window.pictureGridRefresh = function () { if (engine) { boardId = null; wallSig = ""; knownEarned = null; send({ action: "open" }); } };
+    window.pictureGridRefresh = function () { if (engine) { boardId = null; wallSig = ""; knownEarned = null; send({ action: "open" }); persist(); } };   // a loaded save must survive a reload
     var resizeTimer = null;
     var relayout = function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(function () { if (view) drawBoard(); }, 80); };
     window.addEventListener("resize", relayout);

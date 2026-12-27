@@ -25,7 +25,7 @@
       });
     });
     // The save widget loads a save straight into the engine; this redraws afterwards.
-    window.nightCamerasRefresh = function () { if (A.engine) { redraw(); send({ action: "open" }); } };
+    window.nightCamerasRefresh = function () { if (A.engine) { redraw(); send({ action: "open" }); A.persist(); } };   // a loaded save must survive a reload
   }
 
   function closedCount(text) {

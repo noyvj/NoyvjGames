@@ -19,7 +19,7 @@
       if (A.replay) A.endReplay();
       A.selected = null;
       A.knownEarned = null;
-      send({ action: "open" });
+      send({ action: "open" }); A.persist();   // a loaded save must survive a reload
       A.sendDifficulty();
     };
   }

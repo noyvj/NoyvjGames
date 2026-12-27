@@ -977,7 +977,7 @@
     });
     document.addEventListener("keydown", onGlobalKey);
     // The save widget loads a save straight into the engine; this redraws afterwards.
-    window.hullRepairRefresh = function () { if (engine) { boardId = null; send({ action: "open" }); } };
+    window.hullRepairRefresh = function () { if (engine) { boardId = null; send({ action: "open" }); persist(); } };   // a loaded save must survive a reload
 
     // Thumb-height Undo button (shown by CSS on a phone) and two-finger tap on the board (R4-HRMO-5)
     thumbUndo = el("button", "hr-undo-btn", "Undo");

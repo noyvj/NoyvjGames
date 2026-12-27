@@ -648,7 +648,7 @@
       askThen("mirror-lab-reset", "Start the whole lab over? Your cleared benches, Bench Log and tally will be erased.", "Erase it", function () { knownEarned = null; send({ action: "reset" }); held = null; });
     });
     // The save widget loads a save straight into the engine; this redraws afterwards.
-    window.mirrorLabRefresh = function () { if (engine) { benchId = null; knownEarned = null; send({ action: "open" }); } };
+    window.mirrorLabRefresh = function () { if (engine) { benchId = null; knownEarned = null; send({ action: "open" }); persist(); } };   // a loaded save must survive a reload
   }
 
   async function boot() {
