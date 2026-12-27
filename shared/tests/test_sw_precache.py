@@ -114,3 +114,28 @@ def test_every_cdn_script_a_hub_game_loads_is_fetched_when_the_worker_installs()
         used |= set(re.findall(r'<script[^>]*src="(https://cdn\.jsdelivr\.net/[^"]+)"', page))
     assert used and used <= set(urls), used - set(urls)
     assert len(urls) == len(set(urls))
+
+
+# The hub's own pages, offline. Owner-only extras are left out: they do nothing for anyone else.
+OWNER_ONLY = {"owner-playtest.js", "owner-playtest.css", "owner-playtest.json", "shared/owner-links.js"}
+LIVE_DOC_DATA = {"game-roadmap-data.json"}      # the roadmap also reads CLAUDE.md, so offline it says it cannot load
+
+
+def test_every_page_the_hub_links_to_is_precached_with_the_files_it_loads():
+    precached = {posixpath.normpath(url) for url in precache_urls() if url}
+    precached.add("index.html")                                                    # stored as "./"
+    hub = (ROOT / "index.html").read_text(encoding="utf-8")
+    pages = sorted(set(re.findall(r'href="([a-z0-9-]+\.html)', hub)) | {"index.html"})
+    assert len(pages) > 15
+    missing = {}
+    for page in pages:
+        gap = boot_files(page) - precached - OWNER_ONLY - LIVE_DOC_DATA
+        if gap:
+            missing[page] = sorted(gap)
+    assert not missing, "add these to PRECACHE_URLS in sw.js: " + str(missing)
+
+
+def test_every_listed_games_source_list_is_precached():
+    precached = {posixpath.normpath(url) for url in precache_urls() if url}
+    files = [f"games/{slug}/sources.json" for slug in hub_slugs()]
+    assert [f for f in files if (ROOT / f).is_file() and f not in precached] == []

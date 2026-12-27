@@ -95,3 +95,57 @@ def test_online_the_network_still_wins_over_the_cached_copy(visit):
     site.files["/game/index.html"] = PAGE % "the new game"
     assert heading(page, site.url + "/game/index.html?job=ABC123") == "the new game"
     assert heading(page, site.url + "/game/index.html") == "the new game"
+
+
+STORED = """async () => { const names = (await caches.keys()).filter((n) => n.startsWith("site-cache-v"));
+  const out = [];
+  for (const n of names) for (const r of await (await caches.open(n)).keys()) out.push(new URL(r.url).pathname + new URL(r.url).search);
+  return out.sort(); }"""
+
+
+def fetched(page, url):
+    """The status of a fetch through the worker, after the worker has had time to store what it got."""
+    status = page.evaluate("(u) => fetch(u).then((r) => r.text().then(() => r.status))", url)
+    page.wait_for_timeout(200)
+    return status
+
+
+def test_query_spellings_of_one_file_are_stored_once_and_the_newest_is_served_offline(visit):
+    site, page = visit
+    for n in range(5):
+        site.files["/data.txt"] = "version %d" % n
+        assert fetched(page, "/data.txt?v=%d" % n) == 200
+    assert [p for p in page.evaluate(STORED) if "data.txt" in p] == ["/data.txt"]
+    site.stop()
+    assert page.evaluate("() => fetch('/data.txt?v=99').then((r) => r.text())") == "version 4"
+
+
+def test_a_file_the_site_no_longer_has_is_dropped_from_the_offline_copy(visit):
+    site, page = visit
+    del site.files["/game/index.html"]
+    assert fetched(page, "/game/index.html") == 404
+    assert "/game/index.html" not in page.evaluate(STORED)
+
+
+def test_an_update_keeps_what_was_stored_along_the_way_in_one_copy_per_file(visit):
+    site, page = visit
+    site.files["/extra.txt"] = "downloaded earlier"
+    page.evaluate("""async () => {
+      const cache = await caches.open((await caches.keys()).find((n) => n.startsWith("site-cache-v")));
+      for (const v of [1, 2]) await cache.put("/extra.txt?v=" + v, new Response("copy " + v));   // as an older worker stored them
+      await cache.put("/kept.txt", new Response("kept"));
+    }""")
+    site.files["/sw.js"] = re.sub(r"SW_VERSION = (\d+)", lambda m: "SW_VERSION = %d" % (int(m[1]) + 1), site.files["/sw.js"])
+    page.evaluate("""() => new Promise((done) => {
+      navigator.serviceWorker.getRegistration().then((registration) => {
+        registration.addEventListener("updatefound", () => {
+          const next = registration.installing;
+          next.addEventListener("statechange", () => { if (next.state === "activated") done(); });
+        });
+        registration.update();
+      });
+    })""")
+    stored = page.evaluate(STORED)
+    assert "/kept.txt" in stored and stored.count("/extra.txt") == 1 and not [p for p in stored if "?" in p]
+    site.stop()
+    assert page.evaluate("() => fetch('/extra.txt').then((r) => r.text())") == "copy 2"

@@ -19,6 +19,9 @@ register.json:
       "smoke_actions": [{"action": "reset"}, {"action": "open", "level": 1}],   # requests the smoke fuzzer may send
       "smoke_steps": 300
     }
+
+The smoke harness (shared/tests/smoke_support.py) reads smoke_actions and smoke_steps from here itself, so
+registering a game never edits the harness.
 """
 import json
 import re
@@ -120,6 +123,8 @@ def main(argv):
         raise SystemExit(f"write games/{slug}/register.json first (see this script's docstring)")
     cfg = json.loads(read(cfg_path))
     name, glow, bg = cfg["name"], cfg["glow"], cfg["bg"]
+    if not cfg.get("smoke_actions"):
+        raise SystemExit(f"games/{slug}/register.json needs smoke_actions (the smoke tests play the game with them)")
     ids = last_registered()
     if slug in ids:
         print(f"{slug} is already in achievements.html FALLBACK_IDS; continuing to fill any gaps")
@@ -248,31 +253,6 @@ def main(argv):
             t2 = t2.replace(f'"{last}")', f'"{last}", "{slug}")', 1)
         if t2 != t:
             write(p, t2, f"game count {count_old} -> {count_new}", dry)
-
-    # 12. smoke fuzzer: the game joins the engine games with a request generator from register.json
-    p = ROOT / "shared" / "tests" / "smoke_support.py"
-    t = read(p)
-    fn = slug.replace("-", "_") + "_request"
-    if f'"{slug}"' not in t.split("ENGINE_GAMES = [")[1].split("]")[0]:
-        actions = repr(cfg.get("smoke_actions") or [{"action": "reset"}])  # a Python literal (True, not true)
-        func = (f"def {fn}(rng, last):\n"
-                f"    \"\"\"{name}: one of the requests listed in games/{slug}/register.json (scripts/register_game.py).\"\"\"\n"
-                f"    return dict(rng.choice({actions}))\n\n\n")
-        t = t.replace("# Which games the harness drives how", func + "# Which games the harness drives how", 1)
-        branch = (f'        elif slug == "{slug}":\n'
-                  f'            load_conftest(slug)\n'
-                  f'            import game as module                    # noqa: PLC0415 -- resolved through that path\n'
-                  f'            module.handle(json.dumps({{"action": "reset"}}))\n'
-                  f'            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, {fn}\n')
-        t = t.replace("        else:\n            raise KeyError(slug)", branch + "        else:\n            raise KeyError(slug)", 1)
-        t = re.sub(r'(ENGINE_GAMES = \[[^\]]*)\]', lambda m: m.group(1) + f', "{slug}"]', t, count=1)
-        write(p, t, "smoke harness: engine game + request generator", dry)
-    p = ROOT / "shared" / "tests" / "test_smoke_everything.py"
-    t = read(p)
-    if f'"{slug}":' not in t:
-        steps = int(cfg.get("smoke_steps", 300))
-        t = re.sub(r'(STEPS = \{.*?)(\})', lambda m: m.group(1).rstrip() + f', "{slug}": {steps}' + m.group(2), t, count=1, flags=re.S)
-        write(p, t, "smoke steps", dry)
 
     # 12b. session-length tier (game-sessions.json, read by script.js and test_hub_shell); register.json "session" or medium
     p = ROOT / "game-sessions.json"

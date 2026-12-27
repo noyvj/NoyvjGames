@@ -583,7 +583,7 @@
     {
      "path": "games/sol/sources.json",
      "bytes": 959,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/sol/strategy.json",
@@ -1560,7 +1560,7 @@
     {
      "path": "games/canopy/sources.json",
      "bytes": 4385,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/canopy/story.json",
@@ -2779,7 +2779,7 @@
     {
      "path": "games/grid/sources.json",
      "bytes": 4900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/grid/story.json",
@@ -3321,7 +3321,7 @@
     {
      "path": "games/tide/sources.json",
      "bytes": 1932,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/tide/strategy.json",
@@ -4376,7 +4376,7 @@
     {
      "path": "games/aftermath/sources.json",
      "bytes": 4101,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/aftermath/strategy.json",
@@ -5728,7 +5728,7 @@
     {
      "path": "games/thaw/sources.json",
      "bytes": 2893,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/thaw/station.js",
@@ -6706,7 +6706,7 @@
     {
      "path": "games/loop/sources.json",
      "bytes": 2041,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/loop/story.json",
@@ -7437,7 +7437,7 @@
     {
      "path": "games/drift/sources.json",
      "bytes": 6002,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/drift/story.json",
@@ -8526,7 +8526,7 @@
     {
      "path": "games/champ-de-mots/sources.json",
      "bytes": 1667,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/champ-de-mots/story.json",
@@ -9471,7 +9471,7 @@
     {
      "path": "games/continuum/sources.json",
      "bytes": 18004,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/sprints.py",
@@ -10007,7 +10007,7 @@
     {
      "path": "games/signal/sources.json",
      "bytes": 699,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/signal/style.css",
@@ -10597,7 +10597,7 @@
     {
      "path": "games/lexis/sources.json",
      "bytes": 3483,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/lexis/star_map.py",
@@ -11077,7 +11077,7 @@
     {
      "path": "games/heist-committee/sources.json",
      "bytes": 708,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/heist-committee/story-cards.js",
@@ -11547,7 +11547,7 @@
     {
      "path": "games/lighthouse/sources.json",
      "bytes": 1583,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/lighthouse/state.py",
@@ -12037,7 +12037,7 @@
     {
      "path": "games/pocket-bazaar/sources.json",
      "bytes": 726,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/pocket-bazaar/style.css",
@@ -12561,7 +12561,7 @@
     {
      "path": "games/dead-reckoning/sources.json",
      "bytes": 2815,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/dead-reckoning/state.py",
@@ -13086,7 +13086,7 @@
     {
      "path": "games/logic-gates/sources.json",
      "bytes": 2471,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/logic-gates/state.py",
@@ -13556,7 +13556,7 @@
     {
      "path": "games/robot-script/sources.json",
      "bytes": 963,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/robot-script/split.js",
@@ -13956,7 +13956,7 @@
     {
      "path": "games/hull-repair/sources.json",
      "bytes": 895,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/hull-repair/style.css",
@@ -14404,7 +14404,7 @@
     {
      "path": "games/station-medic/sources.json",
      "bytes": 726,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/station-medic/style.css",
@@ -14790,7 +14790,7 @@
     {
      "path": "games/stranded/sources.json",
      "bytes": 1613,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/stranded/story.py",
@@ -15215,7 +15215,7 @@
     {
      "path": "games/evidence-hunt/sources.json",
      "bytes": 974,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/evidence-hunt/style.css",
@@ -33575,7 +33575,7 @@
     {
      "path": "games/trade-empire/sources.json",
      "bytes": 725,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/trade-empire/story.json",
