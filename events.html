@@ -186,8 +186,9 @@
         const has = (w) => !!w && earned.has(S.badgeId({ id: event.id }, w.year));
         info.earnedActive = has(info.active);
         info.earnedLast = has(info.last);
-        const thisYear = today.iso.slice(0, 4);
-        info.missed = !info.active && !!info.last && info.last.end.slice(0, 4) === thisYear && !info.earnedLast;
+        // "This year" is the event's own year, not the day its window closed: Hanukkah 2027 runs into January 2028.
+        const thisYear = Number(today.iso.slice(0, 4));
+        info.missed = !info.active && !!info.last && info.last.year === thisYear && !info.earnedLast;
         return info;
       }
 

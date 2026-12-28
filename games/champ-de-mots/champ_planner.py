@@ -231,9 +231,16 @@ def on_planner_minutes_change(event=None):
     set_exam_minutes(_element("planner-minutes-input").value)
 
 
+def default_exam_offered():
+    """The outline's exam date is offered only until it has passed (with no clock it cannot be told, so it is)."""
+    today = _day_number(study_today())
+    return today is None or today <= _day_number(EXAM_DEFAULT_DATE)
+
+
 def on_planner_default(event=None):
     """FS-23: one click to use the outline's exam date."""
-    set_exam_date(EXAM_DEFAULT_DATE)
+    if default_exam_offered():
+        set_exam_date(EXAM_DEFAULT_DATE)
 
 
 def on_planner_clear(event=None):
@@ -274,11 +281,13 @@ def render_planner():
     days = exam_days_left()
     summary, projection_line, suggestion = "", "", ""
     default_button = _element("planner-default-button")
+    offered = default_exam_offered()
     if default_button is not None:
-        default_button.hidden = runstate.exam_date is not None
+        default_button.hidden = runstate.exam_date is not None or not offered
         default_button.innerText = f"Use the exam date from the subject outline ({EXAM_DEFAULT_NOTE})"
     if runstate.exam_date is None:
-        summary = "Pick your exam date to see what a few minutes a day adds up to, or use the date from the subject outline."
+        summary = "Pick your exam date to see what a few minutes a day adds up to"
+        summary += ", or use the date from the subject outline." if offered else "."
     elif days is None:
         summary = "Today's date is not available here, so the countdown cannot be worked out."
     elif days < 0:
