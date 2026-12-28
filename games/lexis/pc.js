@@ -173,6 +173,11 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   initSearch();
+  // pc-shell builds the top bar after this file runs, so the box moves into its toolbar once everything is in place.
+  window.addEventListener("load", function () {
+    var bar = document.querySelector("#pc-topbar > .game-toolbar");
+    if (bar) bar.insertBefore(searchInput, bar.firstChild);
+  });
 });
 
 document.addEventListener("DOMContentLoaded", function () {

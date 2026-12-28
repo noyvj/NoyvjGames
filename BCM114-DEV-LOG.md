@@ -1543,3 +1543,8 @@ Added readability and feedback features to Thaw without adding screen clutter: t
 **Game:** continuum
 **Did:** Ran the lazy-loading, bug-check, bloat-cleanup and load-time passes. The real-world pages, time-lapse and lantern keeper now load on first use; a damaged save can no longer crash the page; repeated code and long code notes were cut; and the page now paints before the CDN scripts arrive.
 **Result:** nothing changes in how it plays and saves load as before. With a slowed CDN, first paint fell from 2.9 s to 0.4 s. New runtime file for `sw.js` and `offline-manifest.json`: `games/continuum/modules.json`. Not tried on a real phone or screen reader.
+
+### 2026-12-28 (Continuum, Desktop overlap fix)
+**Game:** continuum
+**Did:** On the Desktop layout, a building's button could sit under the readout chips at the top of the scene on a short window. The button now moves just below them.
+**Result:** checked at 1280x720, 1440x900 and 1920x1080 by a new browser test. Nothing else changes.

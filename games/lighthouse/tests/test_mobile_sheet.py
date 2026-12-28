@@ -79,3 +79,31 @@ def test_the_summary_strip_opens_the_full_report_and_closes_again(base):
             assert page.page_errors == []
         finally:
             browser.close()
+
+
+def test_the_shared_next_up_chip_and_goals_do_not_squeeze_the_rock(base):
+    sync_api = pytest.importorskip("playwright.sync_api")
+    with sync_api.sync_playwright() as p:
+        browser, page = open_game(p, base, 320, 640)
+        try:
+            page.evaluate("var b = document.getElementById('content-note-ok'); if (b && b.offsetParent) b.click()")
+            # both arrive after the game is ready, so wait for them before measuring
+            page.wait_for_selector("#next-up-chip", state="attached")
+            page.wait_for_selector(".noyvj-pw-goals", state="attached")
+            page.wait_for_function("document.querySelectorAll('#strip-report > #next-up-chip, #strip-report > .noyvj-pw-goals').length === 2")
+            page.focus("#sheet-handle")
+            page.keyboard.press("ArrowDown")
+            low = page.locator("#scene").bounding_box()
+            assert low["height"] > low["width"] * 0.75
+            assert low["y"] + low["height"] <= page.locator("#sheet-handle").bounding_box()["y"]
+            page.click("#night-strip")
+            assert page.locator("#next-up-chip").is_visible() or page.locator(".noyvj-pw-goals[open]").is_visible()
+            assert page.locator(".noyvj-pw-goals").is_visible()
+            page.set_viewport_size({"width": 1280, "height": 800})
+            page.wait_for_function("!document.querySelector('#strip-report')")
+            assert page.locator(".noyvj-pw-goals").is_visible()
+            assert page.evaluate("document.querySelector('#game > .noyvj-pw-goals') !== null")
+            assert page.evaluate("document.querySelector('#game > #next-up-chip') !== null")
+            assert page.page_errors == []
+        finally:
+            browser.close()

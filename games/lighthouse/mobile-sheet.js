@@ -5,8 +5,8 @@
  * screens, a phone on its side and the Desktop layout never get it. Nothing here reaches the engine or the save.
  *
  * R4-LHMO-5: in the same view the header keeps one night summary strip (where you are, oil and repair). Tapping it (or
- * Enter) raises the sheet to full with the status chips and goals on top of the phase panel: the full report. Tapping it
- * again puts the sheet back, so the main screen stays about the light.
+ * Enter) raises the sheet to full with the status chips and goals (the site's Next up chip and Three goals box too) on
+ * top of the phase panel: the full report. Tapping it again puts the sheet back, so the main screen stays about the light.
  */
 (function () {
   "use strict";
@@ -130,19 +130,32 @@
     });
   }
   // The status chips and goals move into the sheet while this view is on, and go back where they were after it.
+  function tuck(node) {
+    if (!node || node.parentNode === report) return false;
+    var mark = document.createComment("sheet");
+    node.parentNode.insertBefore(mark, node);
+    marks.push([mark, node]);
+    report.appendChild(node);
+    return true;
+  }
+  // The shared "Next up" chip and "Three goals" box arrive later, above the rock, and would squeeze it: they belong to
+  // the report too.
+  function tuckShared() {
+    if (!active) return;
+    var moved = [document.getElementById("next-up-chip"), document.querySelector(".noyvj-pw-goals")].filter(tuck);
+    if (moved.length) frame();
+  }
   function moveStats(into) {
     if (into) {
       side.insertBefore(report, handle.nextSibling);
-      ["hud", "goals-panel"].forEach(function (id) {
-        var node = document.getElementById(id);
-        var mark = document.createComment("sheet:" + id);
-        node.parentNode.insertBefore(mark, node);
-        marks.push([mark, node]);
-        report.appendChild(node);
-      });
+      ["hud", "goals-panel"].forEach(function (id) { tuck(document.getElementById(id)); });
       panel.parentNode.insertBefore(strip, panel);
     } else {
-      marks.forEach(function (pair) { pair[0].parentNode.replaceChild(pair[1], pair[0]); });
+      // A box that was taken off the page meanwhile (its setting switched off) is not put back.
+      marks.forEach(function (pair) {
+        if (pair[1].parentNode === report) pair[0].parentNode.replaceChild(pair[1], pair[0]);
+        else pair[0].parentNode.removeChild(pair[0]);
+      });
       marks = [];
       side.removeChild(report);
       strip.parentNode.removeChild(strip);
@@ -200,6 +213,7 @@
     }
     syncDock();
     summarise();
+    tuckShared();
     frame();
   }
 
@@ -211,6 +225,7 @@
   document.addEventListener("lighthouse-phone-pref", function (e) { if (e.detail.name === "view") apply(); });
   document.addEventListener("lighthouse-view", function () { syncDock(); summarise(); frame(); });
   new MutationObserver(syncDock).observe(document.body, { childList: true });
+  new MutationObserver(tuckShared).observe(document.getElementById("game") || document.body, { childList: true });
   if (window.ResizeObserver) new ResizeObserver(frame).observe(scene);
   // Opening a panel from the toolbar lowers the sheet, so the panel is not hidden behind it.
   var toolbar = document.querySelector(".game-toolbar");
