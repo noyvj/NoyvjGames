@@ -218,6 +218,29 @@
     chip.style.zIndex = String(Math.round(200 - p.depth * 100));
   }
 
+  // Desktop only: the readout chips float over the top of the scene, so a building whose button would sit under one
+  // has its button moved just below it.
+  function clearReadouts(chips) {
+    if (document.documentElement.getAttribute("data-layout") !== "pc") return;
+    const stage = document.getElementById("hamlet-stage");
+    if (!stage) return;
+    const box = stage.getBoundingClientRect();
+    const readouts = Array.prototype.slice.call(document.querySelectorAll("#pc-hud > *"))
+      .map(function (node) { return node.getBoundingClientRect(); })
+      .filter(function (r) { return r.width && r.height; });
+    if (!readouts.length) return;
+    chips.forEach(function (chip) {
+      const c = chip.getBoundingClientRect();
+      if (c.bottom <= box.top) return; // panned right out of the scene: leave it there
+      let floor = 0;
+      readouts.forEach(function (r) {
+        if (c.left < r.right && c.right > r.left && c.top < r.bottom) floor = Math.max(floor, r.bottom);
+      });
+      // The chip is anchored by its bottom edge (translate -100%).
+      if (floor) chip.style.top = (floor - box.top + 4 + c.height).toFixed(1) + "px";
+    });
+  }
+
   // --- the one sync pass ------------------------------------------------------
 
   function sync() {
@@ -261,6 +284,7 @@
       if (group) group.visible = false;
       chips.forEach(placeFlat);
     }
+    clearReadouts(chips);
   }
 
   function schedule() {

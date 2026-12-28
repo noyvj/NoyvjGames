@@ -28,7 +28,10 @@ html[data-layout="pc"] .mobile-hud, html[data-layout="pc"] #mobile-hud-bar { dis
 #pc-stagebar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1rem; }
 #pc-stagebar:empty { display: none; }
 #pc-stagebar > .mentor-toggle-label { margin: 0; font-size: 0.8rem; }
-#pc-stage { overflow-y: auto; padding-right: 0.2rem; }
+/* scroll-padding: something scrolled into view or tabbed to stops above the pinned hotkey bar. */
+#pc-stage { overflow-y: auto; padding-right: 0.2rem; scroll-padding-bottom: 4.5rem; }
+/* The "new find" card and the "run finished" offer float above the hotkey bar, not over its buttons. */
+html[data-layout="pc"] .noyvj-pw-stack, html[data-layout="pc"] #noyvj-report-offer { bottom: 8.5rem !important; }
 #pc-stage > * { flex: 0 0 auto; margin: 0; }
 /* The hotkey bar stays at the bottom of the stage even when the stage scrolls (end-of-run breakdown). */
 #pc-hintbar {
