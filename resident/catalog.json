@@ -38,6 +38,33 @@
   },
   {
    "adapter": false,
+   "built": false,
+   "how": "",
+   "listed": false,
+   "name": "Apothecary and kitchen puzzles",
+   "pitch": "",
+   "slug": "apothecary"
+  },
+  {
+   "adapter": false,
+   "built": true,
+   "how": "Lay belts and machines that turn raw stock into toys, then rebuild the line with fewer pieces, less space or lower cost. Every design is kept.",
+   "listed": true,
+   "name": "Assembly Line",
+   "pitch": "Lay belts and machines that turn raw stock into toys, then rebuild the line with fewer pieces, less space or lower cost. Every design is kept.",
+   "slug": "assembly-line"
+  },
+  {
+   "adapter": false,
+   "built": false,
+   "how": "",
+   "listed": false,
+   "name": "Workshop and robotics bench puzzles",
+   "pitch": "",
+   "slug": "bench"
+  },
+  {
+   "adapter": false,
    "built": true,
    "how": "A switch row is n bits (4, 6, 8, up to 12). The tray value of bit i is 2^i. The count is the sum of on trays. An order is fulfilled when the count equals the target.",
    "listed": true,
@@ -146,12 +173,30 @@
   },
   {
    "adapter": false,
+   "built": false,
+   "how": "",
+   "listed": false,
+   "name": "Farm and greenhouse puzzles",
+   "pitch": "",
+   "slug": "farm"
+  },
+  {
+   "adapter": false,
    "built": true,
    "how": "The wood is a graph of tiles joined by paths; lanterns stand on some tiles; trees block. Your flame sits on one lantern. You may light only a lantern linked to the current flame by a path of at most 'reach' steps (shown as a dotted ring).",
    "listed": true,
    "name": "Fog Rescue",
    "pitch": "A quiet puzzle in a foggy wood: light the lanterns in the right order and lead lost animals and travellers home. Forty woods, nothing timed.",
    "slug": "fog-rescue"
+  },
+  {
+   "adapter": false,
+   "built": true,
+   "how": "A valley is a square grid (7x7 to 9x9): meadow and heath take a lantern; woods, rock, water and landmarks do not. The gate is always lit. The gate and every lantern light the 3 by 3 around them: one step in every direction.",
+   "listed": true,
+   "name": "Fogwalk",
+   "pitch": "Carry lanterns out into foggy valleys, push back the dark one step at a time and collect 48 landmarks. Calm, no enemies, nothing timed.",
+   "slug": "fogwalk"
   },
   {
    "adapter": false,
@@ -179,6 +224,15 @@
    "name": "Grid",
    "pitch": "Manage a power grid through rising demand and aging infrastructure — fossil is cheap early, renewables get cheaper the more you invest, and your grid's trajectory is tracked against a real global-average benchmark. Second of the BCM114 climate quartet.",
    "slug": "grid"
+  },
+  {
+   "adapter": false,
+   "built": false,
+   "how": "",
+   "listed": false,
+   "name": "Healer's hut and shrine puzzles",
+   "pitch": "",
+   "slug": "healer"
   },
   {
    "adapter": false,
@@ -245,6 +299,15 @@
   },
   {
    "adapter": false,
+   "built": false,
+   "how": "",
+   "listed": false,
+   "name": "Library and records puzzles",
+   "pitch": "",
+   "slug": "library"
+  },
+  {
+   "adapter": false,
    "built": true,
    "how": "A cozy idle/management game with two layers: The Keep (mechanical layer). Nights are the unit of play. Each evening you allocate oil, lamp brightness, repairs and your own rest.",
    "listed": true,
@@ -299,6 +362,15 @@
   },
   {
    "adapter": false,
+   "built": false,
+   "how": "",
+   "listed": false,
+   "name": "Mine and bunker puzzles",
+   "pitch": "",
+   "slug": "mine"
+  },
+  {
+   "adapter": false,
    "built": true,
    "how": "Cells: empty (placeable or fixed), wall, emitter (fixed direction), sensor, fixed mirror.",
    "listed": true,
@@ -317,12 +389,30 @@
   },
   {
    "adapter": false,
+   "built": false,
+   "how": "",
+   "listed": false,
+   "name": "Observatory and radio tower puzzles",
+   "pitch": "",
+   "slug": "observatory"
+  },
+  {
+   "adapter": false,
    "built": true,
    "how": "Each sheet has data (labelled numbers with units), a question, an expected answer (a whole number, a decimal with a stated rounding rule, or a pick from 3 to 5 options), and an explanation (a worked method in 3 to 5 short lines, revealed after a clear or on…",
    "listed": true,
    "name": "Orbit Maths",
    "pitch": "Short maths puzzles in a rocket-launch frame: ratios, speeds, fuel and orbits. Work through the launch checklist and light up the rocket, with nothing timed.",
    "slug": "orbit-maths"
+  },
+  {
+   "adapter": false,
+   "built": true,
+   "how": "Plan a whole round for one small mail tug: a last-in, first-out chute, fuel and quirky stations. Launch, watch, re-route. Nothing timed or lost.",
+   "listed": true,
+   "name": "Orbital Postmaster",
+   "pitch": "Plan a whole round for one small mail tug: a last-in, first-out chute, fuel and quirky stations. Launch, watch, re-route. Nothing timed or lost.",
+   "slug": "orbital-postmaster"
   },
   {
    "adapter": false,
@@ -435,6 +525,24 @@
   {
    "adapter": false,
    "built": true,
+   "how": "Every job: each slot is matched by exactly one pile part, no stray matches any slot. Every job: from every reachable half-built state some legal next part exists (no dead ends), checked by exhaustive search.",
+   "listed": true,
+   "name": "Salvage Yard",
+   "pitch": "Sort a pile of parts and fit them back to wake broken robots, radios, probes and lamps. A shelf to fill, owners' quiet logs, nothing timed.",
+   "slug": "salvage-yard"
+  },
+  {
+   "adapter": false,
+   "built": false,
+   "how": "",
+   "listed": false,
+   "name": "Sawmill and woodcutters puzzles",
+   "pitch": "",
+   "slug": "sawmill"
+  },
+  {
+   "adapter": false,
+   "built": true,
    "how": "The deed table (deeds.json) lists 60 deeds. A deed has a game slug, a type (achievements_count, achievement_id, chapter_done, stat_at_least), a threshold and a plaque text. A room is lit when its deed is true in the reader's data.",
    "listed": true,
    "name": "Shared Station",
@@ -461,12 +569,30 @@
   },
   {
    "adapter": false,
+   "built": false,
+   "how": "",
+   "listed": false,
+   "name": "Smithy and metalwork puzzles",
+   "pitch": "",
+   "slug": "smithy"
+  },
+  {
+   "adapter": false,
    "built": true,
    "how": "Solar-system incremental clicker — click, automate, and expand outward through the solar system.",
    "listed": true,
    "name": "SOL",
    "pitch": "Solar-system incremental clicker — click, automate, and expand outward through the solar system.",
    "slug": "sol"
+  },
+  {
+   "adapter": false,
+   "built": true,
+   "how": "Listen into black water, work out where the strange things lie and file them: 24 creatures and 12 wrecks to catalogue. Reasoning, no luck, nothing timed.",
+   "listed": true,
+   "name": "Sonar Archive",
+   "pitch": "Listen into black water, work out where the strange things lie and file them: 24 creatures and 12 wrecks to catalogue. Reasoning, no luck, nothing timed.",
+   "slug": "sonar-archive"
   },
   {
    "adapter": false,
@@ -494,6 +620,15 @@
    "name": "Stranded",
    "pitch": "You are the plain voice on a thin text line to a stubborn, funny engineer alone on a small moon. Twelve days of replies, fifty-nine scenes and nine warm or bittersweet endings.",
    "slug": "stranded"
+  },
+  {
+   "adapter": false,
+   "built": false,
+   "how": "",
+   "listed": false,
+   "name": "Tavern and meeting hall puzzles",
+   "pitch": "",
+   "slug": "tavern"
   },
   {
    "adapter": false,
@@ -575,6 +710,15 @@
    "name": "Water Works",
    "pitch": "A calm water puzzle: lay channels and wells across a dry valley, then hear what five voices think of the plan. Thirty-six valleys, nothing timed.",
    "slug": "water-works"
+  },
+  {
+   "adapter": false,
+   "built": false,
+   "how": "",
+   "listed": false,
+   "name": "Builder's workshop puzzles",
+   "pitch": "",
+   "slug": "workshop"
   },
   {
    "adapter": false,
