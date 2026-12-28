@@ -171,3 +171,16 @@ def test_the_default_exam_date_is_a_one_click_offer_and_never_set_silently(game_
     m.render()
     assert game_env.elements["planner-default-button"].hidden is True
     assert m.exam_days_left() == 34
+
+
+@pytest.mark.parametrize("today,offered", [("2026-11-13", True), ("2026-11-14", False), ("2027-01-01", False)])
+def test_the_outline_exam_date_is_not_offered_once_it_has_passed(game_env, today, offered):
+    m = game_env.module
+    m._today_override = today
+    m.planner_open = True
+    m.render()
+    button = game_env.elements["planner-default-button"]
+    assert button.hidden is not offered
+    assert ("subject outline" in game_env.elements["planner-summary"].innerText) is offered
+    button.dispatch("click", None)
+    assert m.exam_date == (m.EXAM_DEFAULT_DATE if offered else None)
