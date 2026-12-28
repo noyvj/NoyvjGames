@@ -152,6 +152,8 @@
     // Hand the keyboard back, so Enter/Space and a board's own shortcuts act where they did before.
     if (inside && returnTo && returnTo !== document.body && returnTo.isConnected && returnTo.focus) {
       returnTo.focus({ preventScroll: true });
+    } else if (overlay.contains(document.activeElement)) {
+      document.activeElement.blur(); // nothing to hand back to: do not leave the keyboard on a hidden button
     }
     returnTo = null;
   }
@@ -197,6 +199,7 @@
     // Keys pressed in the dialog are the dialog's own: the game behind must not act on them,
     // and Tab stays among its controls.
     overlay.addEventListener("keydown", (event) => {
+      if (overlay.hidden) return;
       event.stopPropagation();
       if (event.key !== "Tab") return;
       const stops = [skipCheckbox, cancelButton, confirmButton].filter((el) => !el.closest("[hidden]"));

@@ -23,9 +23,13 @@ FIXED = {"version": 1, "anchor": "2026-12-21", "rotation": [
 ]}
 
 
+TODAY = "2026-12-23T12:00:00Z"
+
+
 def open_page(harness, **kw):
     h = harness(**kw)
     h.pages["/t.html"] = PAGE
+    h.page.clock.set_fixed_time(TODAY)    # inside FIXED's first week, whatever day the tests are run
     h.goto()
     return h
 
