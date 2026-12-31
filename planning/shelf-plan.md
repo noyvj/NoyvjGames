@@ -17,7 +17,9 @@ Owner-only page. The user answered these on 2027-01-01 (question numbers from th
 ## Added 2027-01-01
 - Suggestions worked out from what has been watched and the stars given, each saying why it was picked. No AI service needed.
 - "Finish this collection": every series or universe with at least one seen, closest to complete first, with the missing films addable to the to-watch list.
-- Connected spine art: a finished set's spines form one picture. Proposed source: one wide still from the series sliced across the spines, with faded gaps for unseen films.
+- Stacked shelves: movies are the base shelf, shows sit under them, everything else under that. A universe like the MCU uses all three; the movie count is the headline and the others have their own.
+- Sets are in release order (2a).
+- Connected spine art, like Hachette's DC Heroes and Villains books: one mural runs across the set, and the top of each spine shows that film's main character so it is recognisable. Use official images from TMDB (mural: one wide still sliced across the spines; top: a crop of that film's own poster or still, which the owner can swap and reposition; title: TMDB's title logo where there is one). Unseen films are faded gaps. Do not draw copyrighted characters by hand.
 
 ## Rules
 - Data from TMDB (non-commercial use, credit TMDB; watch providers credit JustWatch). No ad bar on this page.
