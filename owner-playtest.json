@@ -17,6 +17,21 @@
       ]
     },
     {
+      "id": "movie-shelf-1",
+      "game": "hub",
+      "title": "Movie shelf: first version",
+      "since": "2027-01-01",
+      "why": "It has only been run against a pretend TMDB, so real searches, streaming filters and your Letterboxd export are untried.",
+      "how": "Sign in, open Owner only, then Movie shelf, on your phone. Search for a film, swipe a few, pull a spine off the shelf, then import your Letterboxd export.",
+      "questions": [
+        "Did search and posters work with your key?",
+        "Do swipes feel right on your phone?",
+        "Do the Netflix filter and US/Australia availability look right?",
+        "Did the Letterboxd import match your films, and how many were left unmatched?",
+        "Is anything about the shelf or the card flip awkward?"
+      ]
+    },
+    {
       "id": "aftermath-tree",
       "game": "aftermath",
       "title": "Aftermath: skill map, ranks, Move a point and Second Founding",

@@ -257,7 +257,7 @@
     },
     {
      "path": "games/sol/pc.css",
-     "bytes": 10576,
+     "bytes": 10705,
      "precached": true
     },
     {
@@ -659,7 +659,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -744,7 +744,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -774,12 +774,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -804,7 +804,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -884,7 +884,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -915,7 +915,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15461475,
+   "bytes": 15470823,
    "bytes_complete": true
   },
   "canopy": {
@@ -1681,7 +1681,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -1781,7 +1781,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -1811,12 +1811,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -1851,7 +1851,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -1936,7 +1936,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -1967,7 +1967,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15862541,
+   "bytes": 15871760,
    "bytes_complete": true
   },
   "grid": {
@@ -2920,7 +2920,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -3000,7 +3000,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -3025,12 +3025,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -3075,7 +3075,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -3155,7 +3155,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -3186,7 +3186,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15755081,
+   "bytes": 15764300,
    "bytes_complete": true
   },
   "tide": {
@@ -3783,7 +3783,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -3878,7 +3878,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -3903,12 +3903,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -3948,7 +3948,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -4028,7 +4028,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -4059,7 +4059,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15683281,
+   "bytes": 15692500,
    "bytes_complete": true
   },
   "aftermath": {
@@ -4279,7 +4279,7 @@
     },
     {
      "path": "games/aftermath/boot.js",
-     "bytes": 6216,
+     "bytes": 6501,
      "precached": true
     },
     {
@@ -4320,7 +4320,7 @@
     },
     {
      "path": "games/aftermath/index.html",
-     "bytes": 59429,
+     "bytes": 59585,
      "precached": true
     },
     {
@@ -4335,12 +4335,12 @@
     },
     {
      "path": "games/aftermath/pc.css",
-     "bytes": 8817,
+     "bytes": 9166,
      "precached": true
     },
     {
      "path": "games/aftermath/pc.html",
-     "bytes": 63802,
+     "bytes": 63958,
      "precached": true
     },
     {
@@ -4400,7 +4400,7 @@
     },
     {
      "path": "games/aftermath/style-4-tools.css",
-     "bytes": 22182,
+     "bytes": 22659,
      "precached": true
     },
     {
@@ -4448,7 +4448,7 @@
     },
     {
      "path": "games/aftermath/view-phone.js",
-     "bytes": 30642,
+     "bytes": 30775,
      "precached": true,
      "pack": "phone-view"
     }
@@ -4501,7 +4501,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -4596,7 +4596,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -4621,12 +4621,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -4661,7 +4661,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -4741,7 +4741,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -4772,7 +4772,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15536315,
+   "bytes": 15547090,
    "bytes_complete": true
   },
   "herd": {
@@ -5138,7 +5138,7 @@
     },
     {
      "path": "games/herd/pc.css",
-     "bytes": 17329,
+     "bytes": 17388,
      "precached": true
     },
     {
@@ -5260,7 +5260,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -5350,7 +5350,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -5375,12 +5375,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -5425,7 +5425,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -5505,7 +5505,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -5536,7 +5536,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15329524,
+   "bytes": 15338802,
    "bytes_complete": true
   },
   "thaw": {
@@ -6006,7 +6006,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -6096,7 +6096,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -6121,12 +6121,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -6176,7 +6176,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -6236,7 +6236,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -6267,7 +6267,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15397988,
+   "bytes": 15407207,
    "bytes_complete": true
   },
   "loop": {
@@ -6812,7 +6812,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -6897,7 +6897,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -6932,12 +6932,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -6967,7 +6967,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -7047,7 +7047,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -7078,7 +7078,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15357944,
+   "bytes": 15367163,
    "bytes_complete": true
   },
   "drift": {
@@ -7533,7 +7533,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -7613,7 +7613,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -7638,12 +7638,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -7668,7 +7668,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -7733,7 +7733,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -7764,7 +7764,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15338620,
+   "bytes": 15347839,
    "bytes_complete": true
   },
   "champ-de-mots": {
@@ -8145,7 +8145,7 @@
     },
     {
      "path": "games/champ-de-mots/champ_planner.py",
-     "bytes": 12366,
+     "bytes": 12747,
      "precached": true
     },
     {
@@ -8200,7 +8200,7 @@
     },
     {
      "path": "games/champ-de-mots/champ_renderer.py",
-     "bytes": 3321,
+     "bytes": 3944,
      "precached": true
     },
     {
@@ -8255,7 +8255,7 @@
     },
     {
      "path": "games/champ-de-mots/champ_setup.py",
-     "bytes": 18258,
+     "bytes": 18294,
      "precached": true
     },
     {
@@ -8622,7 +8622,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -8707,7 +8707,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -8737,12 +8737,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -8767,7 +8767,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -8822,7 +8822,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -8853,7 +8853,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 16579212,
+   "bytes": 16589471,
    "bytes_complete": true
   },
   "continuum": {
@@ -9207,7 +9207,7 @@
     },
     {
      "path": "games/continuum/hamlet.js",
-     "bytes": 16038,
+     "bytes": 17230,
      "precached": true
     },
     {
@@ -9603,7 +9603,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -9683,7 +9683,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -9713,12 +9713,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -9753,7 +9753,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -9828,7 +9828,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -9864,7 +9864,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 16530690,
+   "bytes": 16541101,
    "bytes_complete": true
   },
   "signal": {
@@ -10063,7 +10063,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -10138,7 +10138,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -10163,12 +10163,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -10198,7 +10198,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -10243,7 +10243,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -10274,7 +10274,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14657548,
+   "bytes": 14666767,
    "bytes_complete": true
   },
   "lexis": {
@@ -10471,7 +10471,7 @@
     },
     {
      "path": "games/lexis/pc.css",
-     "bytes": 11899,
+     "bytes": 12174,
      "precached": true
     },
     {
@@ -10481,7 +10481,7 @@
     },
     {
      "path": "games/lexis/pc.js",
-     "bytes": 17797,
+     "bytes": 18097,
      "precached": true
     },
     {
@@ -10758,7 +10758,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -10778,12 +10778,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -10808,7 +10808,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -10858,7 +10858,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -10889,7 +10889,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14767032,
+   "bytes": 14775245,
    "bytes_complete": true
   },
   "heist-committee": {
@@ -11046,7 +11046,7 @@
     },
     {
      "path": "games/heist-committee/pc.js",
-     "bytes": 38323,
+     "bytes": 38557,
      "precached": true
     },
     {
@@ -11133,7 +11133,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -11223,7 +11223,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -11243,12 +11243,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -11273,7 +11273,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -11328,7 +11328,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -11359,7 +11359,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14780897,
+   "bytes": 14790350,
    "bytes_complete": true
   },
   "lighthouse": {
@@ -11496,7 +11496,7 @@
     },
     {
      "path": "games/lighthouse/mobile-sheet.js",
-     "bytes": 10094,
+     "bytes": 10882,
      "precached": true
     },
     {
@@ -11511,7 +11511,7 @@
     },
     {
      "path": "games/lighthouse/pc.css",
-     "bytes": 14504,
+     "bytes": 14632,
      "precached": true
     },
     {
@@ -11633,7 +11633,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -11713,7 +11713,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -11738,12 +11738,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -11768,7 +11768,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -11838,7 +11838,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -11869,7 +11869,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14812060,
+   "bytes": 14822195,
    "bytes_complete": true
   },
   "pocket-bazaar": {
@@ -12088,7 +12088,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -12153,7 +12153,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -12173,12 +12173,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -12208,7 +12208,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -12263,7 +12263,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -12294,7 +12294,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14598619,
+   "bytes": 14607838,
    "bytes_complete": true
   },
   "dead-reckoning": {
@@ -12647,7 +12647,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -12747,7 +12747,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -12767,12 +12767,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -12802,7 +12802,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -12857,7 +12857,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -12888,7 +12888,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14904812,
+   "bytes": 14914031,
    "bytes_complete": true
   },
   "logic-gates": {
@@ -13142,7 +13142,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -13207,7 +13207,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -13227,12 +13227,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -13262,7 +13262,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -13312,7 +13312,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -13343,7 +13343,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14579627,
+   "bytes": 14588846,
    "bytes_complete": true
   },
   "robot-script": {
@@ -13627,7 +13627,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -13692,7 +13692,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -13712,12 +13712,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -13742,7 +13742,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -13792,7 +13792,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -13823,7 +13823,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14586551,
+   "bytes": 14595770,
    "bytes_complete": true
   },
   "hull-repair": {
@@ -13840,7 +13840,7 @@
     },
     {
      "path": "games/hull-repair/app.js",
-     "bytes": 52457,
+     "bytes": 52509,
      "precached": true
     },
     {
@@ -14012,7 +14012,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -14077,7 +14077,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -14097,12 +14097,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -14127,7 +14127,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -14177,7 +14177,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -14208,7 +14208,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14521622,
+   "bytes": 14530893,
    "bytes_complete": true
   },
   "station-medic": {
@@ -14470,7 +14470,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -14555,7 +14555,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -14575,12 +14575,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -14616,7 +14616,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -14666,7 +14666,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -14697,7 +14697,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14686027,
+   "bytes": 14695246,
    "bytes_complete": true
   },
   "stranded": {
@@ -14866,7 +14866,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -14931,7 +14931,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -14951,12 +14951,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -14981,7 +14981,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -15031,7 +15031,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -15062,7 +15062,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14448241,
+   "bytes": 14457460,
    "bytes_complete": true
   },
   "evidence-hunt": {
@@ -15286,7 +15286,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -15351,7 +15351,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -15371,12 +15371,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -15401,7 +15401,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -15456,7 +15456,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -15487,7 +15487,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14569997,
+   "bytes": 14579216,
    "bytes_complete": true
   },
   "reaction-bench": {
@@ -15504,7 +15504,7 @@
     },
     {
      "path": "games/reaction-bench/app.js",
-     "bytes": 49933,
+     "bytes": 49985,
      "precached": true
     },
     {
@@ -15661,7 +15661,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -15736,7 +15736,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -15756,12 +15756,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -15786,7 +15786,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -15831,7 +15831,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -15862,7 +15862,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14471603,
+   "bytes": 14480874,
    "bytes_complete": true
   },
   "rule-finder": {
@@ -15879,7 +15879,7 @@
     },
     {
      "path": "games/rule-finder/app.js",
-     "bytes": 40311,
+     "bytes": 40363,
      "precached": true
     },
     {
@@ -16056,7 +16056,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -16121,7 +16121,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -16141,12 +16141,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -16171,7 +16171,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -16221,7 +16221,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -16252,7 +16252,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14449388,
+   "bytes": 14458659,
    "bytes_complete": true
   },
   "constellations": {
@@ -16456,7 +16456,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -16531,7 +16531,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -16551,12 +16551,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -16581,7 +16581,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -16626,7 +16626,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -16657,7 +16657,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14662110,
+   "bytes": 14671329,
    "bytes_complete": true
   },
   "mirror-lab": {
@@ -16674,7 +16674,7 @@
     },
     {
      "path": "games/mirror-lab/app.js",
-     "bytes": 33364,
+     "bytes": 33416,
      "precached": true
     },
     {
@@ -16719,7 +16719,7 @@
     },
     {
      "path": "games/mirror-lab/game.py",
-     "bytes": 21594,
+     "bytes": 21711,
      "precached": true
     },
     {
@@ -16856,7 +16856,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -16921,7 +16921,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -16941,12 +16941,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -16971,7 +16971,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -17021,7 +17021,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -17052,7 +17052,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14445558,
+   "bytes": 14454946,
    "bytes_complete": true
   },
   "picture-grid": {
@@ -17069,7 +17069,7 @@
     },
     {
      "path": "games/picture-grid/app.js",
-     "bytes": 51746,
+     "bytes": 51798,
      "precached": true
     },
     {
@@ -17226,7 +17226,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -17301,7 +17301,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -17321,12 +17321,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -17351,7 +17351,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -17396,7 +17396,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -17427,7 +17427,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14460983,
+   "bytes": 14470254,
    "bytes_complete": true
   },
   "teach-the-machine": {
@@ -17621,7 +17621,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -17696,7 +17696,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -17716,12 +17716,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -17746,7 +17746,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -17791,7 +17791,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -17822,7 +17822,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14596862,
+   "bytes": 14606081,
    "bytes_complete": true
   },
   "zero-g-shift": {
@@ -17859,7 +17859,7 @@
     },
     {
      "path": "games/zero-g-shift/app.js",
-     "bytes": 2276,
+     "bytes": 2330,
      "precached": true
     },
     {
@@ -18046,7 +18046,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -18111,7 +18111,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -18131,12 +18131,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -18161,7 +18161,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -18211,7 +18211,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -18242,7 +18242,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14426572,
+   "bytes": 14435845,
    "bytes_complete": true
   },
   "slingshot": {
@@ -18656,7 +18656,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -18731,7 +18731,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -18751,12 +18751,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -18781,7 +18781,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -18826,7 +18826,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -18857,7 +18857,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14576462,
+   "bytes": 14585681,
    "bytes_complete": true
   },
   "radio-decode": {
@@ -18899,7 +18899,7 @@
     },
     {
      "path": "games/radio-decode/app.js",
-     "bytes": 3578,
+     "bytes": 3632,
      "precached": true
     },
     {
@@ -19076,7 +19076,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -19141,7 +19141,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -19161,12 +19161,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -19191,7 +19191,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -19241,7 +19241,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -19272,7 +19272,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14428707,
+   "bytes": 14437980,
    "bytes_complete": true
   },
   "robot-repair-shop": {
@@ -19309,7 +19309,7 @@
     },
     {
      "path": "games/robot-repair-shop/app.js",
-     "bytes": 2294,
+     "bytes": 2348,
      "precached": true
     },
     {
@@ -19501,7 +19501,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -19566,7 +19566,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -19586,12 +19586,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -19616,7 +19616,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -19666,7 +19666,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -19697,7 +19697,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14430675,
+   "bytes": 14439948,
    "bytes_complete": true
   },
   "ai-mistakes": {
@@ -19901,7 +19901,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -19986,7 +19986,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -20006,12 +20006,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -20036,7 +20036,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -20081,7 +20081,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -20112,7 +20112,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14487548,
+   "bytes": 14496767,
    "bytes_complete": true
   },
   "binary-bakery": {
@@ -20149,7 +20149,7 @@
     },
     {
      "path": "games/binary-bakery/app.js",
-     "bytes": 4420,
+     "bytes": 4474,
      "precached": true
     },
     {
@@ -20331,7 +20331,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -20396,7 +20396,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -20416,12 +20416,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -20446,7 +20446,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -20501,7 +20501,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -20532,7 +20532,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14436560,
+   "bytes": 14445833,
    "bytes_complete": true
   },
   "circuit-playground": {
@@ -20574,7 +20574,7 @@
     },
     {
      "path": "games/circuit-playground/app.js",
-     "bytes": 3240,
+     "bytes": 3294,
      "precached": true
     },
     {
@@ -20776,7 +20776,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -20841,7 +20841,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -20861,12 +20861,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -20891,7 +20891,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -20936,7 +20936,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -20967,7 +20967,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14434067,
+   "bytes": 14443340,
    "bytes_complete": true
   },
   "last-line": {
@@ -21074,7 +21074,7 @@
     },
     {
      "path": "games/last-line/app.js",
-     "bytes": 2759,
+     "bytes": 2813,
      "precached": true
     },
     {
@@ -21271,7 +21271,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -21356,7 +21356,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -21381,12 +21381,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -21411,7 +21411,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -21456,7 +21456,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -21487,7 +21487,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14552381,
+   "bytes": 14561654,
    "bytes_complete": true
   },
   "material-match": {
@@ -21529,7 +21529,7 @@
     },
     {
      "path": "games/material-match/app.js",
-     "bytes": 4065,
+     "bytes": 4119,
      "precached": true
     },
     {
@@ -21721,7 +21721,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -21781,7 +21781,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -21801,12 +21801,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -21831,7 +21831,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -21881,7 +21881,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -21912,7 +21912,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14513247,
+   "bytes": 14522520,
    "bytes_complete": true
   },
   "orbit-maths": {
@@ -21949,7 +21949,7 @@
     },
     {
      "path": "games/orbit-maths/app.js",
-     "bytes": 3793,
+     "bytes": 3847,
      "precached": true
     },
     {
@@ -22136,7 +22136,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -22201,7 +22201,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -22221,12 +22221,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -22251,7 +22251,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -22306,7 +22306,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -22337,7 +22337,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14464513,
+   "bytes": 14473786,
    "bytes_complete": true
   },
   "overclock": {
@@ -22534,7 +22534,7 @@
     },
     {
      "path": "games/overclock/ring.css",
-     "bytes": 8095,
+     "bytes": 8142,
      "precached": true
     },
     {
@@ -22611,7 +22611,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -22686,7 +22686,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -22711,12 +22711,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -22741,7 +22741,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -22806,7 +22806,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -22837,7 +22837,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14578974,
+   "bytes": 14588240,
    "bytes_complete": true
   },
   "pattern-match": {
@@ -22874,7 +22874,7 @@
     },
     {
      "path": "games/pattern-match/app.js",
-     "bytes": 4610,
+     "bytes": 4664,
      "precached": true
     },
     {
@@ -23036,7 +23036,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -23101,7 +23101,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -23121,12 +23121,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -23151,7 +23151,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -23196,7 +23196,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -23227,7 +23227,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14412432,
+   "bytes": 14421705,
    "bytes_complete": true
   },
   "query-the-archive": {
@@ -23264,7 +23264,7 @@
     },
     {
      "path": "games/query-the-archive/app.js",
-     "bytes": 4521,
+     "bytes": 4575,
      "precached": true
     },
     {
@@ -23446,7 +23446,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -23511,7 +23511,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -23531,12 +23531,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -23561,7 +23561,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -23611,7 +23611,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -23642,7 +23642,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14419935,
+   "bytes": 14429208,
    "bytes_complete": true
   },
   "repair-the-ships-code": {
@@ -23684,7 +23684,7 @@
     },
     {
      "path": "games/repair-the-ships-code/app.js",
-     "bytes": 4502,
+     "bytes": 4556,
      "precached": true
     },
     {
@@ -23876,7 +23876,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -23941,7 +23941,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -23961,12 +23961,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -23991,7 +23991,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -24036,7 +24036,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -24067,7 +24067,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14445824,
+   "bytes": 14455097,
    "bytes_complete": true
   },
   "fog-rescue": {
@@ -24104,7 +24104,7 @@
     },
     {
      "path": "games/fog-rescue/app.js",
-     "bytes": 3603,
+     "bytes": 3657,
      "precached": true
     },
     {
@@ -24119,7 +24119,7 @@
     },
     {
      "path": "games/fog-rescue/game.py",
-     "bytes": 22958,
+     "bytes": 23120,
      "precached": true
     },
     {
@@ -24261,7 +24261,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -24326,7 +24326,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -24346,12 +24346,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -24376,7 +24376,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -24421,7 +24421,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -24452,7 +24452,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14387796,
+   "bytes": 14397231,
    "bytes_complete": true
   },
   "water-works": {
@@ -24489,7 +24489,7 @@
     },
     {
      "path": "games/water-works/app.js",
-     "bytes": 4648,
+     "bytes": 4702,
      "precached": true
     },
     {
@@ -24629,7 +24629,7 @@
     },
     {
      "path": "games/water-works/view.py",
-     "bytes": 7986,
+     "bytes": 8877,
      "precached": true
     },
     {
@@ -24666,7 +24666,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -24731,7 +24731,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -24751,12 +24751,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -24781,7 +24781,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -24826,7 +24826,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -24857,7 +24857,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14431474,
+   "bytes": 14441638,
    "bytes_complete": true
   },
   "derelict-garden": {
@@ -24894,7 +24894,7 @@
     },
     {
      "path": "games/derelict-garden/app.js",
-     "bytes": 3545,
+     "bytes": 3599,
      "precached": true
     },
     {
@@ -25056,7 +25056,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -25121,7 +25121,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -25141,12 +25141,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -25171,7 +25171,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -25216,7 +25216,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -25247,7 +25247,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14426222,
+   "bytes": 14435495,
    "bytes_complete": true
   },
   "memory-archivist": {
@@ -25284,7 +25284,7 @@
     },
     {
      "path": "games/memory-archivist/app.js",
-     "bytes": 3626,
+     "bytes": 3680,
      "precached": true
     },
     {
@@ -25431,7 +25431,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -25496,7 +25496,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -25516,12 +25516,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -25546,7 +25546,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -25591,7 +25591,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -25622,7 +25622,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14414133,
+   "bytes": 14423406,
    "bytes_complete": true
   },
   "anomaly-catalogue": {
@@ -25659,7 +25659,7 @@
     },
     {
      "path": "games/anomaly-catalogue/app.js",
-     "bytes": 3528,
+     "bytes": 3582,
      "precached": true
     },
     {
@@ -25836,7 +25836,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -25901,7 +25901,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -25921,12 +25921,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -25951,7 +25951,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -25996,7 +25996,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -26027,7 +26027,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14423739,
+   "bytes": 14433012,
    "bytes_complete": true
   },
   "food-bank": {
@@ -26064,7 +26064,7 @@
     },
     {
      "path": "games/food-bank/app.js",
-     "bytes": 4651,
+     "bytes": 4705,
      "precached": true
     },
     {
@@ -26246,7 +26246,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -26311,7 +26311,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -26331,12 +26331,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -26361,7 +26361,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -26406,7 +26406,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -26437,7 +26437,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14476494,
+   "bytes": 14485767,
    "bytes_complete": true
   },
   "housing-board": {
@@ -26474,7 +26474,7 @@
     },
     {
      "path": "games/housing-board/app.js",
-     "bytes": 4725,
+     "bytes": 4779,
      "precached": true
     },
     {
@@ -26651,7 +26651,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -26716,7 +26716,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -26736,12 +26736,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -26766,7 +26766,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -26811,7 +26811,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -26842,7 +26842,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14417662,
+   "bytes": 14426935,
    "bytes_complete": true
   },
   "shared-station": {
@@ -27011,7 +27011,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -27071,7 +27071,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -27091,12 +27091,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -27121,7 +27121,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -27166,7 +27166,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -27197,7 +27197,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14372748,
+   "bytes": 14381967,
    "bytes_complete": true
   },
   "saboteur-puzzle": {
@@ -27234,7 +27234,7 @@
     },
     {
      "path": "games/saboteur-puzzle/app.js",
-     "bytes": 4383,
+     "bytes": 4437,
      "precached": true
     },
     {
@@ -27411,7 +27411,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -27471,7 +27471,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -27491,12 +27491,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -27521,7 +27521,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -27566,7 +27566,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -27597,7 +27597,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14433213,
+   "bytes": 14442486,
    "bytes_complete": true
   },
   "keep-talking": {
@@ -27634,7 +27634,7 @@
     },
     {
      "path": "games/keep-talking/app.js",
-     "bytes": 5055,
+     "bytes": 5109,
      "precached": true
     },
     {
@@ -27766,7 +27766,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -27826,7 +27826,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -27846,12 +27846,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -27876,7 +27876,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -27921,7 +27921,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -27952,7 +27952,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14378907,
+   "bytes": 14388180,
    "bytes_complete": true
   },
   "undersleep": {
@@ -28094,7 +28094,7 @@
     },
     {
      "path": "games/undersleep/app.js",
-     "bytes": 4951,
+     "bytes": 5005,
      "precached": true
     },
     {
@@ -28346,7 +28346,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -28416,7 +28416,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -28436,12 +28436,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -28466,7 +28466,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -28511,7 +28511,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -28542,7 +28542,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14612940,
+   "bytes": 14622213,
    "bytes_complete": true
   },
   "terminal-logs": {
@@ -28584,7 +28584,7 @@
     },
     {
      "path": "games/terminal-logs/app.js",
-     "bytes": 4225,
+     "bytes": 4279,
      "precached": true
     },
     {
@@ -28741,7 +28741,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -28801,7 +28801,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -28821,12 +28821,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -28851,7 +28851,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -28901,7 +28901,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -28932,7 +28932,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14387812,
+   "bytes": 14397085,
    "bytes_complete": true
   },
   "loadout-lab": {
@@ -28969,7 +28969,7 @@
     },
     {
      "path": "games/loadout-lab/app.js",
-     "bytes": 3629,
+     "bytes": 3683,
      "precached": true
     },
     {
@@ -29146,7 +29146,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -29206,7 +29206,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -29226,12 +29226,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -29256,7 +29256,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -29301,7 +29301,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -29332,7 +29332,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14377453,
+   "bytes": 14386726,
    "bytes_complete": true
   },
   "glitch-hunter": {
@@ -29369,7 +29369,7 @@
     },
     {
      "path": "games/glitch-hunter/app.js",
-     "bytes": 3630,
+     "bytes": 3684,
      "precached": true
     },
     {
@@ -29521,7 +29521,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -29581,7 +29581,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -29601,12 +29601,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -29631,7 +29631,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -29681,7 +29681,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -29712,7 +29712,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14400803,
+   "bytes": 14410076,
    "bytes_complete": true
   },
   "space-museum": {
@@ -29936,7 +29936,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -30001,7 +30001,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -30021,12 +30021,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -30051,7 +30051,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -30096,7 +30096,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -30127,7 +30127,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14601807,
+   "bytes": 14611026,
    "bytes_complete": true
   },
   "the-quiet-program": {
@@ -30164,7 +30164,7 @@
     },
     {
      "path": "games/the-quiet-program/app.js",
-     "bytes": 3663,
+     "bytes": 3717,
      "precached": true
     },
     {
@@ -30351,7 +30351,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -30416,7 +30416,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -30436,12 +30436,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -30466,7 +30466,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -30516,7 +30516,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -30547,7 +30547,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14454036,
+   "bytes": 14463309,
    "bytes_complete": true
   },
   "night-cameras": {
@@ -30589,7 +30589,7 @@
     },
     {
      "path": "games/night-cameras/app.js",
-     "bytes": 3610,
+     "bytes": 3664,
      "precached": true
     },
     {
@@ -30776,7 +30776,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -30841,7 +30841,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -30861,12 +30861,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -30891,7 +30891,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -30936,7 +30936,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -30967,7 +30967,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14447365,
+   "bytes": 14456638,
    "bytes_complete": true
   },
   "three-sides-of-the-story": {
@@ -31004,7 +31004,7 @@
     },
     {
      "path": "games/three-sides-of-the-story/app.js",
-     "bytes": 3499,
+     "bytes": 3553,
      "precached": true
     },
     {
@@ -31171,7 +31171,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -31236,7 +31236,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -31256,12 +31256,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -31286,7 +31286,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -31331,7 +31331,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -31362,7 +31362,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14410806,
+   "bytes": 14420079,
    "bytes_complete": true
   },
   "airlock-sorter": {
@@ -31394,7 +31394,7 @@
     },
     {
      "path": "games/airlock-sorter/app.js",
-     "bytes": 3749,
+     "bytes": 3841,
      "precached": true
     },
     {
@@ -31479,7 +31479,7 @@
     },
     {
      "path": "games/airlock-sorter/style.css",
-     "bytes": 15119,
+     "bytes": 15258,
      "precached": true
     },
     {
@@ -31516,7 +31516,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -31571,7 +31571,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -31591,12 +31591,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -31621,7 +31621,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -31666,7 +31666,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -31697,7 +31697,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14335236,
+   "bytes": 14344686,
    "bytes_complete": true
   },
   "salvage-yard": {
@@ -31719,7 +31719,7 @@
     },
     {
      "path": "games/salvage-yard/app-2-bench.js",
-     "bytes": 12985,
+     "bytes": 13170,
      "precached": true
     },
     {
@@ -31729,7 +31729,7 @@
     },
     {
      "path": "games/salvage-yard/app.js",
-     "bytes": 3691,
+     "bytes": 3783,
      "precached": true
     },
     {
@@ -31824,7 +31824,7 @@
     },
     {
      "path": "games/salvage-yard/style.css",
-     "bytes": 15139,
+     "bytes": 15278,
      "precached": true
     },
     {
@@ -31861,7 +31861,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -31916,7 +31916,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -31936,12 +31936,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -31966,7 +31966,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -32011,7 +32011,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -32042,7 +32042,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14355003,
+   "bytes": 14364638,
    "bytes_complete": true
   },
   "sonar-archive": {
@@ -32074,7 +32074,7 @@
     },
     {
      "path": "games/sonar-archive/app.js",
-     "bytes": 3706,
+     "bytes": 3798,
      "precached": true
     },
     {
@@ -32174,7 +32174,7 @@
     },
     {
      "path": "games/sonar-archive/style.css",
-     "bytes": 11577,
+     "bytes": 11716,
      "precached": true
     },
     {
@@ -32221,7 +32221,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -32276,7 +32276,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -32296,12 +32296,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -32326,7 +32326,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -32371,7 +32371,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -32402,7 +32402,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14371312,
+   "bytes": 14380762,
    "bytes_complete": true
   },
   "fogwalk": {
@@ -32434,7 +32434,7 @@
     },
     {
      "path": "games/fogwalk/app.js",
-     "bytes": 3660,
+     "bytes": 3792,
      "precached": true
     },
     {
@@ -32449,7 +32449,7 @@
     },
     {
      "path": "games/fogwalk/game.py",
-     "bytes": 6609,
+     "bytes": 7091,
      "precached": true
     },
     {
@@ -32494,7 +32494,7 @@
     },
     {
      "path": "games/fogwalk/planner.py",
-     "bytes": 4112,
+     "bytes": 4419,
      "precached": true
     },
     {
@@ -32519,7 +32519,7 @@
     },
     {
      "path": "games/fogwalk/style.css",
-     "bytes": 12315,
+     "bytes": 12493,
      "precached": true
     },
     {
@@ -32576,7 +32576,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -32631,7 +32631,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -32651,12 +32651,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -32681,7 +32681,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -32726,7 +32726,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -32757,7 +32757,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14364099,
+   "bytes": 14374417,
    "bytes_complete": true
   },
   "assembly-line": {
@@ -32789,7 +32789,7 @@
     },
     {
      "path": "games/assembly-line/app.js",
-     "bytes": 3720,
+     "bytes": 3812,
      "precached": true
     },
     {
@@ -32884,7 +32884,7 @@
     },
     {
      "path": "games/assembly-line/style.css",
-     "bytes": 15474,
+     "bytes": 15613,
      "precached": true
     },
     {
@@ -32931,7 +32931,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -32986,7 +32986,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -33006,12 +33006,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -33036,7 +33036,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -33081,7 +33081,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -33112,7 +33112,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14401680,
+   "bytes": 14411130,
    "bytes_complete": true
   },
   "orbital-postmaster": {
@@ -33134,7 +33134,7 @@
     },
     {
      "path": "games/orbital-postmaster/app-2-desk.js",
-     "bytes": 15376,
+     "bytes": 15912,
      "precached": true
     },
     {
@@ -33144,7 +33144,7 @@
     },
     {
      "path": "games/orbital-postmaster/app.js",
-     "bytes": 3759,
+     "bytes": 3851,
      "precached": true
     },
     {
@@ -33244,7 +33244,7 @@
     },
     {
      "path": "games/orbital-postmaster/style.css",
-     "bytes": 11396,
+     "bytes": 11535,
      "precached": true
     },
     {
@@ -33254,7 +33254,7 @@
     },
     {
      "path": "games/orbital-postmaster/view.py",
-     "bytes": 8463,
+     "bytes": 8581,
      "precached": true
     }
    ],
@@ -33286,7 +33286,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -33341,7 +33341,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -33361,12 +33361,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -33391,7 +33391,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -33436,7 +33436,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -33467,7 +33467,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14417427,
+   "bytes": 14427531,
    "bytes_complete": true
   },
   "trade-empire": {
@@ -33539,7 +33539,7 @@
     },
     {
      "path": "games/trade-empire/pc.css",
-     "bytes": 17607,
+     "bytes": 17957,
      "precached": true
     },
     {
@@ -33554,7 +33554,7 @@
     },
     {
      "path": "games/trade-empire/phone-tools.js",
-     "bytes": 22426,
+     "bytes": 22817,
      "precached": true
     },
     {
@@ -33911,7 +33911,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 11296,
+     "bytes": 12877,
      "precached": true
     },
     {
@@ -33991,7 +33991,7 @@
     },
     {
      "path": "shared/next-achievement-auto.js",
-     "bytes": 8742,
+     "bytes": 9263,
      "precached": true
     },
     {
@@ -34016,12 +34016,12 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7872,
+     "bytes": 8143,
      "precached": true
     },
     {
      "path": "shared/pc-shell.js",
-     "bytes": 23233,
+     "bytes": 25545,
      "precached": true
     },
     {
@@ -34056,7 +34056,7 @@
     },
     {
      "path": "shared/save-widget.js",
-     "bytes": 107234,
+     "bytes": 109919,
      "precached": true
     },
     {
@@ -34136,7 +34136,7 @@
     },
     {
      "path": "shared/whats-new-banner.js",
-     "bytes": 8822,
+     "bytes": 10671,
      "precached": true
     }
    ],
@@ -34167,7 +34167,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15357653,
+   "bytes": 15367613,
    "bytes_complete": true
   }
  }
