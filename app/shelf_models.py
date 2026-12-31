@@ -2,7 +2,7 @@
 feature can be lifted out later: the shelf_* files use only `database` and `require_owner` from the rest
 of the app, and no other table refers to these.
 
-All four are brand-new tables, so create_all builds them on the live Postgres at startup (main.py imports
+Every table here was brand new when it was added, so create_all builds them on the live Postgres at startup (main.py imports
 routes_shelf, which imports this module, before init_schema() runs) and patch_schema() needs no line.
 A column added to one of them LATER does need an ALTER TABLE line in database.patch_schema().
 
@@ -111,3 +111,37 @@ class ShelfImportRow(Base):
     applied = Column(String, nullable=True)
     applied_stars = Column(Float, nullable=True)
     updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+
+
+class ShelfSet(Base):
+    """A film series or universe as TMDB last listed it, so the collection lists do not ask TMDB every time.
+    `key` is "collection-<TMDB id>" or "universe-<key in shelf_universes>". The mural_* columns are the
+    owner's choice of picture for the set's spine art and survive a refresh."""
+
+    __tablename__ = "shelf_sets"
+
+    id = Column(Integer, primary_key=True)
+    key = Column(String, nullable=False, unique=True)
+    name = Column(String, nullable=False)
+    parts_json = Column(Text, nullable=False, default="[]")   # [{tmdb_id, title, year, release_date, ...}]
+    backdrop_path = Column(String, nullable=True)
+    fetched_at = Column(DateTime(timezone=True), nullable=True)
+    mural_path = Column(String, nullable=True)                # chosen by the owner; NULL = the default
+    mural_y = Column(Float, nullable=True)                    # 0 (top of the picture) to 100 (bottom)
+
+
+class ShelfArt(Base):
+    """One film's spine art: the pictures TMDB offers for it, and what the owner chose. Kept apart from
+    shelf_items so a choice is not tied to the film being on a list."""
+
+    __tablename__ = "shelf_art"
+
+    id = Column(Integer, primary_key=True)
+    tmdb_id = Column(Integer, nullable=False, unique=True)
+    images_json = Column(Text, nullable=True)                 # {"logos": [...], "stills": [...], "posters": [...]}
+    images_at = Column(DateTime(timezone=True), nullable=True)
+    top_path = Column(String, nullable=True)                  # the picture cropped at the top of the spine
+    top_x = Column(Float, nullable=True)                      # 0-100 across, 0-100 down, zoom 1-4
+    top_y = Column(Float, nullable=True)
+    top_zoom = Column(Float, nullable=True)
+    logo = Column(String, nullable=True)                      # NULL = TMDB's first logo, "none" = plain title

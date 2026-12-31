@@ -324,3 +324,91 @@ def search_named(kind: str, query: str) -> list:
             detail = clean_text(row.get("origin_country"), 4)
         out.append({"id": row["id"], "name": clean_text(row.get("name"), 120), "detail": detail})
     return out
+
+
+# --- sets, pictures and suggestions --------------------------------------------------------------
+
+
+def _number(value) -> float:
+    return value if isinstance(value, (int, float)) and not isinstance(value, bool) else 0
+
+
+def films(rows) -> list:
+    """A TMDB list of movies as cards that also carry genre ids, votes and the backdrop (adult titles left out)."""
+    try:
+        names = {g["id"]: g["name"] for g in genre_list()}
+    except TmdbError:
+        names = {}
+    out, plain = [], []
+    for row in rows or []:
+        if not isinstance(row, dict) or row.get("adult"):
+            continue
+        found = card(row, names)
+        if not found:
+            continue
+        plain.append(found)
+        ids = row.get("genre_ids") or [g.get("id") for g in row.get("genres") or [] if isinstance(g, dict)]
+        out.append(dict(found, genre_ids=[i for i in ids if isinstance(i, int)],
+                        vote_count=int(_number(row.get("vote_count"))), vote_average=_number(row.get("vote_average")),
+                        backdrop_path=poster(row.get("backdrop_path"))))
+    remember(plain)
+    return out
+
+
+def collection(collection_id: int) -> dict:
+    """A TMDB film series: {name, backdrop_path, parts}."""
+    data = get(f"/collection/{int(collection_id)}", {"language": "en-US"}, ttl=DETAIL_TTL)
+    return {"name": clean_text(data.get("name"), 200), "backdrop_path": poster(data.get("backdrop_path")),
+            "parts": films(data.get("parts"))}
+
+
+def discover(params: dict, max_pages: int = 1) -> list:
+    out, page = [], 1
+    while page <= max_pages:
+        data = get("/discover/movie", dict(params, page=page), ttl=DETAIL_TTL)
+        out += films(data.get("results"))
+        total = data.get("total_pages")
+        if not isinstance(total, int) or page >= total:
+            break
+        page += 1
+    return out
+
+
+def recommendations(tmdb_id: int) -> list:
+    return films(get(f"/movie/{int(tmdb_id)}/recommendations", {"language": "en-US", "page": 1},
+                     ttl=DETAIL_TTL).get("results"))
+
+
+def person_films(person_id: int, role: str) -> list:
+    """The films a person directed, or had a main part in (role "director" or "actor")."""
+    data = get(f"/person/{int(person_id)}/movie_credits", {"language": "en-US"}, ttl=DETAIL_TTL)
+    if role == "director":
+        rows = [r for r in data.get("crew") or [] if isinstance(r, dict) and r.get("job") == "Director"]
+    else:
+        rows = [r for r in data.get("cast") or [] if isinstance(r, dict) and _number(r.get("order")) < 8]
+    return films(rows)
+
+
+def stream_names(tmdb_id: int, region: str) -> list:
+    """The services a movie streams on in one region (data from JustWatch)."""
+    data = get(f"/movie/{int(tmdb_id)}/watch/providers", ttl=DETAIL_TTL)
+    return _availability({"watch/providers": data})[region]["stream"]
+
+
+def film_images(tmdb_id: int) -> dict:
+    """Official title logos, stills and posters of a movie, best first, as image paths."""
+    data = get(f"/movie/{int(tmdb_id)}/images", {"include_image_language": "en,null"}, ttl=DETAIL_TTL)
+
+    def paths(kind, order, limit):
+        rows = [r for r in data.get(kind) or [] if isinstance(r, dict) and poster(r.get("file_path"))]
+        rows.sort(key=order)
+        return [r["file_path"] for r in rows[:limit]]
+
+    def liked(r):
+        return -_number(r.get("vote_average"))
+
+    return {
+        "logos": paths("logos", lambda r: (r["file_path"].endswith(".svg"), r.get("iso_639_1") != "en", liked(r)), 6),
+        "stills": paths("backdrops", lambda r: (r.get("iso_639_1") is not None, liked(r)), 12),   # textless first
+        "posters": paths("posters", lambda r: (r.get("iso_639_1") != "en", liked(r)), 8),
+    }

@@ -7,9 +7,10 @@
   "use strict";
   const API_BASE = "https://noyvjgames.fastapicloud.dev";
   const TOKEN_KEY = "hub_bearer_token";
-  const VIEWS = ["discover", "search", "want", "shelf", "more"];
+  const VIEWS = ["discover", "foryou", "search", "want", "shelf", "collections", "set", "more"];
+  const TAB_OF = { collections: "shelf", set: "shelf" };
 
-  const Shelf = (window.Shelf = { views: {}, keySet: null, detailsMissing: 0, current: "" });
+  const Shelf = (window.Shelf = { views: {}, keySet: null, detailsMissing: 0, current: "", listeners: [] });
   const $ = (Shelf.$ = (id) => document.getElementById(id));
 
   const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
@@ -141,6 +142,7 @@
       const out = await Shelf.api("/actions", { method: "POST", json });
       Shelf.toast(ACTION_DONE[action] + (action === "hide" && out.hidden_days ? " for " + out.hidden_days + " days" : "") + ": " + movie.title);
       if (Shelf.acted) Shelf.acted(out.item);
+      for (const listen of Shelf.listeners) listen(out.item);
       Shelf.changed();
       return out.item;
     } catch (e) { Shelf.toast(e.message); return null; }
@@ -249,16 +251,19 @@
 
   // ------------------------------------------------------------------------------------ tabs, start-up
 
-  Shelf.show = function (name) {
-    if (!VIEWS.includes(name)) name = "discover";
+  /* "#shelf", "#more" and so on; a set's own shelf is "#set/<key>". */
+  Shelf.show = function (address) {
+    let [name, arg] = String(address || "").split("/");
+    if (!VIEWS.includes(name) || (name === "set" && !arg)) { name = "discover"; arg = ""; }
     Shelf.current = name;
     for (const v of VIEWS) $("view-" + v).hidden = v !== name;
     for (const b of document.querySelectorAll("#tabs button")) {
-      if (b.dataset.view === name) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+      if (b.dataset.view === (TAB_OF[name] || name)) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
     }
-    if (location.hash !== "#" + name) history.replaceState(null, "", "#" + name);
+    const hash = "#" + name + (arg ? "/" + arg : "");
+    if (location.hash !== hash) history.replaceState(null, "", hash);
     const view = Shelf.views[name];
-    if (view && view.show) view.show();
+    if (view && view.show) view.show(arg);
   };
 
   /* Films saved while TMDB was unreachable get their full details a few at a time. */
@@ -303,6 +308,6 @@
     });
     watch.observe(root, { attributes: true, attributeFilter: ["class"] });
   }
-  // Deferred scripts run in order, so the other two have registered their views by DOMContentLoaded.
+  // Deferred scripts run in order, so the others have registered their views by DOMContentLoaded.
   document.addEventListener("DOMContentLoaded", boot);
 })();
