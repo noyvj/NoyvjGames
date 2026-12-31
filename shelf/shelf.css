@@ -36,9 +36,9 @@ header.bar .theme-toggle { white-space: nowrap; font-size: 0.85rem; padding: 0.3
 .spacer { flex: 1; }
 a.back { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
 
-#tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: repeat(5, 1fr);
+#tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: repeat(6, 1fr);
   background: var(--panel); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
-#tabs button { border: 0; border-radius: 0; background: none; padding: 0.3rem 0; min-height: 52px; min-width: 0; font-size: 0.82rem; }
+#tabs button { border: 0; border-radius: 0; background: none; padding: 0.3rem 0; min-height: 52px; min-width: 0; font-size: 0.76rem; line-height: 1.15; }
 #tabs button[aria-current="page"] { color: var(--accent); font-weight: 700; box-shadow: inset 0 3px 0 var(--accent); }
 
 main { max-width: 1100px; margin: 0 auto; padding: 0.6rem 0.75rem calc(76px + env(safe-area-inset-bottom)); }
@@ -145,6 +145,83 @@ progress { width: 100%; }
 .spine-year { font-size: 0.62rem; line-height: 1; margin-top: 4px; }
 @media (pointer: coarse) { .spine { flex-basis: 44px; width: 44px; } }
 
+/* ---- suggestions and collections ---- */
+.why { list-style: none; padding: 0; margin: 0.2rem 0; font-size: 0.85rem; }
+.why li { padding-left: 0.6rem; border-left: 3px solid var(--accent); margin: 0.15rem 0; overflow-wrap: anywhere; }
+.segments { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin: 0 0 0.6rem; }
+.segments a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 1rem; text-decoration: none; }
+.segments a[aria-current="true"] { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+.back-link, a.button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
+a.button { background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 0.35rem 0.8rem; color: var(--text); text-decoration: none; }
+a.button:hover { border-color: var(--accent); }
+.sets { list-style: none; padding: 0; margin: 0.6rem 0; display: grid; gap: 0.6rem; align-items: start;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+.set { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 0.6rem; min-width: 0;
+  content-visibility: auto; contain-intrinsic-size: auto 210px; }
+.set-head { display: flex; gap: 0.7rem; }
+.set .row button, .set .row a.button { font-size: 0.9rem; padding: 0.3rem 0.6rem; }
+.set-poster { flex: 0 0 48px; height: 72px; overflow: hidden; border-radius: 4px; font-size: 0.6rem; }
+.set-poster img { width: 100%; height: 100%; object-fit: cover; }
+.set-poster .no-poster { min-height: 0; padding: 0.2rem; }
+.set-text { flex: 1; min-width: 0; }
+.set-text h3 { margin: 0; font-size: 1rem; overflow-wrap: anywhere; }
+.set-text p { margin: 0.1rem 0 0.3rem; }
+details > summary { cursor: pointer; min-height: 44px; line-height: 44px; }
+.missing .rows li { content-visibility: visible; }
+.bulk-bar { position: fixed; left: 8px; right: 8px; bottom: calc(60px + env(safe-area-inset-bottom)); z-index: 25; display: flex;
+  gap: 0.5rem; align-items: center; max-width: 520px; margin: 0 auto; padding: 0.4rem 0.6rem; background: var(--panel);
+  border: 1px solid var(--accent); border-radius: 10px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35); }
+.bulk-bar span { flex: 1; min-width: 0; font-size: 0.9rem; }
+
+/* ---- a set's own shelf: one picture runs across the spines (sizes match shelf-sets.js) ---- */
+.set-row { display: flex; align-items: flex-end; gap: 2px; padding: 10px 10px 0; overflow-x: auto; overflow-y: hidden;
+  background: var(--shelf-back); border-bottom: 12px solid var(--wood); box-shadow: inset 0 -2px 0 var(--wood-hi); -webkit-overflow-scrolling: touch; }
+/* auto margins centre a short set and still let a long one scroll from its first spine */
+.set-row > .sp:first-child { margin-left: auto; }
+.set-row > .sp:last-child { margin-right: auto; }
+.sp { position: relative; flex: 0 0 56px; width: 56px; min-width: 56px; height: 240px; padding: 0; border: 0; border-radius: 3px 3px 0 0;
+  overflow: hidden; background: #262a40; color: #fff; }
+.sp:hover, .sp:focus-visible { transform: translateY(-6px); }
+.sp:focus-visible { outline-offset: -3px; }
+.sp > span { position: absolute; left: 0; right: 0; display: block; pointer-events: none; }
+.sp-mural { top: 0; bottom: 0; background-repeat: no-repeat; }
+.sp-top { top: 0; height: 76px; overflow: hidden; border-bottom: 2px solid rgba(255, 255, 255, 0.75); }
+.sp-top img { width: 100%; height: 100%; object-fit: cover; }
+.sp > .sp-title { top: 80px; bottom: 34px; overflow: hidden; }
+.sp-logo { position: absolute; left: 50%; top: 50%; width: 118px; height: 44px; object-fit: contain;
+  transform: translate(-50%, -50%) rotate(90deg); filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 5px rgba(0, 0, 0, 0.8)); }
+.sp-text { position: absolute; left: 50%; top: 4px; max-height: calc(100% - 8px); transform: translateX(-50%); writing-mode: vertical-rl;
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 0.85rem; font-weight: 700; line-height: 1.3; padding: 0.2rem 0.1rem;
+  background: rgba(0, 0, 0, 0.6); border-radius: 4px; }
+.sp > .sp-num { bottom: 0; height: 34px; font-size: 0.62rem; line-height: 1.2; background: rgba(0, 0, 0, 0.72); text-align: center; }
+.sp-num b { display: block; font-size: 0.85rem; }
+/* an unseen film is a faded gap in the picture */
+.sp.unseen { background: transparent; border: 2px dashed var(--muted); color: var(--text); }
+.sp.unseen .sp-mural { opacity: 0.16; filter: grayscale(1); }
+.sp.unseen .sp-top { border-bottom: 0; }
+.sp.unseen .sp-text, .sp.unseen .sp-num { background: none; color: var(--muted); }
+
+.thumbs { display: flex; gap: 0.4rem; overflow-x: auto; padding: 4px; align-items: center; }
+.thumbs > * { flex: 0 0 auto; }
+.thumb { padding: 2px; height: 92px; width: 66px; overflow: hidden; }
+.thumb.wide { width: 128px; height: 76px; }
+.thumb.logo { width: 112px; height: 56px; background: #555a6e; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb.logo img { object-fit: contain; }
+button[aria-pressed="true"].thumb { border: 3px solid var(--focus); }
+input[type="range"][type] { width: 100%; padding: 0; background: transparent; border: 0; }
+label.range { display: flex; }
+fieldset { border: 0; margin: 0.4rem 0; padding: 0; min-width: 0; }
+legend { color: var(--muted); font-size: 0.85rem; padding: 0; }
+dialog#art { width: min(420px, calc(100vw - 16px)); max-height: calc(100vh - 16px); overflow-y: auto; padding: 0.8rem;
+  background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 16px; }
+dialog#art::backdrop { background: rgba(0, 0, 0, 0.7); }
+dialog#art h3 { margin: 0 0 0.5rem; overflow-wrap: anywhere; }
+/* the top of a spine at twice its size, so the crop matches */
+.art-top { width: 112px; height: 152px; margin: 0 auto 0.4rem; overflow: hidden; background: #000; border-radius: 6px; touch-action: none; cursor: move; }
+.art-top img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-select: none; user-select: none; }
+.art-actions { position: sticky; bottom: -0.8rem; background: var(--panel); padding: 0.4rem 0; margin-bottom: 0; }
+
 /* ---- the movie dialog ---- */
 dialog#movie { padding: 0; border: 0; background: transparent; color: var(--text); width: min(420px, calc(100vw - 16px));
   height: min(660px, calc(100vh - 16px)); max-width: none; max-height: none; overflow: visible; }
@@ -180,5 +257,5 @@ dialog#movie::backdrop { background: rgba(0, 0, 0, 0.7); }
 }
 @media (prefers-reduced-motion: reduce) {
   .card, .flip-inner { transition: none; }
-  .spine:hover, .spine:focus-visible { transform: none; }
+  .spine:hover, .spine:focus-visible, .sp:hover, .sp:focus-visible { transform: none; }
 }

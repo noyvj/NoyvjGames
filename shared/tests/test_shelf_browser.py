@@ -33,6 +33,27 @@ def png(seed, width=20, height=30):
             + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b""))
 
 
+def chunked(width, height, kind, rows):
+    chunk = lambda name, data: struct.pack(">I", len(data)) + name + data + struct.pack(">I", zlib.crc32(name + data))
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, kind, 0, 0, 0))
+            + chunk(b"IDAT", zlib.compress(b"".join(b"\x00" + row for row in rows))) + chunk(b"IEND", b""))
+
+
+def picture(name):
+    """A stand-in for a TMDB image: stills are wide and banded (so slicing shows), logos are white blocks on
+    nothing, everything else is a two-tone poster."""
+    if name.startswith(("back", "coll", "still")):
+        def pixel(x, y):
+            band = ((x + y) // 14) % 3
+            return bytes((40 + x * 200 // 160, 60 + band * 60, 220 - y * 160 // 90))
+        return chunked(160, 90, 2, [b"".join(pixel(x, y) for x in range(160)) for y in range(90)])
+    if name.startswith("logo"):
+        on, off = b"\xff\xff\xff\xff", b"\x00\x00\x00\x00"
+        return chunked(120, 40, 6, [b"".join(on if 8 < y < 32 and (x // 14) % 2 == 0 else off for x in range(120))
+                                    for y in range(40)])
+    return png(name)
+
+
 class Backend:
     def __init__(self, *flags):
         self.process = subprocess.Popen([sys.executable, str(BACKEND), *flags], stdin=subprocess.PIPE,
@@ -70,7 +91,7 @@ def open_shelf(harness, backend, *, size=(1100, 800), who="noyvj", hash_="", ini
     h = harness(size=size, init_scripts=scripts, touch=touch)
     h.context.route(API + "/**", backend.handle)
     h.context.route("https://image.tmdb.org/**", lambda route, request: route.fulfill(
-        status=200, content_type="image/png", body=png(request.url.rsplit("/", 1)[1]), headers=CORS))
+        status=200, content_type="image/png", body=picture(request.url.rsplit("/", 1)[1]), headers=CORS))
     h.context.route("https://www.themoviedb.org/**", lambda route: route.fulfill(
         status=200, content_type="image/svg+xml",
         body='<svg xmlns="http://www.w3.org/2000/svg" width="110" height="14"><rect width="110" height="14" fill="#01b4e4"/></svg>'))

@@ -36,13 +36,14 @@ class FakeTmdb:
             film(31, "Lonely One", "2010-01-01", collection=9),
             film(41, "Hero Begins", "2008-05-01"), film(42, "Hero Returns", "2010-05-01"),
             film(43, "Heroes Unite", "2012-05-01"),
+            film(44, "Making the Heroes", "2012-06-01", genres=(99,)),
             film(61, "Recommended Ghost", "2015-01-01", genres=(27,)), film(62, "Also Liked", "2016-01-01"),
             film(63, "Director Work", "2017-01-01"), film(64, "Popular Thing", "2018-01-01", genres=(35,)),
             film(65, "Not Out Yet", "2099-06-01"),
         ]
         self.films = {f["id"]: f for f in films}
         self.collections = {7: "The Saga Collection", 8: "The Pair Collection", 9: "Lonely Collection"}
-        self.universe = [41, 42, 43]
+        self.universe = [41, 42, 43, 44]          # TMDB may tag a documentary; the rule leaves it out
         self.recommendations = {11: [61, 62, 12, 65], 41: [62]}
         self.directed = {500: [63, 11]}
         self.streams = {61: ["Netflix"], 62: ["Stan"], 63: ["Netflix"], 12: ["Netflix"], 64: ["Netflix"]}

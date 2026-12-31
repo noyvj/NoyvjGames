@@ -88,7 +88,10 @@ def _fetch_universe(rule: dict) -> dict:
     for tmdb_id in rule["include"]:
         if tmdb_id not in found:
             found[tmdb_id] = shelf_tmdb.summary(tmdb_id)
-    parts = [c for i, c in found.items() if i not in rule["exclude"]]
+    # The genres are checked here as well, so the rule holds whatever TMDB makes of without_genres.
+    unwanted = set(rule["without_genres"])
+    parts = [c for i, c in found.items()
+             if i not in rule["exclude"] and (i in rule["include"] or not unwanted.intersection(c.get("genre_ids") or []))]
     return {"name": rule["name"], "backdrop_path": None, "parts": parts}
 
 
@@ -140,14 +143,24 @@ def refresh(db: Session, limit: int) -> dict:
             "retry_after": problem.retry_after if problem else None}
 
 
-def films_of(row: ShelfSet, items: dict) -> tuple:
+def seen_by_series(items: dict) -> dict:
+    """{series id: [tmdb ids seen]}, worked out once for all the sets."""
+    out = {}
+    for tmdb_id, item in items.items():
+        if item.collection_id and item.status == "seen":
+            out.setdefault(item.collection_id, []).append(tmdb_id)
+    return out
+
+
+def films_of(row: ShelfSet, items: dict, by_series: Optional[dict] = None) -> tuple:
     """(released films in release order, how many are still to come). A film on the shelf that says it is in
     this series counts even if the stored list is older than it."""
     parts = {p["tmdb_id"]: p for p in _parts(row) if isinstance(p.get("tmdb_id"), int)}
     if row.key.startswith("collection-"):
         number = int(row.key.split("-", 1)[1])
-        for tmdb_id, item in items.items():
-            if item.collection_id == number and item.status == "seen" and tmdb_id not in parts:
+        for tmdb_id in (seen_by_series(items) if by_series is None else by_series).get(number, []):
+            if tmdb_id not in parts:
+                item = items[tmdb_id]
                 parts[tmdb_id] = {"tmdb_id": tmdb_id, "title": item.title, "year": item.year,
                                   "release_date": item.release_date or ("%d-01-01" % item.year if item.year else None),
                                   "poster_path": item.poster_path, "backdrop_path": item.backdrop_path}
@@ -168,12 +181,13 @@ def overview(db: Session) -> dict:
     complete first; finished sets apart."""
     items = movie_items(db)
     stored = _stored(db)
+    by_series = seen_by_series(items)
     open_sets, complete = [], []
     for key in wanted_keys(items):
         row = stored.get(key)
         if row is None:
             continue
-        parts, upcoming = films_of(row, items)
+        parts, upcoming = films_of(row, items, by_series)
         seen = [p for p in parts if p["tmdb_id"] in items and items[p["tmdb_id"]].status == "seen"]
         if len(parts) < 2 or not seen:
             continue

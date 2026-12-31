@@ -17,6 +17,20 @@
       ]
     },
     {
+      "id": "movie-shelf-2",
+      "game": "hub",
+      "title": "Movie shelf: collections, spine art and For you",
+      "since": "2027-01-01",
+      "why": "Finish this collection, the connected spines and the suggestions have only been run against a pretend TMDB.",
+      "how": "After importing or marking some films seen, open Movie shelf on your phone: Shelf, then Collections, open one series and the Marvel shelf, try Edit spine art, then the For you tab.",
+      "questions": [
+        "Is anything missing from the Marvel list, or in it that should not be (specials, shorts)?",
+        "Do the spines read as one picture, and are the characters recognisable at the top?",
+        "Were the title logos legible on the spines?",
+        "Do the suggestions and their reasons make sense?"
+      ]
+    },
+    {
       "id": "movie-shelf-1",
       "game": "hub",
       "title": "Movie shelf: first version",

@@ -263,6 +263,7 @@
     }
     const hash = "#" + name + (arg ? "/" + arg : "");
     if (location.hash !== hash) history.replaceState(null, "", hash);
+    if (Shelf.onShow) Shelf.onShow(name);
     const view = Shelf.views[name];
     if (view && view.show) view.show(arg);
   };

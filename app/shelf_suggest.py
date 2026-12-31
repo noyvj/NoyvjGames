@@ -94,8 +94,9 @@ class _Pool:
 
 
 def _series(db: Session, pool: _Pool, items: dict) -> None:
+    by_series = shelf_sets.seen_by_series(items)
     for row in db.query(ShelfSet).all():
-        parts, _ = shelf_sets.films_of(row, items)
+        parts, _ = shelf_sets.films_of(row, items, by_series)
         seen = [items[p["tmdb_id"]] for p in parts if p["tmdb_id"] in items and items[p["tmdb_id"]].status == "seen"]
         if not seen:
             continue
@@ -196,6 +197,9 @@ def suggest(db: Session, region: str, provider: str = "") -> dict:
                 pool.add(film, 0.3, why, "popular", on_service)
 
     _series(db, pool, items)
+    # Everything needed from the database has been read: give the connection back before the TMDB calls,
+    # so a swipe being saved at the same time never waits for one.
+    db.close()
     for item in _seeds(seen):
         attempt(lambda: from_seed(item))
     for person_id, entry in _top(profile["directors"], 2):
