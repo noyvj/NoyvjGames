@@ -191,7 +191,7 @@ def later(monkeypatch, days):
 def test_nothing_seen_means_nothing_to_finish(owner, tmdb):
     act(owner, "want", 11)
     body = get(owner, "/sets")
-    assert body == {"sets": [], "complete": [], "pending": 0, "details_missing": 0}
+    assert body == {"sets": [], "complete": [], "empty": [], "pending": 0, "details_missing": 0}
 
 
 def test_sets_count_released_films_closest_to_complete_first(owner, tmdb):
@@ -204,6 +204,7 @@ def test_sets_count_released_films_closest_to_complete_first(owner, tmdb):
     assert [(s["name"], s["seen"], s["total"]) for s in body["sets"]] == [
         ("Marvel Cinematic Universe", 2, 3), ("The Saga Collection", 1, 3)]
     saga = body["sets"][1]
+    assert [f["tmdb_id"] for f in saga["films"]][:1] == [11] and len(saga["films"]) == saga["total"]
     assert saga["upcoming"] == 2                                    # the unreleased two do not count
     assert [f["title"] for f in saga["missing"]] == ["Saga Two", "Saga Three"]
     assert [s["name"] for s in body["complete"]] == ["The Pair Collection"]     # a set of one is not listed
@@ -249,7 +250,7 @@ def test_without_a_key_the_stored_list_still_reads(owner, tmdb, monkeypatch):
     act(owner, "seen", 11)
     refresh(owner)
     monkeypatch.delenv("TMDB_API_KEY")
-    assert get(owner, "/sets")["sets"][0]["name"] == "The Saga Collection"
+    assert "The Saga Collection" in [x["name"] for x in get(owner, "/sets")["sets"]]
     assert "TMDB_API_KEY" in send(owner, "POST", "/sets/refresh", {"limit": 1}, code=503)["detail"]
     assert get(owner, "/sets/collection-7")["total"] == 3
 
@@ -261,7 +262,8 @@ def test_all_missing_films_to_watch_or_seen_and_undone(owner, tmdb):
     assert one["changed"] == 1 and [i["title"] for i in items(owner, "want")] == ["Saga Two"]
     rest = send(owner, "POST", "/sets/collection-7/add", {"action": "want"})
     assert rest["changed"] == 1                                      # not Saga Two again, not the unreleased
-    assert [f["status"] for f in get(owner, "/sets")["sets"][0]["missing"]] == ["want", "want"]
+    saga = next(x for x in get(owner, "/sets")["sets"] if x["key"] == "collection-7")
+    assert [f["status"] for f in saga["missing"]] == ["want", "want"]
     seen = send(owner, "POST", "/sets/collection-7/add", {"action": "seen"})
     assert seen["changed"] == 2 and len(items(owner, "seen")) == 3
     assert send(owner, "POST", "/undo-many", {"action_ids": seen["action_ids"]}) == {"undone": 2}
@@ -426,3 +428,11 @@ def test_a_big_history_stays_modest(owner, tmdb):
     body = suggestions(owner)
     assert body["seen"] == 2000 and len(tmdb.calls) <= 25
     assert get(owner, "/sets")["pending"] == 1
+
+
+def test_the_universe_is_listed_first_even_with_none_of_it_seen(owner, tmdb):
+    act(owner, "seen", 11)                                        # one Saga film, nothing Marvel
+    refresh(owner)
+    sets = get(owner, "/sets")["sets"]
+    assert sets[0]["key"] == "universe-mcu" and sets[0]["seen"] == 0
+    assert [s["tag"] for s in sets] == [None, None]

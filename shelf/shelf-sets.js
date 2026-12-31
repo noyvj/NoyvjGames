@@ -84,40 +84,34 @@
 
   // ------------------------------------------------------------------------------------ finish this collection
 
-  const openSets = new Set();       // missing lists the owner has opened stay open across redraws
   let listRun = 0;
 
-  function missingRow(m) {
-    return el("li", {},
-      el("button", { type: "button", class: "link", onclick: () => Shelf.openMovie(m, null, true) }, m.title + " (" + Shelf.yearText(m) + ")"),
-      badge(m.status),
-      el("span", { class: "row" },
-        m.status !== "want" ? button("Want", () => Shelf.act("want", m), { "aria-label": "Want to watch " + m.title }) : null,
-        button("Seen it", () => Shelf.act("seen", m), { "aria-label": "Seen " + m.title })));
+  /* One place on a set's shelf: the film's poster once seen, a greyed gap until then. */
+  function slot(film, index) {
+    const seen = film.status === "seen";
+    let art = null;
+    if (film.poster_path) {
+      art = picture(film.poster_path, "w92");
+      art.addEventListener("error", () => art.remove(), { once: true });
+    }
+    return el("button", {
+      type: "button", class: "slot" + (seen ? "" : " unseen"), "data-tmdb": film.tmdb_id, title: film.title,
+      "aria-label": (index + 1) + ". " + film.title + ", " + Shelf.yearText(film) + (seen ? ", seen" : film.status === "want" ? ", to watch" : ", not seen"),
+      onclick: () => Shelf.openMovie(film, null, !seen),
+    },
+    art,
+    seen ? null : el("span", { class: "slot-title", "aria-hidden": "true" }, film.title),
+    film.status === "want" ? el("span", { class: "slot-want", "aria-hidden": "true" }, "Want") : null);
   }
 
   function entry(set) {
-    const list = el("ul", { class: "rows" });
-    const fill = () => { if (!list.firstChild) list.replaceChildren(...set.missing.map(missingRow)); };
-    let details = null;
-    if (set.missing.length) {
-      details = el("details", { class: "missing" }, el("summary", {}, "Missing " + films(set.missing.length)), list);
-      details.addEventListener("toggle", () => {
-        if (details.open) { openSets.add(set.key); fill(); } else openSets.delete(set.key);
-      });
-      if (openSets.has(set.key)) { details.open = true; fill(); }
-    }
     return el("li", { class: "set", "data-set": set.key },
-      el("div", { class: "set-head" },
-        el("div", { class: "set-poster", "aria-hidden": "true" }, Shelf.poster({ title: set.name, poster_path: set.poster_path }, "w92", { alt: "" })),
-        el("div", { class: "set-text" },
-          el("h3", {}, set.name),
-          el("p", { class: "muted" }, set.seen + " of " + set.total + " seen" + (set.upcoming ? " · " + set.upcoming + " not out yet" : "")),
-          el("progress", { max: set.total, value: set.seen, "aria-label": set.name + ": " + set.seen + " of " + set.total + " seen" }))),
-      el("div", { class: "row" },
-        el("a", { class: "button", href: "#set/" + set.key, "aria-label": "See the shelf of " + set.name }, "See its shelf"),
-        bulkButtons(set, set.missing)),
-      details);
+      el("a", { class: "set-head", href: "#set/" + set.key, "aria-label": "See the shelf of " + set.name },
+        el("h3", {}, set.name),
+        set.tag ? el("span", { class: "badge" }, set.tag) : null,
+        el("span", { class: "muted set-count" }, set.seen + " of " + set.total + " seen" + (set.upcoming ? " · " + set.upcoming + " not out yet" : "")),
+        el("span", { "aria-hidden": "true", class: "set-go" }, "›")),
+      el("div", { class: "lane" }, set.films.map(slot)));
   }
 
   function drawSets(data) {
@@ -127,6 +121,7 @@
     $("sets-done-count").textContent = data.complete.length;
     $("sets-done-list").replaceChildren(...data.complete.map(entry));
     const notes = [];
+    if (data.empty.length) notes.push("TMDB returned no films for " + data.empty.join(", ") + ".");
     if (data.pending) notes.push(Shelf.keySet === false ? "Series lists need the TMDB key." : "Looking up " + data.pending + " more…");
     if (data.details_missing) notes.push(films(data.details_missing) + " still need their details, so some series may be missing.");
     if (!notes.length && !data.sets.length) {
@@ -193,7 +188,7 @@
     return el("img", { src: Shelf.posterUrl(path, size), alt: "", draggable: "false", loading: "lazy", ...(attrs || {}) });
   }
 
-  /* The title down the spine: TMDB's logo turned on its side, else plain letters. */
+  /* The title at the foot of the spine, clear of the picture: TMDB's logo, else plain letters. */
   function spineTitle(film) {
     const text = () => el("span", { class: "sp-text" }, film.title);
     const box = el("span", { class: "sp-title", "aria-hidden": "true" });
@@ -223,8 +218,7 @@
     },
     el("span", { class: "sp-mural", "aria-hidden": "true" }),
     el("span", { class: "sp-top", "aria-hidden": "true" }, top),
-    spineTitle(film),
-    el("span", { class: "sp-num", "aria-hidden": "true" }, el("b", {}, index + 1), film.year || ""));
+    spineTitle(film));
   }
 
   function drawSet() {

@@ -53,12 +53,12 @@ def wanted_keys(items: dict) -> dict:
     anything is seen (only its film list can say whether a seen film belongs to it)."""
     seen = [i for i in items.values() if i.status == "seen"]
     out = {}
+    if seen:      # universes first, so they are looked up before a long queue of series
+        for rule in UNIVERSES:
+            out["universe-" + rule["key"]] = rule["name"]
     for item in sorted(seen, key=lambda i: i.id):
         if item.collection_id:
             out["collection-%d" % item.collection_id] = item.collection_name or "Film series"
-    if seen:
-        for rule in UNIVERSES:
-            out["universe-" + rule["key"]] = rule["name"]
     return out
 
 
@@ -176,28 +176,50 @@ def _film(part: dict, item: Optional[ShelfItem]) -> dict:
             "status": item.status if item else None}
 
 
+def _marvel_tag(parts: list, items: dict, universe_ids: set) -> Optional[str]:
+    """Where a film series stands: in the MCU, partly, or Marvel but outside it (the Fox X-Men films)."""
+    if not universe_ids:
+        return None
+    inside = sum(p["tmdb_id"] in universe_ids for p in parts)
+    if inside:
+        return "In the MCU" if inside == len(parts) else "Partly in the MCU"
+    for part in parts:
+        item = items.get(part["tmdb_id"])
+        if item and "marvel" in (item.companies_json or "").casefold():
+            return "Marvel, not MCU"
+    return None
+
+
 def overview(db: Session) -> dict:
-    """"Finish this collection": every set of two or more released films with at least one seen, closest to
-    complete first; finished sets apart."""
+    """"Finish this collection": universes first, then every series of two or more released films with at
+    least one seen, closest to complete first; finished sets apart. Each set carries all its films, so the
+    page can show it as a shelf with gaps."""
     items = movie_items(db)
     stored = _stored(db)
     by_series = seen_by_series(items)
-    open_sets, complete = [], []
+    universe_ids = {p["tmdb_id"] for key, row in stored.items() if key.startswith("universe-") for p in _parts(row)}
+    open_sets, complete, empty = [], [], []
     for key in wanted_keys(items):
         row = stored.get(key)
         if row is None:
             continue
+        universe = key.startswith("universe-")
         parts, upcoming = films_of(row, items, by_series)
         seen = [p for p in parts if p["tmdb_id"] in items and items[p["tmdb_id"]].status == "seen"]
-        if len(parts) < 2 or not seen:
+        if universe and not parts:
+            empty.append(row.name)
+        if len(parts) < 2 or not (seen or universe):
             continue
-        missing = [_film(p, items.get(p["tmdb_id"])) for p in parts if p not in seen]
+        films = [_film(p, items.get(p["tmdb_id"])) for p in parts]
+        missing = [f for f in films if f["status"] != "seen"]
         entry = {"key": key, "name": row.name, "kind": key.split("-", 1)[0], "seen": len(seen), "total": len(parts),
-                 "upcoming": upcoming, "poster_path": seen[0].get("poster_path"), "missing": missing}
+                 "upcoming": upcoming, "films": films, "missing": missing,
+                 "tag": None if universe else _marvel_tag(parts, items, universe_ids)}
         (open_sets if missing else complete).append(entry)
-    open_sets.sort(key=lambda s: (-s["seen"] / s["total"], s["total"] - s["seen"], s["name"].casefold()))
-    complete.sort(key=lambda s: (-s["total"], s["name"].casefold()))
-    return {"sets": open_sets, "complete": complete, "pending": len(pending_keys(db, items)),
+    open_sets.sort(key=lambda s: (s["kind"] != "universe", -s["seen"] / s["total"], s["total"] - s["seen"],
+                                  s["name"].casefold()))
+    complete.sort(key=lambda s: (s["kind"] != "universe", -s["total"], s["name"].casefold()))
+    return {"sets": open_sets, "complete": complete, "empty": empty, "pending": len(pending_keys(db, items)),
             "details_missing": shelf_library.details_missing(db)}
 
 

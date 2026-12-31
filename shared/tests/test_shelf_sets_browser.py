@@ -48,23 +48,24 @@ def names(page):
 def test_finish_this_collection_lists_closest_first_and_adds_the_missing(harness, backend):
     b, h, page = started(harness, backend)
     page.wait_for_function("document.querySelectorAll('#sets-list .set').length === 3")
-    assert names(page) == ["Harbour Pair", "The Night Shift Collection", "Marvel Cinematic Universe"]
+    assert names(page) == ["Marvel Cinematic Universe", "Harbour Pair", "The Night Shift Collection"]
     saga = page.locator('.set[data-set="collection-7"]')
     assert "2 of 4 seen" in saga.text_content()
-    saga.locator("summary").click()
-    missing = saga.locator(".missing li")
-    missing.first.wait_for()
-    assert missing.count() == 2 and "Paper Lanterns" in missing.first.text_content()
-    missing.first.locator("button", has_text="Want").click()
+    gaps = saga.locator(".slot.unseen")
+    assert saga.locator(".slot").count() == 4 and gaps.count() == 2
+    assert "Paper Lanterns" in gaps.first.text_content()
+    gaps.first.click()                                                   # a gap opens the film's card
+    page.click("dialog#movie .back >> text=Want to watch")
     wait_saved(page, b, "want", 1)
-    page.wait_for_selector('.set[data-set="collection-7"] .badge')       # redrawn, still open
-    assert saga.locator(".missing li").count() == 2
-
-    saga.locator("text=Want all 1 missing").click()
+    page.click("dialog#movie .back >> text=Close")
+    page.wait_for_selector('.set[data-set="collection-7"] .slot-want')
+    open_set(page, "collection-7")
+    page.click("#set-want")
     wait_saved(page, b, "want", 2)
     page.wait_for_selector("#bulk-bar:not([hidden])")
-    saga.locator("text=Mark all 2 seen").click()
+    page.click("#set-seen")
     wait_saved(page, b, "seen", 8)
+    page.go_back()
     page.wait_for_selector("#sets-done:not([hidden])")
     assert "The Night Shift Collection" not in names(page)
     page.click("#bulk-undo")
@@ -77,7 +78,7 @@ def test_finish_this_collection_lists_closest_first_and_adds_the_missing(harness
 
 
 def open_set(page, key):
-    page.click(f'.set[data-set="{key}"] a.button')
+    page.click(f'.set[data-set="{key}"] a.set-head')
     page.wait_for_selector("#view-set:not([hidden]) .sp")
 
 
@@ -227,7 +228,6 @@ def test_hundreds_of_series_stay_quick(harness, backend):
     h = open_shelf(harness, b, hash_="#collections", size=(375, 740), touch=True)
     h.page.wait_for_function("document.querySelectorAll('#sets-list .set').length === 400", timeout=15000)
     assert time.time() - start < 10 and overflow(h.page) == 0
-    assert h.page.locator("#sets-list .missing li").count() == 0            # rows are made when opened
     assert h.errors == []
 
 
@@ -236,7 +236,6 @@ def test_hundreds_of_series_stay_quick(harness, backend):
 def test_new_views_do_not_scroll_sideways_and_targets_are_big_enough(harness, backend, width, theme):
     b, h, page = started(harness, backend, size=(width, 740), init=["localStorage.setItem('theme','%s')" % theme])
     page.wait_for_function("document.querySelectorAll('#sets-list .set').length === 3")
-    page.locator('.set[data-set="collection-7"] summary').click()
 
     def check(view):
         page.wait_for_timeout(200)
