@@ -12,12 +12,11 @@
      Text from TMDB and from imported files is only ever written with textContent. -->
 <link rel="icon" href="../icons/icon-192.png">
 <script src="../shared/theme.js"></script>
-<link rel="stylesheet" href="shelf.css?v=e0152510">
-<script src="shelf-core.js?v=ffdca857" defer></script>
-<script src="shelf-feed.js?v=30e62480" defer></script>
+<link rel="stylesheet" href="shelf.css?v=3b999ea1">
+<script src="shelf-core.js?v=c78b0c78" defer></script>
+<script src="shelf-feed.js?v=b2de679b" defer></script>
 <script src="shelf-library.js?v=4896ae2b" defer></script>
 <script src="shelf-sets.js?v=f2c77cb3" defer></script>
-<script src="shelf-foryou.js?v=96f447ca" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
@@ -30,7 +29,6 @@
 
 <nav id="tabs" aria-label="Sections">
   <button type="button" data-view="discover">Discover</button>
-  <button type="button" data-view="foryou">For you</button>
   <button type="button" data-view="search">Search</button>
   <button type="button" data-view="want">To watch</button>
   <button type="button" data-view="shelf">Shelf</button>
@@ -44,12 +42,13 @@
   <section id="view-discover" class="view" aria-labelledby="h-discover">
     <h2 id="h-discover" class="sr-only">Discover</h2>
     <div class="filter-bar">
-      <label>Country
+      <label><span>Country</span>
         <select id="region">
           <option value="US">United States</option>
           <option value="AU">Australia</option>
         </select>
       </label>
+      <label id="fy-only" hidden><span>Only on</span> <select id="fy-provider"><option value="">any service</option></select></label>
       <button id="custom-toggle" type="button" aria-expanded="false" aria-controls="custom">Custom filter</button>
     </div>
     <div id="chips" class="chips" role="group" aria-label="Filters"></div>
@@ -99,23 +98,6 @@
     <div id="rate-bar" class="panel" hidden></div>
     <p id="feed-note" class="muted" role="status"></p>
     <p class="muted keys">Swipe right for seen, left for want to watch, up to hide. Keys: → ← ↑, N for not sure, U to undo, I for details.</p>
-  </section>
-
-  <section id="view-foryou" class="view" aria-labelledby="h-foryou" hidden>
-    <h2 id="h-foryou">For you</h2>
-    <div class="row">
-      <label>Country
-        <select id="fy-region">
-          <option value="US">United States</option>
-          <option value="AU">Australia</option>
-        </select>
-      </label>
-      <label>Only streaming on <select id="fy-provider"><option value="">anywhere</option></select></label>
-      <button id="fy-again" type="button">Refresh</button>
-    </div>
-    <p class="muted">Worked out from what you have marked seen and your stars.</p>
-    <p id="fy-note" class="muted" role="status"></p>
-    <ul id="fy-list" class="tiles" aria-label="Suggested films"></ul>
   </section>
 
   <section id="view-search" class="view" aria-labelledby="h-search" hidden>

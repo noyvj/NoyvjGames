@@ -40,15 +40,50 @@
     };
   }
 
+  /* "For you" is a filter like the others: the cards come from the suggestions, each saying why. */
+  const FOR_YOU = { id: "foryou", name: "For you", filters: {} };
+  const PROVIDER_KEY = "shelf-fy-provider";
+  const forYou = () => active.id === "foryou";
+  let providersListed = "";
+
+  async function fillOnly() {
+    $("fy-only").hidden = !forYou();
+    $("fy-only").parentElement.classList.toggle("tight", forYou());     // two dropdowns: drop their captions
+    if (!forYou() || !Shelf.keySet || providersListed === region) return;
+    const wanted = Shelf.lsGet(PROVIDER_KEY) || "";
+    const show = (names) => {
+      $("fy-provider").replaceChildren(el("option", { value: "" }, "any service"),
+        ...(wanted && !names.includes(wanted) ? [wanted, ...names] : names).map((n) => el("option", { value: n }, n)));
+      $("fy-provider").value = wanted;
+    };
+    show([]);
+    try {
+      const { results } = await Shelf.api("/lookup/providers", { params: { region } });
+      providersListed = region;
+      show(results.slice(0, 60).map((p) => p.name));
+    } catch (e) { /* "anywhere" still works */ }
+  }
+
+  /* Suggestions are one list, worked out again when the cards run low: nothing new means the end. */
+  async function fetchCards() {
+    if (!forYou()) {
+      const data = await Shelf.api("/feed", { params: params() });
+      return { movies: data.movies, next: data.next_page, note: data.notice || "" };
+    }
+    const data = await Shelf.api("/suggestions", { params: { region, provider: Shelf.lsGet(PROVIDER_KEY) || "" } });
+    return { movies: data.suggestions, next: 1, note: [data.note, data.notice].filter(Boolean).join(" ") };
+  }
+
   function loadMore() {
     if (loading || !nextPage || !Shelf.keySet) return loading || Promise.resolve();
     const mine = run;
-    loading = Shelf.api("/feed", { params: params() }).then((data) => {
+    loading = fetchCards().then((data) => {
       if (mine !== run) return;
       const have = new Set(queue.map((m) => m.tmdb_id));
-      queue.push(...data.movies.filter((m) => !have.has(m.tmdb_id) && !handled.has(m.tmdb_id)));
-      nextPage = data.next_page;
-      note = data.notice || "";
+      const fresh = data.movies.filter((m) => !have.has(m.tmdb_id) && !handled.has(m.tmdb_id));
+      queue.push(...fresh);
+      nextPage = forYou() && !fresh.length ? null : data.next;
+      note = data.note;
       failed = "";
     }).catch((e) => {
       if (mine !== run) return;
@@ -67,6 +102,21 @@
     queue = []; nextPage = 1; loading = null; note = ""; failed = "";
     handled.clear();
     render();
+    fillOnly();
+    loadMore();
+    if (forYou()) addSeriesPicks();
+  }
+
+  /* Series lists still to be fetched add "next in the series" suggestions: take those in when they arrive. */
+  async function addSeriesPicks() {
+    const mine = run;
+    await loading;
+    const fetched = await Shelf.refreshSets();
+    if (!fetched || mine !== run) return;
+    await loading;
+    queue = queue.slice(0, 1);
+    forget();
+    nextPage = 1;
     loadMore();
   }
 
@@ -83,6 +133,7 @@
       if (Shelf.keySet === false) text = "The feed needs the TMDB key.";
       else if (failed) text = failed;
       else if (loading || nextPage) text = "Finding movies…";
+      else if (forYou()) text = "Nothing more to suggest right now. Mark more films seen, or try another filter.";
       deck.replaceChildren(el("div", { class: "card empty" }, el("p", {}, text),
         failed ? button("Try again", () => { failed = ""; loadMore(); render(); }) : null,
         !failed && !loading && nextPage && Shelf.keySet ? button("Look further", () => { loadMore(); render(); }) : null));
@@ -96,7 +147,8 @@
       el("div", { class: "card-text" },
         el("h3", {}, movie.title),
         el("p", { class: "muted" }, [Shelf.yearText(movie), (movie.genres || []).join(", ")].filter(Boolean).join(" · ")),
-        el("p", { class: "overview" }, movie.overview || "")),
+        movie.why ? el("ul", { class: "why" }, movie.why.slice(0, 1).map((line) => el("li", {}, line)))
+          : el("p", { class: "overview" }, movie.overview || "")),
       el("span", { class: "hint hint-seen", "aria-hidden": "true" }, "Seen"),
       el("span", { class: "hint hint-want", "aria-hidden": "true" }, "Want"),
       el("span", { class: "hint hint-hide", "aria-hidden": "true" }, "Hide"));
@@ -259,7 +311,7 @@
         }, { class: "chip-del", "aria-label": "Delete the saved filter " + s.name }));
     });
     if (active.id === "custom") list.unshift(chip(active, {}));
-    $("chips").replaceChildren(...mine, ...list);
+    $("chips").replaceChildren(chip(FOR_YOU, { "data-preset": "foryou" }), ...mine, ...list);
   }
 
   let genresLoaded = false, providersFor = "";
@@ -320,6 +372,7 @@
 
   function wire() {
     $("region").value = region;
+    $("fy-provider").addEventListener("change", () => { Shelf.lsSet(PROVIDER_KEY, $("fy-provider").value); reload(); });
     $("region").addEventListener("change", () => Shelf.setRegion($("region").value));
     $("custom-toggle").addEventListener("click", () => {
       const open = $("custom").hidden;
@@ -378,7 +431,7 @@
   };
 
   async function show() {
-    if (started && Shelf.feedStale) { Shelf.feedStale = false; reload(); return; }
+    if (started && (Shelf.feedStale || (forYou() && Shelf.tasteStale && queue.length < 2))) { Shelf.feedStale = Shelf.tasteStale = false; reload(); return; }
     if (started) { render(); if (queue.length < KEEP_AHEAD) loadMore(); return; }
     started = true;
     render();
@@ -388,7 +441,9 @@
       saved = data.saved;
       drawChips();
     } catch (e) { Shelf.problem(e, () => { started = false; show(); }); return; }
+    fillOnly();
     loadMore();
+    if (forYou()) addSeriesPicks();
     render();
   }
 

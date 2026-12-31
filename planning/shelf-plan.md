@@ -22,6 +22,8 @@ Owner-only page. The user answered these on 2027-01-01 (question numbers from th
 - Connected spine art, like Hachette's DC Heroes and Villains books: one mural runs across the set, and the top of each spine shows that film's main character so it is recognisable. Use official images from TMDB (mural: one wide still sliced across the spines; top: a crop of that film's own poster or still, which the owner can swap and reposition; title: TMDB's title logo where there is one). Unseen films are faded gaps. Do not draw copyrighted characters by hand.
 - Other big series get the same treatment, but hand-made lists and tuned spine art are only done after the history is imported, for series the owner actually watches. Plain film series work automatically from TMDB, with default art; do not hand-build sets in advance.
 
+- Feedback 2027-01-01, done: "For you" is a filter chip in the swipe feed, not its own page; collections are shelves with greyed gaps; the MCU set is on top and other series are tagged In, Partly in, or Marvel but not MCU; smaller spine top with the title at the foot.
+
 ## Rules
 - Data from TMDB (non-commercial use, credit TMDB; watch providers credit JustWatch). No ad bar on this page.
 - The TMDB key stays on the backend (`TMDB_API_KEY`), never in the repo. No poster images committed.

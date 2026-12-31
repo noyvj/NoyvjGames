@@ -9,5 +9,5 @@ spec.loader.exec_module(stamps)
 
 def test_every_shelf_asset_address_carries_its_current_hash():
     page = (stamps.SHELF / "index.html").read_text(encoding="utf-8")
-    assert len(stamps.ASSET.findall(page)) >= 6
+    assert len(stamps.ASSET.findall(page)) >= 5
     assert stamps.stamped(page) == page, "run python3 scripts/stamp-shelf-assets.py"

@@ -170,43 +170,40 @@ def test_a_universe_shelf_scrolls_in_itself_and_marks_all_seen(harness, backend)
     assert h.errors == []
 
 
-def test_for_you_says_why_and_a_button_takes_the_film_off_at_once(harness, backend):
+def test_for_you_is_a_swipe_feed_that_says_why(harness, backend):
     b = backend()
     mark(b, 100, stars=5)
     mark(b, 102, 105, stars=4)
-    h = open_shelf(harness, b, hash_="#foryou", size=(375, 740))
+    h = open_shelf(harness, b, size=(375, 740), init=["localStorage.setItem('shelf-filter', JSON.stringify({id:'foryou',name:'For you',filters:{}}))"])
     page = h.page
+    assert page.locator('#tabs [data-view="foryou"]').count() == 0              # no page of its own
     # the series picks arrive once the series lists have been fetched
-    page.wait_for_selector("#fy-list .why li >> text=in The Night Shift Collection")
-    text = page.text_content("#fy-list")
-    assert "Because you gave The Long Night Shift 5 stars" in text
-    assert page.inner_text("#fy-note").startswith("Only 3 seen so far")
-    ids = page.eval_on_selector_all("#fy-list .tile", "els => els.map(e => e.dataset.tmdb)")
-    assert len(ids) == len(set(ids)) and not {"100", "102", "105"} & set(ids)
+    page.wait_for_function("document.querySelectorAll('#deck .card .why li').length > 0")
+    assert page.inner_text("#feed-note").startswith("Only 3 seen so far")
+    assert page.get_attribute('[data-preset="foryou"]', "aria-pressed") == "true"
+    page.wait_for_timeout(800)
+    shown = []
+    for _ in range(3):
+        shown.append(page.text_content("#deck .card h3"))
+        page.click('[data-action="want"]')
+    assert len(set(shown)) == 3
+    wait_saved(page, b, "want", 3)
     shot(page, "for-you-phone")
 
-    first = page.locator("#fy-list .tile").first
-    gone = first.get_attribute("data-tmdb")
-    first.locator("button", has_text="Want").click()
-    assert page.locator(f'#fy-list .tile[data-tmdb="{gone}"]').count() == 0       # at once, not after the save
-    wait_saved(page, b, "want", 1)
-
     page.select_option("#fy-provider", "Netflix")
-    page.wait_for_function("document.getElementById('fy-note').textContent.startsWith('Only 3 seen')")
+    page.wait_for_function("document.querySelector('#deck .card .why li') !== null")
     assert any("provider=Netflix" in path for _, path in b.calls)
-    page.wait_for_function("document.querySelectorAll('#fy-list .tile').length > 0")
-    page.select_option("#fy-region", "AU")
-    assert page.input_value("#fy-region") == "AU"
-    page.click('#tabs [data-view="discover"]')
-    assert page.input_value("#region") == "AU"                           # one country for the whole page
+    page.click('[data-preset="popular"]')
+    page.wait_for_function("document.querySelector('#deck .card .overview') !== null")
+    assert page.is_hidden("#fy-only")
     assert overflow(page) == 0 and h.errors == []
 
 
 def test_nothing_seen_and_no_key_still_make_sense(harness, backend):
     b = backend()
-    h = open_shelf(harness, b, hash_="#foryou")
-    h.page.wait_for_selector("#fy-list .tile")
-    assert "Nothing is marked seen" in h.page.inner_text("#fy-note")
+    h = open_shelf(harness, b)
+    h.page.click('[data-preset="foryou"]')
+    h.page.wait_for_function("document.getElementById('feed-note').textContent.includes('Nothing is marked seen')")
     h.page.click('#tabs [data-view="shelf"]')
     h.page.click('#view-shelf .segments >> text=Collections')
     h.page.wait_for_function("document.getElementById('sets-note').textContent.startsWith('Nothing yet')")
@@ -216,8 +213,8 @@ def test_nothing_seen_and_no_key_still_make_sense(harness, backend):
     b.send({"series": 2})
     h = open_shelf(harness, b, hash_="#collections")
     h.page.wait_for_function("document.querySelectorAll('#sets-list .set').length === 2")
-    h.page.click('#tabs [data-view="foryou"]')
-    h.page.wait_for_function("document.getElementById('fy-note').textContent.includes('TMDB key')")
+    h.page.click('#tabs [data-view="discover"]')
+    h.page.wait_for_function("document.getElementById('deck').textContent.includes('TMDB key')")
     assert h.errors == []
 
 
@@ -259,7 +256,8 @@ def test_new_views_do_not_scroll_sideways_and_targets_are_big_enough(harness, ba
     assert page.eval_on_selector("dialog#art", "d => d.scrollWidth - d.clientWidth") <= 0
     shot(page, f"art-{width}-{theme}")
     page.click("dialog#art >> text=Cancel")
-    page.click('#tabs [data-view="foryou"]')
-    page.wait_for_selector("#fy-list .tile")
+    page.click('#tabs [data-view="discover"]')
+    page.click('[data-preset="foryou"]')
+    page.wait_for_selector("#deck .card .why li")
     check("foryou")
     assert h.errors == []
