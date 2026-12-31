@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 248;
+const SW_VERSION = 249;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -3635,6 +3635,10 @@ self.addEventListener("fetch", (event) => {
   // The movie shelf's posters can run to thousands of files: leave them to the browser's own cache.
   // Kept here they would count heavily against the site's storage and crowd out the games.
   if (url.hostname === "image.tmdb.org") return;
+  // The movie shelf only works online, and its files carry a content hash in their address
+  // (scripts/stamp-shelf-assets.py). The cache here ignores that query, so a slow network could pair a
+  // new page with an old script: let the browser handle the shelf itself.
+  if (sameOrigin && url.pathname.startsWith(new URL("./shelf/", self.location.href).pathname)) return;
 
   if (!sameOrigin && runtimeUrl(url)) {
     event.respondWith(runtimeResponse(event));

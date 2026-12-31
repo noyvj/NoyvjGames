@@ -464,8 +464,11 @@ def test_a_phone_shows_the_card_and_every_swipe_button_without_scrolling(harness
 def test_the_page_is_private_and_has_no_ads():
     html = (ROOT / "shelf" / "index.html").read_text(encoding="utf-8")
     assert 'name="robots" content="noindex, nofollow"' in html and "ad-bar" not in html and "adsbygoogle" not in html
-    for name in ("sitemap.xml", "robots.txt", "index.html", "script.js", "manifest.json", "sw.js"):
+    for name in ("sitemap.xml", "robots.txt", "index.html", "script.js", "manifest.json"):
         assert "shelf/" not in (ROOT / name).read_text(encoding="utf-8"), name
+    worker = (ROOT / "sw.js").read_text(encoding="utf-8")
+    assert '"shelf/' not in worker                            # never precached
+    assert 'new URL("./shelf/", self.location.href)' in worker  # and left to the browser, not cached
 
 
 def test_swiping_never_waits_for_a_slow_server(harness, backend):
