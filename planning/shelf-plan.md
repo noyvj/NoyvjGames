@@ -14,6 +14,14 @@ Owner-only page. The user answered these on 2027-01-01 (question numbers from th
 - Shelf: spines, tap to pull one out and flip it (12c). Holds everything watched (13a). Automatic sorting plus hand-arranged custom shelves (14c).
 - 3D room after the flat shelf works (16a): cozy den (17a), free walking (18a; tap to glide would be acceptable), decorations partly available and partly earned (19c).
 
+## Added 2027-01-01
+- Suggestions worked out from what has been watched and the stars given, each saying why it was picked. No AI service needed.
+- "Finish this collection": every series or universe with at least one seen, closest to complete first, with the missing films addable to the to-watch list.
+- Stacked shelves: movies are the base shelf, shows sit under them, everything else under that. A universe like the MCU uses all three; the movie count is the headline and the others have their own.
+- Sets are in release order (2a).
+- Connected spine art, like Hachette's DC Heroes and Villains books: one mural runs across the set, and the top of each spine shows that film's main character so it is recognisable. Use official images from TMDB (mural: one wide still sliced across the spines; top: a crop of that film's own poster or still, which the owner can swap and reposition; title: TMDB's title logo where there is one). Unseen films are faded gaps. Do not draw copyrighted characters by hand.
+- Other big series get the same treatment, but hand-made lists and tuned spine art are only done after the history is imported, for series the owner actually watches. Plain film series work automatically from TMDB, with default art; do not hand-build sets in advance.
+
 ## Rules
 - Data from TMDB (non-commercial use, credit TMDB; watch providers credit JustWatch). No ad bar on this page.
 - The TMDB key stays on the backend (`TMDB_API_KEY`), never in the repo. No poster images committed.
@@ -23,13 +31,14 @@ Owner-only page. The user answered these on 2027-01-01 (question numbers from th
 | # | Step | Status |
 |---|------|--------|
 | 1 | Flat version: backend, search, swipe feed with filters, to-watch list, shelf, Letterboxd import | Built; not yet tried against real TMDB |
-| 2 | Custom shelves by hand, decorations, more presets | |
+| 2 | Suggestions from watch history, finish-this-collection lists, connected spine art (below) | |
+| 2b | Custom shelves by hand, decorations, more presets | |
 | 3 | TV, with Serializd import (no official export found; check the account settings) | |
 | 4 | 3D cozy den | |
 | 5 | Books and comics | |
 
-## Kept for later features
-Asked for on 2027-01-01, not built yet: suggestions from watch history, "finish this collection" lists (film series and universes such as the MCU) and spine art that connects across a set. Step 1 already stores, for every film on a list, its TMDB collection, genres, keywords, director, top cast, production companies, release date, runtime, poster and backdrop (all in the JSON export).
+## Stored for step 2
+Step 1 already keeps, for every film on a list (imports included), its TMDB collection, genres, keywords, director, top cast, production companies, release date, runtime, poster and backdrop; all are in the JSON export. Title logos and alternative stills are not stored (fetch them when the spine art is built).
 
 ## Files
 `shelf/` (page), `app/shelf_*.py` and `app/routes_shelf.py` (backend), `app/tests/test_shelf.py`, `shared/tests/test_shelf_browser.py` with `shared/tests/shelf_fake_backend.py`.
