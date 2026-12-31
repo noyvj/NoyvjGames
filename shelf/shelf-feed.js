@@ -1,15 +1,15 @@
 /*
  * Movie shelf, the Discover view: a feed of movies for the chosen filter, one card at a time.
  * Right = seen (stars offered afterwards, never required), left = want to watch, up = hide, plus "Not sure"
- * and Undo. Every swipe also has a button and a key. The card moves at once; the saves go to the server one
- * after another so Undo stays in order.
+ * and Undo. Every swipe also has a button and a key. Nothing waits for the server: the card, the stars and
+ * Undo respond at once, each save is sent straight away, and only saves of the same movie queue behind each other.
  */
 (function () {
   "use strict";
   const Shelf = window.Shelf;
   const { el, $, button } = Shelf;
   const FILTER_KEY = "shelf-filter";
-  const SWIPE_X = 80, SWIPE_UP = 90, KEEP_AHEAD = 4;
+  const SWIPE_X = 80, SWIPE_UP = 90, KEEP_AHEAD = 10, PRELOAD = 3;
 
   let region = Shelf.lsGet("shelf-region") === "AU" ? "AU" : "US";
   let active = readActive();          // {id, name, filters}
@@ -17,7 +17,8 @@
   let queue = [], nextPage = 1, run = 0, loading = null, note = "", failed = "";
   const handled = new Set();          // swiped in this sitting, so a later page cannot bring one back
   const undoStack = [];
-  let chain = Promise.resolve();
+  const chains = new Map();           // tmdb id -> the last request sent for that movie
+  let swipes = 0;
   let started = false;
   const picked = { people: null, companies: null };
 
@@ -101,7 +102,10 @@
       el("span", { class: "hint hint-hide", "aria-hidden": "true" }, "Hide"));
     drag(card);
     deck.replaceChildren(card);
-    if (queue[1]) { const src = Shelf.posterUrl(queue[1].poster_path, "w500"); if (src) new Image().src = src; }
+    for (const next of queue.slice(1, 1 + PRELOAD)) {
+      const src = Shelf.posterUrl(next.poster_path, "w500");
+      if (src) new Image().src = src;
+    }
   }
 
   const details = (movie) => Shelf.openMovie(movie, null, true, swipe);
@@ -140,55 +144,92 @@
 
   function forget() { delete $("deck").dataset.id; }
 
+  /* Run a request after any earlier one for the same movie; other movies are never waited for. */
+  function after(tmdbId, job) {
+    const next = (chains.get(tmdbId) || Promise.resolve()).then(job);
+    chains.set(tmdbId, next.catch(() => {}));
+    return next;
+  }
+
   function swipe(action) {
     const movie = queue.shift();
     if (!movie) return;
     handled.add(movie.tmdb_id);
     $("rate-bar").hidden = true;
     forget();
+    const mine = run, number = ++swipes;
+    const entry = { movie, id: null, failed: false, undone: false };
+    entry.saved = after(movie.tmdb_id, () => Shelf.api("/actions",
+      { method: "POST", json: { action, tmdb_id: movie.tmdb_id }, keepalive: true }))
+      .then((out) => {
+        entry.id = out.action_id;
+        if (action === "hide" && number === swipes && !entry.undone) Shelf.toast("Hidden for " + out.hidden_days + " days: " + movie.title);
+        return out.item;
+      })
+      .catch((e) => {
+        entry.failed = true;
+        const at = undoStack.indexOf(entry);
+        if (at >= 0) undoStack.splice(at, 1);
+        Shelf.toast("Not saved: " + movie.title + ". " + e.message);
+        if (mine === run && !entry.undone) {
+          handled.delete(movie.tmdb_id);
+          queue = [movie, ...queue.filter((m) => m.tmdb_id !== movie.tmdb_id)];
+          $("rate-bar").hidden = true;
+          forget();
+          render();
+        }
+        return null;
+      });
+    undoStack.push(entry);
     render();
     if (queue.length < KEEP_AHEAD) loadMore();
-    const mine = run;
-    chain = chain.then(async () => {
-      try {
-        const out = await Shelf.api("/actions", { method: "POST", json: { action, tmdb_id: movie.tmdb_id } });
-        if (out.action_id) undoStack.push({ id: out.action_id, movie });
-        $("undo-btn").disabled = !undoStack.length;
-        if (action === "seen") rate(out.item);
-        else if (action === "hide") Shelf.toast("Hidden for " + out.hidden_days + " days: " + movie.title);
-      } catch (e) {
-        Shelf.toast(e.message);
-        if (mine === run) { handled.delete(movie.tmdb_id); queue.unshift(movie); forget(); render(); }
-      }
-    });
+    if (action === "seen") rate(entry);
+    else if (action === "hide") Shelf.toast("Hidden: " + movie.title);
   }
 
-  function rate(item) {
+  /* The star row appears with the swipe; a star pressed before the save has finished is sent after it. */
+  function rate(entry) {
     const bar = $("rate-bar");
     bar.replaceChildren(
-      el("p", {}, "Stars? (optional) " + item.title),
+      el("p", {}, "Stars? (optional) " + entry.movie.title),
       el("div", { class: "rate-row" },
-        Shelf.stars(item.stars, (stars) => { chain = chain.then(() => Shelf.saveStars(item.id, stars)); }),
+        Shelf.stars(null, (stars) => {
+          after(entry.movie.tmdb_id, async () => {
+            const item = await entry.saved;
+            if (item && !entry.undone) await Shelf.saveStars(item.id, stars);
+          });
+        }),
         button("Done", () => { bar.hidden = true; })));
     bar.hidden = false;
   }
 
   function undo() {
-    chain = chain.then(async () => {
-      const last = undoStack.pop();
-      if (!last) return;
-      $("rate-bar").hidden = true;
+    const last = undoStack.pop();
+    if (!last) return;
+    last.undone = true;
+    const mine = run;
+    $("rate-bar").hidden = true;
+    handled.delete(last.movie.tmdb_id);
+    queue = [last.movie, ...queue.filter((m) => m.tmdb_id !== last.movie.tmdb_id)];
+    forget();
+    render();
+    after(last.movie.tmdb_id, async () => {
+      await last.saved;
+      if (last.failed || !last.id) return;
       try {
-        await Shelf.api("/undo", { method: "POST", json: { action_id: last.id } });
-        handled.delete(last.movie.tmdb_id);
-        queue = [last.movie, ...queue.filter((m) => m.tmdb_id !== last.movie.tmdb_id)];
-        forget();
+        await Shelf.api("/undo", { method: "POST", json: { action_id: last.id }, keepalive: true });
         Shelf.toast("Undone: " + last.movie.title);
       } catch (e) {
         Shelf.toast(e.message);
+        last.undone = false;
         if (e.status === 0) undoStack.push(last);
+        if (mine === run) {
+          handled.add(last.movie.tmdb_id);
+          queue = queue.filter((m) => m.tmdb_id !== last.movie.tmdb_id);
+          forget();
+        }
+        render();
       }
-      render();
     });
   }
 

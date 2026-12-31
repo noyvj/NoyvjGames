@@ -8,7 +8,7 @@ TMDB is only called from here (through shelf_tmdb) and only for the owner.
 import json
 from typing import List, Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, Request, Response
 from pydantic import BaseModel, Field, StrictInt
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
@@ -60,6 +60,14 @@ def _try_enrich(db: Session, item: ShelfItem) -> None:
         db.commit()
     except shelf_tmdb.TmdbError:
         db.rollback()
+
+
+def _enrich_later(bind, item_id: int) -> None:
+    """_try_enrich in a session of its own, for running after the response has gone."""
+    with Session(bind=bind) as db:
+        item = db.get(ShelfItem, item_id)
+        if item is not None and item.status is not None:
+            _try_enrich(db, item)
 
 
 def _item_or_404(db: Session, item_id: int) -> ShelfItem:
@@ -120,7 +128,7 @@ class ActionIn(BaseModel):
 
 
 @router.post("/actions")
-def shelf_action(payload: ActionIn, db: Session = Depends(get_db)):
+def shelf_action(payload: ActionIn, background: BackgroundTasks, db: Session = Depends(get_db)):
     if payload.action not in shelf_library.ACTIONS:
         raise HTTPException(status_code=422, detail="Unknown action")
     _check_stars(payload.stars)
@@ -144,8 +152,9 @@ def shelf_action(payload: ActionIn, db: Session = Depends(get_db)):
         db.rollback()
         raise HTTPException(status_code=409, detail=str(error))
     db.commit()
-    if item.status is not None:
-        _try_enrich(db, item)
+    # The details come from a second TMDB call, made after the answer is sent so swiping never waits for it.
+    if item.status is not None and item.details_at is None:
+        background.add_task(_enrich_later, db.get_bind(), item.id)
     return {"item": shelf_library.item_out(item), "action_id": entry.id if entry else None,
             "hidden_days": shelf_library.hide_days(item.hide_count) if payload.action == "hide" else None}
 

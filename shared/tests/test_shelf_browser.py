@@ -445,3 +445,31 @@ def test_the_page_is_private_and_has_no_ads():
     assert 'name="robots" content="noindex, nofollow"' in html and "ad-bar" not in html and "adsbygoogle" not in html
     for name in ("sitemap.xml", "robots.txt", "index.html", "script.js", "manifest.json", "sw.js"):
         assert "shelf/" not in (ROOT / name).read_text(encoding="utf-8"), name
+
+
+def test_swiping_never_waits_for_a_slow_server(harness, backend):
+    b, h, page = ready(harness, backend, size=(390, 780))
+    held = []
+
+    def stall(route, request):
+        if request.method == "POST":
+            held.append((route, request))      # no answer until the test lets it go
+        else:
+            b.handle(route, request)
+
+    h.context.route(API + "/shelf/actions", stall)
+    titles = [card_title(page)]
+    for _ in range(4):
+        page.click('[data-action="seen"]')
+        titles.append(card_title(page))
+    page.wait_for_timeout(200)
+    assert len(set(titles)) == 5               # every card moved on
+    assert len(held) == 4                      # all four sent at once, none queued behind another
+    assert titles[3] in page.inner_text("#rate-bar")     # the star row is for the film just swiped
+    page.click('#rate-bar [aria-label="5 stars"]')       # pressed before its save has finished
+    page.click("#undo-btn")                              # and undo answers at once too
+    assert card_title(page) == titles[3]
+    for route, request in held:
+        b.handle(route, request)
+    wait_saved(page, b, "seen", 3)
+    assert {m["title"] for m in saved(b, "seen")} == set(titles[:3])
