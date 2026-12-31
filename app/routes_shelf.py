@@ -16,8 +16,8 @@ from sqlalchemy.orm import Session
 import shelf_import
 import shelf_library
 import shelf_tmdb
+from auth import require_owner
 from database import get_db
-from routes_owner import require_owner
 from shelf_models import ShelfFilter, ShelfImportRow, ShelfItem
 
 router = APIRouter(prefix="/shelf", dependencies=[Depends(require_owner)])

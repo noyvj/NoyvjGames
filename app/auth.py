@@ -84,6 +84,13 @@ def get_current_user(authorization: Optional[str] = Header(default=None), db: Se
     return user
 
 
+def require_owner(user: User = Depends(get_current_user)) -> User:
+    """The signed-in site owner and nobody else; an admin token is not enough."""
+    if user.username != OWNER_USERNAME:
+        raise HTTPException(status_code=403, detail="Owner account only")
+    return user
+
+
 def get_current_user_optional(
     authorization: Optional[str] = Header(default=None), db: Session = Depends(get_db)
 ) -> Optional[User]:

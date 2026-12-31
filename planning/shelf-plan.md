@@ -42,3 +42,6 @@ Step 1 already keeps, for every film on a list (imports included), its TMDB coll
 
 ## Files
 `shelf/` (page), `app/shelf_*.py` and `app/routes_shelf.py` (backend), `app/tests/test_shelf.py`, `shared/tests/test_shelf_browser.py` with `shared/tests/shelf_fake_backend.py`.
+
+## To check
+- TMDB's terms are believed to limit how long data may be cached (about six months, not checked). Stored film details refresh only when a film is opened, so a periodic refresh may be needed.

@@ -20,6 +20,8 @@ compared byte for byte before and after).
 | `routes_accounts.py` | `POST /auth/signup`, `POST /auth/login` (password check, login throttle, session start) | 3 |
 | `routes_account_saves.py` | claim a save code, save slots, snapshots (the save "time machine") | 3 |
 | `routes_owner.py` | `/owner/notes/{key}` (ideas answers, game notes, playtest notes) | 3 |
+| `routes_shelf.py` | `/shelf/*`, the owner-only movie shelf (all routes require the owner) | 3 |
+| `shelf_models.py`, `shelf_tmdb.py`, `shelf_library.py`, `shelf_import.py` | movie shelf tables, TMDB calls (env `TMDB_API_KEY`), list rules, Letterboxd import; see `planning/shelf-plan.md` | see imports |
 | `routes_me.py` | `GET /users/me`, synced settings, followed games (`/users/me/pins`) | 3 |
 | `routes_feedback.py` | site feedback (`/feedback`) and admin moderation of feedback and ratings, `GET /admin/stats` | 3 |
 | `routes_email.py` | optional account email (`/users/me/email`) | 3 |
@@ -54,7 +56,7 @@ compared byte for byte before and after).
 | `friend_runs.py` | the run-code check (a strict port of `shared/run_code.py` decode) and the friend-run queries | 1 |
 | `challenges.py` | which games can be challenged (`register_game`), seed and score rules | 1 |
 | `ghosts.py` | ghost settlements: helpers AND `make_router(...)` (the routes; `main.py` calls it, passing in the auth functions) | 3 |
-| `auth.py` | `get_current_user`, `get_current_user_optional`, `require_admin`, `OWNER_USERNAME`, `owner_signup_allowed`, `_normalize_username`, `_test_user_ids` | 2 |
+| `auth.py` | `get_current_user`, `get_current_user_optional`, `require_admin`, `require_owner`, `OWNER_USERNAME`, `owner_signup_allowed`, `_normalize_username`, `_test_user_ids` | 2 |
 | `schemas_saves.py` | save-code constants and `SaveIn`, `SaveUpdate`, `SaveOut` (shared by `routes_core` and `routes_account_saves`) | 2 |
 | `schemas_admin.py` | `HiddenFlagIn` (body of the admin hide routes) | 2 |
 | `constants.py` | `ID_MAX_LENGTH`, `TEXT_MAX_LENGTH` | 1 |

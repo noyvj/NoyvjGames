@@ -8,7 +8,7 @@ from typing import Optional
 from fastapi import APIRouter, Depends, Header, HTTPException, Response
 from sqlalchemy.orm import Session
 
-from auth import get_current_user, get_current_user_optional, OWNER_USERNAME, require_admin
+from auth import get_current_user, get_current_user_optional, OWNER_USERNAME, require_admin, require_owner
 from database import get_db
 from models import OwnerNote, User
 
@@ -26,12 +26,6 @@ OWNER_NOTE_MAX_BYTES = 1_000_000
 # character run from the owner's own machine. It may write notes whose key starts with this prefix
 # using the AI admin token, and nothing else: the ideas answers and every other note stay owner-only.
 RESIDENT_NOTE_PREFIX = "resident-"
-
-
-def require_owner(user: User = Depends(get_current_user)) -> User:
-    if user.username != OWNER_USERNAME:
-        raise HTTPException(status_code=403, detail="Owner account only")
-    return user
 
 
 def _owner_note_key(key: str) -> str:
