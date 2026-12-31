@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<script src="../shared/owner-gate.js"></script>
+<title>Movie shelf</title>
+<!-- Owner only (planning/shelf-plan.md): linked only from the owner dropdown (shared/owner-links.js), not in
+     the sitemap, no ad bar. The data is behind the owner-only /shelf routes of the backend (app/routes_shelf.py);
+     this gate only hides the page. Posters are shown straight from TMDB and never stored in the repository.
+     Text from TMDB and from imported files is only ever written with textContent. -->
+<link rel="icon" href="../icons/icon-192.png">
+<script src="../shared/theme.js"></script>
+<link rel="stylesheet" href="shelf.css">
+<script src="shelf-core.js" defer></script>
+<script src="shelf-feed.js" defer></script>
+<script src="shelf-library.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar">
+  <h1>Movie shelf</h1>
+  <span class="spacer"></span>
+  <button class="theme-toggle" type="button">Theme</button>
+  <a class="back" href="../index.html">Hub</a>
+</header>
+
+<nav id="tabs" aria-label="Sections">
+  <button type="button" data-view="discover">Discover</button>
+  <button type="button" data-view="search">Search</button>
+  <button type="button" data-view="want">To watch</button>
+  <button type="button" data-view="shelf">Shelf</button>
+  <button type="button" data-view="more">More</button>
+</nav>
+
+<main id="main" tabindex="-1">
+  <p id="key-notice" class="notice" hidden>The TMDB key is not set yet, so the feed, search, movie details and import matching are off. Set <code>TMDB_API_KEY</code> on the backend. Your lists, stars, export and file upload still work.</p>
+  <p id="problem" class="notice" role="alert" hidden><span id="problem-text"></span> <button id="retry-btn" type="button">Try again</button></p>
+
+  <section id="view-discover" class="view" aria-labelledby="h-discover">
+    <h2 id="h-discover" class="sr-only">Discover</h2>
+    <div class="filter-bar">
+      <label>Country
+        <select id="region">
+          <option value="US">United States</option>
+          <option value="AU">Australia</option>
+        </select>
+      </label>
+      <button id="custom-toggle" type="button" aria-expanded="false" aria-controls="custom">Custom filter</button>
+    </div>
+    <div id="chips" class="chips" role="group" aria-label="Filters"></div>
+
+    <form id="custom" class="panel" hidden>
+      <fieldset><legend>Genres (all of the ticked ones)</legend><div id="f-genres" class="checks"></div></fieldset>
+      <div class="row">
+        <label>From year <input id="f-from" type="number" inputmode="numeric" min="1870" max="2200"></label>
+        <label>To year <input id="f-to" type="number" inputmode="numeric" min="1870" max="2200"></label>
+      </div>
+      <div class="lookup" data-kind="people">
+        <label>Person (actor, director) <input id="f-person" type="text" autocomplete="off" maxlength="100"></label>
+        <button type="button" class="lookup-btn">Find</button>
+        <div class="lookup-results"></div>
+      </div>
+      <div class="lookup" data-kind="companies">
+        <label>Studio <input id="f-company" type="text" autocomplete="off" maxlength="100"></label>
+        <button type="button" class="lookup-btn">Find</button>
+        <div class="lookup-results"></div>
+      </div>
+      <div class="row">
+        <label>Streaming on <select id="f-provider"><option value="">anywhere</option></select></label>
+        <label>Order
+          <select id="f-sort">
+            <option value="popular">popular now</option>
+            <option value="most_voted">most voted</option>
+            <option value="top_rated">top rated</option>
+            <option value="newest">newest</option>
+          </select>
+        </label>
+      </div>
+      <div class="row">
+        <button type="submit" class="primary">Show these</button>
+        <label>Name <input id="f-name" type="text" maxlength="40"></label>
+        <button id="f-save" type="button">Save filter</button>
+      </div>
+    </form>
+
+    <div id="deck" aria-live="polite"></div>
+    <div id="swipe-buttons" class="swipe-buttons" role="group" aria-label="What about this movie?">
+      <button type="button" data-action="want" title="Left arrow">← Want to watch</button>
+      <button type="button" data-action="hide" title="Up arrow">↑ Hide</button>
+      <button type="button" data-action="seen" title="Right arrow" class="primary">Seen it →</button>
+      <button type="button" data-action="unsure" title="N or down arrow">Not sure</button>
+      <button type="button" id="undo-btn" title="U or Backspace" disabled>Undo</button>
+    </div>
+    <div id="rate-bar" class="panel" hidden></div>
+    <p id="feed-note" class="muted" role="status"></p>
+    <p class="muted keys">Swipe right for seen, left for want to watch, up to hide. Keys: → ← ↑, N for not sure, U to undo, I for details.</p>
+  </section>
+
+  <section id="view-search" class="view" aria-labelledby="h-search" hidden>
+    <h2 id="h-search">Add a movie</h2>
+    <form id="search-form" class="row" role="search">
+      <label class="grow">Title <input id="q" type="search" maxlength="200" autocomplete="off"></label>
+      <button type="submit" class="primary">Search</button>
+    </form>
+    <p id="search-note" class="muted" role="status"></p>
+    <ul id="search-results" class="tiles"></ul>
+  </section>
+
+  <section id="view-want" class="view" aria-labelledby="h-want" hidden>
+    <h2 id="h-want">To watch <span class="count" id="want-count"></span></h2>
+    <label>Sort <select id="want-sort">
+      <option value="added">date added</option><option value="title">title</option><option value="year">year</option>
+    </select></label>
+    <ul id="want-list" class="tiles"></ul>
+  </section>
+
+  <section id="view-shelf" class="view" aria-labelledby="h-shelf" hidden>
+    <h2 id="h-shelf">Shelf <span class="count" id="shelf-count"></span></h2>
+    <div class="row">
+      <label>Sort <select id="shelf-sort">
+        <option value="title">title</option><option value="year">year</option>
+        <option value="added">date added</option><option value="stars">stars</option>
+      </select></label>
+      <label class="grow">Find on the shelf <input id="shelf-find" type="search" autocomplete="off"></label>
+    </div>
+    <div id="shelf"></div>
+  </section>
+
+  <section id="view-more" class="view" aria-labelledby="h-more" hidden>
+    <h2 id="h-more" class="sr-only">More</h2>
+    <h3 id="h-unsure">Not sure <span class="count" id="unsure-count"></span></h3>
+    <p class="muted">Each stays out of the feed for 30 days.</p>
+    <ul id="unsure-list" class="rows" aria-labelledby="h-unsure"></ul>
+
+    <h3 id="h-hidden">Hidden <span class="count" id="hidden-count"></span></h3>
+    <p class="muted">Hiding lasts 30 days, then 90, 180 and 365 each later time. Never forever.</p>
+    <ul id="hidden-list" class="rows" aria-labelledby="h-hidden"></ul>
+
+    <h3>Import from Letterboxd</h3>
+    <p class="muted">On Letterboxd: Settings, then Data, then Export your data. Upload the zip here (or its watched.csv, ratings.csv or watchlist.csv). Uploading the same file again adds nothing twice.</p>
+    <label class="file">Choose the export <input id="import-file" type="file" accept=".zip,.csv,application/zip,text/csv"></label>
+    <p id="import-status" role="status"></p>
+    <progress id="import-progress" max="1" value="0" hidden aria-label="Films matched"></progress>
+    <button id="import-run" type="button" hidden>Match films</button>
+    <ul id="unmatched" class="rows" aria-label="Films that could not be matched"></ul>
+
+    <h3>Export</h3>
+    <p class="muted">Everything on the shelf as one JSON file: lists, stars, stored movie details, saved filters and import rows.</p>
+    <button id="export-btn" type="button">Download my data</button>
+  </section>
+
+  <footer class="credits">
+    <a href="https://www.themoviedb.org/" rel="noopener" target="_blank"><img src="https://www.themoviedb.org/assets/v4/logos/v2/blue_short-8e7b30f73a4020692ccca9c88bafe5dcb6f8a62a4c6bc55cd9ba82bb2cd95f6c.svg" alt="The Movie Database (TMDB)" width="110" height="14" referrerpolicy="no-referrer"></a>
+    <p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+    <p>Where to watch: data from <a href="https://www.justwatch.com/" rel="noopener" target="_blank">JustWatch</a>.</p>
+  </footer>
+</main>
+
+<p id="toast" role="status" aria-live="polite"></p>
+<dialog id="movie" aria-label="Movie details"></dialog>
+</body>
+</html>

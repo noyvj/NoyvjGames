@@ -1,0 +1,349 @@
+/*
+ * Movie shelf, the Discover view: a feed of movies for the chosen filter, one card at a time.
+ * Right = seen (stars offered afterwards, never required), left = want to watch, up = hide, plus "Not sure"
+ * and Undo. Every swipe also has a button and a key. The card moves at once; the saves go to the server one
+ * after another so Undo stays in order.
+ */
+(function () {
+  "use strict";
+  const Shelf = window.Shelf;
+  const { el, $, button } = Shelf;
+  const FILTER_KEY = "shelf-filter";
+  const SWIPE_X = 80, SWIPE_UP = 90, KEEP_AHEAD = 4;
+
+  let region = Shelf.lsGet("shelf-region") === "AU" ? "AU" : "US";
+  let active = readActive();          // {id, name, filters}
+  let presets = [], saved = [];
+  let queue = [], nextPage = 1, run = 0, loading = null, note = "", failed = "";
+  const handled = new Set();          // swiped in this sitting, so a later page cannot bring one back
+  const undoStack = [];
+  let chain = Promise.resolve();
+  let started = false;
+  const picked = { people: null, companies: null };
+
+  function readActive() {
+    try {
+      const v = JSON.parse(Shelf.lsGet(FILTER_KEY) || "null");
+      if (v && v.filters) return v;
+    } catch (e) { /* fall through */ }
+    return { id: "popular", name: "Popular", filters: {} };
+  }
+
+  // ------------------------------------------------------------------------------------ loading
+
+  function params() {
+    const f = active.filters;
+    return {
+      region, page: nextPage, genres: (f.genres || []).join(","), year_from: f.year_from, year_to: f.year_to,
+      person: f.person && f.person.id, company: f.company && f.company.id, provider: f.provider, sort: f.sort,
+    };
+  }
+
+  function loadMore() {
+    if (loading || !nextPage || !Shelf.keySet) return loading || Promise.resolve();
+    const mine = run;
+    loading = Shelf.api("/feed", { params: params() }).then((data) => {
+      if (mine !== run) return;
+      const have = new Set(queue.map((m) => m.tmdb_id));
+      queue.push(...data.movies.filter((m) => !have.has(m.tmdb_id) && !handled.has(m.tmdb_id)));
+      nextPage = data.next_page;
+      note = data.notice || "";
+      failed = "";
+    }).catch((e) => {
+      if (mine !== run) return;
+      failed = e.message;
+    }).finally(() => {
+      if (mine !== run) return;
+      loading = null;
+      render();
+      if (!failed && queue.length < 1 && nextPage) loadMore();
+    });
+    return loading;
+  }
+
+  function reload() {
+    run += 1;
+    queue = []; nextPage = 1; loading = null; note = ""; failed = "";
+    handled.clear();
+    render();
+    loadMore();
+  }
+
+  // ------------------------------------------------------------------------------------ the card
+
+  function render() {
+    const deck = $("deck");
+    const movie = queue[0];
+    for (const b of document.querySelectorAll("#swipe-buttons [data-action]")) b.disabled = !movie;
+    $("undo-btn").disabled = !undoStack.length;
+    $("feed-note").textContent = note;
+    if (!movie) {
+      let text = "No more movies for this filter. Try another one.";
+      if (Shelf.keySet === false) text = "The feed needs the TMDB key.";
+      else if (failed) text = failed;
+      else if (loading || nextPage) text = "Finding movies…";
+      deck.replaceChildren(el("div", { class: "card empty" }, el("p", {}, text),
+        failed ? button("Try again", () => { failed = ""; loadMore(); render(); }) : null,
+        !failed && !loading && nextPage && Shelf.keySet ? button("Look further", () => { loadMore(); render(); }) : null));
+      return;
+    }
+    if (deck.dataset.id === String(movie.tmdb_id) && deck.querySelector(".card[data-id]")) return;
+    deck.dataset.id = String(movie.tmdb_id);
+    const card = el("article", { class: "card", "data-id": movie.tmdb_id },
+      el("div", { class: "card-poster" }, Shelf.poster(movie, "w500", { loading: "eager" }),
+        button("Details", () => details(movie), { class: "card-details" })),
+      el("div", { class: "card-text" },
+        el("h3", {}, movie.title),
+        el("p", { class: "muted" }, [Shelf.yearText(movie), (movie.genres || []).join(", ")].filter(Boolean).join(" · ")),
+        el("p", { class: "overview" }, movie.overview || "")),
+      el("span", { class: "hint hint-seen", "aria-hidden": "true" }, "Seen"),
+      el("span", { class: "hint hint-want", "aria-hidden": "true" }, "Want"),
+      el("span", { class: "hint hint-hide", "aria-hidden": "true" }, "Hide"));
+    drag(card);
+    deck.replaceChildren(card);
+    if (queue[1]) { const src = Shelf.posterUrl(queue[1].poster_path, "w500"); if (src) new Image().src = src; }
+  }
+
+  const details = (movie) => Shelf.openMovie(movie, null, true, swipe);
+
+  function drag(card) {
+    let start = null, dx = 0, dy = 0;
+    const which = () => (-dy > SWIPE_UP && -dy > Math.abs(dx) ? "hide" : dx > SWIPE_X ? "seen" : dx < -SWIPE_X ? "want" : "");
+    const reset = () => {
+      start = null; dx = dy = 0;
+      card.style.transform = "";
+      card.dataset.toward = "";
+      card.classList.remove("dragging");
+    };
+    card.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0 || e.target.closest("button, a")) return;
+      start = [e.clientX, e.clientY];
+      card.classList.add("dragging");
+      try { card.setPointerCapture(e.pointerId); } catch (err) { /* a synthetic pointer */ }
+    });
+    card.addEventListener("pointermove", (e) => {
+      if (!start) return;
+      dx = e.clientX - start[0]; dy = e.clientY - start[1];
+      card.style.transform = "translate(" + dx + "px," + Math.min(dy, 30) + "px) rotate(" + dx / 30 + "deg)";
+      card.dataset.toward = which();
+    });
+    card.addEventListener("pointerup", () => {
+      if (!start) return;
+      const action = which();
+      reset();
+      if (action) swipe(action);
+    });
+    card.addEventListener("pointercancel", reset);
+  }
+
+  // ------------------------------------------------------------------------------------ actions
+
+  function forget() { delete $("deck").dataset.id; }
+
+  function swipe(action) {
+    const movie = queue.shift();
+    if (!movie) return;
+    handled.add(movie.tmdb_id);
+    $("rate-bar").hidden = true;
+    forget();
+    render();
+    if (queue.length < KEEP_AHEAD) loadMore();
+    const mine = run;
+    chain = chain.then(async () => {
+      try {
+        const out = await Shelf.api("/actions", { method: "POST", json: { action, tmdb_id: movie.tmdb_id } });
+        if (out.action_id) undoStack.push({ id: out.action_id, movie });
+        $("undo-btn").disabled = !undoStack.length;
+        if (action === "seen") rate(out.item);
+        else if (action === "hide") Shelf.toast("Hidden for " + out.hidden_days + " days: " + movie.title);
+      } catch (e) {
+        Shelf.toast(e.message);
+        if (mine === run) { handled.delete(movie.tmdb_id); queue.unshift(movie); forget(); render(); }
+      }
+    });
+  }
+
+  function rate(item) {
+    const bar = $("rate-bar");
+    bar.replaceChildren(
+      el("p", {}, "Stars? (optional) " + item.title),
+      el("div", { class: "rate-row" },
+        Shelf.stars(item.stars, (stars) => { chain = chain.then(() => Shelf.saveStars(item.id, stars)); }),
+        button("Done", () => { bar.hidden = true; })));
+    bar.hidden = false;
+  }
+
+  function undo() {
+    chain = chain.then(async () => {
+      const last = undoStack.pop();
+      if (!last) return;
+      $("rate-bar").hidden = true;
+      try {
+        await Shelf.api("/undo", { method: "POST", json: { action_id: last.id } });
+        handled.delete(last.movie.tmdb_id);
+        queue = [last.movie, ...queue.filter((m) => m.tmdb_id !== last.movie.tmdb_id)];
+        forget();
+        Shelf.toast("Undone: " + last.movie.title);
+      } catch (e) {
+        Shelf.toast(e.message);
+        if (e.status === 0) undoStack.push(last);
+      }
+      render();
+    });
+  }
+
+  // ------------------------------------------------------------------------------------ filters
+
+  function choose(filter) {
+    active = { id: filter.id, name: filter.name, filters: filter.filters };
+    Shelf.lsSet(FILTER_KEY, JSON.stringify(active));
+    drawChips();
+    reload();
+  }
+
+  function drawChips() {
+    const chip = (f, extra) => button(f.name, () => choose(f), { class: "chip", "aria-pressed": String(f.id === active.id), ...extra });
+    const list = presets.filter((p) => !p.regions || p.regions.includes(region)).map((p) => chip(p, { "data-preset": p.id }));
+    const mine = saved.map((s) => {
+      const f = { id: "saved-" + s.id, name: s.name, filters: s.filters };
+      return el("span", { class: "chip-pair" }, chip(f, { "data-saved": s.id }),
+        button("×", async () => {
+          try {
+            await Shelf.api("/filters/" + s.id, { method: "DELETE" });
+            saved = saved.filter((x) => x.id !== s.id);
+            drawChips();
+          } catch (e) { Shelf.toast(e.message); }
+        }, { class: "chip-del", "aria-label": "Delete the saved filter " + s.name }));
+    });
+    if (active.id === "custom") list.unshift(chip(active, {}));
+    $("chips").replaceChildren(...mine, ...list);
+  }
+
+  let genresLoaded = false, providersFor = "";
+  async function fillCustom() {
+    if (!Shelf.keySet) return;
+    try {
+      if (!genresLoaded) {
+        const { results } = await Shelf.api("/lookup/genres");
+        $("f-genres").replaceChildren(...results.map((g) =>
+          el("label", { class: "check" }, el("input", { type: "checkbox", value: g.id }), g.name)));
+        genresLoaded = true;
+      }
+      if (providersFor !== region) {
+        const wanted = $("f-provider").value;
+        const { results } = await Shelf.api("/lookup/providers", { params: { region } });
+        $("f-provider").replaceChildren(el("option", { value: "" }, "anywhere"),
+          ...results.slice(0, 60).map((p) => el("option", { value: p.name }, p.name)));
+        $("f-provider").value = wanted;
+        providersFor = region;
+      }
+    } catch (e) { Shelf.toast(e.message); }
+  }
+
+  function formFilters() {
+    const out = {};
+    const genres = [...document.querySelectorAll("#f-genres input:checked")].map((i) => Number(i.value));
+    if (genres.length) out.genres = genres;
+    const year = (id) => { const n = Number($(id).value); return Number.isInteger(n) && n >= 1870 && n <= 2200 ? n : null; };
+    if (year("f-from")) out.year_from = year("f-from");
+    if (year("f-to")) out.year_to = year("f-to");
+    if (picked.people) out.person = picked.people;
+    if (picked.companies) out.company = picked.companies;
+    if ($("f-provider").value) out.provider = $("f-provider").value;
+    if ($("f-sort").value !== "popular") out.sort = $("f-sort").value;
+    return out;
+  }
+
+  function wireLookup(box) {
+    const kind = box.dataset.kind;
+    const input = box.querySelector("input");
+    const results = box.querySelector(".lookup-results");
+    const find = async () => {
+      if (!input.value.trim()) return;
+      try {
+        const data = await Shelf.api("/lookup/" + kind, { params: { q: input.value.trim() } });
+        results.replaceChildren(...(data.results.length ? data.results.map((r) =>
+          button(r.name + (r.detail ? " (" + r.detail + ")" : ""), () => {
+            picked[kind] = { id: r.id, name: r.name };
+            input.value = r.name;
+            results.replaceChildren();
+          })) : [el("p", { class: "muted" }, "Nobody by that name.")]));
+      } catch (e) { Shelf.toast(e.message); }
+    };
+    box.querySelector(".lookup-btn").addEventListener("click", find);
+    input.addEventListener("input", () => { picked[kind] = null; });
+    input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); find(); } });
+  }
+
+  function wire() {
+    $("region").value = region;
+    $("region").addEventListener("change", () => {
+      region = $("region").value;
+      Shelf.lsSet("shelf-region", region);
+      drawChips();
+      if (!$("custom").hidden) fillCustom();
+      reload();
+    });
+    $("custom-toggle").addEventListener("click", () => {
+      const open = $("custom").hidden;
+      $("custom").hidden = !open;
+      $("custom-toggle").setAttribute("aria-expanded", String(open));
+      if (open) fillCustom();
+    });
+    for (const box of document.querySelectorAll(".lookup")) wireLookup(box);
+    $("custom").addEventListener("submit", (e) => {
+      e.preventDefault();
+      $("custom").hidden = true;
+      $("custom-toggle").setAttribute("aria-expanded", "false");
+      choose({ id: "custom", name: $("f-name").value.trim() || "Custom", filters: formFilters() });
+    });
+    $("f-save").addEventListener("click", async () => {
+      const name = $("f-name").value.trim();
+      if (!name) { Shelf.toast("Give the filter a name first."); $("f-name").focus(); return; }
+      try {
+        const row = await Shelf.api("/filters", { method: "POST", json: { name, filters: formFilters() } });
+        saved = [...saved.filter((s) => s.id !== row.id), row];
+        choose({ id: "saved-" + row.id, name: row.name, filters: row.filters });
+        Shelf.toast("Saved the filter " + row.name);
+      } catch (e) { Shelf.toast(e.message); }
+    });
+    for (const b of document.querySelectorAll("#swipe-buttons [data-action]")) b.addEventListener("click", () => swipe(b.dataset.action));
+    $("undo-btn").addEventListener("click", undo);
+
+    const KEYS = { ArrowRight: "seen", ArrowLeft: "want", ArrowUp: "hide", ArrowDown: "unsure", n: "unsure", N: "unsure" };
+    document.addEventListener("keydown", (e) => {
+      if (Shelf.current !== "discover" || $("movie").open || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+      if (e.target.closest("input, select, textarea, #custom")) return;
+      if (KEYS[e.key]) { e.preventDefault(); if (queue.length) swipe(KEYS[e.key]); }
+      else if (e.key === "u" || e.key === "U" || e.key === "Backspace") { e.preventDefault(); undo(); }
+      else if ((e.key === "i" || e.key === "I") && queue.length) { e.preventDefault(); details(queue[0]); }
+    });
+  }
+
+  /* A movie acted on elsewhere (search, a list): take it out of the cards waiting here. */
+  Shelf.acted = (item) => {
+    if (!item || !item.tmdb_id) return;
+    if (!item.status) { handled.delete(item.tmdb_id); return; }
+    handled.add(item.tmdb_id);
+    queue = queue.filter((m) => m.tmdb_id !== item.tmdb_id);
+    forget();
+  };
+
+  async function show() {
+    if (started && Shelf.feedStale) { Shelf.feedStale = false; reload(); return; }
+    if (started) { render(); if (queue.length < KEEP_AHEAD) loadMore(); return; }
+    started = true;
+    render();
+    try {
+      const data = await Shelf.api("/filters");
+      presets = data.presets;
+      saved = data.saved;
+      drawChips();
+    } catch (e) { Shelf.problem(e, () => { started = false; show(); }); return; }
+    loadMore();
+    render();
+  }
+
+  Shelf.views.discover = { show, refresh: render };
+  document.addEventListener("DOMContentLoaded", wire);
+})();

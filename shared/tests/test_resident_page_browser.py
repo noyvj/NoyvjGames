@@ -249,7 +249,7 @@ def test_the_owner_menu_lists_resident_between_ideas_and_the_tracker(harness):
     page.wait_for_selector("#owner-nav")
     links = page.eval_on_selector_all("#owner-nav a", "els => els.map(e => [e.textContent, e.getAttribute('href')])")
     assert links == [["Admin", "admin.html"], ["Ideas answer sheet", "ideas.html"], ["Resident (Ohm)", "resident.html"],
-                     ["Warframe tracker", "warframe_build_tracker/index.html"]]
+                     ["Movie shelf", "shelf/index.html"], ["Warframe tracker", "warframe_build_tracker/index.html"]]
     assert h.errors == []
 
 

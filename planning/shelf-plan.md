@@ -22,8 +22,14 @@ Owner-only page. The user answered these on 2027-01-01 (question numbers from th
 ## Steps
 | # | Step | Status |
 |---|------|--------|
-| 1 | Flat version: backend, search, swipe feed with filters, to-watch list, shelf, Letterboxd import | In progress |
+| 1 | Flat version: backend, search, swipe feed with filters, to-watch list, shelf, Letterboxd import | Built; not yet tried against real TMDB |
 | 2 | Custom shelves by hand, decorations, more presets | |
 | 3 | TV, with Serializd import (no official export found; check the account settings) | |
 | 4 | 3D cozy den | |
 | 5 | Books and comics | |
+
+## Kept for later features
+Asked for on 2027-01-01, not built yet: suggestions from watch history, "finish this collection" lists (film series and universes such as the MCU) and spine art that connects across a set. Step 1 already stores, for every film on a list, its TMDB collection, genres, keywords, director, top cast, production companies, release date, runtime, poster and backdrop (all in the JSON export).
+
+## Files
+`shelf/` (page), `app/shelf_*.py` and `app/routes_shelf.py` (backend), `app/tests/test_shelf.py`, `shared/tests/test_shelf_browser.py` with `shared/tests/shelf_fake_backend.py`.

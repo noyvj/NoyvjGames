@@ -9,6 +9,7 @@ PAGES = {
     "ideas.html": "shared/owner-gate.js",
     "resident.html": "shared/owner-gate.js",
     "warframe_build_tracker/index.html": "../shared/owner-gate.js",
+    "shelf/index.html": "../shared/owner-gate.js",
 }
 
 
