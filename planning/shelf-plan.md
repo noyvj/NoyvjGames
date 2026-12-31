@@ -30,7 +30,7 @@ Owner-only page. The user answered these on 2027-01-01 (question numbers from th
 ## Steps
 | # | Step | Status |
 |---|------|--------|
-| 1 | Flat version: backend, search, swipe feed with filters, to-watch list, shelf, Letterboxd import | Built; not yet tried against real TMDB |
+| 1 | Flat version: backend, search, swipe feed with filters, to-watch list, shelf, Letterboxd import | Live. Owner confirmed search and the Netflix filter 2027-01-01; Letterboxd import not yet tried |
 | 2 | Suggestions from watch history, finish-this-collection lists, connected spine art (below) | |
 | 2b | Custom shelves by hand, decorations, more presets | |
 | 3 | TV, with Serializd import (no official export found; check the account settings) | |
