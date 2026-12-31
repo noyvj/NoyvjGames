@@ -31,7 +31,8 @@
     else if (o.json !== undefined) { body = JSON.stringify(o.json); headers["Content-Type"] = "application/json"; }
     let res;
     try {
-      res = await fetch(url, { method: o.method || "GET", headers, body, cache: "no-store" });
+      // keepalive lets a swipe that was just made still reach the server if the page is closed.
+      res = await fetch(url, { method: o.method || "GET", headers, body, cache: "no-store", keepalive: Boolean(o.keepalive) });
     } catch (e) {
       throw Object.assign(new Error("Couldn't reach the server."), { status: 0 });
     }
