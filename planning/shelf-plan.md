@@ -14,6 +14,11 @@ Owner-only page. The user answered these on 2027-01-01 (question numbers from th
 - Shelf: spines, tap to pull one out and flip it (12c). Holds everything watched (13a). Automatic sorting plus hand-arranged custom shelves (14c).
 - 3D room after the flat shelf works (16a): cozy den (17a), free walking (18a; tap to glide would be acceptable), decorations partly available and partly earned (19c).
 
+## Added 2027-01-01
+- Suggestions worked out from what has been watched and the stars given, each saying why it was picked. No AI service needed.
+- "Finish this collection": every series or universe with at least one seen, closest to complete first, with the missing films addable to the to-watch list.
+- Connected spine art: a finished set's spines form one picture. Proposed source: one wide still from the series sliced across the spines, with faded gaps for unseen films.
+
 ## Rules
 - Data from TMDB (non-commercial use, credit TMDB; watch providers credit JustWatch). No ad bar on this page.
 - The TMDB key stays on the backend (`TMDB_API_KEY`), never in the repo. No poster images committed.
@@ -23,7 +28,8 @@ Owner-only page. The user answered these on 2027-01-01 (question numbers from th
 | # | Step | Status |
 |---|------|--------|
 | 1 | Flat version: backend, search, swipe feed with filters, to-watch list, shelf, Letterboxd import | In progress |
-| 2 | Custom shelves by hand, decorations, more presets | |
+| 2 | Suggestions from watch history, finish-this-collection lists, connected spine art (below) | |
+| 2b | Custom shelves by hand, decorations, more presets | |
 | 3 | TV, with Serializd import (no official export found; check the account settings) | |
 | 4 | 3D cozy den | |
 | 5 | Books and comics | |
