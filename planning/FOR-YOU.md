@@ -773,3 +773,7 @@ Recommended: yes, and keep a copy of the old progress that can be restored.
 ### HQ23. Signing out or switching accounts leaves the progress and save code in the browser, so the next person on that computer could continue or save it. Should signing out clear them?
 
 Recommended: yes, ask first and clear both, which protects shared computers.
+
+### HQ24. The movie shelf needs a free TMDB key. Have you made one and added it to FastAPI Cloud as `TMDB_API_KEY`?
+
+Make it at https://www.themoviedb.org/settings/api (choose the developer, non-commercial option), then add it in the FastAPI Cloud project's environment variables as a secret. Don't paste the key into the chat or the repository.
