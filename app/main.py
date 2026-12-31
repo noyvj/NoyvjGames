@@ -51,6 +51,7 @@ from routes_coop import router as routes_coop_router
 from routes_grove import router as routes_grove_router
 from routes_bottles import router as routes_bottles_router
 from routes_badges import router as routes_badges_router
+from routes_shelf import router as routes_shelf_router  # also registers the shelf_* tables before init_schema()
 
 
 logger = logging.getLogger(__name__)
@@ -149,6 +150,7 @@ app.include_router(routes_bottles_router)
 app.include_router(routes_badges_router)
 app.include_router(routes_kindness_router)
 app.include_router(routes_rooms_router)
+app.include_router(routes_shelf_router)
 
 
 # --- Compatibility names. The old single-file main.py exposed all of these, and tests and scripts use

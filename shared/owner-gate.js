@@ -1,6 +1,6 @@
 /*
  * Owner gate: keeps the unlisted owner pages (admin.html, ideas.html,
- * warframe_build_tracker/) to one account, "noyvj".
+ * warframe_build_tracker/, shelf/) to one account, "noyvj".
  *
  * Include as the FIRST script in <head> of a page that should be gated:
  *   <script src="shared/owner-gate.js"></script>
@@ -88,8 +88,8 @@
     return gate;
   }
   function hubUrl() {
-    // Pages sit at the site root (admin.html, ideas.html) or one folder down (the Warframe tracker).
-    return /\/(warframe_build_tracker|games\/[^/]+)\//.test(location.pathname) ? "../index.html" : "index.html";
+    // Pages sit at the site root (admin.html, ideas.html) or in a folder (the Warframe tracker, the movie shelf).
+    return /\/(warframe_build_tracker|shelf|games\/[^/]+)\//.test(location.pathname) ? "../index.html" : "index.html";
   }
   function show(mode, message, status) {
     build();

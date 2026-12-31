@@ -30,9 +30,15 @@ Owner-only page. The user answered these on 2027-01-01 (question numbers from th
 ## Steps
 | # | Step | Status |
 |---|------|--------|
-| 1 | Flat version: backend, search, swipe feed with filters, to-watch list, shelf, Letterboxd import | In progress |
+| 1 | Flat version: backend, search, swipe feed with filters, to-watch list, shelf, Letterboxd import | Built; not yet tried against real TMDB |
 | 2 | Suggestions from watch history, finish-this-collection lists, connected spine art (below) | |
 | 2b | Custom shelves by hand, decorations, more presets | |
 | 3 | TV, with Serializd import (no official export found; check the account settings) | |
 | 4 | 3D cozy den | |
 | 5 | Books and comics | |
+
+## Stored for step 2
+Step 1 already keeps, for every film on a list (imports included), its TMDB collection, genres, keywords, director, top cast, production companies, release date, runtime, poster and backdrop; all are in the JSON export. Title logos and alternative stills are not stored (fetch them when the spine art is built).
+
+## Files
+`shelf/` (page), `app/shelf_*.py` and `app/routes_shelf.py` (backend), `app/tests/test_shelf.py`, `shared/tests/test_shelf_browser.py` with `shared/tests/shelf_fake_backend.py`.
