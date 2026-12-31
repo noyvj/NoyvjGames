@@ -31,17 +31,22 @@ Owner-only page. The user answered these on 2027-01-01 (question numbers from th
 | # | Step | Status |
 |---|------|--------|
 | 1 | Flat version: backend, search, swipe feed with filters, to-watch list, shelf, Letterboxd import | Live. Owner confirmed search and the Netflix filter 2027-01-01; Letterboxd import not yet tried |
-| 2 | Suggestions from watch history, finish-this-collection lists, connected spine art (below) | |
+| 2 | Suggestions from watch history, finish-this-collection lists, connected spine art (below) | Built 2027-01-01, tested only against a pretend TMDB; not yet tried with the real key |
 | 2b | Custom shelves by hand, decorations, more presets | |
 | 3 | TV, with Serializd import (no official export found; check the account settings) | |
 | 4 | 3D cozy den | |
 | 5 | Books and comics | |
 
 ## Stored for step 2
-Step 1 already keeps, for every film on a list (imports included), its TMDB collection, genres, keywords, director, top cast, production companies, release date, runtime, poster and backdrop; all are in the JSON export. Title logos and alternative stills are not stored (fetch them when the spine art is built).
+Step 1 already keeps, for every film on a list (imports included), its TMDB collection, genres, keywords, director, top cast, production companies, release date, runtime, poster and backdrop; all are in the JSON export. Title logos and alternative stills are fetched and stored (in `shelf_art`) the first time a seen film's set shelf is opened.
+
+## How step 2 works
+- Collections (Shelf tab, "Collections"): every TMDB series with a film seen, plus each universe in `app/shelf_universes.py` (the MCU: TMDB keyword 180547, made by Marvel Studios, at least 60 minutes, no documentaries or TV movies). Released films only; series with one released film are left out. Film lists are stored in `shelf_sets` and asked for again after a week.
+- Set shelf: films in release order, one wide picture sliced across the spines (swappable, movable up or down), each seen spine's top a crop of the poster or a still (swap, drag, zoom; saved in `shelf_art`), TMDB's title logo or plain letters, unseen films as faded gaps. Shows will be a second entry in `shelves` under the films.
+- For you: TMDB recommendations for the best-rated films, next films of series, the directors, actors, keywords and genres that keep coming up; the service filter is checked film by film where TMDB cannot filter itself. About 20 cached TMDB calls, more with a service filter (at most 40 checks).
 
 ## Files
-`shelf/` (page), `app/shelf_*.py` and `app/routes_shelf.py` (backend), `app/tests/test_shelf.py`, `shared/tests/test_shelf_browser.py` with `shared/tests/shelf_fake_backend.py`.
+`shelf/` (page), `app/shelf_*.py` and `app/routes_shelf*.py` (backend), `app/tests/test_shelf.py` and `test_shelf_sets.py`, `shared/tests/test_shelf_browser.py` and `test_shelf_sets_browser.py` with `shared/tests/shelf_fake_backend.py`.
 
 ## To check
 - TMDB's terms are believed to limit how long data may be cached (about six months, not checked). Stored film details refresh only when a film is opened, so a periodic refresh may be needed.

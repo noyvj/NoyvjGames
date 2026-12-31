@@ -18,7 +18,8 @@ import shelf_library
 import shelf_tmdb
 from auth import require_owner
 from database import get_db
-from shelf_models import ShelfFilter, ShelfImportRow, ShelfItem
+from shelf_http import MAX_ID, check_region, fail, no_store
+from shelf_models import ShelfArt, ShelfFilter, ShelfImportRow, ShelfItem, ShelfSet
 
 router = APIRouter(prefix="/shelf", dependencies=[Depends(require_owner)])
 
@@ -27,23 +28,6 @@ FEED_MAX_PAGES = 5        # TMDB pages looked through per request
 TMDB_LAST_PAGE = 500
 MAX_SAVED_FILTERS = 40
 MAX_UPLOAD_BYTES = 5_000_000
-MAX_ID = 2_000_000_000
-
-
-def _fail(error: shelf_tmdb.TmdbError):
-    headers = {"Retry-After": str(error.retry_after)} if error.retry_after else None
-    raise HTTPException(status_code=error.status, detail=str(error), headers=headers)
-
-
-def _region(region: str) -> str:
-    region = region.upper()
-    if region not in shelf_tmdb.REGIONS:
-        raise HTTPException(status_code=422, detail="Region must be US or AU")
-    return region
-
-
-def _no_store(response: Response):
-    response.headers["Cache-Control"] = "no-store"
 
 
 def _check_stars(stars: Optional[float]) -> Optional[float]:
@@ -82,7 +66,7 @@ def _item_or_404(db: Session, item_id: int) -> ShelfItem:
 
 @router.get("/status")
 def shelf_status(response: Response, db: Session = Depends(get_db)):
-    _no_store(response)
+    no_store(response)
     return {"tmdb_key_set": shelf_tmdb.key_set(), "counts": shelf_library.counts(db),
             "import": shelf_import.progress(db), "details_missing": shelf_library.details_missing(db),
             "regions": list(shelf_tmdb.REGIONS)}
@@ -90,7 +74,7 @@ def shelf_status(response: Response, db: Session = Depends(get_db)):
 
 @router.get("/items")
 def shelf_items(response: Response, list_name: str = Query("seen", alias="list"), db: Session = Depends(get_db)):
-    _no_store(response)
+    no_store(response)
     if list_name not in shelf_library.LISTS:
         raise HTTPException(status_code=422, detail="Unknown list")
     rows = db.query(ShelfItem).filter(ShelfItem.status == list_name).order_by(ShelfItem.title, ShelfItem.id).all()
@@ -99,7 +83,7 @@ def shelf_items(response: Response, list_name: str = Query("seen", alias="list")
 
 @router.get("/export")
 def shelf_export(response: Response, db: Session = Depends(get_db)):
-    _no_store(response)
+    no_store(response)
     response.headers["Content-Disposition"] = 'attachment; filename="movie-shelf.json"'
     items = db.query(ShelfItem).order_by(ShelfItem.id).all()
     filters = db.query(ShelfFilter).order_by(ShelfFilter.id).all()
@@ -114,6 +98,13 @@ def shelf_export(response: Response, db: Session = Depends(get_db)):
                          "in_watchlist": r.in_watchlist, "stars": r.stars, "seen_date": r.seen_date,
                          "watchlist_date": r.watchlist_date, "state": r.state, "item_id": r.item_id}
                         for r in rows],
+        "spine_art": [{"tmdb_id": a.tmdb_id, "top_path": a.top_path, "top_x": a.top_x, "top_y": a.top_y,
+                       "top_zoom": a.top_zoom, "logo": a.logo}
+                      for a in db.query(ShelfArt).order_by(ShelfArt.tmdb_id).all()
+                      if a.top_path or a.logo or a.top_x is not None],
+        "set_murals": [{"key": r.key, "name": r.name, "mural_path": r.mural_path, "mural_y": r.mural_y}
+                       for r in db.query(ShelfSet).order_by(ShelfSet.key).all()
+                       if r.mural_path or r.mural_y is not None],
     }
 
 
@@ -142,7 +133,7 @@ def shelf_action(payload: ActionIn, background: BackgroundTasks, db: Session = D
             try:
                 card = shelf_tmdb.summary(payload.tmdb_id)
             except shelf_tmdb.TmdbError as error:
-                _fail(error)
+                fail(error)
             item = shelf_library.create_item(db, card)
     else:
         raise HTTPException(status_code=422, detail="Which movie? Send tmdb_id or item_id")
@@ -217,7 +208,7 @@ def shelf_enrich(payload: EnrichIn, db: Session = Depends(get_db)):
     try:
         return shelf_library.backfill(db, payload.limit)
     except shelf_tmdb.TmdbError as error:
-        _fail(error)
+        fail(error)
 
 
 # --- the feed, search and one movie ----------------------------------------------------------
@@ -244,8 +235,8 @@ def shelf_feed(
     sort: str = Query("popular", max_length=20),
     db: Session = Depends(get_db),
 ):
-    _no_store(response)
-    region = _region(region)
+    no_store(response)
+    region = check_region(region)
     if sort not in shelf_library.SORTS:
         raise HTTPException(status_code=422, detail="Unknown sort")
     filters = {"genres": _ids(genres), "year_from": year_from, "year_to": year_to, "sort": sort,
@@ -277,7 +268,7 @@ def shelf_feed(
                 break
     except shelf_tmdb.TmdbError as error:
         if not movies:
-            _fail(error)
+            fail(error)
         notice = str(error)
     return {"movies": movies, "next_page": next_page, "left_out": left_out, "notice": notice}
 
@@ -289,11 +280,11 @@ def shelf_search(
     year: Optional[int] = Query(None, ge=1870, le=2200),
     db: Session = Depends(get_db),
 ):
-    _no_store(response)
+    no_store(response)
     try:
         found = shelf_tmdb.search_movies(q.strip(), year=year)
     except shelf_tmdb.TmdbError as error:
-        _fail(error)
+        fail(error)
     ids = [str(c["tmdb_id"]) for c in found]
     mine = {r.source_id: shelf_library.item_out(r) for r in db.query(ShelfItem).filter(
         ShelfItem.media_type == "movie", ShelfItem.source == "tmdb", ShelfItem.source_id.in_(ids))} if ids else {}
@@ -303,13 +294,13 @@ def shelf_search(
 @router.get("/movie/{tmdb_id}")
 def shelf_movie(tmdb_id: int, response: Response, db: Session = Depends(get_db)):
     """One movie's details with where to watch it in both regions (data from JustWatch through TMDB)."""
-    _no_store(response)
+    no_store(response)
     if not 0 < tmdb_id <= MAX_ID:
         raise HTTPException(status_code=422, detail="Bad movie id")
     try:
         details = shelf_tmdb.movie_details(tmdb_id)
     except shelf_tmdb.TmdbError as error:
-        _fail(error)
+        fail(error)
     item = shelf_library.find_item(db, tmdb_id)
     if item is not None:
         shelf_library.apply_details(item, details)   # keeps the stored facts fresh
@@ -321,16 +312,16 @@ def shelf_movie(tmdb_id: int, response: Response, db: Session = Depends(get_db))
 def shelf_lookup(kind: str, response: Response, q: str = Query("", max_length=100),
                  region: str = Query("US", max_length=2)):
     """Choices for custom filters: genres, streaming services (per region), people, studios."""
-    _no_store(response)
+    no_store(response)
     try:
         if kind == "genres":
             return {"results": shelf_tmdb.genre_list()}
         if kind == "providers":
-            return {"results": shelf_tmdb.providers(_region(region))}
+            return {"results": shelf_tmdb.providers(check_region(region))}
         if kind in ("people", "companies"):
             return {"results": shelf_tmdb.search_named(kind, q.strip()) if q.strip() else []}
     except shelf_tmdb.TmdbError as error:
-        _fail(error)
+        fail(error)
     raise HTTPException(status_code=404, detail="Unknown lookup")
 
 
@@ -363,7 +354,7 @@ def _filter_out(row: ShelfFilter) -> dict:
 
 @router.get("/filters")
 def shelf_filters(response: Response, db: Session = Depends(get_db)):
-    _no_store(response)
+    no_store(response)
     saved = db.query(ShelfFilter).order_by(ShelfFilter.id).all()
     return {"presets": shelf_library.PRESETS, "saved": [_filter_out(r) for r in saved]}
 
@@ -435,12 +426,12 @@ def shelf_import_step(payload: StepIn, db: Session = Depends(get_db)):
     try:
         return shelf_import.step(db, payload.limit)
     except shelf_tmdb.TmdbError as error:
-        _fail(error)
+        fail(error)
 
 
 @router.get("/import")
 def shelf_import_state(response: Response, db: Session = Depends(get_db)):
-    _no_store(response)
+    no_store(response)
     rows = db.query(ShelfImportRow).filter(ShelfImportRow.state == "unmatched").order_by(
         ShelfImportRow.name, ShelfImportRow.id).all()
     return {**shelf_import.progress(db), "rows": [
@@ -465,7 +456,7 @@ def shelf_import_match(row_id: int, payload: MatchIn, db: Session = Depends(get_
     try:
         card = shelf_tmdb.summary(payload.tmdb_id)
     except shelf_tmdb.TmdbError as error:
-        _fail(error)
+        fail(error)
     item = shelf_import.finish_row(db, row, card)
     db.commit()
     _try_enrich(db, item)

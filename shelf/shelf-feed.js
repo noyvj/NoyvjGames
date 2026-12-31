@@ -163,6 +163,7 @@
       { method: "POST", json: { action, tmdb_id: movie.tmdb_id }, keepalive: true }))
       .then((out) => {
         entry.id = out.action_id;
+        Shelf.tasteStale = true;
         if (action === "hide" && number === swipes && !entry.undone) Shelf.toast("Hidden for " + out.hidden_days + " days: " + movie.title);
         return out.item;
       })
@@ -219,6 +220,7 @@
       try {
         await Shelf.api("/undo", { method: "POST", json: { action_id: last.id }, keepalive: true });
         Shelf.toast("Undone: " + last.movie.title);
+        Shelf.tasteStale = true;
       } catch (e) {
         Shelf.toast(e.message);
         last.undone = false;
@@ -318,13 +320,7 @@
 
   function wire() {
     $("region").value = region;
-    $("region").addEventListener("change", () => {
-      region = $("region").value;
-      Shelf.lsSet("shelf-region", region);
-      drawChips();
-      if (!$("custom").hidden) fillCustom();
-      reload();
-    });
+    $("region").addEventListener("change", () => Shelf.setRegion($("region").value));
     $("custom-toggle").addEventListener("click", () => {
       const open = $("custom").hidden;
       $("custom").hidden = !open;
@@ -360,6 +356,17 @@
       else if ((e.key === "i" || e.key === "I") && queue.length) { e.preventDefault(); details(queue[0]); }
     });
   }
+
+  Shelf.region = () => region;
+  /* One country for the whole page: the feed and the suggestions share it. */
+  Shelf.setRegion = (value) => {
+    region = value === "AU" ? "AU" : "US";
+    $("region").value = region;
+    Shelf.lsSet("shelf-region", region);
+    drawChips();
+    if (!$("custom").hidden) fillCustom();
+    if (started) reload();
+  };
 
   /* A movie acted on elsewhere (search, a list): take it out of the cards waiting here. */
   Shelf.acted = (item) => {

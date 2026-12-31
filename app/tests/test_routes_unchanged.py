@@ -188,6 +188,16 @@ EXPECTED_ROUTES = [
     ("GET", "/shelf/import"),
     ("POST", "/shelf/import/rows/{row_id}/match"),
     ("POST", "/shelf/import/rows/{row_id}/skip"),
+    ("GET", "/shelf/sets"),
+    ("POST", "/shelf/sets/refresh"),
+    ("GET", "/shelf/sets/{set_key}"),
+    ("POST", "/shelf/sets/{set_key}/add"),
+    ("POST", "/shelf/undo-many"),
+    ("POST", "/shelf/sets/{set_key}/images"),
+    ("PUT", "/shelf/sets/{set_key}/mural"),
+    ("GET", "/shelf/art/{tmdb_id}"),
+    ("PUT", "/shelf/art/{tmdb_id}"),
+    ("GET", "/shelf/suggestions"),
 ]
 
 
