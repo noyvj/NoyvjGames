@@ -7,8 +7,8 @@
   "use strict";
   const API_BASE = "https://noyvjgames.fastapicloud.dev";
   const TOKEN_KEY = "hub_bearer_token";
-  const VIEWS = ["discover", "search", "want", "shelf", "mine", "custom", "collections", "set", "more"];
-  const TAB_OF = { mine: "shelf", custom: "shelf", collections: "shelf", set: "shelf" };
+  const VIEWS = ["discover", "search", "want", "shelf", "mine", "custom", "collections", "set", "more", "den"];
+  const TAB_OF = { mine: "shelf", custom: "shelf", collections: "shelf", set: "shelf", den: "shelf" };
 
   const Shelf = (window.Shelf = { views: {}, keySet: null, detailsMissing: 0, current: "", listeners: [], listenViews: [] });
   const $ = (Shelf.$ = (id) => document.getElementById(id));

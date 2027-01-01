@@ -13,13 +13,22 @@
 <link rel="icon" href="../icons/icon-192.png">
 <script src="../shared/theme.js"></script>
 <link rel="stylesheet" href="shelf.css?v=f7e74e1b">
-<script src="shelf-core.js?v=8d6ea276" defer></script>
+<script src="shelf-core.js?v=f9f979d9" defer></script>
 <script src="shelf-feed.js?v=07365544" defer></script>
 <script src="shelf-library.js?v=aab660b7" defer></script>
 <script src="shelf-sets.js?v=f2c77cb3" defer></script>
 <script src="shelf-decor.js?v=d3193559" defer></script>
 <script src="shelf-drag.js?v=aebd15bc" defer></script>
 <script src="shelf-custom.js?v=6bdda331" defer></script>
+<script src="shelf-den-open.js?v=27243b76" defer></script>
+<!-- The 3D den: not loaded with the page. shelf-den-open.js fetches these, in this order, when it is opened. -->
+<link rel="shelf-den-asset" href="shelf-den.css?v=9d3c20bf">
+<link rel="shelf-den-asset" href="shelf-den-data.js?v=ca40ce34">
+<link rel="shelf-den-asset" href="shelf-den-art.js?v=dd1fffb4">
+<link rel="shelf-den-asset" href="shelf-den-props.js?v=d15ee2c1">
+<link rel="shelf-den-asset" href="shelf-den-cases.js?v=2c63f6df">
+<link rel="shelf-den-asset" href="shelf-den-walk.js?v=ffe1f302">
+<link rel="shelf-den-asset" href="shelf-den.js?v=c800255a">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
@@ -129,6 +138,7 @@
       <a href="#mine">My shelves</a>
       <a href="#collections">Collections</a>
     </div>
+    <a class="button den-link" href="#den">Walk into the den</a>
     <div class="row">
       <label>Sort <select id="shelf-sort">
         <option value="title">title</option><option value="year">year</option>
@@ -188,6 +198,8 @@
       <p id="arrange-said" class="sr-only" role="status"></p>
     </div>
   </section>
+
+  <section id="view-den" class="view" aria-label="The den, in 3D" hidden></section>
 
   <section id="view-collections" class="view" aria-labelledby="h-collections" hidden>
     <h2 id="h-collections">Finish this collection <span class="count" id="sets-count"></span></h2>
