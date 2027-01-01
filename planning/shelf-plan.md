@@ -37,7 +37,7 @@ Owner-only page. The user answered these on 2027-01-01 (question numbers from th
 | 2 | Suggestions from watch history, finish-this-collection lists, connected spine art (below) | Built 2027-01-01, tested only against a pretend TMDB; not yet tried with the real key |
 | 2b | Custom shelves by hand, decorations, more presets; DC and outside-the-MCU universes | Built 2027-01-01, tested only against a pretend TMDB; finger dragging tried only in Chromium, not on an iPhone |
 | 3 | TV, with Serializd import (no official export found; check the account settings) | |
-| 4 | 3D cozy den | |
+| 4 | 3D cozy den | Built 2027-01-01, tried only in headless Chromium (software WebGL) against a pretend TMDB; not yet on an iPhone |
 | 5 | Books and comics | |
 
 ## Stored for step 2
@@ -63,13 +63,21 @@ Step 1 already keeps, for every film on a list (imports included), its TMDB coll
 - A set's shelf gives every 5 films in release order (or 10, saved per set, `shelf_set_blocks`) one picture of their own. By default a wide still from one of the block's films, a seen one first, no two blocks alike. "Edit spine art" changes or resets each block's picture and height.
 - The first block's choice is `shelf_sets.mural_path` / `mural_y`, so a picture chosen before blocks existed stays there.
 
+## How step 4 works (the den)
+- "Walk into the den" on the Shelf tab (`#den`). `shelf-den-open.js` is the only den file the flat page loads; Three.js 0.128 (the copy Continuum uses), the other `shelf-den*` files and their styles are fetched on the first visit, listed as `<link rel="shelf-den-asset">` in `shelf/index.html`. No backend change: it reads `/shelf/custom`, `/shelf/items?list=seen` and `/shelf/sets`, and a set's own page for its art when you are near it.
+- Order on the bookcases: hand-arranged shelves with their decorations, then "Everything else" (seen films on no hand shelf and in no started set, in the Shelf tab's sort), then each started or finished set. A film on a hand shelf also stands in its set. The room gets longer, with free-standing double bookcases, as the collection grows.
+- A case's picture is only drawn when it is near and in view: 320 spines at most on two atlas pages (480 on three with a mouse), the rest plain instanced colour; shelf labels 40 at most. Everything is freed on leaving.
+- Controls: drag to look; on touch an on-screen stick, and tap the floor to glide; W A S D and arrows on a keyboard. "Go to shelf" lists the shelves and finds a film. Tap a case to take it out, turn it over, open its card. Switches for gliding, case animation, lamp flicker and dust, all off under reduced motion.
+- Without WebGL, or if the engine does not load, a message and the way back to the flat shelf.
+- Tests: `shared/tests/test_shelf_den_browser.py` (Three.js comes from the CDN, or `SHELF_THREE_JS=path`; skipped without either).
+
 ## The universes (`app/shelf_universes.py`)
 - Each is a discover rule (companies, minimum length, no documentaries or TV movies; the two new ones also cinema releases in the US and no animation) plus lists of film ids that are always or never in it. Ids and companies were checked on themoviedb.org's public pages on 2027-01-01; what discover itself returns has not been seen (no key), so every film named by the owner is also listed by id.
 - DC leaves out other DC imprints' films (A History of Violence, Road to Perdition, V for Vendetta, Stardust, RED, The Losers, The Kitchen) and keeps the cinema cartoons by id. Outside the MCU leaves out The Punisher (1989, straight to video in the US), Man-Thing, the unreleased 1994 Fantastic Four and Once Upon a Deadpool.
 - Only the MCU offers a "next film" in For you; the other two gather unrelated runs.
 
 ## Files
-`shelf/` (page), `app/shelf_*.py` and `app/routes_shelf*.py` (backend), `app/tests/test_shelf.py`, `test_shelf_sets.py` and `test_shelf_custom.py`, `shared/tests/test_shelf_browser.py`, `test_shelf_sets_browser.py`, `test_shelf_custom_browser.py` and `test_shelf_bulk_browser.py` with `shared/tests/shelf_fake_backend.py`.
+`shelf/` (page), `app/shelf_*.py` and `app/routes_shelf*.py` (backend), `app/tests/test_shelf.py`, `test_shelf_sets.py` and `test_shelf_custom.py`, `shared/tests/test_shelf_browser.py`, `test_shelf_sets_browser.py`, `test_shelf_custom_browser.py`, `test_shelf_bulk_browser.py` and `test_shelf_den_browser.py` with `shared/tests/shelf_fake_backend.py`.
 
 ## To check
 - TMDB's terms are believed to limit how long data may be cached (about six months, not checked). Stored film details refresh only when a film is opened, so a periodic refresh may be needed.
