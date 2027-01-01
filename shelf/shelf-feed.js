@@ -296,9 +296,30 @@
     reload();
   }
 
+  /* Presets with a group live behind "More filters", so the row of chips stays short. */
+  function showMore(open) {
+    $("more-presets").hidden = !open;
+    const toggle = $("more-toggle");
+    if (toggle) toggle.setAttribute("aria-expanded", String(open));
+  }
+
+  function drawMore(chip) {
+    const groups = new Map();
+    for (const p of presets.filter((x) => x.group)) {
+      if (!groups.has(p.group)) groups.set(p.group, []);
+      groups.get(p.group).push(chip(p, { "data-preset": p.id }));
+    }
+    $("more-presets").replaceChildren(...[...groups].map(([name, chips]) =>
+      el("div", { role: "group", "aria-label": name }, el("h3", {}, name), el("div", { class: "more-chips" }, chips))));
+  }
+
   function drawChips() {
-    const chip = (f, extra) => button(f.name, () => choose(f), { class: "chip", "aria-pressed": String(f.id === active.id), ...extra });
-    const list = presets.filter((p) => !p.regions || p.regions.includes(region)).map((p) => chip(p, { "data-preset": p.id }));
+    const chip = (f, extra) => button(f.name, () => { showMore(false); choose(f); }, { class: "chip", "aria-pressed": String(f.id === active.id), ...extra });
+    const list = presets.filter((p) => !p.group && (!p.regions || p.regions.includes(region))).map((p) => chip(p, { "data-preset": p.id }));
+    drawMore(chip);
+    const hidden = presets.find((p) => p.group && p.id === active.id);
+    const more = button("More filters ▾", () => showMore($("more-presets").hidden),
+      { class: "chip", id: "more-toggle", "aria-expanded": String(!$("more-presets").hidden), "aria-controls": "more-presets" });
     const mine = saved.map((s) => {
       const f = { id: "saved-" + s.id, name: s.name, filters: s.filters };
       return el("span", { class: "chip-pair" }, chip(f, { "data-saved": s.id }),
@@ -311,7 +332,9 @@
         }, { class: "chip-del", "aria-label": "Delete the saved filter " + s.name }));
     });
     if (active.id === "custom") list.unshift(chip(active, {}));
-    $("chips").replaceChildren(chip(FOR_YOU, { "data-preset": "foryou" }), ...mine, ...list);
+    // (the chip for a filter from "More filters" shows in the row while it is the one in use)
+    $("chips").replaceChildren(chip(FOR_YOU, { "data-preset": "foryou" }),
+      ...(hidden ? [chip(hidden, { "data-current": hidden.id })] : []), more, ...mine, ...list);
   }
 
   let genresLoaded = false, providersFor = "";
@@ -376,6 +399,7 @@
     $("region").addEventListener("change", () => Shelf.setRegion($("region").value));
     $("custom-toggle").addEventListener("click", () => {
       const open = $("custom").hidden;
+      showMore(false);
       $("custom").hidden = !open;
       $("custom-toggle").setAttribute("aria-expanded", String(open));
       if (open) fillCustom();
@@ -402,8 +426,9 @@
 
     const KEYS = { ArrowRight: "seen", ArrowLeft: "want", ArrowUp: "hide", ArrowDown: "unsure", n: "unsure", N: "unsure" };
     document.addEventListener("keydown", (e) => {
-      if (Shelf.current !== "discover" || $("movie").open || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
-      if (e.target.closest("input, select, textarea, #custom")) return;
+      if (e.key === "Escape") showMore(false);
+      if (Shelf.current !== "discover" || document.querySelector("dialog[open]") || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+      if (e.target.closest("input, select, textarea, #custom, #more-presets")) return;
       if (KEYS[e.key]) { e.preventDefault(); if (queue.length) swipe(KEYS[e.key]); }
       else if (e.key === "u" || e.key === "U" || e.key === "Backspace") { e.preventDefault(); undo(); }
       else if ((e.key === "i" || e.key === "I") && queue.length) { e.preventDefault(); details(queue[0]); }

@@ -15,8 +15,8 @@ from shelf_models import ShelfArt, ShelfItem, ShelfSet
 from shelf_universes import UNIVERSES
 
 SET_DAYS = 7              # a stored film list is asked for again after this
-UNIVERSE_PAGES = 5        # 20 films a page
-MAX_PARTS = 120
+UNIVERSE_PAGES = 8        # 20 films a page
+MAX_PARTS = 150           # no more than a bulk add can undo
 TOP_DEFAULT = (50.0, 25.0, 1.6)     # across, down, zoom
 _PART_KEYS = ("tmdb_id", "title", "year", "release_date", "poster_path", "backdrop_path", "genre_refs",
               "genre_ids", "vote_count", "vote_average", "overview")
@@ -81,17 +81,28 @@ def pending_keys(db: Session, items: dict) -> list:
 def _fetch_universe(rule: dict) -> dict:
     params = {"include_adult": "false", "include_video": "false", "language": "en-US",
               "sort_by": "primary_release_date.asc", "primary_release_date.lte": today(),
-              "with_keywords": rule["keyword_id"], "with_companies": rule["company_id"],
+              "with_companies": "|".join(str(c) for c in rule["company_ids"]),
               "with_runtime.gte": rule["min_runtime"],
               "without_genres": ",".join(str(g) for g in rule["without_genres"])}
+    if rule.get("keyword_id"):
+        params["with_keywords"] = rule["keyword_id"]
+    if rule.get("without_keyword_id"):
+        params["without_keywords"] = rule["without_keyword_id"]
+    if rule.get("release_types"):
+        params["with_release_type"] = "|".join(str(t) for t in rule["release_types"])
+        params["region"] = rule["region"]
     found = {c["tmdb_id"]: c for c in shelf_tmdb.discover(params, UNIVERSE_PAGES)}
+    # The overrides first, so a long list can never push them off the end.
+    parts = []
     for tmdb_id in rule["include"]:
-        if tmdb_id not in found:
-            found[tmdb_id] = shelf_tmdb.summary(tmdb_id)
+        try:
+            parts.append(found.get(tmdb_id) or shelf_tmdb.summary(tmdb_id))
+        except shelf_tmdb.TmdbNotFound:
+            continue          # an id TMDB has dropped must not empty the whole set
     # The genres are checked here as well, so the rule holds whatever TMDB makes of without_genres.
     unwanted = set(rule["without_genres"])
-    parts = [c for i, c in found.items()
-             if i not in rule["exclude"] and (i in rule["include"] or not unwanted.intersection(c.get("genre_ids") or []))]
+    skip = set(rule["include"]) | set(rule["exclude"])
+    parts += [c for i, c in found.items() if i not in skip and not unwanted.intersection(c.get("genre_ids") or [])]
     return {"name": rule["name"], "backdrop_path": None, "parts": parts}
 
 
@@ -139,6 +150,8 @@ def refresh(db: Session, limit: int) -> dict:
             continue
         db.commit()
         fetched += 1
+        if key.startswith("universe-"):
+            break     # a universe can take many TMDB calls: one to a request, the page asks again
     return {"fetched": fetched, "pending": len(pending_keys(db, items)), "error": str(problem) if problem else None,
             "retry_after": problem.retry_after if problem else None}
 
@@ -176,13 +189,15 @@ def _film(part: dict, item: Optional[ShelfItem]) -> dict:
             "status": item.status if item else None}
 
 
-def _marvel_tag(parts: list, items: dict, universe_ids: set) -> Optional[str]:
+def _marvel_tag(parts: list, items: dict, mcu_ids: set, other_ids: set) -> Optional[str]:
     """Where a film series stands: in the MCU, partly, or Marvel but outside it (the Fox X-Men films)."""
-    if not universe_ids:
+    if not mcu_ids:
         return None
-    inside = sum(p["tmdb_id"] in universe_ids for p in parts)
+    inside = sum(p["tmdb_id"] in mcu_ids for p in parts)
     if inside:
         return "In the MCU" if inside == len(parts) else "Partly in the MCU"
+    if any(p["tmdb_id"] in other_ids for p in parts):
+        return "Marvel, not MCU"
     for part in parts:
         item = items.get(part["tmdb_id"])
         if item and "marvel" in (item.companies_json or "").casefold():
@@ -197,7 +212,11 @@ def overview(db: Session) -> dict:
     items = movie_items(db)
     stored = _stored(db)
     by_series = seen_by_series(items)
-    universe_ids = {p["tmdb_id"] for key, row in stored.items() if key.startswith("universe-") for p in _parts(row)}
+    def ids_of(key):
+        return {p["tmdb_id"] for p in _parts(stored[key])} if key in stored else set()
+
+    mcu_ids, other_ids = ids_of("universe-mcu"), ids_of("universe-marvel-other")
+    places = {"universe-" + u["key"]: n for n, u in enumerate(UNIVERSES)}
     open_sets, complete, empty = [], [], []
     for key in wanted_keys(items):
         row = stored.get(key)
@@ -214,11 +233,13 @@ def overview(db: Session) -> dict:
         missing = [f for f in films if f["status"] != "seen"]
         entry = {"key": key, "name": row.name, "kind": key.split("-", 1)[0], "seen": len(seen), "total": len(parts),
                  "upcoming": upcoming, "films": films, "missing": missing,
-                 "tag": None if universe else _marvel_tag(parts, items, universe_ids)}
+                 "tag": None if universe else _marvel_tag(parts, items, mcu_ids, other_ids)}
         (open_sets if missing else complete).append(entry)
-    open_sets.sort(key=lambda s: (s["kind"] != "universe", -s["seen"] / s["total"], s["total"] - s["seen"],
+    # Universes first, in the order of shelf_universes (the MCU on top), then the series.
+    last = len(places)
+    open_sets.sort(key=lambda s: (places.get(s["key"], last), -s["seen"] / s["total"], s["total"] - s["seen"],
                                   s["name"].casefold()))
-    complete.sort(key=lambda s: (s["kind"] != "universe", -s["total"], s["name"].casefold()))
+    complete.sort(key=lambda s: (places.get(s["key"], last), -s["total"], s["name"].casefold()))
     return {"sets": open_sets, "complete": complete, "empty": empty, "pending": len(pending_keys(db, items)),
             "details_missing": shelf_library.details_missing(db)}
 

@@ -145,3 +145,39 @@ class ShelfArt(Base):
     top_y = Column(Float, nullable=True)
     top_zoom = Column(Float, nullable=True)
     logo = Column(String, nullable=True)                      # NULL = TMDB's first logo, "none" = plain title
+
+
+class ShelfCustom(Base):
+    """A shelf the owner arranges by hand (the automatic sorting stays as it is). Not tied to a media type:
+    what is on it says what it is, so films, shows, books and comics can share one."""
+
+    __tablename__ = "shelf_custom_shelves"
+
+    id = Column(Integer, primary_key=True)
+    name = Column(String, nullable=False)
+    place = Column(Integer, nullable=False, default=0, server_default="0")    # order among the shelves
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+
+
+class ShelfCustomEntry(Base):
+    """One thing standing on a custom shelf: a title (item_id) or a decoration (its key in shelf_decor).
+    A title stands on a shelf once; a decoration may appear as often as wanted."""
+
+    __tablename__ = "shelf_custom_entries"
+    __table_args__ = (UniqueConstraint("shelf_id", "item_id", name="uq_shelf_custom_entries_item"),)
+
+    id = Column(Integer, primary_key=True)
+    shelf_id = Column(Integer, ForeignKey("shelf_custom_shelves.id"), nullable=False, index=True)
+    item_id = Column(Integer, ForeignKey("shelf_items.id"), nullable=True, index=True)
+    decoration = Column(String, nullable=True)
+    place = Column(Integer, nullable=False, default=0, server_default="0")    # order along the shelf
+
+
+class ShelfUnlock(Base):
+    """A decoration the owner has earned. Once here it stays, whatever happens to the counts."""
+
+    __tablename__ = "shelf_unlocks"
+
+    id = Column(Integer, primary_key=True)
+    decoration = Column(String, nullable=False, unique=True)
+    unlocked_at = Column(DateTime(timezone=True), server_default=func.now())

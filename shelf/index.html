@@ -12,11 +12,14 @@
      Text from TMDB and from imported files is only ever written with textContent. -->
 <link rel="icon" href="../icons/icon-192.png">
 <script src="../shared/theme.js"></script>
-<link rel="stylesheet" href="shelf.css?v=3b999ea1">
-<script src="shelf-core.js?v=c78b0c78" defer></script>
-<script src="shelf-feed.js?v=b2de679b" defer></script>
-<script src="shelf-library.js?v=4896ae2b" defer></script>
+<link rel="stylesheet" href="shelf.css?v=f7e74e1b">
+<script src="shelf-core.js?v=8d6ea276" defer></script>
+<script src="shelf-feed.js?v=07365544" defer></script>
+<script src="shelf-library.js?v=aab660b7" defer></script>
 <script src="shelf-sets.js?v=f2c77cb3" defer></script>
+<script src="shelf-decor.js?v=d3193559" defer></script>
+<script src="shelf-drag.js?v=aebd15bc" defer></script>
+<script src="shelf-custom.js?v=6bdda331" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
@@ -52,6 +55,7 @@
       <button id="custom-toggle" type="button" aria-expanded="false" aria-controls="custom">Custom filter</button>
     </div>
     <div id="chips" class="chips" role="group" aria-label="Filters"></div>
+    <div id="more-presets" class="panel" hidden></div>
 
     <form id="custom" class="panel" hidden>
       <fieldset><legend>Genres (all of the ticked ones)</legend><div id="f-genres" class="checks"></div></fieldset>
@@ -122,6 +126,7 @@
     <h2 id="h-shelf">Shelf <span class="count" id="shelf-count"></span></h2>
     <div class="segments" role="group" aria-label="What to show">
       <a href="#shelf" aria-current="true">All films</a>
+      <a href="#mine">My shelves</a>
       <a href="#collections">Collections</a>
     </div>
     <div class="row">
@@ -134,10 +139,61 @@
     <div id="shelf"></div>
   </section>
 
+  <section id="view-mine" class="view" aria-labelledby="h-mine" hidden>
+    <h2 id="h-mine">My shelves <span class="count" id="mine-count"></span></h2>
+    <div class="segments" role="group" aria-label="What to show">
+      <a href="#shelf">All films</a>
+      <a href="#mine" aria-current="true">My shelves</a>
+      <a href="#collections">Collections</a>
+    </div>
+    <form id="new-shelf" class="row">
+      <label class="grow">New shelf <input id="new-shelf-name" type="text" maxlength="60" autocomplete="off"></label>
+      <button type="submit" class="primary">Make shelf</button>
+    </form>
+    <p id="mine-note" class="muted" role="status"></p>
+    <ul id="mine-list" class="sets" aria-label="Shelves you arranged"></ul>
+  </section>
+
+  <section id="view-custom" class="view" aria-labelledby="h-custom" hidden>
+    <p><a class="back-link" href="#mine">‹ My shelves</a></p>
+    <h2 id="h-custom">Shelf</h2>
+    <p id="custom-note" class="muted" role="status"></p>
+    <div id="custom-body">
+      <p id="custom-count" class="muted"></p>
+      <div class="row">
+        <button id="add-films" type="button" aria-expanded="false" aria-controls="add-panel">Add films</button>
+        <button id="add-decor" type="button" aria-expanded="false" aria-controls="decor-panel">Decorations</button>
+        <button id="arrange-toggle" type="button" class="chip" aria-pressed="false">Arrange</button>
+        <button id="rename-toggle" type="button" aria-expanded="false" aria-controls="rename-form">Rename</button>
+        <button id="delete-shelf" type="button" class="danger">Delete shelf</button>
+      </div>
+      <form id="rename-form" class="row" hidden>
+        <label class="grow">Name <input id="rename-name" type="text" maxlength="60" autocomplete="off"></label>
+        <button type="submit" class="primary">Save name</button>
+        <button id="rename-cancel" type="button">Cancel</button>
+      </form>
+      <div id="add-panel" class="panel" hidden>
+        <label class="grow">Find a film on your lists <input id="add-find" type="search" autocomplete="off"></label>
+        <p id="add-note" class="muted" role="status"></p>
+        <ul id="add-list" class="rows" aria-label="Films to add"></ul>
+        <button id="add-search" type="button">Search all films</button>
+      </div>
+      <div id="decor-panel" class="panel" hidden>
+        <p class="muted">Tap one to stand it at the end of the shelf. Once unlocked, it stays unlocked.</p>
+        <ul id="decor-list" aria-label="Decorations"></ul>
+      </div>
+      <p id="arrange-help" class="muted" hidden>Hold a film or decoration, then drag it. Or tap it and use the buttons. Keys: ← → Home End to move, Delete to take off.</p>
+      <p id="case-empty" class="muted">Nothing on this shelf yet. Add films or a decoration.</p>
+      <div id="case" class="case" role="group" aria-label="The shelf, from left to right"></div>
+      <p id="arrange-said" class="sr-only" role="status"></p>
+    </div>
+  </section>
+
   <section id="view-collections" class="view" aria-labelledby="h-collections" hidden>
     <h2 id="h-collections">Finish this collection <span class="count" id="sets-count"></span></h2>
     <div class="segments" role="group" aria-label="What to show">
       <a href="#shelf">All films</a>
+      <a href="#mine">My shelves</a>
       <a href="#collections" aria-current="true">Collections</a>
     </div>
     <p class="muted">Every series with at least one film seen, closest to complete first. Films not out yet do not count.</p>
@@ -204,7 +260,17 @@
   <button id="bulk-undo" type="button">Undo</button>
   <button id="bulk-close" type="button" aria-label="Close this message">×</button>
 </div>
+<div id="arrange-bar" class="bulk-bar arrange-bar" role="group" aria-label="Move along the shelf" hidden>
+  <span id="arrange-text" role="status"></span>
+  <button type="button" data-move="start" aria-label="Move to the start">⇤</button>
+  <button type="button" data-move="left" aria-label="Move left">←</button>
+  <button type="button" data-move="right" aria-label="Move right">→</button>
+  <button type="button" data-move="end" aria-label="Move to the end">⇥</button>
+  <button id="arrange-remove" type="button" data-move="remove">Take off</button>
+  <button id="arrange-done" type="button" class="primary">Done</button>
+</div>
 <dialog id="movie" aria-label="Movie details"></dialog>
+<dialog id="pick" aria-label="Put on a shelf"></dialog>
 <dialog id="art" aria-label="Spine art"></dialog>
 </body>
 </html>

@@ -9,6 +9,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 import shelf_library
+import shelf_sets
 import shelf_suggest
 import shelf_tmdb
 from database import SessionLocal
@@ -44,6 +45,8 @@ class FakeTmdb:
         self.films = {f["id"]: f for f in films}
         self.collections = {7: "The Saga Collection", 8: "The Pair Collection", 9: "Lonely Collection"}
         self.universe = [41, 42, 43, 44]          # TMDB may tag a documentary; the rule leaves it out
+        self.dc = []                              # what discover finds for the DC and outside-the-MCU rules
+        self.marvel_other = []
         self.recommendations = {11: [61, 62, 12, 65], 41: [62]}
         self.directed = {500: [63, 11]}
         self.streams = {61: ["Netflix"], 62: ["Stan"], 63: ["Netflix"], 12: ["Netflix"], 64: ["Netflix"]}
@@ -83,6 +86,11 @@ class FakeTmdb:
         if path == "/discover/movie":
             if query.get("with_keywords") == "180547":
                 return {"total_pages": 1, "results": self.public(self.universe)}
+            companies = query.get("with_companies", "").split("|")
+            if "429" in companies:
+                return {"total_pages": 1, "results": self.public(self.dc)}
+            if "7505" in companies:
+                return {"total_pages": 1, "results": self.public(self.marvel_other)}
             ids = [64, 61] if not query.get("with_watch_providers") else [i for i in (64, 61)
                                                                         if "Netflix" in self.streams.get(i, [])]
             return {"total_pages": 1, "results": self.public(ids)}
@@ -198,7 +206,7 @@ def test_sets_count_released_films_closest_to_complete_first(owner, tmdb):
     for tmdb_id in (11, 21, 22, 31, 41, 42):
         act(owner, "seen", tmdb_id)
     before = get(owner, "/sets")
-    assert before["sets"] == [] and before["pending"] == 4          # three series and the universe
+    assert before["sets"] == [] and before["pending"] == 6          # three series and the three universes
     refresh(owner)
     body = get(owner, "/sets")
     assert [(s["name"], s["seen"], s["total"]) for s in body["sets"]] == [
@@ -230,8 +238,8 @@ def test_sets_are_stored_and_asked_for_again_after_a_week(owner, tmdb, monkeypat
     get(owner, "/sets")
     assert tmdb.calls == []
     later(monkeypatch, 8)
-    assert get(owner, "/sets")["pending"] == 2
-    assert send(owner, "POST", "/sets/refresh", {"limit": 10})["fetched"] == 2
+    assert get(owner, "/sets")["pending"] == 4                       # the Saga and the three universes
+    assert refresh(owner)["pending"] == 0
 
 
 def test_a_rate_limit_stops_the_refresh_and_it_carries_on_later(owner, tmdb):
@@ -240,7 +248,7 @@ def test_a_rate_limit_stops_the_refresh_and_it_carries_on_later(owner, tmdb):
     shelf_tmdb.clear_cache()
     tmdb.fail = (429, {"retry-after": "4"})
     out = send(owner, "POST", "/sets/refresh", {"limit": 10})
-    assert out["retry_after"] == 4 and out["pending"] == 3 and out["fetched"] == 0
+    assert out["retry_after"] == 4 and out["pending"] == 5 and out["fetched"] == 0
     tmdb.fail = None
     shelf_tmdb.clear_cache()
     assert refresh(owner)["pending"] == 0
@@ -427,7 +435,7 @@ def test_a_big_history_stays_modest(owner, tmdb):
     del tmdb.calls[:]
     body = suggestions(owner)
     assert body["seen"] == 2000 and len(tmdb.calls) <= 25
-    assert get(owner, "/sets")["pending"] == 1
+    assert get(owner, "/sets")["pending"] == 3                       # the three universes, however long the history
 
 
 def test_the_universe_is_listed_first_even_with_none_of_it_seen(owner, tmdb):
@@ -436,3 +444,82 @@ def test_the_universe_is_listed_first_even_with_none_of_it_seen(owner, tmdb):
     sets = get(owner, "/sets")["sets"]
     assert sets[0]["key"] == "universe-mcu" and sets[0]["seen"] == 0
     assert [s["tag"] for s in sets] == [None, None]
+
+
+# --- DC, and Marvel outside the MCU --------------------------------------------------------------
+
+
+def known(tmdb, *entries):
+    """Add films to the fake: (id, title, date) or (id, title, date, extras)."""
+    for tmdb_id, title, date, *extra in entries:
+        tmdb.films[tmdb_id] = film(tmdb_id, title, date, **(extra[0] if extra else {}))
+
+
+def test_dc_and_outside_the_mcu_are_universes_after_the_mcu(owner, tmdb):
+    known(tmdb, (268, "Night Bat", "1989-06-23"), (2661, "Old Bat", "1966-08-01"), (59, "Quiet Town", "2005-09-01"),
+          (900, "New Caped One", "2020-01-01"), (901, "Cartoon Caped", "2020-02-01", {"genres": (16,)}),
+          (293660, "Red Suit", "2016-02-11"), (36657, "Gifted", "2000-07-13"), (533535, "Team Up", "2024-07-25"),
+          (902, "Another Mutant", "2019-01-01"))
+    tmdb.dc = [59, 900, 901]                  # an imprint film, a new one the list does not name, a cartoon
+    tmdb.marvel_other = [533535, 902]
+    act(owner, "seen", 293660)
+    refresh(owner)
+    sets = {s["key"]: s for s in get(owner, "/sets")["sets"]}
+    assert [s["key"] for s in get(owner, "/sets")["sets"]][:3] == ["universe-mcu", "universe-dc", "universe-marvel-other"]
+    assert sets["universe-dc"]["name"] == "DC films"
+    assert [f["tmdb_id"] for f in sets["universe-dc"]["films"]] == [2661, 268, 900]     # listed ones, then found
+    assert sets["universe-marvel-other"]["name"] == "Marvel, outside the MCU"
+    assert [f["tmdb_id"] for f in sets["universe-marvel-other"]["films"]] == [36657, 293660, 902]
+    assert sets["universe-marvel-other"]["seen"] == 1 and sets["universe-marvel-other"]["tag"] is None
+
+
+def test_the_new_rules_ask_for_cinema_releases_without_cartoons_or_the_mcu(owner, tmdb):
+    act(owner, "seen", 11)
+    refresh(owner)
+    queries = [q for p, q in tmdb.calls if p == "/discover/movie"]
+    dc = next(q for q in queries if q["with_companies"] == "429|128064|9993|184898")
+    other = next(q for q in queries if q["with_companies"] == "7505|19551|11106|420")
+    for query in (dc, other):
+        assert query["with_release_type"] == "2|3" and query["region"] == "US"
+        assert query["without_genres"] == "16,99,10770" and query["with_runtime.gte"] == "60"
+        assert "with_keywords" not in query
+    assert other["without_keywords"] == "180547" and "without_keywords" not in dc
+
+
+def test_one_universe_at_a_time_and_a_dropped_id_does_not_empty_a_set(owner, tmdb):
+    known(tmdb, (268, "Night Bat", "1989-06-23"), (364, "Night Bat Again", "1992-06-19"))
+    act(owner, "seen", 11)
+    out = send(owner, "POST", "/sets/refresh", {"limit": 10})
+    assert out["fetched"] == 1 and out["pending"] == 3               # the MCU alone; DC, Marvel and the Saga wait
+    refresh(owner)                                                   # every other listed id is unknown here
+    dc = next(s for s in get(owner, "/sets")["sets"] if s["key"] == "universe-dc")
+    assert [f["tmdb_id"] for f in dc["films"]] == [268, 364]
+
+
+def test_series_tags_look_only_at_the_mcu_for_in_the_mcu(owner, tmdb):
+    known(tmdb, (36657, "Gifted", "2000-07-13", {"collection": 70}), (36658, "Gifted Two", "2003-05-02", {"collection": 70}),
+          (268, "Night Bat", "1989-06-23", {"collection": 71}), (364, "Night Bat Again", "1992-06-19", {"collection": 71}))
+    tmdb.collections.update({70: "Mutant Collection", 71: "Bat Collection"})
+    for tmdb_id in (41, 36657, 268):
+        act(owner, "seen", tmdb_id)
+    refresh(owner)
+    tags = {s["name"]: s["tag"] for s in get(owner, "/sets")["sets"] if s["kind"] == "collection"}
+    assert tags == {"Mutant Collection": "Marvel, not MCU", "Bat Collection": None}
+
+
+def test_every_override_id_is_listed_once_and_sets_fit_a_bulk_add():
+    from shelf_universes import UNIVERSES
+    assert [u["key"] for u in UNIVERSES] == ["mcu", "dc", "marvel-other"]
+    for rule in UNIVERSES:
+        assert len(set(rule["include"])) == len(rule["include"]) and not set(rule["include"]) & set(rule["exclude"])
+        assert len(rule["include"]) < shelf_sets.MAX_PARTS <= 150
+    included = [i for u in UNIVERSES for i in u["include"]]
+    assert len(set(included)) == len(included)                      # no film is in two universes by hand
+
+
+def test_for_you_does_not_call_dc_or_the_rest_of_marvel_a_series(owner, tmdb):
+    known(tmdb, (268, "Night Bat", "1989-06-23"), (364, "Night Bat Again", "1992-06-19"))
+    act(owner, "seen", 268)
+    refresh(owner)
+    why = [line for film_ in get(owner, "/suggestions", region="US")["suggestions"] for line in film_["why"]]
+    assert not [line for line in why if "DC films" in line or "outside the MCU" in line]

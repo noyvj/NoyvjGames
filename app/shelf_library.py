@@ -10,7 +10,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 import shelf_tmdb
-from shelf_models import ShelfAction, ShelfItem
+from shelf_models import ShelfAction, ShelfCustomEntry, ShelfItem
 
 HIDE_DAYS = (30, 90, 180, 365)   # first hide, second, third, then every later one
 UNSURE_DAYS = 30
@@ -39,7 +39,7 @@ def hide_days(hide_count: int) -> int:
     return HIDE_DAYS[max(1, min(hide_count, len(HIDE_DAYS))) - 1]
 
 
-def _list(text: Optional[str]) -> list:
+def json_list(text: Optional[str]) -> list:
     try:
         value = json.loads(text) if text else []
     except ValueError:
@@ -56,7 +56,7 @@ def item_out(item: ShelfItem) -> dict:
         "title": item.title,
         "year": item.year,
         "poster_path": item.poster_path,
-        "genres": [g["name"] for g in _list(item.genres_json)],
+        "genres": [g["name"] for g in json_list(item.genres_json)],
         "status": item.status,
         "stars": item.stars,
         "status_at": iso(item.status_at),
@@ -72,9 +72,9 @@ def item_export(item: ShelfItem) -> dict:
     return dict(
         item_out(item), source=item.source, source_id=item.source_id, series=item.series,
         series_number=item.series_number, release_date=item.release_date, runtime=item.runtime,
-        backdrop_path=item.backdrop_path, genre_refs=_list(item.genres_json),
-        keywords=_list(item.keywords_json), directors=_list(item.directors_json), cast=_list(item.cast_json),
-        production_companies=_list(item.companies_json),
+        backdrop_path=item.backdrop_path, genre_refs=json_list(item.genres_json),
+        keywords=json_list(item.keywords_json), directors=json_list(item.directors_json), cast=json_list(item.cast_json),
+        production_companies=json_list(item.companies_json),
         collection={"id": item.collection_id, "name": item.collection_name} if item.collection_id else None,
         details_at=iso(item.details_at))
 
@@ -205,6 +205,8 @@ def apply_action(db: Session, item: ShelfItem, action: str, stars: Optional[floa
         if item.status is None:
             return None
         item.status = item.status_at = item.hidden_until = item.unsure_until = item.stars = None
+        # Gone from the collection, so gone from the hand-arranged shelves too.
+        db.query(ShelfCustomEntry).filter(ShelfCustomEntry.item_id == item.id).delete(synchronize_session=False)
     else:
         raise ValueError("Unknown action.")
     entry = ShelfAction(item_id=item.id, action=action, previous_json=previous)
@@ -288,6 +290,28 @@ PRESETS = [
     {"id": "stan", "name": "On Stan", "filters": {"provider": "Stan"}, "regions": ["AU"]},
     {"id": "hulu", "name": "On Hulu", "filters": {"provider": "Hulu"}, "regions": ["US"]},
     _decade(2020), _decade(2010), _decade(2000), _decade(1990), _decade(1980), _decade(1970),
+]
+
+
+def _more(group: str, preset_id: str, name: str, **filters) -> dict:
+    """A preset kept behind the page's "More filters" chip, so the chip row does not grow."""
+    return {"id": preset_id, "name": name, "group": group, "filters": filters}
+
+
+PRESETS += [_more("Genres", f"genre-{number}", name, genres=[number]) for number, name in (
+    (28, "Action"), (12, "Adventure"), (80, "Crime"), (99, "Documentary"), (18, "Drama"), (10751, "Family"),
+    (14, "Fantasy"), (36, "History"), (10402, "Music"), (9648, "Mystery"), (10749, "Romance"), (53, "Thriller"),
+    (10752, "War"), (37, "Western"))]
+PRESETS += [
+    _more("Older films", "decade-1960", "1960s", year_from=1960, year_to=1969),
+    _more("Older films", "decade-1950", "1950s", year_from=1950, year_to=1959),
+    _more("Older films", "before-1950", "Before 1950", year_to=1949),
+    _more("Older films", "classics", "Classics (top rated, before 1980)", year_to=1979, sort="top_rated"),
+    _more("Picks", "top-rated", "Top rated", sort="top_rated"),
+    _more("Picks", "newest", "Newest", sort="newest"),
+    _more("Picks", "animated-family", "Animated family", genres=[16, 10751]),
+    _more("Picks", "horror-comedy", "Horror comedy", genres=[27, 35]),
+    _more("Picks", "rom-com", "Romantic comedy", genres=[10749, 35]),
 ]
 SORTS = {"popular": "popularity.desc", "most_voted": "vote_count.desc", "top_rated": "vote_average.desc",
          "newest": "primary_release_date.desc"}

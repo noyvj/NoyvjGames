@@ -17,6 +17,20 @@
       ]
     },
     {
+      "id": "movie-shelf-2b",
+      "game": "hub",
+      "title": "Movie shelf: your own shelves, DC and the rest of Marvel",
+      "since": "2027-01-01",
+      "why": "Hand-arranged shelves have only been dragged in a test browser, never with a finger on an iPhone, and the two new universe lists have not been fetched from the real TMDB.",
+      "how": "On your phone open Movie shelf, Shelf, My shelves. Make a shelf, add films and decorations, press Arrange, hold one and drag it, and swipe to scroll. Then Collections: open DC films and Marvel, outside the MCU.",
+      "questions": [
+        "Does hold-and-drag work on your iPhone, and does the page still scroll normally?",
+        "Do you like the decorations, and are the unlock targets right?",
+        "What is missing from DC films or Marvel outside the MCU, or should not be there?",
+        "Is More filters where you would look for decades and genres?"
+      ]
+    },
+    {
       "id": "movie-shelf-2",
       "game": "hub",
       "title": "Movie shelf: collections, spine art and For you",

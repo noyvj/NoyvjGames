@@ -7,10 +7,10 @@
   "use strict";
   const API_BASE = "https://noyvjgames.fastapicloud.dev";
   const TOKEN_KEY = "hub_bearer_token";
-  const VIEWS = ["discover", "search", "want", "shelf", "collections", "set", "more"];
-  const TAB_OF = { collections: "shelf", set: "shelf" };
+  const VIEWS = ["discover", "search", "want", "shelf", "mine", "custom", "collections", "set", "more"];
+  const TAB_OF = { mine: "shelf", custom: "shelf", collections: "shelf", set: "shelf" };
 
-  const Shelf = (window.Shelf = { views: {}, keySet: null, detailsMissing: 0, current: "", listeners: [] });
+  const Shelf = (window.Shelf = { views: {}, keySet: null, detailsMissing: 0, current: "", listeners: [], listenViews: [] });
   const $ = (Shelf.$ = (id) => document.getElementById(id));
 
   const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
@@ -209,6 +209,7 @@
         status !== "unsure" && status !== "seen" ? Shelf.button("Not sure", () => press("unsure")) : null,
         status === "hidden" ? Shelf.button("Unhide", () => press("unhide")) : null,
         status !== "hidden" && status !== "seen" ? Shelf.button("Hide", () => press("hide")) : null,
+        Shelf.button("Put on a shelf", () => Shelf.pickShelf(row && row.id ? row : movie)),
         status ? Shelf.button("Remove", () => press("remove"), { class: "danger" }) : null);
       back.replaceChildren(
         el("div", { class: "back-top" },
@@ -252,10 +253,10 @@
 
   // ------------------------------------------------------------------------------------ tabs, start-up
 
-  /* "#shelf", "#more" and so on; a set's own shelf is "#set/<key>". */
+  /* "#shelf", "#more" and so on; a set's own shelf is "#set/<key>", a hand-arranged one "#custom/<id>". */
   Shelf.show = function (address) {
     let [name, arg] = String(address || "").split("/");
-    if (!VIEWS.includes(name) || (name === "set" && !arg)) { name = "discover"; arg = ""; }
+    if (!VIEWS.includes(name) || ((name === "set" || name === "custom") && !arg)) { name = "discover"; arg = ""; }
     Shelf.current = name;
     for (const v of VIEWS) $("view-" + v).hidden = v !== name;
     for (const b of document.querySelectorAll("#tabs button")) {
@@ -264,6 +265,7 @@
     const hash = "#" + name + (arg ? "/" + arg : "");
     if (location.hash !== hash) history.replaceState(null, "", hash);
     if (Shelf.onShow) Shelf.onShow(name);
+    for (const listen of Shelf.listenViews) listen(name);
     const view = Shelf.views[name];
     if (view && view.show) view.show(arg);
   };

@@ -13,6 +13,7 @@ import shelf_library
 import shelf_sets
 import shelf_tmdb
 from shelf_models import ShelfSet
+from shelf_universes import UNIVERSES
 
 LIMIT = 30
 SEEDS = 8                 # seen films whose TMDB recommendations are asked for
@@ -95,7 +96,11 @@ class _Pool:
 
 def _series(db: Session, pool: _Pool, items: dict) -> None:
     by_series = shelf_sets.seen_by_series(items)
+    # A universe that gathers unrelated runs has no "next film".
+    gathered = {"universe-" + u["key"] for u in UNIVERSES if not u.get("in_order")}
     for row in db.query(ShelfSet).all():
+        if row.key in gathered:
+            continue
         parts, _ = shelf_sets.films_of(row, items, by_series)
         seen = [items[p["tmdb_id"]] for p in parts if p["tmdb_id"] in items and items[p["tmdb_id"]].status == "seen"]
         if not seen:

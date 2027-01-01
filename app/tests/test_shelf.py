@@ -176,7 +176,8 @@ def _shelf_routes():
     for route in app.routes:
         if route.path.startswith("/shelf"):
             path = route.path.replace("{item_id}", "1").replace("{tmdb_id}", "1").replace("{kind}", "genres") \
-                .replace("{filter_id}", "1").replace("{row_id}", "1").replace("{set_key}", "universe-mcu")
+                .replace("{filter_id}", "1").replace("{row_id}", "1").replace("{set_key}", "universe-mcu") \
+                .replace("{shelf_id}", "1").replace("{entry_id}", "1")
             for method in route.methods - {"HEAD"}:
                 yield method, path
 
@@ -184,7 +185,7 @@ def _shelf_routes():
 def test_every_shelf_route_is_owner_only():
     other = _bearer("notowner_shelf")
     routes = list(_shelf_routes())
-    assert len(routes) == 30
+    assert len(routes) == 40
     for method, path in routes:
         assert client.request(method, path).status_code == 401, (method, path)
         assert client.request(method, path, headers=other).status_code == 403, (method, path)
