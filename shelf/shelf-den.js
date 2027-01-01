@@ -726,6 +726,10 @@
           held: held ? held.slot.thing.film.title : null,
           side: held ? held.side : 0,
           art: [...details.keys()],
+          artOf: (title, section) => {
+            const slot = layout.slots.find((s) => s.thing.film.title === title && (!section || s.section.name === section));
+            return slot ? artOf(slot) : null;
+          },
           cases: cases.stats(),
           images: images.size(),
           draws,
@@ -735,6 +739,7 @@
             const slot = layout.slots.find((s) => s.thing.film.title === title);
             return slot ? onScreen(slot) : null;
           },
+          stand: (x, z, yaw, pitch) => { walk.goTo(x, z, { yaw, pitch, instant: true }); movedSince = needs = true; },
           visit: (title) => {
             const slot = layout.slots.find((s) => s.thing.film.title === title);
             if (slot) visit(slot.pos, slot.n, 0.8);

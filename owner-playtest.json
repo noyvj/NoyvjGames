@@ -17,6 +17,20 @@
       ]
     },
     {
+      "id": "movie-shelf-den",
+      "game": "hub",
+      "title": "Movie shelf: the 3D den",
+      "since": "2027-01-01",
+      "why": "The den has only been walked in a test browser that draws in software, with pretend films and pictures. Speed, touch and real posters have not been seen on an iPhone.",
+      "how": "On your phone open Movie shelf, Shelf, Walk into the den. Drag to look, use the stick, tap the floor, try Go to shelf, take a few cases out, turn them over and open a film card.",
+      "questions": [
+        "Does it run smoothly on your iPhone, and does it stay that way after a few minutes?",
+        "Do the stick, drag to look and tap to glide feel right, or is one of them in the way?",
+        "Are the spines readable when you walk up, and do the set pictures look right?",
+        "What should the room have more or less of?"
+      ]
+    },
+    {
       "id": "movie-shelf-2b",
       "game": "hub",
       "title": "Movie shelf: your own shelves, DC and the rest of Marvel",
