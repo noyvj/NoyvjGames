@@ -28,6 +28,8 @@
     return next;
   }
 
+  Shelf.shelfSend = send;
+
   async function read() {
     await chain;
     const data = await Shelf.api("/custom");
@@ -222,6 +224,7 @@
     panel = panel === name ? "" : name;
     drawPanel();
     if (panel === "films") loadLibrary();
+    if (panel === "bulk") Shelf.bulkPanel($("bulk-panel"), shelfId, () => { panel = ""; drawPanel(); });
   }
 
   async function loadLibrary() {
@@ -284,6 +287,8 @@
   function drawPanel() {
     $("add-films").setAttribute("aria-expanded", String(panel === "films"));
     $("add-decor").setAttribute("aria-expanded", String(panel === "decor"));
+    $("add-bulk").setAttribute("aria-expanded", String(panel === "bulk"));
+    $("bulk-panel").hidden = panel !== "bulk";
     $("add-panel").hidden = panel !== "films";
     $("decor-panel").hidden = panel !== "decor";
     if (panel === "films") drawFound();
@@ -340,6 +345,7 @@
       setArranging(false);
       drawPanel();
     }
+    Shelf.drawBulkDone(shelfId);
     $("custom-note").textContent = current() ? "" : "Loading…";
     try {
       await read();
@@ -450,6 +456,7 @@
     for (const b of document.querySelectorAll("#arrange-bar [data-move]")) b.addEventListener("click", () => move(b.dataset.move));
     $("add-films").addEventListener("click", () => showPanel("films"));
     $("add-decor").addEventListener("click", () => showPanel("decor"));
+    $("add-bulk").addEventListener("click", () => showPanel("bulk"));
     $("add-find").addEventListener("input", drawFound);
     $("add-search").addEventListener("click", () => Shelf.show("search"));
     $("rename-toggle").addEventListener("click", () => showRename($("rename-form").hidden));

@@ -185,7 +185,7 @@ def _shelf_routes():
 def test_every_shelf_route_is_owner_only():
     other = _bearer("notowner_shelf")
     routes = list(_shelf_routes())
-    assert len(routes) == 40
+    assert len(routes) == 44
     for method, path in routes:
         assert client.request(method, path).status_code == 401, (method, path)
         assert client.request(method, path, headers=other).status_code == 403, (method, path)

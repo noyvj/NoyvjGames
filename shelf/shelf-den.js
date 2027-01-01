@@ -86,10 +86,20 @@
 
     function artOf(slot) {
       const film = slot.thing.film, own = filmArt.get(film.tmdb_id);
-      const art = { mural: null, muralY: 50, top: null, logo: null };
+      const art = { mural: null, muralY: 50, blockIndex: 0, blockSize: 1, top: null, logo: null };
       if (slot.section.kind === "set") {
         const detail = details.get(slot.section.key);
-        if (detail) { art.mural = detail.mural.path; art.muralY = detail.mural.y; }
+        if (detail) {
+          // The same runs of films, and the same picture for each, as on the set's own flat shelf.
+          const size = detail.mural.block_size, number = Math.floor(slot.thing.index / size);
+          const block = detail.mural.blocks[number];
+          if (block) {
+            art.mural = block.path;
+            art.muralY = block.y;
+            art.blockIndex = slot.thing.index - number * size;
+            art.blockSize = Math.max(art.blockIndex + 1, Math.min(size, detail.total - number * size));
+          }
+        }
         if (own) art.logo = own.logo_path;
       }
       if (own && own.top_path) art.top = { path: own.top_path, x: own.top_x, y: own.top_y, zoom: own.top_zoom };

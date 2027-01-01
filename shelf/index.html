@@ -12,23 +12,24 @@
      Text from TMDB and from imported files is only ever written with textContent. -->
 <link rel="icon" href="../icons/icon-192.png">
 <script src="../shared/theme.js"></script>
-<link rel="stylesheet" href="shelf.css?v=f7e74e1b">
+<link rel="stylesheet" href="shelf.css?v=ad62b568">
 <script src="shelf-core.js?v=f9f979d9" defer></script>
 <script src="shelf-feed.js?v=07365544" defer></script>
 <script src="shelf-library.js?v=aab660b7" defer></script>
-<script src="shelf-sets.js?v=f2c77cb3" defer></script>
+<script src="shelf-sets.js?v=40234818" defer></script>
 <script src="shelf-decor.js?v=d3193559" defer></script>
 <script src="shelf-drag.js?v=aebd15bc" defer></script>
-<script src="shelf-custom.js?v=6bdda331" defer></script>
+<script src="shelf-custom.js?v=fbe934db" defer></script>
+<script src="shelf-bulk.js?v=8f5c0ee1" defer></script>
 <script src="shelf-den-open.js?v=27243b76" defer></script>
 <!-- The 3D den: not loaded with the page. shelf-den-open.js fetches these, in this order, when it is opened. -->
 <link rel="shelf-den-asset" href="shelf-den.css?v=9d3c20bf">
-<link rel="shelf-den-asset" href="shelf-den-data.js?v=ca40ce34">
-<link rel="shelf-den-asset" href="shelf-den-art.js?v=dd1fffb4">
+<link rel="shelf-den-asset" href="shelf-den-data.js?v=24b68a70">
+<link rel="shelf-den-asset" href="shelf-den-art.js?v=2c7cdc66">
 <link rel="shelf-den-asset" href="shelf-den-props.js?v=d15ee2c1">
 <link rel="shelf-den-asset" href="shelf-den-cases.js?v=2c63f6df">
 <link rel="shelf-den-asset" href="shelf-den-walk.js?v=ffe1f302">
-<link rel="shelf-den-asset" href="shelf-den.js?v=c800255a">
+<link rel="shelf-den-asset" href="shelf-den.js?v=08078aa0">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
@@ -172,6 +173,7 @@
       <p id="custom-count" class="muted"></p>
       <div class="row">
         <button id="add-films" type="button" aria-expanded="false" aria-controls="add-panel">Add films</button>
+        <button id="add-bulk" type="button" aria-expanded="false" aria-controls="bulk-panel">Add a set or genre</button>
         <button id="add-decor" type="button" aria-expanded="false" aria-controls="decor-panel">Decorations</button>
         <button id="arrange-toggle" type="button" class="chip" aria-pressed="false">Arrange</button>
         <button id="rename-toggle" type="button" aria-expanded="false" aria-controls="rename-form">Rename</button>
@@ -188,11 +190,17 @@
         <ul id="add-list" class="rows" aria-label="Films to add"></ul>
         <button id="add-search" type="button">Search all films</button>
       </div>
+      <div id="bulk-panel" class="panel" hidden></div>
       <div id="decor-panel" class="panel" hidden>
         <p class="muted">Tap one to stand it at the end of the shelf. Once unlocked, it stays unlocked.</p>
         <ul id="decor-list" aria-label="Decorations"></ul>
       </div>
       <p id="arrange-help" class="muted" hidden>Hold a film or decoration, then drag it. Or tap it and use the buttons. Keys: ← → Home End to move, Delete to take off.</p>
+      <div id="bulk-done" class="panel bulk-done" hidden>
+        <span id="bulk-done-text" role="status"></span>
+        <button id="bulk-done-undo" type="button">Undo</button>
+        <button id="bulk-done-close" type="button" aria-label="Close this message">×</button>
+      </div>
       <p id="case-empty" class="muted">Nothing on this shelf yet. Add films or a decoration.</p>
       <div id="case" class="case" role="group" aria-label="The shelf, from left to right"></div>
       <p id="arrange-said" class="sr-only" role="status"></p>
@@ -224,12 +232,19 @@
     <div id="set-actions" class="row">
       <button id="set-want" type="button" hidden></button>
       <button id="set-seen" type="button" hidden></button>
+      <button id="set-shelf" type="button" hidden>Add to a shelf</button>
       <button id="set-edit" type="button" aria-pressed="false" class="chip">Edit spine art</button>
     </div>
     <p id="set-note" class="muted" role="status"></p>
     <div id="set-shelves"></div>
     <div id="mural-editor" class="panel" hidden>
-      <h3>Picture across the set</h3>
+      <h3>Pictures across the set</h3>
+      <div id="mural-size" class="row" role="group" aria-label="Films to one picture">
+        <span class="muted mural-size-label">Films to one picture</span>
+        <button type="button" class="chip" data-size="5">5</button>
+        <button type="button" class="chip" data-size="10">10</button>
+      </div>
+      <div id="mural-blocks" class="chips" role="group" aria-label="Which picture to change"></div>
       <div id="mural-choices" class="thumbs" role="group" aria-label="Choose the picture"></div>
       <label class="range">Show higher or lower <input id="mural-y" type="range" min="0" max="100" step="1"></label>
       <div class="row"><button id="mural-reset" type="button">Use the default picture</button></div>

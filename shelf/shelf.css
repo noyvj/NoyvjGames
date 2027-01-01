@@ -208,6 +208,9 @@ details > summary { cursor: pointer; min-height: 44px; line-height: 44px; }
 .sp.unseen .sp-top { border-bottom: 0; }
 .sp.unseen > .sp-title { background: none; }
 .sp.unseen .sp-text { color: var(--muted); }
+.sp.block-start { margin-left: 8px; }     /* a small break before the next picture */
+.sp.in-block::after { content: ""; position: absolute; inset: 0; border: 3px solid var(--focus); border-radius: inherit; pointer-events: none; }
+.mural-size-label { align-self: center; }
 
 .thumbs { display: flex; gap: 0.4rem; overflow-x: auto; padding: 4px; align-items: center; }
 .thumbs > * { flex: 0 0 auto; }
@@ -280,6 +283,18 @@ dialog#pick::backdrop { background: rgba(0, 0, 0, 0.7); }
 dialog#pick h3 { margin: 0 0 0.4rem; overflow-wrap: anywhere; }
 .pick-list li { content-visibility: visible; }
 .pick-list .pick { width: 100%; text-align: left; border-radius: 10px; white-space: normal; overflow-wrap: anywhere; }
+
+/* ---- adding a whole set or genre ---- */
+.bulk-select { display: flex; margin: 0.4rem 0; }
+.bulk-select select, .bulk-select input { width: 100%; min-width: 0; }
+.bulk-which { min-width: 0; }
+.bulk-which .check, #bulk-panel .check { display: flex; min-height: 44px; font-size: 0.9rem; }
+.check input[type="radio"] { min-height: 0; padding: 0; flex: 0 0 auto; }
+#bulk-panel .check input, .bulk-which input { flex: 0 0 auto; }
+.bulk-line:empty, .bulk-note:empty { display: none; }
+.bulk-done { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.4rem; border-color: var(--accent); }
+.bulk-done > span { flex: 1 1 100%; font-size: 0.9rem; }
+@media (min-width: 560px) { .bulk-done > span { flex: 1 1 0; min-width: 0; } }
 
 /* ---- the movie dialog ---- */
 dialog#movie { padding: 0; border: 0; background: transparent; color: var(--text); width: min(420px, calc(100vw - 16px));

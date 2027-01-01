@@ -146,7 +146,7 @@
 
   // ------------------------------------------------------------------------------------ a spine
 
-  /* `art` is what the den knows about this case: {mural, muralY, top, logo}. Pictures are only asked for
+  /* `art` is what the den knows about this case: {mural, muralY, blockIndex, blockSize, top, logo}. Pictures are only asked for
      when `near`; `later` is called when one of them arrives. */
   Den.paintSpine = function (ctx, slot, art, images, near, later) {
     const { w, h } = TILE;
@@ -159,7 +159,7 @@
     if (ghost) {
       ctx.fillStyle = "rgba(38, 30, 42, 0.5)";
       ctx.fillRect(0, 0, w, h);
-      if (mural) { ctx.globalAlpha = 0.22; slice(ctx, mural, thing.blockIndex, thing.blockSize, art.muralY); ctx.globalAlpha = 1; }
+      if (mural) { ctx.globalAlpha = 0.22; slice(ctx, mural, art.blockIndex, art.blockSize, art.muralY); ctx.globalAlpha = 1; }
       ctx.strokeStyle = "rgba(210, 200, 225, 0.75)";
       ctx.lineWidth = 3;
       ctx.setLineDash([14, 10]);
@@ -171,7 +171,7 @@
 
     ctx.fillStyle = colour;
     ctx.fillRect(0, 0, w, h);
-    if (mural) slice(ctx, mural, thing.blockIndex, thing.blockSize, art.muralY);
+    if (mural) slice(ctx, mural, art.blockIndex, art.blockSize, art.muralY);
 
     const top = art.top ? get(art.top.path, "w185") : null;
     const topHeight = 84;

@@ -130,6 +130,20 @@ class ShelfSet(Base):
     mural_y = Column(Float, nullable=True)                    # 0 (top of the picture) to 100 (bottom)
 
 
+class ShelfSetBlocks(Base):
+    """How a set's shelf is cut into pictures: how many spines share one, and the owner's choices for the
+    blocks after the first (the first block's is ShelfSet.mural_path and mural_y). `blocks_json` is
+    {"<block size>:<block number from 0>": {"path": ..., "y": ...}}, so choices made at 5 and at 10 are both
+    kept."""
+
+    __tablename__ = "shelf_set_blocks"
+
+    id = Column(Integer, primary_key=True)
+    key = Column(String, nullable=False, unique=True)         # ShelfSet.key
+    block_size = Column(Integer, nullable=False, default=5, server_default="5")
+    blocks_json = Column(Text, nullable=True)
+
+
 class ShelfArt(Base):
     """One film's spine art: the pictures TMDB offers for it, and what the owner chose. Kept apart from
     shelf_items so a choice is not tied to the film being on a list."""

@@ -14,16 +14,12 @@
   const INNER = UNIT.w - 2 * UNIT.side;
   const ROWS = UNIT.boards.length;
   const ROOM = (Den.ROOM = { w: 7.4, front: 3.6, h: 2.8, sideStart: 1.3 });
-  const SECTION_GAP = 0.06, SECTION_MIN = 0.3, MURAL_BLOCK = 10;
+  /* A set's pictures run across 5 spines (or 10, the set's own setting, read when its art is). Runs of 5
+     are kept on one bookcase row, with a sliver between them. */
+  const SECTION_GAP = 0.06, SECTION_MIN = 0.3, RUN = 5, RUN_GAP = 0.007;
 
   const DECOR_WIDTH = { "bookend-left": 0.085, "bookend-right": 0.085, neon: 0.16 };
   Den.decorWidth = (key) => DECOR_WIDTH[key] || 0.13;
-
-  /* How a set's films are cut into blocks that share one picture: even blocks of at most ten. */
-  Den.blockSizes = function (count) {
-    const blocks = Math.max(1, Math.ceil(count / MURAL_BLOCK));
-    return Array.from({ length: blocks }, (_, i) => Math.floor(count / blocks) + (i < count % blocks ? 1 : 0));
-  };
 
   const byTitle = (a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: "base", numeric: true }) || a.id - b.id;
   const SORTS = {
@@ -103,26 +99,24 @@
     let row = 0, x = 0;
     const next = () => { row += 1; x = 0; };
     for (const section of sections) {
-      let chunks;
+      let chunks, gap = 0;
       if (section.kind === "set") {
-        let at = 0;
-        const sizes = Den.blockSizes(section.things.length);
-        chunks = sizes.map((size, block) => {
-          const things = section.things.slice(at, (at += size));
-          things.forEach((t, i) => { t.block = block; t.blockIndex = i; t.blockSize = size; });
-          return things;
-        });
+        section.things.forEach((t, i) => { t.index = i; });
+        chunks = Array.from({ length: Math.ceil(section.things.length / RUN) },
+          (_, i) => section.things.slice(i * RUN, (i + 1) * RUN));
+        gap = RUN_GAP;
       } else chunks = section.things.map((t) => [t]);
 
       if (x > 0) {
         x += SECTION_GAP;
-        const whole = sum(section.things);
+        const whole = sum(section.things) + gap * (chunks.length - 1);
         const first = chunks.length ? sum(chunks[0]) : 0;
         if (INNER - x < Math.max(SECTION_MIN, first) || (whole <= INNER && whole > INNER - x)) next();
       }
       section.start = { row, x };
-      for (const chunk of chunks) {
-        if (x + sum(chunk) > INNER + 1e-6) next();
+      for (const [i, chunk] of chunks.entries()) {
+        if (x + sum(chunk) + (i ? gap : 0) > INNER + 1e-6) next();
+        else if (i) x += gap;
         for (const thing of chunk) {
           thing.row = row;
           thing.x = x;
