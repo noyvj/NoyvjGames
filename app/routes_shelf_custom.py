@@ -4,7 +4,7 @@ Like routes_shelf, every route needs the owner account (the router carries the d
 from typing import List, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
-from pydantic import BaseModel, Field, StrictInt
+from pydantic import BaseModel, Field, StrictBool, StrictInt
 from sqlalchemy.orm import Session
 
 import shelf_custom
@@ -93,6 +93,49 @@ def shelf_custom_for(
     no_store(response)
     item = db.get(ShelfItem, item_id) if item_id else shelf_library.find_item(db, tmdb_id) if tmdb_id else None
     return {"shelves": shelf_custom.membership(db, item)}
+
+
+class BulkIn(BaseModel):
+    """One set or one genre, onto a shelf (shelf_id) or a new one (name)."""
+
+    shelf_id: Optional[StrictInt] = Field(None, gt=0, le=MAX_ID)
+    name: Optional[str] = Field(None, max_length=NAME_MAX)
+    set_key: Optional[str] = Field(None, max_length=50)
+    genre: Optional[StrictInt] = Field(None, gt=0, le=MAX_ID)
+    seen_only: StrictBool = False       # sets: leave out the films not seen
+    include_want: StrictBool = False    # genres: the to-watch list as well
+    dry_run: StrictBool = False         # only say how many would be added
+
+
+@router.get("/custom/bulk")
+def shelf_custom_bulk_options(response: Response, db: Session = Depends(get_db)):
+    """The sets and genres that can be added in one go."""
+    no_store(response)
+    return shelf_custom.bulk_options(db)
+
+
+@router.post("/custom/bulk")
+def shelf_custom_bulk(payload: BulkIn, db: Session = Depends(get_db)):
+    if (payload.set_key is None) == (payload.genre is None):
+        raise HTTPException(status_code=422, detail="Choose a set or a genre")
+    name = " ".join((payload.name or "").split()) or None
+    if not payload.dry_run and (payload.shelf_id is None) == (name is None):
+        raise HTTPException(status_code=422, detail="Choose a shelf, or name a new one")
+    return _run(db, lambda: shelf_custom.bulk_add(
+        db, shelf_id=payload.shelf_id, name=name, set_key=payload.set_key, genre=payload.genre,
+        seen_only=payload.seen_only, include_want=payload.include_want, dry_run=payload.dry_run))
+
+
+class BulkUndoIn(BaseModel):
+    entry_ids: List[StrictInt] = Field(max_length=shelf_custom.MAX_ENTRIES)
+    delete_shelf: StrictBool = False
+
+
+@router.post("/custom/{shelf_id}/bulk-undo")
+def shelf_custom_bulk_undo(shelf_id: int, payload: BulkUndoIn, db: Session = Depends(get_db)):
+    _id(shelf_id)
+    ids = [i for i in payload.entry_ids if 0 < i <= MAX_ID]
+    return _run(db, lambda: shelf_custom.bulk_undo(db, shelf_id, ids, payload.delete_shelf))
 
 
 @router.patch("/custom/{shelf_id}")

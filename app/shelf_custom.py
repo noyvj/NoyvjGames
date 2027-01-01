@@ -11,7 +11,8 @@ from sqlalchemy.orm import Session
 import shelf_library
 import shelf_sets
 from shelf_decor import BY_KEY, DECORATIONS
-from shelf_models import ShelfCustom, ShelfCustomEntry, ShelfItem, ShelfUnlock
+from shelf_models import ShelfCustom, ShelfCustomEntry, ShelfItem, ShelfSet, ShelfUnlock
+from shelf_universes import UNIVERSES
 
 MAX_SHELVES = 60
 MAX_ENTRIES = 600          # titles and decorations on one shelf
@@ -120,6 +121,121 @@ def remove_entry(db: Session, shelf_id: int, entry_id: int) -> None:
     if entry is None or entry.shelf_id != shelf_id:
         raise LookupError("That is not on the shelf.")
     db.delete(entry)
+
+
+# --- adding a whole set or genre at once ------------------------------------------------------------
+# Nothing here asks TMDB: a set's films are the list Collections stored, a genre's are films already kept.
+
+
+def _listed(db: Session, include_want: bool) -> list:
+    statuses = ("seen", "want") if include_want else ("seen",)
+    return db.query(ShelfItem).filter(ShelfItem.media_type == "movie", ShelfItem.status.in_(statuses)).all()
+
+
+def _genres_of(item: ShelfItem) -> dict:
+    return {g["id"]: g.get("name") for g in shelf_library.json_list(item.genres_json)
+            if isinstance(g, dict) and isinstance(g.get("id"), int)}
+
+
+def _release_order(item: ShelfItem) -> tuple:
+    date = item.release_date or ("%d-01-01" % item.year if item.year else "9999")
+    return date, item.title.casefold(), item.id
+
+
+def bulk_options(db: Session) -> dict:
+    """What can be added at once: every set Collections knows, and every genre of the films listed."""
+    overview = shelf_sets.overview(db)
+    sets = [{k: s[k] for k in ("key", "name", "kind", "seen", "total")}
+            for s in overview["sets"] + overview["complete"]]
+    places = {"universe-" + u["key"]: n for n, u in enumerate(UNIVERSES)}
+    sets.sort(key=lambda s: (places.get(s["key"], len(places)), s["name"].casefold()))
+    genres, unsorted = {}, {"seen": 0, "want": 0}
+    for item in _listed(db, True):
+        mine = _genres_of(item)
+        if not mine:
+            unsorted[item.status] += 1
+        for number, name in mine.items():
+            entry = genres.setdefault(number, {"id": number, "name": name or "Genre", "seen": 0, "want": 0})
+            entry[item.status] += 1
+    return {"sets": sets, "genres": sorted(genres.values(), key=lambda g: g["name"].casefold()),
+            "no_genre": unsorted, "pending": overview["pending"]}
+
+
+def _set_films(db: Session, key: str, seen_only: bool) -> tuple:
+    """([(item or None, stored film)] in release order, how many are not out yet)."""
+    row = db.query(ShelfSet).filter(ShelfSet.key == key).first()
+    if row is None:
+        raise LookupError("That set has not been looked up yet. Open Collections first.")
+    items = shelf_sets.movie_items(db)
+    parts, upcoming = shelf_sets.films_of(row, items)
+    films = [(items.get(p["tmdb_id"]), p) for p in parts]
+    if seen_only:
+        films = [(i, p) for i, p in films if i is not None and i.status == "seen"]
+    return films, upcoming
+
+
+def bulk_add(db: Session, *, shelf_id: Optional[int], name: Optional[str], set_key: Optional[str],
+             genre: Optional[int], seen_only: bool, include_want: bool, dry_run: bool) -> dict:
+    """Stand every film of one set, or of one genre, at the end of a shelf in release order. Films already
+    on it are skipped, and what does not fit is counted in `left_out`. With `dry_run` only the counts are
+    worked out. Without a shelf_id a new shelf called `name` is made, but only if there is something to
+    put on it. Raises LookupError and Full."""
+    shelf = get(db, shelf_id) if shelf_id is not None else None
+    upcoming = no_genre = 0
+    if set_key is not None:
+        films, upcoming = _set_films(db, set_key, seen_only)
+    else:
+        listed = _listed(db, include_want)
+        no_genre = sum(not _genres_of(i) for i in listed)
+        films = [(i, None) for i in sorted((i for i in listed if genre in _genres_of(i)), key=_release_order)]
+    entries = _entries(db, shelf.id) if shelf else []
+    on = {e.item_id for e in entries if e.item_id}
+    fresh = [(i, p) for i, p in films if i is None or i.id not in on]
+    taking = fresh[:max(0, MAX_ENTRIES - len(entries))]
+    out = {"matching": len(films), "already": len(films) - len(fresh), "adding": len(taking),
+           "left_out": len(fresh) - len(taking), "limit": MAX_ENTRIES, "upcoming": upcoming, "no_genre": no_genre,
+           "unseen": sum(1 for i, _ in taking if i is None or i.status != "seen")}
+    if dry_run:
+        return out
+    created = shelf is None and bool(taking)
+    if created:
+        shelf = create(db, name)
+    made = []
+    if taking:
+        try:
+            with db.begin_nested():
+                ready = []
+                for item, part in taking:
+                    if item is None:      # on no list: kept so it can stand here, as from search
+                        item = ShelfItem(media_type="movie", source="tmdb", source_id=str(part["tmdb_id"]),
+                                         hide_count=0)
+                        shelf_library.apply_card(item, part)
+                        db.add(item)
+                    ready.append(item)
+                db.flush()
+                start = max((e.place for e in entries), default=-1) + 1
+                made = [ShelfCustomEntry(shelf_id=shelf.id, item_id=item.id, place=start + n)
+                        for n, item in enumerate(ready)]
+                db.add_all(made)
+                db.flush()
+        except IntegrityError:
+            raise Full("Something else changed while adding. Try again.")
+    out.update(shelf={"id": shelf.id, "name": shelf.name} if shelf else None, created=created,
+               entry_ids=[e.id for e in made])
+    return out
+
+
+def bulk_undo(db: Session, shelf_id: int, entry_ids: list, delete_shelf: bool) -> dict:
+    """Take the films one bulk add put on a shelf off it again; the rest of the shelf stays as it is.
+    `delete_shelf` also removes the shelf (one the bulk add made) if that leaves nothing on it."""
+    shelf = get(db, shelf_id)
+    removed = db.query(ShelfCustomEntry).filter(
+        ShelfCustomEntry.shelf_id == shelf.id, ShelfCustomEntry.item_id.isnot(None),
+        ShelfCustomEntry.id.in_(entry_ids)).delete(synchronize_session=False)
+    gone = delete_shelf and not db.query(ShelfCustomEntry.id).filter(ShelfCustomEntry.shelf_id == shelf.id).first()
+    if gone:
+        db.delete(shelf)
+    return {"removed": removed, "deleted_shelf": bool(gone)}
 
 
 # --- decorations ----------------------------------------------------------------------------------

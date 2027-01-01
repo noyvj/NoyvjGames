@@ -16,11 +16,12 @@ from sqlalchemy.orm import Session
 import shelf_custom
 import shelf_import
 import shelf_library
+import shelf_sets
 import shelf_tmdb
 from auth import require_owner
 from database import get_db
 from shelf_http import MAX_ID, check_region, fail, no_store
-from shelf_models import ShelfArt, ShelfFilter, ShelfImportRow, ShelfItem, ShelfSet
+from shelf_models import ShelfArt, ShelfFilter, ShelfImportRow, ShelfItem
 
 router = APIRouter(prefix="/shelf", dependencies=[Depends(require_owner)])
 
@@ -103,9 +104,7 @@ def shelf_export(response: Response, db: Session = Depends(get_db)):
                        "top_zoom": a.top_zoom, "logo": a.logo}
                       for a in db.query(ShelfArt).order_by(ShelfArt.tmdb_id).all()
                       if a.top_path or a.logo or a.top_x is not None],
-        "set_murals": [{"key": r.key, "name": r.name, "mural_path": r.mural_path, "mural_y": r.mural_y}
-                       for r in db.query(ShelfSet).order_by(ShelfSet.key).all()
-                       if r.mural_path or r.mural_y is not None],
+        "set_murals": shelf_sets.export_murals(db),
         **shelf_custom.export(db),
     }
 

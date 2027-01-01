@@ -313,3 +313,189 @@ def test_the_new_tables_appear_beside_tables_that_already_hold_data(tmp_path):
     assert new <= set(inspect(engine).get_table_names())
     with engine.connect() as conn:
         assert conn.execute(ShelfItem.__table__.select()).one().title == "Old"
+
+
+# --- adding a whole set or genre ------------------------------------------------------------------
+
+
+def stored_set(key, name, count, first=7000, upcoming=1):
+    """A set as Collections would have stored it: `count` released films, newest first to prove the ordering,
+    and `upcoming` not out yet. Returns the released ids in release order."""
+    parts = [{"tmdb_id": first + n, "title": f"{name} {n:03d}", "year": 1850 + n, "release_date": f"{1850 + n}-01-01",
+              "poster_path": f"/s{first + n}.png"} for n in range(count)]
+    late = [{"tmdb_id": first + 900 + n, "title": "Not yet", "year": 2099, "release_date": "2099-01-01"}
+            for n in range(upcoming)]
+    db = SessionLocal()
+    db.add(ShelfSet(key=key, name=name, parts_json=json.dumps(parts[::-1] + late), fetched_at=shelf_library.utcnow()))
+    db.commit()
+    db.close()
+    return [p["tmdb_id"] for p in parts]
+
+
+def known(tmdb_id, status="seen", genres=(), **values):
+    db = SessionLocal()
+    item = ShelfItem(source_id=str(tmdb_id), title=values.pop("title", f"Known {tmdb_id}"), hide_count=0, status=status,
+                     genres_json=json.dumps([{"id": g, "name": {27: "Horror", 35: "Comedy"}[g]} for g in genres]), **values)
+    db.add(item)
+    db.commit()
+    number = item.id
+    db.close()
+    return number
+
+
+def bulk(owner, code=200, **body):
+    resp = client.post("/shelf/custom/bulk", headers=owner, json=body)
+    assert resp.status_code == code, resp.text
+    return resp.json()
+
+
+def bulk_undo(owner, shelf_id, entry_ids, delete_shelf=False, code=200):
+    resp = client.post(f"/shelf/custom/{shelf_id}/bulk-undo", headers=owner,
+                       json={"entry_ids": entry_ids, "delete_shelf": delete_shelf})
+    assert resp.status_code == code, resp.text
+    return resp.json()
+
+
+def test_a_whole_set_goes_on_in_release_order_after_what_is_there(owner, _empty_shelf):
+    ids = stored_set("collection-7", "Saga", 5)
+    known(ids[3], title="Saga 003")                                  # seen
+    shelf_id = make(owner)
+    assert decorate(owner, shelf_id, "plant").status_code == 200
+    put(owner, shelf_id, item_id=known(ids[1], status="want", title="Saga 001"))
+
+    counted = bulk(owner, shelf_id=shelf_id, set_key="collection-7", dry_run=True)
+    assert (counted["matching"], counted["already"], counted["adding"], counted["left_out"]) == (5, 1, 4, 0)
+    assert counted["unseen"] == 3 and counted["upcoming"] == 1 and "entry_ids" not in counted
+    assert standing(owner, shelf_id) == ["plant", "Saga 001"]        # a dry run changes nothing
+
+    added = bulk(owner, shelf_id=shelf_id, set_key="collection-7")
+    assert added["shelf"] == {"id": shelf_id, "name": "Hunger Games"} and added["created"] is False
+    assert len(added["entry_ids"]) == 4
+    assert standing(owner, shelf_id) == ["plant", "Saga 001", "Saga 000", "Saga 002", "Saga 003", "Saga 004"]
+    assert _empty_shelf == []                                        # never TMDB
+    shelf = overview(owner)["shelves"][0]["entries"]
+    assert [e["item"]["status"] for e in shelf[2:]] == [None, None, "seen", None]     # unseen ones are outlines
+    assert shelf[2]["item"]["poster_path"] == f"/s{ids[0]}.png" and shelf[2]["item"]["tmdb_id"] == ids[0]
+
+    again = bulk(owner, shelf_id=shelf_id, set_key="collection-7")
+    assert (again["adding"], again["already"], again["entry_ids"]) == (0, 5, [])
+
+    assert bulk_undo(owner, shelf_id, added["entry_ids"]) == {"removed": 4, "deleted_shelf": False}
+    assert standing(owner, shelf_id) == ["plant", "Saga 001"]
+    assert bulk_undo(owner, shelf_id, added["entry_ids"])["removed"] == 0
+
+
+def test_only_the_seen_films_of_a_set_onto_a_new_shelf_and_undo_removes_it(owner):
+    ids = stored_set("collection-7", "Saga", 4)
+    known(ids[2], title="Saga 002")
+    known(ids[0], title="Saga 000")
+    assert bulk(owner, set_key="collection-7", seen_only=True, dry_run=True)["adding"] == 2
+    assert overview(owner)["shelves"] == []
+
+    added = bulk(owner, name="  The   Saga ", set_key="collection-7", seen_only=True)
+    assert added["created"] is True and added["shelf"]["name"] == "The Saga"
+    shelf_id = added["shelf"]["id"]
+    assert standing(owner, shelf_id) == ["Saga 000", "Saga 002"]
+    assert bulk_undo(owner, shelf_id, added["entry_ids"], delete_shelf=True) == {"removed": 2, "deleted_shelf": True}
+    assert overview(owner)["shelves"] == []
+
+
+def test_undo_keeps_a_new_shelf_that_has_had_something_added_since(owner):
+    stored_set("collection-7", "Saga", 2)
+    added = bulk(owner, name="Saga", set_key="collection-7")
+    shelf_id = added["shelf"]["id"]
+    assert decorate(owner, shelf_id, "lamp").status_code == 200
+    assert bulk_undo(owner, shelf_id, added["entry_ids"], delete_shelf=True)["deleted_shelf"] is False
+    assert standing(owner, shelf_id) == ["lamp"]
+
+
+def test_nothing_to_add_makes_no_shelf(owner):
+    stored_set("collection-7", "Saga", 3)
+    added = bulk(owner, name="Saga", set_key="collection-7", seen_only=True)
+    assert (added["adding"], added["shelf"], added["created"]) == (0, None, False)
+    assert overview(owner)["shelves"] == []
+
+
+def test_a_whole_genre_of_what_is_seen_and_if_asked_to_watch(owner, _empty_shelf):
+    known(1, genres=(27,), title="Late", release_date="2001-05-05")
+    known(2, genres=(27, 35), title="Early", year=1980)
+    known(3, status="want", genres=(27,), title="Wanted", release_date="1990-01-01")
+    known(4, status="hidden", genres=(27,))
+    known(5, status=None, genres=(27,))
+    known(6, genres=(35,), title="Funny", year=1999)
+    known(7, title="Blank")                                          # no genre stored
+    shelf_id = make(owner)
+
+    counted = bulk(owner, shelf_id=shelf_id, genre=27, dry_run=True)
+    assert (counted["adding"], counted["no_genre"], counted["unseen"]) == (2, 1, 0)
+    assert bulk(owner, shelf_id=shelf_id, genre=27, include_want=True, dry_run=True)["adding"] == 3
+
+    added = bulk(owner, shelf_id=shelf_id, genre=27, include_want=True)
+    assert standing(owner, shelf_id) == ["Early", "Wanted", "Late"] and added["unseen"] == 1
+    assert bulk(owner, shelf_id=shelf_id, genre=35)["already"] == 1
+    assert standing(owner, shelf_id) == ["Early", "Wanted", "Late", "Funny"]
+    assert _empty_shelf == []
+
+
+def test_the_choices_offered(owner):
+    ids = stored_set("collection-7", "Saga", 3)
+    stored_set("collection-8", "Never started", 3, first=8000)
+    stored_set("universe-mcu", "Marvel Cinematic Universe", 2, first=9000)
+    known(ids[0], genres=(27,), collection_id=7, collection_name="Saga")
+    known(2, status="want", genres=(35,))
+    resp = client.get("/shelf/custom/bulk", headers=owner)
+    assert resp.status_code == 200 and resp.headers["cache-control"] == "no-store"
+    body = resp.json()
+    assert [(s["key"], s["seen"], s["total"]) for s in body["sets"]] == [("universe-mcu", 0, 2), ("collection-7", 1, 3)]
+    assert body["genres"] == [{"id": 35, "name": "Comedy", "seen": 0, "want": 1},
+                              {"id": 27, "name": "Horror", "seen": 1, "want": 0}]
+    assert body["no_genre"] == {"seen": 0, "want": 0} and body["pending"] >= 1
+
+
+def test_what_does_not_fit_on_a_shelf_is_counted(owner, monkeypatch):
+    stored_set("collection-7", "Saga", 150, upcoming=0)
+    monkeypatch.setattr(shelf_custom, "MAX_ENTRIES", 100)
+    shelf_id = make(owner)
+    assert decorate(owner, shelf_id, "plant").status_code == 200
+    added = bulk(owner, shelf_id=shelf_id, set_key="collection-7")
+    assert (added["matching"], added["adding"], added["left_out"], added["limit"]) == (150, 99, 51, 100)
+    assert standing(owner, shelf_id)[-1] == "Saga 098"                # the earliest ones went on
+    full = bulk(owner, shelf_id=shelf_id, set_key="collection-7")
+    assert (full["adding"], full["left_out"], full["already"]) == (0, 51, 99)
+
+
+def test_a_genre_bigger_than_a_shelf(owner):
+    db = SessionLocal()
+    horror = json.dumps([{"id": 27, "name": "Horror"}])
+    db.add_all(ShelfItem(source_id=str(20_000 + n), title=f"H{n:04d}", year=2000, hide_count=0, status="seen",
+                         genres_json=horror) for n in range(650))
+    db.commit()
+    db.close()
+    added = bulk(owner, name="Horror", genre=27)
+    assert (added["adding"], added["left_out"], len(added["entry_ids"])) == (600, 50, 600)
+    assert bulk_undo(owner, added["shelf"]["id"], added["entry_ids"], True) == {"removed": 600, "deleted_shelf": True}
+
+
+def test_bulk_refusals(owner):
+    stored_set("collection-7", "Saga", 2)
+    shelf_id = make(owner)
+    bulk(owner, 422, shelf_id=shelf_id)                                           # neither
+    bulk(owner, 422, shelf_id=shelf_id, set_key="collection-7", genre=27)         # both
+    bulk(owner, 422, set_key="collection-7")                                      # nowhere to put it
+    bulk(owner, 422, shelf_id=shelf_id, name="x", set_key="collection-7")
+    bulk(owner, 422, name="   ", set_key="collection-7")
+    bulk(owner, 422, name="n" * 61, set_key="collection-7")
+    bulk(owner, 422, shelf_id=shelf_id, set_key="collection-7", dry_run="yes")
+    bulk(owner, 404, shelf_id=424242, set_key="collection-7")
+    bulk(owner, 404, shelf_id=shelf_id, set_key="collection-999")
+    bulk_undo(owner, 424242, [1], code=404)
+    resp = client.post(f"/shelf/custom/{shelf_id}/bulk-undo", headers=owner, json={"entry_ids": list(range(601))})
+    assert resp.status_code == 422
+
+
+def test_a_new_shelf_is_not_made_past_the_limit(owner, monkeypatch):
+    stored_set("collection-7", "Saga", 2)
+    make(owner)
+    monkeypatch.setattr(shelf_custom, "MAX_SHELVES", 1)
+    bulk(owner, 409, name="Saga", set_key="collection-7")
+    assert len(overview(owner)["shelves"]) == 1

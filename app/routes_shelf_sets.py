@@ -107,6 +107,7 @@ def shelf_set_images(set_key: str, payload: ImagesIn, db: Session = Depends(get_
 class MuralIn(BaseModel):
     mural_path: Optional[str] = Field(None, pattern=PATH_PATTERN)     # None = the default picture
     mural_y: Optional[float] = Field(None, ge=0, le=100)
+    block: StrictInt = Field(0, ge=0, lt=shelf_sets.MAX_BLOCKS)       # which run of spines, from 0
 
 
 @router.put("/sets/{set_key}/mural")
@@ -114,10 +115,28 @@ def shelf_set_mural(set_key: str, payload: MuralIn, db: Session = Depends(get_db
     _checked_key(set_key)
 
     def save():
-        row = shelf_sets.set_row(db, set_key)
-        row.mural_path, row.mural_y = payload.mural_path, payload.mural_y
+        shelf_sets.save_mural(db, set_key, payload.block, payload.mural_path, payload.mural_y)
         db.commit()
-        return {"mural_path": row.mural_path, "mural_y": row.mural_y}
+        return {"block": payload.block, "mural_path": payload.mural_path, "mural_y": payload.mural_y}
+
+    return _run(save)
+
+
+class MuralSizeIn(BaseModel):
+    block_size: StrictInt
+
+
+@router.put("/sets/{set_key}/mural-size")
+def shelf_set_mural_size(set_key: str, payload: MuralSizeIn, db: Session = Depends(get_db)):
+    """How many spines share one picture."""
+    _checked_key(set_key)
+    if payload.block_size not in shelf_sets.BLOCK_SIZES:
+        raise HTTPException(status_code=422, detail="Pictures run across 5 or 10 films")
+
+    def save():
+        shelf_sets.set_block_size(db, set_key, payload.block_size)
+        db.commit()
+        return {"block_size": payload.block_size}
 
     return _run(save)
 
