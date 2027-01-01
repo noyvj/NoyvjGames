@@ -1,6 +1,6 @@
 /*
- * Movie shelf, collections: "Finish this collection", a set's own shelf with one picture running across
- * the spines, and the editor for a film's spine art. All pictures are TMDB's, linked, never stored.
+ * Movie shelf, collections: "Finish this collection", a set's own shelf with a picture running across
+ * each run of 5 (or 10) spines, and the editor for a film's spine art. All pictures are TMDB's, linked, never stored.
  */
 (function () {
   "use strict";
@@ -154,25 +154,30 @@
 
   // ------------------------------------------------------------------------------------ one set's shelf
 
-  let set = null, setKey = "", setRun = 0, editing = false;
+  let set = null, setKey = "", setRun = 0, editing = false, block = 0, muralRun = 0;
 
   const stillUrl = (path, width) => Shelf.posterUrl(path, width <= 780 ? "w780" : width <= 1400 ? "w1280" : "original");
 
-  /* One wide picture, cut across the row: each spine shows its own slice, as if it ran on behind the gaps. */
+  /* Each run of films shows one wide picture, cut across its spines: each spine its own slice, as if the
+     picture ran on behind the gaps. */
   function paintMural() {
-    const path = set.mural.path;
-    for (const row of $("set-shelves").querySelectorAll(".set-row")) {
-      const slices = row.querySelectorAll(".sp-mural");
-      const total = slices.length * (WIDE + GAP) - GAP;
-      const width = Math.max(total, Math.round((TALL * 16) / 9));
-      const height = (width * 9) / 16;
-      const url = stillUrl(path, width);
-      slices.forEach((slice, i) => {
-        slice.style.backgroundImage = url ? 'url("' + url + '")' : "none";
-        slice.style.backgroundSize = width + "px " + height + "px";
-        slice.style.backgroundPosition = -((width - total) / 2 + i * (WIDE + GAP)) + "px " + (-(height - TALL) * set.mural.y) / 100 + "px";
-      });
-    }
+    const size = set.mural.block_size;
+    const row = $("set-shelves").querySelector(".set-row");
+    if (!row) return;
+    const slices = [...row.querySelectorAll(".sp-mural")];
+    set.mural.blocks.forEach((b, i) => paintBlock(slices.slice(i * size, (i + 1) * size), b));
+  }
+
+  function paintBlock(slices, b) {
+    const total = slices.length * (WIDE + GAP) - GAP;
+    const width = Math.max(total, Math.round((TALL * 16) / 9));
+    const height = (width * 9) / 16;
+    const url = stillUrl(b.path, width);
+    slices.forEach((slice, i) => {
+      slice.style.backgroundImage = url ? 'url("' + url + '")' : "none";
+      slice.style.backgroundSize = width + "px " + height + "px";
+      slice.style.backgroundPosition = -((width - total) / 2 + i * (WIDE + GAP)) + "px " + (-(height - TALL) * b.y) / 100 + "px";
+    });
   }
 
   function crop(img, x, y, zoom) {
@@ -208,8 +213,10 @@
       crop(img, film.art.top_x, film.art.top_y, film.art.top_zoom);
       top = img;
     }
+    const size = set.mural.block_size;
     return el("button", {
-      type: "button", class: "sp" + (film.seen ? "" : " unseen"), "data-tmdb": film.tmdb_id, title: film.title,
+      type: "button", class: "sp" + (film.seen ? "" : " unseen") + (index && index % size === 0 ? " block-start" : ""),
+      "data-tmdb": film.tmdb_id, "data-block": Math.floor(index / size), title: film.title,
       "aria-label": (index + 1) + ". " + film.title + ", " + Shelf.yearText(film) + (film.seen ? ", seen" : ", not seen"),
       onclick: () => {
         if (!editing) { Shelf.openMovie(film, film.item, false); return; }
@@ -231,6 +238,7 @@
       node.id = id;
       $(id).replaceWith(node);
     }
+    $("set-shelf").hidden = false;
     const before = [...$("set-shelves").querySelectorAll(".set-row")].map((r) => r.scrollLeft);
     $("set-shelves").replaceChildren(
       ...set.shelves.map((shelf) => el("section", { "data-media": shelf.media_type },
@@ -242,31 +250,75 @@
     drawEditor();
   }
 
+  const span = (i) => {
+    const first = i * set.mural.block_size + 1, last = Math.min((i + 1) * set.mural.block_size, set.total);
+    return first === last ? String(first) : first + "–" + last;
+  };
+
+  function markBlock() {
+    const many = editing && set && set.mural.blocks.length > 1;
+    for (const node of $("set-shelves").querySelectorAll(".sp")) {
+      node.classList.toggle("in-block", Boolean(many) && Number(node.dataset.block) === block);
+    }
+  }
+
   function drawEditor() {
     $("set-edit").setAttribute("aria-pressed", String(editing));
     $("set-edit").textContent = editing ? "Done editing" : "Edit spine art";
     $("mural-editor").hidden = !editing || !set;
+    markBlock();
     if (!editing || !set) return;
+    const mural = set.mural;
+    block = clamp(block, 0, Math.max(0, mural.blocks.length - 1));
+    const current = mural.blocks[block];
     $("set-note").textContent = "Tap a spine to change its top picture and title.";
-    $("mural-y").value = set.mural.y;
-    $("mural-choices").replaceChildren(...(set.mural.choices.length ? set.mural.choices.map((path, i) =>
+    for (const b of $("mural-size").querySelectorAll("[data-size]")) {
+      b.setAttribute("aria-pressed", String(Number(b.dataset.size) === mural.block_size));
+    }
+    $("mural-blocks").hidden = mural.blocks.length < 2;
+    $("mural-blocks").replaceChildren(...mural.blocks.map((_, i) => button(span(i), () => pickBlock(i), {
+      class: "chip", "data-block": i, "aria-pressed": String(i === block), "aria-label": "Picture for films " + span(i),
+    })));
+    markBlock();
+    if (!current) return;
+    $("mural-y").value = current.y;
+    // The block's own films first, then the rest of the set's pictures.
+    const choices = [...new Set([...current.own, ...mural.choices])];
+    $("mural-choices").replaceChildren(...(choices.length ? choices.map((path, i) =>
       el("button", {
-        type: "button", class: "thumb wide", "aria-label": "Picture " + (i + 1), "aria-pressed": String(path === set.mural.path),
-        onclick: () => saveMural(path, set.mural.y),
+        type: "button", class: "thumb wide", "aria-label": "Picture " + (i + 1), "aria-pressed": String(path === current.path),
+        "data-path": path, onclick: () => saveMural(path, current.y),
       }, picture(path, "w300"))) : [el("p", { class: "muted" }, "TMDB has no wide pictures for this set.")]));
   }
 
-  /* path: a picture, null for the default, undefined to keep the choice and only move it. */
-  async function saveMural(path, y) {
-    const chosen = path === undefined ? set.mural.chosen : path;
-    set.mural.chosen = chosen;
-    set.mural.path = chosen || set.mural.choices[0] || null;
-    set.mural.y = y;
+  function pickBlock(i) {
+    block = i;
+    drawEditor();
+    const chip = $("mural-blocks").querySelector('[data-block="' + i + '"]');
+    if (chip) chip.focus({ preventScroll: true });
+    const row = $("set-shelves").querySelector(".set-row");
+    const first = row && row.querySelector('.sp[data-block="' + i + '"]');
+    if (first) row.scrollLeft += first.getBoundingClientRect().left - row.getBoundingClientRect().left - 10;
+  }
+
+  /* Send one change to the pictures. With reread, the set is read again: the server picks the defaults. */
+  async function changeMural(path, json, reread) {
+    const mine = ++muralRun;
+    try {
+      await Shelf.api("/sets/" + set.key + path, { method: "PUT", json });
+      if (reread && mine === muralRun) await readSet(setKey, setRun);
+    } catch (e) { Shelf.toast(e.message); }
+  }
+
+  /* path: a picture, or undefined to keep the choice and only move it. */
+  function saveMural(path, y) {
+    const current = set.mural.blocks[block];
+    if (!current) return;
+    if (path !== undefined) { current.chosen = path; current.path = path; }
+    current.y = y;
     paintMural();
     drawEditor();
-    try {
-      await Shelf.api("/sets/" + set.key + "/mural", { method: "PUT", json: { mural_path: chosen, mural_y: y } });
-    } catch (e) { Shelf.toast(e.message); }
+    changeMural("/mural", { mural_path: current.chosen, mural_y: y, block }, path !== undefined);
   }
 
   async function readSet(key, run) {
@@ -283,10 +335,11 @@
       setKey = key;
       set = null;
       editing = false;
+      block = 0;
       $("h-set").textContent = "Collection";
       $("set-count").textContent = "";
       $("set-shelves").replaceChildren();
-      for (const id of ["set-want", "set-seen"]) $(id).hidden = true;
+      for (const id of ["set-want", "set-seen", "set-shelf"]) $(id).hidden = true;
       drawEditor();
     }
     $("set-note").textContent = set ? "" : "Loading…";
@@ -412,9 +465,20 @@
       $("set-note").textContent = "";
       drawEditor();
     });
-    $("mural-y").addEventListener("input", () => { if (set) { set.mural.y = Number($("mural-y").value); paintMural(); } });
+    $("mural-y").addEventListener("input", () => {
+      if (set && set.mural.blocks[block]) { set.mural.blocks[block].y = Number($("mural-y").value); paintMural(); }
+    });
     $("mural-y").addEventListener("change", () => { if (set) saveMural(undefined, Number($("mural-y").value)); });
-    $("mural-reset").addEventListener("click", () => { if (set) saveMural(null, 50); });
+    $("mural-reset").addEventListener("click", () => { if (set) changeMural("/mural", { mural_path: null, mural_y: null, block }, true); });
+    for (const b of $("mural-size").querySelectorAll("[data-size]")) {
+      b.addEventListener("click", () => {
+        const size = Number(b.dataset.size);
+        if (!set || size === set.mural.block_size) return;
+        block = 0;
+        changeMural("/mural-size", { block_size: size }, true);
+      });
+    }
+    $("set-shelf").addEventListener("click", () => { if (set) Shelf.bulkFromSet({ key: set.key, name: set.name }); });
     $("art").addEventListener("click", (e) => { if (e.target === $("art")) $("art").close(); });
   }
 

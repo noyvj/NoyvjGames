@@ -54,13 +54,22 @@ Step 1 already keeps, for every film on a list (imports included), its TMDB coll
 - Decorations: 17 simple drawings (`shelf/shelf-decor.js`), five from the start, the rest earned (`app/shelf_decor.py`); once earned they are kept in `shelf_unlocks`. "Finish a collection" counts only series lists already fetched by opening Collections.
 - Presets: the new ones carry a `group` and sit behind the "More filters" chip.
 
+## Adding a set or a genre at once
+- A shelf's page has "Add a set or genre"; a set's page has "Add to a shelf" (a shelf already named after the set is picked, else a new one with that name).
+- Sets: any series or universe Collections lists, in release order, all released films (unseen ones as outlines) or only the seen ones. Genres: seen films, optionally the to-watch list too, in release order.
+- One `POST /shelf/custom/bulk` (with `dry_run` for the count shown first), no TMDB calls: a set is the list Collections stored. Films already on the shelf are skipped and stay put; what does not fit (600 to a shelf) is counted and reported. One Undo takes off exactly what was added, and removes a shelf the add made if nothing else is on it; it lasts until the page is reloaded.
+
+## Pictures across a long set
+- A set's shelf gives every 5 films in release order (or 10, saved per set, `shelf_set_blocks`) one picture of their own. By default a wide still from one of the block's films, a seen one first, no two blocks alike. "Edit spine art" changes or resets each block's picture and height.
+- The first block's choice is `shelf_sets.mural_path` / `mural_y`, so a picture chosen before blocks existed stays there.
+
 ## The universes (`app/shelf_universes.py`)
 - Each is a discover rule (companies, minimum length, no documentaries or TV movies; the two new ones also cinema releases in the US and no animation) plus lists of film ids that are always or never in it. Ids and companies were checked on themoviedb.org's public pages on 2027-01-01; what discover itself returns has not been seen (no key), so every film named by the owner is also listed by id.
 - DC leaves out other DC imprints' films (A History of Violence, Road to Perdition, V for Vendetta, Stardust, RED, The Losers, The Kitchen) and keeps the cinema cartoons by id. Outside the MCU leaves out The Punisher (1989, straight to video in the US), Man-Thing, the unreleased 1994 Fantastic Four and Once Upon a Deadpool.
 - Only the MCU offers a "next film" in For you; the other two gather unrelated runs.
 
 ## Files
-`shelf/` (page), `app/shelf_*.py` and `app/routes_shelf*.py` (backend), `app/tests/test_shelf.py`, `test_shelf_sets.py` and `test_shelf_custom.py`, `shared/tests/test_shelf_browser.py`, `test_shelf_sets_browser.py` and `test_shelf_custom_browser.py` with `shared/tests/shelf_fake_backend.py`.
+`shelf/` (page), `app/shelf_*.py` and `app/routes_shelf*.py` (backend), `app/tests/test_shelf.py`, `test_shelf_sets.py` and `test_shelf_custom.py`, `shared/tests/test_shelf_browser.py`, `test_shelf_sets_browser.py`, `test_shelf_custom_browser.py` and `test_shelf_bulk_browser.py` with `shared/tests/shelf_fake_backend.py`.
 
 ## To check
 - TMDB's terms are believed to limit how long data may be cached (about six months, not checked). Stored film details refresh only when a film is opened, so a periodic refresh may be needed.

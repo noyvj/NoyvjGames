@@ -97,7 +97,7 @@ def test_a_set_shelf_is_one_picture_across_the_spines(harness, backend):
     xs = page.eval_on_selector_all(".set-row .sp-mural", "els => els.map(e => parseFloat(e.style.backgroundPositionX))")
     assert [round(xs[i] - xs[i + 1]) for i in range(3)] == [58, 58, 58]     # each spine shows the next slice
     images = page.eval_on_selector_all(".set-row .sp-mural", "els => [...new Set(els.map(e => e.style.backgroundImage))]")
-    assert images == ['url("https://image.tmdb.org/t/p/w780/coll7.png")']
+    assert images == ['url("https://image.tmdb.org/t/p/w780/back0.png")']     # a seen film's wide still
     assert spines.nth(2).get_attribute("title").startswith("<img src=x") and page.evaluate("window.pwned") is None
     shot(page, "set-shelf-phone" if page.viewport_size["width"] < 500 else "set-shelf")
 
@@ -136,18 +136,18 @@ def test_the_owner_swaps_and_moves_spine_pictures_and_it_is_kept(harness, backen
     art = api(b, "GET", "/shelf/art/100")["art"]
     assert art["top_path"] == "/still100.png" and art["top_zoom"] == 2.5 and art["top_x"] == 20 and art["logo_path"] is None
 
-    page.click('#mural-choices [aria-label="Picture 2"]')
-    page.wait_for_function("document.querySelector('.sp-mural').style.backgroundImage.includes('back0')")
+    page.click('#mural-choices [aria-label="Picture 3"]')
+    page.wait_for_function("document.querySelector('.sp-mural').style.backgroundImage.includes('back1')")
     page.locator("#mural-y").fill("10")
     page.wait_for_timeout(300)
     page.reload()
-    page.wait_for_function("document.querySelector('.sp-mural')?.style.backgroundImage.includes('back0')")
+    page.wait_for_function("document.querySelector('.sp-mural')?.style.backgroundImage.includes('back1')")
     assert page.eval_on_selector(".sp .sp-top img", "i => i.style.transform") == "scale(2.5)"
     assert api(b, "GET", "/shelf/sets/collection-7")["mural"]["y"] == 10
 
     page.click("#set-edit")
     page.click("#mural-reset")
-    page.wait_for_function("document.querySelector('.sp-mural').style.backgroundImage.includes('coll7')")
+    page.wait_for_function("document.querySelector('.sp-mural').style.backgroundImage.includes('back0')")
     assert h.errors == []
 
 

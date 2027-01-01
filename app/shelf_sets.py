@@ -11,13 +11,16 @@ from sqlalchemy.orm import Session
 
 import shelf_library
 import shelf_tmdb
-from shelf_models import ShelfArt, ShelfItem, ShelfSet
+from shelf_models import ShelfArt, ShelfItem, ShelfSet, ShelfSetBlocks
 from shelf_universes import UNIVERSES
 
 SET_DAYS = 7              # a stored film list is asked for again after this
 UNIVERSE_PAGES = 8        # 20 films a page
 MAX_PARTS = 150           # no more than a bulk add can undo
 TOP_DEFAULT = (50.0, 25.0, 1.6)     # across, down, zoom
+BLOCK_SIZES = (5, 10)     # spines that share one picture; the first is the default
+MAX_BLOCKS = MAX_PARTS // BLOCK_SIZES[0]
+MAX_CHOICES = 60
 _PART_KEYS = ("tmdb_id", "title", "year", "release_date", "poster_path", "backdrop_path", "genre_refs",
               "genre_ids", "vote_count", "vote_average", "overview")
 
@@ -300,37 +303,131 @@ def _art_by_id(db: Session, ids: list) -> dict:
     return {a.tmdb_id: a for a in db.query(ShelfArt).filter(ShelfArt.tmdb_id.in_(ids)).all()} if ids else {}
 
 
+# --- the pictures that run across the spines --------------------------------------------------------
+
+
+def _blocks_row(db: Session, key: str) -> ShelfSetBlocks:
+    row = db.query(ShelfSetBlocks).filter(ShelfSetBlocks.key == key).first()
+    if row is None:
+        row = ShelfSetBlocks(key=key, block_size=BLOCK_SIZES[0])
+        try:
+            with db.begin_nested():
+                db.add(row)
+                db.flush()
+        except IntegrityError:
+            row = db.query(ShelfSetBlocks).filter(ShelfSetBlocks.key == key).first()
+    return row
+
+
+def _saved_blocks(extra: Optional[ShelfSetBlocks]) -> dict:
+    try:
+        value = json.loads((extra.blocks_json if extra else None) or "{}")
+    except ValueError:
+        return {}
+    return value if isinstance(value, dict) else {}
+
+
+def set_block_size(db: Session, key: str, size: int) -> None:
+    """How many spines share a picture (not committed)."""
+    _blocks_row(db, set_row(db, key).key).block_size = size
+
+
+def save_mural(db: Session, key: str, block: int, path: Optional[str], y: Optional[float]) -> None:
+    """The owner's picture and height for one block (not committed). Neither given: the default again."""
+    row = set_row(db, key)
+    if block == 0:
+        row.mural_path, row.mural_y = path, y
+        return
+    extra = _blocks_row(db, row.key)
+    saved = _saved_blocks(extra)
+    name = "%d:%d" % (extra.block_size, block)
+    if path is None and y is None:
+        saved.pop(name, None)
+    else:
+        saved[name] = {"path": path, "y": y}
+    extra.blocks_json = json.dumps(saved)
+
+
+def _wide(part: dict, item: Optional[ShelfItem], art: Optional[ShelfArt]) -> list:
+    """One film's wide pictures, its usual one first."""
+    paths = [part.get("backdrop_path") or (item.backdrop_path if item else None)] + images_of(art)["stills"][:4]
+    return [p for p in paths if p]
+
+
+def _mural(db: Session, row: ShelfSet, parts: list, items: dict, art: dict) -> dict:
+    """The pictures across the spines, one to a block of films in release order. A block with no choice
+    takes a wide picture of one of its own films (a seen one if there is one) that no other block shows."""
+    extra = db.query(ShelfSetBlocks).filter(ShelfSetBlocks.key == row.key).first()
+    size = extra.block_size if extra and extra.block_size in BLOCK_SIZES else BLOCK_SIZES[0]
+    saved = _saved_blocks(extra)
+    blocks, choices = [], [row.backdrop_path] if row.backdrop_path else []
+    for start in range(0, len(parts), size):
+        number = start // size
+        if number:
+            mine = saved.get("%d:%d" % (size, number))
+            chosen, y = (mine.get("path"), mine.get("y")) if isinstance(mine, dict) else (None, None)
+        else:
+            chosen, y = row.mural_path, row.mural_y
+        films = []
+        for part in parts[start:start + size]:
+            item = items.get(part["tmdb_id"])
+            films.append((bool(item and item.status == "seen"), _wide(part, item, art.get(part["tmdb_id"]))))
+        own = list(dict.fromkeys(p for _, paths in films for p in paths))
+        # a seen film's usual picture, then its other stills, then the unseen films'
+        likely = [paths[0] for seen, paths in films if seen and paths] \
+            + [p for seen, paths in films if seen for p in paths[1:]] \
+            + [p for seen, paths in films if not seen for p in paths]
+        blocks.append({"chosen": chosen, "y": y if y is not None else 50.0, "own": own, "likely": likely})
+        choices += own
+    choices = list(dict.fromkeys(choices))
+    used = {b["chosen"] for b in blocks if b["chosen"]}
+    for block in blocks:
+        path, likely = block["chosen"], block.pop("likely")
+        if path is None:
+            path = next((p for p in likely + choices if p not in used),
+                        likely[0] if likely else (choices[0] if choices else None))
+            used.add(path)
+        block["path"] = path
+    first = blocks[0] if blocks else {"path": row.mural_path, "y": 50.0, "chosen": row.mural_path}
+    # path, y and chosen are the first block's, which was once the whole set's.
+    return {"block_size": size, "path": first["path"], "y": first["y"], "chosen": first["chosen"],
+            "choices": choices[:MAX_CHOICES], "blocks": blocks}
+
+
+def export_murals(db: Session) -> list:
+    """The sets whose pictures the owner changed."""
+    extras = {r.key: r for r in db.query(ShelfSetBlocks).all()}
+    out = []
+    for row in db.query(ShelfSet).order_by(ShelfSet.key).all():
+        extra = extras.get(row.key)
+        if not (extra or row.mural_path or row.mural_y is not None):
+            continue
+        entry = {"key": row.key, "name": row.name, "mural_path": row.mural_path, "mural_y": row.mural_y}
+        if extra:
+            entry.update(block_size=extra.block_size, blocks=_saved_blocks(extra))
+        out.append(entry)
+    return out
+
+
 def detail(db: Session, key: str) -> dict:
     row = set_row(db, key)
     items = movie_items(db)
     parts, upcoming = films_of(row, items)
     art = _art_by_id(db, [p["tmdb_id"] for p in parts])
-    films, choices, art_pending = [], [], 0
-
-    def offer(path):
-        if path and path not in choices:
-            choices.append(path)
-
-    offer(row.backdrop_path)
+    films, art_pending = [], 0
     for part in parts:
         item = items.get(part["tmdb_id"])
         row_art = art.get(part["tmdb_id"])
         seen = bool(item and item.status == "seen")
         if seen and (row_art is None or row_art.images_at is None):
             art_pending += 1
-        offer(part.get("backdrop_path") or (item.backdrop_path if item else None))
         films.append(dict(_film(part, item), seen=seen, item=shelf_library.item_out(item) if item else None,
                           art=art_out(row_art, part.get("poster_path"))))
-    for part in parts:
-        for path in images_of(art.get(part["tmdb_id"]))["stills"][:4]:
-            offer(path)
     return {
         "key": row.key, "name": row.name, "kind": row.key.split("-", 1)[0],
         "seen": sum(1 for f in films if f["seen"]), "total": len(films), "upcoming": upcoming,
         "art_pending": art_pending,
-        "mural": {"path": row.mural_path or (choices[0] if choices else None),
-                  "y": row.mural_y if row.mural_y is not None else 50.0,
-                  "chosen": row.mural_path, "choices": choices[:60]},
+        "mural": _mural(db, row, parts, items, art),
         # One shelf per kind of media, films first; shows and the rest are later steps.
         "shelves": [{"media_type": "movie", "label": "Films", "films": films}],
     }

@@ -14,7 +14,7 @@ import shelf_suggest
 import shelf_tmdb
 from database import SessionLocal
 from main import app
-from shelf_models import ShelfAction, ShelfArt, ShelfFilter, ShelfImportRow, ShelfItem, ShelfSet
+from shelf_models import ShelfAction, ShelfArt, ShelfFilter, ShelfImportRow, ShelfItem, ShelfSet, ShelfSetBlocks
 
 client = TestClient(app)
 GENRES = {27: "Horror", 35: "Comedy", 878: "Science Fiction", 99: "Documentary"}
@@ -134,7 +134,7 @@ def _empty_shelf(monkeypatch):
     monkeypatch.setattr(shelf_tmdb, "transport", no_network)
     shelf_tmdb.clear_cache()
     db = SessionLocal()
-    for model in (ShelfAction, ShelfImportRow, ShelfFilter, ShelfItem, ShelfSet, ShelfArt):
+    for model in (ShelfAction, ShelfImportRow, ShelfFilter, ShelfItem, ShelfSet, ShelfSetBlocks, ShelfArt):
         db.query(model).delete()
     db.commit()
     db.close()
@@ -293,7 +293,7 @@ def test_a_set_shelf_is_in_release_order_with_gaps_for_the_unseen(owner, tmdb):
     assert [(f["title"], f["seen"]) for f in films] == [("Saga One", False), ("Saga Two", True), ("Saga Three", False)]
     assert films[1]["item"]["stars"] == 4 and films[0]["item"] is None
     assert films[1]["art"]["top_path"] == "/p12.jpg" and films[1]["art"]["logo_path"] is None
-    assert body["mural"]["path"] == "/c7.jpg" and "/b11.jpg" in body["mural"]["choices"]
+    assert body["mural"]["path"] == "/b12.jpg" and "/b11.jpg" in body["mural"]["choices"]     # a seen film's
     assert body["art_pending"] == 1
 
     del tmdb.calls[:]
@@ -523,3 +523,97 @@ def test_for_you_does_not_call_dc_or_the_rest_of_marvel_a_series(owner, tmdb):
     refresh(owner)
     why = [line for film_ in get(owner, "/suggestions", region="US")["suggestions"] for line in film_["why"]]
     assert not [line for line in why if "DC films" in line or "outside the MCU" in line]
+
+
+# --- a picture to every five (or ten) spines ------------------------------------------------------
+
+
+def long_series(tmdb, count=13):
+    """A series 700 of `count` films, ids 701 on."""
+    tmdb.collections[700] = "The Long Collection"
+    for n in range(1, count + 1):
+        tmdb.films[700 + n] = film(700 + n, f"Long {n}", f"{1960 + n}-01-01", collection=700)
+
+
+def blocks(body):
+    return [b["path"] for b in body["mural"]["blocks"]]
+
+
+def test_each_five_films_get_a_picture_of_their_own(owner, tmdb):
+    long_series(tmdb)
+    act(owner, "seen", 704)
+    act(owner, "seen", 712)
+    body = get(owner, "/sets/collection-700")
+    mural = body["mural"]
+    assert mural["block_size"] == 5 and len(mural["blocks"]) == 3            # 5, 5 and a short 3
+    assert blocks(body) == ["/b704.jpg", "/b706.jpg", "/b712.jpg"]          # a seen film's, where there is one
+    assert mural["blocks"][0]["own"] == [f"/b{n}.jpg" for n in range(701, 706)]
+    assert (mural["path"], mural["y"], mural["chosen"]) == ("/b704.jpg", 50, None)
+    assert "/c700.jpg" in mural["choices"]
+
+    assert send(owner, "PUT", "/sets/collection-700/mural-size", {"block_size": 10}) == {"block_size": 10}
+    body = get(owner, "/sets/collection-700")
+    assert body["mural"]["block_size"] == 10 and blocks(body) == ["/b704.jpg", "/b712.jpg"]
+
+
+def test_no_two_blocks_are_alike_even_when_films_share_pictures(owner, tmdb):
+    long_series(tmdb)
+    for n in range(701, 714):
+        tmdb.films[n]["backdrop_path"] = "/same.jpg"
+    act(owner, "seen", 701)
+    body = get(owner, "/sets/collection-700")
+    assert blocks(body) == ["/same.jpg", "/c700.jpg", "/same.jpg"]          # only two pictures exist
+    send(owner, "PUT", "/sets/collection-700/mural", {"mural_path": "/c700.jpg"})
+    assert blocks(get(owner, "/sets/collection-700"))[:2] == ["/c700.jpg", "/same.jpg"]   # not the chosen one again
+
+
+def test_each_block_can_be_changed_and_put_back(owner, tmdb, monkeypatch):
+    long_series(tmdb)
+    act(owner, "seen", 701)
+    path = "/sets/collection-700/mural"
+    send(owner, "PUT", path, {"mural_path": "/b702.jpg", "mural_y": 10})            # the first, as before
+    send(owner, "PUT", path, {"block": 1, "mural_path": "/b709.jpg", "mural_y": 90})
+    send(owner, "PUT", path, {"block": 2, "mural_path": None, "mural_y": 30})       # only moved
+    later(monkeypatch, 8)
+    refresh(owner)
+    mural = get(owner, "/sets/collection-700")["mural"]
+    assert [(b["path"], b["y"], b["chosen"]) for b in mural["blocks"]] == [
+        ("/b702.jpg", 10, "/b702.jpg"), ("/b709.jpg", 90, "/b709.jpg"), ("/b711.jpg", 30, None)]
+    assert mural["path"] == "/b702.jpg" and mural["y"] == 10
+
+    entry = get(owner, "/export")["set_murals"][0]
+    assert entry["mural_path"] == "/b702.jpg" and entry["block_size"] == 5
+    assert entry["blocks"]["5:1"] == {"path": "/b709.jpg", "y": 90}
+
+    send(owner, "PUT", "/sets/collection-700/mural-size", {"block_size": 10})
+    mural = get(owner, "/sets/collection-700")["mural"]
+    assert [b["chosen"] for b in mural["blocks"]] == ["/b702.jpg", None]            # the first block keeps its
+    send(owner, "PUT", "/sets/collection-700/mural-size", {"block_size": 5})
+    send(owner, "PUT", path, {"block": 1})                                          # reset
+    mural = get(owner, "/sets/collection-700")["mural"]
+    assert [b["chosen"] for b in mural["blocks"]] == ["/b702.jpg", None, None]
+    assert (mural["blocks"][1]["path"], mural["blocks"][1]["y"]) == ("/b706.jpg", 50)
+    assert mural["blocks"][2]["y"] == 30
+
+
+def test_a_picture_chosen_before_blocks_stays_on_the_first(owner, tmdb):
+    long_series(tmdb)
+    act(owner, "seen", 701)
+    get(owner, "/sets/collection-700")
+    db = SessionLocal()
+    row = db.query(ShelfSet).filter(ShelfSet.key == "collection-700").one()
+    row.mural_path, row.mural_y = "/old.jpg", 12
+    db.commit()
+    db.close()
+    first = get(owner, "/sets/collection-700")["mural"]["blocks"][0]
+    assert (first["path"], first["y"], first["chosen"]) == ("/old.jpg", 12, "/old.jpg")
+
+
+def test_bad_block_choices_are_refused(owner, tmdb):
+    long_series(tmdb)
+    for size in (0, 7, "5", None):
+        send(owner, "PUT", "/sets/collection-700/mural-size", {"block_size": size}, code=422)
+    for block in (-1, 30, "1"):
+        send(owner, "PUT", "/sets/collection-700/mural", {"block": block}, code=422)
+    send(owner, "PUT", "/sets/collection-700/mural", {"block": 1, "mural_path": "http://evil.example/a.jpg"}, code=422)
+    send(owner, "PUT", "/sets/collection-999/mural-size", {"block_size": 10}, code=404)
