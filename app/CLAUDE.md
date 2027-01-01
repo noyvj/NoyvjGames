@@ -23,6 +23,7 @@ compared byte for byte before and after).
 | `routes_shelf.py` | `/shelf/*`, the owner-only movie shelf (all routes require the owner) | 3 |
 | `shelf_models.py`, `shelf_tmdb.py`, `shelf_library.py`, `shelf_import.py` | movie shelf tables, TMDB calls (env `TMDB_API_KEY`), list rules, Letterboxd import; see `planning/shelf-plan.md` | see imports |
 | `routes_shelf_sets.py`, `shelf_sets.py`, `shelf_universes.py` | movie shelf collections ("finish this collection") and spine art; `shelf_universes` is the data file of universes (add a rule there, no code) | 3, 1, 0 |
+| `routes_shelf_custom.py`, `shelf_custom.py`, `shelf_decor.py` | movie shelf's hand-arranged shelves `/shelf/custom...` and their decorations; `shelf_decor` is the data file of decorations and milestones (drawings in `shelf/shelf-decor.js`) | 3, 1, 0 |
 | `routes_shelf_suggest.py`, `shelf_suggest.py` | `GET /shelf/suggestions`: films picked from the seen list and stars, each with its reason | 3, 1 |
 | `shelf_http.py` | what the shelf routers share: TMDB errors to HTTP, region check, no-store | 2 |
 | `routes_me.py` | `GET /users/me`, synced settings, followed games (`/users/me/pins`) | 3 |

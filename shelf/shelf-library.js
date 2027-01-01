@@ -38,7 +38,8 @@
             status !== "seen" ? button("Seen it", press("seen"), { class: "primary" }) : null,
             status !== "want" ? button("Want", press("want")) : null,
             status !== "unsure" && status !== "seen" ? button("Not sure", press("unsure")) : null,
-            status !== "hidden" && status !== "seen" ? button("Hide", press("hide")) : null),
+            status !== "hidden" && status !== "seen" ? button("Hide", press("hide")) : null,
+            button("+ Shelf", () => Shelf.pickShelf(m.item || m), { "aria-label": "Put " + m.title + " on a shelf" })),
         ]);
       }));
     } catch (e) {
@@ -94,6 +95,7 @@
     return 0.2126 * r + 0.7152 * g + 0.0722 * b;
   }
   function paint(spine, colour) {
+    if (spine.classList.contains("unseen")) return;     // a film not seen stays an outline on a hand-arranged shelf
     spine.style.backgroundColor = colour;
     // Above this brightness black reads better than white; either way the contrast is at least 4.5.
     spine.style.color = luminance(colour) > 0.179 ? "#000000" : "#ffffff";
@@ -182,6 +184,10 @@
     paint(node, /^#[0-9a-f]{6}$/i.test(item.spine_colour || "") ? item.spine_colour : fallbackColour(item.title));
     return node;
   }
+
+  /* The same spines on a hand-arranged shelf. */
+  Shelf.spine = spine;
+  Shelf.watchSpines = (box) => { if (nearby) { nearby.unobserve(box); nearby.observe(box); } };
 
   const perRow = () => Math.max(3, Math.floor((($("shelf").clientWidth || window.innerWidth) - 20) / spineWidth()));
 

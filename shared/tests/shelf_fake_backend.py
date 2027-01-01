@@ -68,6 +68,8 @@ def answer(path, query):
         return {"crew": [dict(m, job="Director") for m in movies([130, 131])], "cast": []}
     if path == "/discover/movie" and query.get("with_keywords") == "180547":
         return {"total_pages": 1, "results": movies(UNIVERSE)}
+    if path == "/discover/movie" and query.get("with_companies", "").startswith(("429|", "7505|")):
+        return {"total_pages": 1, "results": []}      # the DC and outside-the-MCU universes find nothing here
     if path == "/discover/movie":
         found = MOVIES
         if query.get("with_genres"):

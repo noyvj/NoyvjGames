@@ -22,6 +22,7 @@ Owner-only page. The user answered these on 2027-01-01 (question numbers from th
 - Connected spine art, like Hachette's DC Heroes and Villains books: one mural runs across the set, and the top of each spine shows that film's main character so it is recognisable. Use official images from TMDB (mural: one wide still sliced across the spines; top: a crop of that film's own poster or still, which the owner can swap and reposition; title: TMDB's title logo where there is one). Unseen films are faded gaps. Do not draw copyrighted characters by hand.
 - Other big series get the same treatment, but hand-made lists and tuned spine art are only done after the history is imported, for series the owner actually watches. Plain film series work automatically from TMDB, with default art; do not hand-build sets in advance.
 
+- Feedback 2027-01-01, done (with step 2b): two more universes on Collections after the MCU, **DC films** and **Marvel, outside the MCU** (theatrical Blade, Deadpool, X-Men, Sony Spider-Man and the like).
 - Feedback 2027-01-01, done: "For you" is a filter chip in the swipe feed, not its own page; collections are shelves with greyed gaps; the MCU set is on top and other series are tagged In, Partly in, or Marvel but not MCU; smaller spine top with the title at the foot.
 
 ## Rules
@@ -34,7 +35,7 @@ Owner-only page. The user answered these on 2027-01-01 (question numbers from th
 |---|------|--------|
 | 1 | Flat version: backend, search, swipe feed with filters, to-watch list, shelf, Letterboxd import | Live. Owner confirmed search and the Netflix filter 2027-01-01; Letterboxd import not yet tried |
 | 2 | Suggestions from watch history, finish-this-collection lists, connected spine art (below) | Built 2027-01-01, tested only against a pretend TMDB; not yet tried with the real key |
-| 2b | Custom shelves by hand, decorations, more presets | |
+| 2b | Custom shelves by hand, decorations, more presets; DC and outside-the-MCU universes | Built 2027-01-01, tested only against a pretend TMDB; finger dragging tried only in Chromium, not on an iPhone |
 | 3 | TV, with Serializd import (no official export found; check the account settings) | |
 | 4 | 3D cozy den | |
 | 5 | Books and comics | |
@@ -47,8 +48,19 @@ Step 1 already keeps, for every film on a list (imports included), its TMDB coll
 - Set shelf: films in release order, one wide picture sliced across the spines (swappable, movable up or down), each seen spine's top a crop of the poster or a still (swap, drag, zoom; saved in `shelf_art`), TMDB's title logo or plain letters, unseen films as faded gaps. Shows will be a second entry in `shelves` under the films.
 - For you: TMDB recommendations for the best-rated films, next films of series, the directors, actors, keywords and genres that keep coming up; the service filter is checked film by film where TMDB cannot filter itself. About 20 cached TMDB calls, more with a service filter (at most 40 checks).
 
+## How step 2b works
+- Custom shelves (Shelf tab, "My shelves"): a shelf holds films (rows in `shelf_custom_entries` pointing at `shelf_items`, so any media type later) and decorations, in one order. A film is put on from its card, from search or from the shelf's "Add films"; a film from search that is on no list is stored without one and shows as an outline. "Remove" takes a film off every custom shelf; moving it between lists does not.
+- Arrange: hold and drag (a mouse just drags), or tap and use the buttons; keys are the arrows, Home, End and Delete.
+- Decorations: 17 simple drawings (`shelf/shelf-decor.js`), five from the start, the rest earned (`app/shelf_decor.py`); once earned they are kept in `shelf_unlocks`. "Finish a collection" counts only series lists already fetched by opening Collections.
+- Presets: the new ones carry a `group` and sit behind the "More filters" chip.
+
+## The universes (`app/shelf_universes.py`)
+- Each is a discover rule (companies, minimum length, no documentaries or TV movies; the two new ones also cinema releases in the US and no animation) plus lists of film ids that are always or never in it. Ids and companies were checked on themoviedb.org's public pages on 2027-01-01; what discover itself returns has not been seen (no key), so every film named by the owner is also listed by id.
+- DC leaves out other DC imprints' films (A History of Violence, Road to Perdition, V for Vendetta, Stardust, RED, The Losers, The Kitchen) and keeps the cinema cartoons by id. Outside the MCU leaves out The Punisher (1989, straight to video in the US), Man-Thing, the unreleased 1994 Fantastic Four and Once Upon a Deadpool.
+- Only the MCU offers a "next film" in For you; the other two gather unrelated runs.
+
 ## Files
-`shelf/` (page), `app/shelf_*.py` and `app/routes_shelf*.py` (backend), `app/tests/test_shelf.py` and `test_shelf_sets.py`, `shared/tests/test_shelf_browser.py` and `test_shelf_sets_browser.py` with `shared/tests/shelf_fake_backend.py`.
+`shelf/` (page), `app/shelf_*.py` and `app/routes_shelf*.py` (backend), `app/tests/test_shelf.py`, `test_shelf_sets.py` and `test_shelf_custom.py`, `shared/tests/test_shelf_browser.py`, `test_shelf_sets_browser.py` and `test_shelf_custom_browser.py` with `shared/tests/shelf_fake_backend.py`.
 
 ## To check
 - TMDB's terms are believed to limit how long data may be cached (about six months, not checked). Stored film details refresh only when a film is opened, so a periodic refresh may be needed.

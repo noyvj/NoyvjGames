@@ -198,6 +198,16 @@ EXPECTED_ROUTES = [
     ("GET", "/shelf/art/{tmdb_id}"),
     ("PUT", "/shelf/art/{tmdb_id}"),
     ("GET", "/shelf/suggestions"),
+    ("GET", "/shelf/custom"),
+    ("POST", "/shelf/custom"),
+    ("PUT", "/shelf/custom/order"),
+    ("GET", "/shelf/custom/for"),
+    ("PATCH", "/shelf/custom/{shelf_id}"),
+    ("DELETE", "/shelf/custom/{shelf_id}"),
+    ("POST", "/shelf/custom/{shelf_id}/items"),
+    ("POST", "/shelf/custom/{shelf_id}/decorations"),
+    ("PUT", "/shelf/custom/{shelf_id}/order"),
+    ("DELETE", "/shelf/custom/{shelf_id}/entries/{entry_id}"),
 ]
 
 

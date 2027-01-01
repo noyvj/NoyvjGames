@@ -13,6 +13,7 @@ from pydantic import BaseModel, Field, StrictInt
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+import shelf_custom
 import shelf_import
 import shelf_library
 import shelf_tmdb
@@ -105,6 +106,7 @@ def shelf_export(response: Response, db: Session = Depends(get_db)):
         "set_murals": [{"key": r.key, "name": r.name, "mural_path": r.mural_path, "mural_y": r.mural_y}
                        for r in db.query(ShelfSet).order_by(ShelfSet.key).all()
                        if r.mural_path or r.mural_y is not None],
+        **shelf_custom.export(db),
     }
 
 
